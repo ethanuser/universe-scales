@@ -326,12 +326,6 @@ def build(key, output):
                'nuclear-pore': 1.3, 'fullerene': 1.06, 'ribosome': 1.06}
     if key in framing:
         presentation.update(layout_width_factor=framing[key], focus_scale_factor=framing[key])
-    labels = {'actin': 'Actin Filament · cut segment',
-              'microtubule': 'Microtubule · 14-protofilament segment',
-              'spike': 'SARS-CoV-2 Spike · resolved ectodomain',
-              'ribosome': 'Ribosome · yeast 80S',
-              'nuclear-pore': 'Nuclear Pore Complex · constricted scaffold',
-              'tmv': 'Tobacco Mosaic Virus · lattice reconstruction'}
     if key == 'nucleosome':
         presentation.update(pitch=42, yaw=-15, roll=15)
     if key == 'nuclear-pore':
@@ -358,8 +352,6 @@ def build(key, output):
              'src': f'content/visualizations/models/{model_id}.glb',
              'volume_semantics': 'not_a_volume_measurement', 'closed_volume_checked': False,
              **inspect_glb(path.read_bytes())}
-    if key in labels:
-        entry['display_label'] = labels[key]
     HANDOFF.mkdir(parents=True, exist_ok=True)
     (HANDOFF / f'{model_id}.entry.json').write_text(json.dumps(entry, indent=2)+'\n')
     print(json.dumps({'id': model_id, 'bytes': path.stat().st_size, 'triangles': len(faces),

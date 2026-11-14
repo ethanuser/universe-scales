@@ -21,12 +21,14 @@
         let wheelOrigin = null;
 
         let makeResizerLater = () => {};
+        let revealBar = () => {};
 
         // --- Drawer and dialogs -------------------------------------------------------
         const setDrawer = open => {
             drawer.hidden = !open;
             backdrop.hidden = !open;
             optionsToggle.setAttribute('aria-expanded', String(open));
+            if (open) revealBar();
             if (open) drawer.querySelector('button, a, input, select, textarea')?.focus();
             else optionsToggle.focus({ preventScroll: true });
         };
@@ -774,6 +776,137 @@
         AppFeedback.segmented(dataEditor?.querySelector('.data-editor__tabs'), 'aria-selected');
         document.querySelectorAll('.app-choice').forEach(group => AppFeedback.segmented(group, 'aria-checked'));
 
+        // --- Hide and show the top bar ----------------------------------------------------
+        // The bar slides away while zooming so the view gets the room; the handle on its lower
+        // edge brings it back with a click or a drag. The stage resizes once rather than every
+        // frame: the main area travels with the bar and takes its new size where that cannot be seen.
+        const shell = document.querySelector('.app'), bar = document.querySelector('.app-bar');
+        const main = document.querySelector('.app-main'), barHandle = $('app-bar-handle');
+        const barChoice = $('toolbar-toggle');
+        let barHidden = false, barSettle = null, barDrag = null, zoomTravel = 0, zoomIdle = 0;
+        let lastWheel = 0, lastDelta = 0, wheelPaused = false, momentumGuard = false, peekTimer = 0, peeking = false;
+        let barAuto = true;
+        try { barAuto = localStorage.getItem('scale-bar-auto') !== 'false'; } catch {}
+        const publishBarHeight = () => document.documentElement.style.setProperty('--app-bar-height',
+            `${shell.classList.contains('is-bar-collapsed') ? 0 : bar.offsetHeight}px`);
+        publishBarHeight();
+        new ResizeObserver(publishBarHeight).observe(bar);
+        const setBarHidden = hidden => {
+            if (hidden === barHidden) return;
+            barHidden = hidden;
+            if (!hidden) { momentumGuard = true; wheelPaused = false; zoomTravel = 0; }
+            peeking = false;
+            barSettle?.cancel();
+            const shift = `translateY(${bar.offsetHeight / 2}px)`;
+            const motion = {
+                duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 200,
+                easing: 'cubic-bezier(0.2, 0, 0, 1)'
+            };
+            const label = hidden ? 'Show toolbar' : 'Hide toolbar';
+            barHandle.title = `${label} (B)`;
+            barHandle.setAttribute('aria-label', label);
+            shell.classList.toggle('is-bar-hidden', hidden);
+            if (hidden) {
+                shell.classList.add('is-bar-collapsed');
+                publishBarHeight();
+                barSettle = main.animate([{ transform: shift }, { transform: 'none' }], motion);
+            } else {
+                barSettle = main.animate([{ transform: 'none' }, { transform: shift }], { ...motion, fill: 'forwards' });
+                barSettle.onfinish = () => {
+                    shell.classList.remove('is-bar-collapsed');
+                    publishBarHeight();
+                    barSettle.cancel();
+                };
+            }
+        };
+        revealBar = () => setBarHidden(false);
+        globalThis.AppBar = { setHidden: setBarHidden };
+        // Anything that needs the bar brings it back: a shortcut that opens a menu, or Tab.
+        for (const type of ['click', 'focusin']) bar.addEventListener(type, event => {
+            if (!event.target.closest('#app-bar-handle')) { revealBar(); peeking = false; }
+        }, true);
+        barHandle.addEventListener('click', event => { if (!event.detail) setBarHidden(!barHidden); });
+        barHandle.addEventListener('pointerdown', event => {
+            if (event.button) return;
+            barHandle.setPointerCapture(event.pointerId);
+            const height = bar.offsetHeight;
+            barDrag = { y: event.clientY, start: barHidden ? -height : 0, at: barHidden ? -height : 0, height, moved: 0 };
+            shell.classList.add('is-bar-dragging');
+        });
+        barHandle.addEventListener('pointermove', event => {
+            if (!barDrag) return;
+            const travel = event.clientY - barDrag.y;
+            barDrag.moved = Math.max(barDrag.moved, Math.abs(travel));
+            barDrag.at = Math.min(0, Math.max(-barDrag.height, barDrag.start + travel));
+            bar.style.transform = `translateY(${barDrag.at}px)`;
+        });
+        const endBarDrag = () => {
+            if (!barDrag) return;
+            const { moved, at, height } = barDrag;
+            barDrag = null;
+            shell.classList.remove('is-bar-dragging');
+            bar.style.transform = '';
+            // A press is a toggle. A drag only has to go about a third of the way.
+            setBarHidden(moved < 6 ? !barHidden : at < (barHidden ? -0.65 : -0.35) * height);
+        };
+        barHandle.addEventListener('pointerup', endBarDrag);
+        barHandle.addEventListener('pointercancel', endBarDrag);
+        // Zoom input hides the bar, unless it is in use. A stray scroll tick does not count.
+        const barInUse = () => !drawer.hidden || bar.querySelector('[aria-expanded="true"]')
+            || (bar.contains(document.activeElement) && document.activeElement.matches('input, textarea'));
+        // Scroll momentum keeps arriving after a gesture ends. Once the bar is brought back, wheel
+        // input only hides it again after a pause, that is, when a new zoom gesture starts.
+        const zooming = amount => {
+            zoomTravel += amount;
+            clearTimeout(zoomIdle);
+            zoomIdle = setTimeout(() => { zoomTravel = 0; }, 300);
+            if (zoomTravel >= 40 && barAuto && !barHidden && !barInUse()) setBarHidden(true);
+        };
+        const onZoomSurface = target => target.closest?.('.experience--spatial .experience-stage-frame, .plot-container');
+        // On the chart a plain wheel scrolls; only Ctrl or Command with it zooms.
+        main.addEventListener('wheel', event => {
+            const surface = onZoomSurface(event.target);
+            // Momentum only decays; a new gesture builds up. So the guard lifts after a pause once
+            // the deltas grow again, or after a long silence. A pause alone is not enough: a page
+            // busy loading a model can stall momentum events for a few hundred milliseconds.
+            const now = event.timeStamp, delta = Math.abs(event.deltaY) + Math.abs(event.deltaX);
+            if (now - lastWheel > 700) momentumGuard = false;
+            else if (now - lastWheel > 220) wheelPaused = true;
+            if (wheelPaused && delta > lastDelta * 1.25 + 2) momentumGuard = false;
+            if (!momentumGuard) wheelPaused = false;
+            lastWheel = now; lastDelta = delta;
+            if (momentumGuard) return;
+            if (surface && (!surface.matches('.plot-container') || event.ctrlKey || event.metaKey)) zooming(Math.abs(event.deltaY));
+        }, { capture: true, passive: true });
+        // A hidden bar peeks back while the mouse rests over its area, and slides away again when
+        // the mouse leaves, unless it was brought back for good or is in use.
+        document.addEventListener('pointermove', event => {
+            if (event.pointerType !== 'mouse' || barDrag) return;
+            const overBar = event.clientY <= bar.offsetHeight;
+            if (barHidden && overBar && !peekTimer) {
+                peekTimer = setTimeout(() => { peekTimer = 0; setBarHidden(false); peeking = true; }, 140);
+            } else if (!overBar) {
+                clearTimeout(peekTimer); peekTimer = 0;
+                if (peeking && !barHidden && event.clientY > bar.offsetHeight + 24 && !barInUse()) {
+                    peeking = false;
+                    setBarHidden(true);
+                }
+            }
+        }, { passive: true });
+        main.addEventListener('touchmove', event => { if (event.touches.length === 2 && onZoomSurface(event.target)) zooming(40); }, { capture: true, passive: true });
+        main.addEventListener('click', event => { if (event.target.closest?.('.experience-zoom-button')) zooming(40); }, true);
+        main.addEventListener('input', event => { if (event.target.closest?.('.experience-camera-slider')) zooming(40); }, true);
+        const markBarChoice = () => barChoice?.querySelectorAll('button').forEach(option =>
+            option.setAttribute('aria-checked', String((option.dataset.value === 'auto') === barAuto)));
+        barChoice?.addEventListener('click', event => {
+            const option = event.target.closest('button');
+            if (!option) return;
+            barAuto = option.dataset.value === 'auto';
+            markBarChoice();
+            try { localStorage.setItem('scale-bar-auto', String(barAuto)); } catch {}
+        });
+        markBarChoice();
+
         // --- Resizable panels -------------------------------------------------------------
         // Drag a panel's edge to set its width; double-click restores the default. The width is a
         // CSS variable on the root, kept per browser. Left panels start at the window's left edge
@@ -862,11 +995,12 @@
             },
             p: () => experiences()?.active ? experiences().togglePanel() : chartPanelToggle?.(),
             f: () => experiences()?.toggleFullscreen(),
+            b: () => setBarHidden(!barHidden),
             c: () => { const view = experiences(); if (view?.active && !view.noFocus) view.focus(view.index); },
-            '+': () => experiences()?.renderer?.zoomBy?.(-0.25),
-            '=': () => experiences()?.renderer?.zoomBy?.(-0.25),
-            '-': () => experiences()?.renderer?.zoomBy?.(0.25),
-            _: () => experiences()?.renderer?.zoomBy?.(0.25)
+            '+': () => { zooming(40); experiences()?.renderer?.zoomBy?.(-0.25); },
+            '=': () => { zooming(40); experiences()?.renderer?.zoomBy?.(-0.25); },
+            '-': () => { zooming(40); experiences()?.renderer?.zoomBy?.(0.25); },
+            _: () => { zooming(40); experiences()?.renderer?.zoomBy?.(0.25); }
         };
         document.addEventListener('keydown', event => {
             if (event.key === 'Escape') {

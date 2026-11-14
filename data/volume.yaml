@@ -156,11 +156,11 @@ items:
     measurement: volume
 - id: obs:volume:entity-water-molecule-volume
   name: Water molecule volume
-  value: 3.0e-29
-  description: Approximate molecular volume of a water molecule.
+  value: 2.996885109909044e-29
+  description: Bulk liquid-water volume per molecule at 20 °C, including intermolecular space.
   description_format: markdown
-  summary_short: Approximate molecular volume of a water molecule.
-  description_medium: Approximate molecular volume of a water molecule.
+  summary_short: Bulk liquid-water volume per molecule at 20 °C, including intermolecular space.
+  description_medium: Bulk liquid-water volume per molecule at 20 °C, including intermolecular space.
   description_long: null
   hook: null
   caveats: null
@@ -172,17 +172,20 @@ items:
     canonical_name: Water molecule volume
     ingest_source: dataset/raw/curated/volume.json
     source_trace:
+      derivation_note: molar_mass_kg_mol/(density_kg_m3*avogadro_constant_mol_inverse)
       method: derived
-      original_value_text: 3e-29
-      source_url: https://en.wikipedia.org/wiki/Water
-  source: https://en.wikipedia.org/wiki/Water
+      original_value_text: '2.996885109909044e-29'
+      source_locator: NISTIR 7383 (2019), GLP 10, Table 2, printed page 6 (PDF page 15)
+      source_url: https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.7383-2019.pdf
+      source_value_text: 'Air-free water density at 20 °C: 0.99820675 g/cm^3'
+  source: https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.7383-2019.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-water
-    url: https://en.wikipedia.org/wiki/Water
-    title: Water
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-nvlpubs-nist-gov-nistpubs-ir-2019-nist-ir-7383-2019-pdf
+    url: https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.7383-2019.pdf
+    title: NIST.IR.7383-2019.pdf
+    publisher: nvlpubs.nist.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -199,14 +202,24 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: molecular volume
+    avogadro_constant_mol_inverse: '6.02214076e+23'
+    avogadro_source_url: https://www.bipm.org/en/si-base-units/mole
+    boundary: Average share of the volume of air-free bulk liquid water, including intermolecular space; not a van der Waals volume or a sphere at the Length water-molecule diameter. No unique molecular surface or dimensions are implied.
+    density_kg_m3: '998.20675'
+    density_source_url: https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.7383-2019.pdf
+    derivation: molar_mass_kg_mol/(density_kg_m3*avogadro_constant_mol_inverse)
+    measurement: bulk liquid volume per molecule
+    molar_mass_basis: NIST Chemistry WebBook molecular weight 18.0153, used as 18.0153 g/mol; conventional natural-isotope composition, not isotopically pure H2(16)O.
+    molar_mass_kg_mol: '0.0180153'
+    molar_mass_source_url: https://webbook.nist.gov/cgi/formula?ID=C7732185&Mask=4&Units=SI
+    temperature_c: '20'
 - id: obs:volume:entity-sars-cov-2
   name: SARS-CoV-2 virion volume
-  value: 4.2e-22
-  description: Approximate volume of a spherical coronavirus particle.
+  value: 3.945688529263856e-22
+  description: Volume of a sphere with the 91 nm mean envelope diameter used for Virus in Length, excluding spikes.
   description_format: markdown
-  summary_short: Approximate volume of a spherical coronavirus particle.
-  description_medium: Approximate volume of a spherical coronavirus particle.
+  summary_short: Volume of a sphere with the 91 nm mean envelope diameter used for Virus in Length, excluding spikes.
+  description_medium: Volume of a sphere with the 91 nm mean envelope diameter used for Virus in Length, excluding spikes.
   description_long: null
   hook: null
   caveats: null
@@ -218,18 +231,18 @@ items:
     canonical_name: SARS-CoV-2 virion volume
     ingest_source: dataset/raw/curated/volume.json
     source_trace:
-      derivation_note: (4/3)*pi*r^3
+      derivation_note: pi*(diameter_nm*1e-9)^3/6
       method: derived
-      original_value_text: '4.2e-22'
-      source_url: https://en.wikipedia.org/wiki/SARS-CoV-2
-  source: https://en.wikipedia.org/wiki/SARS-CoV-2
+      original_value_text: '3.945688529263856e-22'
+      source_url: https://pubmed.ncbi.nlm.nih.gov/32805734/
+  source: https://pubmed.ncbi.nlm.nih.gov/32805734/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-sars-cov-2
-    url: https://en.wikipedia.org/wiki/SARS-CoV-2
-    title: SARS-CoV-2
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-32805734
+    url: https://pubmed.ncbi.nlm.nih.gov/32805734/
+    title: '32805734'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -246,15 +259,18 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    derivation: (4/3)*pi*r^3
-    measurement: volume
+    boundary: lipid envelope, excluding spikes; sphere evaluated at the mean diameter, not the population mean of areas or volumes
+    derivation: pi*(diameter_nm*1e-9)^3/6
+    diameter_nm: '91'
+    measurement: spherical envelope volume
+    specimen: Ke et al. 2020, unconcentrated VeroE6 virions, Extended Data Fig. 1a; same sample mean as Length Virus
 - id: obs:volume:entity-influenza-virus
   name: Influenza virion volume
-  value: 9.0e-22
-  description: Approximate volume of a spherical influenza virion.
+  value: 9.047786842338602e-22
+  description: Spherical outer-envelope volume at the 120 nm mean outer diameter of X-31 influenza A virions.
   description_format: markdown
-  summary_short: Approximate volume of a spherical influenza virion.
-  description_medium: Approximate volume of a spherical influenza virion.
+  summary_short: Spherical outer-envelope volume at the 120 nm mean outer diameter of X-31 influenza A virions.
+  description_medium: Spherical outer-envelope volume at the 120 nm mean outer diameter of X-31 influenza A virions.
   description_long: null
   hook: null
   caveats: null
@@ -266,18 +282,20 @@ items:
     canonical_name: Influenza virion volume
     ingest_source: dataset/raw/curated/volume.json
     source_trace:
-      derivation_note: (4/3)*pi*r^3
+      derivation_note: (4/3)*pi*(radius_nm*1e-9)^3
       method: derived
-      original_value_text: 9e-22
-      source_url: https://en.wikipedia.org/wiki/Influenza
-  source: https://en.wikipedia.org/wiki/Influenza
+      original_value_text: '9.047786842338602e-22'
+      source_locator: Harris et al. (2006), Results, Virion Morphology; Materials and Methods, Virus
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1748186/
+      source_value_text: Spherical virion outer diameters 84–170 nm, mean 120 nm (78 spherical particles among 110 virions)
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC1748186/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-influenza
-    url: https://en.wikipedia.org/wiki/Influenza
-    title: Influenza
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc1748186
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1748186/
+    title: PMC1748186
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -294,15 +312,21 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    derivation: (4/3)*pi*r^3
-    measurement: volume
+    boundary: Smooth sphere at the reported mean outer diameter, including the glycoprotein spikes. Not the lipid membrane alone, summed protein surface, or solid protein volume.
+    derivation: (4/3)*pi*(radius_nm*1e-9)^3
+    diameter_nm: '120'
+    dimensions_source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1748186/
+    interpretation: Area/volume at the sample mean diameter, not the sample mean area/volume; real particles vary in size and shape, including elongated forms.
+    measurement: spherical outer-envelope volume
+    radius_nm: '60'
+    specimen: Egg-grown X-31 influenza A [A/Aichi/68 (H3N2)]; spherical subset in Harris et al. (2006) cryoelectron tomography.
 - id: obs:volume:entity-e-coli
   name: Escherichia coli cell volume
-  value: 1.0e-18
-  description: Characteristic volume of one E. coli cell.
+  value: 3.89976368065613e-18
+  description: Spherocylinder volume for strain BW25113 of Escherichia coli growing aerobically in M9 glucose at 37 °C.
   description_format: markdown
-  summary_short: Characteristic volume of one E.
-  description_medium: Characteristic volume of one E. coli cell.
+  summary_short: Spherocylinder volume for strain BW25113 of Escherichia coli growing aerobically in M9 glucose at 37 °C.
+  description_medium: Spherocylinder volume for strain BW25113 of Escherichia coli growing aerobically in M9 glucose at 37 °C.
   description_long: null
   hook: null
   caveats: null
@@ -314,17 +338,20 @@ items:
     canonical_name: Escherichia coli cell volume
     ingest_source: dataset/raw/curated/volume.json
     source_trace:
+      derivation_note: pi*(width_um*1e-6)^2*((total_length_um-width_um)*1e-6)/4 + pi*(width_um*1e-6)^3/6
       method: derived
-      original_value_text: 1e-18
-      source_url: https://en.wikipedia.org/wiki/Escherichia_coli
-  source: https://en.wikipedia.org/wiki/Escherichia_coli
+      original_value_text: '3.89976368065613e-18'
+      source_locator: Volkmer and Heinemann (2011), Table 1 glucose row; Materials and Methods, strains/media, cultivation and image analysis
+      source_url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0023126
+      source_value_text: 'Table 1, glucose: cell length 3.0 ± 0.7 µm; cell width 1.4 ± 0.2 µm (means ± SD)'
+  source: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0023126
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-escherichia-coli
-    url: https://en.wikipedia.org/wiki/Escherichia_coli
-    title: Escherichia coli
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-journals-plos-org-plosone-article-id-10-1371-journal-pone-0023126
+    url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0023126
+    title: article
+    publisher: journals.plos.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -341,7 +368,20 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: single cell volume
+    cap_radius_um: '0.7'
+    cylinder_length_um: '1.6'
+    derivation: pi*(width_um*1e-6)^2*((total_length_um-width_um)*1e-6)/4 + pi*(width_um*1e-6)^3/6
+    dimensions_source_url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0023126
+    geometry: Cylinder with two hemispherical caps; total_length_um includes both caps. Width is the diameter.
+    growth_condition: Aerobic steady-state exponential growth in M9 minimal medium with glucose; batch shake-flask culture at 37 °C.
+    interpretation: Derived here at the condition-specific mean length and width, not the mean of individual cell volumes. The paper instead used a pooled width of 1.26 µm across conditions for its tabulated volumes; its glucose volume is therefore not this calculation. Dimensions are fluorescence-microscopy estimates, not universal species dimensions.
+    length_sd_um: '0.7'
+    measurement: spherocylinder volume at mean cell dimensions
+    strain: Escherichia coli K-12 BW25113 expressing GFP from a pykF-promoter reporter plasmid
+    temperature_c: '37'
+    total_length_um: '3.0'
+    width_sd_um: '0.2'
+    width_um: '1.4'
 - id: obs:volume:entity-red-blood-cell-volume
   name: Red blood cell volume
   value: 9.0e-17
@@ -390,11 +430,11 @@ items:
     measurement: cell volume
 - id: obs:volume:entity-human-cell
   name: Human cell volume
-  value: 4.0e-15
-  description: Representative volume of a typical human cell.
+  value: 3.7e-15
+  description: Mean volume of cultured human HeLa cells grown with pooled human serum.
   description_format: markdown
-  summary_short: Representative volume of a typical human cell.
-  description_medium: Representative volume of a typical human cell.
+  summary_short: Mean volume of cultured human HeLa cells grown with pooled human serum.
+  description_medium: Mean volume of cultured human HeLa cells grown with pooled human serum.
   description_long: null
   hook: null
   caveats: null
@@ -406,17 +446,21 @@ items:
     canonical_name: Human cell volume
     ingest_source: dataset/raw/curated/volume.json
     source_trace:
+      conversion_note: 3700 µm^3 multiplied by 1e-18 m^3/µm^3.
+      derivation_note: reported_mean_volume_um3*1e-18
       method: derived
-      original_value_text: 4e-15
-      source_url: https://en.wikipedia.org/wiki/Cell_(biology)
-  source: https://en.wikipedia.org/wiki/Cell_(biology)
+      original_value_text: '3.7e-15'
+      source_locator: Puck, Marcus and Cieciura (1956), Table I, column A, printed page 280 (PDF page 8); measurement method on page 279
+      source_url: https://bionumbers.hms.harvard.edu/files/273.full.pdf
+      source_value_text: Cell volume (3.7 ± 1.5) × 10^3 µm^3, mean ± standard deviation
+  source: https://bionumbers.hms.harvard.edu/files/273.full.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-cell-biology
-    url: https://en.wikipedia.org/wiki/Cell_(biology)
-    title: Cell (biology)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-bionumbers-hms-harvard-edu-files-273-full-pdf
+    url: https://bionumbers.hms.harvard.edu/files/273.full.pdf
+    title: 273.full.pdf
+    publisher: bionumbers.hms.harvard.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -433,14 +477,26 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: single cell volume
+    boundary: Whole-cell mean, including nucleus. Equivalent sphere diameter is derived here from the mean volume solely for representation; it is not a measured mean diameter or the shape of the attached cells.
+    cell_type: HeLa, cultured human cervical-carcinoma cell line
+    derivation: reported_mean_volume_um3*1e-18
+    equivalent_sphere_diameter_um: '19.18967858267899'
+    growth_condition: Pooled-human-serum-containing complete growth medium; incubation at 37 °C in 5% CO2 in air. Table I column A.
+    measurement: mean whole-cell volume
+    method: Microscopic diameters of living cells rounded into spheres after mild trypsinization; the paper reports the resulting mean volume directly.
+    publication_doi: https://doi.org/10.1084/jem.103.2.273
+    reported_mean_volume_um3: '3700'
+    reported_volume_sd_um3: '1500'
+    sample_size: At least 20 living cells per measurement set (Table I caption).
+    temperature_c: '37'
+    volume_source_url: https://bionumbers.hms.harvard.edu/files/273.full.pdf
 - id: obs:volume:scenario-grain-of-salt-volume
   name: Grain of salt volume
-  value: 5.2e-13
-  description: Volume of a representative coarse salt grain treated as a sphere.
+  value: 6.544984694978736e-11
+  description: Volume of a representative 0.5 mm canning-salt grain approximated as a sphere.
   description_format: markdown
-  summary_short: Volume of a representative coarse salt grain treated as a sphere.
-  description_medium: Volume of a representative coarse salt grain treated as a sphere.
+  summary_short: Volume of a representative 0.5 mm canning-salt grain approximated as a sphere.
+  description_medium: Volume of a representative 0.5 mm canning-salt grain approximated as a sphere.
   description_long: null
   hook: null
   caveats: null
@@ -452,18 +508,18 @@ items:
     canonical_name: Grain of salt volume
     ingest_source: dataset/raw/curated/volume.json
     source_trace:
-      derivation_note: (4/3)*pi*r^3
+      derivation_note: (4/3)*pi*(diameter_mm*1e-3/2)^3
       method: derived
-      original_value_text: '5.2e-13'
-      source_url: https://en.wikipedia.org/wiki/Salt
-  source: https://en.wikipedia.org/wiki/Salt
+      original_value_text: '6.544984694978736e-11'
+      source_url: https://ucanr.edu/program/uc-master-food-preserver-program/article/salt-only-rock-we-eat-may-2025
+  source: https://ucanr.edu/program/uc-master-food-preserver-program/article/salt-only-rock-we-eat-may-2025
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-salt
-    url: https://en.wikipedia.org/wiki/Salt
-    title: Salt
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-ucanr-edu-program-uc-master-food-preserver-program-article-salt-only-rock-we-eat-may-2025
+    url: https://ucanr.edu/program/uc-master-food-preserver-program/article/salt-only-rock-we-eat-may-2025
+    title: salt-only-rock-we-eat-may-2025
+    publisher: ucanr.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -480,8 +536,11 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    derivation: (4/3)*pi*r^3
-    measurement: volume
+    derivation: (4/3)*pi*(diameter_mm*1e-3/2)^3
+    diameter_mm: '0.5'
+    measurement: spherical volume estimate
+    shape_assumption: sphere for comparison; the observed grains are rounded cubes, so this is not a measured crystal volume
+    specimen: Morton Canning & Pickling Salt; representative reported particle size
 - id: obs:volume:scenario-grain-of-sand-volume
   name: Grain of sand volume
   value: 5.0e-10
@@ -2307,11 +2366,11 @@ items:
     measurement: volume
 - id: obs:volume:entity-betelgeuse
   name: Betelgeuse volume
-  value: 1.0e+38
-  description: Order-of-magnitude volume of Betelgeuse using a representative stellar radius.
+  value: 6.289768991276316e+35
+  description: Spherical volume implied by the same representative 764-solar-radius estimate used for Betelgeuse Diameter.
   description_format: markdown
-  summary_short: Order-of-magnitude volume of Betelgeuse using a representative stellar radius.
-  description_medium: Order-of-magnitude volume of Betelgeuse using a representative stellar radius.
+  summary_short: Spherical volume implied by the same representative 764-solar-radius estimate used for Betelgeuse Diameter.
+  description_medium: Spherical volume implied by the same representative 764-solar-radius estimate used for Betelgeuse Diameter.
   description_long: null
   hook: null
   caveats: null
@@ -2323,18 +2382,18 @@ items:
     canonical_name: Betelgeuse volume
     ingest_source: dataset/raw/curated/volume.json
     source_trace:
-      derivation_note: (4/3)*pi*r^3
+      derivation_note: (4/3)*pi*radius_m^3
       method: derived
-      original_value_text: 1e+38
-      source_url: https://en.wikipedia.org/wiki/Betelgeuse
-  source: https://en.wikipedia.org/wiki/Betelgeuse
+      original_value_text: '6.289768991276316e+35'
+      source_url: https://arxiv.org/abs/2006.09837v5
+  source: https://arxiv.org/abs/2006.09837v5
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-betelgeuse
-    url: https://en.wikipedia.org/wiki/Betelgeuse
-    title: Betelgeuse
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-arxiv-org-abs-2006-09837v5
+    url: https://arxiv.org/abs/2006.09837v5
+    title: 2006.09837v5
+    publisher: arxiv.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2351,15 +2410,23 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    derivation: (4/3)*pi*r^3
-    measurement: volume
+    boundary: representative photosphere; model-dependent, variable star
+    derivation: (4/3)*pi*radius_m^3
+    measurement: spherical photospheric volume estimate
+    radius_m: '531514800000'
+    radius_solar: '764'
+    radius_uncertainty_note: reported 3-sigma model-derived limits from Joyce et al. 2020
+    radius_uncertainty_solar_minus: '62'
+    radius_uncertainty_solar_plus: '116'
+    solar_radius_m: '695700000'
+    solar_radius_source_url: https://www.iau.org/common/Uploaded%20files/IAUGA2015-Resolution-B3-recommended-nominal-conversion.pdf
 - id: obs:volume:scenario-oort-cloud
   name: Oort Cloud volume
-  value: 1.75e+48
-  description: Volume implied by a spherical Oort Cloud with a 50,000 AU radius.
+  value: 1.4023772100196599e+49
+  description: Volume enclosed by a hypothetical 100,000-au outer radius, matching the 200,000-au diameter in Length; this includes the inner cavity and is not the volume of the icy bodies.
   description_format: markdown
-  summary_short: Volume implied by a spherical Oort Cloud with a 50,000 AU radius.
-  description_medium: Volume implied by a spherical Oort Cloud with a 50,000 AU radius.
+  summary_short: Volume enclosed by a hypothetical 100,000-au outer radius, matching the 200,000-au diameter in Length; this includes the inner cavity and is not the volume of the icy bodies.
+  description_medium: Volume enclosed by a hypothetical 100,000-au outer radius, matching the 200,000-au diameter in Length; this includes the inner cavity and is not the volume of the icy bodies.
   description_long: null
   hook: null
   caveats: null
@@ -2371,18 +2438,18 @@ items:
     canonical_name: Oort Cloud volume
     ingest_source: dataset/raw/curated/volume.json
     source_trace:
-      derivation_note: (4/3)*pi*r^3
+      derivation_note: (4/3)*pi*radius_m^3
       method: derived
-      original_value_text: '1.75e+48'
-      source_url: https://en.wikipedia.org/wiki/Oort_cloud
-  source: https://en.wikipedia.org/wiki/Oort_cloud
+      original_value_text: '1.4023772100196599e+49'
+      source_url: https://science.nasa.gov/solar-system/oort-cloud/facts/
+  source: https://science.nasa.gov/solar-system/oort-cloud/facts/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-oort-cloud
-    url: https://en.wikipedia.org/wiki/Oort_cloud
-    title: Oort cloud
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-science-nasa-gov-solar-system-oort-cloud-facts
+    url: https://science.nasa.gov/solar-system/oort-cloud/facts/
+    title: facts
+    publisher: NASA
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2399,15 +2466,20 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    derivation: (4/3)*pi*r^3
-    measurement: spherical volume
+    au_m: '149597870700'
+    boundary: hypothesized; upper end of the NASA outer-edge range, matching Length
+    derivation: (4/3)*pi*radius_m^3
+    measurement: outer spherical envelope, including the inner cavity
+    outer_radius_au: '100000'
+    radius_m: '14959787070000000'
+    unit_source_url: https://ssd.jpl.nasa.gov/astro_par.html
 - id: obs:volume:entity-orion-nebula
   name: Orion Nebula volume
-  value: 5.6e+51
-  description: Order-of-magnitude volume of the Orion Nebula.
+  value: 6.129236193960194e+51
+  description: Spherical envelope volume using the same representative 24-light-year span as Orion Nebula in Length; the real nebula is irregular.
   description_format: markdown
-  summary_short: Order-of-magnitude volume of the Orion Nebula.
-  description_medium: Order-of-magnitude volume of the Orion Nebula.
+  summary_short: Spherical envelope volume using the same representative 24-light-year span as Orion Nebula in Length; the real nebula is irregular.
+  description_medium: Spherical envelope volume using the same representative 24-light-year span as Orion Nebula in Length; the real nebula is irregular.
   description_long: null
   hook: null
   caveats: null
@@ -2419,17 +2491,18 @@ items:
     canonical_name: Orion Nebula volume
     ingest_source: dataset/raw/curated/volume.json
     source_trace:
+      derivation_note: pi*(diameter_light_years*light_year_m)^3/6
       method: derived
-      original_value_text: '5.6e+51'
-      source_url: https://en.wikipedia.org/wiki/Orion_Nebula
-  source: https://en.wikipedia.org/wiki/Orion_Nebula
+      original_value_text: '6.129236193960194e+51'
+      source_url: https://science.nasa.gov/solar-system/skywatching/night-sky-network/a-flame-in-the-sky-the-orion-nebula/
+  source: https://science.nasa.gov/solar-system/skywatching/night-sky-network/a-flame-in-the-sky-the-orion-nebula/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-orion-nebula
-    url: https://en.wikipedia.org/wiki/Orion_Nebula
-    title: Orion Nebula
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-science-nasa-gov-solar-system-skywatching-night-sky-network-a-flame-in-the-sky-the-orion-nebula
+    url: https://science.nasa.gov/solar-system/skywatching/night-sky-network/a-flame-in-the-sky-the-orion-nebula/
+    title: a-flame-in-the-sky-the-orion-nebula
+    publisher: NASA
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2446,14 +2519,19 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: nebular volume
+    boundary: geometric comparison using the same span as Length; no claim of measured depth or a spherical gas boundary
+    derivation: pi*(diameter_light_years*light_year_m)^3/6
+    diameter_light_years: '24'
+    light_year_m: '9460730472580800'
+    measurement: spherical envelope estimate
+    unit_source_url: https://ssd.jpl.nasa.gov/astro_par.html
 - id: obs:volume:entity-milky-way
   name: Milky Way disk volume
-  value: 7.9e+60
-  description: Disk volume implied by representative Milky Way radius and thickness.
+  value: 6.65064691184917e+60
+  description: Cylindrical disk volume implied by the same 100,000-light-year diameter used in Length and a representative 1,000-light-year thickness.
   description_format: markdown
-  summary_short: Disk volume implied by representative Milky Way radius and thickness.
-  description_medium: Disk volume implied by representative Milky Way radius and thickness.
+  summary_short: Cylindrical disk volume implied by the same 100,000-light-year diameter used in Length and a representative 1,000-light-year thickness.
+  description_medium: Cylindrical disk volume implied by the same 100,000-light-year diameter used in Length and a representative 1,000-light-year thickness.
   description_long: null
   hook: null
   caveats: null
@@ -2465,17 +2543,18 @@ items:
     canonical_name: Milky Way disk volume
     ingest_source: dataset/raw/curated/volume.json
     source_trace:
+      derivation_note: pi*(diameter_light_years*light_year_m/2)^2*(thickness_light_years*light_year_m)
       method: derived
-      original_value_text: '7.9e+60'
-      source_url: https://en.wikipedia.org/wiki/Milky_Way
-  source: https://en.wikipedia.org/wiki/Milky_Way
+      original_value_text: '6.65064691184917e+60'
+      source_url: https://imagine.gsfc.nasa.gov/ask_astro/galaxies.html
+  source: https://imagine.gsfc.nasa.gov/ask_astro/galaxies.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-milky-way
-    url: https://en.wikipedia.org/wiki/Milky_Way
-    title: Milky Way
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-imagine-gsfc-nasa-gov-ask-astro-galaxies-html
+    url: https://imagine.gsfc.nasa.gov/ask_astro/galaxies.html
+    title: galaxies.html
+    publisher: NASA
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2492,14 +2571,20 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: disk volume
+    boundary: representative disk convention matching Galaxy Diameter in Length; excludes halo and bulge beyond the cylinder
+    derivation: pi*(diameter_light_years*light_year_m/2)^2*(thickness_light_years*light_year_m)
+    diameter_light_years: '100000'
+    light_year_m: '9460730472580800'
+    measurement: cylindrical stellar disk volume
+    thickness_light_years: '1000'
+    unit_source_url: https://ssd.jpl.nasa.gov/astro_par.html
 - id: obs:volume:entity-local-group
   name: Local Group volume
-  value: 4.1e+68
-  description: Characteristic spherical volume of the Local Group.
+  value: 4.433764607899446e+68
+  description: Volume of a sphere with the same representative 10-million-light-year diameter used for the Local Group in Length.
   description_format: markdown
-  summary_short: Characteristic spherical volume of the Local Group.
-  description_medium: Characteristic spherical volume of the Local Group.
+  summary_short: Volume of a sphere with the same representative 10-million-light-year diameter used for the Local Group in Length.
+  description_medium: Volume of a sphere with the same representative 10-million-light-year diameter used for the Local Group in Length.
   description_long: null
   hook: null
   caveats: null
@@ -2511,18 +2596,18 @@ items:
     canonical_name: Local Group volume
     ingest_source: dataset/raw/curated/volume.json
     source_trace:
-      derivation_note: (4/3)*pi*r^3
+      derivation_note: pi*(diameter_light_years*light_year_m)^3/6
       method: derived
-      original_value_text: '4.1e+68'
-      source_url: https://en.wikipedia.org/wiki/Local_Group
-  source: https://en.wikipedia.org/wiki/Local_Group
+      original_value_text: '4.433764607899446e+68'
+      source_url: https://imagine.gsfc.nasa.gov/features/cosmic/local_group_info.html
+  source: https://imagine.gsfc.nasa.gov/features/cosmic/local_group_info.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-local-group
-    url: https://en.wikipedia.org/wiki/Local_Group
-    title: Local Group
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-imagine-gsfc-nasa-gov-features-cosmic-local-group-info-html
+    url: https://imagine.gsfc.nasa.gov/features/cosmic/local_group_info.html
+    title: local group info.html
+    publisher: NASA
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2539,15 +2624,19 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    derivation: (4/3)*pi*r^3
-    measurement: spherical volume
+    boundary: geometric comparison using the same representative diameter as Length; not a measured spherical boundary
+    derivation: pi*(diameter_light_years*light_year_m)^3/6
+    diameter_light_years: '10000000'
+    light_year_m: '9460730472580800'
+    measurement: spherical-envelope volume
+    unit_source_url: https://ssd.jpl.nasa.gov/astro_par.html
 - id: obs:volume:entity-virgo-supercluster
   name: Virgo Supercluster volume
-  value: 4.2e+72
-  description: Characteristic spherical volume of the Virgo Supercluster.
+  value: 4.432737680827075e+71
+  description: Volume of a spherical envelope with the same roughly 100-million-light-year diameter used in Length, not a measured boundary of the flattened supercluster.
   description_format: markdown
-  summary_short: Characteristic spherical volume of the Virgo Supercluster.
-  description_medium: Characteristic spherical volume of the Virgo Supercluster.
+  summary_short: Volume of a spherical envelope with the same roughly 100-million-light-year diameter used in Length, not a measured boundary of the flattened supercluster.
+  description_medium: Volume of a spherical envelope with the same roughly 100-million-light-year diameter used in Length, not a measured boundary of the flattened supercluster.
   description_long: null
   hook: null
   caveats: null
@@ -2559,18 +2648,18 @@ items:
     canonical_name: Virgo Supercluster volume
     ingest_source: dataset/raw/curated/volume.json
     source_trace:
-      derivation_note: (4/3)*pi*r^3
+      derivation_note: pi*diameter_m^3/6
       method: derived
-      original_value_text: '4.2e+72'
-      source_url: https://en.wikipedia.org/wiki/Virgo_Supercluster
-  source: https://en.wikipedia.org/wiki/Virgo_Supercluster
+      original_value_text: '4.432737680827075e+71'
+      source_url: https://imagine.gsfc.nasa.gov/features/cosmic/local_supercluster_info.html
+  source: https://imagine.gsfc.nasa.gov/features/cosmic/local_supercluster_info.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-virgo-supercluster
-    url: https://en.wikipedia.org/wiki/Virgo_Supercluster
-    title: Virgo Supercluster
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-imagine-gsfc-nasa-gov-features-cosmic-local-supercluster-info-html
+    url: https://imagine.gsfc.nasa.gov/features/cosmic/local_supercluster_info.html
+    title: local supercluster info.html
+    publisher: NASA
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2587,8 +2676,11 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    derivation: (4/3)*pi*r^3
-    measurement: spherical volume
+    boundary: geometric comparison only; the historical Local Supercluster is irregular and flattened
+    derivation: pi*diameter_m^3/6
+    diameter_basis: roughly 100 million light-years, rounded as in Length
+    diameter_m: '9.46e+23'
+    measurement: spherical-envelope volume
 - id: obs:volume:entity-universe
   name: Observable universe volume
   value: 3.57e+80

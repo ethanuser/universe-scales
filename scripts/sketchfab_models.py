@@ -138,8 +138,8 @@ def review(model_id, queries, uids, limit, max_archive, output):
         raise ValueError("No downloadable CC BY/CC0 models under the archive limit")
     cards = "\n".join(
         '<button class="card" type="button" data-uid="{uid}"><img src="{image}" alt="" loading="lazy">'
-        '<strong>{name}</strong><span>by {author} · {license}</span>'
-        '<small>{mb} archive · {faces:,} faces</small></button>'.format(
+        '<strong>{name}</strong><span>by {author}, {license}</span>'
+        '<small>{mb} archive, {faces:,} faces</small></button>'.format(
             uid=html.escape(item["uid"]), image=html.escape(item["image"], quote=True),
             name=html.escape(item["name"]), author=html.escape(item["author"]),
             license=html.escape(item["license"]),
@@ -151,7 +151,7 @@ def review(model_id, queries, uids, limit, max_archive, output):
                        f"{shlex.quote(model_id)} --uid ")
     document = f'''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Model review · {html.escape(selection["name"])}</title>
+<title>Model review, {html.escape(selection["name"])}</title>
 <style>
 :root{{font-family:Georgia,serif;color:#162536;background:#eaf0f4}}
 *{{box-sizing:border-box}}body{{margin:0}}header{{padding:24px 32px;background:#122332;color:#f8f7ef}}
@@ -170,7 +170,7 @@ a{{color:#006e96}}.hint{{font:14px/1.5 sans-serif;color:#526775}}
 .copy:hover,.copy:focus-visible{{background:#09516d}}
 @media(max-width:850px){{main{{display:block}}.detail{{position:static;margin-top:20px}}}}
 </style>
-<header><h1>{html.escape(selection["name"])} · model review</h1><p>Compare before downloading. Thumbnail and live preview are served by Sketchfab.</p></header>
+<header><h1>{html.escape(selection["name"])}, model review</h1><p>Compare before downloading. Thumbnail and live preview are served by Sketchfab.</p></header>
 <main><section class="choices">{cards}</section><section class="detail">
 <iframe id="preview" title="3D model preview" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy"></iframe>
 <h2 id="title"></h2><p id="facts"></p><p><a id="source" target="_blank" rel="noopener noreferrer">Open source and license details</a></p>
@@ -185,7 +185,7 @@ document.querySelector('.choices').addEventListener('click',event=>{{
  const item=models[card.dataset.uid];
  document.querySelector('#preview').src=item.embed;
  document.querySelector('#title').textContent=item.name;
- document.querySelector('#facts').textContent=`${{item.author}} · ${{item.license}} · ${{item.bytes ? (item.bytes/1e6).toFixed(2)+' MB' : 'size unlisted'}} archive · ${{item.faces.toLocaleString()}} faces`;
+ document.querySelector('#facts').textContent=`${{item.author}}, ${{item.license}}, ${{item.bytes ? (item.bytes/1e6).toFixed(2)+' MB' : 'size unlisted'}} archive, ${{item.faces.toLocaleString()}} faces`;
  const source=document.querySelector('#source');source.href=item.url;
  document.querySelector('#command').textContent=approvalPrefix+item.uid;
 }});

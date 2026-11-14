@@ -62,7 +62,8 @@ class BiologicalModels(unittest.TestCase):
     def test_registry_handoff_and_source_license_pins(self):
         registry = json.loads((ROOT/'content/visualizations/models.json').read_text())['models']
         entries = [e for e in registry if e['id'].startswith('bio3d2-')]
-        self.assertEqual(len(entries), 12)
+        # The worker micro-CT honeybee was replaced by ETAIN's winged scan (sketchfab-etain-honeybee).
+        self.assertEqual(len(entries), 11)
         for e in entries:
             self.assertEqual(e, json.loads((ROOT/'handoff/bio3d2'/f"{e['id']}.entry.json").read_text()))
             self.assertEqual(hashlib.sha256((ROOT/e['src']).read_bytes()).hexdigest(), e['sha256'])
@@ -73,10 +74,8 @@ class BiologicalModels(unittest.TestCase):
                 self.assertEqual(pin['uid'], e['sketchfab_uid'])
                 self.assertEqual(pin['license']['slug'], 'by')
                 self.assertTrue(pin['isDownloadable'])
-        # Native mm retained for the measured worker, and native um for the
-        # small CT tardigrade. Never normalize either specimen's box to one.
+        # Native um for the small CT tardigrade. Never normalize the specimen's box to one.
         by_id = {e['id']: e for e in entries}
-        self.assertEqual(by_id['bio3d2-honeybee']['presentation']['reference_size'], 12.5)
         self.assertEqual(by_id['bio3d2-tardigrade']['presentation']['reference_size'], 152)
 
 

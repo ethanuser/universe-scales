@@ -19,7 +19,7 @@
     "canonical_name": "Water molecule volume",
     "category": "molecule",
     "dimension": "volume",
-    "display_eligible": true,
+    "display_eligible": false,
     "qualifiers": {
       "measurement": "single molecule volume"
     },
@@ -37,14 +37,22 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "derivation": "(4/3)*pi*r^3",
-      "measurement": "volume"
+      "boundary": "Smooth sphere at the reported mean outer diameter, including the glycoprotein spikes. Not the lipid membrane alone, summed protein surface, or solid protein volume.",
+      "derivation": "(4/3)*pi*(radius_nm*1e-9)^3",
+      "diameter_nm": 120,
+      "dimensions_source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1748186/",
+      "interpretation": "Area/volume at the sample mean diameter, not the sample mean area/volume; real particles vary in size and shape, including elongated forms.",
+      "measurement": "spherical outer-envelope volume",
+      "radius_nm": 60,
+      "specimen": "Egg-grown X-31 influenza A [A/Aichi/68 (H3N2)]; spherical subset in Harris et al. (2006) cryoelectron tomography."
     },
-    "source_url": "https://en.wikipedia.org/wiki/Influenza",
+    "source_locator": "Harris et al. (2006), Results, Virion Morphology; Materials and Methods, Virus",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1748186/",
+    "source_value_text": "Spherical virion outer diameters 84–170 nm, mean 120 nm (78 spherical particles among 110 virions)",
     "subject_key": "entity:influenza-virus",
     "subject_type": "entity",
-    "summary": "Approximate volume of a spherical influenza virion.",
-    "value_base": 9e-22,
+    "summary": "Spherical outer-envelope volume at the 120 nm mean outer diameter of X-31 influenza A virions.",
+    "value_base": 9.047786842338602e-22,
     "value_type": "derived"
   },
   {
@@ -53,28 +61,58 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "single cell volume"
+      "cap_radius_um": 0.7,
+      "cylinder_length_um": 1.6,
+      "dimensions_source_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0023126",
+      "derivation": "pi*(width_um*1e-6)^2*((total_length_um-width_um)*1e-6)/4 + pi*(width_um*1e-6)^3/6",
+      "geometry": "Cylinder with two hemispherical caps; total_length_um includes both caps. Width is the diameter.",
+      "growth_condition": "Aerobic steady-state exponential growth in M9 minimal medium with glucose; batch shake-flask culture at 37 °C.",
+      "interpretation": "Derived here at the condition-specific mean length and width, not the mean of individual cell volumes. The paper instead used a pooled width of 1.26 µm across conditions for its tabulated volumes; its glucose volume is therefore not this calculation. Dimensions are fluorescence-microscopy estimates, not universal species dimensions.",
+      "length_sd_um": 0.7,
+      "measurement": "spherocylinder volume at mean cell dimensions",
+      "strain": "Escherichia coli K-12 BW25113 expressing GFP from a pykF-promoter reporter plasmid",
+      "temperature_c": 37,
+      "total_length_um": 3.0,
+      "width_sd_um": 0.2,
+      "width_um": 1.4
     },
-    "source_url": "https://en.wikipedia.org/wiki/Escherichia_coli",
+    "source_locator": "Volkmer and Heinemann (2011), Table 1 glucose row; Materials and Methods, strains/media, cultivation and image analysis",
+    "source_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0023126",
+    "source_value_text": "Table 1, glucose: cell length 3.0 ± 0.7 µm; cell width 1.4 ± 0.2 µm (means ± SD)",
     "subject_key": "entity:e-coli",
     "subject_type": "entity",
-    "summary": "Characteristic volume of one E. coli cell.",
-    "value_base": 1e-18,
+    "summary": "Spherocylinder volume for strain BW25113 of Escherichia coli growing aerobically in M9 glucose at 37 °C.",
+    "value_base": 3.89976368065613e-18,
     "value_type": "derived"
   },
   {
     "canonical_name": "Human cell volume",
     "category": "biology",
+    "conversion_note": "3700 µm^3 multiplied by 1e-18 m^3/µm^3.",
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "single cell volume"
+      "boundary": "Whole-cell mean, including nucleus. Equivalent sphere diameter is derived here from the mean volume solely for representation; it is not a measured mean diameter or the shape of the attached cells.",
+      "cell_type": "HeLa, cultured human cervical-carcinoma cell line",
+      "derivation": "reported_mean_volume_um3*1e-18",
+      "equivalent_sphere_diameter_um": 19.18967858267899,
+      "growth_condition": "Pooled-human-serum-containing complete growth medium; incubation at 37 °C in 5% CO2 in air. Table I column A.",
+      "measurement": "mean whole-cell volume",
+      "method": "Microscopic diameters of living cells rounded into spheres after mild trypsinization; the paper reports the resulting mean volume directly.",
+      "publication_doi": "https://doi.org/10.1084/jem.103.2.273",
+      "reported_mean_volume_um3": 3700,
+      "volume_source_url": "https://bionumbers.hms.harvard.edu/files/273.full.pdf",
+      "reported_volume_sd_um3": 1500,
+      "sample_size": "At least 20 living cells per measurement set (Table I caption).",
+      "temperature_c": 37
     },
-    "source_url": "https://en.wikipedia.org/wiki/Cell_(biology)",
+    "source_locator": "Puck, Marcus and Cieciura (1956), Table I, column A, printed page 280 (PDF page 8); measurement method on page 279",
+    "source_url": "https://bionumbers.hms.harvard.edu/files/273.full.pdf",
+    "source_value_text": "Cell volume (3.7 ± 1.5) × 10^3 µm^3, mean ± standard deviation",
     "subject_key": "entity:human-cell",
     "subject_type": "entity",
-    "summary": "Representative volume of a typical human cell.",
-    "value_base": 4e-15,
+    "summary": "Mean volume of cultured human HeLa cells grown with pooled human serum.",
+    "value_base": 3.7e-15,
     "value_type": "derived"
   },
   {
@@ -332,14 +370,22 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "derivation": "(4/3)*pi*r^3",
-      "measurement": "volume"
+      "radius_solar": 764,
+      "solar_radius_m": 695700000,
+      "radius_m": 531514800000,
+      "solar_radius_source_url": "https://www.iau.org/common/Uploaded%20files/IAUGA2015-Resolution-B3-recommended-nominal-conversion.pdf",
+      "boundary": "representative photosphere; model-dependent, variable star",
+      "radius_uncertainty_solar_minus": 62,
+      "radius_uncertainty_solar_plus": 116,
+      "radius_uncertainty_note": "reported 3-sigma model-derived limits from Joyce et al. 2020",
+      "measurement": "spherical photospheric volume estimate",
+      "derivation": "(4/3)*pi*radius_m^3"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Betelgeuse",
+    "source_url": "https://arxiv.org/abs/2006.09837v5",
     "subject_key": "entity:betelgeuse",
     "subject_type": "entity",
-    "summary": "Order-of-magnitude volume of Betelgeuse using a representative stellar radius.",
-    "value_base": 1e+38,
+    "summary": "Spherical volume implied by the same representative 764-solar-radius estimate used for Betelgeuse Diameter.",
+    "value_base": 6.289768991276316e+35,
     "value_type": "derived"
   },
   {
@@ -348,14 +394,19 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "derivation": "(4/3)*pi*r^3",
-      "measurement": "spherical volume"
+      "measurement": "outer spherical envelope, including the inner cavity",
+      "derivation": "(4/3)*pi*radius_m^3",
+      "radius_m": 14959787070000000,
+      "outer_radius_au": 100000,
+      "au_m": 149597870700,
+      "unit_source_url": "https://ssd.jpl.nasa.gov/astro_par.html",
+      "boundary": "hypothesized; upper end of the NASA outer-edge range, matching Length"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Oort_cloud",
+    "source_url": "https://science.nasa.gov/solar-system/oort-cloud/facts/",
     "subject_key": "scenario:oort-cloud",
     "subject_type": "scenario",
-    "summary": "Volume implied by a spherical Oort Cloud with a 50,000 AU radius.",
-    "value_base": 1.75e+48,
+    "summary": "Volume enclosed by a hypothetical 100,000-au outer radius, matching the 200,000-au diameter in Length; this includes the inner cavity and is not the volume of the icy bodies.",
+    "value_base": 1.4023772100196599e+49,
     "value_type": "derived"
   },
   {
@@ -364,13 +415,18 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "nebular volume"
+      "measurement": "spherical envelope estimate",
+      "derivation": "pi*(diameter_light_years*light_year_m)^3/6",
+      "diameter_light_years": 24,
+      "light_year_m": 9460730472580800,
+      "unit_source_url": "https://ssd.jpl.nasa.gov/astro_par.html",
+      "boundary": "geometric comparison using the same span as Length; no claim of measured depth or a spherical gas boundary"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Orion_Nebula",
+    "source_url": "https://science.nasa.gov/solar-system/skywatching/night-sky-network/a-flame-in-the-sky-the-orion-nebula/",
     "subject_key": "entity:orion-nebula",
     "subject_type": "entity",
-    "summary": "Order-of-magnitude volume of the Orion Nebula.",
-    "value_base": 5.6e+51,
+    "summary": "Spherical envelope volume using the same representative 24-light-year span as Orion Nebula in Length; the real nebula is irregular.",
+    "value_base": 6.129236193960194e+51,
     "value_type": "derived"
   },
   {
@@ -379,13 +435,19 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "disk volume"
+      "measurement": "cylindrical stellar disk volume",
+      "derivation": "pi*(diameter_light_years*light_year_m/2)^2*(thickness_light_years*light_year_m)",
+      "diameter_light_years": 100000,
+      "light_year_m": 9460730472580800,
+      "unit_source_url": "https://ssd.jpl.nasa.gov/astro_par.html",
+      "boundary": "representative disk convention matching Galaxy Diameter in Length; excludes halo and bulge beyond the cylinder",
+      "thickness_light_years": 1000
     },
-    "source_url": "https://en.wikipedia.org/wiki/Milky_Way",
+    "source_url": "https://imagine.gsfc.nasa.gov/ask_astro/galaxies.html",
     "subject_key": "entity:milky-way",
     "subject_type": "entity",
-    "summary": "Disk volume implied by representative Milky Way radius and thickness.",
-    "value_base": 7.9e+60,
+    "summary": "Cylindrical disk volume implied by the same 100,000-light-year diameter used in Length and a representative 1,000-light-year thickness.",
+    "value_base": 6.65064691184917e+60,
     "value_type": "derived"
   },
   {
@@ -394,14 +456,18 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "derivation": "(4/3)*pi*r^3",
-      "measurement": "spherical volume"
+      "measurement": "spherical-envelope volume",
+      "derivation": "pi*(diameter_light_years*light_year_m)^3/6",
+      "diameter_light_years": 10000000,
+      "light_year_m": 9460730472580800,
+      "unit_source_url": "https://ssd.jpl.nasa.gov/astro_par.html",
+      "boundary": "geometric comparison using the same representative diameter as Length; not a measured spherical boundary"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Local_Group",
+    "source_url": "https://imagine.gsfc.nasa.gov/features/cosmic/local_group_info.html",
     "subject_key": "entity:local-group",
     "subject_type": "entity",
-    "summary": "Characteristic spherical volume of the Local Group.",
-    "value_base": 4.1e+68,
+    "summary": "Volume of a sphere with the same representative 10-million-light-year diameter used for the Local Group in Length.",
+    "value_base": 4.433764607899446e+68,
     "value_type": "derived"
   },
   {
@@ -410,14 +476,17 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "derivation": "(4/3)*pi*r^3",
-      "measurement": "spherical volume"
+      "measurement": "spherical-envelope volume",
+      "derivation": "pi*diameter_m^3/6",
+      "diameter_m": 9.46e+23,
+      "diameter_basis": "roughly 100 million light-years, rounded as in Length",
+      "boundary": "geometric comparison only; the historical Local Supercluster is irregular and flattened"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Virgo_Supercluster",
+    "source_url": "https://imagine.gsfc.nasa.gov/features/cosmic/local_supercluster_info.html",
     "subject_key": "entity:virgo-supercluster",
     "subject_type": "entity",
-    "summary": "Characteristic spherical volume of the Virgo Supercluster.",
-    "value_base": 4.2e+72,
+    "summary": "Volume of a spherical envelope with the same roughly 100-million-light-year diameter used in Length, not a measured boundary of the flattened supercluster.",
+    "value_base": 4.432737680827075e+71,
     "value_type": "derived"
   },
   {
@@ -459,14 +528,17 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "derivation": "(4/3)*pi*r^3",
-      "measurement": "volume"
+      "measurement": "spherical envelope volume",
+      "derivation": "pi*(diameter_nm*1e-9)^3/6",
+      "diameter_nm": 91,
+      "specimen": "Ke et al. 2020, unconcentrated VeroE6 virions, Extended Data Fig. 1a; same sample mean as Length Virus",
+      "boundary": "lipid envelope, excluding spikes; sphere evaluated at the mean diameter, not the population mean of areas or volumes"
     },
-    "source_url": "https://en.wikipedia.org/wiki/SARS-CoV-2",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/32805734/",
     "subject_key": "entity:sars-cov-2",
     "subject_type": "entity",
-    "summary": "Approximate volume of a spherical coronavirus particle.",
-    "value_base": 4.2e-22,
+    "summary": "Volume of a sphere with the 91 nm mean envelope diameter used for Virus in Length, excluding spikes.",
+    "value_base": 3.945688529263856e-22,
     "value_type": "derived"
   },
   {
@@ -475,14 +547,17 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "derivation": "(4/3)*pi*r^3",
-      "measurement": "volume"
+      "measurement": "spherical volume estimate",
+      "derivation": "(4/3)*pi*(diameter_mm*1e-3/2)^3",
+      "diameter_mm": 0.5,
+      "specimen": "Morton Canning & Pickling Salt; representative reported particle size",
+      "shape_assumption": "sphere for comparison; the observed grains are rounded cubes, so this is not a measured crystal volume"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Salt",
+    "source_url": "https://ucanr.edu/program/uc-master-food-preserver-program/article/salt-only-rock-we-eat-may-2025",
     "subject_key": "scenario:grain-of-salt-volume",
     "subject_type": "scenario",
-    "summary": "Volume of a representative coarse salt grain treated as a sphere.",
-    "value_base": 5.2e-13,
+    "summary": "Volume of a representative 0.5 mm canning-salt grain approximated as a sphere.",
+    "value_base": 6.544984694978736e-11,
     "value_type": "derived"
   },
   {
@@ -656,13 +731,25 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "molecular volume"
+      "avogadro_constant_mol_inverse": 6.02214076e+23,
+      "avogadro_source_url": "https://www.bipm.org/en/si-base-units/mole",
+      "boundary": "Average share of the volume of air-free bulk liquid water, including intermolecular space; not a van der Waals volume or a sphere at the Length water-molecule diameter. No unique molecular surface or dimensions are implied.",
+      "density_kg_m3": 998.20675,
+      "density_source_url": "https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.7383-2019.pdf",
+      "derivation": "molar_mass_kg_mol/(density_kg_m3*avogadro_constant_mol_inverse)",
+      "measurement": "bulk liquid volume per molecule",
+      "molar_mass_basis": "NIST Chemistry WebBook molecular weight 18.0153, used as 18.0153 g/mol; conventional natural-isotope composition, not isotopically pure H2(16)O.",
+      "molar_mass_kg_mol": 0.0180153,
+      "molar_mass_source_url": "https://webbook.nist.gov/cgi/formula?ID=C7732185&Mask=4&Units=SI",
+      "temperature_c": 20
     },
-    "source_url": "https://en.wikipedia.org/wiki/Water",
+    "source_locator": "NISTIR 7383 (2019), GLP 10, Table 2, printed page 6 (PDF page 15)",
+    "source_url": "https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.7383-2019.pdf",
+    "source_value_text": "Air-free water density at 20 °C: 0.99820675 g/cm^3",
     "subject_key": "entity:water-molecule-volume",
     "subject_type": "entity",
-    "summary": "Approximate molecular volume of a water molecule.",
-    "value_base": 3e-29,
+    "summary": "Bulk liquid-water volume per molecule at 20 °C, including intermolecular space.",
+    "value_base": 2.996885109909044e-29,
     "value_type": "derived"
   },
   {

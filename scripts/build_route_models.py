@@ -43,7 +43,53 @@ CONFIG = {
              "basis": "https://whc.unesco.org/document/157507/",
              "ruler": "21,200 km total",
              "color": (0.96, 0.32, 0.1, 1)},
+    "channel": {"id": "channel-tunnel-route", "item": "Channel Tunnel", "total_km": 50.46,
+                "center": (1.47, 51.01), "bounds": (1.05, 50.87, 1.90, 51.15), "zoom": 10, "vertical_gain": 4,
+                "source": "https://www.openstreetmap.org/way/143253041",
+                "basis": "https://www.getlinkgroup.com/en/our-group/eurotunnel/",
+                "ruler": "50.46 km",
+                "color": (0.85, 0.15, 0.12, 1)},
+    "transsib": {"id": "trans-siberian-railway-route", "item": "Trans-Siberian Railway", "total_km": 9289,
+                 "center": (85, 53), "bounds": (33, 40, 137, 62), "zoom": 4, "vertical_gain": 20,
+                 "simplify_deg": 0.01,
+                 "source": "https://www.openstreetmap.org/relation/2128634",
+                 "basis": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway",
+                 "ruler": "9,289 km",
+                 "color": (0.82, 0.12, 0.10, 1)},
+    "usgc": {"id": "contiguous-us-great-circle", "item": "Contiguous US Longest Distance", "total_km": 4509,
+             "center": (-97, 38), "bounds": (-126, 23.5, -66, 50), "zoom": 5, "vertical_gain": 25,
+             "natural_earth": True,
+             "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+             "basis": "https://en.wikipedia.org/wiki/Contiguous_United_States",
+             "basis_label": "Longest great-circle route inside the contiguous US",
+             "ruler": "4,509 km", "layout": 1.32,
+             "color": (0.85, 0.15, 0.12, 1)},
 }
+
+
+def simplify_line(points, tolerance):
+    """Douglas-Peucker on an open polyline, in its own (lon, lat) units; endpoints are kept."""
+    points = np.asarray(points, float)
+    if len(points) <= 2:
+        return points
+    keep = np.zeros(len(points), bool)
+    keep[[0, -1]] = True
+    stack = [(0, len(points) - 1)]
+    while stack:
+        i, j = stack.pop()
+        if j <= i + 1:
+            continue
+        a, b = points[i], points[j]
+        ab = b - a
+        length = np.linalg.norm(ab)
+        inner = points[i + 1:j]
+        d = (np.abs(ab[0] * (inner[:, 1] - a[1]) - ab[1] * (inner[:, 0] - a[0])) / length
+             if length > 1e-12 else np.linalg.norm(inner - a, axis=1))
+        k = int(np.argmax(d))
+        if d[k] > tolerance:
+            keep[i + 1 + k] = True
+            stack += [(i, i + 1 + k), (i + 1 + k, j)]
+    return points[keep]
 
 
 def geodesic_km(points):
@@ -290,12 +336,20 @@ def build(kind, geojson, land, cache, output):
     config = CONFIG[kind]
     geojson = dict(geojson)
     geojson["source"] = config["source"]
-    geojson["attribution"] = "(c) OpenStreetMap contributors" if kind != "amazon" else "Natural Earth"
-    geojson["license"] = "ODbL-1.0" if kind != "amazon" else "public domain"
-    geojson["license_url"] = OSM_LICENSE if kind != "amazon" else "https://www.naturalearthdata.com/about/terms-of-use/"
+    natural_earth = kind == "amazon" or config.get("natural_earth")
+    geojson["attribution"] = "Natural Earth" if natural_earth else "(c) OpenStreetMap contributors"
+    geojson["license"] = "public domain" if natural_earth else "ODbL-1.0"
+    geojson["license_url"] = "https://www.naturalearthdata.com/about/terms-of-use/" if natural_earth else OSM_LICENSE
     lines = lines_from_geojson(geojson)
     if not lines:
         raise ValueError("No source geography")
+    source_sum_km = sum(geodesic_km(p) for p in lines)
+    if config.get("simplify_deg"):
+        # Thousands of OSM ways are far finer than the explorer can show; each way stays separate.
+        lines = [simplify_line(p, config["simplify_deg"]) for p in lines]
+        geojson["features"] = [{"type": "Feature", "properties": f.get("properties", {}),
+                                "geometry": {"type": "LineString", "coordinates": p.round(5).tolist()}}
+                               for f, p in zip(geojson["features"], lines)]
     glb = GLB("Universe Scales calibrated geographic route diagram")
     projected, tiles = [], []
     if kind == "wall":
@@ -323,7 +377,15 @@ def build(kind, geojson, land, cache, output):
             glb.label_node(caption, at, caption, labelLayout="orbit", labelPriority=0)
     else:
         add_lines(glb, "Mapped routes (gaps retained)", projected, config["color"],
-                  width=100 if kind == "wall" else 0.14, radial=kind == "wall")
+                  width={"wall": 100, "usgc": 22}.get(kind, 0.14), radial=kind == "wall")
+    if kind in ("transsib", "channel", "usgc"):
+        ends = {"transsib": [((37.656, 55.776), "Moscow (Yaroslavsky station)"), ((131.883, 43.111), "Vladivostok")],
+                "channel": [((1.157, 51.097), "Folkestone"), ((1.780, 50.923), "Coquelles")],
+                "usgc": [((-80.21047, 27.2233), "Atlantic coast, Florida"), ((-124.30836, 47.35267), "Pacific coast, Washington")]}[kind]
+        for coords, caption in ends:
+            h, _ = sample_elevation(np.asarray([coords]), config["zoom"], cache)
+            at = geographic_frame(np.asarray(coords), config["center"], h[0] * config["vertical_gain"] + config["total_km"] * 0.006)
+            glb.label_node(caption, at, caption, labelLayout="orbit", labelPriority=0)
     if kind == "marathon":
         for coords, caption in [((-71.518205, 42.2297774), "Hopkinton"),
                                 ((-71.0787, 42.3498), "Boston")]:
@@ -334,7 +396,7 @@ def build(kind, geojson, land, cache, output):
     output.mkdir(parents=True, exist_ok=True)
     path = output / f"{config['id']}.glb"
     size = glb.write(path)
-    osm = kind in {"wall", "marathon"}
+    osm = kind in {"wall", "marathon", "transsib", "channel"}
     source_file = f"sources/routes/{config['id']}.geojson"
     author = ("(c) OpenStreetMap contributors; " if osm else "Natural Earth; ")
     author += ("NASA VTAD Earth; " if kind == "wall" else "Mapzen/USGS terrain; ")
@@ -342,11 +404,30 @@ def build(kind, geojson, land, cache, output):
     notes = {
         "marathon": "Boston's Hopkinton-to-Copley Square course is shown from 265 connected OpenStreetMap road ways over sampled Mapzen/USGS bare-earth elevation. The source graph has one start-to-finish path without invented connectors; its 42.417 km cartographic length is not the certified shortest running line. Horizontal coordinates are not stretched to 42.195 km: the lower straightened ruler marks the standard marathon distance. The displayed ribbon is draped on the terrain mesh, not a surveyed road-deck profile, and its width is exaggerated. Bare-earth relief is exaggerated 12 times and cannot establish runner-grade hill gradients. Tint is illustrative, not aerial photography. The B.A.A. defines the course; World Athletics defines the distance. Contains information from OpenStreetMap under ODbL; source geometry is supplied with the model.",
         "amazon": "A geographic Amazon-system diagram from Natural Earth centerlines and Mapzen elevation, not a full headwater-to-mouth survey. The highlighted 3,053 km cartographic reach runs from the Ucayali/Maranon confluence to an endpoint inland near the Xingu confluence region: it does not reach the Atlantic. Muted tributaries are geographic context, not part of that route. Unrepresented reaches are not joined. Heights are exaggerated 16 times; colors and river widths are illustrative. The separate approximate 6,400 km ruler follows NASA/ESA's common full-river estimate; FAO reports about 6,300-6,437 km under different source definitions. No river geometry is stretched to the total. Natural Earth cautions about imperfect basin alignments. This is a regional locator, not navigation or a measured river volume.",
+        "channel": ("The Channel Tunnel's two rail tunnels between Folkestone in England and Coquelles in France, "
+                    "drawn in plan from their OpenStreetMap track geometry: 50.4 km each, within 0.1% of the official "
+                    "50.46 km, 37.9 km of it under the sea, the longest undersea stretch of any tunnel. A smaller service "
+                    "tunnel runs between them. The lines are drawn on the surface: the real tunnels lie on average 45 m "
+                    "below the seabed and 75 m below sea level at the deepest, in a layer of chalk marl. Terrain is "
+                    "Mapzen/USGS elevation with four times vertical exaggeration; the red ruler is the listed length."),
+        "transsib": ("The Trans-Siberian Railway from Moscow to Vladivostok, 9,289 km, the longest railway line in "
+                     "the world, drawn from the OpenStreetMap route relation for the eastbound direction. Its 4,172 mapped "
+                     "track sections add up to 9,273 km, within 0.2% of the official length; they are simplified to about "
+                     "1 km for display, with every section kept separate. The terrain beneath is Mapzen/USGS elevation "
+                     "with 20 times vertical exaggeration. The straight red ruler shows the listed length, which is longer "
+                     "than the map's span because the line curves; the trip takes about seven days and crosses eight time zones."),
+        "usgc": ("The longest straight path across the contiguous United States, drawn as a great circle, the "
+                 "shortest route over Earth's curved surface: from Florida's Atlantic coast near Stuart to Washington's "
+                 "Pacific coast near Taholah. Universe Scales computed it from Natural Earth's 1:10m outline of the "
+                 "country, testing boundary points about 1 km apart in both states for the longest great circle that "
+                 "never leaves land, and found 4,417 km. The red ruler shows the listed 4,509 km (Wikipedia, which does "
+                 "not name endpoints), 2% longer; a finer coastline, or allowing the route over coastal waters, gives a "
+                 "longer line. Terrain is Mapzen/USGS elevation with 25 times vertical exaggeration."),
         "wall": "Mapped Great Wall fragments and branches from OpenStreetMap appear on the same NASA Earth mesh and textures as the Earth Diameter item, with north up over China in the resting view. The orange line is widened to 100 km and raised 5 km for visibility, not wall thickness or height. This community mapping is incomplete and is not the official heritage inventory. The separate ruler shows the 2012 survey total of 21,196.18 km across walls and trenches from multiple eras, not a single continuous wall or the distance across China. Visible gaps are retained. Contains information from OpenStreetMap under ODbL; the derivative source geometry is supplied with the model. NASA media usage guidelines apply to the globe.",
     }
     note = notes[kind]
     entry = {"id": config["id"], "source": config["source"], "link_label": "Geographic model source",
-             "basis_url": config["basis"], "basis_label": "Survey/course definition" if osm else "ESA: approximate full-river length",
+             "basis_url": config["basis"], "basis_label": config.get("basis_label") or ("Survey/course definition" if osm else "ESA: approximate full-river length"),
              "author": author,
              "license": "OpenStreetMap geometry: ODbL 1.0; Natural Earth: public domain; authored diagram: CC-BY-4.0" if osm else "Natural Earth: public domain; Mapzen/USGS attribution; authored diagram: CC-BY-4.0",
              "license_url": OSM_LICENSE if osm else "https://www.naturalearthdata.com/about/terms-of-use/",
@@ -355,7 +436,7 @@ def build(kind, geojson, land, cache, output):
              "matches": {"length": [config["item"]]}, "geometry": "geographic route diagram",
              "volume_semantics": "not a volume measurement", "closed_volume_checked": False,
              "presentation": {"reference_size": config["total_km"], "pitch": 0 if kind == "wall" else 55,
-                              "layout_width_factor": 1.08, "focus_scale_factor": 1.1},
+                              "layout_width_factor": config.get("layout", 1.08), "focus_scale_factor": config.get("layout", 1.1)},
              "note": note,
              "processing": {"script": "scripts/build_route_models.py", "source_geometry": source_file,
                             "land_source": "content/visualizations/land.geojson",
@@ -366,6 +447,8 @@ def build(kind, geojson, land, cache, output):
                             "model_unit": "km", "route_rescaled": False,
                             "mapped_segment_sum_km": sum(geodesic_km(p) for p in lines),
                             "mapped_path_count": len(lines), "total_reference_km": config["total_km"],
+                            "source_segment_sum_km": source_sum_km,
+                            "simplification_tolerance_deg": config.get("simplify_deg"),
                             "vertical_exaggeration": config.get("vertical_gain", 1), "terrain_tiles": list({m["url"]: m for m in tiles}.values())}}
     if kind == "wall":
         earth = Path(__file__).resolve().parents[1] / "content/visualizations/models/nasa-earth.glb"

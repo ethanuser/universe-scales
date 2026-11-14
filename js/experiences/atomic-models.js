@@ -180,6 +180,16 @@ export const atomicModelMetadata = Object.freeze({
         basis_label: 'Effective charges: Clementi and Raimondi (1963)',
         note: `Carbon's six electrons (1s² 2s² 2p²) as hydrogen-like orbitals with screened effective charges (Clementi and Raimondi, 1963), an approximation rather than an exact six-electron solution. Dots sample each orbital's density and stop at carbon's 70 pm empirical atomic radius; the listed 140 pm is that sphere's diameter. The sphere holds ${percent(CARBON_ENCLOSED_ELECTRONS / 6)} of the electron probability: all of the tight blue 1s pair, ${percent(CARBON_ENCLOSED['2s'])} of the amber 2s pair, and ${percent(CARBON_ENCLOSED['2p'])} of each 2p electron. The two occupied 2p orbitals (green 2pₓ, rose 2pᵧ) are outlined where their density falls to half its peak, which is where their lobes reach the sphere. The nucleus is enlarged for visibility.` })
 });
+// Volume reuses the hydrogen scene: the Bohr-radius sphere it draws encloses (4/3) pi a0^3,
+// which is the listed Volume value, so the sphere is drawn at exactly that volume.
+export const atomicVolumeMetadata = Object.freeze({
+    'Hydrogen atom volume': Object.freeze({ ...atomicModelMetadata['Hydrogen Atom'], id: 'hydrogen-1s-quantum-volume',
+        name: 'Hydrogen atom volume', dimension: 'volume', value: 4 / 3 * Math.PI * (BOHR_RADIUS_PM * 1e-12) ** 3,
+        unit: 'm3', geometry: 'sphere',
+        presentation: Object.freeze({ reference_size: 2 * HYDROGEN_BOUNDARY_BOHR, layout_width_factor: 1,
+            focus_scale_factor: 1.3, display_extent_factor: 1 }),
+        note: `Hydrogen's 1s electron cloud, sampled from its exact probability density. The outlined sphere at one Bohr radius (52.9 pm) has volume (4/3)\u03c0a\u2080\u00b3 = 6.2e-31 cubic meters, the listed figure, and holds ${percent(HYDROGEN_ENCLOSED_PROBABILITY)} of the probability. The atom has no hard edge, so this volume is a convention, not a boundary.` })
+});
 
 export function hydrogenAtomScene() {
     const scene = new THREE.Group();

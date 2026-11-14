@@ -45,17 +45,19 @@ export function stepFade(alpha, target, seconds) {
 }
 
 // `redraw` runs on the next frame while a fade is unfinished. Item names fade among themselves in
-// the explorer (spatial.js), so only annotations are hidden here, but names still take up room.
+// the explorer (spatial.js) and pass their boxes in as stage._labelBoxes, so only annotations are
+// hidden here. Boxes are worked out from each label's position and size, in SVG units: measuring
+// them would force a layout of the stage on every frame.
 export function resolveLabelCollisions(stage, redraw) {
-    const nodes = [...stage.querySelectorAll('.journey-object-label, .journey-model-label')];
+    const nodes = [...stage.querySelectorAll('.journey-model-label')];
+    if (!nodes.length && !fades.get(stage)?.alpha.size) return;
+    const names = (stage._labelBoxes || []).map((box, index) => ({ ...box, index: nodes.length + index }));
     const boxes = nodes.map((node, index) => {
-        const style = getComputedStyle(node);
-        if (style.visibility === 'hidden' || style.display === 'none' || Number(style.opacity) < 0.05) return null;
-        const rect = node.getBoundingClientRect();
-        const priority = Number(node.dataset.labelPriority ?? (node.classList.contains('journey-object-label') ? 100 : 10));
-        return { index, priority, left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
-    }).filter(box => box && box.right > box.left && box.bottom > box.top);
-    const visible = labelVisibility(boxes);
+        const size = parseFloat(node.style.fontSize) || 12, half = 0.28 * size * node.textContent.length;
+        const x = Number(node.getAttribute('x')), y = Number(node.getAttribute('y'));
+        return { index, priority: Number(node.dataset.labelPriority ?? 10), left: x - half, right: x + half, top: y - size, bottom: y + 0.25 * size };
+    });
+    const visible = labelVisibility([...names, ...boxes], 3);
     const state = fades.get(stage) || { alpha: new Map(), time: 0, frame: 0 };
     fades.set(stage, state);
     const now = performance.now();
@@ -64,7 +66,6 @@ export function resolveLabelCollisions(stage, redraw) {
     const alpha = new Map(), repeats = new Map();
     let moving = false;
     nodes.forEach((node, index) => {
-        if (node.classList.contains('journey-object-label')) return;
         const count = repeats.get(node.textContent) || 0;
         repeats.set(node.textContent, count + 1);
         const key = `${node.textContent}#${count}`, target = visible.has(index) ? 1 : 0;

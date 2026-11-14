@@ -4,7 +4,8 @@
    dialogs. Loaded after the other stylesheets, so it overrides their page-style layout. */
 
 :root {
-    --app-bar-height: 56px;
+    --app-bar-rest: 56px;
+    --app-bar-height: var(--app-bar-rest);
     --app-control-height: 38px;
     --app-panel-width: 340px;
     --app-drawer-width: 500px;
@@ -121,7 +122,7 @@ html, body { height: 100%; overflow: hidden; }
     display: flex;
     align-items: center;
     gap: 12px;
-    min-height: var(--app-bar-height);
+    min-height: var(--app-bar-rest);
     padding: 8px 12px;
     border-bottom: 1px solid var(--border-color);
     background: var(--bg-primary);
@@ -276,6 +277,22 @@ html, body { height: 100%; overflow: hidden; }
 }
 .experience-detail-empty { color: var(--text-secondary); }
 .experience-detail-empty h2 { color: var(--text-primary); }
+/* The nearest object on each side of an empty stretch of scale. */
+.experience-neighbor {
+    display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 8px; padding: 8px 10px;
+    border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-primary);
+    color: var(--text-primary); font: inherit; text-align: left; cursor: pointer;
+    transition: border-color var(--motion-fast) var(--ease), background var(--motion-fast) var(--ease);
+}
+.experience-neighbor:hover { border-color: var(--accent-color); }
+.experience-neighbor:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.experience-neighbor > svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--text-secondary); stroke-width: 2; stroke-linecap: round; }
+.experience-neighbor:hover > svg { stroke: var(--accent-color); }
+.experience-neighbor-thumb { width: 36px; height: 36px; flex: none; object-fit: cover; border-radius: var(--radius-sm); background: var(--bg-secondary); }
+.experience-neighbor-thumb.is-missing { visibility: hidden; }
+.experience-neighbor-text { display: flex; flex-direction: column; min-width: 0; }
+.experience-neighbor-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.experience-neighbor-value { color: var(--text-secondary); font-size: 0.85em; }
 
 /* Zoom: slider with + and - buttons */
 .experience-camera-slider { display: flex !important; align-items: center; gap: 8px; }
@@ -449,7 +466,7 @@ kbd {
 
 /* Narrower windows: drop text labels, keep symbols. */
 @media (max-width: 1280px) {
-    .app-brand span, .view-switch span { display: none; }
+    .app-brand span, .view-switch button span { display: none; }
 }
 @media (max-width: 1000px) {
     :root { --app-panel-width: 280px; }
@@ -458,7 +475,7 @@ kbd {
 /* Phones: two rows (dimension/unit/menus, then item search and view) above the stage,
    with a short description below it. */
 @media (max-width: 700px) {
-    :root { --app-bar-height: 102px; --app-control-height: 40px; }
+    :root { --app-bar-rest: 102px; --app-control-height: 40px; }
     .app-bar { flex-wrap: wrap; gap: 8px; padding: 8px 8px; }
     .app-brand { padding-right: 0; }
     .app-bar .controls.app-bar__controls { flex: 1 1 0; min-width: 0; }
@@ -763,11 +780,9 @@ body[data-experience='log'] .app-main::-webkit-scrollbar { display: none; }
     color: var(--text-secondary) !important;
     margin: 0 !important;
 }
-.app-bar .view-switch button:hover { color: var(--text-primary) !important; background: var(--hover-bg) !important; }
-.app-bar .view-switch button[aria-pressed='true'] {
-    background: var(--bg-primary) !important;
-    color: var(--accent-color) !important;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+.app-bar .view-switch button[aria-pressed='true'] { color: var(--accent-color) !important; }
+@media (hover: hover) {
+    .app-bar .view-switch button:not([aria-pressed='true']):hover { color: var(--text-primary) !important; background: var(--hover-bg) !important; }
 }
 .experience-zoom-buttons { gap: 8px; }
 .experience-zoom-button {
@@ -821,7 +836,7 @@ body[data-experience='log'] .app-main::-webkit-scrollbar { display: none; }
 /* Medium widths (tablets, narrow windows): the top bar uses two rows, the second for item
    search and navigation plus the view switch, and the explorer always fills the height. */
 @media (max-width: 1000px) {
-    :root { --app-bar-height: 102px; }
+    :root { --app-bar-rest: 102px; }
     .app-bar { flex-wrap: wrap; row-gap: 8px; }
     .app-bar .controls.app-bar__controls { flex: 0 1 auto; min-width: 120px; }
     .app-bar__end { margin-left: auto; }
@@ -1072,22 +1087,18 @@ input[type='search']::-webkit-search-cancel-button:hover { background: var(--tex
 #plot-svg .item-group.is-found circle { animation-iteration-count: 1 !important; }
 /* Horizontal swipes never navigate the browser back or forward. */
 html, body, .app-main, .plot-container, .app-drawer, .data-editor__body { overscroll-behavior-x: none; }
-/* Unit picker: a standard menu. Name on the left, symbol right-aligned and muted, a check on the
-   current unit, soft hover highlight. */
+/* Unit picker: a standard menu. Name on the left, symbol right-aligned and muted, and the current
+   unit highlighted the same way as in the dimension and item pickers. */
 .app-bar .unit-browser-panel { padding: 8px !important; min-width: 280px; border-radius: 0; box-shadow: var(--shadow-lg); }
 .app-bar .unit-browser-list { display: flex !important; flex-direction: column; gap: 1px; }
 .app-bar .unit-chip {
     display: flex !important; align-items: center; justify-content: space-between; gap: 16px; width: 100%;
-    min-height: 34px; padding: 8px 12px 8px 32px !important; border: 0 !important; border-radius: var(--radius-md) !important;
+    min-height: 34px; padding: 8px 12px !important; border: 0 !important; border-radius: var(--radius-md) !important;
     background: transparent !important; color: var(--text-primary); font: inherit; font-size: var(--text-md); text-align: left; position: relative;
 }
 .app-bar .unit-chip:hover { background: var(--hover-bg) !important; }
 .app-bar .unit-chip__symbol { color: var(--text-secondary); font-size: var(--text-md); }
-.app-bar .unit-chip.is-active { font-weight: 600; }
-.app-bar .unit-chip.is-active::before {
-    content: ''; position: absolute; left: 10px; top: 50%; width: 14px; height: 14px; margin-top: -8px; background: var(--accent-color);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-}
+.app-bar .unit-chip.is-active { background: color-mix(in srgb, var(--accent-color) 14%, transparent) !important; font-weight: 600; }
 .data-editor .item-editor-card-title-row { display: flex; align-items: center; justify-content: flex-start; gap: 8px; }
 .data-editor .item-editor-card-title-row h4, .data-editor .item-editor-card-header h4 { flex: 1; text-align: left; margin: 0; }
 .data-editor .unit-editor-card-title-row h5 { text-align: left; }
@@ -1223,7 +1234,9 @@ body.chart-panel-hidden[data-experience='log'] .app-main > .plot-container { mar
 .app-choice--wide b { color: var(--text-primary); font-weight: 600; font-size: var(--text-base); white-space: nowrap; }
 .app-choice--wide sup { font-size: 0.68em; }
 .app-choice--wide small { font-size: var(--text-xs); }
-.app-choice button:hover:not(:disabled) { background: var(--hover-bg); color: var(--text-primary); }
+@media (hover: hover) {
+    .app-choice button:not([aria-checked='true']):hover:not(:disabled) { background: var(--hover-bg); color: var(--text-primary); }
+}
 .app-choice button[aria-checked='true'] {
     background: var(--bg-primary);
     color: var(--accent-color);
@@ -1701,15 +1714,17 @@ button:disabled, .btn:disabled { opacity: 0.45; cursor: not-allowed !important; 
 /* Segmented controls: one highlight slides to the chosen segment. */
 .has-thumb { position: relative; isolation: isolate; }
 .has-thumb > button { position: relative; z-index: 1; background: transparent !important; box-shadow: none !important; }
-.has-thumb > button:hover { color: var(--text-primary) !important; }
+/* Hover sticks after a tap on touch screens, so it must never outrank the selected color. */
+@media (hover: hover) {
+    .has-thumb > button:not([aria-checked='true'], [aria-pressed='true'], [aria-selected='true']):hover { color: var(--text-primary) !important; }
+}
 .segment-thumb {
     position: absolute; z-index: 0; top: 0; left: 0; border-radius: var(--radius-md); background: var(--bg-primary); box-shadow: var(--shadow-sm);
     transition: transform var(--motion) var(--ease), width var(--motion) var(--ease);
 }
-[data-theme='dark'] .segment-thumb { background: color-mix(in srgb, var(--text-primary) 14%, var(--bg-elevated)); }
+[data-theme='dark'] .segment-thumb { box-shadow: 0 0 0 1px var(--border-color); }
 .segment-thumb[hidden] { display: none; }
 .segment-thumb.is-instant { transition: none; }
-.app-bar .view-switch button[aria-pressed='true'] { color: var(--accent-color) !important; }
 
 /* Things rise in, so a change registers. */
 @keyframes app-pop { from { transform: scale(0.6); } 60% { transform: scale(1.12); } }
@@ -1757,3 +1772,42 @@ html.fade-root::view-transition-old(root), html.fade-root::view-transition-new(r
 .app-drawer, .app-dialog__panel:not(.data-editor), .app-popover, .app-tooltip, .app-bar .unit-browser-panel,
 .app-bar .experience-picker-panel, .app .dimension-browser-panel, .app-hint { background: var(--bg-elevated); }
 [data-theme='dark'] .dimension-browser-toolbar { background: var(--bg-elevated); }
+
+/* Phones: the unit menu is a sheet like the other pickers, and the closed selector shows the unit's
+   symbol and leaves the dimension the spare width, so neither is cut off. */
+@media (max-width: 700px) {
+    .app-bar__end, .app-bar .unit-selector-container, .app-bar .unit-picker { flex: none; }
+    .app-bar .unit-browser-toggle { flex: none; width: auto; padding: 0 8px; gap: 4px; }
+    .app-bar .unit-browser-toggle .unit-browser-current__name { display: none; }
+    .app-choice:not(.app-choice--wide) button { padding: 0 8px; gap: 4px; }
+    .app-bar .unit-browser-panel {
+        position: fixed; top: calc(var(--app-bar-height) + 4px); left: 8px; right: 8px; width: auto; min-width: 0; max-width: none;
+        max-height: calc(100dvh - var(--app-bar-height) - 16px); overflow: auto;
+    }
+}
+
+/* The top bar slides away. A resting transform would capture the fixed menus inside it, so it
+   only has one while hidden or dragged. Collapsed takes it out of the layout. */
+.app-bar { transition: transform var(--motion) var(--ease); }
+.app.is-bar-hidden .app-bar { transform: translateY(-100%); }
+.app.is-bar-dragging .app-bar { transition: none; }
+.app.is-bar-collapsed .app-bar { position: fixed; top: 0; left: 0; right: 0; }
+.app-bar-handle {
+    position: absolute; top: 100%; left: 50%; display: flex; align-items: center; justify-content: center;
+    width: 56px; height: 18px; margin: 1px 0 0 -28px; padding: 0; border: 1px solid var(--border-color); border-top: 0;
+    border-radius: 0 0 var(--radius-md) var(--radius-md); background: var(--bg-primary); color: var(--text-secondary);
+    box-shadow: var(--shadow-sm); cursor: grab; touch-action: none; opacity: 0.3;
+    transition: opacity var(--motion-fast) var(--ease), color var(--motion-fast) var(--ease);
+}
+/* A finger-sized target around a small mark. */
+.app-bar-handle::after { content: ''; position: absolute; inset: -6px -12px -16px; }
+.app-bar-handle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--motion) var(--ease); }
+.app.is-bar-hidden .app-bar-handle { opacity: 0.5; }
+.app.is-bar-hidden .app-bar-handle svg { transform: rotate(180deg); }
+.app.is-bar-dragging .app-bar-handle { opacity: 1; cursor: grabbing; color: var(--accent-color); }
+.app-bar-handle:focus-visible { opacity: 1; outline: 2px solid var(--accent-color); outline-offset: 2px; }
+@media (hover: hover) { .app-bar-handle:hover { opacity: 1; color: var(--text-primary); } }
+
+/* Full screen where the browser refuses it (iPhone): the view takes the whole window instead. */
+body.experience-fullscreen-active .app-main > .experience .experience-detail { display: none; }
+body.experience-fullscreen-active .app-main > .experience > .experience-body { grid-template-columns: minmax(0, 1fr); }

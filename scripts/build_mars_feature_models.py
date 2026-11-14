@@ -85,7 +85,7 @@ def build(config):
     u, v = np.meshgrid(np.linspace(0, 1, cols), np.linspace(0, 1, rows))
     glb.mesh_node(config['item']+' MOLA terrain', [glb.primitive(positions.reshape(-1, 3), grid_indices(rows, cols), mat,
                                                              uvs=np.stack((u, v), axis=-1).reshape(-1, 2))])
-    glb.label_node('Relief definition', positions[0, cols//2]+[0, 3000, 0], 'MOLA elevations · 1× vertical')
+    glb.label_node('Relief definition', positions[0, cols//2]+[0, 3000, 0], 'MOLA elevations, 1× vertical')
     destination = ROOT/f"content/visualizations/models/{config['id']}.glb"
     glb.write(destination)
     # Keep smooth geometric normals in the emitted mesh.

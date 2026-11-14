@@ -20,6 +20,189 @@ with new features, `z` for fixes. Set it in `index.html` (About dialog) and `CIT
 together. 0.2.0 is the app-shell redesign merged to main on 2026-10-30. Save 1.0.0 for when the
 TODO above is done.
 
+## 2026-11-12 second follow-up: Area models, empty scales, toolbar, pinch (Claude)
+
+- **Area explorer shows 3D models.** `spatial.js` `areaModel()`: an Area item without an equal-area map
+  uses a model whose registry entry matches `area` (maps win). `scripts/register_area_reuse.mjs [--check]`
+  reuses Length models with `area_semantics`: `cross_section` (drawn diameter 2 sqrt(A/pi): DNA helix seen
+  end-on, SARS-CoV-2, Local Group, Virgo), `square` (salt cube face-on) and `true_size` (red blood cell,
+  sand grain, human skin). Proton, hydrogen atom and water cross-sections are `proceduralModels.area`.
+  Influenza (arloopa, CC BY) is a new true-size model. Notes: `sources/area-reuse.md`. Area is 47/47.
+- **Manhattan and Rhode Island** are back as land-only outlines: `scripts/prepare_land_outlines.py`
+  (Census cb_2024 counties minus TIGER/Line AREAWATER; needs shapely and pyshp, which the repo venv
+  lacks). Manhattan encloses 58.5 km2 (Census land 58.7). Rhode Island 2,748 km2 (2,678): the Census
+  server refused Providence County's water file, so its reservoirs remain; rerun to pick it up.
+- **Volume:** the oil tanker (factorydottcat, CC BY) is drawn at a 245 m Aframax length. Lake Tahoe
+  (no reachable bathymetry) and the Everest envelope (the Length block holds far less than the
+  order-of-magnitude 1e13 m3) stay photos. Volume is 53/55.
+- **Empty scales**: the detail panel lists the nearest smaller and larger item as buttons
+  (`clearFocus(neighbors)`; lab `empty-scale`). Thumbnails only use images already known to exist.
+- **Toolbar**: a hidden bar peeks back while the mouse rests over its area and hides again on leaving.
+  After it is shown, wheel input only re-hides it after a 220 ms pause (a new gesture), so momentum
+  does not hide it right after B. Lab `toolbar` dispatches 16 ms wheel streams (Playwright's wheel is
+  too slow under software rendering).
+- **Trackpad pinch (Ctrl+wheel) direction is reversed** at the owner's request; touch pinch is unchanged.
+- **Containment**: in `radialPlacement`, objects within 1/8 of a container's size are placed first, largest
+  first (keeping their size-order angle), may give up the clear center, and must fit with their label box
+  inside 0.47 of the container's size. JADES-GS-z14-0 now sits at the center of the universe's cutaway.
+  Collision neighbors are objects within 60x in size both ways; without the upper bound, the big objects
+  placed first displaced every smaller one. Objects over 12x the stage are not drawn (non-containers).
+- **Pan return is one-way** (`settlePan` in `spatial.js`): once a manual pan has eased back to the center it
+  is forgotten, and reversing the zoom partway keeps the current view. Lab `pan-return` reproduces the old
+  snap-back with the fix disabled.
+- The toolbar momentum guard lifts only after a pause followed by growing wheel deltas, or 700 ms of
+  silence: model loading can stall momentum events for 300-400 ms.
+- The universe container fades from 0.75x to 1.6x the stage's smaller side.
+
+## 2026-11-12 follow-up: real terrain, layout culling, universe container (Claude)
+
+- **Culling uses the shown area.** The stage viewBox is a fixed 1000x500 (560x500 narrow) letterboxed
+  with `meet`, so wide or tall windows show more than the viewBox. `viewport()` in `spatial.js` now returns
+  `bounds` (the shown area); `radialLayout` and the in-view test cull against it. Objects no longer pop in
+  ~10% inside the edge. Tall stages (shown height/width > 1.15) get a `tall<ratio>` placement that spreads
+  the ring vertically (`ScaleJourney.radialAspect`).
+- **Container.** `presentation.container` on the observable universe (Length and Volume) puts the largest
+  item at the origin so every smaller object sits inside its cutaway; `ModelStage.setFade` dissolves it from
+  1.2x to 3.5x the stage's smaller side, and it stops drawing once the cutaway covers the stage.
+  `remove_nodes` drops its observer marker and guide circles there. (Fade range later narrowed; see above.)
+- **No middle dots in names.** Dotted `display_label`s were dropped (generators fixed); baked GLB labels with
+  `·` render as commas (`models.js`); `tests/display-names.test.cjs` guards names.
+- **Real terrain** from CMPLab (Sketchfab `secad`, CC BY, ALOS AW3D30 + Esri imagery):
+  `scripts/build_sketchfab_terrain.py` for Angel Falls, Victoria Falls (replacing the measured
+  illustrations) and Mount Thor (new). The uploads state no scale or exaggeration; each is fitted to Mapzen
+  tiles (r 0.98-0.996, recorded and re-checked per build), rebuilt in metres unexaggerated, cropped,
+  resampled to ~55k triangles. Stage the originals to `/private/tmp/us-sketchfab-terrain` first (see the
+  script docstring). The Esri imagery derivation is the author's; flag it if licensing is tightened.
+- **Honeybee** is now ETAIN's winged CT-based scan (`sketchfab-etain-honeybee`, not AI), replacing
+  `bio3d2-honeybee`. **Titanosaur Cast** uses soysascha's life-size Patagotitan replica (a fleshed
+  restoration, not the skeleton). **Contiguous US Longest Distance** is a computed great circle inside
+  Natural Earth's outline (4,417 km; listed 4,509 km on the ruler), `build_route_models.py usgc`.
+- Rejected: Hawaii DEM (no seafloor, so no Mauna Kea base), the albatross photogrammetry scene (broken),
+  dust mites (cartoons), Meganeura uploads (unclear provenance), Mapzen at Lake Baikal (no lakebed).
+- `sketchfab_models.py audit` stops at `sketchfab-statue-of-liberty-monument`: its author name changed on
+  Sketchfab (external; not fixed). The streaming lab's photo-only sample is now Longest Lightning Flash.
+- Length coverage 237/258 (was 234): Mount Thor, Titanosaur Cast and the US great circle are new.
+
+## 2026-11-12 model completion round and dataset audit (Claude; Codex `rigor1`, `area2`)
+
+- **Dataset audit (Codex `rigor1`, applied uncommitted)**: 21 sourced value corrections across
+  Length/Area/Volume (Betelgeuse 764 solar radii in both dimensions; Virgo, Oort, Orion, Local
+  Group and Milky Way Volume/Area made consistent with Length; SARS-CoV-2 91 nm envelope; salt is a
+  0.5 mm canning-salt grain; ISO A5 and ID-1 card areas; Census land areas for Texas and Rhode
+  Island) and five text fixes. Report, worksheet and scope verifier: `handoff/rigor1/`. Branch
+  `codex/rigor1` holds the same change as two commits. Unresolved: water molecule, E. coli and
+  human cell volume definitions; Solar System and Astronomical Unit prose (owner decisions).
+- **Area diagrams (Codex `area2`, applied uncommitted)**: nine plan-view PNGs built from their
+  standards by `scripts/build_area_diagrams.py` (ISO 216 A4/A5, ISO/IEC 7810 card, iPhone 16 Plus
+  drawing, a 2.5 x 5 m bay, ITF tennis, FIBA basketball, NFL and IFAB fields); the alpha footprint
+  equals the listed area. `area-maps.js` now keeps an entry's own width/height and uses the sphere
+  rectangle only for planet maps. Laptop screen and postage stamp were added after `rigor2`
+  named a device and an issue. Claude added "Observable universe boundary area" as WMAP's
+  9-year ILC microwave sky unfolded in the planets' Equal Earth frame (`build_cmb_area_map.py
+  [--check]`, merged by `register_area_maps.cjs` from `handoff/area-cmb/entries.json`), and
+  plan-view disks for "Milky Way stellar disk area" (NASA/JPL PIA10748 cut to the 50,000 ly radius,
+  scaled as in `build_milky_way_model.py`) and "Solar system disk to Neptune" (JPL orbits to scale)
+  via `build_disk_area_maps.py [--check]` and `handoff/area-disks/entries.json`. NASA's
+  Photojournal moved: images are now under `assets.science.nasa.gov/content/dam/science/psd/photojournal/`.
+  Two more outlines, added by hand to `handoff/area-gis/entries.json` and pinned in
+  `area-sources/manifest.json`: Paris (commune 75056 from geo.api.gouv.fr, Etalab licence, 105.1 km2)
+  and Central Park (NYC Parks property M010 from NYC Open Data, 3.39 km2). `prepare_area_gis.py`
+  regenerates both files from its own config and would drop them: add them there before rerunning it.
+  The Texas note now says it is calibrated to Census land area, matching the rigor1 value. Rebuild with `build_area_diagrams.py`, then
+  `node scripts/register_area_maps.cjs [--check]`.
+- **Definitions (Codex `rigor2`, applied uncommitted)**: named, sourced representatives for the laptop
+  screen (Dell Latitude 5420, 309.4 x 173.95 mm), postage stamp (2007 USPS American Flag, 21.336 x
+  25.146 mm with perforations), water molecule volume (bulk liquid per molecule at 20 C), E. coli
+  (BW25113 in M9 glucose, 1.4 x 3.0 um spherocylinder), human cell (HeLa mean 3,700 um^3) and
+  influenza (120 nm). Report: `handoff/rigor2/`; branch `codex/rigor2` builds on `codex/rigor1`.
+  Claude then added the laptop and stamp diagrams (`build_area_diagrams.py`; the flag artwork is not
+  reproduced), the E. coli capsule and an equal-volume HeLa sphere (`build_volume_models.py`).
+  `tests/test_volume_models.py` fails if a catalog value moves away from its built model.
+- **Coverage**: Length 234/258 modeled (was 218), Volume 52/55 (was 29), Area 33/47 (was 17). Run
+  `node scripts/model_lab.cjs coverage --gap 1 --json` and `audit`; Volume coverage is the
+  registry's `matches.volume` plus `proceduralModels.volume`.
+- **Volume models built from stated dimensions** (`scripts/build_volume_models.py --register`,
+  CC0): room 4 x 3 x 2.5 m, classroom 10 x 6 x 2.5, apartment 8 x 6 x 2.5 and 10 x 8 x 2.5,
+  two-storey house 2 x 10 x 8 x 2.5, backyard pool 8 x 4 x 1.25, Olympic pool 50 x 25 x 2
+  (World Aquatics), an 80 um halite cube, a 5 mm falling raindrop (Pruppacher & Beard axis ratio,
+  flattened base, enclosed volume exact) and Earth's oceans as one sphere. The shown air or water
+  equals the listed value; `reference_size` = V^(1/3) in model units. Large flat models (pools) must
+  face the camera side-on (yaw 0) and look down (pitch 45-60): models wider than their slot reach
+  toward the eye and clip.
+- **Volume reuse**: `register_volume_reuse.mjs` adds the measured Great Pyramid (closed mesh,
+  scaled under 0.1%) and spheres of the listed volume for Orion Nebula, Local Group and observable
+  universe (`measure_fraction` x (pi/6)^(1/3)). `proceduralModels` in `procedural-models.js`
+  replaces the Length-only `proceduralLength` lookup in `models.js`; Volume reuses the hydrogen
+  Bohr sphere (exact), the NIST water molecule (equivalent span) and the Oort cloud (sphere).
+  The proton charge sphere (exact, procedural) and the Milky Way disk at true scale
+  (`trueScale` in `register_volume_reuse.mjs`; alone in its size range) were added later. Still
+  photo-only in Volume: E. coli and human cell (undefined shapes), oil tanker, Lake Tahoe (the USGS
+  bathymetry page is gone) and the Everest envelope (need real geometry).
+- **New Length models** (`build_measured_models.py` / `register_measured_models.py`): LHC ring
+  (26,659 m with the four experiments and the length unrolled), spider silk (3 um, cut to show
+  fibrils), Vivian hailstone (from NWS diameter, girth and weight), the 1 nm nanotube gate (13,0),
+  Virgo Cluster distance (16.5 Mpc, Mei et al. 2007), the Hubble radius (c/H0, H0 = 68), the Lituya
+  Bay spur with its 524 m trimline (Miller 1960) and the Fermi bubbles (25,000 ly each way, about
+  20,000 ly wide; Su et al. 2010). Betelgeuse, Virgo Supercluster and Oort Cloud volumes are mapped
+  as spheres now that the audit made their values agree with Length. Also JADES-GS-z14-0 (comoving
+  33.8 Gly, checked by integrating Planck 2018), Porphyrion (7 Mpc jets), Andromeda's gas halo
+  (1.3 Mly, Project AMIGA), the Milky Way bar (Wegg et al. 2015) and Typhoon Tip (2,220 km, JTWC).
+  Routes from OpenStreetMap via `build_route_models.py`: the Trans-Siberian (relation 2128634, 4,172
+  ways summing 9,273 km against 9,289; simplified to ~1 km with `simplify_deg`) and the Channel
+  Tunnel's two running tunnels (50.41 km against 50.46, drawn in plan on the surface). Overpass is
+  often at capacity; retry `overpass-api.de` later. The Danyang-Kunshan bridge is not findable there.
+- **Scale references follow the catalog**: where a model's `reference_size` encodes the old listed
+  value in model units, a value change silently rescales it. After `rigor1`, the Milky Way map
+  (30.660 kpc), Local Group (3,066.0 kpc) and Orion Nebula (24.0 ly) references were updated, and
+  `register_volume_reuse.mjs` re-run so the Volume spheres copy them. Check this after any value edit.
+- Explorer labels (radial and Counts) keep their size proportional to the object but are capped so
+  a long name is never wider than 90% of the stage (`spatial.js`, the `fontSize` lines).
+- `model_lab.cjs streaming` needs a photo-only Length item; it now uses Contiguous US Longest
+  Distance (the Trans-Siberian has a model). Change it again if that item gets one.
+- **Replaced Codex terrain**: Angel Falls and Victoria Falls DEM tiles showed neither cliff nor
+  water; measured illustrations replace them (979 m with the 807 m plunge; 1,708 m curtain, 80-108 m
+  drop). Their configs are retired in `build_terrain3d_models.py`.
+- **Fixes**: A4 paper turned and lit so it is visible; Pleiades stars no longer conserve brightness
+  like gas (rebuilt from the VizieR mirror, `vizier.cfa.harvard.edu`; the main host was down);
+  Kola labels lose their middle dots; an item opened by link now frames large models
+  (`navigationControl.target()` instead of the current zoom).
+- **Declined**: the best open honeybee replacement (animalica on Sketchfab) is AI-generated
+  (Tripo), so the micro-CT scan stays until the owner decides. No suitable CC models were found
+  for the other photo-only animals. Hoover Dam (Codex's authored schematic) is unchanged: canyon
+  walls would hide its section or triple its width.
+- Remaining audit flags are the documented exceptions plus the pyramid's declared width and the
+  DVD/Blu-ray track diagrams (pitch-calibrated, several tracks wide).
+
+## 2026-10-31 toolbar hiding, phone fixes and full screen (Claude)
+
+- **Toolbar**: `.app-bar` hides while zooming and returns from `#app-bar-handle` (tap, drag or the `B` key). The block is "Hide and show the top bar" in `js/app-shell.js`, and Options has a Hide or Keep choice stored as `scale-bar-auto`. Zoom means wheel or pinch on a spatial stage, the zoom buttons, the camera slider, `+` and `-`, and only Ctrl or Command with the wheel on the chart, where a plain wheel scrolls.
+- **Layout rules for the bar**: never leave a resting `transform` on `.app-bar`, because it would capture the `position: fixed` menus inside it. `is-bar-hidden` slides it and `is-bar-collapsed` removes it from the layout. The stage resizes once: `.app-main` moves by half the bar height with a Web Animation, so the scene does not jump and the canvas does not resize every frame. Anything that needs the bar reveals it through the capture listeners on the bar or `revealBar()`. Other code uses `globalThis.AppBar.setHidden()`.
+- **`--app-bar-height` is now live**: the shell publishes the measured height, and 0 while collapsed. `--app-bar-rest` is the CSS resting height. Use `--app-bar-rest` for the bar's own size and `--app-bar-height` to position things under it.
+- **Full screen**: iPhone Safari has no element Fullscreen API, and embedded browsers can leave a request unanswered, so `enterFullscreen` falls back at once or after 1 second. For the app shell the fallback (`enterWindowFill`) hides the bar and the description panel and shows a one-time toast. `manifest.webmanifest` and `icons/` make the site installable, which is the only way to lose the iPhone address bar.
+- **Segmented controls**: the `.segment-thumb` is the only thing that paints the selection. Do not give a selected button its own background. Hover styles belong in `@media (hover: hover)` and must exclude the selected state, because hover sticks after a tap on touch screens. The thumb is a `<span>`, so rules for labels must say `button span`.
+- **Phones**: the unit selector shows only the symbol when closed and opens as a sheet below the bar. The unit menu marks the current unit with the same tint as the item picker.
+- **Tests**: `node scripts/model_lab.cjs mobile` now taps the handle before using toolbar buttons, since the pinch step hides the bar. Real iPhone Safari has not been tested: Xcode is not set up on this machine, so all phone checks ran in Chromium emulation.
+
+## 2026-10-30 explorer scroll performance (Claude)
+
+Measured with a scripted wheel sweep at 1728x1000, DPR 2, on an Apple M4. In order of impact:
+
+- Any visible `transmission` material makes three.js render the whole scene twice. A housefly 17 px
+  wide took the 1 mm to 1 m band from 69 draw calls to 138 and 34% slow frames. `cheapenMaterials`
+  (models.js) converts transmission to plain transparency when a model loads, and sets
+  `forceSinglePass` on transparent materials so double-sided meshes do not draw twice. Do not add
+  transmission back to a model.
+- Rebuilding text nodes every frame was most of the layout work. Item names now live in a separate
+  SVG layer (`.experience-label-layer`) and only their transform and opacity change. They are in
+  the stage frame, not the stage, so query `stageFrame` for them. Keep
+  `text-rendering: geometricPrecision`, or scaling re-shapes the text.
+- `ModelStage.pick` runs every frame for hover and forced a layout: it now caches the canvas rect
+  (`canvasRect`, cleared when the canvas resizes). `resolveLabelCollisions` works out boxes without
+  measuring. Do not read layout during a render.
+- `adaptResolution` bounced up and down every 12 frames, and each `setSize` stalls. It now only
+  lowers resolution during motion, at most every 1.5 s, and restores it after 400 ms of stillness.
+- `viewport()` sets `viewBox` only when it changes.
+
 ## 2026-10-30 interaction feedback (Claude, branch `design-polish`)
 
 - `js/feedback.js` (`AppFeedback`): `toast`, `progress` (line under the top bar, used by
@@ -324,8 +507,9 @@ TODO above is done.
   The maps have separate source/interpretation notes and no Area WebGL context.
 - `build_planet_area_maps.cjs` samples actual NASA GLB UVs, including cube atlases,
   into 11 local PNGs (8.27 MB total). `prepare_area_gis.py` prepares 855 kB of
-  public-domain boundaries. Do not re-add rejected Manhattan/Rhode Island shapes:
-  source coastline/water omissions conflict with their quantities. NYC is a
+  public-domain boundaries. The first Manhattan/Rhode Island shapes were rejected because their
+  water conflicted with the listed land areas; they are back as land-only outlines (Census county
+  minus TIGER area water) from `prepare_land_outlines.py` (2026-11-12). NYC is a
   generalized land outline, uniformly calibrated, not a cadastral shoreline.
   GeoJSON/output/source hashes and reproduction: `handoff/area-gis/REPORT.md`;
   projection conventions: `content/visualizations/area-maps/README.md`.

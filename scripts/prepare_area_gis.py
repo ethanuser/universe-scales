@@ -168,8 +168,8 @@ def prepare(output_dir, work_dir):
                 stale_path = output_dir / Path(item["geojson"]).name
                 if stale_path.parent.resolve() == output_dir.resolve():
                     stale_path.unlink(missing_ok=True)
-    for retired_name in ("manhattan.geojson", "rhode-island.geojson"):
-        (output_dir / retired_name).unlink(missing_ok=True)
+    # Manhattan and Rhode Island are land-only outlines from scripts/prepare_land_outlines.py;
+    # Paris and Central Park were added by hand. Rerunning this script drops their entries.
     entries = []
     manifest = {
         "retrieved": date.today().isoformat(), "geometry_engine": f"Shapely {shapely.__version__}",

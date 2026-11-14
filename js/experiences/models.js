@@ -3,8 +3,8 @@ import { GLTFLoader } from '../vendor/three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from '../vendor/three/addons/utils/BufferGeometryUtils.js';
 import { clone } from '../vendor/three/addons/utils/SkeletonUtils.js';
 import { RoomEnvironment } from '../vendor/three/addons/environments/RoomEnvironment.js';
-import { placeLabels, resolveLabelCollisions } from './model-labels.js?v=a7a088e1ab';
-import { SCREEN_LINE_PX, addDistanceBracket, moleculeScene, proceduralLength, proceduralScene } from './procedural-models.js?v=de09502a31';
+import { placeLabels, resolveLabelCollisions } from './model-labels.js?v=94868f7d37';
+import { SCREEN_LINE_PX, addDistanceBracket, moleculeScene, proceduralModels, proceduralScene } from './procedural-models.js?v=3df4d97f35';
 import { waveAnimation } from './wave-models.js?v=d9360c0030';
 import './neuron-animation.js?v=a744312505';
 import { prepareModelPoints } from './model-points.js?v=c77d6e1266';
@@ -181,6 +181,24 @@ function flattenStaticScene(scene) {
     }
     return flattened.children.length ? flattened : scene;
 }
+// Two glTF material features cost far more here than they show at explorer sizes. Any visible
+// transmissive material makes three.js render the whole scene a second time, so a housefly 17 px
+// wide doubled the draw calls of everything around it; plain transparency looks the same on thin
+// glass and wings. Transparent double-sided meshes also draw twice, back faces then front.
+function cheapenMaterials(root) {
+    root.traverse(node => {
+        for (const material of [node.material].flat()) {
+            if (!material) continue;
+            if (material.transmission > 0) {
+                material.opacity = Math.min(material.opacity, 1 - 0.75 * material.transmission);
+                material.transmission = 0;
+                material.transparent = true;
+                material.depthWrite = false;
+            }
+            if (material.transparent) material.forceSinglePass = true;
+        }
+    });
+}
 function acquireModel(entry) {
     // Entries may share a GLB but differ in presentation (e.g. a recolored Sun).
     const key = entry.id || entry.src;
@@ -265,6 +283,7 @@ function acquireModel(entry) {
                 backing.scale.set(size.x, size.y, size.z).multiplyScalar(factor / referenceSize);
                 normalized.add(backing);
             }
+            cheapenMaterials(normalized);
             return retainModelResources(normalized);
         } finally { releaseModelResources(original); }
     }).catch(() => null)));
@@ -290,7 +309,7 @@ function overrideEntry(dimension, name, entry) {
 // The model an item uses before local adjustments, resolved as the explorer does.
 async function baseEntry(dimension, name) {
     const entries = (await registry).models || [];
-    return (dimension === 'length' && proceduralLength[name]) ||
+    return proceduralModels[dimension]?.[name] ||
         entries.find(entry => entry.matches?.[dimension]?.includes(name)) ||
         (dimension === 'angular-velocity' ? angularEntry({ name }, entries) : null) || null;
 }
@@ -550,7 +569,7 @@ export class ModelStage {
         if (this.entryCache.has(item)) return this.entryCache.get(item);
         const entry = this.ctx.dimension === 'angular-velocity'
             ? orbitalEntry(item, this.entries) || angularEntry(item, this.entries)
-            : (this.ctx.dimension === 'length' && proceduralLength[item.name]) ||
+            : proceduralModels[this.ctx.dimension]?.[item.name] ||
                 this.entries.find(e => e.matches?.[this.ctx.dimension]?.includes(item.name));
         const adjusted = this.applyOverride(item, entry);
         // Layout asks for each item's presentation several times per frame.
@@ -594,7 +613,9 @@ export class ModelStage {
     }
     pick(clientX, clientY) {
         if (!this.renderer || this.disposed) return null;
-        const rect = this.renderer.domElement.getBoundingClientRect();
+        // This runs every frame for hover. Measuring here forced a layout of the just-rebuilt
+        // stage each time, so the rectangle is kept until the canvas changes size (see finish).
+        const rect = this.canvasRect ||= this.renderer.domElement.getBoundingClientRect();
         if (!rect.width || !rect.height || clientX < rect.left || clientX > rect.right ||
             clientY < rect.top || clientY > rect.bottom) return null;
         const point = { x: clientX - rect.left, y: clientY - rect.top };
@@ -794,6 +815,9 @@ export class ModelStage {
             Object.assign(instance.userData, { screenLines: [], overlays: [], clouds: [] });
             instance.traverse(child => {
                 if (child.userData.screenLine) instance.userData.screenLines.push(child);
+                // Older baked labels used middle dots as separators; show them as commas.
+                if (typeof child.userData.label === 'string')
+                    child.userData.label = child.userData.label.replace(/\s*[·•]\s*/g, ', ');
                 if (child.userData.label || child.userData.outline) instance.userData.overlays.push(child);
                 if (child.userData.pointSize) instance.userData.clouds.push(child);
             });
@@ -815,25 +839,37 @@ export class ModelStage {
         }
     }
     // Dynamic resolution: while frames arrive back to back (zooming, rotating), watch
-    // their spacing. Below ~40 fps drop the pixel ratio a step (never under 1); once
-    // frames keep up again, restore it. Idle redraws are ignored.
+    // their spacing. Below ~40 fps drop the pixel ratio (never under 1). Resizing the canvas
+    // reallocates it and stalls a frame, so this happens at most every 1.5 s and never goes
+    // back up during motion, where it used to bounce every 12 frames. Sharpness returns once
+    // the view has been still for a moment.
     adaptResolution() {
         const now = performance.now();
         const gap = now - (this.lastFrameAt ?? -Infinity);
         this.lastFrameAt = now;
+        clearTimeout(this.sharpenTimer);
+        if (this.pixelRatio < this.maxPixelRatio)
+            this.sharpenTimer = setTimeout(() => this.restoreResolution(), 400);
         if (gap > 250) return;
         this.frameIntervals.push(gap);
         if (this.frameIntervals.length < 12) return;
         const sorted = [...this.frameIntervals].sort((a, b) => a - b);
         const median = sorted[sorted.length >> 1];
         this.frameIntervals = [];
-        let next = this.pixelRatio;
-        if (median > 25 && next > 1) next = Math.max(1, next - 0.25);
-        else if (median < 18 && next < this.maxPixelRatio) next = Math.min(this.maxPixelRatio, next + 0.25);
-        if (next === this.pixelRatio) return;
-        this.pixelRatio = next;
-        this.renderer.setPixelRatio(next);
+        if (median <= 25 || this.pixelRatio <= 1 || now - (this.resizedAt ?? -Infinity) < 1500) return;
+        this.resizedAt = now;
+        this.setResolution(Math.max(1, this.pixelRatio - 0.5));
+        this.sharpenTimer = setTimeout(() => this.restoreResolution(), 400);
+    }
+    setResolution(ratio) {
+        this.pixelRatio = ratio;
+        this.renderer.setPixelRatio(ratio);
         this.renderer.setSize(this.viewportWidth, this.viewportHeight, false);
+    }
+    restoreResolution() {
+        if (this.disposed || this.pixelRatio >= this.maxPixelRatio) return;
+        this.setResolution(this.maxPixelRatio);
+        this.redraw();
     }
     // Upload textures and compile shaders while the instance is still hidden; doing it on
     // the first visible frame stalls that frame and makes the model visibly pop in.
@@ -909,6 +945,36 @@ export class ModelStage {
                 instance.userData.anchorMinY * size, -depth);
         return true;
     }
+    // Fade a whole model (the observable universe dissolving as the camera moves inside it).
+    // Its materials are cloned once so the shared cached source is untouched.
+    setFade(item, alpha) {
+        const instance = this.instances.get(item);
+        if (!instance || instance.userData.fade === alpha) return;
+        if (!instance.userData.fadeMaterials) {
+            const made = [];
+            instance.traverse(child => {
+                if (!child.material) return;
+                const own = material => {
+                    const copy = material.clone();
+                    Object.assign(copy.userData, { baseOpacity: material.opacity,
+                        baseTransparent: material.transparent, baseDepthWrite: material.depthWrite });
+                    made.push(copy);
+                    return copy;
+                };
+                child.material = Array.isArray(child.material) ? child.material.map(own) : own(child.material);
+            });
+            instance.userData.fadeMaterials = made;
+            this.instanceMaterials.set(instance, [...(this.instanceMaterials.get(instance) || []), ...made]);
+        }
+        instance.userData.fade = alpha;
+        for (const material of instance.userData.fadeMaterials) {
+            const transparent = alpha < 1 || material.userData.baseTransparent;
+            if (material.transparent !== transparent) material.needsUpdate = true;
+            material.transparent = transparent;
+            material.opacity = material.userData.baseOpacity * alpha;
+            material.depthWrite = alpha < 1 ? false : material.userData.baseDepthWrite;
+        }
+    }
     finish(exponent = 0) {
         if (!this.renderer || this.disposed) return;
         const box = this.ctx.stage._size || this.ctx.stage.getBoundingClientRect();
@@ -916,6 +982,7 @@ export class ModelStage {
         if (this.viewportWidth !== w || this.viewportHeight !== h) {
             this.renderer.setSize(w, h, false);
             this.viewportWidth = w; this.viewportHeight = h;
+            this.canvasRect = null;
         }
         // Off-axis frustum matches SVG at z=0. The eye is at baseline height,
         // so grounded meshes share the same horizon at every depth.
@@ -1050,7 +1117,8 @@ export class ModelStage {
         // fixed minimum size, so they fade out as the model gets small: fully visible above
         // 320 px, gone below 180 px.
         const drawnPixels = instance.userData.drawSize * scale;
-        if (drawnPixels < MIN_ANNOTATED_PX) return;
+        const fade = instance.userData.fade ?? 1;
+        if (drawnPixels < MIN_ANNOTATED_PX || fade <= 0.02) return;
         const opacity = THREE.MathUtils.clamp((drawnPixels - 180) / 140, 0, 1);
         const toScreen = point => {
             const ndc = point.project(this.camera);
@@ -1059,6 +1127,7 @@ export class ModelStage {
         const svgNode = (name, attributes) => {
             const node = document.createElementNS('http://www.w3.org/2000/svg', name);
             for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+            if (fade < 1) node.style.opacity = (attributes.opacity ?? 1) * fade;
             this.ctx.stage.append(node);
             return node;
         };
@@ -1142,6 +1211,7 @@ export class ModelStage {
     dispose() {
         this.disposed = true;
         window.removeEventListener('scale-model-override', this.onOverride);
+        clearTimeout(this.sharpenTimer);
         cancelAnimationFrame(this.returnFrame);
         cancelAnimationFrame(this.waveFrame);
         cancelAnimationFrame(this.inputFrame);
@@ -1167,6 +1237,6 @@ registry.then(data => {
     modelled = new Set((data.models || []).flatMap(entry => Object.entries(entry.matches || {})
         .flatMap(([dimension, names]) => names.map(name => `${dimension}::${name}`))));
 });
-const hasModel = (dimension, name) => Boolean((dimension === 'length' && proceduralLength[name]) || modelled?.has(`${dimension}::${name}`));
+const hasModel = (dimension, name) => Boolean(proceduralModels[dimension]?.[name] || modelled?.has(`${dimension}::${name}`));
 window.ScaleModels = { ModelStage, ModelPreview, baseEntry, hasModel, convexHull, insideHull };
 window.dispatchEvent(new Event('scale-models-ready'));

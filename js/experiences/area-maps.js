@@ -68,7 +68,10 @@
                         if (!response.ok) throw new Error(`${entry.geojson}: ${response.status}`);
                         Object.assign(entry, projectGeometry(await response.json(), entry.central_longitude || 0));
                         entry.note += ' The Equal Earth view is centered on this region, reducing polar shape distortion while preserving area. Its full filled outline is uniformly calibrated to the listed area.';
-                    } else [entry.width, entry.height] = sphereDimensions;
+                    } else if (!(entry.width > 0 && entry.height > 0)) {
+                        // Planet maps share the projection's rectangle; flat diagrams carry their own.
+                        [entry.width, entry.height] = sphereDimensions;
+                    }
                     entry.presentation = { focus_scale_factor: Math.max(1, entry.height, entry.width / 1.5) };
                     this.entries.set(entry.name, entry);
                 } catch (error) { console.warn('Area map unavailable:', source.name, error); }

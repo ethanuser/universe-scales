@@ -57,7 +57,6 @@ def build(output):
                  labelOffset={'x': 60, 'y': 0}, labelLeader=True)
     path = output/f'{MODEL_ID}.glb'; g.write(path)
     entry = {'id': MODEL_ID, 'name': 'Graphene Layer Spacing',
-             'display_label': 'Graphene Layer Spacing · AB-stacked lattice windows',
              'source': 'https://www.crystallography.net/cod/9011577.html',
              'author': 'Trucano, P.; Chen, R.; Crystallography Open Database',
              'license': 'CC0-1.0', 'license_url': 'https://www.crystallography.net/cod/',

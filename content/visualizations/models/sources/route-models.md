@@ -128,3 +128,15 @@ buffers and need no decoder or runtime source-data fetch. Run `model_lab.cjs
 shot` and `explorer` before keeping a change; the exactly edge-on side view
 naturally compresses terrain and rulers and is not the intended geographic
 reading angle.
+
+## Contiguous US longest great circle (`contiguous-us-great-circle`)
+
+- Outline: [Natural Earth 1:10m admin-0 countries](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/)
+  v5.1.2 (public domain), the polygon of the United States containing Kansas.
+- Method: the outline was densified to about 1 km; boundary points in Florida (south of 31° N) and
+  Washington (north of 45.5° N) were paired in order of decreasing great-circle distance, and the first
+  pair whose great circle stays inside the outline (0.01° raster test, confirmed against the polygon) was
+  kept: (-80.21047, 27.2233) to (-124.30836, 47.35267), 4,417.2 km on a 6,371.0088 km sphere.
+- The listed 4,509 km comes from Wikipedia, which names no endpoints; it is 2% longer. The ruler shows
+  the listed value; the path is not stretched to it.
+- Rebuild: `build_route_models.py usgc --geometry content/visualizations/models/sources/routes/contiguous-us-great-circle.geojson`.
