@@ -18,7 +18,7 @@ const sources = [
     '4c02b0c865d440f0a0b971d77d6e315e', // montanhabio chloroplast cutaway
     'f300e988fa5d4e749b04445efebfba8a', // .hapto / Senckenberg bdelloid
     '7621abd3b4604d95bad90f9a1aaac51f', // ScannerDev external eye
-    'ee629bd30e4a47899de1b30b9b71c905', // ETAIN / Thielens worker microCT
+    // The ETAIN worker microCT (ee629bd30e4a…) was replaced by sketchfab-etain-honeybee (handoff/sketchfab-bee).
 ];
 for (const uid of sources) {
     const meta = JSON.parse(fs.readFileSync(path.join(staged, `${uid}.json`)));

@@ -38,8 +38,10 @@ function fixture() {
         attributes: {},
         setAttribute(name, value) { this.attributes[name] = String(value); }
     };
+    const timers = [];
     const sandbox = vm.createContext({
         document, window, ScaleControls: {}, ScaleMath: {},
+        setTimeout: callback => timers.push(callback),
         fetch: () => Promise.resolve({ ok: false, json: async () => ({}) })
     });
     vm.runInContext(fs.readFileSync(path.join(__dirname, '../js/experiences/controller.js'), 'utf8'), sandbox);
@@ -49,7 +51,7 @@ function fixture() {
         fullscreenRequest: 0,
         renderer: { render() {} }
     });
-    return { controller, document, window, host, button };
+    return { controller, document, window, host, button, sandbox, timers };
 }
 
 test('unsupported fullscreen uses fallback and restores page state on exit', async () => {
@@ -93,4 +95,28 @@ test('rejected native entry falls back without an unhandled rejection', async ()
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(host.classList.contains('experience-fullscreen-fallback'), true);
     controller.exitFullscreen();
+});
+
+test('a native request that never answers still falls back', () => {
+    const { controller, host, timers } = fixture();
+    host.requestFullscreen = () => new Promise(() => {});
+    controller.enterFullscreen();
+    assert.equal(host.classList.contains('experience-fullscreen-fallback'), false);
+    timers.forEach(callback => callback());
+    assert.equal(host.classList.contains('experience-fullscreen-fallback'), true);
+    controller.exitFullscreen();
+});
+
+test('without the native API the app shell hides its bar, and exit brings it back', () => {
+    const { controller, document, sandbox } = fixture();
+    const calls = [];
+    sandbox.AppBar = { setHidden: hidden => calls.push(hidden) };
+    const shell = {};
+    document.querySelector = selector => selector === '.app' ? shell : null;
+    controller.enterFullscreen();
+    assert.deepEqual(calls, [true]);
+    assert.equal(document.body.classList.contains('experience-fullscreen-active'), true);
+    controller.exitFullscreen();
+    assert.deepEqual(calls, [true, false]);
+    assert.equal(document.body.classList.contains('experience-fullscreen-active'), false);
 });

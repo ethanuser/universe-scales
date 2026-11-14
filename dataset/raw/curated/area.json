@@ -55,14 +55,22 @@
     "dimension": "area",
     "display_eligible": true,
     "qualifiers": {
-      "derivation": "4*pi*r^2",
-      "measurement": "surface area"
+      "boundary": "Smooth sphere at the reported mean outer diameter, including the glycoprotein spikes. Not the lipid membrane alone, summed protein surface, or solid protein volume.",
+      "derivation": "4*pi*(radius_nm*1e-9)^2",
+      "diameter_nm": 120,
+      "dimensions_source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1748186/",
+      "interpretation": "Area/volume at the sample mean diameter, not the sample mean area/volume; real particles vary in size and shape, including elongated forms.",
+      "measurement": "spherical outer-envelope area",
+      "radius_nm": 60,
+      "specimen": "Egg-grown X-31 influenza A [A/Aichi/68 (H3N2)]; spherical subset in Harris et al. (2006) cryoelectron tomography."
     },
-    "source_url": "https://en.wikipedia.org/wiki/Influenza",
+    "source_locator": "Harris et al. (2006), Results, Virion Morphology; Materials and Methods, Virus",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1748186/",
+    "source_value_text": "Spherical virion outer diameters 84–170 nm, mean 120 nm (78 spherical particles among 110 virions)",
     "subject_key": "entity:influenza-virus",
     "subject_type": "entity",
-    "summary": "Approximate surface area of a spherical influenza virion.",
-    "value_base": 4.5e-14,
+    "summary": "Spherical outer-envelope area at the 120 nm mean outer diameter of X-31 influenza A virions.",
+    "value_base": 4.5238934211693015e-14,
     "value_type": "derived"
   },
   {
@@ -102,13 +110,23 @@
     "dimension": "area",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "rectangular face area"
+      "boundary": "Nominal overall bounding rectangle, including the perforated margin. Perforation holes/scallops are not subtracted; this is not the printed-image area or exact paper silhouette.",
+      "derivation": "(width_mm*1e-3)*(height_mm*1e-3)",
+      "height_mm": 25.146,
+      "dimensions_source_url": "https://about.usps.com/postal-bulletin/2007/html/pb22203/info2.5.4.html",
+      "image_height_mm": 20.828,
+      "image_width_mm": 18.034,
+      "measurement": "overall rectangular face area",
+      "representative": "USPS American Flag (2007), item 106400, water-activated-gum pane of 100",
+      "width_mm": 21.336
     },
-    "source_url": "https://en.wikipedia.org/wiki/Postage_stamp",
+    "source_locator": "Stamp Announcement 07-06, American Flag (2007), item 106400, pane of 100, Ashton Potter, water-activated adhesive",
+    "source_url": "https://about.usps.com/postal-bulletin/2007/html/pb22203/info2.5.4.html",
+    "source_value_text": "Overall size 0.84 by 0.99 inches (21.336 by 25.146 mm); image area 0.71 by 0.82 inches (18.034 by 20.828 mm)",
     "subject_key": "scenario:postage-stamp",
     "subject_type": "scenario",
-    "summary": "Front-face area of a representative postage stamp.",
-    "value_base": 0.0004,
+    "summary": "Overall rectangular face area of the 2007 U.S. American Flag stamp from the gummed pane of 100, including its perforated margin.",
+    "value_base": 0.000536515056,
     "value_type": "derived"
   },
   {
@@ -117,13 +135,17 @@
     "dimension": "area",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "rectangular face area"
+      "measurement": "nominal ID-1 bounding rectangle area",
+      "width_mm": 85.6,
+      "height_mm": 53.98,
+      "derivation": "width_mm*height_mm*1e-6",
+      "shape_assumption": "bounding rectangle, without subtracting rounded corners"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Payment_card_number",
+    "source_url": "https://www.iso.org/fr/standard/31432.html",
     "subject_key": "scenario:credit-card",
     "subject_type": "scenario",
     "summary": "Front-face area of an ISO ID-1 payment card.",
-    "value_base": 0.004998,
+    "value_base": 0.004620688,
     "value_type": "derived"
   },
   {
@@ -253,14 +275,18 @@
     "dimension": "area",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "land area"
+      "measurement": "land area",
+      "census_year": 2020,
+      "land_area_square_miles": 1033.89,
+      "derivation": "land_area_square_miles*1609.344^2",
+      "unit_source_url": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Rhode_Island",
+    "source_url": "https://www.census.gov/quickfacts/fact/table/RI/LND110220",
     "subject_key": "entity:rhode-island",
     "subject_type": "entity",
     "summary": "Land area of the state of Rhode Island.",
-    "value_base": 4000000000.0,
-    "value_type": "measured"
+    "value_base": 2677762807.3952875,
+    "value_type": "derived"
   },
   {
     "canonical_name": "Caspian Sea surface",
@@ -381,14 +407,18 @@
     "dimension": "area",
     "display_eligible": true,
     "qualifiers": {
-      "derivation": "pi*r^2",
-      "measurement": "disk area"
+      "measurement": "stellar disk area",
+      "derivation": "pi*(diameter_light_years*light_year_m/2)^2",
+      "diameter_light_years": 100000,
+      "light_year_m": 9460730472580800,
+      "unit_source_url": "https://ssd.jpl.nasa.gov/astro_par.html",
+      "boundary": "representative disk convention matching Galaxy Diameter in Length; excludes halo and bulge beyond the cylinder"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Milky_Way",
+    "source_url": "https://imagine.gsfc.nasa.gov/ask_astro/galaxies.html",
     "subject_key": "entity:milky-way",
     "subject_type": "entity",
-    "summary": "Disk area implied by the Milky Way's characteristic radius.",
-    "value_base": 7e+41,
+    "summary": "Disk area implied by the same representative 100,000-light-year diameter used in Length.",
+    "value_base": 7.029739332627805e+41,
     "value_type": "derived"
   },
   {
@@ -397,14 +427,18 @@
     "dimension": "area",
     "display_eligible": true,
     "qualifiers": {
-      "derivation": "pi*r^2",
-      "measurement": "cross-sectional area"
+      "measurement": "spherical-envelope cross-section",
+      "derivation": "pi*(diameter_light_years*light_year_m/2)^2",
+      "diameter_light_years": 10000000,
+      "light_year_m": 9460730472580800,
+      "unit_source_url": "https://ssd.jpl.nasa.gov/astro_par.html",
+      "boundary": "geometric comparison using the same representative diameter as Length; not a measured spherical boundary"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Local_Group",
+    "source_url": "https://imagine.gsfc.nasa.gov/features/cosmic/local_group_info.html",
     "subject_key": "entity:local-group",
     "subject_type": "entity",
-    "summary": "Characteristic cross-sectional area implied by a 1.5 Mpc radius Local Group.",
-    "value_base": 6.6e+45,
+    "summary": "Cross-sectional area of a sphere with the same representative 10-million-light-year diameter used for the Local Group in Length.",
+    "value_base": 7.029739332627805e+45,
     "value_type": "derived"
   },
   {
@@ -413,14 +447,17 @@
     "dimension": "area",
     "display_eligible": true,
     "qualifiers": {
-      "derivation": "pi*r^2",
-      "measurement": "cross-sectional area"
+      "measurement": "spherical-envelope cross-sectional area",
+      "derivation": "pi*(diameter_m/2)^2",
+      "diameter_m": 9.46e+23,
+      "diameter_basis": "roughly 100 million light-years, rounded as in Length",
+      "boundary": "geometric comparison only; the historical Local Supercluster is irregular and flattened"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Virgo_Supercluster",
+    "source_url": "https://imagine.gsfc.nasa.gov/features/cosmic/local_supercluster_info.html",
     "subject_key": "entity:virgo-supercluster",
     "subject_type": "entity",
-    "summary": "Characteristic cross-sectional area implied by a representative Virgo Supercluster radius.",
-    "value_base": 8.2e+47,
+    "summary": "Cross-sectional area of a spherical envelope with the same roughly 100-million-light-year diameter used in Length, not a measured boundary of the flattened supercluster.",
+    "value_base": 7.028653827949908e+47,
     "value_type": "derived"
   },
   {
@@ -462,14 +499,17 @@
     "dimension": "area",
     "display_eligible": true,
     "qualifiers": {
-      "derivation": "pi*r^2",
-      "measurement": "cross-sectional area"
+      "measurement": "spherical envelope cross-section",
+      "derivation": "pi*(diameter_nm*1e-9/2)^2",
+      "diameter_nm": 91,
+      "specimen": "Ke et al. 2020, unconcentrated VeroE6 virions, Extended Data Fig. 1a; same sample mean as Length Virus",
+      "boundary": "lipid envelope, excluding spikes; sphere evaluated at the mean diameter, not the population mean of areas or volumes"
     },
-    "source_url": "https://en.wikipedia.org/wiki/SARS-CoV-2",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/32805734/",
     "subject_key": "entity:sars-cov-2",
     "subject_type": "entity",
-    "summary": "Approximate cross-sectional area of a spherical coronavirus particle.",
-    "value_base": 7.9e-15,
+    "summary": "Cross-sectional area of a sphere with the 91 nm mean envelope diameter used for Virus in Length, excluding spikes.",
+    "value_base": 6.503882191094268e-15,
     "value_type": "derived"
   },
   {
@@ -478,14 +518,17 @@
     "dimension": "area",
     "display_eligible": true,
     "qualifiers": {
-      "derivation": "pi*r^2",
-      "measurement": "cross-sectional area"
+      "measurement": "spherical cross-sectional estimate",
+      "derivation": "pi*(diameter_mm*1e-3/2)^2",
+      "diameter_mm": 0.5,
+      "specimen": "Morton Canning & Pickling Salt; representative reported particle size",
+      "shape_assumption": "sphere for comparison; the observed grains are rounded cubes, so this is not a measured crystal volume"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Salt",
+    "source_url": "https://ucanr.edu/program/uc-master-food-preserver-program/article/salt-only-rock-we-eat-may-2025",
     "subject_key": "scenario:grain-of-salt-cross-section",
     "subject_type": "scenario",
-    "summary": "Cross-sectional area of a representative coarse salt grain treated as a sphere.",
-    "value_base": 7.9e-09,
+    "summary": "Cross-sectional area of a representative 0.5 mm canning-salt grain approximated as a sphere.",
+    "value_base": 1.9634954084936208e-07,
     "value_type": "derived"
   },
   {
@@ -494,14 +537,17 @@
     "dimension": "area",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "sheet area"
+      "measurement": "nominal trimmed sheet area",
+      "width_mm": 148,
+      "height_mm": 210,
+      "derivation": "width_mm*height_mm*1e-6"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Paper_size",
+    "source_url": "https://preview.sist.si/sist-preview/36631/c0883203ea25445c9992bb09343620c5/ISO-216-2007.pdf",
     "subject_key": "scenario:a5-paper",
     "subject_type": "scenario",
     "summary": "Area of one A5 sheet of paper.",
-    "value_base": 0.0155,
-    "value_type": "measured"
+    "value_base": 0.03108,
+    "value_type": "derived"
   },
   {
     "canonical_name": "Laptop screen area",
@@ -509,13 +555,23 @@
     "dimension": "area",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "display area"
+      "aspect_ratio": "16:9 (1920:1080 native resolution)",
+      "boundary": "Active rectangular image area only; excludes bezel, lid and keyboard.",
+      "derivation": "(width_mm*1e-3)*(height_mm*1e-3)",
+      "diagonal_mm": 355.6,
+      "height_mm": 173.95,
+      "dimensions_source_url": "https://www.dell.com/support/manuals/en-us/latitude-5420-laptop/5420_sp14_setupspecs/display?guid=guid-9db9ddbd-4edb-471d-b67e-d876a5f7e1cf&lang=en-us",
+      "measurement": "active display area",
+      "representative": "Dell Latitude 5420, option two FHD WVA display",
+      "width_mm": 309.4
     },
-    "source_url": "https://en.wikipedia.org/wiki/Laptop",
+    "source_locator": "Display specifications, option two (FHD WVA), display-panel dimensions (active area)",
+    "source_url": "https://www.dell.com/support/manuals/en-us/latitude-5420-laptop/5420_sp14_setupspecs/display?guid=guid-9db9ddbd-4edb-471d-b67e-d876a5f7e1cf&lang=en-us",
+    "source_value_text": "309.4 mm wide by 173.95 mm high; 355.6 mm diagonal; 1920 by 1080 pixels",
     "subject_key": "scenario:laptop-screen",
     "subject_type": "scenario",
-    "summary": "Representative active display area of a modern laptop.",
-    "value_base": 0.025,
+    "summary": "Active rectangular display area of the Dell Latitude 5420's 14-inch FHD screen, excluding the bezel.",
+    "value_base": 0.05382013,
     "value_type": "derived"
   },
   {
@@ -599,14 +655,18 @@
     "dimension": "area",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "land area"
+      "measurement": "land area",
+      "census_year": 2020,
+      "land_area_square_miles": 261267.85,
+      "derivation": "land_area_square_miles*1609.344^2",
+      "unit_source_url": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Texas",
+    "source_url": "https://www.census.gov/quickfacts/fact/table/TX/LND110220",
     "subject_key": "entity:texas",
     "subject_type": "entity",
     "summary": "Land area of Texas.",
-    "value_base": 696200000000.0,
-    "value_type": "measured"
+    "value_base": 676680625113.0496,
+    "value_type": "derived"
   },
   {
     "canonical_name": "Greenland",

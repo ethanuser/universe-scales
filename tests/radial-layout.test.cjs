@@ -99,3 +99,53 @@ test('a pan to an item\'s world point centers that item and shifts everything eq
     for (const index of [100, 116, 124])
         assert.ok(Math.abs(moved[index].x - still[index].x - dx) < 1e-6 && Math.abs(moved[index].center - still[index].center - dy) < 1e-6);
 });
+
+test('culling uses the area actually shown, not just the viewBox', () => {
+    const placement = radialPlacement(items, 1, { width: 1000 });
+    const narrow = radialLayout(items, 0, 1, { width: 1000, placement });
+    const wide = radialLayout(items, 0, 1, { width: 1000, placement,
+        bounds: { left: -400, width: 1800, top: -200, height: 900 } });
+    // Everything visible in the viewBox stays visible, and objects in the letterbox margins are mounted.
+    narrow.forEach((entry, i) => { if (entry.visible) assert.ok(wide[i].visible); });
+    assert.ok(wide.filter(e => e.visible).length > narrow.filter(e => e.visible).length);
+    assert.ok(wide.some((e, i) => e.visible && !narrow[i].visible && (e.rightEdge < 0 || e.leftEdge > 1000 || e.center < 0 || e.center > 500)));
+});
+
+test('a tall stage spreads the ring vertically and a container sits at the origin around the rest', () => {
+    const { radialAspect } = sandbox.module.exports;
+    assert.equal(radialAspect(1000).key, 'wide');
+    assert.equal(radialAspect(560, 0.9).key, 'narrow');
+    const [sx, sy] = radialAspect(560, 1.9).stretch;
+    assert.ok(sy > 1.2 && sx < 1);
+    const largest = items.reduce((a, b) => (b.value > a.value ? b : a));
+    const placement = radialPlacement(items, 1, { width: 560, aspectRatio: 1.9, container: item => item === largest });
+    const index = items.indexOf(largest);
+    assert.equal(placement[index].u, 0);
+    assert.equal(placement[index].v, 0);
+    assert.ok(placement[index].container);
+    assert.equal(placement.filter(p => p.container).length, 1);
+});
+
+test('objects near a container\'s size fit, labels included, inside its outline', () => {
+    const big = [...items, { name: 'Wide labelled ruler near the container', value: 3.6e25 }, { name: 'Container', value: 1e26 }];
+    const container = item => item.name === 'Container';
+    const placement = radialPlacement(big, 1, { width: 1000, container });
+    const limit = 0.47 * 1e26;
+    big.forEach((item, i) => {
+        if (item.value < 1e26 / 40 || container(item)) return;
+        const o = placement[i], s = o.length, x = o.u * s, y = o.v * s;
+        const far = Math.max(...[y + s * o.box.top, y - s * o.box.bottom].map(cy => Math.hypot(Math.abs(x) + s * o.box.halfWidth, cy)));
+        assert.ok(far <= limit * 1.0001, `${item.name} reaches ${(far / limit).toFixed(2)} of the container`);
+    });
+});
+
+test('a container does not move objects far smaller than the ones placed around it', () => {
+    const big = [...items, { name: 'Wide labelled ruler near the container', value: 3.6e25 }, { name: 'Container', value: 1e26 }];
+    const plain = radialPlacement(big, 1, { width: 1000 });
+    const held = radialPlacement(big, 1, { width: 1000, container: item => item.name === 'Container' });
+    big.forEach((item, i) => {
+        if (item.value > 1e26 / 8 / 60 / 60) return;
+        assert.equal(held[i].u, plain[i].u, item.name);
+        assert.equal(held[i].v, plain[i].v, item.name);
+    });
+});

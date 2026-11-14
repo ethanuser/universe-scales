@@ -31,6 +31,12 @@
 //       Actual frame and JS timings; --gpu isolates visible models, --trace records Chromium GPU/paint work.
 //   node scripts/model_lab.cjs streaming OUT_DIR [--mobile]
 //       Delayed registry/mesh, zoom cutoffs, warm revisits and parsed-cache reuse after remount.
+//   node scripts/model_lab.cjs pan-return
+//       After a pan, zooming in and back out does not snap back onto the panned point.
+//   node scripts/model_lab.cjs toolbar
+//       Toolbar hover peek and scroll-momentum handling after B.
+//   node scripts/model_lab.cjs empty-scale [OUT_DIR]
+//       The detail panel between objects: nearest smaller and larger item buttons.
 //   node scripts/model_lab.cjs zoom-origin OUT_DIR [--mobile]
 //       Repeated wheel input returns a selected-item pan to the shared origin without jumps.
 //   node scripts/model_lab.cjs cache OUT_DIR
@@ -239,6 +245,124 @@ const commands = {
             if (results.some(r => !r.visible || !r.volumeCorrect || !r.rulerCorrect) || errors.length) process.exitCode = 1;
         }, Boolean(options.mobile));
     },
+    async 'pan-return'() {
+        // A sideways pan eases back to the shared center while zooming in, and zooming back out to
+        // the scale where the pan happened must not jump back onto the panned point.
+        await withBrowser('1280x800', async (page, base, errors) => {
+            await page.goto(`${base}/?dimension=length&item=Earth%20Diameter`);
+            await page.waitForSelector('.experience-stage-frame', { timeout: 30000 });
+            await page.waitForTimeout(3500);
+            const moonX = () => page.evaluate(() => {
+                const node = [...app.experiences.stage.querySelectorAll('.experience-object')]
+                    .find(g => g.getAttribute('aria-label') === 'Focus Moon');
+                const box = node?.getBoundingClientRect();
+                return box ? box.x + box.width / 2 : null;
+            });
+            const setZoom = value => page.evaluate(v => {
+                const input = document.querySelector('.experience-camera-slider input');
+                input.value = v; input.dispatchEvent(new Event('input', { bubbles: true }));
+            }, value);
+            const e0 = await page.evaluate(() => Number(document.querySelector('.experience-camera-slider input').value));
+            // Zoom out a decade first, so the selection lock is released, and note where the Moon sits.
+            await setZoom(e0 + 1); await page.waitForTimeout(2500);
+            const unpanned = await moonX();
+            const frame = await page.locator('.experience-stage-frame').boundingBox();
+            // Start on empty sky near the top, not on a model (a drag there rotates it).
+            await page.mouse.move(frame.x + 120, frame.y + 70);
+            await page.keyboard.down('Shift');   // Shift-drag always pans, even over a model.
+            await page.mouse.down();
+            await page.mouse.move(frame.x + 370, frame.y + 70, { steps: 12 });
+            await page.waitForTimeout(150);
+            await page.mouse.up();
+            await page.keyboard.up('Shift');
+            await page.waitForTimeout(1200);
+            const panned = await moonX();
+            await setZoom(e0 - 2.7); await page.waitForTimeout(3500);
+            await setZoom(e0 + 1); await page.waitForTimeout(3500);
+            const after = await moonX();
+            const checks = [
+                { test: 'the drag panned the view', passed: Math.abs(panned - unpanned) > 100, unpanned, panned },
+                { test: 'zooming back out does not return to the panned point', passed: Math.abs(after - unpanned) < 20, after },
+                { test: 'page errors', errors, passed: !errors.length },
+            ];
+            console.log(JSON.stringify(checks, null, 2));
+            if (checks.some(c => !c.passed)) process.exitCode = 1;
+        });
+    },
+    async toolbar() {
+        // A hidden bar peeks back on hover; after B brings it back, leftover scroll momentum does not hide it.
+        // Wheel events are dispatched in the page every 16 ms, like a trackpad; Playwright's own wheel
+        // waits for each frame, which software rendering makes far slower than real input.
+        await withBrowser('1280x800', async (page, base, errors) => {
+            await page.goto(`${base}/?dimension=length&item=Human%20Height`);
+            await page.waitForSelector('.experience-stage-frame', { timeout: 30000 });
+            await page.waitForTimeout(2500);
+            const hidden = () => page.evaluate(() => document.querySelector('.app').classList.contains('is-bar-hidden'));
+            const wheel = (count, deltaY) => page.evaluate(({ count, deltaY }) => new Promise(resolve => {
+                const stage = app.experiences.stageFrame.querySelector('.experience-stage') || app.experiences.stageFrame;
+                const box = stage.getBoundingClientRect();
+                let sent = 0;
+                const tick = () => {
+                    stage.dispatchEvent(new WheelEvent('wheel', { deltaY, clientX: box.x + box.width / 2,
+                        clientY: box.y + box.height / 2, bubbles: true, cancelable: true }));
+                    if (++sent < count) setTimeout(tick, 16); else resolve();
+                };
+                tick();
+            }), { count, deltaY });
+            const frame = await page.locator('.experience-stage-frame').boundingBox();
+            const cx = frame.x + frame.width / 2, cy = frame.y + frame.height / 2;
+            const checks = [];
+            await page.mouse.move(cx, cy);
+            await wheel(6, 30);
+            await page.waitForTimeout(350);
+            checks.push({ test: 'zooming hides the bar', passed: await hidden() });
+            await page.mouse.move(cx, 10, { steps: 4 });
+            await page.waitForTimeout(400);
+            checks.push({ test: 'hovering the bar area shows it', passed: !(await hidden()) });
+            await page.mouse.move(cx, cy, { steps: 4 });
+            await page.waitForTimeout(400);
+            checks.push({ test: 'leaving a peeked bar hides it again', passed: await hidden() });
+            // Momentum: wheel events keep arriving while B brings the bar back.
+            const momentum = wheel(30, 20);
+            await page.waitForTimeout(100);
+            await page.keyboard.press('b');
+            await momentum;
+            await page.waitForTimeout(350);
+            checks.push({ test: 'momentum after B does not hide the bar', passed: !(await hidden()) });
+            await wheel(6, 30);
+            await page.waitForTimeout(350);
+            checks.push({ test: 'a new zoom gesture hides it', passed: await hidden() });
+            checks.push({ test: 'page errors', errors, passed: !errors.length });
+            console.log(JSON.stringify(checks, null, 2));
+            if (checks.some(c => !c.passed)) process.exitCode = 1;
+        });
+    },
+    async 'empty-scale'({ positional }) {
+        // Between objects the detail panel names the nearest smaller and larger item; each is a button.
+        const [out = '/tmp/empty-scale-model-lab'] = positional;
+        fs.mkdirSync(out, { recursive: true });
+        await withBrowser('1280x800', async (page, base, errors) => {
+            await page.goto(`${base}/?dimension=length&item=Planck%20Length`);
+            await page.waitForSelector('.experience-stage-frame', { timeout: 30000 });
+            await page.waitForTimeout(3000);
+            await page.evaluate(() => {
+                const input = document.querySelector('.experience-camera-slider input');
+                input.value = -27; input.dispatchEvent(new Event('input', { bubbles: true }));
+            });
+            await page.waitForSelector('.experience-neighbor', { timeout: 15000 });
+            await page.waitForTimeout(600);
+            const shown = await page.evaluate(() => [...document.querySelectorAll('.experience-neighbor')]
+                .map(node => ({ name: node.querySelector('.experience-neighbor-name').textContent, title: node.title })));
+            await page.locator('.experience-detail').screenshot({ path: path.join(out, 'empty-scale-panel.png') });
+            await page.click('.experience-neighbor.is-larger');
+            await page.waitForTimeout(2500);
+            const selected = await page.evaluate(() => app.experiences.item.name);
+            const result = { shown, selected, errors,
+                passed: shown.length === 2 && shown.some(s => s.name === 'Planck Length') && selected === shown[0].name && !errors.length };
+            console.log(JSON.stringify(result, null, 2));
+            if (!result.passed) process.exitCode = 1;
+        });
+    },
     async 'zoom-origin'({ positional, options }) {
         const [out = '/tmp/zoom-origin-model-lab'] = positional;
         fs.mkdirSync(out, { recursive: true });
@@ -435,18 +559,16 @@ const commands = {
                     app.experiences.setMode('log', false);
                     app.experiences.setMode('interactive', false);
                 });
-                await page.waitForFunction(() => {
+                // Check in the same tick the instance is seen: the cache may evict it between calls.
+                const sharedGeometry = await (await page.waitForFunction(() => {
                     const view = app.experiences;
                     const target = view.items.find(item => item.name === 'Earth Diameter');
-                    return view.renderer?.modelStage?.instances.get(target)?.visible;
-                });
-                const sharedGeometry = await page.evaluate(() => {
+                    const instance = view.renderer?.modelStage?.instances.get(target);
+                    if (!instance?.visible) return false;
                     let shared = false;
-                    const view = app.experiences;
-                    const target = view.items.find(item => item.name === 'Earth Diameter');
-                    view.renderer.modelStage.instances.get(target).traverse(node => { shared ||= node.geometry === streamingGeometry; });
-                    return shared;
-                });
+                    instance.traverse(node => { shared ||= node.geometry === streamingGeometry; });
+                    return { shared };
+                })).jsonValue().then(value => value.shared);
                 checks.push({ test: 'remount reuses parsed geometry without another model request',
                     passed: sharedGeometry && requests === requestsBeforeRemount, sharedGeometry, requests });
                 await page.waitForTimeout(700);
@@ -454,14 +576,14 @@ const commands = {
                     passed: await page.evaluate(() => app.experiences.item.name === 'Earth Diameter') });
                 await page.evaluate(() => {
                     const view = app.experiences;
-                    const index = view.items.findIndex(item => item.name === 'Trans-Siberian Railway');
+                    const index = view.items.findIndex(item => item.name === 'Longest Lightning Flash');
                     if (index < 0 || view.modelEntry(view.items[index])) throw new Error('Choose a genuinely photo-only item');
                     view.focus(index);
                 });
                 await page.waitForFunction(() => {
                     const view = app.experiences;
                     return [...view.stage.querySelectorAll('.experience-object')].some(node =>
-                        node.getAttribute('aria-label') === 'Focus Trans-Siberian Railway' && node.querySelector('image'));
+                        node.getAttribute('aria-label') === 'Focus Longest Lightning Flash' && node.querySelector('image'));
                 });
                 checks.push({ test: 'genuinely photo-only objects still render photos', passed: true });
             } catch (error) {
@@ -623,9 +745,9 @@ const commands = {
             // A one-finger drag on empty space pans the scene (labels move with it) and
             // leaves the zoom unchanged.
             const labelX = () => page.evaluate(() => {
-                const label = [...app.experiences.stage.querySelectorAll('.journey-object-label')]
+                const label = [...app.experiences.stageFrame.querySelectorAll('.journey-object-label')]
                     .find(node => node.textContent === app.experiences.item.name);
-                return label ? Number(label.getAttribute('x')) : NaN;
+                return label ? label.getBoundingClientRect().left : NaN;
             });
             const beforePan = Number(await page.locator(slider).inputValue()), beforeX = await labelX();
             await touch('touchStart', empty);
@@ -654,6 +776,11 @@ const commands = {
                 Math.abs(Number(document.querySelector('.experience-camera-slider input').value) - target) < 0.0001,
             earthTarget, { timeout: 45000 });
             // iPhone Safari without element fullscreen follows this same fallback path.
+            // The pinch above hid the toolbar, so its handle has to bring the button back first.
+            const pinchHidBar = await page.evaluate(() => document.querySelector('.app').classList.contains('is-bar-hidden'));
+            await page.locator('#app-bar-handle').click();
+            await page.waitForFunction(() => !document.querySelector('.app').classList.contains('is-bar-collapsed'));
+            results.push({ test: 'pinch hides the toolbar and its handle restores it', passed: pinchHidBar });
             await page.evaluate(() => { app.experiences.fullscreenTarget().requestFullscreen = undefined; });
             await page.locator('.experience-fullscreen-button').click();
             await page.waitForFunction(() => app.experiences.fullscreenState?.fallback);
@@ -663,13 +790,14 @@ const commands = {
                 const button = view.fullscreenButton.getBoundingClientRect();
                 return { host: { x: host.x, y: host.y, width: host.width, height: host.height },
                     stageHeight: stage.height, overflow: view.host.scrollWidth > innerWidth + 1,
+                    barHidden: document.querySelector('.app').classList.contains('is-bar-hidden'),
                     buttonSize: Math.min(button.width, button.height), label: view.fullscreenButton.getAttribute('aria-label') };
             });
             results.push({ test: 'mobile immersive fallback', ...fullscreen,
-                passed: fullscreen.host.y === 0 && fullscreen.host.height >= 850 && fullscreen.stageHeight > 400 && !fullscreen.overflow && fullscreen.buttonSize >= 40 && fullscreen.label === 'Exit fullscreen' });
+                passed: fullscreen.host.y === 0 && fullscreen.host.height >= 850 && fullscreen.stageHeight >= fullscreen.host.height && fullscreen.barHidden && !fullscreen.overflow && fullscreen.buttonSize >= 40 && fullscreen.label === 'Exit fullscreen' });
             await page.screenshot({ path: path.join(out, 'length-fullscreen.png') });
             await page.keyboard.press('Escape');
-            results.push({ test: 'fallback Escape restores scrolling', passed: await page.evaluate(() => !app.experiences.fullscreenState && document.body.style.overflow !== 'hidden') });
+            results.push({ test: 'fallback Escape restores scrolling', passed: await page.evaluate(() => !app.experiences.fullscreenState && document.body.style.overflow !== 'hidden' && !document.querySelector('.app').classList.contains('is-bar-hidden')) });
             await page.evaluate(() => {
                 app.experiences.setMode('log');
                 app.experiences.setMode('interactive');
@@ -698,6 +826,8 @@ const commands = {
                 const host = app.experiences.host;
                 return host.scrollWidth <= innerWidth + 1 && app.experiences.stageFrame.getBoundingClientRect().height >= 220;
             }) });
+            await page.locator('#app-bar-handle').click();
+            await page.waitForFunction(() => !document.querySelector('.app').classList.contains('is-bar-collapsed'));
             await page.locator('.experience-fullscreen-button').click();
             results.push({ test: 'fallback button exit', passed: await page.evaluate(() => !app.experiences.fullscreenState) });
             results.push({ test: 'mobile page errors', errors, passed: !errors.length });

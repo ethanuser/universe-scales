@@ -88,8 +88,11 @@ def build(catalog, output):
 
     glb = VolumeGLB("Universe Scales Pleiades builder")
     bright = absolute < 1.0
-    add_cloud(glb, "bright-stars", model[bright], colors[bright], np.ones(bright.sum()), 1 / 110, 10)
-    add_cloud(glb, "stars", model[~bright], colors[~bright], np.clip(brightness[~bright] * 1.3, 0.25, 1), 1 / 210, 4)
+    # Stars are points of light, so they keep their brightness when the cluster is drawn small
+    # (conserve=False); only the dust glow conserves its total light like gas.
+    add_cloud(glb, "bright-stars", model[bright], colors[bright], np.ones(bright.sum()), 1 / 45, 10, conserve=False)
+    add_cloud(glb, "stars", model[~bright], colors[~bright], np.clip(brightness[~bright] * 1.3, 0.25, 1), 1 / 95, 5,
+              conserve=False)
     # Faint blue glow where starlight scatters off the dust cloud the cluster is passing through
     # (illustrative extent around the brightest stars).
     rng = np.random.default_rng(0x9135)

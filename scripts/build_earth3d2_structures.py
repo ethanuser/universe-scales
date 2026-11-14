@@ -134,8 +134,8 @@ def bridge():
         for x in np.arange(-half+6, half-6, 14):
             batch.beam([x, deck_y+.015, z], [min(x+5, half), deck_y+.015, z], .025, .12, markings)
     batch.write()
-    glb.label_node('Model scope', [0, tower_top+24, 0], 'MAIN SPAN ONLY · side spans omitted')
-    glb.label_node('Span definition', [0, -22, 0], '1,280 m · tower center to tower center')
+    glb.label_node('Model scope', [0, tower_top+24, 0], 'MAIN SPAN ONLY, side spans omitted')
+    glb.label_node('Span definition', [0, -22, 0], '1,280 m, tower center to tower center')
     note = ('Original dimensioned exterior diagram of the Golden Gate Bridge main span only. '
             'Tower centers are 4,200 ft (1,280.16 m) apart; the catalog rounds this to 1,280 m. '
             'The 90 ft deck width, 746 ft tower height, 500 ft tower height above the deck, '
@@ -147,7 +147,7 @@ def bridge():
     save(glb, 'golden-gate-main-span', 'Golden Gate Bridge Main Span', 1280, BRIDGE_SOURCE, note,
          dict(yaw=-38, pitch=12, layout_width_factor=1.04),
          dict(tower_center_span_m=span, cable_sag_m=sag, minor_geometry='authored exterior simplification'),
-         'Golden Gate Bridge · main span only')
+         'Golden Gate Bridge, main span only')
 
 
 def reflector(kind):
@@ -209,7 +209,7 @@ def reflector(kind):
          dict(yaw=-12, pitch=50, layout_width_factor=1.02, environment=.3),
          dict(diameter_m=diameter, nominal_curvature_radius_m=radius, active_deformation=False,
               panel_pattern='authored, not a measured panel layout'),
-         f'{"FAST" if fast else "Arecibo"} · {"nominal " if fast else "pre-collapse "}reflector only')
+         f'{"FAST" if fast else "Arecibo"}, {"nominal " if fast else "pre-collapse "}reflector only')
 
 
 if __name__ == '__main__':

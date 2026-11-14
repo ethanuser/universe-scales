@@ -52,8 +52,8 @@ def build():
     mesh(glb, 'Summit window sides extended to sea-level display datum', points, faces, wall)
     mesh(glb, 'Sea-level display base', [[xs[0], 0, zs[0]], [xs[-1], 0, zs[0]],
          [xs[-1], 0, zs[-1]], [xs[0], 0, zs[-1]]], [(0, 1, 2), (0, 2, 3)], wall)
-    glb.label_node('Scope qualifier', [0, float(h.max())+400, 0], 'KIBO SUMMIT WINDOW · massif continues beyond cut')
-    glb.label_node('Datum qualifier', [0, -250, 0], 'SEA-LEVEL DATUM · not the mountain’s base')
+    glb.label_node('Scope qualifier', [0, float(h.max())+400, 0], 'KIBO SUMMIT WINDOW, massif continues beyond cut')
+    glb.label_node('Datum qualifier', [0, -250, 0], 'SEA-LEVEL DATUM, not the mountain’s base')
     model_id = 'earth3d2-kilimanjaro'
     path = ROOT/f'content/visualizations/models/{model_id}.glb'; glb.write(path)
     entry = dict(id=model_id, source='https://registry.opendata.aws/terrain-tiles/',
@@ -63,7 +63,6 @@ def build():
                  license_url='https://github.com/tilezen/joerd/blob/master/docs/attribution.md',
                  license_files=['sources/earth3d2-kilimanjaro.md'], matches={'length': ['Mount Kilimanjaro']},
                  geometry='mesh', representation='dem_terrain', volume_semantics='not_applicable', closed_volume_checked=False,
-                 display_label='Kilimanjaro · summit window above sea level',
                  presentation=dict(reference_size=5895, yaw=-8, pitch=14, layout_width_factor=1.25),
                  note=('Actual Kibo summit terrain, sampled from Mapzen Terrarium tiles on a 50 m grid, with no vertical exaggeration or summit correction. '
                        'The authored 6.4 km square is a crop around the summit crater, not the full Kilimanjaro massif. '

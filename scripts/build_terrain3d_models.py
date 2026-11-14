@@ -31,13 +31,9 @@ HANDOFF = ROOT/'handoff/terrain3d'
 NE = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/'
 ATTRIBUTION = ('Mapzen / Tilezen; SRTM, GMTED2010 and United States 3DEP terrain courtesy of the U.S. Geological Survey; '
                'ETOPO1 ocean bathymetry courtesy of NOAA; Natural Earth public-domain map data; adaptation by Universe Scales.')
+# Angel Falls and Victoria Falls were retired on 2026-11-12: 30 m elevation data rounded away the
+# cliff and the gorge. scripts/build_measured_models.py now builds them from published dimensions.
 CONFIG = {
-    'angel-falls': dict(item='Angel Falls', value=979, center=(-62.53556, 5.9675), span=(1100, 1100), zoom=14, shape=(121, 121), gain=1, pitch=22, yaw=-90,
-        basis='https://en.wikipedia.org/wiki/Angel_Falls', palette='green',
-        note='A cropped DEM of the Auyan-tepui escarpment at the published waterfall coordinate. The 1.1 km window is geographic context for the 979 m total descent, not a scan of the falling water. SRTM rounds the cliff and does not resolve an overhang, water column or each cascade. No water ribbon, artificial cliff or height correction is added.'),
-    'victoria-falls': dict(item='Victoria Falls', value=1708, center=(25.858, -17.925), span=(2000, 1800), zoom=15, shape=(129, 145), gain=1, pitch=58,
-        basis='https://whc.unesco.org/en/list/509/', palette='green',
-        note='The present Zambezi gorge and upstream terrain around the falls, with a 2 km east-west context window. Calibration is the published 1,708 m width, not the DEM relief. SRTM smooths the narrow gorge; this is terrain, not a reconstruction of the seasonally changing water curtain. No invented waterfall surface is added.'),
     'gibraltar': dict(item='Strait of Gibraltar', value=14200, center=(-5.57,35.95), span=(18000,18000), zoom=12, shape=(161,161), gain=1, pitch=63,
         basis='https://en.wikipedia.org/wiki/Strait_of_Gibraltar', palette='green', ocean=True,
         note='An 18 km geographic window of the narrow crossing between Spain and Morocco, with actual NOAA ETOPO1 ocean-floor relief and a flat sea-level surface. The context window is larger than the catalog 14.2 km narrowest crossing; its crop edges are not measurement endpoints. Ocean depth is sampled explicitly from the coarse 1 arc-minute ETOPO1 grid, not a detailed strait sounding survey.'),

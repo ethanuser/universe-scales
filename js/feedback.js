@@ -11,7 +11,7 @@
     };
     const icon = kind => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[kind]}</svg>`;
     let stack = null;
-    function toast(message, kind = 'info') {
+    function toast(message, kind = 'info', duration = kind === 'error' ? 6000 : 2600) {
         if (!stack) {
             stack = Object.assign(document.createElement('div'), { className: 'app-toasts' });
             stack.setAttribute('role', 'status');
@@ -30,7 +30,7 @@
             note.classList.add('is-leaving');
             setTimeout(() => note.remove(), reduced() ? 0 : 160);
         };
-        setTimeout(close, kind === 'error' ? 6000 : 2600);
+        setTimeout(close, duration);
         note.addEventListener('click', close);
     }
     // A thin line under the top bar. It waits briefly, so fast loads show nothing.

@@ -22,6 +22,8 @@ const context = {
         }
     },
     GLTFLoader: class {},
+    // Imports are stripped; no procedural scenes in these registry tests.
+    proceduralModels: {},
     clone: value => value,
     fetch: async () => ({ ok: false }),
     window: { dispatchEvent() {} },

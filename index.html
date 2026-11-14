@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script type="importmap">{"imports":{"three":"./js/vendor/three/three.module.min.js"}}</script>
-    <script type="module" src="js/experiences/models.js?v=f5da3b980e"></script>
+    <script type="module" src="js/experiences/models.js?v=76018df5c3"></script>
     <title>Universe Scales</title>
     <link id="favicon" rel="icon" type="image/svg+xml" href="favicon-light.svg">
     <link rel="alternate icon" type="image/png" href="favicon.png">
@@ -14,10 +14,10 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="css/styles.css?v=84dbc35be3">
     <link rel="stylesheet" href="css/mobile.css?v=ce0f640be3">
-    <link rel="stylesheet" href="css/experiences.css?v=8595d63a1d">
+    <link rel="stylesheet" href="css/experiences.css?v=9c302e8627">
     <link rel="stylesheet" href="css/audio-experience.css?v=f5b4f1a171">
     <link rel="stylesheet" href="css/perception-experience.css?v=df53354866">
-    <link rel="stylesheet" href="css/app.css?v=9382df20d8">
+    <link rel="stylesheet" href="css/app.css?v=084fb8a0c8">
     <script src="https://d3js.org/d3.v7.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
@@ -36,6 +36,11 @@
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/icon-180.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Universe Scales">
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
 </head>
@@ -132,6 +137,9 @@
                     <span class="sr-only">Options</span>
                 </button>
             </div>
+            <button id="app-bar-handle" class="app-bar-handle" type="button" title="Hide toolbar (B)" aria-label="Hide toolbar">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6" /></svg>
+            </button>
         </header>
         <div id="dimension-browser-panel" class="dimension-browser-panel" hidden>
                 <div class="dimension-browser-toolbar">
@@ -214,6 +222,16 @@
                     <div id="music-toggle" class="app-choice" role="radiogroup" aria-labelledby="music-label">
                         <button type="button" role="radio" data-value="off" title="Music off (M)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4ZM17 9l5 6M22 9l-5 6" /></svg><span>Off</span></button>
                         <button type="button" role="radio" data-value="on" title="Music on (M)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4ZM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /></svg><span>On</span></button>
+                    </div>
+                </div>
+            </section>
+            <section class="app-drawer__section">
+                <h3>Toolbar</h3>
+                <div class="app-setting">
+                    <span class="app-setting__label" id="toolbar-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M12 21v-9M8 15l4-4 4 4" /></svg>While zooming</span>
+                    <div id="toolbar-toggle" class="app-choice" role="radiogroup" aria-labelledby="toolbar-label">
+                        <button type="button" role="radio" data-value="auto" aria-checked="true" title="Hide the toolbar while zooming"><span>Hide</span></button>
+                        <button type="button" role="radio" data-value="keep" aria-checked="false" title="Keep the toolbar visible while zooming"><span>Keep</span></button>
                     </div>
                 </div>
             </section>
@@ -416,6 +434,7 @@
                         <dl class="app-keys">
                             <dt><kbd>P</kbd></dt><dd>Show or hide the description panel</dd>
                             <dt><kbd>F</kbd></dt><dd>Full screen</dd>
+                            <dt><kbd>B</kbd></dt><dd>Show or hide the toolbar</dd>
                             <dt><kbd>T</kbd></dt><dd>Light or dark theme</dd>
                             <dt><kbd>N</kbd></dt><dd>Number notation</dd>
                             <dt><kbd>M</kbd></dt><dd>Music on or off</dd>
@@ -429,7 +448,7 @@
         </div>
     </div>
 
-    <script src="js/feedback.js?v=c381d33fbc" defer></script>
+    <script src="js/feedback.js?v=9f42d4482a" defer></script>
     <script src="js/dimension-icons.js?v=a4090cba70" defer></script>
     <script src="js/item-search.js?v=89fb9f2af1" defer></script>
     <script src="js/item-status.js?v=d2938f5859" defer></script>
@@ -441,18 +460,18 @@
     <script src="js/plot-overview.js?v=71fd992042" defer></script>
     <script src="js/experiences/math.js?v=54aaf7588e" defer></script>
     <script src="js/experiences/controls.js?v=c3382a2eca" defer></script>
-    <script src="js/experiences/area-maps.js?v=adb40b5c76" defer></script>
-    <script src="js/experiences/spatial.js?v=6086bb7c0f" defer></script>
+    <script src="js/experiences/area-maps.js?v=5973f7ab0f" defer></script>
+    <script src="js/experiences/spatial.js?v=a118adecb2" defer></script>
     <script src="js/experiences/motion-math.js?v=ea5a56c662" defer></script>
     <script src="js/experiences/motion.js?v=0d2d8b85b1" defer></script>
     <script src="js/experiences/perception.js?v=c8c3b660af" defer></script>
-    <script src="js/experiences/journey.js?v=52ba6f161d" defer></script>
+    <script src="js/experiences/journey.js?v=3906cf20c0" defer></script>
     <script src="js/experiences/audio-math.js?v=f55f282587" defer></script>
     <script src="js/experiences/audio.js?v=8743d57c45" defer></script>
-    <script src="js/experiences/controller.js?v=c06a6eb5fc" defer></script>
+    <script src="js/experiences/controller.js?v=b3d9ee5dc6" defer></script>
     <script src="js/script.js?v=ca774513c1" defer></script>
     <script src="js/mobile.js?v=9b915523c0" defer></script>
-    <script src="js/app-shell.js?v=aaea70706f" defer></script>
+    <script src="js/app-shell.js?v=c9c9c545ef" defer></script>
 </body>
 
 </html>

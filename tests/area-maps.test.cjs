@@ -54,6 +54,10 @@ test('Published map entries have unique display matches and pinned geographic fi
         assert.equal(data.features.length,1);
         assert.ok(['Polygon','MultiPolygon'].includes(data.features[0].geometry.type));
     }
-    assert.ok(!manifest.entries.some(e=>['Manhattan','Rhode Island'].includes(e.name)),
-        'Rejected land/water boundary mismatches must not silently return');
+    // Manhattan and Rhode Island list land areas: their outlines must have the water cut out.
+    for (const entry of manifest.entries.filter(e=>['Manhattan','Rhode Island'].includes(e.name))) {
+        const source=geographic.items.find(item=>item.id===entry.id);
+        assert.equal(source.quantity_definition,'Land area',entry.name);
+        assert.match(source.clip_source,/AREAWATER/,entry.name);
+    }
 });

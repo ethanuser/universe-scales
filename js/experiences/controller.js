@@ -511,10 +511,12 @@
             document.documentElement.style.overflow = 'hidden';
             document.body.style.overflow = 'hidden';
             const fallback = () => {
-                if (request !== this.fullscreenRequest || !this.fullscreenState) return;
+                if (request !== this.fullscreenRequest || !this.fullscreenState || this.fullscreenState.fallback) return;
+                if (document.fullscreenElement === target) return;
                 this.fullscreenState.fallback = true;
                 // The app shell already fills the window; only a bare explorer needs the overlay.
                 if (target === this.host) this.host.classList.add('experience-fullscreen-fallback');
+                else this.enterWindowFill();
                 document.body.classList.add('experience-fullscreen-active');
                 this.updateFullscreenButton(true);
                 this.renderer?.render(this.clock.time);
@@ -523,6 +525,8 @@
                 fallback();
                 return;
             }
+            // Embedded browsers can leave the request unanswered, which would look like a dead button.
+            setTimeout(fallback, 1000);
             try {
                 Promise.resolve(target.requestFullscreen()).then(() => {
                     if (request !== this.fullscreenRequest) {
@@ -541,6 +545,17 @@
                 fallback();
             }
         }
+        // iPhone browsers refuse full screen for anything but video, so the view takes all of the
+        // window instead, and the first time says how to lose the address bar as well.
+        enterWindowFill() {
+            globalThis.AppBar?.setHidden(true);
+            if (globalThis.matchMedia?.('(display-mode: standalone), (display-mode: fullscreen)').matches) return;
+            try {
+                if (localStorage.getItem('scale-fullscreen-tip')) return;
+                localStorage.setItem('scale-fullscreen-tip', '1');
+            } catch {}
+            globalThis.AppFeedback?.toast('This browser keeps its address bar. Add the site to your Home Screen to remove it.', 'info', 7000);
+        }
         exitFullscreen() {
             if (!this.fullscreenState) return;
             const native = this.fullscreenState.native || document.fullscreenElement === this.fullscreenTarget();
@@ -557,6 +572,7 @@
             this.fullscreenRequest++;
             this.fullscreenState = null;
             document.removeEventListener('fullscreenchange', this.onFullscreenChange);
+            if (state.fallback && this.fullscreenTarget() !== this.host) globalThis.AppBar?.setHidden(false);
             this.host?.classList.remove('experience-fullscreen-fallback');
             document.body.classList.remove('experience-fullscreen-active');
             document.documentElement.style.overflow = state.htmlOverflow;
@@ -631,8 +647,15 @@
         }
         // Nothing is in view at the camera's scale (for example the empty decades between
         // the Planck length and quarks): show no object description until something is.
-        clearFocus() {
-            if (this.noFocus) return;
+        clearFocus(neighbors) {
+            // neighbors: { smaller, larger } item indices around the camera's scale.
+            const changed = neighbors && (neighbors.smaller !== this.emptyNeighbors?.smaller ||
+                neighbors.larger !== this.emptyNeighbors?.larger);
+            if (neighbors) this.emptyNeighbors = neighbors;
+            if (this.noFocus) {
+                if (changed) { clearTimeout(this.detailTimer); this.detailTimer = setTimeout(() => { if (this.active && this.noFocus) this.showEmptyDetail(); }, 160); }
+                return;
+            }
             this.noFocus = true;
             this.explicitSelection = false;
             if (this.pickerCurrent) this.pickerCurrent.textContent = 'Search items';
@@ -643,9 +666,34 @@
         showEmptyDetail() {
             this.detailImage = null;
             const empty = dom('div', 'experience-detail-empty');
-            empty.append(dom('h2', '', 'No objects at this scale'),
-                dom('p', '', 'Zoom in or out to find the next object, or search for one by name.'));
+            const { smaller, larger } = this.emptyNeighbors || {};
+            const unit = this.app.getCurrentUnitDefinition()?.symbol || '';
+            // The nearest object on each side of the empty stretch, one click away.
+            const card = (index, direction) => {
+                const item = this.items[index];
+                if (!item) return null;
+                const button = dom('button', `experience-neighbor is-${direction}`);
+                button.type = 'button';
+                button.title = `${direction === 'smaller' ? 'Zoom in' : 'Zoom out'} to ${item.name}`;
+                button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21M7.5 10.5h6${direction === 'smaller' ? 'M10.5 7.5v6' : ''}" /></svg>`;
+                // Only an image already known to exist: guessing paths requests missing files.
+                const override = this.explorerImages?.[this.dimension]?.[item.name] || this.assets.images?.[this.dimension]?.[item.name];
+                const known = override?.src || this.images.get(item);
+                const thumb = dom('img', 'experience-neighbor-thumb');
+                Object.assign(thumb, { alt: '', decoding: 'async' });
+                if (known) thumb.src = known;
+                else thumb.classList.add('is-missing');
+                const text = dom('span', 'experience-neighbor-text');
+                const value = dom('span', 'experience-neighbor-value');
+                value.innerHTML = this.app.formatTooltipValueHTML(this.app.formatValueForCurrentUnit(item.value, 2, true), unit);
+                text.append(dom('span', 'experience-neighbor-name', item.name), value);
+                button.append(thumb, text);
+                button.addEventListener('click', () => this.focus(index));
+                return button;
+            };
+            empty.append(dom('h2', '', 'Empty scale'), ...[card(larger, 'larger'), card(smaller, 'smaller')].filter(Boolean));
             this.detail.replaceChildren(empty);
+            this.app.typesetMathIfReady?.(empty);
         }
         updateDetail() {
             clearTimeout(this.detailTimer);

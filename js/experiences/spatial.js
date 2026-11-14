@@ -15,17 +15,27 @@
         const wanted = 0.55 * Math.min(box.width, box.height) / (ScaleJourney.RADIAL_SIZE * scale);
         return Math.log10(clamp(wanted || 1.8, 1.2, 4));
     }      // an object this large on screen counts as "in view"
-    // Item names: when two collide, the smaller object's name fades out over a moment rather
-    // than vanishing, and comes back the same way. A fading name no longer takes up room.
-    const LABEL_FADE_SECONDS = 0.22;
-    function labelFader(redraw) {
+    // Item names live in their own SVG layer above the stage. The stage is rebuilt every frame,
+    // and rebuilding about 25 text nodes each time was most of the layout work while zooming, so
+    // these nodes persist and only their transform and opacity change. They are set at a fixed
+    // size and scaled, which also avoids shaping the text again at every new size.
+    // When two names collide, the smaller object's name fades out over a moment rather than
+    // vanishing, and comes back the same way. A fading name no longer takes up room.
+    const LABEL_FADE_SECONDS = 0.22, LABEL_BASE_PX = 100;
+    function labelFader(ctx, redraw) {
         const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+        const layer = svg('svg', { class: 'experience-label-layer', 'aria-hidden': 'true' });
+        ctx.stageFrame.append(layer);
+        const nodes = new Map(), shown = new Set();
         let alpha = new Map(), time = 0, frame = 0;
-        return (stage, labels) => {
+        return labels => {
+            const viewBox = ctx.stage.getAttribute('viewBox');
+            if (layer.getAttribute('viewBox') !== viewBox) layer.setAttribute('viewBox', viewBox);
             const now = performance.now();
             const step = reduceMotion.matches ? 1 : Math.min(0.05, (now - time) / 1000) / LABEL_FADE_SECONDS;
             time = now;
             const next = new Map(), kept = [];
+            const visible = new Set();
             let moving = false;
             for (const label of labels.sort((a, b) => b.rank - a.rank)) {
                 const previous = alpha.get(label.key);
@@ -40,11 +50,33 @@
                     : Math.max(target, (previous ?? target) - step);
                 next.set(label.key, value);
                 if (value !== target) moving = true;
-                if (!blocked) kept.push(box);
+                if (!blocked) kept.push({ ...box, priority: label.selected ? 200 : 100 });
                 if (value <= 0) continue;
-                label.text.setAttribute('opacity', label.opacity * value);
-                stage.append(label.text);
+                let node = nodes.get(label.key);
+                if (!node) {
+                    node = svg('text', { 'text-anchor': 'middle', class: 'journey-object-label' }, label.name);
+                    nodes.set(label.key, node);
+                    layer.append(node);
+                }
+                node.setAttribute('transform', `translate(${label.x} ${label.y}) scale(${label.fontSize / LABEL_BASE_PX})`);
+                node.setAttribute('opacity', label.opacity * value);
+                if (label.selected !== node._selected) {
+                    node._selected = label.selected;
+                    node.classList.toggle('is-selected', label.selected);
+                }
+                if (node._hidden) { node._hidden = false; node.style.display = ''; }
+                visible.add(label.key);
             }
+            for (const key of shown) {
+                if (visible.has(key)) continue;
+                const node = nodes.get(key);
+                node._hidden = true;
+                node.style.display = 'none';
+            }
+            shown.clear();
+            for (const key of visible) shown.add(key);
+            // Model annotations give way to these names (resolveLabelCollisions).
+            ctx.stage._labelBoxes = kept;
             alpha = next;
             if (moving && !frame) frame = requestAnimationFrame(() => { frame = 0; redraw(); });
         };
@@ -199,8 +231,33 @@
         const box = stageSize(ctx.stage);
         const width = box.width < 600 ? 560 : 1000;
         const left = (1000 - width) / 2;
-        ctx.stage.setAttribute('viewBox', `${left} 0 ${width} 500`);
-        return { left, width, scale: Math.min(box.width / width, box.height / 500) || 1 };
+        // Setting it invalidates the whole SVG even when the value is the same.
+        const viewBox = `${left} 0 ${width} 500`;
+        if (ctx.stage.getAttribute('viewBox') !== viewBox) ctx.stage.setAttribute('viewBox', viewBox);
+        const scale = Math.min(box.width / width, box.height / 500) || 1;
+        // The viewBox is centered and letterboxed, so a window wider or taller than 2:1
+        // shows more of the stage than the viewBox itself; cull against what is shown.
+        const shownWidth = Math.max(width, (box.width || 0) / scale), shownHeight = Math.max(500, (box.height || 0) / scale);
+        const bounds = { left: 500 - shownWidth / 2, width: shownWidth, top: 250 - shownHeight / 2, height: shownHeight };
+        const aspectRatio = shownHeight / shownWidth;
+        return { left, width, scale, bounds, aspectRatio, placementKey: ScaleJourney.radialAspect(width, aspectRatio).key };
+    }
+    const inBounds = (view, x, y) => x >= view.bounds.left && x <= view.bounds.left + view.bounds.width &&
+        y >= view.bounds.top && y <= view.bounds.top + view.bounds.height;
+    // The observable universe's model has a cutaway facing the viewer, a hole about a quarter
+    // of its drawn extent in radius. Once that hole covers the whole stage nothing of the shell
+    // is visible, so stop drawing it rather than carry an enormous depth range.
+    // Zooming inside it, the container dissolves so the objects it holds stand out: fully
+    // drawn up to 0.75 times the stage's smaller side (about its own framed size), gone by 1.6 times.
+    function containerFade(view, extent) {
+        const t = clamp((extent / Math.min(view.bounds.width, view.bounds.height) - 0.75) / 0.85, 0, 1);
+        return 1 - t * t * (3 - 2 * t);
+    }
+    function containerCoversStage(view, x, center, extent) {
+        const { left, top, width, height } = view.bounds;
+        const far = Math.max(...[[left, top], [left + width, top], [left, top + height], [left + width, top + height]]
+            .map(([cx, cy]) => Math.hypot(cx - x, cy - center)));
+        return 0.2 * extent > far;
     }
     const mix = (a, b, amount) => a.map((value, index) =>
         Math.round(value + (b[index] - value) * clamp(amount, 0, 1))
@@ -273,6 +330,22 @@
             }
             return ScaleJourney.radialReturnPan(point, exponent * f, anchor.exponent * f, anchor.manual ? 2 : 1);
         };
+        // The return of a manual pan to the shared center is one-way. Once it has finished the
+        // pan is forgotten, and reversing the zoom partway keeps the view where it is now, so
+        // zooming back past the scale where you panned never re-centers on that point.
+        let panTrack = null;
+        const settlePan = exponent => {
+            if (!anchor?.manual || panGlide) { panTrack = null; return; }
+            const point = panAt(exponent);
+            // Both eases end at exactly zero.
+            if (point.x === 0 && point.y === 0) { anchor = null; panTrack = null; return; }
+            if (panTrack?.anchor === anchor && exponent !== panTrack.exponent) {
+                const direction = Math.sign(exponent - panTrack.exponent);
+                if (panTrack.direction && direction !== panTrack.direction && exponent !== anchor.exponent)
+                    anchor = { x: point.x, y: point.y, exponent, manual: true };
+                panTrack = { anchor, exponent, direction };
+            } else if (panTrack?.anchor !== anchor) panTrack = { anchor, exponent, direction: 0 };
+        };
         const freezePan = () => {
             if (!layoutOptions().radial || !panGlide) return;
             anchor = { ...panAt(camera.value), exponent: camera.value };
@@ -301,6 +374,7 @@
             }
             const options = layoutOptions();
             if (options.radial) {
+                settlePan(camera.value);
                 if (camera.glideTime == null) {
                     // An explicit selection holds while its object stays near the size it was
                     // framed at; zooming further away deselects it.
@@ -316,7 +390,12 @@
                         // Otherwise describe the on-screen object nearest the camera's scale,
                         // or nothing when no object is in view.
                         const best = observed.reduce((a, b) => (!a || b.distance < a.distance ? b : a), null);
-                        if (!best || best.distance > 1) ctx.clearFocus();
+                        if (!best || best.distance > 1) {
+                            // Items are sorted by size; name the nearest on each side of the camera.
+                            const larger = ctx.items.findIndex((_, i) => ScaleJourney.frameExponent(ctx.items, i, order) > camera.value);
+                            ctx.clearFocus({ smaller: larger === -1 ? ctx.items.length - 1 : larger - 1,
+                                larger: larger === -1 ? null : larger });
+                        }
                         else if (best.index !== ctx.index || ctx.noFocus || ctx.explicitSelection) ctx.focus(best.index, false);
                     }
                 }
@@ -418,8 +497,9 @@
         const wheel = e => {
             e.preventDefault();
             const pixels = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
-            // Trackpad pinches arrive as Ctrl + wheel with small deltas; scale them up.
-            move(-clamp(pixels * (e.ctrlKey ? 0.006 : 0.00045), -0.16, 0.16));
+            // Trackpad pinches arrive as Ctrl + wheel with small deltas; scale them up. The owner
+            // found the pinch direction backwards, so a pinch runs opposite to the scroll mapping.
+            move((e.ctrlKey ? 1 : -1) * clamp(pixels * (e.ctrlKey ? 0.006 : 0.00045), -0.16, 0.16));
         };
         zoom.input.addEventListener('input', sliderInput, true);
         ctx.stageFrame.addEventListener('wheel', wheel, { passive: false });
@@ -505,6 +585,7 @@
             render();
         };
         return { update: () => { ctx.updateComparison(); }, frameTo: hop, radialPan: panAt, zoomBy: move, overview,
+            target: () => camera.target,
             // The renderer reports which objects it actually drew on screen, and how far each
             // is (in decades) from the camera's ring size; apply() chooses among them.
             observe: list => { observed = list; },
@@ -528,22 +609,27 @@
         zoom.input.setAttribute('aria-label', 'Scale camera');
         let areaMaps, modelStage, disposed = false, rulerHTML, attributedModel = null;
         let placement, placementWidth, placementReady;
-        const fadeLabels = labelFader(() => render());
+        // Area items without an equal-area map can show a 3D model, calibrated in the registry so
+        // its drawn cross-section (or, for a surface area, the object at true size) fits the area.
+        const areaModel = item => order === 2 && !areaMaps?.entry(item) ? modelStage?.entry(item) : null;
+        const fadeLabels = labelFader(ctx, () => render());
         const widthFactor = item => {
             const map = areaMaps?.entry(item);
             if (map) return map.width;
-            if (order === 2 && /cross-section|surface area|disk|boundary/i.test(item.name)) return 2 / Math.sqrt(Math.PI);
+            if (order === 2 && !areaModel(item) && /cross-section|surface area|disk|boundary/i.test(item.name)) return 2 / Math.sqrt(Math.PI);
             const model = modelStage?.entry(item);
             if (!model) return 1;
             return (model.presentation?.layout_width_factor ?? 1) *
                 (order === 3 && model.geometry === 'sphere' ? Math.cbrt(6 / Math.PI) : 1);
         };
+        // A model flagged as a container (the observable universe) is centered around the rest.
+        const container = item => Boolean(modelStage?.entry(item)?.presentation?.container);
         // Every spatial dimension uses the radial (Scale of the Universe) arrangement.
         const radial = true;
         const extentFactor = item => {
             const map = areaMaps?.entry(item);
             if (map) return map.height;
-            if (order === 2 && /cross-section|surface area|disk|boundary/i.test(item.name)) return 2 / Math.sqrt(Math.PI);
+            if (order === 2 && !areaModel(item) && /cross-section|surface area|disk|boundary/i.test(item.name)) return 2 / Math.sqrt(Math.PI);
             return modelStage?.entry(item)?.presentation?.display_extent_factor ?? 1;
         };
         // An item's world position in the radial layout (units of its own length).
@@ -572,13 +658,15 @@
             : order === 2
             ? 'Equal Earth maps preserve relative area: each full colored footprint, not its rectangular frame, equals the listed area. Planet maps unfold the whole globe under the listed spherical convention. Geographic outlines retain their source shapes, uniformly calibrated to the catalog area. Other disks/squares show equivalent area; their photos only identify the subject. Source and boundary conventions appear in each map note.'
             : 'Spherical models use diameter = (6V/pi)^(1/3). Explicitly volume-calibrated closed meshes enclose the listed representative volume; see each model note. Other models and photos use an equivalent-volume span V^(1/3), not a measured outline or mesh volume. Container capacity is not the volume of its material. Spacing is editorial.';
-        ctx.modelEntry = item => order === 2 ? areaMaps?.entry(item) : modelStage?.entry(item);
+        ctx.modelEntry = item => order === 2 ? areaMaps?.entry(item) || areaModel(item) : modelStage?.entry(item);
         const attachModels = () => {
-            if (disposed || order === 2 || modelStage || !root.ScaleModels) return;
+            if (disposed || modelStage || !root.ScaleModels) return;
             modelStage = new ScaleModels.ModelStage(ctx, render, () => {
                 const factor = modelStage?.entry(ctx.item)?.presentation?.focus_scale_factor;
                 const exponent = ScaleJourney.frameExponent(ctx.items, ctx.index, order) - frameZoom(ctx);
-                if (factor && Math.abs(zoom.value - exponent) < 0.05)
+                // Compare with where the camera is headed: a linked item is often still gliding
+                // to its first frame when the registry arrives.
+                if (factor && Math.abs(navigationControl.target() - exponent) < 0.05)
                     navigationControl.frameTo(exponent + Math.log10(factor), ctx.index, 1);
             });
             ctx.updateDetail();
@@ -591,7 +679,7 @@
                 ctx.updateDetail();
                 const exponent = ScaleJourney.frameExponent(ctx.items, ctx.index, order) - frameZoom(ctx);
                 const factor = areaMaps.entry(ctx.item)?.presentation.focus_scale_factor || 1;
-                if (Math.abs(zoom.value - exponent) < 0.05)
+                if (Math.abs(navigationControl.target() - exponent) < 0.05)
                     navigationControl.frameTo(exponent + Math.log10(factor), ctx.index, 1);
                 render();
             }
@@ -601,10 +689,10 @@
         // instead of empty slots that fill in. Larger, still-offscreen items load too:
         // zooming out brings them in from the edges.
         function prefetchModels(entries, view) {
-            if (order === 2 || !modelStage?.registryReady || modelStage.unavailable) return;
+            if (!modelStage?.registryReady || modelStage.unavailable) return;
             const wanted = [];
             for (const { item, size } of entries) {
-                const entry = modelStage.entry(item);
+                const entry = order === 2 ? areaModel(item) : modelStage.entry(item);
                 if (!entry || modelStage.usedItems.has(item)) continue;
                 const drawn = size * (entry.presentation?.display_extent_factor ?? 1) * view.scale;
                 if (drawn < MIN_MODEL_PX / 8 || drawn > 12 * view.width * view.scale) continue;
@@ -649,14 +737,14 @@
             ctx.stageFrame.style.background = `radial-gradient(ellipse at 35% 35%,rgb(${sky.join(',')}),rgb(${edgeSky.join(',')}))`;
             ctx.stage.style.color = `rgb(${fg.join(',')})`;
             ctx.stageFrame.style.setProperty('--journey-ink', ctx.stage.style.color);
-            ctx.stage.style.setProperty('--journey-label-halo', `rgb(${sky.join(',')})`);
+            ctx.stageFrame.style.setProperty('--journey-label-halo', `rgb(${sky.join(',')})`);
             ruler.style.color = ctx.stage.style.color;
             // Keep nearby offscreen objects mounted so the SVG viewport, rather than
             // JavaScript culling, controls the exact moment they cross an edge.
-            const ready = order === 2 ? areaMaps?.entries.size : modelStage?.registryReady;
-            if (radial && (!placement || placementWidth !== view.width || placementReady !== ready)) {
-                placement = ScaleJourney.radialPlacement(ctx.items, order, { ...view, widthFactor, extentFactor });
-                placementWidth = view.width;
+            const ready = order === 2 ? `${areaMaps?.entries.size}|${Boolean(modelStage?.registryReady)}` : modelStage?.registryReady;
+            if (radial && (!placement || placementWidth !== view.placementKey || placementReady !== ready)) {
+                placement = ScaleJourney.radialPlacement(ctx.items, order, { ...view, widthFactor, extentFactor, container });
+                placementWidth = view.placementKey;
                 placementReady = ready;
             }
             const entries = radial
@@ -666,35 +754,42 @@
                     ...view,
                     widthFactor,
                     ...navigationControl.focusOptions(),
+                    left: view.bounds.left, width: view.bounds.width,
                     overscan: view.width * 0.75
                 });
             const labels = [], onScreen = [];
             const ringPx = ScaleJourney.RADIAL_SIZE * 0.85 * view.scale;
-            entries.filter(entry => entry.visible).forEach(({item, index, x, y, size, center}) => {
+            entries.filter(entry => entry.visible).forEach(({item, index, x, y, size, center, container: holds}) => {
                 const entry = ctx.modelEntry(item);
                 // A sphere's diameter differs from the cube root of its volume.
                 const visualSize = order === 3 && entry?.geometry === 'sphere' ? size * Math.cbrt(6 / Math.PI) : size;
                 const modelExtent = entry?.presentation?.display_extent_factor ?? 1;
+                const model3d = order === 2 ? areaModel(item) : entry;
                 const extent = areaMaps?.entry(item) ? size * Math.max(entry.width, entry.height)
-                    : order === 2 && /cross-section|surface area|disk|boundary/i.test(item.name)
+                    : order === 2 && !model3d && /cross-section|surface area|disk|boundary/i.test(item.name)
                     ? size * 2/Math.sqrt(Math.PI) : visualSize * modelExtent;
                 // Sub-pixel objects would still fetch their GLB or photo; they load when they grow.
                 if (extent * view.scale < MIN_DRAWN_PX) return;
                 // Do not flash a photo while the model registry/mesh loads, or
                 // substitute one when a distant model crosses its draw threshold.
-                const useModel = order !== 2 && entry && !modelStage?.unavailable;
-                if (order !== 2 && !modelStage?.registryReady && !modelStage?.unavailable) return;
+                const useModel = Boolean(model3d) && !modelStage?.unavailable;
+                if (!areaMaps?.entry(item) && !modelStage?.registryReady && !modelStage?.unavailable) return;
                 if (radial && useModel && extent * view.scale < MIN_MODEL_PX) return;
-                if (x >= view.left && x <= view.left + view.width && center >= 0 && center <= 500 &&
-                    extent * view.scale >= IN_VIEW_PX)
+                if (holds && (containerFade(view, extent) === 0 || containerCoversStage(view, x, center, extent))) return;
+                // An object a dozen times larger than the stage only frames the view: the camera is
+                // deep inside its outline (objects near a container's size can sit at the center).
+                if (!holds && extent > 12 * Math.max(view.bounds.width, view.bounds.height)) return;
+                if (inBounds(view, x, center) && extent * view.scale >= IN_VIEW_PX)
                     onScreen.push({ index, distance: Math.abs(Math.log10(extent * view.scale / ringPx)) });
                 const g = ctx.object(ctx.stage, item, x, y, extent, extent, { image: false });
                 if (useModel) {
                     g.dataset.modelIndex = ctx.items.indexOf(item);
                     g.style.pointerEvents = 'none';
                 }
-                if (useModel) g.dataset.modelState = modelStage.draw(item, x, y, visualSize) ? 'ready' : 'loading';
-                else if (!areaMaps?.draw(g, item, x, y, size)) {
+                if (useModel) {
+                    g.dataset.modelState = modelStage.draw(item, x, y, visualSize) ? 'ready' : 'loading';
+                    if (holds) modelStage.setFade(item, containerFade(view, extent));
+                } else if (!areaMaps?.draw(g, item, x, y, size)) {
                     const src = ctx.image(item);
                     if (order === 2) {
                         const circular = /cross-section|surface area|disk|boundary/i.test(item.name);
@@ -707,24 +802,24 @@
                         preserveAspectRatio:'xMidYMax meet' }));
                 }
                 // Radial view: a name is a fixed fraction of its object's drawn size at every
-                // zoom, so it shrinks away with the object instead of fading.
+                // zoom, so it shrinks away with the object instead of fading. A long name never
+                // grows wider than the stage.
                 const drawnPx = extent * view.scale;
-                const fontSize = radial ? ScaleJourney.LABEL_EM * extent : 19 * extent / ScaleJourney.BASE_SIZE;
+                const name = entry?.display_label || item.name;
+                const fontSize = radial ? Math.min(ScaleJourney.LABEL_EM * extent, 0.9 * view.width / (0.56 * name.length))
+                    : 19 * extent / ScaleJourney.BASE_SIZE;
                 const labelOpacity = radial ? 1 : clamp((fontSize * view.scale - 7) / 5, 0, 1);
                 const selected = item === ctx.item && ctx.explicitSelection;
                 if (labelOpacity > 0) {
-                    const name = entry?.display_label || item.name;
                     const labelY = radial ? y + fontSize * 1.25 : y + fontSize * 1.8;
-                    const text = svg('text',{x,y:labelY,'text-anchor':'middle',class:'journey-object-label',style:`font-size:${fontSize}px${selected ? ';font-weight:700' : ''}`,opacity:labelOpacity},name);
-                    text.dataset.labelPriority = selected ? '200' : '100';
-                    labels.push({ key: item.name, text, x, y: labelY, fontSize, opacity: labelOpacity, width: 0.56 * fontSize * name.length,
+                    labels.push({ key: item.name, name, x, y: labelY, fontSize, opacity: labelOpacity, selected, width: 0.56 * fontSize * name.length,
                         rank: (selected ? 1e9 : 0) + drawnPx });
                 }
             });
             navigationControl.observe(onScreen);
             prefetchModels(entries, view);
             // The selected item's name wins, then larger objects' names.
-            fadeLabels(ctx.stage, labels);
+            fadeLabels(labels);
             modelStage?.finish(zoom.value);
             const rulerWidth = 112;
             const rulerValue = power(zoom.value) * rulerWidth / ((radial ? ScaleJourney.RADIAL_SIZE : ScaleJourney.BASE_SIZE) * view.scale);
@@ -750,7 +845,7 @@
                     ctx.attribution.append(basis);
                 }
             } else if (current) {
-                const source = dom('a', '', `${order === 2 ? 'Map' : '3D model'}: ${current.author}`);
+                const source = dom('a', '', `${order === 2 && !String(current.src).endsWith('.glb') ? 'Map' : '3D model'}: ${current.author}`);
                 source.href = current.source;
                 source.target = '_blank';
                 source.rel = 'noopener noreferrer';
@@ -787,7 +882,7 @@
     R.counts = ctx => {
         const zoom=ctx.zoomControl(1,'Count window');
         let examples=0,disposed=false,placement,placementWidth;
-        const fadeLabels=labelFader(()=>render());
+        const fadeLabels=labelFader(ctx,()=>render());
         // Counts use the same radial arrangement as the spatial explorers: each total is a
         // square of tiles whose side grows with the square root of the count.
         const radialWorld = index => placement?.[index] &&
@@ -805,9 +900,9 @@
             ctx.stage.replaceChildren();
             const view=viewport(ctx);
             const each=power(Math.max(0,Math.ceil(zoom.value-3.5)));
-            if(!placement||placementWidth!==view.width){
+            if(!placement||placementWidth!==view.placementKey){
                 placement=ScaleJourney.radialPlacement(ctx.items,2,{...view});
-                placementWidth=view.width;
+                placementWidth=view.placementKey;
             }
             const rows=ScaleJourney.radialLayout(ctx.items,zoom.value/2,2,{...view,placement,overscan:40,pan:nav.radialPan(zoom.value)});
             const defs=svg('defs'); ctx.stage.append(defs);
@@ -815,7 +910,7 @@
             const onScreen=[], labels=[], ringPx=ScaleJourney.RADIAL_SIZE*0.85*view.scale;
             variants.hidden=!/Legal Go positions/i.test(ctx.item.name);
             for(const {item,index,x,y,size,center} of rows.filter(p=>p.visible&&p.size*view.scale>=1&&p.size<=5000)){
-                if(x>=view.left&&x<=view.left+view.width&&center>=0&&center<=500&&size*view.scale>=IN_VIEW_PX)
+                if(inBounds(view,x,center)&&size*view.scale>=IN_VIEW_PX)
                     onScreen.push({index,distance:Math.abs(Math.log10(size*view.scale/ringPx))});
                 const g=ctx.object(ctx.stage,item,x,y,size,size,{image:false});
                 const go=/Legal Go positions/i.test(item.name);
@@ -842,15 +937,13 @@
                     if(remainder)g.append(svg('rect',{x:x-extent/2,y:y-extent+fullRows*cell,width:remainder*cell,height:cell,fill:`url(#${id})`,'data-replicas':remainder}));
                     if(represented<1)g.append(svg('circle',{cx:x,cy:y-size/2,r:size/2,fill:'var(--accent-color)'}));
                 }
-                const drawnPx=size*view.scale, fontSize=ScaleJourney.LABEL_EM*size, opacity=1;
+                const drawnPx=size*view.scale, fontSize=Math.min(ScaleJourney.LABEL_EM*size,.9*view.width/(.56*item.name.length)), opacity=1;
                 if(opacity>0){
                     const selected=item===ctx.item&&ctx.explicitSelection;
-                    const text=svg('text',{x,y:y+fontSize*1.25,'text-anchor':'middle',class:'journey-object-label',
-                        style:`font-size:${fontSize}px${selected?';font-weight:700':''}`,opacity},item.name);
-                    labels.push({key:item.name,text,x,y:y+fontSize*1.25,fontSize,opacity,width:.56*fontSize*item.name.length,rank:(selected?1e9:0)+drawnPx});
+                    labels.push({key:item.name,name:item.name,x,y:y+fontSize*1.25,fontSize,opacity,selected,width:.56*fontSize*item.name.length,rank:(selected?1e9:0)+drawnPx});
                 }
             }
-            fadeLabels(ctx.stage,labels);
+            fadeLabels(labels);
             nav.observe(onScreen);
             ctx.stage.append(svg('text',{x:view.left+14,y:470,class:'counts-multiplier',style:`font-size:${13/view.scale}px`},`1 ${imagesShown?'tile':'dot'} = ${number(each)} counted units`));
             ctx.live.textContent=`${/Legal Go positions/i.test(ctx.item.name)?'Four legal examples, not an enumeration':`${totalShown.toLocaleString()} replicas drawn${clipped?'; larger totals truncated at 12,000':''}`}`;

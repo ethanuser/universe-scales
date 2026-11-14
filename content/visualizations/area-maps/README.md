@@ -65,3 +65,35 @@ node scripts/model_lab.cjs area-maps /tmp/area-map-mobile --mobile
 licenses and numerical footprint coverage. Original source licenses apply to
 these derivatives. The browser harness also checks filled geographic paths and
 captures the production explorer; inspect the screenshots, not just the numbers.
+
+## Flat Object and Sports Diagrams (area2)
+
+Eight original plan-view PNGs live in `diagrams/`; their source/calibration entries
+are in `handoff/area2/entries.json`. Each entry supplies its own normalized `width`
+and `height`. Alpha coverage includes rounded edges and excludes holes. The builder
+uses alpha-weighted pixel area, then applies one uniform normalization to both axes;
+it also checks rasterized source area against the standard's geometry. All paint
+is clipped to the measured footprint. External run-off, bezels and shadows are absent.
+
+The current raster loader in `js/experiences/area-maps.js` overwrites these dimensions
+with `sphereDimensions`. Consequently the register script deliberately leaves the
+eight diagrams **unregistered** until the lead fixes that runtime behavior. It probes
+the real loader with mocked local data; after the loader retains each PNG's supplied
+dimensions, the same register command includes the diagrams automatically. No runtime
+code was changed by area2. See `handoff/area2/REPORT.md` for integration and exclusions.
+
+```sh
+./venv/bin/python scripts/build_area_diagrams.py       # offline, Pillow + NumPy
+./venv/bin/python scripts/build_area_diagrams.py --check
+node scripts/register_area_maps.cjs                  # publishes only supported assets
+node scripts/register_area_maps.cjs --check
+node --test tests/area-diagrams.test.cjs
+./venv/bin/python -m unittest discover -s tests -p test_area_diagrams.py
+```
+
+The smartphone example uses the iPhone 16 Plus because the catalog names no model.
+Its measured active contour and sensor exclusion come from the pinned Apple
+dimensional drawing, rather than an invented corner radius. Re-extract with
+`./venv/bin/python scripts/prepare_area_diagram_phone.py INPUT.pdf --check` after
+downloading the URL recorded in `handoff/area2/phone-outline.json`. Poppler is needed
+only for that optional source re-extraction; the PDF itself is not redistributed.

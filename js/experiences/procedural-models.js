@@ -2,7 +2,7 @@
 // relative three.js import resolves to the same module as the page's import map
 // and also works under Node for tests.
 import * as THREE from '../vendor/three/three.module.min.js';
-import { atomicModelMetadata, atomicScenes, nuclearModelMetadata } from './atomic-models.js?v=868d2f4108';
+import { atomicModelMetadata, atomicScenes, atomicVolumeMetadata, nuclearModelMetadata } from './atomic-models.js?v=93424eae84';
 import { cosmicModelMetadata, cosmicScenes } from './cosmic-models.js?v=ed1ef5fd83';
 import { waveModelMetadata, waveScenes } from './wave-models.js?v=d9360c0030';
 
@@ -86,6 +86,36 @@ export const proceduralLength = {
         basis_label: 'Orbits: JPL approximate planetary positions',
         note: 'The Sun, eight planets and Pluto at their positions for today, computed from JPL’s approximate orbital elements, with each orbit drawn to the same scale. Planet sizes are true to scale too, so tiny rings mark their positions. The main asteroid belt is shown as an illustrative population between about 2.1 and 3.3 au, rather than individual predicted asteroid positions. The listed 80 au is roughly the span of Pluto’s orbit (Neptune’s is 60 au).' }
 };
+// Procedural scenes by dimension. Other dimensions reuse a Length scene where its geometry
+// matches their definition (see atomicVolumeMetadata).
+export const proceduralModels = { length: proceduralLength, volume: {
+    ...atomicVolumeMetadata,
+    // 30 cubic angstroms is the space one molecule takes up in liquid water, so the molecule is
+    // drawn at the equivalent-volume span V^(1/3) = 3.1 angstroms, the explorer's convention.
+    // The scene's unit is the rms charge radius, so a sphere two units across holds (4/3) pi r^3.
+    'Proton volume': { ...proceduralLength['Proton Radius'], id: 'proton-rms-charge-radius-volume', geometry: 'sphere',
+        presentation: { reference_size: 2, layout_width_factor: 1.25, focus_scale_factor: 1.5, display_extent_factor: 1.25 },
+        note: 'The proton charge-cloud illustration from the Length entry, as a sphere of the listed volume: the circle at the rms charge radius, 0.84075 femtometers, bounds a sphere of (4/3)\u03c0r\u00b3 = 2.5e-45 cubic meters. The proton has no hard surface, so the cloud continues past it; the volume is a convention built on one measured radius, not the space its quarks occupy.' },
+    // The procedural cloud is drawn out to the same 100,000-au outer radius as the listed volume.
+    'Oort Cloud volume': { ...proceduralLength['Oort Cloud'], id: 'oort-cloud-schematic-volume', geometry: 'sphere',
+        note: 'The schematic Oort Cloud from the Length entry, as a sphere of the listed volume: a hypothetical outer radius of 100,000 au (NASA puts the outer edge somewhere between 10,000 and 100,000 au). The volume includes the inner cavity and is not the total volume of its comets; no one has observed the cloud directly.' },
+    'Water molecule volume': { ...proceduralLength['Water Molecule'], id: 'nist-water-molecule-volume',
+        note: 'The NIST gas-phase water molecule from the Length entry, drawn at the equivalent-volume span (V^(1/3) = 3.1 Å) of the listed 3.0e-29 cubic meters. That figure is the space each molecule takes up in liquid water at 20 °C: 18.015 grams per mole divided by the density, 998.2 kilograms per cubic meter, and Avogadro\'s number, so it includes the gaps between neighbors. A molecule has no hard surface, so its own volume depends on the boundary chosen.' }
+}, area: {
+    // In the Area explorer the slot is sqrt(A). A round object whose listed area is its
+    // cross-section is drawn at diameter 2 sqrt(A / pi): measure_fraction sqrt(pi) / 2 of its
+    // Length span. The proton scene's unit is the rms charge radius r, so sqrt(pi r^2) is sqrt(pi) units.
+    'Proton cross-section': { ...proceduralLength['Proton Radius'], id: 'proton-rms-charge-radius-area',
+        presentation: { reference_size: Math.sqrt(Math.PI), layout_width_factor: 1.25, focus_scale_factor: 1.5, display_extent_factor: 1.25 },
+        note: 'The proton charge-cloud illustration from the Length entry. The circle at the rms charge radius, 0.84075 femtometers, encloses \u03c0r\u00b2 = 2.2e-30 square meters, the listed cross-section; the proton has no hard edge, and scattering probes the cloud inside and beyond it.' },
+    'Hydrogen atom cross-section': { ...atomicModelMetadata['Hydrogen Atom'], id: 'hydrogen-1s-quantum-area',
+        presentation: { ...atomicModelMetadata['Hydrogen Atom'].presentation, measure_fraction: Math.sqrt(Math.PI) / 2 },
+        note: 'Hydrogen\u2019s 1s electron cloud from the Length entry. Its outlined circle at one Bohr radius (52.9 pm) encloses \u03c0a\u2080\u00b2 = 8.8e-21 square meters, the listed cross-section; the cloud thins out beyond it rather than ending.' },
+    'Water molecule cross-section': { ...proceduralLength['Water Molecule'], id: 'nist-water-molecule-area',
+        presentation: { ...proceduralLength['Water Molecule'].presentation, measure_fraction: Math.sqrt(Math.PI) / 2 },
+        note: 'The NIST gas-phase water molecule from the Length entry, drawn so its representative 2.75 \u00c5 diameter bounds a disk of the listed 5.9e-20 square meters, the target a molecule presents in a collision. Atom centers and bond angle are measured; the disk is a convention.' },
+} };
+
 
 export function moleculeScene(data) {
     const scene = new THREE.Group();

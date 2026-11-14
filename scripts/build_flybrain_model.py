@@ -294,7 +294,7 @@ def build(args):
         ix = g._accessor(indices.astype(np.uint16 if small else np.uint32), 5123 if small else 5125, "SCALAR", 34963)
         g.mesh_node(name, [{"attributes": attributes, "indices": ix, "mode": mode, "material": material}])
         g.doc["nodes"][-1].update(translation=center.tolist(), scale=[float(half)] * 3)
-    line_mat = g.material("Neuronal paths · categorical colours", blend=True)
+    line_mat = g.material("Neuronal paths, categorical colours", blend=True)
     g.doc["materials"][line_mat]["extensions"] = {"KHR_materials_unlit": {}}
     shell_mat = g.material("Smoothed sampled-skeleton density envelope", color=(0.20, 0.37, 0.62, 0.065), blend=True)
     draw("Derived density envelope (not a segmented membrane)", sv, faces, shell_mat, 4)

@@ -292,8 +292,6 @@ def build_star(kind):
     sphere(glb, item, diameter/2, material)
     entry = base_entry(model_id, item, 'idealized-size-sphere', note, source)
     entry['presentation']['reference_size'] = diameter
-    if kind == 'neutron':
-        entry['display_label'] = 'PSR J0437-4715 · 2024 NICER estimate'
     entry['processing'].update(native_units='km', diameter_km=diameter,
         operations=['Create a smooth sphere at the cited catalog diameter', 'Use an authored uniform material; no surface texture'])
     return save(glb, entry)
@@ -399,7 +397,7 @@ def build_orbit(body):
     center = np.array([a*e/span, 0, 0])
     # Translation is applied to all nodes together at the end.
     sun = np.zeros(3)
-    marker(glb, 'Sun', sun, (1, .67, .22), 'Sun · marker')
+    marker(glb, 'Sun', sun, (1, .67, .22), 'Sun, marker')
     aphelion = view(kepler_position(elements, np.array([np.pi])))[0]
     perihelion = view(kepler_position(elements, np.array([0.])))[0]
     marker(glb, 'Aphelion', aphelion, (.66, .87, 1), f"Q = {a*(1+e):.1f} AU")
@@ -407,10 +405,10 @@ def build_orbit(body):
         source_record('planet-elements.json')
         marker(glb, 'Perihelion', perihelion, (.95, .7, .35))
         start, end = perihelion, aphelion
-        caption = f"major axis · {2*a:.2f} AU"
+        caption = f"major axis, {2*a:.2f} AU"
     else:
         start, end = sun, aphelion
-        caption = f"Sun to aphelion · {a*(1+e):.1f} AU"
+        caption = f"Sun to aphelion, {a*(1+e):.1f} AU"
     y = -.20 if body == 'halley' else -.27
     ruler = np.array([start, [start[0], y, 0], [start[0], y, 0], [end[0], y, 0], [end[0], y, 0], end])
     line(glb, 'Measured span ruler', ruler, (.85, .9, 1), pairs=True)
@@ -476,7 +474,7 @@ def build_kuiper():
     planet = planets['Neptune']
     neptune = kepler_position(planet, np.linspace(0, 2*np.pi, 721))[:, [0, 2, 1]] * [1, 1, -1]
     line(glb, 'Neptune J2000 reference orbit', neptune, (.22, .38, .56))
-    glb.label_node('Catalog qualification', [0, 0, 53], f'{len(p):,} catalog locations · selected 30–50 AU')
+    glb.label_node('Catalog qualification', [0, 0, 53], f'{len(p):,} catalog locations, selected 30–50 AU')
     entry = agency(base_entry('jpl-kuiper-catalog', 'Kuiper Belt', 'catalog-point-cloud',
         f'{len(p):,} actual catalog-object locations from the pinned JPL SBDB orbital elements, propagated with a two-body approximation to 16 October 2026 TDB. Selection: asteroid records with semimajor axis 30–50 AU, perihelion at least 30 AU, and computed distance 30–50 AU. This is a selected, discovery-biased subset, not all Kuiper Belt objects or an unbiased density map. Point colors and sizes are display glyphs, not body sizes or measured colors. The faint Neptune ellipse is a JPL J2000 reference orbit; the Sun is physically scaled and subpixel. No synthetic filler points are added.',
         'https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html', 'NASA/JPL Solar System Dynamics; catalog visualization by Universe Scales'))

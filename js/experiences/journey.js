@@ -178,46 +178,84 @@
         const halfWidth = 0.5 * Math.max(factor * extent, 0.56 * label * String(item.name).length);
         return { halfWidth, top: 0.5 * extent, bottom: 0.5 * extent + 2.9 * label };
     }
+    // Spread of the ring for a stage shape. A tall (portrait) stage spreads objects
+    // vertically as much as horizontally, in proportion to the visible area.
+    function radialAspect(width = 1000, ratio) {
+        if (ratio > 1.15) {
+            const tall = Math.min(2.5, Math.round(ratio * 4) / 4);
+            return { key: `tall${tall}`, stretch: [Math.sqrt(0.92 / tall), Math.sqrt(0.92 * tall)] };
+        }
+        return width < 800 ? { key: 'narrow', stretch: [1.0, 0.92] } : { key: 'wide', stretch: [1.55, 0.78] };
+    }
     function radialPlacement(items, order, options) {
-        const aspect = (options.width ?? 1000) < 800 ? 'narrow' : 'wide';
+        const aspect = radialAspect(options.width, options.aspectRatio);
         const factors = items.map(item => options.widthFactor?.(item) ?? 1);
         const extents = items.map(item => options.extentFactor?.(item) ?? 1);
-        const key = `${aspect}|${order}|${items.map((item, i) => `${item.name}:${item.value}:${factors[i]}:${extents[i]}`).join('|')}`;
+        // A container (the observable universe) sits at the origin around everything smaller.
+        const largest = items.reduce((best, item, i) => item.value > items[best].value ? i : best, 0);
+        const contained = items.length > 1 && Boolean(options.container?.(items[largest]));
+        const key = `${aspect.key}|${order}|${contained}|${items.map((item, i) => `${item.name}:${item.value}:${factors[i]}:${extents[i]}`).join('|')}`;
         if (radialCache.has(key)) return radialCache.get(key);
-        const [stretchX, stretchY] = aspect === 'wide' ? [1.55, 0.78] : [1.0, 0.92];
+        const [stretchX, stretchY] = aspect.stretch;
         const sizes = items.map(item => 10 ** (Math.log10(item.value) / order));
         const sorted = items.map((_, index) => index).sort((a, b) => sizes[a] - sizes[b] ||
             String(items[a].name).localeCompare(String(items[b].name)));
         const placed = [];
         const offsets = new Array(items.length);
-        sorted.forEach((index, rank) => {
+        // In a container, objects near its own size are placed first, largest first, so the
+        // biggest gets the room at the center and smaller ones fit around it inside the outline.
+        // Each keeps its rank in size order, so its direction from the center is unchanged.
+        const rankOf = new Map(sorted.map((index, rank) => [index, rank]));
+        const sequence = contained ? [largest,
+            ...sorted.filter(i => i !== largest && sizes[i] >= sizes[largest] / 8).reverse(),
+            ...sorted.filter(i => i !== largest && sizes[i] < sizes[largest] / 8)] : sorted;
+        sequence.forEach(index => {
+            const rank = rankOf.get(index);
             const size = sizes[index];
             const box = radialBox(items[index], factors[index], extents[index]);
             // Keep the center clear for the smaller objects converging there.
             const reach = Math.hypot(box.halfWidth / stretchX, Math.max(box.top, box.bottom) / stretchY);
             const base = Math.max(1.05, reach + 0.3);
             const start = rank * GOLDEN_ANGLE;
-            const neighbors = placed.filter(other => other.size >= size / 60);
-            let chosen = null;
-            for (let ring = 0; ring < 28 && !chosen; ring++) {
-                const radius = base * 1.07 ** ring;
-                for (let step = 0; step < 24 && !chosen; step++) {
-                    const turn = (step % 2 ? 1 : -1) * Math.ceil(step / 2) * (Math.PI / 12);
-                    const angle = start + turn;
-                    const x = size * radius * stretchX * Math.cos(angle);
-                    const y = size * radius * stretchY * Math.sin(angle);
-                    const gap = 0.06 * size;
-                    const clear = neighbors.every(other =>
-                        Math.abs(x - other.x) >= size * box.halfWidth + other.size * other.box.halfWidth + gap ||
-                        y + size * box.top + gap <= other.y - other.size * other.box.bottom ||
-                        other.y + other.size * other.box.top + gap <= y - size * box.bottom);
-                    if (clear) chosen = { x, y };
+            // Only objects within a factor of 60 in size can be seen together; larger ones placed first
+            // (near a container's size) are far too big to collide with this one at its scale.
+            const neighbors = placed.filter(other => other.size >= size / 60 && other.size <= size * 60 && !other.container);
+            let chosen = contained && index === largest ? { x: 0, y: 0 } : null;
+            // Inside a container every object, label included, stays within its outline.
+            const limit = contained && index !== largest ? 0.47 * sizes[largest] : Infinity;
+            const farthest = (x, y) => Math.max(...[y + size * box.top, y - size * box.bottom].map(cy =>
+                Math.hypot(Math.abs(x) + size * box.halfWidth, cy)));
+            let nearest = null;
+            const search = (inner, rings, growth) => {
+                for (let ring = 0; ring < rings && !chosen; ring++) {
+                    const radius = inner * growth ** ring;
+                    for (let step = 0; step < 24 && !chosen; step++) {
+                        const turn = (step % 2 ? 1 : -1) * Math.ceil(step / 2) * (Math.PI / 12);
+                        const angle = start + turn;
+                        const x = size * radius * stretchX * Math.cos(angle);
+                        const y = size * radius * stretchY * Math.sin(angle);
+                        const gap = 0.06 * size;
+                        const clear = neighbors.every(other =>
+                            Math.abs(x - other.x) >= size * box.halfWidth + other.size * other.box.halfWidth + gap ||
+                            y + size * box.top + gap <= other.y - other.size * other.box.bottom ||
+                            other.y + other.size * other.box.top + gap <= y - size * box.bottom);
+                        if (!clear) continue;
+                        const reach = farthest(x, y);
+                        if (reach <= limit) chosen = { x, y };
+                        else if (!nearest || reach < nearest.reach) nearest = { x, y, reach };
+                    }
                 }
-            }
+            };
+            search(base, 28, 1.07);
+            // Objects near the container's own size cannot also keep the center clear: the
+            // smaller objects converging there are tiny at their scale, so let them move in.
+            if (!chosen && limit < Infinity) search(0.02, 48, 1.08);
+            if (!chosen && nearest) chosen = { x: nearest.x, y: nearest.y };
             chosen ||= { x: size * base * 4 * stretchX * Math.cos(start), y: size * base * 4 * stretchY * Math.sin(start) };
-            placed.push({ ...chosen, size, box });
+            placed.push({ ...chosen, size, box, container: contained && index === largest });
             offsets[index] = { u: chosen.x / size, v: chosen.y / size, length: size,
-                logLength: Math.log10(items[index].value) / order, extent: extents[index], box };
+                logLength: Math.log10(items[index].value) / order, extent: extents[index], box,
+                container: contained && index === largest };
         });
         radialCache.set(key, offsets);
         if (radialCache.size > 8) radialCache.delete(radialCache.keys().next().value);
@@ -225,7 +263,9 @@
     }
     function radialLayout(items, exponent, order = 1, options = {}) {
         const offsets = options.placement || radialPlacement(items, order, options);
-        const left = options.left ?? 0, right = left + (options.width ?? 1000);
+        // Cull against the area actually shown, which can be wider or taller than the viewBox.
+        const bounds = options.bounds || { left: options.left ?? 0, width: options.width ?? 1000, top: 0, height: 500 };
+        const left = bounds.left, right = left + bounds.width, top0 = bounds.top, bottom0 = top0 + bounds.height;
         const overscan = Math.max(0, options.overscan ?? 0);
         const pixelsPerUnit = RADIAL_SIZE / 10 ** exponent;
         // A pan (in world units, the same units as an object's offset from the origin)
@@ -240,8 +280,9 @@
             const leftEdge = x - width / 2, rightEdge = x + width / 2;
             const top = center - size * box.top, bottom = center + size * box.bottom;
             return { item, index, size, width, x, y: center + size * extent / 2, center, leftEdge, rightEdge,
-                pixelsPerUnit, visible: rightEdge >= left - overscan && leftEdge <= right + overscan &&
-                    bottom >= -overscan && top <= 500 + overscan };
+                pixelsPerUnit, container: Boolean(offsets[index].container),
+                visible: rightEdge >= left - overscan && leftEdge <= right + overscan &&
+                    bottom >= top0 - overscan && top <= bottom0 + overscan };
         });
     }
     // Return the selected world point to the shared origin on inward zoom.
@@ -264,7 +305,7 @@
         });
         return best;
     }
-    root.ScaleJourney = { layout, frameExponent, radialLayout, radialFocus, radialPlacement, radialReturnPan, Camera, FocusTransition,
+    root.ScaleJourney = { layout, frameExponent, radialLayout, radialFocus, radialPlacement, radialAspect, radialReturnPan, Camera, FocusTransition,
         BASELINE, BASE_SIZE, RADIAL_SIZE, RADIAL_CENTER_Y, LABEL_EM, TRAVEL_PER_DECADE };
     if (typeof module !== 'undefined') module.exports = root.ScaleJourney;
 })(globalThis);

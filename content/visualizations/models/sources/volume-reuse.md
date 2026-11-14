@@ -58,3 +58,35 @@ their capacity values, overlapping virion spikes and diffuse astronomical
 regions are not automatically assigned this convention. Texture decoding is
 stubbed in the offline measurement script; appearance is checked separately
 with the real production browser renderer.
+
+## Great Pyramid of Giza volume (added 2026-11-12, Claude)
+
+`volume-measured-great-pyramid` reuses `measured-great-pyramid.glb` unchanged. The closed
+solid (base 230.33 m, height 146.6 m) encloses 2.592 million cubic meters by signed
+tetrahedral sum; it is uniformly scaled by under 0.1% to the listed 2.6 million. Chambers and
+the since-removed casing and capstone are not modeled.
+
+## Spheres of the listed volume (added 2026-11-12, Claude)
+
+`volume-orion-nebula-sphere`, `volume-local-group-sphere` and
+`volume-observable-universe-sphere` reuse the Length entries' files and presentation
+unchanged except `measure_fraction`, multiplied by (pi/6)^(1/3), so each model's Length
+reference span is drawn as the diameter (6V/pi)^(1/3) of a sphere holding the listed volume.
+None of these objects has a measured boundary; the spherical volumes are conventions.
+
+The hydrogen atom volume reuses the procedural 1s scene (`atomicVolumeMetadata` in
+`js/experiences/atomic-models.js`): its Bohr-radius sphere has volume (4/3) pi a0^3, the
+listed value, drawn as a sphere of that volume.
+
+Betelgeuse (`volume-betelgeuse-sphere`, the recolored Sun sphere) and the Virgo Supercluster
+(`volume-virgo-supercluster-sphere`) were added once the Codex `rigor1` audit made their Volume
+values agree with Length (764 solar radii; a 100-million-light-year span). The Oort Cloud volume
+reuses the procedural cloud (`proceduralModels.volume`), whose outer radius is the listed 100,000 au.
+
+## Proton volume and Milky Way disk volume (added 2026-11-12, Claude)
+
+The proton volume reuses the procedural charge-cloud scene (`proceduralModels.volume`): its unit is
+the rms charge radius, 0.84075 fm, so a sphere two units across holds (4/3) pi r^3, the listed
+2.5e-45 m^3. `volume-milky-way-disk` reuses `milky-way-nasa-concept` at its true size, because the
+listed volume is a cylinder 100,000 light-years across and 1,000 thick: `reference_size` is the
+cube root of the listed volume in kiloparsecs, so the disk is drawn about six times wider than that span.
