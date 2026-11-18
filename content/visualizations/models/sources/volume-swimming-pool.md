@@ -1,6 +1,6 @@
 # Swimming pool (volume-swimming-pool)
 
-A small backyard pool, 8 m by 4 m with an average depth of 1.25 m, filled to the top: 40 cubic meters (40,000 liters) of water. The water is the measured volume; the tiled walls and deck are context. Real pools slope from a shallow to a deep end. Representative interiors have no single true size; these dimensions are one plain choice that gives the catalog value.
+A small backyard pool, 8 m by 4 m with a uniform water depth of 1.25 m: 40 cubic meters (40,000 liters) of water. The water is the measured volume; the tiled walls and deck are context. Real pools slope from a shallow to a deep end. Representative interiors have no single true size; these dimensions are one plain choice that gives the catalog value.
 
 ## Basis
 

@@ -377,7 +377,15 @@
         ]
       },
       "geometry": "mesh",
-      "note": "One Bordeaux bottle extracted from Poly Haven Wine Bottles 01, with original 1k textures and glass transmission. Capacity is not the enclosed glass/mesh volume. Closed volume has NOT been checked. Use the same cubic-linear equivalent approximation as other mesh proxies, not a claim of measured watertight volume.",
+      "note": "A Bordeaux bottle from Poly Haven, shown at its original roughly 298 mm height and 75 mm diameter. The listed 750 mL is the nominal fill, not the volume of the glass or the exterior mesh. Commercial 750 mL Bordeaux bottles vary in height and shape.",
+      "presentation": {
+        "reference_size": 0.09085602964160698,
+        "layout_width_factor": 1,
+        "display_extent_factor": 3.34,
+        "focus_scale_factor": 3.5
+      },
+      "basis_url": "https://www.saverglass.com/en/our-products/catalog-still-wine/bordelaise-tradition-75-cl-plate-unique",
+      "basis_label": "Representative 750 mL bottle dimensions (Saverglass)",
       "src": "content/visualizations/models/wine-bottle.glb",
       "format": "glb",
       "gltf_version": "2.0",
@@ -402,7 +410,7 @@
         ],
         "selected_source_node": "wine_bottles_01_bordeaux"
       },
-      "volume_semantics": "cubic_linear_equivalent_approximation",
+      "volume_semantics": "true_size_capacity_proxy",
       "closed_volume_checked": false
     },
     {
@@ -420,9 +428,7 @@
       "matches": {
         "length": [],
         "area": [],
-        "volume": [
-          "Human body volume"
-        ]
+        "volume": []
       },
       "geometry": "mesh",
       "note": "Static bind-pose derivative of a low-poly human figure, not an anatomical scan or calibrated person. Credit Cesium (2017), CC BY 4.0; adapted by Universe Scales. Skinning and animation removed; original bind-pose positions retained and transformed to Y-up. Use world bounds for height. Closed volume has NOT been checked. Use the same cubic-linear equivalent approximation as other mesh proxies; do not infer anatomical volume or skin area from this mesh.",
@@ -550,15 +556,23 @@
         ]
       },
       "geometry": "mesh",
-      "note": "Stylized actual soda can with pull-tab top (source soda-can.glb), not a food can or water bottle. Nominal beverage capacity is not the enclosed mesh volume.",
-      "model_units_note": "Model units are dimensionless display units: centered world AABB, Y-up, longest world AABB axis = 1. For Length the renderer assumes the dataset length corresponds to the longest axis, not a measured anatomical landmark. For Volume use cubic-linear equivalent scaling only; capacity/envelope is not measured mesh volume.",
+      "note": "Kenney's stylized can, fitted to the 66 mm diameter and 122.22 mm height of Crown's 355 mL standard can. The listed 355 mL is the nominal fill, not the enclosing mesh.",
+      "presentation": {
+        "reference_size": 0.5793404312784335,
+        "layout_width_factor": 1,
+        "display_extent_factor": 1.8,
+        "focus_scale_factor": 1.9
+      },
+      "basis_url": "https://www.crowncork.com/beverage-packaging/products/beverage-cans/12oz-355ml-standard",
+      "basis_label": "355 mL standard can dimensions (Crown)",
+      "model_units_note": "Centered, Y-up, unit height; includes the documented 66 mm / 122.22 mm diameter-to-height ratio.",
       "download_url": "https://kenney.nl/media/pages/assets/food-kit/83086fa91c-1719418518/kenney_food-kit.zip",
       "archive_member": "Models/GLB format/soda-can.glb",
       "src": "content/visualizations/models/soda-can.glb",
       "format": "glb",
       "gltf_version": "2.0",
       "bytes": 27300,
-      "sha256": "108cc05cd06feddbfb99604bbf45b1fe5819cdb389b94191ebb796ae2dca0b7a",
+      "sha256": "34288a46a5f499f8fe8ee9374a16d157b5d2072926611a5261ae2df686889fd5",
       "extensions_used": [
         "KHR_texture_transform"
       ],
@@ -599,23 +613,27 @@
           "up_axis": "+Y",
           "world_bounds": {
             "min": [
-              -0.3203678306247924,
+              -0.27000490918016695,
               -0.5,
-              -0.3203678306247924
+              -0.27000490918016695
             ],
             "max": [
-              0.3203678306247924,
+              0.27000490918016695,
               0.5,
-              0.3203678306247924
+              0.27000490918016695
             ]
           }
+        },
+        "exterior_dimensions_mm": {
+          "diameter": 66,
+          "height": 122.22
         },
         "archive_member": "Models/GLB format/soda-can.glb",
         "member_sha256": "4ae68cbd532e69353ae1392e95bb57afa7cb2acc98f3bb46dc5a017c765c89fe",
         "member_bytes": 16384,
         "archive_license_sha256": "32a081c2035dd4db47d850c83244da048165f0e53d71c076b76c1afc0590bc7f"
       },
-      "volume_semantics": "cubic_linear_equivalent_approximation",
+      "volume_semantics": "true_size_capacity_proxy",
       "closed_volume_checked": false
     },
     {
@@ -15460,8 +15478,7 @@
       "id": "volume3d-classic-bathtub",
       "matches": {
         "volume": [
-          "Bathtub",
-          "Bathtub volume"
+          "Bathtub"
         ]
       },
       "reference": "content/visualizations/models/sources/volume3d-classic-bathtub.md",
@@ -15969,7 +15986,7 @@
         "pitch": 45,
         "yaw": 0
       },
-      "note": "A small backyard pool, 8 m by 4 m with an average depth of 1.25 m, filled to the top: 40 cubic meters (40,000 liters) of water. The water is the measured volume; the tiled walls and deck are context. Real pools slope from a shallow to a deep end. Representative interiors have no single true size; these dimensions are one plain choice that gives the catalog value.",
+      "note": "A small backyard pool, 8 m by 4 m with a uniform water depth of 1.25 m: 40 cubic meters (40,000 liters) of water. The water is the measured volume; the tiled walls and deck are context. Real pools slope from a shallow to a deep end. Representative interiors have no single true size; these dimensions are one plain choice that gives the catalog value.",
       "processing": {
         "script": "scripts/build_volume_models.py",
         "model": "swimming-pool"
@@ -15977,14 +15994,14 @@
       "src": "content/visualizations/models/volume-swimming-pool.glb",
       "format": "glb",
       "gltf_version": "2.0",
-      "bytes": 17680,
-      "sha256": "3f4869872b461198887809c886247b4a3eac185dae4deb6742fda5ce248d8616",
+      "bytes": 16884,
+      "sha256": "472fa78ff653cd73269e3c55e1d8a87a30f880a848167cceec45c502b4410299",
       "extensions_used": [],
       "extensions_required": [],
       "decompression_required": [],
       "external_resources": [],
       "mesh_count": 4,
-      "triangle_count": 180,
+      "triangle_count": 170,
       "animations": 0,
       "skins": 0
     },
@@ -16017,7 +16034,7 @@
         "pitch": 60,
         "yaw": 0
       },
-      "note": "An Olympic pool, 50 m long and 25 m wide with ten 2.5 m lanes, filled to a uniform 2 m depth: 2,500 cubic meters (2.5 million liters). The water is the measured volume. 2 m is the minimum depth in the World Aquatics rules, and 3 m is recommended, which would hold 3,750 cubic meters.",
+      "note": "A 50 m by 25 m competition pool, with ten 2.5 m lanes. A uniform 2 m water depth gives the listed 2,500 cubic meters (2.5 million liters). The depth is an assumption for this example, not a specification for current Olympic venues.",
       "processing": {
         "script": "scripts/build_volume_models.py",
         "model": "olympic-pool"
@@ -16025,14 +16042,14 @@
       "src": "content/visualizations/models/volume-olympic-pool.glb",
       "format": "glb",
       "gltf_version": "2.0",
-      "bytes": 136984,
-      "sha256": "b392d96677a1317c1af1368404061d1b568924e7476f0cdec11226c237e36457",
+      "bytes": 136200,
+      "sha256": "89def7f8e8b2246602abc2078e91df2e5442c87d58064e9030917ded50b4f27e",
       "extensions_used": [],
       "extensions_required": [],
       "decompression_required": [],
       "external_resources": [],
       "mesh_count": 7,
-      "triangle_count": 1680,
+      "triangle_count": 1670,
       "animations": 0,
       "skins": 0
     },
@@ -16065,7 +16082,7 @@
         "pitch": 24,
         "yaw": -35
       },
-      "note": "A cube of rock salt (halite) 403 micrometers on an edge, which holds the listed 6.5e-11 cubic meters: the volume of a 0.5 mm sphere, the catalog's representative canning-salt grain. Salt crystals grow as cubes, often with stepped hopper faces, drawn here as faint terraces; real grains are rounded and vary in size.",
+      "note": "A cube of rock salt (halite) 403 micrometers on an edge, which holds the listed 6.5e-11 cubic meters: the volume of a 0.5 mm sphere, the catalog's representative canning-salt grain. The plain faces illustrate the cubic form of halite, not a scan of a grain. Real grains can be chipped or rounded.",
       "processing": {
         "script": "scripts/build_volume_models.py",
         "model": "salt-grain"
@@ -16073,8 +16090,8 @@
       "src": "content/visualizations/models/volume-salt-grain.glb",
       "format": "glb",
       "gltf_version": "2.0",
-      "bytes": 3708,
-      "sha256": "a51cebecc63b03f217b35ee6f977662e78690feb962639be4753f6331d74054b",
+      "bytes": 1960,
+      "sha256": "562980babc25337f1af22d6c7f207a409349ffb7ad3e7fc724acdd987ba760f6",
       "extensions_used": [],
       "extensions_required": [],
       "decompression_required": [],
@@ -17560,8 +17577,8 @@
       "author": "Universe Scales",
       "license": "CC0-1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source": "https://en.wikipedia.org/wiki/HeLa",
-      "basis_url": "https://en.wikipedia.org/wiki/HeLa",
+      "source": "https://doi.org/10.1084/jem.103.2.273",
+      "basis_url": "https://doi.org/10.1084/jem.103.2.273",
       "basis_label": "Catalog value: mean volume of cultured HeLa cells, 3,700 um^3",
       "link_label": "Model basis",
       "license_files": [
@@ -17584,7 +17601,7 @@
         "pitch": 8,
         "yaw": 0
       },
-      "note": "A human cell of the listed volume, 3,700 cubic micrometers, the mean for cultured HeLa cells: drawn as a sphere of that volume, 19.2 micrometers across, which is roughly how they look while suspended; on a dish they spread out flat. The nucleus and nucleolus inside are illustrative. Human cells range from about 100 cubic micrometers for a red blood cell to over a million for an egg.",
+      "note": "An equal-volume sphere 19.2 micrometers across. The reported mean of 3,700 cubic micrometers is for HeLa cells cultured in human serum and rounded for measurement. The outer surface marks the whole cell boundary. The darker nucleus is illustrative; its size, position and color are not measurements.",
       "processing": {
         "script": "scripts/build_volume_models.py",
         "model": "hela"
@@ -17592,14 +17609,14 @@
       "src": "content/visualizations/models/volume-hela.glb",
       "format": "glb",
       "gltf_version": "2.0",
-      "bytes": 510732,
-      "sha256": "eb51f8f0c26bd6ad8a54964a41132efa357a660ea207ab37dd83c23cc92fac46",
+      "bytes": 152392,
+      "sha256": "50e3c7bc25d71d87b01c198f861fd37668605c067729702f0b6c037ae5d51356",
       "extensions_used": [],
       "extensions_required": [],
       "decompression_required": [],
       "external_resources": [],
-      "mesh_count": 3,
-      "triangle_count": 27648,
+      "mesh_count": 2,
+      "triangle_count": 7936,
       "animations": 0,
       "skins": 0
     },
@@ -18206,8 +18223,8 @@
       "src": "content/visualizations/models/volume-salt-grain.glb",
       "format": "glb",
       "gltf_version": "2.0",
-      "bytes": 3708,
-      "sha256": "a51cebecc63b03f217b35ee6f977662e78690feb962639be4753f6331d74054b",
+      "bytes": 1960,
+      "sha256": "562980babc25337f1af22d6c7f207a409349ffb7ad3e7fc724acdd987ba760f6",
       "extensions_used": [],
       "extensions_required": [],
       "decompression_required": [],
@@ -18589,6 +18606,54 @@
       "triangle_count": 36044,
       "animations": 0,
       "skins": 0
+    },
+    {
+      "id": "volume-human-scan",
+      "matches": {
+        "volume": [
+          "Human body volume"
+        ]
+      },
+      "geometry": "mesh",
+      "representation": "illustration",
+      "source": "https://sketchfab.com/3d-models/dennis-posed-004-male-standing-business-model-e211ffd52a96416e89c0cc415a388d61",
+      "author": "renderpeople on Sketchfab",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_files": [
+        "licenses/CC-BY-4.0.txt"
+      ],
+      "src": "content/visualizations/models/sketchfab-human-dennis-posed.glb",
+      "format": "glb",
+      "gltf_version": "2.0",
+      "bytes": 1726616,
+      "sha256": "5e8285fa24a6f8b9f709de363e4c8d24af3f090d58b2baa3c842f39c320e50aa",
+      "extensions_used": [
+        "KHR_mesh_quantization"
+      ],
+      "extensions_required": [
+        "KHR_mesh_quantization"
+      ],
+      "decompression_required": [],
+      "external_resources": [],
+      "mesh_count": 1,
+      "triangle_count": 99964,
+      "animations": 0,
+      "skins": 0,
+      "volume_semantics": "true_size_body_proxy",
+      "closed_volume_checked": false,
+      "presentation": {
+        "measure_axis": "y",
+        "measure_fraction": 0.24242854704756217,
+        "layout_width_factor": 1.65,
+        "display_extent_factor": 4.2,
+        "focus_scale_factor": 4.35
+      },
+      "note": "Renderpeople's clothed adult scan, shown at the same representative 1.7 m standing height as Human Height in Length. The listed 70 L describes a representative body's displacement, not the volume of this clothed scan or a measurement of the person pictured.",
+      "processing": {
+        "source_model_id": "sketchfab-human-dennis-posed",
+        "reference_height_m": 1.7
+      }
     }
   ],
   "coverage_gaps": [
