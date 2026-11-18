@@ -13,6 +13,30 @@ The main remaining work, in the owner's words:
 
 See also `DESCRIPTION_STYLE_GUIDE.md`.
 
+## 2026-11-18 scientific descriptions and Tahoe bathymetry (Codex)
+
+- Recovered the USGS DDS-55 numeric Lake Tahoe grid at the original
+  `pacmaps/exports/lt_bathy.e00.gz` link. It reports bed elevations, not depths;
+  the 1998 survey used a 1,899 m water level. The uncompressed E00 format pads
+  **every** raster row to a multiple of five values. The SHA-pinned builder and
+  parser regression are `scripts/build_tahoe_bathymetry.py` and
+  `tests/test_tahoe_bathymetry.py`.
+- Volume now has a compact surveyed Tahoe water shell (36,044 triangles,
+  1.08 MB) and depth-map JPEG/thumbnail. No invented shallow data or vertical
+  exaggeration. The mesh encloses 154.44 km³ before uniform normalization to the
+  historical 151 km³ catalog estimate; the survey and estimate are separate
+  sources. Method and rebuild: `content/visualizations/models/sources/usgs-lake-tahoe-volume.md`.
+  Volume is 54/55. Everest remains photo-only: define the envelope's footprint
+  and base before claiming a source-backed volume; do not stretch the Length block.
+- Rewrote nine dimension-specific plaques (Tahoe Area and Volume, oceans, Moon,
+  Earth, Jupiter, Saturn, Sun, Betelgeuse). Replaced six Volume Wikipedia sources
+  with USGS, NASA and the ocean-volume paper. Only Area/Volume exports were
+  rebuilt. Display item IDs, counts and numeric values are unchanged.
+- Browser lab verified the rendered Tahoe model, normalized enclosed volume and
+  selected-unit ruler at desktop and mobile widths. Node: 280 pass; Python:
+  176 run, one existing skip. Scoped dataset verification, geometry asset audit,
+  completeness/version checks and reproducible GLB hash pass.
+
 ## Versioning
 
 The site uses `0.y.z` while it is under development (the old "1.3" is 0.1.3): `y` for a release
