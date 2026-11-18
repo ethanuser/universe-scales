@@ -8,8 +8,9 @@ classic gold-plated ceramic bathtub. There is no asserted scan, manufacturer,
 metric scale, rated capacity or actual fill level. It is an existing authored
 prop, not geometry created by this project.
 
-The same GLB and entry serve the two existing observations `Bathtub` and
-`Bathtub volume`, both representative 0.15 m³ (150 L) water-capacity examples.
+The GLB serves the single displayed observation `Bathtub`, a representative
+0.15 m³ (150 L) water-capacity example. The former duplicate `Bathtub volume`
+is retained only in the source corpus, not in the explorer.
 The model depicts the exterior tub and empty basin. It does **not** depict
 150 L of water, certify its basin capacity, or measure the ceramic/metal volume.
 There is no added water surface, fill mark or container-volume claim.

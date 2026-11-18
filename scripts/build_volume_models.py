@@ -10,7 +10,6 @@ volume in model units. Furniture, walls and decks are context drawn outside or a
 Representative rooms have no single true size: the dimensions below are one plain choice that
 gives the catalog value, and each note says so.
 """
-import io
 import json
 import math
 import subprocess
@@ -207,12 +206,14 @@ def house(path):
 
 
 def pool(m, w, d, depth, deck=0.6, rim=0.12):
-    """A pool basin full to the brim: the water is the volume. Walls and deck sit outside it."""
+    """A level water surface above the liner, which defines the other five faces."""
     m.material("water", WATER, rough=0.08)
     m.material("tile", TILE, rough=0.4)
     m.material("deck", (0.80, 0.78, 0.72, 1), rough=0.9)
     x, z, t = w / 2, d / 2, 0.2
-    m.block("water", -x, x, -depth, 0, -z, z)
+    # Do not draw submerged faces on top of the matching floor and wall faces.
+    a, b, c, e = (-x, 0, -z), (-x, 0, z), (x, 0, z), (x, 0, -z)
+    m.add("water", [(a, b, c), (a, c, e)])
     m.block("tile", -x - t, x + t, -depth - t, -depth, -z - t, z + t)
     m.block("tile", -x - t, -x, -depth, rim, -z - t, z + t)
     m.block("tile", x, x + t, -depth, rim, -z - t, z + t)
@@ -233,9 +234,9 @@ def swimming_pool(path):
         m.block("steel", w / 2 - 0.35, w / 2 - 0.3, -depth + 0.2, 0.9, dz - 0.025, dz + 0.025)
     for k in range(3):
         y = -0.25 - 0.3 * k
-        m.block("steel", w / 2 - 0.35, w / 2 - 0.2, y - 0.02, y + 0.02, -0.25, 0.25)
+        m.block("steel", w / 2 - 0.35, w / 2 - 0.3, y - 0.02, y + 0.02, -0.225, 0.225)
     labels = [("length", (0, 0.3, d / 2 + 1.0), f"{w:g} m"), ("width", (w / 2 + 1.0, 0.3, 0), f"{d:g} m"),
-              ("depth", (-w / 2 - 0.9, -depth / 2, d / 2 + 0.6), f"{depth:g} m deep on average")]
+              ("depth", (-w / 2 - 0.9, -depth / 2, d / 2 + 0.6), f"{depth:g} m deep")]
     return m.write(path, labels), w * d * depth
 
 
@@ -250,9 +251,11 @@ def olympic_pool(path):
     lanes, lane = 10, 2.5
     for k in range(lanes):
         cz = -d / 2 + lane * (k + 0.5)
-        m.block("line", -w / 2 + 2.0, w / 2 - 2.0, -depth + 0.001, -depth + 0.02, cz - 0.125, cz + 0.125)
-        for ex in (-w / 2 + 2.0, w / 2 - 2.0):                          # the T at each end
-            m.block("line", ex - 0.5, ex + 0.5, -depth + 0.001, -depth + 0.02, cz - 0.5, cz + 0.5)
+        x = w / 2 - 2.0
+        # Each stripe ends at, rather than overlaps, its two crossbars.
+        m.block("line", -x + 0.125, x - 0.125, -depth + 0.01, -depth + 0.025, cz - 0.125, cz + 0.125)
+        for ex in (-x, x):
+            m.block("line", ex - 0.125, ex + 0.125, -depth + 0.01, -depth + 0.025, cz - 0.5, cz + 0.5)
         m.block("block", w / 2 + 0.2, w / 2 + 0.9, 0.12, 0.75, cz - 0.25, cz + 0.25)
     for k in range(1, lanes):                                            # lane ropes between lanes
         z = -d / 2 + lane * k
@@ -265,29 +268,14 @@ def olympic_pool(path):
 
 
 def salt_grain(path):
-    """A halite cube of the listed volume, in micrometers, with hopper-growth terraces drawn on."""
-    from PIL import Image, ImageDraw
+    """A simple equal-volume halite cube, in micrometers."""
     a = (math.pi / 6 * 0.5e-3 ** 3) ** (1 / 3) * 1e6
-    image = Image.new("RGB", (256, 256), (238, 240, 242))
-    draw = ImageDraw.Draw(image)
-    for k in range(1, 7):
-        inset = 18 * k
-        draw.rectangle([inset, inset, 255 - inset, 255 - inset], outline=(214, 219, 224), width=3)
-    buffer = io.BytesIO(); image.save(buffer, "PNG")
     glb = GLB("Universe Scales volume-model builder")
-    crystal = glb.material("halite", color=(1, 1, 1, 1), rough=0.35,
-                           texture=glb.texture(buffer.getvalue(), "image/png"))
+    crystal = glb.material("halite", color=(0.58, 0.61, 0.65, 1), rough=0.8)
     h = a / 2
     triangles = box(-h, h, -h, h, -h, h)
     pos, idx, nrm = flat(triangles)
-    # Each face maps the full texture, centered on the face.
-    axis = np.argmax(np.abs(nrm), axis=1)
-    uv = np.empty((len(pos), 2))
-    for k, (p, ax) in enumerate(zip(pos, axis)):
-        u, v = [c for i, c in enumerate(p) if i != ax]
-        uv[k] = (u / a + 0.5, v / a + 0.5)
-    glb.mesh_node("halite", [glb.primitive(pos, idx, crystal, normals=nrm, uvs=uv)])
-    glb.label_node("edge", (0, -h * 1.25, h), f"{a:.0f} um edge", labelRole="dimension")
+    glb.mesh_node("halite", [glb.primitive(pos, idx, crystal, normals=nrm)])
     return glb.write(path), a ** 3 * 1e-18
 
 
@@ -354,16 +342,18 @@ def ecoli(path):
 
 
 def hela_cell(path):
-    """A HeLa cell as a sphere of the catalog's mean volume, 3,700 um^3 (19.2 um across), radius 1.
-    The membrane is see-through; the nucleus and nucleolus inside are illustrative in size."""
+    """An equal-volume HeLa illustration with an illustrative nucleus, not a cell scan."""
     glb = GLB("Universe Scales volume-model builder")
-    membrane = glb.material("cell membrane", color=(0.95, 0.72, 0.68, 0.32), rough=0.4, blend=True)
-    nucleus = glb.material("nucleus", color=(0.55, 0.42, 0.72, 1), rough=0.6)
-    nucleolus = glb.material("nucleolus", color=(0.35, 0.22, 0.52, 1), rough=0.6)
-    pos, idx, nrm = sphere(1.0, rings=48, segments=96)
+    membrane = glb.material("cell outline", color=(0.63, 0.85, 0.80, 0.46), rough=0.75,
+                            blend=True, double_sided=False)
+    nucleus = glb.material("illustrative nucleus", color=(0.17, 0.32, 0.38, 1), rough=0.8)
+    pos, idx, nrm = sphere(1.0, rings=32, segments=64)
+    # The shared helper winds inwards; the single-sided membrane needs outward faces.
+    faces = idx.reshape(-1, 3)[:, ::-1]
+    a, b, c = pos[faces].transpose(1, 0, 2)
+    idx = faces[np.linalg.norm(np.cross(b - a, c - a), axis=1) > 1e-12].ravel()
     glb.mesh_node("membrane", [glb.primitive(pos, idx, membrane, normals=nrm)])
     glb.mesh_node("nucleus", [glb.primitive(pos * 0.45 + [0.08, 0.02, 0], idx, nucleus, normals=nrm)])
-    glb.mesh_node("nucleolus", [glb.primitive(pos * 0.13 + [0.17, 0.1, 0.18], idx, nucleolus, normals=nrm)])
     return glb.write(path), None
 
 
@@ -413,28 +403,27 @@ MODELS = {
     "swimming-pool": dict(build=swimming_pool, item="Swimming pool", volume=40.0, pitch=45, yaw=0,
         source="https://en.wikipedia.org/wiki/Swimming_pool",
         basis_label="Dimensions chosen to give the listed 40 cubic meters",
-        note="A small backyard pool, 8 m by 4 m with an average depth of 1.25 m, filled to the top: 40 cubic "
+        note="A small backyard pool, 8 m by 4 m with a uniform water depth of 1.25 m: 40 cubic "
              "meters (40,000 liters) of water. The water is the measured volume; the tiled walls and deck are "
              "context. Real pools slope from a shallow to a deep end. " + ROOMS,
         sources=["Water volume = 8.0 m x 4.0 m x 1.25 m = 40 m^3."]),
     "olympic-pool": dict(build=olympic_pool, item="Olympic swimming pool", volume=2500.0, pitch=60, yaw=0,
         source="https://www.worldaquatics.com/rules/competition-regulations",
         basis_label="World Aquatics facilities rules: 50 m x 25 m, 10 lanes",
-        note="An Olympic pool, 50 m long and 25 m wide with ten 2.5 m lanes, filled to a uniform 2 m depth: 2,500 "
-             "cubic meters (2.5 million liters). The water is the measured volume. 2 m is the minimum depth in the "
-             "World Aquatics rules, and 3 m is recommended, which would hold 3,750 cubic meters.",
-        sources=["World Aquatics Facilities Rules FR 2: length 50.0 m, width 25 m for 10 lanes of 2.5 m, minimum depth 2.0 m (3.0 m recommended).",
+        note="A 50 m by 25 m competition pool, with ten 2.5 m lanes. A uniform 2 m water depth gives the "
+             "listed 2,500 cubic meters (2.5 million liters). The depth is an assumption for this example, "
+             "not a specification for current Olympic venues.",
+        sources=["World Aquatics competition regulations: long-course pool plan, 50.0 m x 25 m.",
                  "Water volume = 50 m x 25 m x 2.0 m = 2,500 m^3."]),
     "salt-grain": dict(build=salt_grain, item="Grain of salt volume", volume=6.544984694978736e-11, pitch=24, yaw=-35,
         source="https://ucanr.edu/program/uc-master-food-preserver-program/article/salt-only-rock-we-eat-may-2025",
         basis_label="Listed volume: a 0.5 mm canning-salt grain as a sphere (UC Master Food Preserver Program)",
         note="A cube of rock salt (halite) 403 micrometers on an edge, which holds the listed 6.5e-11 cubic meters: "
-             "the volume of a 0.5 mm sphere, the catalog's representative canning-salt grain. Salt crystals grow "
-             "as cubes, often with stepped hopper faces, drawn here as faint terraces; real grains are rounded "
-             "and vary in size.",
+             "the volume of a 0.5 mm sphere, the catalog's representative canning-salt grain. The plain "
+             "faces illustrate the cubic form of halite, not a scan of a grain. Real grains can be chipped or rounded.",
         sources=["Listed value: sphere of 0.5 mm diameter, pi/6 x (0.5 mm)^3 = 6.54e-11 m^3, for canning/pickling salt (UC ANR, 2025).",
                  "Edge = (6.54e-11 m^3)^(1/3) = 403 um.",
-                 "Halite (NaCl) has a cubic crystal habit; hopper growth leaves stepped, hollowed faces."]),
+                 "Halite (NaCl) has a cubic crystal habit."]),
     "raindrop": dict(build=raindrop, item="Raindrop volume", volume=6.5e-8, pitch=6, yaw=0,
         source="https://doi.org/10.1002/qj.49709640807",
         basis_label="Pruppacher & Beard (1970): shape of falling raindrops",
@@ -452,12 +441,11 @@ MODELS = {
              "and divide, and are smaller in poorer media; the flagella and pili are left off.",
         sources=["Volume = pi w^2 (L - w) / 4 + pi w^3 / 6 with width w = 1.4 um and length L = 3.0 um: 3.90 um^3 (catalog qualifiers, from the dataset's cited growth-condition source)."]),
     "hela": dict(build=hela_cell, item="Human cell volume", volume=3.7e-15, pitch=8, yaw=0,
-        source="https://en.wikipedia.org/wiki/HeLa",
+        source="https://doi.org/10.1084/jem.103.2.273",
         basis_label="Catalog value: mean volume of cultured HeLa cells, 3,700 um^3",
-        note="A human cell of the listed volume, 3,700 cubic micrometers, the mean for cultured HeLa cells: drawn "
-             "as a sphere of that volume, 19.2 micrometers across, which is roughly how they look while "
-             "suspended; on a dish they spread out flat. The nucleus and nucleolus inside are illustrative. "
-             "Human cells range from about 100 cubic micrometers for a red blood cell to over a million for an egg.",
+        note="An equal-volume sphere 19.2 micrometers across. The reported mean of 3,700 cubic micrometers "
+             "is for HeLa cells cultured in human serum and rounded for measurement. The outer surface marks the whole "
+             "cell boundary. The darker nucleus is illustrative; its size, position and color are not measurements.",
         sources=["Catalog value: mean HeLa cell volume 3.7e-15 m^3 (3,700 um^3); equal-volume sphere diameter (6V/pi)^(1/3) = 19.2 um."]),
     "oceans": dict(build=oceans, item="Earth's oceans", volume=1.332e18, pitch=0, yaw=0, geometry="sphere",
         source="https://www.usgs.gov/media/images/all-earths-water-a-single-sphere",

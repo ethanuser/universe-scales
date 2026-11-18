@@ -13,6 +13,23 @@ The main remaining work, in the owner's words:
 
 See also `DESCRIPTION_STYLE_GUIDE.md`.
 
+## 2026-11-18 Volume display corrections (Codex)
+
+- Both pools draw only the water surface over the opaque liner, not five coincident submerged
+  faces. Olympic floor lines meet their crossbars without overlap. Depth and capacity are unchanged.
+- `Bathtub` is the sole selectable canonical entry. `Bathtub volume` remains a non-display raw
+  observation; `register_volume3d.mjs` now registers only the canonical name.
+- The can and bottle use exterior dimensions (122.22 x 66 mm and about 298 x 75 mm) rather than
+  making the tallest side equal to the cube root of fill capacity. Human Body reuses the textured
+  Length scan at 1.7 m. The 70 L reference is not the measured volume of the scan.
+- The salt grain keeps its equal-volume halite cube, without fake hopper rings; the Area face
+  shares that asset. The CC0 PRI halite upload `f4ad6bcfbf7c4f88829c68273197175c` is a multi-grain
+  aggregate, not a substitute for the grain. HeLa now has a single translucent, outward-wound
+  shell and illustrative nucleus. Zenodo 4590903 cuts through the cell at both ends; the Janelia
+  HeLa ECS masks examined did not establish a complete cell. Do not treat either as a whole-cell scan.
+- Only Volume was rebuilt; the other 54 observations are unchanged. New regressions check pool
+  faces and actual GLB dimensions. The eight affected items rendered at desktop and phone widths.
+
 ## 2026-11-18 scientific descriptions and Tahoe bathymetry (Codex)
 
 - Recovered the USGS DDS-55 numeric Lake Tahoe grid at the original
