@@ -39,7 +39,7 @@ units:
   conversion_factor: 7.057929871370515e-33
   description: Planck temperature is the natural high-temperature scale in Planck units.
 required_min_items: 24
-preferred_target_items: 50
+preferred_target_items: 52
 preferred_max_items: 80
 selection_bin_count: 24
 description_format: markdown
@@ -50,15 +50,15 @@ frontend_order: 180
 items:
 - id: obs:temperature:entity-bose-einstein-condensate
   name: Bose-Einstein condensate
-  value: 1.0e-10
-  description: A Bose-Einstein condensate is one of the coldest macroscopic states ever produced in a lab.
+  value: 4.5e-10
+  description: A cloud of sodium atoms cooled to just 450 picokelvin above absolute zero contained a condensate, a part of the gas whose atoms share one quantum state. The researchers weakened the trap to let the cloud spread out, then let the most energetic atoms escape through [evaporative cooling](https://www.colorado.edu/physics/2025/07/08/thirty-years-bose-einstein-condensates). The remaining cloud had only about 2,500 atoms.
   description_format: markdown
-  summary_short: A Bose-Einstein condensate is one of the coldest macroscopic states ever produced in a lab.
-  description_medium: A Bose-Einstein condensate is one of the coldest macroscopic states ever produced in a lab.
+  summary_short: A laboratory cloud containing a sodium condensate reached 450 picokelvin.
+  description_medium: A cloud of sodium atoms cooled to just 450 picokelvin above absolute zero contained a condensate, a part of the gas whose atoms share one quantum state. The researchers weakened the trap to let the cloud spread out, then let the most energetic atoms escape through [evaporative cooling](https://www.colorado.edu/physics/2025/07/08/thirty-years-bose-einstein-condensates). The remaining cloud had only about 2,500 atoms.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -66,21 +66,22 @@ items:
     canonical_name: Bose-Einstein condensate
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      conversion_note: Converted nanokelvin to kelvin.
+      conversion_note: Converted picokelvin to kelvin (1 pK = 10^-12 K).
       method: converted
-      original_value_text: 1e-10
-      source_basis: Representative condensate temperature scale.
-      source_unit: nK
-      source_url: https://en.wikipedia.org/wiki/Bose%E2%80%93Einstein_condensate
-      source_value_text: 0.1 nK
-  source: https://en.wikipedia.org/wiki/Bose%E2%80%93Einstein_condensate
+      original_value_text: '4.5e-10'
+      source_basis: Kinetic temperature of a partially condensed sodium-23 gas after weakening the magnetic trap and further evaporative cooling.
+      source_locator: Leanhardt et al. (2003), abstract
+      source_unit: pK
+      source_url: https://pubmed.ncbi.nlm.nih.gov/12970559/
+      source_value_text: 450 ± 80 pK
+  source: https://pubmed.ncbi.nlm.nih.gov/12970559/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-bose-e2-80-93einstein-condensate
-    url: https://en.wikipedia.org/wiki/Bose%E2%80%93Einstein_condensate
-    title: Bose–Einstein condensate
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-12970559
+    url: https://pubmed.ncbi.nlm.nih.gov/12970559/
+    title: '12970559'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -97,18 +98,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: ultracold atom temperature
+    measurement: kinetic temperature of a partially condensed sodium-23 gas
 - id: obs:temperature:entity-optical-lattice-clock-atoms-temperature
   name: Optical lattice clock atoms
-  value: 1.0e-07
-  description: Optical lattice clocks trap atoms at temperatures between ordinary laser cooling and the coldest condensates.
+  value: 3.0e-07
+  description: In a JILA clock, strontium atoms sit in a row of traps formed by standing waves of light. They can still move across the row, and the spread in those sideways speeds corresponded to about 300 nanokelvin in one measurement. Cooling and trapping make it easier to read the sharp [atomic transition](https://www.colorado.edu/jila/ye-group-ultracold-strontium) that gives the clock its tick.
   description_format: markdown
-  summary_short: Optical lattice clocks trap atoms at temperatures between ordinary laser cooling and the coldest condensates.
-  description_medium: Optical lattice clocks trap atoms at temperatures between ordinary laser cooling and the coldest condensates.
+  summary_short: Strontium atoms in a JILA lattice clock had a radial temperature of about 300 nanokelvin in one preparation.
+  description_medium: In a JILA clock, strontium atoms sit in a row of traps formed by standing waves of light. They can still move across the row, and the spread in those sideways speeds corresponded to about 300 nanokelvin in one measurement. Cooling and trapping make it easier to read the sharp [atomic transition](https://www.colorado.edu/jila/ye-group-ultracold-strontium) that gives the clock its tick.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -116,20 +117,23 @@ items:
     canonical_name: Optical lattice clock atoms
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      method: direct
-      original_value_text: 1e-07
-      source_basis: Representative atom temperature in an optical lattice clock.
-      source_unit: K
-      source_url: https://en.wikipedia.org/wiki/Optical_lattice_clock
-      source_value_text: 100 nK
-  source: https://en.wikipedia.org/wiki/Optical_lattice_clock
+      conversion_note: Converted nanokelvin to kelvin (1 nK = 10^-9 K).
+      derivation_note: For the first excited axial state, applied the reported 40% reduction to the ground-state radial temperature of 500 nK.
+      method: derived
+      original_value_text: 3e-07
+      source_basis: Radial temperature inferred from Doppler broadening for strontium-87 atoms excited to the first axial motional state of the tilted lattice.
+      source_locator: Kim et al. (2023), Figure 1(d), first excited axial-state trace
+      source_unit: nK
+      source_url: https://arxiv.org/html/2210.16374
+      source_value_text: 500 nK for axial ground state, 40% less for first excited axial state
+  source: https://arxiv.org/html/2210.16374
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-optical-lattice-clock
-    url: https://en.wikipedia.org/wiki/Optical_lattice_clock
-    title: Optical lattice clock
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-arxiv-org-html-2210-16374
+    url: https://arxiv.org/html/2210.16374
+    title: '2210.16374'
+    publisher: arxiv.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -144,19 +148,20 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    measurement: radial motional temperature of trapped strontium-87
 - id: obs:temperature:entity-laser-cooled-atom-cloud-temperature
   name: Laser-cooled atom cloud
-  value: 1.0e-06
-  description: Laser cooling routinely brings atomic gases into the microkelvin regime before deeper evaporative cooling.
+  value: 1.1e-06
+  description: Laser beams slowed a cloud of cesium atoms until their random motion corresponded to 1.1 microkelvin. An atom moving toward a beam preferentially absorbs photons that push back against its motion. With beams coming from several directions, the combined effect acts like drag. Physicists call the technique [optical molasses](https://www.nobelprize.org/prizes/physics/1997/press-release/), even though the atoms drift through a vacuum.
   description_format: markdown
-  summary_short: Laser cooling routinely brings atomic gases into the microkelvin regime before deeper evaporative cooling.
-  description_medium: Laser cooling routinely brings atomic gases into the microkelvin regime before deeper evaporative cooling.
+  summary_short: A laser-cooling experiment slowed a cloud of cesium atoms to 1.1 microkelvin.
+  description_medium: Laser beams slowed a cloud of cesium atoms until their random motion corresponded to 1.1 microkelvin. An atom moving toward a beam preferentially absorbs photons that push back against its motion. With beams coming from several directions, the combined effect acts like drag. Physicists call the technique [optical molasses](https://www.nobelprize.org/prizes/physics/1997/press-release/), even though the atoms drift through a vacuum.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -164,20 +169,22 @@ items:
     canonical_name: Laser-cooled atom cloud
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      method: direct
-      original_value_text: 1e-06
-      source_basis: Representative temperature of a laser-cooled atomic cloud.
-      source_unit: K
-      source_url: https://en.wikipedia.org/wiki/Laser_cooling
-      source_value_text: 1 uK
-  source: https://en.wikipedia.org/wiki/Laser_cooling
+      conversion_note: Converted microkelvin to kelvin (1 µK = 10^-6 K).
+      method: converted
+      original_value_text: '1.1e-06'
+      source_basis: Lowest reported temperature for a cesium cloud cooled in three-dimensional gray optical molasses in this experiment.
+      source_locator: Boiron et al. (1996), abstract
+      source_unit: µK
+      source_url: https://journals.aps.org/pra/abstract/10.1103/PhysRevA.53.R3734
+      source_value_text: 1.1 µK
+  source: https://journals.aps.org/pra/abstract/10.1103/PhysRevA.53.R3734
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-laser-cooling
-    url: https://en.wikipedia.org/wiki/Laser_cooling
-    title: Laser cooling
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-journals-aps-org-pra-abstract-10-1103-physreva-53-r3734
+    url: https://journals.aps.org/pra/abstract/10.1103/PhysRevA.53.R3734
+    title: PhysRevA.53.R3734
+    publisher: journals.aps.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -193,18 +200,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    measurement: kinetic temperature of cesium atoms in an optical molasses experiment
 - id: obs:temperature:entity-adiabatic-demagnetization-stage
   name: Adiabatic demagnetization stage
-  value: 0.001
-  description: Adiabatic demagnetization bridges the gap between microkelvin atomic physics and millikelvin cryogenics.
+  value: 0.00088
+  description: The aluminum stage cooled an attached copper block to 880 microkelvin by using the tiny magnets inside aluminum nuclei. A strong field first brought those magnets into closer alignment. Once the stage was thermally isolated, lowering the field let them spread their orientations and cooled the metal. This [magnetic cooling](https://roadmaps.mit.edu/Two_Stage_Cryogenic_Cooler) step carried the experiment below the temperature reached by its dilution refrigerator.
   description_format: markdown
-  summary_short: Adiabatic demagnetization bridges the gap between microkelvin atomic physics and millikelvin cryogenics.
-  description_medium: Adiabatic demagnetization bridges the gap between microkelvin atomic physics and millikelvin cryogenics.
+  summary_short: An aluminum nuclear demagnetization stage cooled its attached copper block below one millikelvin.
+  description_medium: The aluminum stage cooled an attached copper block to 880 microkelvin by using the tiny magnets inside aluminum nuclei. A strong field first brought those magnets into closer alignment. Once the stage was thermally isolated, lowering the field let them spread their orientations and cooled the metal. This [magnetic cooling](https://roadmaps.mit.edu/Two_Stage_Cryogenic_Cooler) step carried the experiment below the temperature reached by its dilution refrigerator.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -212,20 +220,22 @@ items:
     canonical_name: Adiabatic demagnetization stage
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      method: direct
-      original_value_text: '0.001'
-      source_basis: Representative temperature reached in adiabatic-demagnetization stages.
-      source_unit: K
-      source_url: https://en.wikipedia.org/wiki/Adiabatic_demagnetization
-      source_value_text: 1 mK
-  source: https://en.wikipedia.org/wiki/Adiabatic_demagnetization
+      conversion_note: Converted microkelvin to kelvin (1 µK = 10^-6 K).
+      method: converted
+      original_value_text: '0.00088'
+      source_basis: Thermometer on the copper block coupled to the aluminum nuclear stage stabilized at 880 µK ten minutes after the field reached 140 mT.
+      source_locator: Raba et al. (2024), experimental results and Figure 2
+      source_unit: µK
+      source_url: https://arxiv.org/html/2404.19352
+      source_value_text: 880 µK
+  source: https://arxiv.org/html/2404.19352
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-adiabatic-demagnetization
-    url: https://en.wikipedia.org/wiki/Adiabatic_demagnetization
-    title: Adiabatic demagnetization
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-arxiv-org-html-2404-19352
+    url: https://arxiv.org/html/2404.19352
+    title: '2404.19352'
+    publisher: arxiv.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -241,18 +251,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    measurement: temperature on the copper block coupled to an aluminum nuclear stage
 - id: obs:temperature:entity-dilution-refrigerator
   name: Dilution refrigerator
   value: 0.005
-  description: A dilution refrigerator mixing chamber is the workhorse temperature scale for superconducting quantum hardware.
+  description: A dilution refrigerator can hold an experiment just a few thousandths of a kelvin above absolute zero. In its coldest chamber, helium-3 atoms [cross into a mixture rich in helium-4](https://bluefors.com/stories/how-does-a-dilution-refrigerator-work/), drawing in heat as they go. Circulating the helium-3 keeps the cooling going. That steady cooling gives experiments such as superconducting quantum circuits time to run.
   description_format: markdown
-  summary_short: A dilution refrigerator mixing chamber is the workhorse temperature scale for superconducting quantum hardware.
-  description_medium: A dilution refrigerator mixing chamber is the workhorse temperature scale for superconducting quantum hardware.
+  summary_short: Oxford Instruments specifies a base temperature below 5 millikelvin for its Proteox5mK.
+  description_medium: A dilution refrigerator can hold an experiment just a few thousandths of a kelvin above absolute zero. In its coldest chamber, helium-3 atoms [cross into a mixture rich in helium-4](https://bluefors.com/stories/how-does-a-dilution-refrigerator-work/), drawing in heat as they go. Circulating the helium-3 keeps the cooling going. That steady cooling gives experiments such as superconducting quantum circuits time to run.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -260,21 +271,72 @@ items:
     canonical_name: Dilution refrigerator
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      conversion_note: Converted millikelvin to kelvin.
-      method: converted
+      derivation_note: Plotted the stated 5 mK ceiling for base temperature as 5 × 10^-3 K.
+      method: derived
       original_value_text: '0.005'
-      source_basis: Representative dilution refrigerator operating temperature.
+      source_basis: Manufacturer-reported base temperature below 5 mK. The plotted value marks the stated ceiling for that base temperature.
+      source_locator: Proteox5mK announcement, base-temperature claim
       source_unit: mK
-      source_url: https://en.wikipedia.org/wiki/Dilution_refrigerator
-      source_value_text: 5 mK
-  source: https://en.wikipedia.org/wiki/Dilution_refrigerator
+      source_url: https://www.oxinst.com/news/oxford-instruments-releases-the-proteox5mk/
+      source_value_text: below 5 mK
+  source: https://www.oxinst.com/news/oxford-instruments-releases-the-proteox5mk/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-dilution-refrigerator
-    url: https://en.wikipedia.org/wiki/Dilution_refrigerator
-    title: Dilution refrigerator
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-oxinst-com-news-oxford-instruments-releases-the-proteox5mk
+    url: https://www.oxinst.com/news/oxford-instruments-releases-the-proteox5mk/
+    title: oxford-instruments-releases-the-proteox5mk
+    publisher: www.oxinst.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-temperature-json
+    url: repo://dataset/raw/curated/temperature.json
+    title: dataset/raw/curated/temperature.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: 5 mK base-temperature specification ceiling for Oxford Instruments Proteox5mK
+- id: obs:temperature:entity-boomerang-nebula-outflow-temperature
+  name: Boomerang Nebula outflow
+  value: 1.0
+  description: About 1 kelvin above absolute zero, gas streaming out of the Boomerang Nebula is colder than the cosmic microwave background behind it. The outflow expands so rapidly that it cools as it spreads. Astronomers used [carbon monoxide absorption](https://arxiv.org/abs/1308.4360) against that microwave background to see the cold gas in silhouette.
+  description_format: markdown
+  summary_short: Rapidly expanding gas in the Boomerang Nebula cools to about 1 kelvin.
+  description_medium: About 1 kelvin above absolute zero, gas streaming out of the Boomerang Nebula is colder than the cosmic microwave background behind it. The outflow expands so rapidly that it cools as it spreads. Astronomers used [carbon monoxide absorption](https://arxiv.org/abs/1308.4360) against that microwave background to see the cold gas in silhouette.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Boomerang Nebula outflow
+    ingest_source: dataset/raw/curated/temperature.json
+    source_trace:
+      method: direct
+      original_value_text: '1.0'
+      source_basis: Approximate temperature of the cold region in the rapidly expanding outer gas outflow.
+      source_locator: NASA JPL release describing Sahai and Nyman’s carbon monoxide absorption measurements
+      source_unit: K
+      source_url: https://www.jpl.nasa.gov/news/boomerang-nebula-boasts-the-coolest-spot-in-the-universe/
+      source_value_text: about 1 K
+  source: https://www.jpl.nasa.gov/news/boomerang-nebula-boasts-the-coolest-spot-in-the-universe/
+  source_count: 2
+  sources:
+  - id: src:https-www-jpl-nasa-gov-news-boomerang-nebula-boasts-the-coolest-spot-in-the-universe
+    url: https://www.jpl.nasa.gov/news/boomerang-nebula-boasts-the-coolest-spot-in-the-universe/
+    title: boomerang-nebula-boasts-the-coolest-spot-in-the-universe
+    publisher: NASA
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -291,18 +353,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: mixing chamber temperature
+    measurement: approximate temperature of the ultra-cold outer outflow
 - id: obs:temperature:entity-cosmic-neutrino-background
   name: Cosmic neutrino background
   value: 1.95
-  description: The effective present-day temperature associated with the cosmic neutrino background.
+  description: The early universe left behind a sea of neutrinos, particles that barely interact with ordinary matter. They began streaming freely before electrons and positrons transferred energy to the light that became the [cosmic microwave background](https://science.nasa.gov/mission/wmap/wmap-overview/). Expansion cooled both relics, and the earlier departure of the neutrinos left them with a predicted temperature of about 1.95 kelvin today, compared with 2.73 kelvin for the light.
   description_format: markdown
-  summary_short: The effective present-day temperature associated with the cosmic neutrino background.
-  description_medium: The effective present-day temperature associated with the cosmic neutrino background.
+  summary_short: Standard cosmology predicts a present-day relic neutrino temperature of about 1.95 kelvin.
+  description_medium: The early universe left behind a sea of neutrinos, particles that barely interact with ordinary matter. They began streaming freely before electrons and positrons transferred energy to the light that became the [cosmic microwave background](https://science.nasa.gov/mission/wmap/wmap-overview/). Expansion cooled both relics, and the earlier departure of the neutrinos left them with a predicted temperature of about 1.95 kelvin today, compared with 2.73 kelvin for the light.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -310,20 +372,22 @@ items:
     canonical_name: Cosmic neutrino background
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      method: direct
+      derivation_note: In the instantaneous-decoupling approximation, Tν = (4/11)^(1/3) × Tγ, with Tγ approximately 2.725 K.
+      method: derived
       original_value_text: '1.95'
-      source_basis: Reported effective neutrino-background temperature.
+      source_basis: Standard hot-Big-Bang prediction for the temperature parameter of the present relic neutrino momentum distribution.
+      source_locator: Kunze, An introduction to cosmology (CERN record 2148792), thermal-history calculation
       source_unit: K
-      source_url: https://en.wikipedia.org/wiki/Cosmic_neutrino_background
-      source_value_text: 1.95 K
-  source: https://en.wikipedia.org/wiki/Cosmic_neutrino_background
+      source_url: https://cds.cern.ch/record/2148792/files/arXiv%3A1604.07817.pdf
+      source_value_text: approximately 1.95 K
+  source: https://cds.cern.ch/record/2148792/files/arXiv%3A1604.07817.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-cosmic-neutrino-background
-    url: https://en.wikipedia.org/wiki/Cosmic_neutrino_background
-    title: Cosmic neutrino background
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-cds-cern-ch-record-2148792-files-arxiv-3a1604-07817-pdf
+    url: https://cds.cern.ch/record/2148792/files/arXiv%3A1604.07817.pdf
+    title: arXiv:1604.07817.pdf
+    publisher: cds.cern.ch
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -338,20 +402,20 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measurement: effective background temperature
+    measurement: predicted present-day relic neutrino momentum-distribution temperature parameter
 - id: obs:temperature:entity-liquid-helium
   name: Liquid helium boiling point
   value: 4.22
-  description: The normal boiling point of helium, used widely in cryogenic cooling.
+  description: Liquid helium-4 boils at just over 4 kelvin at ordinary atmospheric pressure. At that temperature, the niobium alloys in many MRI magnets become [superconducting](https://www.energy.gov/science/doe-explainssuperconductivity), allowing a current to keep flowing with very little energy loss. Cool the helium further to about 2.17 kelvin at its own vapor pressure and the liquid itself changes character, becoming a superfluid that can flow without viscosity.
   description_format: markdown
-  summary_short: The normal boiling point of helium, used widely in cryogenic cooling.
-  description_medium: The normal boiling point of helium, used widely in cryogenic cooling.
+  summary_short: At atmospheric pressure, liquid helium-4 boils at about 4.22 kelvin.
+  description_medium: Liquid helium-4 boils at just over 4 kelvin at ordinary atmospheric pressure. At that temperature, the niobium alloys in many MRI magnets become [superconducting](https://www.energy.gov/science/doe-explainssuperconductivity), allowing a current to keep flowing with very little energy loss. Cool the helium further to about 2.17 kelvin at its own vapor pressure and the liquid itself changes character, becoming a superfluid that can flow without viscosity.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -359,20 +423,22 @@ items:
     canonical_name: Liquid helium boiling point
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      method: direct
+      conversion_note: Converted Celsius to kelvin by adding 273.15.
+      method: converted
       original_value_text: '4.22'
-      source_basis: Reported normal boiling point of helium.
-      source_unit: K
-      source_url: https://en.wikipedia.org/wiki/Helium
-      source_value_text: 4.22 K
-  source: https://en.wikipedia.org/wiki/Helium
+      source_basis: Normal boiling point of ordinary helium (helium-4) at atmospheric pressure.
+      source_locator: Gas Encyclopedia, liquid properties, boiling point at 1.013 bar
+      source_unit: deg C
+      source_url: https://encyclopedia.airliquide.com/helium
+      source_value_text: −268.93 °C
+  source: https://encyclopedia.airliquide.com/helium
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-helium
-    url: https://en.wikipedia.org/wiki/Helium
-    title: Helium
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-encyclopedia-airliquide-com-helium
+    url: https://encyclopedia.airliquide.com/helium
+    title: helium
+    publisher: encyclopedia.airliquide.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -389,18 +455,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: boiling point at 1 atmosphere
+    measurement: helium-4 boiling point at 1 atmosphere
 - id: obs:temperature:entity-liquid-hydrogen
   name: Liquid hydrogen boiling point
-  value: 20.28
-  description: The normal boiling point of hydrogen, important for rocket propellant handling.
+  value: 20.271
+  description: Hydrogen has to be cooled to about 20 kelvin to stay liquid at atmospheric pressure. At this temperature it consists mainly of parahydrogen, a form distinguished by how the two protons’ spins are paired. The liquid is compact enough to carry as [rocket fuel](https://www.nasa.gov/reference/space-launch-system-core-stage/), yet it is still cold enough that heat creeping through a tank wall can boil some of it away.
   description_format: markdown
-  summary_short: The normal boiling point of hydrogen, important for rocket propellant handling.
-  description_medium: The normal boiling point of hydrogen, important for rocket propellant handling.
+  summary_short: Parahydrogen boils at about 20.27 kelvin at atmospheric pressure.
+  description_medium: Hydrogen has to be cooled to about 20 kelvin to stay liquid at atmospheric pressure. At this temperature it consists mainly of parahydrogen, a form distinguished by how the two protons’ spins are paired. The liquid is compact enough to carry as [rocket fuel](https://www.nasa.gov/reference/space-launch-system-core-stage/), yet it is still cold enough that heat creeping through a tank wall can boil some of it away.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -408,20 +474,22 @@ items:
     canonical_name: Liquid hydrogen boiling point
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      method: direct
-      original_value_text: '20.28'
-      source_basis: Reported normal boiling point of hydrogen.
+      derivation_note: Read the model saturation temperature for parahydrogen at 101.325 kPa.
+      method: derived
+      original_value_text: '20.271'
+      source_basis: Normal boiling point predicted by the NIST reference equation of state for parahydrogen, the form favored at liquid-hydrogen temperatures.
+      source_locator: Leachman et al. (2009), Table 13, saturation at 101.325 kPa
       source_unit: K
-      source_url: https://en.wikipedia.org/wiki/Hydrogen
-      source_value_text: 20.28 K
-  source: https://en.wikipedia.org/wiki/Hydrogen
+      source_url: https://srd.nist.gov/jpcrdreprint/1.3160306.pdf
+      source_value_text: 20.271 K at 101.325 kPa
+  source: https://srd.nist.gov/jpcrdreprint/1.3160306.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-hydrogen
-    url: https://en.wikipedia.org/wiki/Hydrogen
-    title: Hydrogen
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-srd-nist-gov-jpcrdreprint-1-3160306-pdf
+    url: https://srd.nist.gov/jpcrdreprint/1.3160306.pdf
+    title: 1.3160306.pdf
+    publisher: srd.nist.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -436,20 +504,71 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measurement: boiling point at 1 atmosphere
-- id: obs:temperature:entity-triton-temperature
-  name: Triton surface
-  value: 38.0
-  description: The frigid surface temperature of Neptune's moon Triton.
+    measurement: parahydrogen boiling point at 1 atmosphere
+- id: obs:temperature:entity-pluto-temperature
+  name: Pluto surface
+  value: 36.93
+  description: The nitrogen frost on Pluto’s surface was about 37 kelvin during the 2015 flyby. Much of that ice is gathered in [Sputnik Planitia](https://science.nasa.gov/dwarf-planets/pluto/facts/), the bright basin in Pluto’s heart. Nitrogen can pass between the frost and the thin atmosphere, tying the atmospheric pressure to the temperature of the ice. Darker ground can be warmer than these frosted areas.
   description_format: markdown
-  summary_short: The frigid surface temperature of Neptune's moon Triton.
-  description_medium: The frigid surface temperature of Neptune's moon Triton.
+  summary_short: New Horizons data place Pluto’s exposed nitrogen ice near 37 kelvin in 2015.
+  description_medium: The nitrogen frost on Pluto’s surface was about 37 kelvin during the 2015 flyby. Much of that ice is gathered in [Sputnik Planitia](https://science.nasa.gov/dwarf-planets/pluto/facts/), the bright basin in Pluto’s heart. Nitrogen can pass between the frost and the thin atmosphere, tying the atmospheric pressure to the temperature of the ice. Darker ground can be warmer than these frosted areas.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Pluto surface
+    ingest_source: dataset/raw/curated/temperature.json
+    source_trace:
+      derivation_note: The source inferred the ice temperature from nitrogen vapor-pressure equilibrium at 11.5 microbar.
+      method: derived
+      original_value_text: '36.93'
+      source_basis: Temperature of exposed nitrogen ice inferred from the New Horizons surface pressure, assuming vapor-pressure equilibrium with the nitrogen atmosphere in 2015.
+      source_locator: Lewis et al. (2020), abstract and nitrogen-ice temperature analysis
+      source_unit: K
+      source_url: https://arxiv.org/abs/1912.02333
+      source_value_text: 36.93 ± 0.10 K
+  source: https://arxiv.org/abs/1912.02333
+  source_count: 2
+  sources:
+  - id: src:https-arxiv-org-abs-1912-02333
+    url: https://arxiv.org/abs/1912.02333
+    title: '1912.02333'
+    publisher: arxiv.org
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-temperature-json
+    url: repo://dataset/raw/curated/temperature.json
+    title: dataset/raw/curated/temperature.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: nitrogen-ice surface temperature inferred at the New Horizons flyby
+- id: obs:temperature:entity-triton-temperature
+  name: Triton surface
+  value: 38.0
+  description: At about 38 kelvin, nitrogen lies as frost on the ground of Neptune’s largest moon. Some of that frost still [sublimes](https://goldbook.iupac.org/terms/view/S06069), passing directly from solid to gas and helping maintain an atmosphere tens of thousands of times thinner than Earth’s at the surface. Voyager 2 also saw dark plumes rising above the bright terrain, activity on a world cold enough to freeze nitrogen.
+  description_format: markdown
+  summary_short: Voyager 2 found Triton’s nitrogen-frosted surface near 38 kelvin.
+  description_medium: At about 38 kelvin, nitrogen lies as frost on the ground of Neptune’s largest moon. Some of that frost still [sublimes](https://goldbook.iupac.org/terms/view/S06069), passing directly from solid to gas and helping maintain an atmosphere tens of thousands of times thinner than Earth’s at the surface. Voyager 2 also saw dark plumes rising above the bright terrain, activity on a world cold enough to freeze nitrogen.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -459,18 +578,19 @@ items:
     source_trace:
       method: direct
       original_value_text: '38.0'
-      source_basis: Reported representative Triton surface temperature.
+      source_basis: Representative surface temperature of Triton from the Voyager 2 encounter.
+      source_locator: Neptune encounter, Triton surface and atmosphere
       source_unit: K
-      source_url: https://en.wikipedia.org/wiki/Triton_(moon)
-      source_value_text: 38 K
-  source: https://en.wikipedia.org/wiki/Triton_(moon)
+      source_url: https://science.nasa.gov/mission/voyager/fact-sheet/
+      source_value_text: about 38 K
+  source: https://science.nasa.gov/mission/voyager/fact-sheet/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-triton-moon
-    url: https://en.wikipedia.org/wiki/Triton_(moon)
-    title: Triton (moon)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-science-nasa-gov-mission-voyager-fact-sheet
+    url: https://science.nasa.gov/mission/voyager/fact-sheet/
+    title: fact-sheet
+    publisher: NASA
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -487,67 +607,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: surface temperature
-- id: obs:temperature:entity-pluto-temperature
-  name: Pluto surface
-  value: 44.0
-  description: A representative temperature for the surface of Pluto.
-  description_format: markdown
-  summary_short: A representative temperature for the surface of Pluto.
-  description_medium: A representative temperature for the surface of Pluto.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Pluto surface
-    ingest_source: dataset/raw/curated/temperature.json
-    source_trace:
-      method: direct
-      original_value_text: '44.0'
-      source_basis: Reported representative Pluto surface temperature.
-      source_unit: K
-      source_url: https://en.wikipedia.org/wiki/Pluto
-      source_value_text: 44 K
-  source: https://en.wikipedia.org/wiki/Pluto
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-pluto
-    url: https://en.wikipedia.org/wiki/Pluto
-    title: Pluto
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-temperature-json
-    url: repo://dataset/raw/curated/temperature.json
-    title: dataset/raw/curated/temperature.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: surface temperature
+    measurement: representative Triton surface temperature from Voyager 2
 - id: obs:temperature:entity-neptune-cloud-tops
   name: Neptune cloud tops
   value: 55.0
-  description: A representative temperature for the cloud tops of Neptune.
+  description: Neptune’s highest clouds drift through an atmosphere with no solid surface to mark their altitude. Voyager 2 found about 55 kelvin at the 100 millibar level, where the pressure is roughly one tenth of Earth’s at sea level. Some [high clouds](https://science.nasa.gov/photojournal/neptunes-clouds/) cast shadows onto deeper layers, giving a sense of how much vertical distance can separate clouds that look adjacent in a photograph.
   description_format: markdown
-  summary_short: A representative temperature for the cloud tops of Neptune.
-  description_medium: A representative temperature for the cloud tops of Neptune.
+  summary_short: Voyager 2 found 55 kelvin at the 100 millibar level in Neptune’s atmosphere.
+  description_medium: Neptune’s highest clouds drift through an atmosphere with no solid surface to mark their altitude. Voyager 2 found about 55 kelvin at the 100 millibar level, where the pressure is roughly one tenth of Earth’s at sea level. Some [high clouds](https://science.nasa.gov/photojournal/neptunes-clouds/) cast shadows onto deeper layers, giving a sense of how much vertical distance can separate clouds that look adjacent in a photograph.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -557,18 +628,19 @@ items:
     source_trace:
       method: direct
       original_value_text: '55.0'
-      source_basis: Reported Neptune cloud-top temperature.
+      source_basis: Voyager 2 temperature at the 100 mbar level in the upper troposphere, a reference pressure for the high cloud region.
+      source_locator: Voyager Neptune Science Summary, paragraph on radiated heat
       source_unit: K
-      source_url: https://en.wikipedia.org/wiki/Neptune
-      source_value_text: 55 K
-  source: https://en.wikipedia.org/wiki/Neptune
+      source_url: https://pds-rings.seti.org/voyager/neptune/index.html
+      source_value_text: 55 K at 100 mbar
+  source: https://pds-rings.seti.org/voyager/neptune/index.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-neptune
-    url: https://en.wikipedia.org/wiki/Neptune
-    title: Neptune
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pds-rings-seti-org-voyager-neptune-index-html
+    url: https://pds-rings.seti.org/voyager/neptune/index.html
+    title: index.html
+    publisher: pds-rings.seti.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -585,18 +657,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: cloud-top temperature
+    measurement: upper cloud-region temperature at the 100 mbar level
 - id: obs:temperature:entity-liquid-nitrogen
   name: Liquid nitrogen boiling point
   value: 77.36
-  description: The boiling point of liquid nitrogen, common in laboratory cryogenics.
+  description: At room temperature, nitrogen fills most of the air around us. As an open bath of liquid nitrogen takes in heat, it spends that energy boiling near 77 kelvin. The bath can therefore provide a steady temperature while liquid remains. This makes it a handy [cryogen](https://trc.nist.gov/cryogenics/aboutCryogenics.html) for laboratory work and equipment tests, though experiments at a few kelvin need colder coolants.
   description_format: markdown
-  summary_short: The boiling point of liquid nitrogen, common in laboratory cryogenics.
-  description_medium: The boiling point of liquid nitrogen, common in laboratory cryogenics.
+  summary_short: At atmospheric pressure, liquid nitrogen boils near 77 kelvin.
+  description_medium: At room temperature, nitrogen fills most of the air around us. As an open bath of liquid nitrogen takes in heat, it spends that energy boiling near 77 kelvin. The bath can therefore provide a steady temperature while liquid remains. This makes it a handy [cryogen](https://trc.nist.gov/cryogenics/aboutCryogenics.html) for laboratory work and equipment tests, though experiments at a few kelvin need colder coolants.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -606,18 +678,19 @@ items:
     source_trace:
       method: direct
       original_value_text: '77.36'
-      source_basis: Reported boiling point of liquid nitrogen.
+      source_basis: Normal boiling point of pure molecular nitrogen at atmospheric pressure.
+      source_locator: Normal Boiling Points of Cryogenic Fluids, nitrogen row
       source_unit: K
-      source_url: https://en.wikipedia.org/wiki/Liquid_nitrogen
+      source_url: https://www.nist.gov/ncnr/neutron-instruments/sample-environment/sample-mounting/reference-tables
       source_value_text: 77.36 K
-  source: https://en.wikipedia.org/wiki/Liquid_nitrogen
+  source: https://www.nist.gov/ncnr/neutron-instruments/sample-environment/sample-mounting/reference-tables
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-liquid-nitrogen
-    url: https://en.wikipedia.org/wiki/Liquid_nitrogen
-    title: Liquid nitrogen
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-nist-gov-ncnr-neutron-instruments-sample-environment-sample-mounting-reference-tables
+    url: https://www.nist.gov/ncnr/neutron-instruments/sample-environment/sample-mounting/reference-tables
+    title: reference-tables
+    publisher: www.nist.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -638,14 +711,14 @@ items:
 - id: obs:temperature:entity-liquid-oxygen
   name: Liquid oxygen boiling point
   value: 90.19
-  description: The boiling point of oxygen at standard pressure.
+  description: Liquid oxygen boils about 13 degrees warmer than liquid nitrogen. The difference helps separate the two gases after air has been cooled enough to liquefy, because a boiling mixture sends proportionally more nitrogen into the vapor. Repeated [distillation](https://trc.nist.gov/cryogenics/aboutCryogenics.html) can draw off an oxygen-rich liquid for uses ranging from steelmaking to rocket engines.
   description_format: markdown
-  summary_short: The boiling point of oxygen at standard pressure.
-  description_medium: The boiling point of oxygen at standard pressure.
+  summary_short: At atmospheric pressure, liquid oxygen boils near 90 kelvin.
+  description_medium: Liquid oxygen boils about 13 degrees warmer than liquid nitrogen. The difference helps separate the two gases after air has been cooled enough to liquefy, because a boiling mixture sends proportionally more nitrogen into the vapor. Repeated [distillation](https://trc.nist.gov/cryogenics/aboutCryogenics.html) can draw off an oxygen-rich liquid for uses ranging from steelmaking to rocket engines.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -653,20 +726,22 @@ items:
     canonical_name: Liquid oxygen boiling point
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      method: direct
+      conversion_note: Converted Celsius to kelvin by adding 273.15.
+      method: converted
       original_value_text: '90.19'
-      source_basis: Reported normal boiling point of oxygen.
-      source_unit: K
-      source_url: https://en.wikipedia.org/wiki/Oxygen
-      source_value_text: 90.19 K
-  source: https://en.wikipedia.org/wiki/Oxygen
+      source_basis: Normal boiling point of pure molecular oxygen at atmospheric pressure.
+      source_locator: Gas Encyclopedia, liquid properties, boiling point at 1.013 bar
+      source_unit: deg C
+      source_url: https://encyclopedia.airliquide.com/oxygen
+      source_value_text: −182.96 °C
+  source: https://encyclopedia.airliquide.com/oxygen
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-oxygen
-    url: https://en.wikipedia.org/wiki/Oxygen
-    title: Oxygen
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-encyclopedia-airliquide-com-oxygen
+    url: https://encyclopedia.airliquide.com/oxygen
+    title: oxygen
+    publisher: encyclopedia.airliquide.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -686,15 +761,15 @@ items:
     measurement: boiling point at 1 atmosphere
 - id: obs:temperature:entity-titan-temperature
   name: Titan surface
-  value: 94.0
-  description: The approximate surface temperature of Saturn's moon Titan.
+  value: 93.65
+  description: When Huygens reached Titan’s ground, it measured a temperature near 94 kelvin. Water ice is hard enough there to form the cobbles the probe photographed, while methane and ethane can pool as liquids. Cassini’s [radar observations](https://www.nature.com/articles/nature05438) found lakes and seas at high northern latitudes, where hydrocarbons help shape the landscape much as water does on Earth.
   description_format: markdown
-  summary_short: The approximate surface temperature of Saturn's moon Titan.
-  description_medium: The approximate surface temperature of Saturn's moon Titan.
+  summary_short: Huygens measured 93.65 kelvin at its landing site on Titan.
+  description_medium: When Huygens reached Titan’s ground, it measured a temperature near 94 kelvin. Water ice is hard enough there to form the cobbles the probe photographed, while methane and ethane can pool as liquids. Cassini’s [radar observations](https://www.nature.com/articles/nature05438) found lakes and seas at high northern latitudes, where hydrocarbons help shape the landscape much as water does on Earth.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -703,19 +778,20 @@ items:
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
       method: direct
-      original_value_text: '94.0'
-      source_basis: Reported Titan surface temperature.
+      original_value_text: '93.65'
+      source_basis: In situ Huygens surface temperature at the landing site, where atmospheric pressure was 1,467 ± 1 hPa.
+      source_locator: Huygens Atmospheric Structure Instrument, surface temperature and pressure at the landing site
       source_unit: K
-      source_url: https://en.wikipedia.org/wiki/Titan_(moon)
-      source_value_text: 94 K
-  source: https://en.wikipedia.org/wiki/Titan_(moon)
+      source_url: https://www.esa.int/articles/about-us/directorates/science/titan-s-turbulence-surprises-scientists
+      source_value_text: 93.65 ± 0.25 K
+  source: https://www.esa.int/articles/about-us/directorates/science/titan-s-turbulence-surprises-scientists
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-titan-moon
-    url: https://en.wikipedia.org/wiki/Titan_(moon)
-    title: Titan (moon)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-esa-int-articles-about-us-directorates-science-titan-s-turbulence-surprises-scientists
+    url: https://www.esa.int/articles/about-us/directorates/science/titan-s-turbulence-surprises-scientists
+    title: titan-s-turbulence-surprises-scientists
+    publisher: ESA
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -732,18 +808,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: surface temperature
+    measurement: surface temperature at the Huygens landing site
 - id: obs:temperature:entity-liquid-methane
   name: Liquid methane boiling point
   value: 111.66
-  description: The boiling point of methane at standard pressure.
+  description: At atmospheric pressure, methane boils near 112 kelvin. This is roughly the temperature needed to ship methane-rich [liquefied natural gas](https://www.eia.gov/energyexplained/natural-gas/liquefied-natural-gas.php) in insulated tanks, where it occupies far less space than it does as a gas. Titan’s surface is colder still, and its atmospheric pressure helps keep methane liquid in lakes that can feed rain and clouds.
   description_format: markdown
-  summary_short: The boiling point of methane at standard pressure.
-  description_medium: The boiling point of methane at standard pressure.
+  summary_short: Pure liquid methane boils at about 112 kelvin at atmospheric pressure.
+  description_medium: At atmospheric pressure, methane boils near 112 kelvin. This is roughly the temperature needed to ship methane-rich [liquefied natural gas](https://www.eia.gov/energyexplained/natural-gas/liquefied-natural-gas.php) in insulated tanks, where it occupies far less space than it does as a gas. Titan’s surface is colder still, and its atmospheric pressure helps keep methane liquid in lakes that can feed rain and clouds.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -753,18 +829,19 @@ items:
     source_trace:
       method: direct
       original_value_text: '111.66'
-      source_basis: Reported boiling point of methane.
+      source_basis: Normal boiling point for pure methane. Commercial liquefied natural gas is a mixture with a composition-dependent boiling range.
+      source_locator: DOT/PHMSA risk assessment, Table D.1, Methane Gas Properties
       source_unit: K
-      source_url: https://en.wikipedia.org/wiki/Methane
+      source_url: https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/research-and-development/hazmat/reports/71651/fr2-phmsa-hmtrns16-oncall-20mar2019-v3.pdf
       source_value_text: 111.66 K
-  source: https://en.wikipedia.org/wiki/Methane
+  source: https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/research-and-development/hazmat/reports/71651/fr2-phmsa-hmtrns16-oncall-20mar2019-v3.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-methane
-    url: https://en.wikipedia.org/wiki/Methane
-    title: Methane
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-phmsa-dot-gov-sites-phmsa-dot-gov-files-docs-research-and-development-hazmat-reports-71651-fr2-phmsa-hmtrns16-oncall-20mar2019-v3-pdf
+    url: https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/research-and-development/hazmat/reports/71651/fr2-phmsa-hmtrns16-oncall-20mar2019-v3.pdf
+    title: fr2-phmsa-hmtrns16-oncall-20mar2019-v3.pdf
+    publisher: www.phmsa.dot.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -781,18 +858,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: boiling point at 1 atmosphere
+    measurement: pure methane boiling point at 1 atmosphere
 - id: obs:temperature:entity-dry-ice
   name: Dry ice sublimation point
   value: 194.65
-  description: The sublimation temperature of dry ice at standard pressure.
+  description: Dry ice takes up heat near −78.5 °C and turns directly from solid carbon dioxide into gas. This change is called [sublimation](https://goldbook.iupac.org/terms/view/S06069). The gas leaves no pool of liquid carbon dioxide, which is useful when chilling a shipment. The white fog around dry ice consists mainly of water droplets that form as the surrounding air cools.
   description_format: markdown
-  summary_short: The sublimation temperature of dry ice at standard pressure.
-  description_medium: The sublimation temperature of dry ice at standard pressure.
+  summary_short: At atmospheric pressure, solid carbon dioxide turns into gas near −78.5 °C.
+  description_medium: Dry ice takes up heat near −78.5 °C and turns directly from solid carbon dioxide into gas. This change is called [sublimation](https://goldbook.iupac.org/terms/view/S06069). The gas leaves no pool of liquid carbon dioxide, which is useful when chilling a shipment. The white fog around dry ice consists mainly of water droplets that form as the surrounding air cools.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -800,21 +877,22 @@ items:
     canonical_name: Dry ice sublimation point
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      conversion_note: Converted Celsius to kelvin.
+      conversion_note: Converted Celsius to kelvin by adding 273.15.
       method: converted
       original_value_text: '194.65'
-      source_basis: Reported dry-ice sublimation temperature.
+      source_basis: Rounded sublimation point of pure carbon dioxide at atmospheric pressure.
+      source_locator: Carbon Dioxide, Solid or Dry Ice, physical and chemical properties
       source_unit: deg C
-      source_url: https://en.wikipedia.org/wiki/Dry_ice
-      source_value_text: -78.5 C
-  source: https://en.wikipedia.org/wiki/Dry_ice
+      source_url: https://www.hhs.nd.gov/sites/www/files/documents/DOH%20Legacy/Dry%20ice%20MSDS.pdf
+      source_value_text: −78.5 °C
+  source: https://www.hhs.nd.gov/sites/www/files/documents/DOH%20Legacy/Dry%20ice%20MSDS.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-dry-ice
-    url: https://en.wikipedia.org/wiki/Dry_ice
-    title: Dry ice
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-hhs-nd-gov-sites-www-files-documents-doh-20legacy-dry-20ice-20msds-pdf
+    url: https://www.hhs.nd.gov/sites/www/files/documents/DOH%20Legacy/Dry%20ice%20MSDS.pdf
+    title: Dry ice MSDS.pdf
+    publisher: www.hhs.nd.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -835,14 +913,14 @@ items:
 - id: obs:temperature:entity-mars-average-temperature
   name: Mars average surface
   value: 210.0
-  description: A representative average surface temperature for Mars.
+  description: Mars averages about −63 °C at the surface. Its distance from the Sun reduces the sunlight it receives, and the thin atmosphere leaves the ground prone to large swings between day and night. An exposed patch of ground can warm to around the melting point of water in sunlight and fall well below it after dark, as [orbital thermal maps](https://science.nasa.gov/photojournal/temperature-of-the-martian-surface/) show.
   description_format: markdown
-  summary_short: A representative average surface temperature for Mars.
-  description_medium: A representative average surface temperature for Mars.
+  summary_short: Mars’s average surface temperature is about 210 kelvin, or −63 °C.
+  description_medium: Mars averages about −63 °C at the surface. Its distance from the Sun reduces the sunlight it receives, and the thin atmosphere leaves the ground prone to large swings between day and night. An exposed patch of ground can warm to around the melting point of water in sunlight and fall well below it after dark, as [orbital thermal maps](https://science.nasa.gov/photojournal/temperature-of-the-martian-surface/) show.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -852,18 +930,19 @@ items:
     source_trace:
       method: direct
       original_value_text: '210.0'
-      source_basis: Reported average Martian surface temperature.
+      source_basis: Representative global average Martian surface temperature from the NASA technical memorandum.
+      source_locator: NASA/TM-2001-210935, Mars and Earth environmental comparison, average surface temperature
       source_unit: K
-      source_url: https://en.wikipedia.org/wiki/Climate_of_Mars
-      source_value_text: 210 K
-  source: https://en.wikipedia.org/wiki/Climate_of_Mars
+      source_url: https://ntrs.nasa.gov/api/citations/20010046858/downloads/20010046858.pdf?attachment=true
+      source_value_text: approximately 210 K
+  source: https://ntrs.nasa.gov/api/citations/20010046858/downloads/20010046858.pdf?attachment=true
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-climate-of-mars
-    url: https://en.wikipedia.org/wiki/Climate_of_Mars
-    title: Climate of Mars
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-ntrs-nasa-gov-api-citations-20010046858-downloads-20010046858-pdf-attachment-true
+    url: https://ntrs.nasa.gov/api/citations/20010046858/downloads/20010046858.pdf?attachment=true
+    title: 20010046858.pdf
+    publisher: NASA
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -880,18 +959,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: average surface temperature
+    measurement: approximate mean surface temperature
 - id: obs:temperature:scenario-temperature-household-freezer
   name: Household freezer
   value: 255.15
-  description: A typical household-freezer setting in the United States.
+  description: At −18 °C, a household freezer keeps ordinary water well below its melting point. Small drops in temperature can matter in a refrigerator, but freezing goes a step further by turning much of the water in food into ice. That leaves microbes with less liquid water and halts the growth of most of them. Some [microbes survive freezing](https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely) and can grow again after thawing.
   description_format: markdown
-  summary_short: A typical household-freezer setting in the United States.
-  description_medium: A typical household-freezer setting in the United States.
+  summary_short: A common recommended household freezer setting is −18 °C.
+  description_medium: At −18 °C, a household freezer keeps ordinary water well below its melting point. Small drops in temperature can matter in a refrigerator, but freezing goes a step further by turning much of the water in food into ice. That leaves microbes with less liquid water and halts the growth of most of them. Some [microbes survive freezing](https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely) and can grow again after thawing.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -899,21 +978,23 @@ items:
     canonical_name: Household freezer
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      conversion_note: Converted Celsius to kelvin.
-      method: converted
+      conversion_note: Converted Celsius to kelvin by adding 273.15.
+      derivation_note: Used the recommended maximum setpoint as the reference temperature.
+      method: derived
       original_value_text: '255.15'
-      source_basis: Representative household freezer temperature.
+      source_basis: Health Canada recommends setting a household freezer at −18 °C or colder.
+      source_locator: Storing food, recommended household freezer setting
       source_unit: deg C
-      source_url: https://en.wikipedia.org/wiki/Freezer
-      source_value_text: -18 C
-  source: https://en.wikipedia.org/wiki/Freezer
+      source_url: https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage.html
+      source_value_text: −18 °C
+  source: https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-freezer
-    url: https://en.wikipedia.org/wiki/Freezer
-    title: Freezer
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-canada-ca-en-health-canada-services-general-food-safety-tips-safe-food-storage-html
+    url: https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage.html
+    title: safe-food-storage.html
+    publisher: www.canada.ca
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -928,20 +1009,20 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measurement: typical operating temperature
+    measurement: recommended maximum freezer setpoint
 - id: obs:temperature:entity-ice-melting-point
   name: Ice melting point
   value: 273.15
-  description: The familiar melting point of ice at standard atmospheric pressure.
+  description: A well-mixed bath of crushed ice and water stays near 0 °C while ice remains. Incoming heat goes into loosening the crystal into liquid, so the temperature barely changes as the ice melts. This makes an ice bath a handy check for a thermometer. Adding salt lowers the [freezing point](https://oceanservice.noaa.gov/facts/oceanfreeze.html) and can let liquid water persist below this mark.
   description_format: markdown
-  summary_short: The familiar melting point of ice at standard atmospheric pressure.
-  description_medium: The familiar melting point of ice at standard atmospheric pressure.
+  summary_short: Ice and liquid water can coexist near 0 °C at atmospheric pressure.
+  description_medium: A well-mixed bath of crushed ice and water stays near 0 °C while ice remains. Incoming heat goes into loosening the crystal into liquid, so the temperature barely changes as the ice melts. This makes an ice bath a handy check for a thermometer. Adding salt lowers the [freezing point](https://oceanservice.noaa.gov/facts/oceanfreeze.html) and can let liquid water persist below this mark.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -949,21 +1030,22 @@ items:
     canonical_name: Ice melting point
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      conversion_note: Converted Celsius to kelvin.
+      conversion_note: Converted Celsius to kelvin by adding 273.15.
       method: converted
       original_value_text: '273.15'
-      source_basis: Standard melting point of ice.
+      source_basis: Rounded ice melting reference at atmospheric pressure.
+      source_locator: Measurement at the ice melting point (0 °C)
       source_unit: deg C
-      source_url: https://en.wikipedia.org/wiki/Melting_point
-      source_value_text: 0 C
-  source: https://en.wikipedia.org/wiki/Melting_point
+      source_url: https://www.nist.gov/pml/sensor-science/thermodynamic-metrology/mercury-thermometer-alternatives/mercury-thermometer-7
+      source_value_text: approximately 0 °C
+  source: https://www.nist.gov/pml/sensor-science/thermodynamic-metrology/mercury-thermometer-alternatives/mercury-thermometer-7
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-melting-point
-    url: https://en.wikipedia.org/wiki/Melting_point
-    title: Melting point
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-nist-gov-pml-sensor-science-thermodynamic-metrology-mercury-thermometer-alternatives-mercury-thermometer-7
+    url: https://www.nist.gov/pml/sensor-science/thermodynamic-metrology/mercury-thermometer-alternatives/mercury-thermometer-7
+    title: mercury-thermometer-7
+    publisher: www.nist.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -980,18 +1062,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: melting point at 1 atmosphere
+    measurement: approximate melting point at 1 atmosphere
 - id: obs:temperature:scenario-temperature-refrigerator-interior
   name: Refrigerator interior
   value: 277.15
-  description: A typical refrigerator interior temperature for food safety.
+  description: A refrigerator set near 4 °C keeps most foods cold enough to slow the growth of many bacteria while leaving fresh produce unfrozen. The temperature can vary inside the cabinet, especially near the door. A [refrigerator thermometer](https://www.fda.gov/food/buy-store-serve-safe-food/refrigerator-thermometers-cold-facts-about-food-safety) measures the actual chill in a spot where food sits, while the control dial usually just adjusts the cooling cycle.
   description_format: markdown
-  summary_short: A typical refrigerator interior temperature for food safety.
-  description_medium: A typical refrigerator interior temperature for food safety.
+  summary_short: A common recommended refrigerator setting is 4 °C or colder.
+  description_medium: A refrigerator set near 4 °C keeps most foods cold enough to slow the growth of many bacteria while leaving fresh produce unfrozen. The temperature can vary inside the cabinet, especially near the door. A [refrigerator thermometer](https://www.fda.gov/food/buy-store-serve-safe-food/refrigerator-thermometers-cold-facts-about-food-safety) measures the actual chill in a spot where food sits, while the control dial usually just adjusts the cooling cycle.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -999,21 +1081,23 @@ items:
     canonical_name: Refrigerator interior
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      conversion_note: Converted Celsius to kelvin.
-      method: converted
+      conversion_note: Converted Celsius to kelvin by adding 273.15.
+      derivation_note: Used the recommended maximum setpoint as the reference temperature.
+      method: derived
       original_value_text: '277.15'
-      source_basis: Representative refrigerator temperature.
+      source_basis: Health Canada recommends setting a household refrigerator at 4 °C or colder.
+      source_locator: Storing food, recommended household refrigerator setting
       source_unit: deg C
-      source_url: https://en.wikipedia.org/wiki/Refrigerator
-      source_value_text: 4 C
-  source: https://en.wikipedia.org/wiki/Refrigerator
+      source_url: https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage.html
+      source_value_text: 4 °C
+  source: https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-refrigerator
-    url: https://en.wikipedia.org/wiki/Refrigerator
-    title: Refrigerator
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-canada-ca-en-health-canada-services-general-food-safety-tips-safe-food-storage-html
+    url: https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage.html
+    title: safe-food-storage.html
+    publisher: www.canada.ca
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1028,20 +1112,20 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measurement: typical operating temperature
+    measurement: recommended maximum refrigerator setpoint
 - id: obs:temperature:entity-earth-average-surface-temperature
   name: Earth average surface
   value: 288.0
-  description: A representative global average surface temperature for Earth.
+  description: Across oceans and continents, Earth’s surface averages about 15 °C. The planet radiates to space at an effective temperature about 33 degrees colder. The [greenhouse effect](https://science.nasa.gov/climate-change/faq/what-is-the-greenhouse-effect/) accounts for that gap. Gases that absorb infrared radiation help keep the ground warmer than the higher layers from which much of Earth’s heat escapes.
   description_format: markdown
-  summary_short: A representative global average surface temperature for Earth.
-  description_medium: A representative global average surface temperature for Earth.
+  summary_short: Earth’s global mean surface temperature is about 288 kelvin, or 15 °C.
+  description_medium: Across oceans and continents, Earth’s surface averages about 15 °C. The planet radiates to space at an effective temperature about 33 degrees colder. The [greenhouse effect](https://science.nasa.gov/climate-change/faq/what-is-the-greenhouse-effect/) accounts for that gap. Gases that absorb infrared radiation help keep the ground warmer than the higher layers from which much of Earth’s heat escapes.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1049,20 +1133,22 @@ items:
     canonical_name: Earth average surface
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      method: direct
+      derivation_note: Used the published approximate spatial average across Earth’s surface as a climatological reference.
+      method: derived
       original_value_text: '288.0'
-      source_basis: Representative Earth average surface temperature.
+      source_basis: Approximate global-mean surface temperature used as a climatological reference, with no specific annual baseline.
+      source_locator: Lacis (2018), abstract, global-mean surface temperature
       source_unit: K
-      source_url: https://en.wikipedia.org/wiki/Instrumental_temperature_record
-      source_value_text: 288 K
-  source: https://en.wikipedia.org/wiki/Instrumental_temperature_record
+      source_url: https://www.giss.nasa.gov/pubs/abs/la00500y.html
+      source_value_text: about 288 K
+  source: https://www.giss.nasa.gov/pubs/abs/la00500y.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-instrumental-temperature-record
-    url: https://en.wikipedia.org/wiki/Instrumental_temperature_record
-    title: Instrumental temperature record
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-giss-nasa-gov-pubs-abs-la00500y-html
+    url: https://www.giss.nasa.gov/pubs/abs/la00500y.html
+    title: la00500y.html
+    publisher: NASA
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1077,20 +1163,20 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measurement: average surface temperature
+    measurement: approximate global-mean surface temperature
 - id: obs:temperature:scenario-temperature-room-temperature
   name: Room temperature
   value: 293.15
-  description: A standard room temperature near twenty degrees Celsius.
+  description: At 20 °C, a room’s air is cooler than exposed skin, so the body can shed heat to its surroundings. Warm walls, drafts, and clothing can make two rooms with the same thermometer reading feel quite different. Twenty degrees is also the [reference temperature for precision length measurements](https://www.nist.gov/publications/20-degrees-celsius-short-history-standard-reference-temperature-industrial-dimensional), since warming a metal ruler can change its length.
   description_format: markdown
-  summary_short: A standard room temperature near twenty degrees Celsius.
-  description_medium: A standard room temperature near twenty degrees Celsius.
+  summary_short: Twenty degrees Celsius is a common indoor air reference temperature.
+  description_medium: At 20 °C, a room’s air is cooler than exposed skin, so the body can shed heat to its surroundings. Warm walls, drafts, and clothing can make two rooms with the same thermometer reading feel quite different. Twenty degrees is also the [reference temperature for precision length measurements](https://www.nist.gov/publications/20-degrees-celsius-short-history-standard-reference-temperature-industrial-dimensional), since warming a metal ruler can change its length.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1098,21 +1184,23 @@ items:
     canonical_name: Room temperature
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      conversion_note: Converted Celsius to kelvin.
-      method: converted
+      conversion_note: Converted Celsius to kelvin by adding 273.15.
+      derivation_note: Used the cited example room-air setpoint as the representative indoor reference.
+      method: derived
       original_value_text: '293.15'
-      source_basis: Representative room temperature.
+      source_basis: Representative indoor air setpoint, illustrated by Freie Universität Berlin’s thermostat guidance.
+      source_locator: Energy-saving guidance, example of a desired room temperature
       source_unit: deg C
-      source_url: https://en.wikipedia.org/wiki/Room_temperature
-      source_value_text: 20 C
-  source: https://en.wikipedia.org/wiki/Room_temperature
+      source_url: https://www.fu-berlin.de/en/sites/nachhaltigkeit/handlungsfelder/Nachhaltigkeit-im-Arbeitsalltag/Rund-um-Energie1/index.html
+      source_value_text: 20 °C
+  source: https://www.fu-berlin.de/en/sites/nachhaltigkeit/handlungsfelder/Nachhaltigkeit-im-Arbeitsalltag/Rund-um-Energie1/index.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-room-temperature
-    url: https://en.wikipedia.org/wiki/Room_temperature
-    title: Room temperature
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-fu-berlin-de-en-sites-nachhaltigkeit-handlungsfelder-nachhaltigkeit-im-arbeitsalltag-rund-um-energie1-index-html
+    url: https://www.fu-berlin.de/en/sites/nachhaltigkeit/handlungsfelder/Nachhaltigkeit-im-Arbeitsalltag/Rund-um-Energie1/index.html
+    title: index.html
+    publisher: www.fu-berlin.de
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1127,20 +1215,20 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measurement: typical indoor room temperature
+    measurement: representative indoor air setpoint
 - id: obs:temperature:entity-human-skin-temperature
   name: Human skin
   value: 306.15
-  description: A representative human skin temperature, typically cooler than the body's core.
+  description: Mean skin temperature can hover around 33 °C when a resting person feels neither warm nor cold. Blood brings heat from the warmer body core to the surface, where it can escape to the air. In cold surroundings, [vasoconstriction](https://pubmed.ncbi.nlm.nih.gov/26272321/) narrows blood vessels near the surface, helping explain why fingers can cool long before the body’s interior does.
   description_format: markdown
-  summary_short: A representative human skin temperature, typically cooler than the body's core.
-  description_medium: A representative human skin temperature, typically cooler than the body's core.
+  summary_short: Mean skin temperature can be about 33 °C at rest in comfortable surroundings.
+  description_medium: Mean skin temperature can hover around 33 °C when a resting person feels neither warm nor cold. Blood brings heat from the warmer body core to the surface, where it can escape to the air. In cold surroundings, [vasoconstriction](https://pubmed.ncbi.nlm.nih.gov/26272321/) narrows blood vessels near the surface, helping explain why fingers can cool long before the body’s interior does.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1148,21 +1236,22 @@ items:
     canonical_name: Human skin
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      conversion_note: Converted Celsius to kelvin.
+      conversion_note: Converted Celsius to kelvin by adding 273.15.
       method: converted
       original_value_text: '306.15'
-      source_basis: Representative human skin temperature.
+      source_basis: Approximate mean skin temperature at thermal neutrality for people at rest or doing light work.
+      source_locator: NASA technical report, discussion of skin temperature at thermal neutrality
       source_unit: deg C
-      source_url: https://en.wikipedia.org/wiki/Human_body_temperature
-      source_value_text: 33 C
-  source: https://en.wikipedia.org/wiki/Human_body_temperature
+      source_url: https://ntrs.nasa.gov/api/citations/19690013172/downloads/19690013172.pdf
+      source_value_text: approximately 33 °C
+  source: https://ntrs.nasa.gov/api/citations/19690013172/downloads/19690013172.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-human-body-temperature
-    url: https://en.wikipedia.org/wiki/Human_body_temperature
-    title: Human body temperature
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-ntrs-nasa-gov-api-citations-19690013172-downloads-19690013172-pdf
+    url: https://ntrs.nasa.gov/api/citations/19690013172/downloads/19690013172.pdf
+    title: 19690013172.pdf
+    publisher: NASA
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1179,18 +1268,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: representative skin temperature
+    measurement: mean skin temperature during thermal neutrality
 - id: obs:temperature:entity-human-body-core-temperature
   name: Human body core
   value: 310.15
-  description: A representative healthy human core-body temperature.
+  description: The body’s deep tissues stay near 37 °C, several degrees warmer than the skin in an ordinary room. That stability depends on [thermoregulation](https://www.ncbi.nlm.nih.gov/books/NBK279457/), which matches heat production and loss through responses such as shivering and sweating. Core temperature still shifts during sleep and activity, and a reading at the skin or mouth can differ from a reading deeper inside.
   description_format: markdown
-  summary_short: A representative healthy human core-body temperature.
-  description_medium: A representative healthy human core-body temperature.
+  summary_short: Thirty-seven degrees Celsius is the conventional normal body temperature reference.
+  description_medium: The body’s deep tissues stay near 37 °C, several degrees warmer than the skin in an ordinary room. That stability depends on [thermoregulation](https://www.ncbi.nlm.nih.gov/books/NBK279457/), which matches heat production and loss through responses such as shivering and sweating. Core temperature still shifts during sleep and activity, and a reading at the skin or mouth can differ from a reading deeper inside.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1198,21 +1287,23 @@ items:
     canonical_name: Human body core
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      conversion_note: Converted Celsius to kelvin.
-      method: converted
+      conversion_note: Converted Celsius to kelvin by adding 273.15.
+      derivation_note: Used the conventional 37 °C reference to represent the normal adult core temperature scale.
+      method: derived
       original_value_text: '310.15'
-      source_basis: Representative human core body temperature.
+      source_basis: Conventional normal internal temperature reference. Normal readings vary with person, time of day, activity and measurement site.
+      source_locator: Body temperature norms, common average and normal variation
       source_unit: deg C
-      source_url: https://en.wikipedia.org/wiki/Human_body_temperature
-      source_value_text: 37 C
-  source: https://en.wikipedia.org/wiki/Human_body_temperature
+      source_url: https://medlineplus.gov/ency/article/001982.htm
+      source_value_text: 37 °C
+  source: https://medlineplus.gov/ency/article/001982.htm
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-human-body-temperature
-    url: https://en.wikipedia.org/wiki/Human_body_temperature
-    title: Human body temperature
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-medlineplus-gov-ency-article-001982-htm
+    url: https://medlineplus.gov/ency/article/001982.htm
+    title: 001982.htm
+    publisher: medlineplus.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1227,20 +1318,20 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measurement: core body temperature
+    measurement: conventional adult core temperature reference
 - id: obs:temperature:scenario-temperature-high-fever
   name: High fever
   value: 313.15
-  description: A high but survivable fever temperature for a human body.
+  description: A fever can raise body temperature to 40 °C, about three degrees above the usual core-temperature reference. During fever the brain’s [temperature set point](https://www.ncbi.nlm.nih.gov/books/NBK279457/) rises, so the body can shiver and conserve heat even while its temperature is already climbing. That is why someone with a fever may feel cold and reach for a blanket.
   description_format: markdown
-  summary_short: A high but survivable fever temperature for a human body.
-  description_medium: A high but survivable fever temperature for a human body.
+  summary_short: A body temperature of 40 °C is an example of a high fever.
+  description_medium: A fever can raise body temperature to 40 °C, about three degrees above the usual core-temperature reference. During fever the brain’s [temperature set point](https://www.ncbi.nlm.nih.gov/books/NBK279457/) rises, so the body can shiver and conserve heat even while its temperature is already climbing. That is why someone with a fever may feel cold and reach for a blanket.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1248,21 +1339,23 @@ items:
     canonical_name: High fever
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      conversion_note: Converted Celsius to kelvin.
-      method: converted
+      conversion_note: Converted Celsius to kelvin by adding 273.15.
+      derivation_note: Used the upper endpoint of the cited example range to anchor a high fever.
+      method: derived
       original_value_text: '313.15'
-      source_basis: Representative high fever temperature.
+      source_basis: Representative high-fever temperature, using the upper end of a cited example range of 38.9–40 °C.
+      source_locator: Considerations, upper end of the illustrative high-fever range
       source_unit: deg C
-      source_url: https://en.wikipedia.org/wiki/Human_body_temperature
-      source_value_text: 40 C
-  source: https://en.wikipedia.org/wiki/Human_body_temperature
+      source_url: https://medlineplus.gov/ency/article/003090.htm
+      source_value_text: 40 °C
+  source: https://medlineplus.gov/ency/article/003090.htm
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-human-body-temperature
-    url: https://en.wikipedia.org/wiki/Human_body_temperature
-    title: Human body temperature
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-medlineplus-gov-ency-article-003090-htm
+    url: https://medlineplus.gov/ency/article/003090.htm
+    title: 003090.htm
+    publisher: medlineplus.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1277,20 +1370,20 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measurement: fever temperature
+    measurement: representative high-fever body temperature
 - id: obs:temperature:scenario-temperature-hot-coffee
   name: Hot coffee
-  value: 333.15
-  description: A representative serving temperature for very hot coffee.
+  value: 336.15
+  description: At 63 °C, coffee is already much cooler than the water typically used to brew it. A sensory study found that this was the average temperature participants preferred for sipping, with individual preferences spread on either side. A cup loses heat to the room and from [evaporation](https://www.usgs.gov/water-science-school/science/evaporation-and-water-cycle) at its surface, so a few minutes on the table can change how the next sip feels.
   description_format: markdown
-  summary_short: A representative serving temperature for very hot coffee.
-  description_medium: A representative serving temperature for very hot coffee.
+  summary_short: Coffee drinkers in one sensory study preferred a mean sipping temperature of 63 °C.
+  description_medium: At 63 °C, coffee is already much cooler than the water typically used to brew it. A sensory study found that this was the average temperature participants preferred for sipping, with individual preferences spread on either side. A cup loses heat to the room and from [evaporation](https://www.usgs.gov/water-science-school/science/evaporation-and-water-cycle) at its surface, so a few minutes on the table can change how the next sip feels.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1298,21 +1391,22 @@ items:
     canonical_name: Hot coffee
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      conversion_note: Converted Celsius to kelvin.
+      conversion_note: Converted Celsius to kelvin by adding 273.15.
       method: converted
-      original_value_text: '333.15'
-      source_basis: Representative hot-coffee serving temperature.
+      original_value_text: '336.15'
+      source_basis: Mean preferred drinking temperature reported by a sensory study of 87 participants.
+      source_locator: Winkler et al. (2018), abstract and sensory test results
       source_unit: deg C
-      source_url: https://en.wikipedia.org/wiki/Coffee
-      source_value_text: 60 C
-  source: https://en.wikipedia.org/wiki/Coffee
+      source_url: https://www.mdpi.com/2304-8158/7/6/83
+      source_value_text: 63 °C
+  source: https://www.mdpi.com/2304-8158/7/6/83
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-coffee
-    url: https://en.wikipedia.org/wiki/Coffee
-    title: Coffee
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-mdpi-com-2304-8158-7-6-83
+    url: https://www.mdpi.com/2304-8158/7/6/83
+    title: '83'
+    publisher: www.mdpi.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1329,18 +1423,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: serving temperature
+    measurement: mean preferred drinking temperature in a sensory study
 - id: obs:temperature:scenario-temperature-sauna
   name: Sauna
   value: 353.15
-  description: A representative sauna temperature in the lower end of a common operating range.
+  description: A dry sauna can heat the air to 80 °C, well above the temperature of skin. Sweat can still evaporate in that dry air, carrying some heat away from the body. Pouring water onto hot stones briefly raises the humidity and slows [evaporative cooling](https://www.usgs.gov/water-science-school/science/evaporation-and-water-cycle), so the room can feel hotter with little change in the thermometer reading.
   description_format: markdown
-  summary_short: A representative sauna temperature in the lower end of a common operating range.
-  description_medium: A representative sauna temperature in the lower end of a common operating range.
+  summary_short: Eighty degrees Celsius is a representative air temperature for a dry sauna.
+  description_medium: A dry sauna can heat the air to 80 °C, well above the temperature of skin. Sweat can still evaporate in that dry air, carrying some heat away from the body. Pouring water onto hot stones briefly raises the humidity and slows [evaporative cooling](https://www.usgs.gov/water-science-school/science/evaporation-and-water-cycle), so the room can feel hotter with little change in the thermometer reading.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1348,21 +1442,22 @@ items:
     canonical_name: Sauna
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      conversion_note: Converted Celsius to kelvin.
+      conversion_note: Converted Celsius to kelvin by adding 273.15.
       method: converted
       original_value_text: '353.15'
-      source_basis: Representative sauna temperature.
+      source_basis: Dry sauna chamber air temperature in one experimental condition.
+      source_locator: Study methods, 80 °C sauna chamber condition
       source_unit: deg C
-      source_url: https://en.wikipedia.org/wiki/Sauna
-      source_value_text: 80 C
-  source: https://en.wikipedia.org/wiki/Sauna
+      source_url: https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2023.1303804/full
+      source_value_text: 80 °C
+  source: https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2023.1303804/full
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-sauna
-    url: https://en.wikipedia.org/wiki/Sauna
-    title: Sauna
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-frontiersin-org-journals-public-health-articles-10-3389-fpubh-2023-1303804-full
+    url: https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2023.1303804/full
+    title: full
+    publisher: www.frontiersin.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1379,18 +1474,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: room temperature
+    measurement: dry sauna chamber air temperature
 - id: obs:temperature:entity-water-boiling-point
   name: Water boiling point
-  value: 373.15
-  description: The boiling point of water at standard atmospheric pressure.
+  value: 373.124
+  description: Water boils when its [vapor pressure](https://goldbook.iupac.org/terms/view/S05479) reaches the surrounding pressure and bubbles can grow throughout the liquid. At one atmosphere this happens just below 100 °C. Mountain air presses less heavily, so water boils at a lower temperature there. A pressure cooker does the reverse, keeping liquid water hot enough to cook food faster.
   description_format: markdown
-  summary_short: The boiling point of water at standard atmospheric pressure.
-  description_medium: The boiling point of water at standard atmospheric pressure.
+  summary_short: Pure water boils near 100 °C at one standard atmosphere.
+  description_medium: Water boils when its [vapor pressure](https://goldbook.iupac.org/terms/view/S05479) reaches the surrounding pressure and bubbles can grow throughout the liquid. At one atmosphere this happens just below 100 °C. Mountain air presses less heavily, so water boils at a lower temperature there. A pressure cooker does the reverse, keeping liquid water hot enough to cook food faster.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1398,21 +1493,21 @@ items:
     canonical_name: Water boiling point
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      conversion_note: Converted Celsius to kelvin.
-      method: converted
-      original_value_text: '373.15'
-      source_basis: Standard boiling point of water.
-      source_unit: deg C
-      source_url: https://en.wikipedia.org/wiki/Boiling_point
-      source_value_text: 100 C
-  source: https://en.wikipedia.org/wiki/Boiling_point
+      method: direct
+      original_value_text: '373.124'
+      source_basis: Approximate boiling temperature of pure water at one standard atmosphere on ITS-90.
+      source_locator: Why does water no longer boil at 100 °C? ITS-90 atmospheric boiling point
+      source_unit: K
+      source_url: https://iapws.org/faqs/faq1
+      source_value_text: approximately 373.124 K (99.974 °C)
+  source: https://iapws.org/faqs/faq1
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-boiling-point
-    url: https://en.wikipedia.org/wiki/Boiling_point
-    title: Boiling point
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-iapws-org-faqs-faq1
+    url: https://iapws.org/faqs/faq1
+    title: faq1
+    publisher: iapws.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1429,18 +1524,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: boiling point at 1 atmosphere
+    measurement: boiling point at 1 atmosphere on ITS-90
 - id: obs:temperature:scenario-temperature-deep-fryer
   name: Deep fryer oil
   value: 453.15
-  description: A representative deep-frying oil temperature.
+  description: At 180 °C, frying oil is hot enough to turn water near the surface of food rapidly into steam. Those escaping bubbles help explain why a fresh batch makes the fryer look as if it’s boiling. As the outside dries, it can heat further and form a [crisp crust](https://pubmed.ncbi.nlm.nih.gov/28433300/) while the moist center warms more slowly.
   description_format: markdown
-  summary_short: A representative deep-frying oil temperature.
-  description_medium: A representative deep-frying oil temperature.
+  summary_short: In one study, the oil reached 180 °C before the fries were added.
+  description_medium: At 180 °C, frying oil is hot enough to turn water near the surface of food rapidly into steam. Those escaping bubbles help explain why a fresh batch makes the fryer look as if it’s boiling. As the outside dries, it can heat further and form a [crisp crust](https://pubmed.ncbi.nlm.nih.gov/28433300/) while the moist center warms more slowly.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1448,21 +1543,22 @@ items:
     canonical_name: Deep fryer oil
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      conversion_note: Converted Celsius to kelvin.
+      conversion_note: Converted Celsius to kelvin by adding 273.15.
       method: converted
       original_value_text: '453.15'
-      source_basis: Representative deep-frying temperature.
+      source_basis: Measured center temperature of the sunflower oil in an electric fryer before adding frozen French fries.
+      source_locator: Materials and Methods, Sample Preparation, deep-frying treatment
       source_unit: deg C
-      source_url: https://en.wikipedia.org/wiki/Deep_frying
-      source_value_text: 180 C
-  source: https://en.wikipedia.org/wiki/Deep_frying
+      source_url: https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2022.889901/full
+      source_value_text: 180 °C
+  source: https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2022.889901/full
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-deep-frying
-    url: https://en.wikipedia.org/wiki/Deep_frying
-    title: Deep frying
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-frontiersin-org-journals-nutrition-articles-10-3389-fnut-2022-889901-full
+    url: https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2022.889901/full
+    title: full
+    publisher: www.frontiersin.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1479,18 +1575,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: cooking oil temperature
+    measurement: oil temperature at the start of a deep-frying trial
 - id: obs:temperature:scenario-temperature-pizza-oven
   name: Pizza oven
   value: 523.15
-  description: A representative hot pizza-oven temperature.
+  description: In a home electric oven set to 250 °C, pizza bakes over several minutes while the crust dries and begins to brown. In a much hotter [Neapolitan pizza oven](https://eur-lex.europa.eu/legal-content/en/ALL/?uri=CELEX%3A32010R0097), the floor alone can approach 485 °C, so the crust can blister in about a minute. These are oven and floor temperatures. Moist dough and toppings heat more slowly.
   description_format: markdown
-  summary_short: A representative hot pizza-oven temperature.
-  description_medium: A representative hot pizza-oven temperature.
+  summary_short: A conventional home-oven pizza bake can use a 250 °C setting.
+  description_medium: In a home electric oven set to 250 °C, pizza bakes over several minutes while the crust dries and begins to brown. In a much hotter [Neapolitan pizza oven](https://eur-lex.europa.eu/legal-content/en/ALL/?uri=CELEX%3A32010R0097), the floor alone can approach 485 °C, so the crust can blister in about a minute. These are oven and floor temperatures. Moist dough and toppings heat more slowly.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1498,21 +1594,22 @@ items:
     canonical_name: Pizza oven
     ingest_source: dataset/raw/curated/temperature.json
     source_trace:
-      conversion_note: Converted Celsius to kelvin.
+      conversion_note: Converted Celsius to kelvin by adding 273.15.
       method: converted
       original_value_text: '523.15'
-      source_basis: Representative pizza-oven temperature.
+      source_basis: Conventional household electric oven setpoint in the reference condition of a comparative pizza-baking study.
+      source_locator: Giovanelli, Aliberti and Casiraghi (2024), Methods §2.2 and Table 1
       source_unit: deg C
-      source_url: https://en.wikipedia.org/wiki/Pizza
-      source_value_text: 250 C
-  source: https://en.wikipedia.org/wiki/Pizza
+      source_url: https://air.unimi.it/handle/2434/1108968
+      source_value_text: 250 °C
+  source: https://air.unimi.it/handle/2434/1108968
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-pizza
-    url: https://en.wikipedia.org/wiki/Pizza
-    title: Pizza
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-air-unimi-it-handle-2434-1108968
+    url: https://air.unimi.it/handle/2434/1108968
+    title: '1108968'
+    publisher: air.unimi.it
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1529,7 +1626,7 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: cooking chamber temperature
+    measurement: conventional home electric oven setpoint for pizza
 - id: obs:temperature:entity-lead-melting-point
   name: Lead melting point
   value: 600.61
@@ -2471,6 +2568,58 @@ items:
   value_type: measured
   qualifiers:
     measurement: effective collision temperature
+- id: obs:temperature:entity-electroweak-crossover-temperature
+  name: Electroweak crossover
+  value: 1850000000000000.0
+  description: As the early universe cooled through roughly two quadrillion kelvin, the [Higgs field](https://home.cern/science/physics/higgs-boson) gradually took on the form that gives elementary particles such as the W and Z bosons their mass. The Standard Model predicts a smooth change over a narrow span of temperatures. This crossover lies hundreds of times hotter than the quark-gluon plasma made at the Large Hadron Collider.
+  description_format: markdown
+  summary_short: Standard Model simulations put the electroweak crossover near 1.85 quadrillion kelvin.
+  description_medium: As the early universe cooled through roughly two quadrillion kelvin, the [Higgs field](https://home.cern/science/physics/higgs-boson) gradually took on the form that gives elementary particles such as the W and Z bosons their mass. The Standard Model predicts a smooth change over a narrow span of temperatures. This crossover lies hundreds of times hotter than the quark-gluon plasma made at the Large Hadron Collider.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Electroweak crossover
+    ingest_source: dataset/raw/curated/temperature.json
+    source_trace:
+      conversion_note: 1 GeV = 10^9 eV. kB = (1.380649 × 10^-23 J/K) / (1.602176634 × 10^-19 J/eV).
+      derivation_note: Interpreted 159.5 GeV as kBT and divided by the exact Boltzmann constant in eV/K, then rounded to three significant digits.
+      method: derived
+      original_value_text: '1850000000000000.0'
+      source_basis: Standard Model simulation estimate of the temperature at peak Higgs condensate susceptibility.
+      source_locator: D’Onofrio and Rummukainen (2016), abstract and Higgs condensate susceptibility
+      source_unit: GeV
+      source_url: https://arxiv.org/abs/1508.07161
+      source_value_text: 159.5 ± 1.5 GeV
+  source: https://arxiv.org/abs/1508.07161
+  source_count: 2
+  sources:
+  - id: src:https-arxiv-org-abs-1508-07161
+    url: https://arxiv.org/abs/1508.07161
+    title: '1508.07161'
+    publisher: arxiv.org
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-temperature-json
+    url: repo://dataset/raw/curated/temperature.json
+    title: dataset/raw/curated/temperature.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: calculated Standard Model crossover temperature
 - id: obs:temperature:entity-planck-temperature
   name: Planck temperature
   value: 1.416784e+32
