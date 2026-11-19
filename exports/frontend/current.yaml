@@ -42,116 +42,17 @@ frontend_group: fundamental
 frontend_group_label: Fundamental Scales
 frontend_order: 160
 items:
-- id: obs:current:scenario-current-capacitor-leakage
-  name: Leakage current of a good capacitor
-  value: 1.0e-12
-  description: Tiny leakage currents in good capacitors can be in the picoampere range.
-  description_format: markdown
-  summary_short: Tiny leakage currents in good capacitors can be in the picoampere range.
-  description_medium: Tiny leakage currents in good capacitors can be in the picoampere range.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Leakage current of a good capacitor
-    ingest_source: dataset/raw/curated/current.json
-    source_trace:
-      method: direct
-      original_value_text: 1e-12
-      source_basis: Representative capacitor leakage current.
-      source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Leakage_(electronics)
-      source_value_text: 1 pA
-  source: https://en.wikipedia.org/wiki/Leakage_(electronics)
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-leakage-electronics
-    url: https://en.wikipedia.org/wiki/Leakage_(electronics)
-    title: Leakage (electronics)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-current-json
-    url: repo://dataset/raw/curated/current.json
-    title: dataset/raw/curated/current.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    assumption: order-of-magnitude representative value
-    measurement: leakage current
-- id: obs:current:entity-rod-photoreceptor-dark-current
-  name: Rod photoreceptor dark current
-  value: 2.0e-12
-  description: Retinal rod cells carry a tiny standing dark current in the absence of light.
-  description_format: markdown
-  summary_short: Retinal rod cells carry a tiny standing dark current in the absence of light.
-  description_medium: Retinal rod cells carry a tiny standing dark current in the absence of light.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Rod photoreceptor dark current
-    ingest_source: dataset/raw/curated/current.json
-    source_trace:
-      method: direct
-      original_value_text: 2e-12
-      source_basis: Representative dark current of a rod photoreceptor.
-      source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Dark_current_(biology)
-      source_value_text: 2 pA
-  source: https://en.wikipedia.org/wiki/Dark_current_(biology)
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-dark-current-biology
-    url: https://en.wikipedia.org/wiki/Dark_current_(biology)
-    title: Dark current (biology)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-current-json
-    url: repo://dataset/raw/curated/current.json
-    title: dataset/raw/curated/current.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: cell current
 - id: obs:current:entity-single-ion-channel-current
   name: Single ion-channel current
-  value: 5.0e-12
-  description: A single biological ion channel often carries only a few picoamperes.
+  value: 3.0e-12
+  description: An acetylcholine receptor on a muscle cell opens a pore when it binds a chemical signal from a nerve. In [patch-clamp recordings](https://www.nobelprize.org/uploads/2018/06/neher-lecture.pdf) of frog muscle, a single open pore appeared as a step just one to three picoamperes high. The step fell away when the pore closed. Those tiny jumps let researchers watch individual channels switch states in real time.
   description_format: markdown
-  summary_short: A single biological ion channel often carries only a few picoamperes.
-  description_medium: A single biological ion channel often carries only a few picoamperes.
+  summary_short: Opening one acetylcholine receptor channel in frog muscle produced pulses of one to three picoamperes.
+  description_medium: An acetylcholine receptor on a muscle cell opens a pore when it binds a chemical signal from a nerve. In [patch-clamp recordings](https://www.nobelprize.org/uploads/2018/06/neher-lecture.pdf) of frog muscle, a single open pore appeared as a step just one to three picoamperes high. The step fell away when the pore closed. Those tiny jumps let researchers watch individual channels switch states in real time.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -159,21 +60,23 @@ items:
     canonical_name: Single ion-channel current
     ingest_source: dataset/raw/curated/current.json
     source_trace:
-      method: direct
-      original_value_text: 5e-12
-      source_basis: Representative patch-clamp current for a single ion channel.
-      source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Patch_clamp
-      source_value_text: 5 pA
-  source: https://en.wikipedia.org/wiki/Patch_clamp
+      conversion_note: 3 pA = 3 × 10^-12 A.
+      method: converted
+      original_value_text: 3e-12
+      source_basis: Neher, Sakmann and Steinbach recorded 1–3 pA pulses from acetylcholine receptor channels of frog muscle fibers. The plotted value is the upper end of that reported range.
+      source_locator: Abstract, single-channel pulse amplitudes
+      source_unit: pA
+      source_url: https://pubmed.ncbi.nlm.nih.gov/567789/
+      source_value_text: 1–3 pA
+  source: https://pubmed.ncbi.nlm.nih.gov/567789/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-patch-clamp
-    url: https://en.wikipedia.org/wiki/Patch_clamp
-    title: Patch clamp
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-567789
+    url: https://pubmed.ncbi.nlm.nih.gov/567789/
+    title: '567789'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -189,18 +92,178 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: channel current
-- id: obs:current:entity-photodiode-dark-current
-  name: Dark current of a photodiode
-  value: 1.0e-09
-  description: Photodiode dark current often sits in the nanoampere range.
+    measurement: open-channel current amplitude
+    specimen: acetylcholine receptor in denervated frog muscle
+    statistic: upper end of reported range
+- id: obs:current:entity-rod-photoreceptor-dark-current
+  name: Rod photoreceptor dark current
+  value: 1.41e-11
+  description: In darkness, charged particles flow into the light-sensitive tip of a retinal rod through open ion channels. When the rod absorbs light, [phototransduction](https://pmc.ncbi.nlm.nih.gov/articles/PMC3398183/) closes some of those channels, so the response is a drop in the inward current. A rod can respond to a single photon, and a bright flash can shut off the light-sensitive current almost entirely. In one set of mouse recordings, that drop was about 14 picoamperes on average.
   description_format: markdown
-  summary_short: Photodiode dark current often sits in the nanoampere range.
-  description_medium: Photodiode dark current often sits in the nanoampere range.
+  summary_short: Wild-type mouse rod photoreceptors carried about 14 picoamperes on average in darkness.
+  description_medium: In darkness, charged particles flow into the light-sensitive tip of a retinal rod through open ion channels. When the rod absorbs light, [phototransduction](https://pmc.ncbi.nlm.nih.gov/articles/PMC3398183/) closes some of those channels, so the response is a drop in the inward current. A rod can respond to a single photon, and a bright flash can shut off the light-sensitive current almost entirely. In one set of mouse recordings, that drop was about 14 picoamperes on average.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Rod photoreceptor dark current
+    ingest_source: dataset/raw/curated/current.json
+    source_trace:
+      conversion_note: 14.1 pA = 14.1 × 10^-12 A.
+      method: converted
+      original_value_text: '1.41e-11'
+      source_basis: Fan et al. use the saturating light response to estimate dark current. For 21 wild-type C57BL/6 mouse rods they report a mean of 14.1 pA with a standard error of 1.0 pA.
+      source_locator: Results, Suction electrode recordings
+      source_unit: pA
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1474752/
+      source_value_text: 14.1 ± 1.0 pA (mean ± standard error)
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC1474752/
+  source_count: 2
+  sources:
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc1474752
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1474752/
+    title: PMC1474752
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-current-json
+    url: repo://dataset/raw/curated/current.json
+    title: dataset/raw/curated/current.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: mean circulating dark current magnitude
+    method: saturating light response as a proxy for dark current
+    specimen: 21 wild-type C57BL/6 mouse rod photoreceptors
+- id: obs:current:entity-single-electron-pump-current
+  name: Single-electron pump current
+  value: 8.731862655299999e-11
+  description: A [single-electron pump](https://www.nist.gov/noac/technology/current-and-voltage/quantum-ampere-standard) can move one electron at a time in step with an electronic clock. Even at 545 million transfers a second, it delivers only about 87 picoamperes. Because an electron carries a fixed charge, the rate of transfers sets the current directly. That makes the pump a reference for calibrating instruments that measure tiny currents.
+  description_format: markdown
+  summary_short: A single-electron pump clocked 545 million times per second generates about 87 picoamperes.
+  description_medium: A [single-electron pump](https://www.nist.gov/noac/technology/current-and-voltage/quantum-ampere-standard) can move one electron at a time in step with an electronic clock. Even at 545 million transfers a second, it delivers only about 87 picoamperes. Because an electron carries a fixed charge, the rate of transfers sets the current directly. That makes the pump a reference for calibrating instruments that measure tiny currents.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Single-electron pump current
+    ingest_source: dataset/raw/curated/current.json
+    source_trace:
+      derivation_note: I = ef = (1.602176634 × 10^-19 C) × (545 × 10^6 Hz) = 8.7318626553 × 10^-11 A.
+      method: derived
+      original_value_text: '8.731862655299999e-11'
+      source_basis: A PTB experiment verified one-electron-per-cycle current quantization at 545 MHz. The nominal current follows from the exact SI elementary charge.
+      source_locator: Stein et al., Appl. Phys. Lett. 107 (2015), 103501, abstract and results, doi:10.1063/1.4930142
+      source_unit: electrons/cycle and MHz
+      source_url: https://arxiv.org/abs/1506.05965
+      source_value_text: One electron per cycle at 545 MHz
+  source: https://arxiv.org/abs/1506.05965
+  source_count: 2
+  sources:
+  - id: src:https-arxiv-org-abs-1506-05965
+    url: https://arxiv.org/abs/1506.05965
+    title: '1506.05965'
+    publisher: arxiv.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-current-json
+    url: repo://dataset/raw/curated/current.json
+    title: dataset/raw/curated/current.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    conditions: one electron transferred per cycle, PTB tunable-barrier pump
+    measurement: nominal quantized DC current
+- id: obs:current:scenario-current-capacitor-leakage
+  name: Leakage current of a good capacitor
+  value: 1.6666666666666666e-10
+  description: A charged film capacitor stores charge on two metal foils separated by a thin sheet of plastic. The plastic is a good insulator, but a tiny current can still flow under a steady voltage. For the 63 V WIMA FKP 2, the test specifications put that leakage at no more than about 167 picoamperes, once the much larger initial charging current has subsided.
+  description_format: markdown
+  summary_short: A polypropylene film capacitor has a specified leakage ceiling in the hundreds of picoamperes.
+  description_medium: A charged film capacitor stores charge on two metal foils separated by a thin sheet of plastic. The plastic is a good insulator, but a tiny current can still flow under a steady voltage. For the 63 V WIMA FKP 2, the test specifications put that leakage at no more than about 167 picoamperes, once the much larger initial charging current has subsided.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Leakage current of a good capacitor
+    ingest_source: dataset/raw/curated/current.json
+    source_trace:
+      derivation_note: I_max = 50 V / (300,000 × 10^6 Ω) = 1.6667 × 10^-10 A.
+      method: derived
+      original_value_text: '1.6666666666666666e-10'
+      source_basis: WIMA specifies at least 300,000 MΩ insulation resistance at 20 °C. The 63 V FKP 2 variant is tested at 50 V DC after one minute.
+      source_locator: Electrical Data, p. 30
+      source_unit: MΩ and V
+      source_url: https://www.wima.de/wp-content/uploads/media/e_WIMA_FKP_2.pdf
+      source_value_text: At least 300,000 MΩ at 50 V
+  source: https://www.wima.de/wp-content/uploads/media/e_WIMA_FKP_2.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-wima-de-wp-content-uploads-media-e-wima-fkp-2-pdf
+    url: https://www.wima.de/wp-content/uploads/media/e_WIMA_FKP_2.pdf
+    title: e WIMA FKP 2.pdf
+    publisher: www.wima.de
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-current-json
+    url: repo://dataset/raw/curated/current.json
+    title: dataset/raw/curated/current.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    conditions: 50 V DC, 20 °C, one minute
+    device: WIMA FKP 2, 63 V rating
+    measurement: upper bound for DC leakage
+- id: obs:current:entity-photodiode-dark-current
+  name: Dark current of a photodiode
+  value: 1.0e-09
+  description: Even in complete darkness, a silicon light sensor can pass a small current. Heat creates mobile charges inside the sensor, and the electric field sweeps some of them through the diode. This Vishay photodiode typically passes one nanoampere at room temperature with five volts applied in reverse. Fluctuations in that [dark current](https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/ssd/si_pd_kspd9001e.pdf) help set how faint a light signal the circuit can detect.
+  description_format: markdown
+  summary_short: A Vishay silicon photodiode passes about one nanoampere in complete darkness under its specified test conditions.
+  description_medium: Even in complete darkness, a silicon light sensor can pass a small current. Heat creates mobile charges inside the sensor, and the electric field sweeps some of them through the diode. This Vishay photodiode typically passes one nanoampere at room temperature with five volts applied in reverse. Fluctuations in that [dark current](https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/ssd/si_pd_kspd9001e.pdf) help set how faint a light signal the circuit can detect.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -208,21 +271,23 @@ items:
     canonical_name: Dark current of a photodiode
     ingest_source: dataset/raw/curated/current.json
     source_trace:
-      method: direct
+      conversion_note: 1 nA = 10^-9 A.
+      method: converted
       original_value_text: 1e-09
-      source_basis: Representative silicon photodiode dark current.
-      source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Photodiode
-      source_value_text: 1 nA
-  source: https://en.wikipedia.org/wiki/Photodiode
+      source_basis: Vishay specifies a typical reverse dark current of 1 nA at 5 V reverse bias and 25 °C without illumination.
+      source_locator: Basic Characteristics, p. 2
+      source_unit: nA
+      source_url: https://www.vishay.com/docs/80134/vemd4010x01.pdf
+      source_value_text: 1 nA typical
+  source: https://www.vishay.com/docs/80134/vemd4010x01.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-photodiode
-    url: https://en.wikipedia.org/wiki/Photodiode
-    title: Photodiode
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-vishay-com-docs-80134-vemd4010x01-pdf
+    url: https://www.vishay.com/docs/80134/vemd4010x01.pdf
+    title: vemd4010x01.pdf
+    publisher: www.vishay.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -238,118 +303,20 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    assumption: representative device
-    measurement: dark current
-- id: obs:current:entity-op-amp-bias-current
-  name: Bias current of an op-amp input
-  value: 1.0e-08
-  description: Some precision op-amp inputs draw only tens of nanoamperes or less.
-  description_format: markdown
-  summary_short: Some precision op-amp inputs draw only tens of nanoamperes or less.
-  description_medium: Some precision op-amp inputs draw only tens of nanoamperes or less.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Bias current of an op-amp input
-    ingest_source: dataset/raw/curated/current.json
-    source_trace:
-      method: direct
-      original_value_text: 1e-08
-      source_basis: Representative op-amp input bias current.
-      source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Input_bias_current
-      source_value_text: 10 nA
-  source: https://en.wikipedia.org/wiki/Input_bias_current
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-input-bias-current
-    url: https://en.wikipedia.org/wiki/Input_bias_current
-    title: Input bias current
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-current-json
-    url: repo://dataset/raw/curated/current.json
-    title: dataset/raw/curated/current.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: input bias current
-- id: obs:current:entity-microcontroller-sleep-current
-  name: Microcontroller sleep current
-  value: 1.0e-06
-  description: A sleeping microcontroller can draw only microamps.
-  description_format: markdown
-  summary_short: A sleeping microcontroller can draw only microamps.
-  description_medium: A sleeping microcontroller can draw only microamps.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Microcontroller sleep current
-    ingest_source: dataset/raw/curated/current.json
-    source_trace:
-      method: direct
-      original_value_text: 1e-06
-      source_basis: Representative deep-sleep current for a low-power microcontroller.
-      source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Microcontroller
-      source_value_text: 1 uA
-  source: https://en.wikipedia.org/wiki/Microcontroller
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-microcontroller
-    url: https://en.wikipedia.org/wiki/Microcontroller
-    title: Microcontroller
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-current-json
-    url: repo://dataset/raw/curated/current.json
-    title: dataset/raw/curated/current.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    assumption: order-of-magnitude representative value
-    measurement: idle current
+    conditions: 5 V reverse bias, 25 °C, no light
+    device: Vishay VEMD4010X01
+    measurement: typical reverse dark current
 - id: obs:current:entity-neuron-action-potential-current
   name: Neuron action potential membrane current
-  value: 1.0e-06
-  description: A firing neuron briefly drives membrane currents far above a single ion channel.
+  value: 4.0e-09
+  description: When a neuron fires an [action potential](https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate), sodium channels open together, admitting positive charge and rapidly raising the voltage across the cell membrane. In one mouse Purkinje cell body, the inward sodium current peaked at four nanoamperes during that rise. A single open channel passes only a few picoamperes, so the brief spike makes the combined flow through many channels visible.
   description_format: markdown
-  summary_short: A firing neuron briefly drives membrane currents far above a single ion channel.
-  description_medium: A firing neuron briefly drives membrane currents far above a single ion channel.
+  summary_short: One mouse Purkinje cell body carried four nanoamperes of inward sodium current at the peak of a spike's rising phase.
+  description_medium: When a neuron fires an [action potential](https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate), sodium channels open together, admitting positive charge and rapidly raising the voltage across the cell membrane. In one mouse Purkinje cell body, the inward sodium current peaked at four nanoamperes during that rise. A single open channel passes only a few picoamperes, so the brief spike makes the combined flow through many channels visible.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -357,21 +324,23 @@ items:
     canonical_name: Neuron action potential membrane current
     ingest_source: dataset/raw/curated/current.json
     source_trace:
-      method: direct
-      original_value_text: 1e-06
-      source_basis: Representative peak transmembrane current during an action potential.
-      source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Action_potential
-      source_value_text: 1 uA
-  source: https://en.wikipedia.org/wiki/Action_potential
+      conversion_note: Magnitude of −4.0 nA is 4.0 × 10^-9 A.
+      method: converted
+      original_value_text: 4e-09
+      source_basis: Raman and Bean report a −4.0 nA peak sodium current during the upstroke for the recorded mouse Purkinje cell body in Fig. 2B.
+      source_locator: Figure 2B and Sodium current during spikes
+      source_unit: nA
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6782167/
+      source_value_text: −4.0 nA
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC6782167/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-action-potential
-    url: https://en.wikipedia.org/wiki/Action_potential
-    title: Action potential
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc6782167
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6782167/
+    title: PMC6782167
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -387,19 +356,126 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    assumption: order-of-magnitude representative value
-    measurement: cell current
-- id: obs:current:entity-quartz-watch-current
-  name: Quartz wristwatch current draw
-  value: 2.0e-06
-  description: A quartz wristwatch can run on just a few microamperes.
+    conditions: action potential waveform replayed under voltage clamp
+    measurement: peak inward sodium current magnitude
+    specimen: one isolated mouse cerebellar Purkinje cell body
+- id: obs:current:entity-op-amp-bias-current
+  name: Bias current of an op-amp input
+  value: 1.0e-08
+  description: The inputs of an [operational amplifier](https://www.ti.com/lit/an/sboa092b/sboa092b.pdf) sense voltage while exchanging a small current with whatever is connected to them. A typical LM358B input sends about ten nanoamperes into the attached circuit. If the signal has a high resistance, as in some sensor circuits, even that small current can shift the voltage enough for the amplifier to register a signal that was never there.
   description_format: markdown
-  summary_short: A quartz wristwatch can run on just a few microamperes.
-  description_medium: A quartz wristwatch can run on just a few microamperes.
+  summary_short: The input of a TI LM358B amplifier typically sources ten nanoamperes.
+  description_medium: The inputs of an [operational amplifier](https://www.ti.com/lit/an/sboa092b/sboa092b.pdf) sense voltage while exchanging a small current with whatever is connected to them. A typical LM358B input sends about ten nanoamperes into the attached circuit. If the signal has a high resistance, as in some sensor circuits, even that small current can shift the voltage enough for the amplifier to register a signal that was never there.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Bias current of an op-amp input
+    ingest_source: dataset/raw/curated/current.json
+    source_trace:
+      conversion_note: Magnitude of −10 nA is 10^-8 A.
+      method: converted
+      original_value_text: 1e-08
+      source_basis: TI reports −10 nA typical for the LM358B family. The negative sign indicates current flowing out of the input, and the scale plots its magnitude.
+      source_locator: Electrical Characteristics for LM358B and LM358BA, input bias current
+      source_unit: nA
+      source_url: https://www.ti.com/lit/ds/symlink/lm358b.pdf
+      source_value_text: −10 nA typical
+  source: https://www.ti.com/lit/ds/symlink/lm358b.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-ti-com-lit-ds-symlink-lm358b-pdf
+    url: https://www.ti.com/lit/ds/symlink/lm358b.pdf
+    title: lm358b.pdf
+    publisher: www.ti.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-current-json
+    url: repo://dataset/raw/curated/current.json
+    title: dataset/raw/curated/current.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    device: Texas Instruments LM358B
+    direction: out of the input under the datasheet sign convention
+    measurement: typical input bias current magnitude
+- id: obs:current:entity-voltage-regulator-quiescent-current
+  name: Low-power voltage regulator quiescent current
+  value: 2.5e-08
+  description: A battery device can keep its supply voltage steady while its processor sleeps. The regulator still draws a little current to run its own circuitry. This is called [quiescent current](https://www.ti.com/lit/wp/slyy206/slyy206.pdf). With nothing drawing from its output, this Texas Instruments regulator takes about 25 nanoamperes from the supply, only a few percent of what a quartz watch movement uses while ticking.
+  description_format: markdown
+  summary_short: A low-power voltage regulator uses 25 nanoamperes to stay ready with no load attached.
+  description_medium: A battery device can keep its supply voltage steady while its processor sleeps. The regulator still draws a little current to run its own circuitry. This is called [quiescent current](https://www.ti.com/lit/wp/slyy206/slyy206.pdf). With nothing drawing from its output, this Texas Instruments regulator takes about 25 nanoamperes from the supply, only a few percent of what a quartz watch movement uses while ticking.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Low-power voltage regulator quiescent current
+    ingest_source: dataset/raw/curated/current.json
+    source_trace:
+      conversion_note: 25 nA = 2.5 × 10^-8 A.
+      method: converted
+      original_value_text: '2.5e-08'
+      source_basis: Texas Instruments specifies 25 nA typical quiescent current for the enabled TPS7A02 with no output load.
+      source_locator: Electrical Characteristics, Quiescent Current
+      source_unit: nA
+      source_url: https://www.ti.com/lit/ds/symlink/tps7a02.pdf
+      source_value_text: 25 nA typical
+  source: https://www.ti.com/lit/ds/symlink/tps7a02.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-ti-com-lit-ds-symlink-tps7a02-pdf
+    url: https://www.ti.com/lit/ds/symlink/tps7a02.pdf
+    title: tps7a02.pdf
+    publisher: www.ti.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-current-json
+    url: repo://dataset/raw/curated/current.json
+    title: dataset/raw/curated/current.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    conditions: enabled, no output load
+    device: Texas Instruments TPS7A02
+    measurement: typical no-load supply current
+- id: obs:current:entity-quartz-watch-current
+  name: Quartz wristwatch current draw
+  value: 8.0e-07
+  description: An analog quartz watch barely sips from its battery between ticks. In the ETA 955.112 movement, an oscillating quartz crystal supplies the timing signal and a tiny motor draws brief pulses to move the hands. With the date mechanism disengaged, the movement averages just 0.80 microamperes at room temperature. That small average helps a button cell keep the watch running for years.
+  description_format: markdown
+  summary_short: The ETA 955.112 quartz movement averages less than a microampere in normal timekeeping.
+  description_medium: An analog quartz watch barely sips from its battery between ticks. In the ETA 955.112 movement, an oscillating quartz crystal supplies the timing signal and a tiny motor draws brief pulses to move the hands. With the date mechanism disengaged, the movement averages just 0.80 microamperes at room temperature. That small average helps a button cell keep the watch running for years.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -407,21 +483,23 @@ items:
     canonical_name: Quartz wristwatch current draw
     ingest_source: dataset/raw/curated/current.json
     source_trace:
-      method: direct
-      original_value_text: 2e-06
-      source_basis: Representative quartz-watch operating current.
-      source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Quartz_clock
-      source_value_text: 2 uA
-  source: https://en.wikipedia.org/wiki/Quartz_clock
+      conversion_note: 0.80 µA = 8.0 × 10^-7 A.
+      method: converted
+      original_value_text: 8e-07
+      source_basis: ETA lists 0.80 µA typical at 1.55 V and 25 °C with the date mechanism out of gear.
+      source_locator: ETA 955.112 Information Habillage, section 10 (Performances)
+      source_unit: µA
+      source_url: https://master-watch-parts.com/wp-content/uploads/2026/01/ETA%20955.112.pdf
+      source_value_text: 0.80 µA typical
+  source: https://master-watch-parts.com/wp-content/uploads/2026/01/ETA%20955.112.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-quartz-clock
-    url: https://en.wikipedia.org/wiki/Quartz_clock
-    title: Quartz clock
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-master-watch-parts-com-wp-content-uploads-2026-01-eta-20955-112-pdf
+    url: https://master-watch-parts.com/wp-content/uploads/2026/01/ETA%20955.112.pdf
+    title: ETA 955.112.pdf
+    publisher: master-watch-parts.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -437,18 +515,73 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: operating current
-- id: obs:current:entity-pacemaker-standby-current
-  name: Pacemaker standby current
-  value: 1.0e-05
-  description: An implanted pacemaker lives for years because its average current stays down in the tens of microamps.
+    conditions: 1.55 V, 25 °C, date mechanism out of gear
+    device: ETA 955.112
+    measurement: typical movement supply current
+- id: obs:current:entity-microcontroller-sleep-current
+  name: Microcontroller sleep current
+  value: 1.0e-06
+  description: A battery-powered sensor may spend most of its life waiting for its next reading. In the STM32L0's Stop mode, the processor pauses and most clocks stop, but a small [real-time clock](https://www.st.com/content/st_com/en/technical-documents/an4759-introduction-to-using-the-hardware-realtime-clock-rtc-and-the-tamper-management-unit-tamp-for-stm32-mcus-stmicroelectronics.html) can keep counting and wake the chip on schedule. At three volts the chip can do that on about one microampere, roughly the current that keeps a quartz watch ticking.
   description_format: markdown
-  summary_short: An implanted pacemaker lives for years because its average current stays down in the tens of microamps.
-  description_medium: An implanted pacemaker lives for years because its average current stays down in the tens of microamps.
+  summary_short: An STM32L0 microcontroller in Stop mode can keep time on one microampere.
+  description_medium: A battery-powered sensor may spend most of its life waiting for its next reading. In the STM32L0's Stop mode, the processor pauses and most clocks stop, but a small [real-time clock](https://www.st.com/content/st_com/en/technical-documents/an4759-introduction-to-using-the-hardware-realtime-clock-rtc-and-the-tamper-management-unit-tamp-for-stm32-mcus-stmicroelectronics.html) can keep counting and wake the chip on schedule. At three volts the chip can do that on about one microampere, roughly the current that keeps a quartz watch ticking.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Microcontroller sleep current
+    ingest_source: dataset/raw/curated/current.json
+    source_trace:
+      conversion_note: 1.0 µA = 10^-6 A.
+      method: converted
+      original_value_text: 1e-06
+      source_basis: STMicroelectronics lists 1.0 µA typical for STM32L0xx Stop mode with its real-time clock enabled at 3 V.
+      source_locator: AN4445, Tables 1 and 2
+      source_unit: µA
+      source_url: https://www.st.com/resource/en/application_note/dm00108286-stm32l0xx-ultralow-power-features-overview-stmicroelectronics.pdf
+      source_value_text: 1.0 µA typical at 3 V
+  source: https://www.st.com/resource/en/application_note/dm00108286-stm32l0xx-ultralow-power-features-overview-stmicroelectronics.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-st-com-resource-en-application-note-dm00108286-stm32l0xx-ultralow-power-features-overview-stmicroelectronics-pdf
+    url: https://www.st.com/resource/en/application_note/dm00108286-stm32l0xx-ultralow-power-features-overview-stmicroelectronics.pdf
+    title: dm00108286-stm32l0xx-ultralow-power-features-overview-stmicroelectronics.pdf
+    publisher: www.st.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-current-json
+    url: repo://dataset/raw/curated/current.json
+    title: dataset/raw/curated/current.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    conditions: 3 V supply, Stop mode, real-time clock enabled
+    device: STMicroelectronics STM32L0xx
+    measurement: typical low-power chip supply current
+- id: obs:current:entity-pacemaker-standby-current
+  name: Pacemaker standby current
+  value: 6.0e-06
+  description: A pacemaker has to listen for the heart's own electrical activity even when no pacing pulse is needed. The Biotronik Edora 8 DR uses about six microamperes of [background current](https://www.cardiovascular.abbott/content/dam/cv/cardiovascular/pdf/guides/TI-Optimizing-Device-Longevity-Rev-D-May-2017.pdf) to keep its sensing and timing electronics running. That small draw accumulates around the clock. Pacing pulses add to it, so the battery drains faster when the device has to intervene more often.
+  description_format: markdown
+  summary_short: A Biotronik Edora 8 DR pacemaker uses six microamperes for background operation.
+  description_medium: A pacemaker has to listen for the heart's own electrical activity even when no pacing pulse is needed. The Biotronik Edora 8 DR uses about six microamperes of [background current](https://www.cardiovascular.abbott/content/dam/cv/cardiovascular/pdf/guides/TI-Optimizing-Device-Longevity-Rev-D-May-2017.pdf) to keep its sensing and timing electronics running. That small draw accumulates around the clock. Pacing pulses add to it, so the battery drains faster when the device has to intervene more often.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -456,21 +589,23 @@ items:
     canonical_name: Pacemaker standby current
     ingest_source: dataset/raw/curated/current.json
     source_trace:
-      method: derived
-      original_value_text: 1e-05
-      source_basis: Representative average current draw for an implanted pacemaker.
-      source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Artificial_cardiac_pacemaker
-      source_value_text: 10 uA
-  source: https://en.wikipedia.org/wiki/Artificial_cardiac_pacemaker
+      conversion_note: 6.00 µA = 6.00 × 10^-6 A.
+      method: converted
+      original_value_text: 6e-06
+      source_basis: Table 3 lists 6.00 µA as the manufacturer-reported background current for the Biotronik Edora 8 DR. The authors independently model the same value.
+      source_locator: Table 3, manufacturer value for Edora 8 DR
+      source_unit: µA
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12478916/
+      source_value_text: 6.00 µA
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC12478916/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-artificial-cardiac-pacemaker
-    url: https://en.wikipedia.org/wiki/Artificial_cardiac_pacemaker
-    title: Artificial cardiac pacemaker
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc12478916
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12478916/
+    title: PMC12478916
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -484,71 +619,22 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: derived
+  value_type: measured
   qualifiers:
-    assumption: order-of-magnitude representative value
-    measurement: device average current
-- id: obs:current:entity-hearing-aid-current-draw
-  name: Hearing aid current draw
-  value: 5.0e-05
-  description: Tiny battery-powered hearing aids operate in the tens-of-microamps to low-hundreds-of-microamps band.
-  description_format: markdown
-  summary_short: Tiny battery-powered hearing aids operate in the tens-of-microamps to low-hundreds-of-microamps band.
-  description_medium: Tiny battery-powered hearing aids operate in the tens-of-microamps to low-hundreds-of-microamps band.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Hearing aid current draw
-    ingest_source: dataset/raw/curated/current.json
-    source_trace:
-      method: derived
-      original_value_text: 5e-05
-      source_basis: Representative hearing-aid operating current.
-      source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Hearing_aid
-      source_value_text: 50 uA
-  source: https://en.wikipedia.org/wiki/Hearing_aid
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-hearing-aid
-    url: https://en.wikipedia.org/wiki/Hearing_aid
-    title: Hearing aid
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-current-json
-    url: repo://dataset/raw/curated/current.json
-    title: dataset/raw/curated/current.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers:
-    assumption: order-of-magnitude representative value
-    measurement: device current
+    device: Biotronik Edora 8 DR
+    measurement: background battery current
+    scope: background drain excluding pacing pulses
 - id: obs:current:entity-cochlear-implant-current
   name: Cochlear implant electrode current
   value: 0.0003
-  description: Cochlear implants stimulate auditory nerves with currents in the hundreds of microamps.
+  description: A cochlear implant sends pulses from tiny contacts in the inner ear to stimulate the [auditory nerve](https://www.nidcd.nih.gov/health/cochlear-implants). The same contacts can deliver a test pulse to check how readily current travels through the surrounding tissue. This 300-microampere example is the height of a test pulse. Each pulse reverses direction so the second phase counters the charge delivered in the first.
   description_format: markdown
-  summary_short: Cochlear implants stimulate auditory nerves with currents in the hundreds of microamps.
-  description_medium: Cochlear implants stimulate auditory nerves with currents in the hundreds of microamps.
+  summary_short: A cochlear implant electrode delivers a short pulse of about 300 microamperes during an impedance check.
+  description_medium: A cochlear implant sends pulses from tiny contacts in the inner ear to stimulate the [auditory nerve](https://www.nidcd.nih.gov/health/cochlear-implants). The same contacts can deliver a test pulse to check how readily current travels through the surrounding tissue. This 300-microampere example is the height of a test pulse. Each pulse reverses direction so the second phase counters the charge delivered in the first.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -556,21 +642,23 @@ items:
     canonical_name: Cochlear implant electrode current
     ingest_source: dataset/raw/curated/current.json
     source_trace:
-      method: direct
+      conversion_note: 300 µA = 3.0 × 10^-4 A.
+      method: converted
       original_value_text: '0.0003'
-      source_basis: Representative cochlear implant stimulation current.
-      source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Cochlear_implant
-      source_value_text: 300 uA
-  source: https://en.wikipedia.org/wiki/Cochlear_implant
+      source_basis: The study reports that MED-EL cochlear implant electrodes deliver an approximately 300 µA charge-balanced pulse during impedance telemetry.
+      source_locator: Methods, Impedance telemetry
+      source_unit: µA
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12514828/
+      source_value_text: Approximately 300 µA
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC12514828/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-cochlear-implant
-    url: https://en.wikipedia.org/wiki/Cochlear_implant
-    title: Cochlear implant
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc12514828
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12514828/
+    title: PMC12514828
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -586,18 +674,73 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: stimulation current
-- id: obs:current:entity-deep-brain-stimulator-current
-  name: Deep brain stimulator pulse current
-  value: 0.003
-  description: Deep brain stimulators run with milliamp-scale pulses rather than household-scale current.
+    conditions: charge-balanced impedance telemetry pulse
+    device: MED-EL cochlear implant
+    measurement: electrode test pulse amplitude
+- id: obs:current:entity-hearing-aid-current-draw
+  name: Hearing aid current draw
+  value: 0.0012
+  description: The Phonak Virto P uses about 1.2 milliamperes to turn ambient sound into a clearer signal and play it back through a tiny speaker in the ear. Its microphone and processor stay active while it is helping the wearer listen. The working current is more than a thousand times the draw of a quartz watch, even though both can run on tiny batteries.
   description_format: markdown
-  summary_short: Deep brain stimulators run with milliamp-scale pulses rather than household-scale current.
-  description_medium: Deep brain stimulators run with milliamp-scale pulses rather than household-scale current.
+  summary_short: A Phonak Virto P hearing aid draws 1.2 milliamperes under the manufacturer’s test conditions.
+  description_medium: The Phonak Virto P uses about 1.2 milliamperes to turn ambient sound into a clearer signal and play it back through a tiny speaker in the ear. Its microphone and processor stay active while it is helping the wearer listen. The working current is more than a thousand times the draw of a quartz watch, even though both can run on tiny batteries.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Hearing aid current draw
+    ingest_source: dataset/raw/curated/current.json
+    source_trace:
+      conversion_note: 1.2 mA = 1.2 × 10^-3 A.
+      method: converted
+      original_value_text: '0.0012'
+      source_basis: Phonak lists 1.2 mA battery current for the Virto P-10 NW O with the P receiver, measured at 1.3 V.
+      source_locator: Technical Data, P receiver, 2 cm³ coupler data, p. 1
+      source_unit: mA
+      source_url: https://www.phonak.com/content/dam/celum/phonak/master-assets/en/documents/hearing-instruments/paradise/virto-p/PH_Datasheet_Virto-P-10-NW-O_210x297_EN.pdf.coredownload.inline.pdf
+      source_value_text: 1.2 mA
+  source: https://www.phonak.com/content/dam/celum/phonak/master-assets/en/documents/hearing-instruments/paradise/virto-p/PH_Datasheet_Virto-P-10-NW-O_210x297_EN.pdf.coredownload.inline.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-phonak-com-content-dam-celum-phonak-master-assets-en-documents-hearing-instruments-paradise-virto-p-ph-datasheet-virto-p-10-nw-o-210x297-en-pdf-coredownload-inline-pdf
+    url: https://www.phonak.com/content/dam/celum/phonak/master-assets/en/documents/hearing-instruments/paradise/virto-p/PH_Datasheet_Virto-P-10-NW-O_210x297_EN.pdf.coredownload.inline.pdf
+    title: PH Datasheet Virto-P-10-NW-O 210x297 EN.pdf.coredownload.inline.pdf
+    publisher: www.phonak.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-current-json
+    url: repo://dataset/raw/curated/current.json
+    title: dataset/raw/curated/current.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    conditions: P receiver, 1.3 V supply, 2 cm³ test coupler
+    device: Phonak Virto P-10 NW O
+    measurement: working battery current
+- id: obs:current:entity-deep-brain-stimulator-current
+  name: Deep brain stimulator pulse current
+  value: 0.003
+  description: In [deep brain stimulation](https://www.ninds.nih.gov/health-information/disorders/deep-brain-stimulation-dbs), an implanted device delivers short pulses through a contact in a targeted part of the brain. A Parkinson’s disease study tested pulses three milliamperes high while comparing contacts near the subthalamic nucleus. The current on the scale is the height of each pulse. The brief gaps between pulses are part of what makes the average draw from the battery a different quantity.
+  description_format: markdown
+  summary_short: A Parkinson’s disease study tested deep brain stimulation pulses with an amplitude of three milliamperes.
+  description_medium: In [deep brain stimulation](https://www.ninds.nih.gov/health-information/disorders/deep-brain-stimulation-dbs), an implanted device delivers short pulses through a contact in a targeted part of the brain. A Parkinson’s disease study tested pulses three milliamperes high while comparing contacts near the subthalamic nucleus. The current on the scale is the height of each pulse. The brief gaps between pulses are part of what makes the average draw from the battery a different quantity.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -605,21 +748,23 @@ items:
     canonical_name: Deep brain stimulator pulse current
     ingest_source: dataset/raw/curated/current.json
     source_trace:
-      method: direct
+      conversion_note: 3 mA = 3 × 10^-3 A.
+      method: converted
       original_value_text: '0.003'
-      source_basis: Representative deep-brain stimulation pulse current.
-      source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Deep_brain_stimulation
+      source_basis: The Parkinson’s disease study included 3 mA pulses in its comparison of settings at subthalamic nucleus contacts.
+      source_locator: Methods, stimulation settings tested at 1 and 3 mA
+      source_unit: mA
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13037577/
       source_value_text: 3 mA
-  source: https://en.wikipedia.org/wiki/Deep_brain_stimulation
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC13037577/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-deep-brain-stimulation
-    url: https://en.wikipedia.org/wiki/Deep_brain_stimulation
-    title: Deep brain stimulation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc13037577
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13037577/
+    title: PMC13037577
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -635,18 +780,72 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: stimulation current
-- id: obs:current:entity-led-indicator-current
-  name: LED indicator current
-  value: 0.02
-  description: A standard panel LED often runs at about twenty milliamperes.
+    conditions: one amplitude tested in a Parkinson’s disease study
+    measurement: stimulation pulse amplitude
+- id: obs:current:entity-gfci-outlet-trip-current
+  name: GFCI outlet trip threshold
+  value: 0.005
+  description: A [ground-fault circuit interrupter](https://www.cpsc.gov/s3fs-public/099_0.pdf) compares the current flowing out to an appliance with the current returning from it. If some charge is taking another path, such as through a damaged appliance’s grounded case, the mismatch can open the circuit. This Leviton outlet is designed to react to a difference of about five milliamperes, even while the appliance itself is drawing several amperes.
   description_format: markdown
-  summary_short: A standard panel LED often runs at about twenty milliamperes.
-  description_medium: A standard panel LED often runs at about twenty milliamperes.
+  summary_short: A Class A ground-fault outlet trips at a nominal imbalance of five milliamperes.
+  description_medium: A [ground-fault circuit interrupter](https://www.cpsc.gov/s3fs-public/099_0.pdf) compares the current flowing out to an appliance with the current returning from it. If some charge is taking another path, such as through a damaged appliance’s grounded case, the mismatch can open the circuit. This Leviton outlet is designed to react to a difference of about five milliamperes, even while the appliance itself is drawing several amperes.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: GFCI outlet trip threshold
+    ingest_source: dataset/raw/curated/current.json
+    source_trace:
+      conversion_note: 5 mA = 5 × 10^-3 A.
+      method: converted
+      original_value_text: '0.005'
+      source_basis: Leviton lists a Class A trip level of 5 mA plus or minus 1 mA for the receptacle's ground-fault protection.
+      source_locator: Electrical Specifications, Trip Level
+      source_unit: mA
+      source_url: https://leviton.com/content/dam/leviton/commercial-industrial/product_documents/product_bulletin/HG%20AFCI-GFCI%20Receptacle%20PB%20Q-1230.pdf
+      source_value_text: 5 ± 1 mA
+  source: https://leviton.com/content/dam/leviton/commercial-industrial/product_documents/product_bulletin/HG%20AFCI-GFCI%20Receptacle%20PB%20Q-1230.pdf
+  source_count: 2
+  sources:
+  - id: src:https-leviton-com-content-dam-leviton-commercial-industrial-product-documents-product-bulletin-hg-20afci-gfci-20receptacle-20pb-20q-1230-pdf
+    url: https://leviton.com/content/dam/leviton/commercial-industrial/product_documents/product_bulletin/HG%20AFCI-GFCI%20Receptacle%20PB%20Q-1230.pdf
+    title: HG AFCI-GFCI Receptacle PB Q-1230.pdf
+    publisher: leviton.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-current-json
+    url: repo://dataset/raw/curated/current.json
+    title: dataset/raw/curated/current.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    device: Leviton Class A dual-function receptacle
+    measurement: nominal residual current trip threshold
+    scope: nominal out-and-return current imbalance
+- id: obs:current:entity-led-indicator-current
+  name: LED indicator current
+  value: 0.02
+  description: A small red indicator glows when current flows through its light-emitting diode. Inside the semiconductor, electrons combine with positively charged vacancies and some of the energy leaves as red light. Kingbright lists the brightness of this five-millimeter LED at both ten and twenty milliamperes. The listed light intensity is more than twice as high at the higher current.
+  description_format: markdown
+  summary_short: Kingbright specifies the brightness of a red indicator LED at a forward current of 20 milliamperes.
+  description_medium: A small red indicator glows when current flows through its light-emitting diode. Inside the semiconductor, electrons combine with positively charged vacancies and some of the energy leaves as red light. Kingbright lists the brightness of this five-millimeter LED at both ten and twenty milliamperes. The listed light intensity is more than twice as high at the higher current.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -654,21 +853,23 @@ items:
     canonical_name: LED indicator current
     ingest_source: dataset/raw/curated/current.json
     source_trace:
-      method: direct
+      conversion_note: 20 mA = 2.0 × 10^-2 A.
+      method: converted
       original_value_text: '0.02'
-      source_basis: Representative LED indicator operating current.
-      source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Light-emitting_diode
+      source_basis: Kingbright specifies luminous intensity for the WP7113ID red indicator at 20 mA forward current, as well as at 10 mA.
+      source_locator: Selection Guide, luminous intensity test current
+      source_unit: mA
+      source_url: https://www.kingbrightusa.com/images/catalog/spec/wp7113id.pdf
       source_value_text: 20 mA
-  source: https://en.wikipedia.org/wiki/Light-emitting_diode
+  source: https://www.kingbrightusa.com/images/catalog/spec/wp7113id.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-light-emitting-diode
-    url: https://en.wikipedia.org/wiki/Light-emitting_diode
-    title: Light-emitting diode
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-kingbrightusa-com-images-catalog-spec-wp7113id-pdf
+    url: https://www.kingbrightusa.com/images/catalog/spec/wp7113id.pdf
+    title: wp7113id.pdf
+    publisher: www.kingbrightusa.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -684,18 +885,20 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: operating current
+    conditions: forward-current test point for luminous intensity
+    device: Kingbright WP7113ID
+    measurement: forward current at a brightness test point
 - id: obs:current:entity-usb-2-port-current
   name: USB 2.0 port current limit
   value: 0.5
-  description: Classic USB 2.0 ports were designed around a half-ampere current limit.
+  description: A USB 2.0 peripheral starts with a power allowance of 100 milliamperes. Once it has identified itself to the host and been configured for high-power operation, it can draw up to half an ampere from a port that supports it. That budget is enough for many small wired accessories. Dedicated charging modes can make more current available over similar-looking connectors.
   description_format: markdown
-  summary_short: Classic USB 2.0 ports were designed around a half-ampere current limit.
-  description_medium: Classic USB 2.0 ports were designed around a half-ampere current limit.
+  summary_short: A high-power USB 2.0 device can draw up to half an ampere once configured.
+  description_medium: A USB 2.0 peripheral starts with a power allowance of 100 milliamperes. Once it has identified itself to the host and been configured for high-power operation, it can draw up to half an ampere from a port that supports it. That budget is enough for many small wired accessories. Dedicated charging modes can make more current available over similar-looking connectors.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -703,21 +906,23 @@ items:
     canonical_name: USB 2.0 port current limit
     ingest_source: dataset/raw/curated/current.json
     source_trace:
-      method: direct
+      conversion_note: 500 mA = 0.5 A.
+      method: converted
       original_value_text: '0.5'
-      source_basis: USB 2.0 standard high-power current limit.
-      source_unit: A
-      source_url: https://en.wikipedia.org/wiki/USB_hardware
-      source_value_text: 0.5 A
-  source: https://en.wikipedia.org/wiki/USB_hardware
+      source_basis: USB-IF specifies five 100 mA unit loads for high-power USB 2.0 operation.
+      source_locator: USB 2.0 power port definitions
+      source_unit: mA
+      source_url: https://www.usb.org/sites/default/files/USB_Upstream_Facing_Port_Powered_Hub_White_Paper_0.9.pdf
+      source_value_text: 500 mA, five 100 mA unit loads
+  source: https://www.usb.org/sites/default/files/USB_Upstream_Facing_Port_Powered_Hub_White_Paper_0.9.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-usb-hardware
-    url: https://en.wikipedia.org/wiki/USB_hardware
-    title: USB hardware
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-usb-org-sites-default-files-usb-upstream-facing-port-powered-hub-white-paper-0-9-pdf
+    url: https://www.usb.org/sites/default/files/USB_Upstream_Facing_Port_Powered_Hub_White_Paper_0.9.pdf
+    title: USB Upstream Facing Port Powered Hub White Paper 0.9.pdf
+    publisher: www.usb.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -732,18 +937,20 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    conditions: 5 V bus, configured high-power operation
+    measurement: configured high-power bus current limit
 - id: obs:current:entity-smartphone-wall-charger-current
   name: Smartphone wall charger current
   value: 2.0
-  description: A common wall charger for a phone draws a couple of amps on the low-voltage side.
+  description: The Samsung EP-TA20 wall adapter can supply two amperes on its five-volt USB output. That is four times the current a configured USB 2.0 peripheral can draw from a standard data port, which helps explain why a dedicated adapter can put energy into a phone faster. The phone’s charging electronics decide how much of that available current to take as the battery fills.
   description_format: markdown
-  summary_short: A common wall charger for a phone draws a couple of amps on the low-voltage side.
-  description_medium: A common wall charger for a phone draws a couple of amps on the low-voltage side.
+  summary_short: A Samsung travel adapter can supply two amperes at five volts in its standard charging mode.
+  description_medium: The Samsung EP-TA20 wall adapter can supply two amperes on its five-volt USB output. That is four times the current a configured USB 2.0 peripheral can draw from a standard data port, which helps explain why a dedicated adapter can put energy into a phone faster. The phone’s charging electronics decide how much of that available current to take as the battery fills.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -753,19 +960,20 @@ items:
     source_trace:
       method: direct
       original_value_text: '2.0'
-      source_basis: Representative phone-charger output current.
+      source_basis: Samsung rates the EP-TA20 USB-A adapter for a maximum normal-charge output of 2 A at 5 V.
+      source_locator: Specifications, Power
       source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Smartphone_charger
-      source_value_text: 2 A
-  source: https://en.wikipedia.org/wiki/Smartphone_charger
+      source_url: https://www.samsung.com/za/business/mobile-accessories/fast-travel-adapter-type-c-ep-ta20ebecgww/
+      source_value_text: 2 A at 5 V
+  source: https://www.samsung.com/za/business/mobile-accessories/fast-travel-adapter-type-c-ep-ta20ebecgww/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-smartphone-charger
-    url: https://en.wikipedia.org/wiki/Smartphone_charger
-    title: Smartphone charger
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-samsung-com-za-business-mobile-accessories-fast-travel-adapter-type-c-ep-ta20ebecgww
+    url: https://www.samsung.com/za/business/mobile-accessories/fast-travel-adapter-type-c-ep-ta20ebecgww/
+    title: fast-travel-adapter-type-c-ep-ta20ebecgww
+    publisher: www.samsung.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -781,18 +989,20 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: charging current
+    conditions: 5 V normal-charge output
+    device: Samsung EP-TA20
+    measurement: maximum normal-charge DC output current
 - id: obs:current:entity-smartphone-fast-charge-current
   name: Smartphone fast-charging current
-  value: 2.5
-  description: Fast phone charging commonly uses a few amperes of current.
+  value: 2.77
+  description: A compatible phone and Samsung’s 25-watt adapter can agree on a nine-volt charging mode using [USB Power Delivery](https://www.usb.org/usb-charger-pd). The cable can then carry up to 2.77 amperes at that voltage. Raising the voltage is a way to send more power without a proportional increase in cable current, which matters because the cable warms as current passes through its wires.
   description_format: markdown
-  summary_short: Fast phone charging commonly uses a few amperes of current.
-  description_medium: Fast phone charging commonly uses a few amperes of current.
+  summary_short: A Samsung 25 W USB-C adapter offers up to 2.77 amperes in its nine-volt fast-charge mode.
+  description_medium: A compatible phone and Samsung’s 25-watt adapter can agree on a nine-volt charging mode using [USB Power Delivery](https://www.usb.org/usb-charger-pd). The cable can then carry up to 2.77 amperes at that voltage. Raising the voltage is a way to send more power without a proportional increase in cable current, which matters because the cable warms as current passes through its wires.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -801,20 +1011,21 @@ items:
     ingest_source: dataset/raw/curated/current.json
     source_trace:
       method: direct
-      original_value_text: '2.5'
-      source_basis: Representative smartphone fast-charging current.
+      original_value_text: '2.77'
+      source_basis: Samsung lists 2.77 A at the 9 V fixed output profile of its EP-T2510 25 W USB PD adapter.
+      source_locator: Specifications, Power, fast-charge fixed output
       source_unit: A
-      source_url: https://en.wikipedia.org/wiki/USB_hardware
-      source_value_text: 2.5 A
-  source: https://en.wikipedia.org/wiki/USB_hardware
+      source_url: https://www.samsung.com/us/business/mobile-accessories/25w-pd-power-adapter-white-sku-ep-t2510nwegus/
+      source_value_text: 2.77 A at 9 V
+  source: https://www.samsung.com/us/business/mobile-accessories/25w-pd-power-adapter-white-sku-ep-t2510nwegus/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-usb-hardware
-    url: https://en.wikipedia.org/wiki/USB_hardware
-    title: USB hardware
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-samsung-com-us-business-mobile-accessories-25w-pd-power-adapter-white-sku-ep-t2510nwegus
+    url: https://www.samsung.com/us/business/mobile-accessories/25w-pd-power-adapter-white-sku-ep-t2510nwegus/
+    title: 25w-pd-power-adapter-white-sku-ep-t2510nwegus
+    publisher: www.samsung.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -830,40 +1041,43 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: charging current
+    conditions: USB PD fixed 9 V output profile
+    device: Samsung EP-T2510
+    measurement: maximum fast-charge DC output current
 - id: obs:current:entity-usb-c-default-current
-  name: USB-C default charging current
+  name: USB-C advertised 3 amp current
   value: 3.0
-  description: USB-C can deliver a few amps at the default charging level.
+  description: The USB-C connector has a small signaling pin through which a port can announce how much current it offers. On a port advertising the three-ampere mode, a connected device can draw up to three amperes at five volts with no separate Power Delivery negotiation. Ports advertising Default USB Power follow the limits of the underlying USB version, even when the plugs look identical.
   description_format: markdown
-  summary_short: USB-C can deliver a few amps at the default charging level.
-  description_medium: USB-C can deliver a few amps at the default charging level.
+  summary_short: A USB-C source can advertise a five-volt mode with up to three amperes.
+  description_medium: The USB-C connector has a small signaling pin through which a port can announce how much current it offers. On a port advertising the three-ampere mode, a connected device can draw up to three amperes at five volts with no separate Power Delivery negotiation. Ports advertising Default USB Power follow the limits of the underlying USB version, even when the plugs look identical.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: USB-C default charging current
+    canonical_name: USB-C advertised 3 amp current
     ingest_source: dataset/raw/curated/current.json
     source_trace:
       method: direct
       original_value_text: '3.0'
-      source_basis: Representative USB-C default current capability.
+      source_basis: USB-IF defines an optional 3.0 A USB Type-C Current advertisement at 5 V, distinct from Default USB Power.
+      source_locator: Release 2.0, §2.3.4 and Table 2-1
       source_unit: A
-      source_url: https://en.wikipedia.org/wiki/USB-C
-      source_value_text: 3 A
-  source: https://en.wikipedia.org/wiki/USB-C
+      source_url: https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019_0.pdf
+      source_value_text: 3.0 A at 5 V
+  source: https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019_0.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-usb-c
-    url: https://en.wikipedia.org/wiki/USB-C
-    title: USB-C
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-usb-org-sites-default-files-usb-20type-c-20spec-20r2-0-20-20august-202019-0-pdf
+    url: https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019_0.pdf
+    title: USB Type-C Spec R2.0 - August 2019 0.pdf
+    publisher: www.usb.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -879,18 +1093,19 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: charging current
+    conditions: 5 V with the optional 3.0 A Type-C Current advertisement
+    measurement: advertised USB Type-C current ceiling
 - id: obs:current:entity-laptop-ac-adapter-current
   name: Laptop AC adapter current
   value: 3.25
-  description: Laptop power bricks often provide a few amps at their output voltage.
+  description: A Dell 65-watt laptop adapter can send 3.25 amperes down its USB-C cable. The current is only a little higher than that of a fast phone charger, but the laptop runs from a twenty-volt output, so the adapter transfers more energy per unit of charge. A compatible laptop can use the adapter to run the computer and recharge its battery at the same time. It requests the appropriate output using [USB Power Delivery](https://www.usb.org/usb-charger-pd).
   description_format: markdown
-  summary_short: Laptop power bricks often provide a few amps at their output voltage.
-  description_medium: Laptop power bricks often provide a few amps at their output voltage.
+  summary_short: A Dell 65 W USB-C laptop adapter supplies up to 3.25 amperes at twenty volts.
+  description_medium: A Dell 65-watt laptop adapter can send 3.25 amperes down its USB-C cable. The current is only a little higher than that of a fast phone charger, but the laptop runs from a twenty-volt output, so the adapter transfers more energy per unit of charge. A compatible laptop can use the adapter to run the computer and recharge its battery at the same time. It requests the appropriate output using [USB Power Delivery](https://www.usb.org/usb-charger-pd).
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -900,19 +1115,20 @@ items:
     source_trace:
       method: direct
       original_value_text: '3.25'
-      source_basis: Representative laptop adapter output current.
+      source_basis: Dell lists 20 V at 3.25 A for its 65 W USB-C AC adapter, part 450-BFFP.
+      source_locator: Tech Specs, output
       source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Power_supply_unit_(computer)
-      source_value_text: 3.25 A
-  source: https://en.wikipedia.org/wiki/Power_supply_unit_(computer)
+      source_url: https://www.dell.com/en-ie/shop/dell-65w-usb-c-ac-adapter/apd/450-bffp/pc-accessories
+      source_value_text: 3.25 A at 20 V
+  source: https://www.dell.com/en-ie/shop/dell-65w-usb-c-ac-adapter/apd/450-bffp/pc-accessories
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-power-supply-unit-computer
-    url: https://en.wikipedia.org/wiki/Power_supply_unit_(computer)
-    title: Power supply unit (computer)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-dell-com-en-ie-shop-dell-65w-usb-c-ac-adapter-apd-450-bffp-pc-accessories
+    url: https://www.dell.com/en-ie/shop/dell-65w-usb-c-ac-adapter/apd/450-bffp/pc-accessories
+    title: pc-accessories
+    publisher: www.dell.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -928,18 +1144,20 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: adapter output current
+    conditions: 20 V DC output
+    device: Dell 65 W USB-C AC adapter, 450-BFFP
+    measurement: rated DC output current
 - id: obs:current:entity-usb-pd-5a-current
   name: USB Power Delivery 5 amp current
   value: 5.0
-  description: High-power USB Power Delivery cables can carry five amps.
+  description: On a detachable USB-C cable, five amperes is an option when the charger and device agree to it through [USB Power Delivery](https://www.usb.org/usb-charger-pd). A chip in the cable identifies it as capable of carrying that current. This lets a connector small enough for a phone also power larger devices such as laptops, with the cable rating helping determine which power modes the charger can offer.
   description_format: markdown
-  summary_short: High-power USB Power Delivery cables can carry five amps.
-  description_medium: High-power USB Power Delivery cables can carry five amps.
+  summary_short: A compatible USB Power Delivery connection can carry five amperes through an electronically marked cable.
+  description_medium: On a detachable USB-C cable, five amperes is an option when the charger and device agree to it through [USB Power Delivery](https://www.usb.org/usb-charger-pd). A chip in the cable identifies it as capable of carrying that current. This lets a connector small enough for a phone also power larger devices such as laptops, with the cable rating helping determine which power modes the charger can offer.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -949,19 +1167,20 @@ items:
     source_trace:
       method: direct
       original_value_text: '5.0'
-      source_basis: Representative USB Power Delivery current limit.
+      source_basis: USB-IF lists a maximum of 5 A for USB PD. Detachable Type-C cables intended to carry more than 3 A identify their rating electronically.
+      source_locator: Release 2.0, Table 2-1 and §3.1.2
       source_unit: A
-      source_url: https://en.wikipedia.org/wiki/USB#USB_Power_Delivery
-      source_value_text: 5 A
-  source: https://en.wikipedia.org/wiki/USB#USB_Power_Delivery
+      source_url: https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019_0.pdf
+      source_value_text: 5 A maximum
+  source: https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019_0.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-usb-usb-power-delivery
-    url: https://en.wikipedia.org/wiki/USB#USB_Power_Delivery
-    title: USB
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-usb-org-sites-default-files-usb-20type-c-20spec-20r2-0-20-20august-202019-0-pdf
+    url: https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019_0.pdf
+    title: USB Type-C Spec R2.0 - August 2019 0.pdf
+    publisher: www.usb.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -977,18 +1196,19 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: charging current
+    conditions: compatible source and device, 5 A electronically marked detachable cable
+    measurement: negotiated maximum cable current
 - id: obs:current:entity-vacuum-cleaner-current
   name: Vacuum cleaner current
   value: 8.0
-  description: A household vacuum cleaner typically draws several amps from the wall.
+  description: This corded Bissell CleanView is rated at eight amperes. Most of that electrical power spins a fan, pulling air and debris into the nozzle and pushing the air through the dust bin and filters. A two-slice toaster can draw about as much current from the wall while putting most of its power into heating metal wires.
   description_format: markdown
-  summary_short: A household vacuum cleaner typically draws several amps from the wall.
-  description_medium: A household vacuum cleaner typically draws several amps from the wall.
+  summary_short: The corded Bissell CleanView upright vacuum is rated at eight amperes.
+  description_medium: This corded Bissell CleanView is rated at eight amperes. Most of that electrical power spins a fan, pulling air and debris into the nozzle and pushing the air through the dust bin and filters. A two-slice toaster can draw about as much current from the wall while putting most of its power into heating metal wires.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -998,19 +1218,20 @@ items:
     source_trace:
       method: direct
       original_value_text: '8.0'
-      source_basis: Representative vacuum cleaner mains current.
+      source_basis: Bissell lists a power rating of 8 A for the corded CleanView 2488.
+      source_locator: Power and Connectivity, Power Rating
       source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Vacuum_cleaner
+      source_url: https://www.bissell.com/en-us/product/cleanview-vacuum-cleaner-2488.html
       source_value_text: 8 A
-  source: https://en.wikipedia.org/wiki/Vacuum_cleaner
+  source: https://www.bissell.com/en-us/product/cleanview-vacuum-cleaner-2488.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-vacuum-cleaner
-    url: https://en.wikipedia.org/wiki/Vacuum_cleaner
-    title: Vacuum cleaner
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-bissell-com-en-us-product-cleanview-vacuum-cleaner-2488-html
+    url: https://www.bissell.com/en-us/product/cleanview-vacuum-cleaner-2488.html
+    title: cleanview-vacuum-cleaner-2488.html
+    publisher: www.bissell.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1026,19 +1247,19 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    assumption: typical household appliance
-    measurement: mains current
+    device: Bissell CleanView 2488
+    measurement: rated AC input current
 - id: obs:current:entity-toaster-current
   name: Household toaster current
   value: 8.333333333333334
-  description: A countertop toaster on 120 V mains draws on the order of eight to nine amperes.
+  description: The glowing wires in a two-slice toaster carry about eight amperes while they brown the bread. The wires are chosen to turn electrical energy into heat, and they radiate much of that heat straight toward the bread. On this Breville model the browning control changes how long the cycle runs, so darker toast comes from spending longer under the heat.
   description_format: markdown
-  summary_short: A countertop toaster on 120 V mains draws on the order of eight to nine amperes.
-  description_medium: A countertop toaster on 120 V mains draws on the order of eight to nine amperes.
+  summary_short: A 1,000-watt Breville toaster takes about 8.3 amperes while heating on 120-volt mains.
+  description_medium: The glowing wires in a two-slice toaster carry about eight amperes while they brown the bread. The wires are chosen to turn electrical energy into heat, and they radiate much of that heat straight toward the bread. On this Breville model the browning control changes how long the cycle runs, so darker toast comes from spending longer under the heat.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1046,22 +1267,23 @@ items:
     canonical_name: Household toaster current
     ingest_source: dataset/raw/curated/current.json
     source_trace:
-      derivation_note: I = P / V
+      derivation_note: I_rms ≈ P / V_rms = 1,000 W / 120 V = 8.33 A, treating the element as a nearly resistive load.
       method: derived
       original_value_text: '8.333333333333334'
-      source_basis: Derived from representative toaster power and line voltage.
-      source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Toaster
-      source_value_text: 1000 W at 120 V
-  source: https://en.wikipedia.org/wiki/Toaster
+      source_basis: Breville specifies 1,000 W at 120 V AC for the BTA735 Toast Select Luxe.
+      source_locator: Rating Information, p. 9
+      source_unit: W and V
+      source_url: https://assets.breville.com/BTA735/BTA735_USCM_IB_E24_LR.pdf
+      source_value_text: 1000 W at 120 V AC
+  source: https://assets.breville.com/BTA735/BTA735_USCM_IB_E24_LR.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-toaster
-    url: https://en.wikipedia.org/wiki/Toaster
-    title: Toaster
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-assets-breville-com-bta735-bta735-uscm-ib-e24-lr-pdf
+    url: https://assets.breville.com/BTA735/BTA735_USCM_IB_E24_LR.pdf
+    title: BTA735 USCM IB E24 LR.pdf
+    publisher: assets.breville.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1077,19 +1299,20 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    assumption: 1000 watt toaster on 120 V
-    measurement: operating current
+    conditions: 120 V AC, heating element energized
+    device: Breville BTA735 Toast Select Luxe
+    measurement: estimated RMS current while heating
 - id: obs:current:entity-hair-dryer-current
   name: Hair dryer current
-  value: 10.0
-  description: A hair dryer is one of the larger everyday loads on a home outlet.
+  value: 12.0
+  description: A hair dryer uses current to heat air and to spin the fan that sends it past wet hair. This Sunbeam model is rated at twelve amperes, close to the current used by an electric kettle. Its cool-shot button keeps air moving with the heater off, so the same dryer can blow air while drawing much less current.
   description_format: markdown
-  summary_short: A hair dryer is one of the larger everyday loads on a home outlet.
-  description_medium: A hair dryer is one of the larger everyday loads on a home outlet.
+  summary_short: A 1,500-watt Sunbeam hair dryer is rated at twelve amperes.
+  description_medium: A hair dryer uses current to heat air and to spin the fan that sends it past wet hair. This Sunbeam model is rated at twelve amperes, close to the current used by an electric kettle. Its cool-shot button keeps air moving with the heater off, so the same dryer can blow air while drawing much less current.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1098,20 +1321,21 @@ items:
     ingest_source: dataset/raw/curated/current.json
     source_trace:
       method: direct
-      original_value_text: '10.0'
-      source_basis: Representative hair dryer mains current.
+      original_value_text: '12.0'
+      source_basis: Sunbeam rates this 1500 W hospitality dryer for 12 A at 125 V AC.
+      source_locator: Sunbeam Hospitality 1629-040, Specifications
       source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Hair_dryer
-      source_value_text: 10 A
-  source: https://en.wikipedia.org/wiki/Hair_dryer
+      source_url: https://ahscompany.com/assets/images/PDFSPEC/Sunbeam/SNB%201629-040.pdf
+      source_value_text: 12 A at 125 V AC
+  source: https://ahscompany.com/assets/images/PDFSPEC/Sunbeam/SNB%201629-040.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-hair-dryer
-    url: https://en.wikipedia.org/wiki/Hair_dryer
-    title: Hair dryer
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-ahscompany-com-assets-images-pdfspec-sunbeam-snb-201629-040-pdf
+    url: https://ahscompany.com/assets/images/PDFSPEC/Sunbeam/SNB%201629-040.pdf
+    title: SNB 1629-040.pdf
+    publisher: ahscompany.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1127,19 +1351,20 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    assumption: typical household appliance
-    measurement: mains current
+    conditions: 125 V AC, nameplate rating
+    device: Sunbeam 1629-040
+    measurement: rated AC input current
 - id: obs:current:entity-microwave-oven-current
   name: Microwave oven current
   value: 12.0
-  description: A microwave oven can pull around a dozen amps from a domestic circuit.
+  description: This GE countertop microwave is rated at twelve amperes from a 120-volt outlet. Its [magnetron](https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-oven-radiation) turns electrical energy into microwaves that heat the food. The 900-watt cooking figure describes the oven’s output inside the cooking chamber. The wall supplies more power than that to generate the microwaves and to run the fan, turntable and controls.
   description_format: markdown
-  summary_short: A microwave oven can pull around a dozen amps from a domestic circuit.
-  description_medium: A microwave oven can pull around a dozen amps from a domestic circuit.
+  summary_short: A GE countertop microwave rated at 900 watts of cooking power takes twelve amperes at the wall.
+  description_medium: This GE countertop microwave is rated at twelve amperes from a 120-volt outlet. Its [magnetron](https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-oven-radiation) turns electrical energy into microwaves that heat the food. The 900-watt cooking figure describes the oven’s output inside the cooking chamber. The wall supplies more power than that to generate the microwaves and to run the fan, turntable and controls.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1149,19 +1374,20 @@ items:
     source_trace:
       method: direct
       original_value_text: '12.0'
-      source_basis: Representative microwave oven mains current.
+      source_basis: GE lists 12.0 A, 1380 W electrical input and 900 W cooking output for model JE1235WW.
+      source_locator: Power / Ratings, Electrical Input
       source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Microwave_oven
-      source_value_text: 12 A
-  source: https://en.wikipedia.org/wiki/Microwave_oven
+      source_url: https://www.geappliances.com/appliance/GE-Countertop-Turntable-Microwave-Oven-JE1235WW
+      source_value_text: 12.0 A at 120 V
+  source: https://www.geappliances.com/appliance/GE-Countertop-Turntable-Microwave-Oven-JE1235WW
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-microwave-oven
-    url: https://en.wikipedia.org/wiki/Microwave_oven
-    title: Microwave oven
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-geappliances-com-appliance-ge-countertop-turntable-microwave-oven-je1235ww
+    url: https://www.geappliances.com/appliance/GE-Countertop-Turntable-Microwave-Oven-JE1235WW
+    title: GE-Countertop-Turntable-Microwave-Oven-JE1235WW
+    publisher: www.geappliances.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1177,19 +1403,20 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    assumption: typical household appliance
-    measurement: mains current
+    conditions: 120 V AC, electrical input rating
+    device: GE JE1235WW
+    measurement: rated AC input current
 - id: obs:current:entity-kettle-current
   name: Electric kettle current on 120 V mains
   value: 12.5
-  description: An electric kettle on US mains is close to the 15 A branch-circuit range.
+  description: A kettle draws a large current for the few minutes it takes to bring water to a boil. In this Hamilton Beach model, about twelve and a half amperes pass through the heating element while it is on. The element concentrates the heat in the water, and the automatic shutoff ends that heavy draw once the kettle boils.
   description_format: markdown
-  summary_short: An electric kettle on US mains is close to the 15 A branch-circuit range.
-  description_medium: An electric kettle on US mains is close to the 15 A branch-circuit range.
+  summary_short: A 1,500-watt Hamilton Beach kettle draws about 12.5 amperes on 120-volt mains while heating.
+  description_medium: A kettle draws a large current for the few minutes it takes to bring water to a boil. In this Hamilton Beach model, about twelve and a half amperes pass through the heating element while it is on. The element concentrates the heat in the water, and the automatic shutoff ends that heavy draw once the kettle boils.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1197,22 +1424,23 @@ items:
     canonical_name: Electric kettle current on 120 V mains
     ingest_source: dataset/raw/curated/current.json
     source_trace:
-      derivation_note: I = P / V
+      derivation_note: I_rms ≈ P / V_rms = 1,500 W / 120 V = 12.5 A, treating the heater as a nearly resistive load.
       method: derived
       original_value_text: '12.5'
-      source_basis: Derived from representative kettle power and line voltage.
-      source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Electric_kettle
-      source_value_text: 1500 W at 120 V
-  source: https://en.wikipedia.org/wiki/Electric_kettle
+      source_basis: Hamilton Beach rates its 40993E-MX electric kettle at 1,500 W on 120 V AC.
+      source_locator: Características Eléctricas, model 40993E-MX
+      source_unit: W and V
+      source_url: https://useandcares.hamiltonbeach.com/files/840295501.pdf
+      source_value_text: 1500 W at 120 V AC
+  source: https://useandcares.hamiltonbeach.com/files/840295501.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-electric-kettle
-    url: https://en.wikipedia.org/wiki/Electric_kettle
-    title: Electric kettle
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-useandcares-hamiltonbeach-com-files-840295501-pdf
+    url: https://useandcares.hamiltonbeach.com/files/840295501.pdf
+    title: 840295501.pdf
+    publisher: useandcares.hamiltonbeach.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1228,19 +1456,20 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    assumption: 1500 watt kettle on 120 V
-    measurement: operating current
+    conditions: 120 V AC, heating element energized
+    device: Hamilton Beach 40993E-MX
+    measurement: estimated RMS current while heating
 - id: obs:current:entity-space-heater-current
   name: Space heater current
   value: 12.5
-  description: Portable electric heaters sit near the upper edge of a household circuit.
+  description: A portable ceramic heater can draw about as much current as a fast-boiling kettle. The Lasko CU12510 sends up to twelve and a half amperes through its heater and fan as it warms the room. It can keep drawing that current much longer than a kettle, with the room thermostat turning the heat on and off as the temperature changes.
   description_format: markdown
-  summary_short: Portable electric heaters sit near the upper edge of a household circuit.
-  description_medium: Portable electric heaters sit near the upper edge of a household circuit.
+  summary_short: A Lasko ceramic space heater can draw 12.5 amperes at its high setting.
+  description_medium: A portable ceramic heater can draw about as much current as a fast-boiling kettle. The Lasko CU12510 sends up to twelve and a half amperes through its heater and fan as it warms the room. It can keep drawing that current much longer than a kettle, with the room thermostat turning the heat on and off as the temperature changes.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1250,19 +1479,20 @@ items:
     source_trace:
       method: direct
       original_value_text: '12.5'
-      source_basis: Representative space-heater mains current.
+      source_basis: Lasko lists a 7.5–12.5 A range at 120 V for its CU12510 ceramic heater. The chart uses the upper end.
+      source_locator: Product specifications, Current and Voltage
       source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Space_heater
-      source_value_text: 12.5 A
-  source: https://en.wikipedia.org/wiki/Space_heater
+      source_url: https://lasko.com/products/lasko-1500w-elite-collection-ceramic-utility-space-heater-with-timer-cu12510-silver-black
+      source_value_text: 7.5 to 12.5 A at 120 V
+  source: https://lasko.com/products/lasko-1500w-elite-collection-ceramic-utility-space-heater-with-timer-cu12510-silver-black
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-space-heater
-    url: https://en.wikipedia.org/wiki/Space_heater
-    title: Space heater
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-lasko-com-products-lasko-1500w-elite-collection-ceramic-utility-space-heater-with-timer-cu12510-silver-black
+    url: https://lasko.com/products/lasko-1500w-elite-collection-ceramic-utility-space-heater-with-timer-cu12510-silver-black
+    title: lasko-1500w-elite-collection-ceramic-utility-space-heater-with-timer-cu12510-silver-black
+    publisher: lasko.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1278,19 +1508,20 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    assumption: typical household appliance
-    measurement: mains current
+    conditions: 120 V AC, high setting
+    device: Lasko CU12510
+    measurement: rated high-setting AC current
 - id: obs:current:entity-household-breaker-15a
   name: 15-amp household breaker rating
   value: 15.0
-  description: A common North American branch circuit is rated for fifteen amperes.
+  description: The 15 stamped on this Square D breaker is the current rating for the circuit it protects. A modest overload warms an internal element, which takes time to open the circuit. A large surge can trip the device much faster through its magnetic mechanism. The [time-current curve](https://download.se.com/files?p_Doc_Ref=0730CT9801&p_File_Name=0730CT9801.pdf&p_enDocType=Catalog) shows how those two responses let a breaker protect wiring from both prolonged overloads and sudden faults.
   description_format: markdown
-  summary_short: A common North American branch circuit is rated for fifteen amperes.
-  description_medium: A common North American branch circuit is rated for fifteen amperes.
+  summary_short: The Square D QO115 breaker has a nominal rating of 15 amperes.
+  description_medium: The 15 stamped on this Square D breaker is the current rating for the circuit it protects. A modest overload warms an internal element, which takes time to open the circuit. A large surge can trip the device much faster through its magnetic mechanism. The [time-current curve](https://download.se.com/files?p_Doc_Ref=0730CT9801&p_File_Name=0730CT9801.pdf&p_enDocType=Catalog) shows how those two responses let a breaker protect wiring from both prolonged overloads and sudden faults.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1300,19 +1531,20 @@ items:
     source_trace:
       method: direct
       original_value_text: '15.0'
-      source_basis: Common residential branch-circuit breaker rating.
+      source_basis: Schneider Electric lists the single-pole Square D QO115 at 15 A.
+      source_locator: Table 7.1, Standard QO Plug-On Circuit Breakers, QO115
       source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Circuit_breaker
+      source_url: https://iportal.se.com/Contents/docs/DIGEST%20SECTION%207%20MINIATURE%20AND%20MOLDED%20CASE%20CIRCUIT%20BREAKERS_CATALOG.PDF
       source_value_text: 15 A
-  source: https://en.wikipedia.org/wiki/Circuit_breaker
+  source: https://iportal.se.com/Contents/docs/DIGEST%20SECTION%207%20MINIATURE%20AND%20MOLDED%20CASE%20CIRCUIT%20BREAKERS_CATALOG.PDF
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-circuit-breaker
-    url: https://en.wikipedia.org/wiki/Circuit_breaker
-    title: Circuit breaker
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-iportal-se-com-contents-docs-digest-20section-207-20miniature-20and-20molded-20case-20circuit-20breakers-catalog-pdf
+    url: https://iportal.se.com/Contents/docs/DIGEST%20SECTION%207%20MINIATURE%20AND%20MOLDED%20CASE%20CIRCUIT%20BREAKERS_CATALOG.PDF
+    title: DIGEST SECTION 7 MINIATURE AND MOLDED CASE CIRCUIT BREAKERS CATALOG.PDF
+    publisher: iportal.se.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1327,18 +1559,21 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    device: Square D QO115
+    measurement: nominal breaker current rating
+    scope: rating, with trip time dependent on overload
 - id: obs:current:entity-household-breaker-20a
   name: 20-amp household breaker rating
   value: 20.0
-  description: Heavier household circuits are often rated at twenty amperes.
+  description: A 20-ampere breaker protects a branch circuit designed for a higher load than a 15-ampere circuit. An electric kettle can use over half of that rating by itself, and any other loads on the branch add to the current passing through the breaker. The [trip curve](https://download.se.com/files?p_Doc_Ref=0730CT9801&p_File_Name=0730CT9801.pdf&p_enDocType=Catalog) describes when it opens, from the slow response to sustained overloads to the rapid response to large faults.
   description_format: markdown
-  summary_short: Heavier household circuits are often rated at twenty amperes.
-  description_medium: Heavier household circuits are often rated at twenty amperes.
+  summary_short: The Square D QO120 breaker has a nominal rating of 20 amperes.
+  description_medium: A 20-ampere breaker protects a branch circuit designed for a higher load than a 15-ampere circuit. An electric kettle can use over half of that rating by itself, and any other loads on the branch add to the current passing through the breaker. The [trip curve](https://download.se.com/files?p_Doc_Ref=0730CT9801&p_File_Name=0730CT9801.pdf&p_enDocType=Catalog) describes when it opens, from the slow response to sustained overloads to the rapid response to large faults.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1348,19 +1583,20 @@ items:
     source_trace:
       method: direct
       original_value_text: '20.0'
-      source_basis: Common residential branch-circuit breaker rating.
+      source_basis: Schneider Electric lists the single-pole Square D QO120 at 20 A.
+      source_locator: Table 7.1, Standard QO Plug-On Circuit Breakers, QO120
       source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Circuit_breaker
+      source_url: https://iportal.se.com/Contents/docs/DIGEST%20SECTION%207%20MINIATURE%20AND%20MOLDED%20CASE%20CIRCUIT%20BREAKERS_CATALOG.PDF
       source_value_text: 20 A
-  source: https://en.wikipedia.org/wiki/Circuit_breaker
+  source: https://iportal.se.com/Contents/docs/DIGEST%20SECTION%207%20MINIATURE%20AND%20MOLDED%20CASE%20CIRCUIT%20BREAKERS_CATALOG.PDF
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-circuit-breaker
-    url: https://en.wikipedia.org/wiki/Circuit_breaker
-    title: Circuit breaker
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-iportal-se-com-contents-docs-digest-20section-207-20miniature-20and-20molded-20case-20circuit-20breakers-catalog-pdf
+    url: https://iportal.se.com/Contents/docs/DIGEST%20SECTION%207%20MINIATURE%20AND%20MOLDED%20CASE%20CIRCUIT%20BREAKERS_CATALOG.PDF
+    title: DIGEST SECTION 7 MINIATURE AND MOLDED CASE CIRCUIT BREAKERS CATALOG.PDF
+    publisher: iportal.se.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1375,18 +1611,21 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    device: Square D QO120
+    measurement: nominal breaker current rating
+    scope: rating, with trip time dependent on overload
 - id: obs:current:entity-electric-vehicle-level2-current
   name: Electric vehicle level-2 charging current
   value: 32.0
-  description: A level-2 electric-vehicle charger can deliver tens of amps.
+  description: An Enphase HCS-40 Level 2 station can supply 32 amperes of alternating current to a plugged-in car. At 240 volts that is about 7.7 kilowatts available at the cable, a draw the station can sustain for hours. The vehicle’s [onboard charger](https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work) converts that alternating current into direct current and adjusts the draw as the battery charges.
   description_format: markdown
-  summary_short: A level-2 electric-vehicle charger can deliver tens of amps.
-  description_medium: A level-2 electric-vehicle charger can deliver tens of amps.
+  summary_short: An Enphase HCS-40 Level 2 station can supply up to 32 amperes continuously.
+  description_medium: An Enphase HCS-40 Level 2 station can supply 32 amperes of alternating current to a plugged-in car. At 240 volts that is about 7.7 kilowatts available at the cable, a draw the station can sustain for hours. The vehicle’s [onboard charger](https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work) converts that alternating current into direct current and adjusts the draw as the battery charges.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1396,19 +1635,20 @@ items:
     source_trace:
       method: direct
       original_value_text: '32.0'
-      source_basis: Representative level-2 EV charging current.
+      source_basis: Enphase rates the HCS-40 Level 2 station for a maximum continuous output of 32 A AC.
+      source_locator: HCS-40 Series Electrical Specifications, Maximum output current
       source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Charging_station
-      source_value_text: 32 A
-  source: https://en.wikipedia.org/wiki/Charging_station
+      source_url: https://enphase.com/download/clippercreek-hcs-40-data-sheet-0
+      source_value_text: 32 A continuous
+  source: https://enphase.com/download/clippercreek-hcs-40-data-sheet-0
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-charging-station
-    url: https://en.wikipedia.org/wiki/Charging_station
-    title: Charging station
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-enphase-com-download-clippercreek-hcs-40-data-sheet-0
+    url: https://enphase.com/download/clippercreek-hcs-40-data-sheet-0
+    title: clippercreek-hcs-40-data-sheet-0
+    publisher: enphase.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1424,18 +1664,20 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: charging current
+    conditions: 208/240 V AC output
+    device: Enphase ClipperCreek HCS-40
+    measurement: maximum continuous AC charging current
 - id: obs:current:entity-mig-welder-current
   name: MIG welding current
   value: 120.0
-  description: A hobby welding machine often runs at a few hundred amperes or less.
+  description: In [MIG welding](https://www.millerwelds.com/en-us/resources/knowledge-hub/welding-basics/the-fundamentals-of-welding-process-equipment-and-applications), a spool feeds wire into an electric arc that melts the wire and the edge of the workpiece together. The Lincoln Electric Power MIG 215 MPi can sustain 120 amperes through the arc on its higher-voltage supply. At a higher arc current, the machine itself heats faster and has to spend part of the time cooling between welds.
   description_format: markdown
-  summary_short: A hobby welding machine often runs at a few hundred amperes or less.
-  description_medium: A hobby welding machine often runs at a few hundred amperes or less.
+  summary_short: The Lincoln Electric Power MIG 215 MPi can deliver 120 amperes continuously to a welding arc on its 230-volt input.
+  description_medium: In [MIG welding](https://www.millerwelds.com/en-us/resources/knowledge-hub/welding-basics/the-fundamentals-of-welding-process-equipment-and-applications), a spool feeds wire into an electric arc that melts the wire and the edge of the workpiece together. The Lincoln Electric Power MIG 215 MPi can sustain 120 amperes through the arc on its higher-voltage supply. At a higher arc current, the machine itself heats faster and has to spend part of the time cooling between welds.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1445,19 +1687,20 @@ items:
     source_trace:
       method: direct
       original_value_text: '120.0'
-      source_basis: Representative MIG welding current.
+      source_basis: Lincoln Electric rates the Power MIG 215 MPi at 120 A continuous MIG output on 230 V AC input.
+      source_locator: Power MIG 215 MPi operator’s manual, Rated Output table
       source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Arc_welding
-      source_value_text: 120 A
-  source: https://en.wikipedia.org/wiki/Arc_welding
+      source_url: https://ch-delivery.lincolnelectric.com/api/public/content/cd9fd41ea5dc4a3fa0c8430a27ed6144?v=5b7d76c0
+      source_value_text: 120 A at 100% duty cycle on 230 V input
+  source: https://ch-delivery.lincolnelectric.com/api/public/content/cd9fd41ea5dc4a3fa0c8430a27ed6144?v=5b7d76c0
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-arc-welding
-    url: https://en.wikipedia.org/wiki/Arc_welding
-    title: Arc welding
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-ch-delivery-lincolnelectric-com-api-public-content-cd9fd41ea5dc4a3fa0c8430a27ed6144-v-5b7d76c0
+    url: https://ch-delivery.lincolnelectric.com/api/public/content/cd9fd41ea5dc4a3fa0c8430a27ed6144?v=5b7d76c0
+    title: cd9fd41ea5dc4a3fa0c8430a27ed6144
+    publisher: ch-delivery.lincolnelectric.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1473,18 +1716,20 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: welding current
+    conditions: 230 V AC input, 100% duty cycle
+    device: Lincoln Electric Power MIG 215 MPi
+    measurement: continuous arc output current rating
 - id: obs:current:entity-car-starter-current
   name: Car starter motor current
   value: 300.0
-  description: Starting a car engine can pull a few hundred amperes from the battery.
+  description: A battery can send hundreds of amperes to the starter while it turns a gasoline engine. In one recorded start, the current settled into a series of peaks near 300 amperes as each piston compressed its cylinder’s contents. The initial surge was larger still. That split-second demand is why the starter cable is much heavier than the wires that run the dash lights.
   description_format: markdown
-  summary_short: Starting a car engine can pull a few hundred amperes from the battery.
-  description_medium: Starting a car engine can pull a few hundred amperes from the battery.
+  summary_short: A recorded gasoline engine starter trace shows repeated cranking peaks near 300 amperes.
+  description_medium: A battery can send hundreds of amperes to the starter while it turns a gasoline engine. In one recorded start, the current settled into a series of peaks near 300 amperes as each piston compressed its cylinder’s contents. The initial surge was larger still. That split-second demand is why the starter cable is much heavier than the wires that run the dash lights.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1494,19 +1739,20 @@ items:
     source_trace:
       method: direct
       original_value_text: '300.0'
-      source_basis: Representative starter-motor current.
+      source_basis: The Pico/Mopar guide plots a gasoline engine starter trace with repeated compression peaks around 300 A after the initial surge. It gives a usual cranking range of 100–300 A.
+      source_locator: Test 1, Relative compression, p. 9 (example waveform)
       source_unit: A
-      source_url: https://en.wikipedia.org/wiki/Starter_(engine)
-      source_value_text: 300 A
-  source: https://en.wikipedia.org/wiki/Starter_(engine)
+      source_url: https://mopar.picoauto.com/documents/MOPAR_guide_to_oscilloscope_diagnostics.pdf
+      source_value_text: Approximately 300 A at the repeated cranking peaks
+  source: https://mopar.picoauto.com/documents/MOPAR_guide_to_oscilloscope_diagnostics.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-starter-engine
-    url: https://en.wikipedia.org/wiki/Starter_(engine)
-    title: Starter (engine)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-mopar-picoauto-com-documents-mopar-guide-to-oscilloscope-diagnostics-pdf
+    url: https://mopar.picoauto.com/documents/MOPAR_guide_to_oscilloscope_diagnostics.pdf
+    title: MOPAR guide to oscilloscope diagnostics.pdf
+    publisher: mopar.picoauto.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1522,7 +1768,8 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: starting current
+    conditions: Pico/Mopar gasoline engine example, repeated peaks after initial surge
+    measurement: approximate gasoline engine cranking peaks
 - id: obs:current:entity-dc-fast-charger-current
   name: DC fast charger current
   value: 300.0
@@ -1965,6 +2212,59 @@ items:
   value_type: measured
   qualifiers:
     measurement: pulse current
+- id: obs:current:entity-complex-sunspot-electric-current
+  name: Electric current near complex sunspots
+  value: 3600000000000.0
+  description: A group of [sunspots](https://science.nasa.gov/sun/sunspots/) can mark a region where enormous currents cross the Sun’s visible surface. Astronomers estimate those currents from maps of the magnetic field. In one survey of complex sunspot groups, the typical peak reached about 3.6 trillion amperes when the researchers added the magnitudes of the leftover currents in magnetic patches after accounting for local return currents.
+  description_format: markdown
+  summary_short: Estimated peak currents in complex sunspot groups can total trillions of amperes.
+  description_medium: A group of [sunspots](https://science.nasa.gov/sun/sunspots/) can mark a region where enormous currents cross the Sun’s visible surface. Astronomers estimate those currents from maps of the magnetic field. In one survey of complex sunspot groups, the typical peak reached about 3.6 trillion amperes when the researchers added the magnitudes of the leftover currents in magnetic patches after accounting for local return currents.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Electric current near complex sunspots
+    ingest_source: dataset/raw/curated/current.json
+    source_trace:
+      derivation_note: Infer vertical current density from magnetic field maps with Ampère’s law, integrate within significant magnetic partitions, and sum the magnitudes of the nonneutralized currents. Use the median of the peak sums for regions with delta spots.
+      method: derived
+      original_value_text: '3600000000000.0'
+      source_basis: From SDO/HMI vector magnetograms the authors infer vertical nonneutralized currents in 59 solar active regions. The median of peak total unsigned nonneutralized current for the subset with delta spots is 3.6 × 10^12 A.
+      source_locator: Kontogiannis and Georgoulis, ApJ 970 (2024), 162, abstract and peak statistics, doi:10.3847/1538-4357/ad51fb
+      source_unit: A
+      source_url: https://arxiv.org/abs/2406.00520
+      source_value_text: 3.6 × 10^12 A
+  source: https://arxiv.org/abs/2406.00520
+  source_count: 2
+  sources:
+  - id: src:https-arxiv-org-abs-2406-00520
+    url: https://arxiv.org/abs/2406.00520
+    title: '2406.00520'
+    publisher: arxiv.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-current-json
+    url: repo://dataset/raw/curated/current.json
+    title: dataset/raw/curated/current.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    instrument: SDO Helioseismic and Magnetic Imager
+    measurement: median peak unsigned nonneutralized vertical current
+    statistic: median of regional peaks for the delta-spot subset
 - id: obs:current:entity-planck-current
   name: Planck current
   value: 3.478872753751307e+25
