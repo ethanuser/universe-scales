@@ -84,6 +84,7 @@
     const SUPERSCRIPT = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
     const power = exponent => exponent === 0 ? '1' : `10${String(exponent).replace(/[-0-9]/g, c => SUPERSCRIPT[c])}`;
     function band(value, dimension) {
+        if (dimension === 'scoville' && value === 0) return { key: 'zero', label: 'No heat', range: '0 SHU' };
         if (!(value > 0) || !Number.isFinite(value)) return { key: 'other', label: 'No value yet', range: '' };
         const order = LENGTH_ORDER[dimension];
         if (order) {

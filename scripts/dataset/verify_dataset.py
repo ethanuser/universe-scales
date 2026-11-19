@@ -119,7 +119,8 @@ def verify_sqlite(conn: sqlite3.Connection) -> None:
                AND o.rationale IS NOT NULL
                AND (
                     o.subject_id IS NULL
-                    OR o.value_base <= 0
+                    OR o.value_base < 0
+                    OR (o.value_base = 0 AND ? != 'scoville')
                     OR o.value_type NOT IN ('measured', 'derived')
                     OR oc.observation_id IS NULL
                     OR COALESCE(oc.content_format, '') = ''
@@ -135,7 +136,7 @@ def verify_sqlite(conn: sqlite3.Connection) -> None:
                     )
                )
             """,
-            (dimension["id"],),
+            (dimension["id"], slug),
         ).fetchone()["count"]
         assert broken_rows == 0, f"{slug} has malformed selected observations"
 

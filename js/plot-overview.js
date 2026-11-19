@@ -68,6 +68,7 @@ class PlotOverview {
         const maxRow = Math.max(...items.map(item => item.yPosition)) || 1;
         context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent-color') || '#0d6efd';
         for (const item of items) {
+            if (this.app.plot.isOffAxisZero(item)) continue;
             const x = 3 + (position(item.convertedValue) - lo) / (hi - lo || 1) * (width - 6);
             const y = 2 + (1 - item.yPosition / maxRow) * (height - 4);
             context.fillRect(x - 1, y - 1, 2.5, 2.5);

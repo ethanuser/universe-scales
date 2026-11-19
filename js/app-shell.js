@@ -228,7 +228,7 @@
             const checked = new Set(), bands = [];
             const cardKey = card => card.dataset.isCustom === 'true' ? `custom:${card.dataset.customId}` : `item:${card.dataset.itemIndex}`;
             const cardName = card => card.querySelector('input[name="name"]')?.value.trim() || '';
-            const cardValue = card => Number(card.querySelector('input[name="value"]')?.value);
+            const cardValue = card => card.querySelector('input[name="value"]')?.valueAsNumber ?? Number.NaN;
             const formatValue = value => {
                 if (!Number.isFinite(value)) return '';
                 if (value === 0 || (Math.abs(value) >= 0.01 && Math.abs(value) < 1e5)) return String(Number(value.toPrecision(3)));

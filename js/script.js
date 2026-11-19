@@ -1385,10 +1385,13 @@ class UniversalScales {
         const ordered = this.chartItemsInOrder();
         const index = ordered.findIndex(other => other.name === item.name);
         if (zoom && index >= 0 && !this.isLinearScale()) {
-            const near = ordered.slice(Math.max(0, index - 3), index + 4).map(other => Math.log10(other.convertedValue));
-            let low = Math.min(...near) - 1.2, high = Math.max(...near) + 0.4;
-            if (high - low < 3) { const mid = (low + high) / 2; low = mid - 1.5; high = mid + 1.5; }
-            this.zoomChartToLogRange(low, high);
+            const near = ordered.slice(Math.max(0, index - 3), index + 4)
+                .map(other => other.convertedValue).filter(value => value > 0).map(Math.log10);
+            if (near.length) {
+                let low = Math.min(...near) - 1.2, high = Math.max(...near) + 0.4;
+                if (high - low < 3) { const mid = (low + high) / 2; low = mid - 1.5; high = mid + 1.5; }
+                this.zoomChartToLogRange(low, high);
+            }
         }
         const node = [...document.querySelectorAll('#plot-svg .item-group')]
             .find(group => d3.select(group).datum()?.name === item.name);
@@ -1971,6 +1974,7 @@ class UniversalScales {
     }
 
     getAllItems() {
+        const allowsZero = this.currentDimension === 'scoville';
         const allItems = [];
         const customItems = this.customItems[this.currentDimension] || [];
 
@@ -2021,7 +2025,7 @@ class UniversalScales {
                 // Validate item before adding - must have name and valid value
                 const value = parseFloat(customItem.value);
                 const hasValidName = customItem.name && customItem.name.trim().length > 0;
-                const hasValidValue = !isNaN(value) && isFinite(value) && value !== 0;
+                const hasValidValue = Number.isFinite(value) && (allowsZero ? value >= 0 : value !== 0);
 
                 if (hasValidName && hasValidValue) {
                     allItems.push({
@@ -2036,7 +2040,7 @@ class UniversalScales {
         return ScaleMath.displayItems(allItems.filter(item => {
             const value = parseFloat(item.value);
             const hasValidName = item.name && item.name.trim().length > 0;
-            const hasValidValue = !isNaN(value) && isFinite(value) && value !== 0;
+            const hasValidValue = Number.isFinite(value) && (allowsZero ? value >= 0 : value !== 0);
             return hasValidName && hasValidValue;
         }));
     }
