@@ -2,22 +2,22 @@
   "base_unit": "cubic_meters",
   "coverage_report": {
     "bin_count": 24,
-    "candidate_count": 54,
-    "candidate_shortfall_to_preferred_target": 6,
-    "duplicate_candidate_count": 5,
+    "candidate_count": 57,
+    "candidate_shortfall_to_preferred_target": 3,
+    "duplicate_candidate_count": 0,
     "empty_bin_count": 4,
     "preferred_max_items": 80,
     "preferred_target_items": 60,
-    "raw_candidate_count": 59,
+    "raw_candidate_count": 57,
     "required_min_items": 24,
-    "selected_count": 54,
+    "selected_count": 57,
     "selected_primary_count": 20,
-    "selected_secondary_count": 34,
+    "selected_secondary_count": 37,
     "selected_shortfall_to_required_min": 0,
     "source_class_distribution": {
-      "secondary_reference": 54
+      "secondary_reference": 57
     },
-    "target_selected_count": 54
+    "target_selected_count": 57
   },
   "description_format": "markdown",
   "dimension": "volume",
@@ -28,44 +28,49 @@
   "items": [
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Geometric volume implied by the proton charge radius.",
+      "content_status": "curated",
+      "description": "A proton\u2019s electric charge is spread over a region some 60,000 times smaller in radius than a hydrogen atom\u2019s electron cloud on the Bohr scale. The [charge radius](https://physics.nist.gov/cgi-bin/cuu/Value?rp%7Csearch_for=charge) describes that spread with a single number. A sphere drawn to that radius gives a volume for comparison, and the difference in radius becomes roughly a 250-trillion-fold difference in volume.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Geometric volume implied by the proton charge radius.",
+      "description_medium": "A proton\u2019s electric charge is spread over a region some 60,000 times smaller in radius than a hydrogen atom\u2019s electron cloud on the Bohr scale. The [charge radius](https://physics.nist.gov/cgi-bin/cuu/Value?rp%7Csearch_for=charge) describes that spread with a single number. A sphere drawn to that radius gives a volume for comparison, and the difference in radius becomes roughly a 250-trillion-fold difference in volume.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Proton volume",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
-          "derivation_note": "(4/3)*pi*r^3",
+          "derivation_note": "(4/3)*pi*(radius_fm*1e-15)^3",
           "method": "derived",
           "original_value_text": "2.5e-45",
-          "source_url": "https://en.wikipedia.org/wiki/Proton"
+          "source_locator": "2022 CODATA, abbreviated table, proton rms charge radius",
+          "source_url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf",
+          "source_value_text": "Proton root-mean-square charge radius 0.84075 \u00b1 0.00064 fm"
         }
       },
       "hook": null,
       "id": "obs:volume:entity-proton",
       "name": "Proton volume",
       "qualifiers": {
-        "derivation": "(4/3)*pi*r^3",
-        "measurement": "volume"
+        "boundary": "Geometric comparison using the spread of electric charge as a radius. No physical surface is implied.",
+        "derivation": "(4/3)*pi*(radius_fm*1e-15)^3",
+        "measurement": "charge-radius sphere volume",
+        "radius_fm": "0.84075",
+        "radius_standard_uncertainty_fm": "0.00064"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Proton",
+      "source": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-proton",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-physics-nist-gov-cuu-pdf-jpcrd2022codata-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "physics.nist.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Proton",
-          "url": "https://en.wikipedia.org/wiki/Proton"
+          "title": "JPCRD2022CODATA.pdf",
+          "url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -79,51 +84,55 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Geometric volume implied by the proton charge radius.",
+      "summary_short": "Volume of a sphere drawn to the proton root-mean-square charge radius, rounded to two significant figures.",
       "value": 2.5e-45,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Geometric volume implied by the Bohr radius.",
+      "content_status": "curated",
+      "description": "This sphere reaches out to the Bohr radius, the most probable distance of the electron from the nucleus in the simplest model of ground-state hydrogen. The [electron cloud](https://openstax.org/books/university-physics-volume-3/pages/8-1-the-hydrogen-atom) extends beyond the sphere and fades gradually. The sphere gives the atom a volume to compare with other objects on the scale, even though an atom has no sharp edge.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Geometric volume implied by the Bohr radius.",
+      "description_medium": "This sphere reaches out to the Bohr radius, the most probable distance of the electron from the nucleus in the simplest model of ground-state hydrogen. The [electron cloud](https://openstax.org/books/university-physics-volume-3/pages/8-1-the-hydrogen-atom) extends beyond the sphere and fades gradually. The sphere gives the atom a volume to compare with other objects on the scale, even though an atom has no sharp edge.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Hydrogen atom volume",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
-          "derivation_note": "(4/3)*pi*r^3",
+          "derivation_note": "(4/3)*pi*radius_m^3",
           "method": "derived",
           "original_value_text": "6.2e-31",
-          "source_url": "https://en.wikipedia.org/wiki/Hydrogen_atom"
+          "source_locator": "2022 CODATA, abbreviated table, Atomic and Nuclear, Bohr radius",
+          "source_url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf",
+          "source_value_text": "Bohr radius 5.29177210544 \u00d7 10^-11 m"
         }
       },
       "hook": null,
       "id": "obs:volume:entity-hydrogen-atom",
       "name": "Hydrogen atom volume",
       "qualifiers": {
-        "derivation": "(4/3)*pi*r^3",
-        "measurement": "volume"
+        "boundary": "Characteristic sphere for the nonrelativistic ground-state model with a fixed nucleus. The orbital has no sharp outer surface.",
+        "derivation": "(4/3)*pi*radius_m^3",
+        "measurement": "Bohr-radius sphere volume",
+        "radius_m": "5.29177210544e-11"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Hydrogen_atom",
+      "source": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-hydrogen-atom",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-physics-nist-gov-cuu-pdf-jpcrd2022codata-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "physics.nist.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Hydrogen atom",
-          "url": "https://en.wikipedia.org/wiki/Hydrogen_atom"
+          "title": "JPCRD2022CODATA.pdf",
+          "url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -137,18 +146,18 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Geometric volume implied by the Bohr radius.",
+      "summary_short": "Volume of a sphere drawn to the Bohr radius, rounded to two significant figures.",
       "value": 6.2e-31,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Bulk liquid-water volume per molecule at 20 \u00b0C, including intermolecular space.",
+      "content_status": "curated",
+      "description": "Take a glass of liquid water and divide the space it fills among its molecules. Each molecule gets a share that includes the tiny gaps between neighbors. This share depends on how closely the molecules pack. In ordinary ice, [hydrogen bonds](https://openstax.org/books/biology-ap-courses/pages/2-2-water) hold water molecules in a more open arrangement, giving each one more space and helping ice float.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Bulk liquid-water volume per molecule at 20 \u00b0C, including intermolecular space.",
+      "description_medium": "Take a glass of liquid water and divide the space it fills among its molecules. Each molecule gets a share that includes the tiny gaps between neighbors. This share depends on how closely the molecules pack. In ordinary ice, [hydrogen bonds](https://openstax.org/books/biology-ap-courses/pages/2-2-water) hold water molecules in a more open arrangement, giving each one more space and helping ice float.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Water molecule volume",
@@ -213,11 +222,11 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Volume of a sphere with the 91 nm mean envelope diameter used for Virus in Length, excluding spikes.",
+      "content_status": "curated",
+      "description": "A SARS-CoV-2 particle has a roughly round body wrapped in a thin, fatty membrane. The volume follows the outside of this [viral envelope](https://openstax.org/books/biology-2e/pages/21-1-viral-evolution-morphology-and-classification), with the projecting spikes left outside the boundary. The influenza example on this scale counts its outer spike layer, so the two volumes illustrate how the choice of boundary changes what goes into a size comparison.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Volume of a sphere with the 91 nm mean envelope diameter used for Virus in Length, excluding spikes.",
+      "description_medium": "A SARS-CoV-2 particle has a roughly round body wrapped in a thin, fatty membrane. The volume follows the outside of this [viral envelope](https://openstax.org/books/biology-2e/pages/21-1-viral-evolution-morphology-and-classification), with the projecting spikes left outside the boundary. The influenza example on this scale counts its outer spike layer, so the two volumes illustrate how the choice of boundary changes what goes into a size comparison.",
       "display_status": "display",
       "facts": {
         "canonical_name": "SARS-CoV-2 virion volume",
@@ -226,7 +235,9 @@
           "derivation_note": "pi*(diameter_nm*1e-9)^3/6",
           "method": "derived",
           "original_value_text": "3.945688529263856e-22",
-          "source_url": "https://pubmed.ncbi.nlm.nih.gov/32805734/"
+          "source_locator": "Ke et al. (2020), Results and Extended Data Figure 1a, diameter to the outside of the lipid bilayer",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7116492/",
+          "source_value_text": "Mean envelope diameter 91 nm, standard deviation 11 nm, 179 particles"
         }
       },
       "hook": null,
@@ -241,19 +252,19 @@
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://pubmed.ncbi.nlm.nih.gov/32805734/",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7116492/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-pubmed-ncbi-nlm-nih-gov-32805734",
+          "id": "src:https-pmc-ncbi-nlm-nih-gov-articles-pmc7116492",
           "license_text": null,
           "note": null,
-          "publisher": "pubmed.ncbi.nlm.nih.gov",
+          "publisher": "pmc.ncbi.nlm.nih.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "32805734",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32805734/"
+          "title": "PMC7116492",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7116492/"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -274,11 +285,11 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Spherical outer-envelope volume at the 120 nm mean outer diameter of X-31 influenza A virions.",
+      "content_status": "curated",
+      "description": "This influenza A particle represents the rounder members of one sample. The volume follows a smooth sphere drawn to the tips of the surface projections, so it includes the space between them. Some particles in the sample were oval or kidney-shaped. A single diameter gives a clear comparison for the round particles, while elongated forms take more than one dimension to describe.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Spherical outer-envelope volume at the 120 nm mean outer diameter of X-31 influenza A virions.",
+      "description_medium": "This influenza A particle represents the rounder members of one sample. The volume follows a smooth sphere drawn to the tips of the surface projections, so it includes the space between them. Some particles in the sample were oval or kidney-shaped. A single diameter gives a clear comparison for the round particles, while elongated forms take more than one dimension to describe.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Influenza virion volume",
@@ -340,11 +351,11 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Spherocylinder volume for strain BW25113 of Escherichia coli growing aerobically in M9 glucose at 37 \u00b0C.",
+      "content_status": "curated",
+      "description": "An E. coli cell looks like a short rod with rounded ends. In a study of one laboratory strain, the cell volume depended on how fast the bacteria were growing. This example uses the average width and length of cells in one group. Lined up end to end, a few of these rods could span the width of a red blood cell, yet it would take about 23 of them to match the red cell\u2019s volume.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Spherocylinder volume for strain BW25113 of Escherichia coli growing aerobically in M9 glucose at 37 \u00b0C.",
+      "description_medium": "An E. coli cell looks like a short rod with rounded ends. In a study of one laboratory strain, the cell volume depended on how fast the bacteria were growing. This example uses the average width and length of cells in one group. Lined up end to end, a few of these rods could span the width of a red blood cell, yet it would take about 23 of them to match the red cell\u2019s volume.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Escherichia coli cell volume",
@@ -412,42 +423,45 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Typical volume of a human red blood cell.",
+      "content_status": "curated",
+      "description": "A red blood cell is a disk with a shallow hollow on each face. Those hollows give it more membrane area for its volume than a sphere would have, leaving spare membrane for the cell to [bend and squeeze through narrow capillaries](https://pmc.ncbi.nlm.nih.gov/articles/PMC7757199/). At about 90 femtoliters, a red cell holds roughly one-fortieth the volume of the cultured HeLa cell on this scale.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Typical volume of a human red blood cell.",
+      "description_medium": "A red blood cell is a disk with a shallow hollow on each face. Those hollows give it more membrane area for its volume than a sphere would have, leaving spare membrane for the cell to [bend and squeeze through narrow capillaries](https://pmc.ncbi.nlm.nih.gov/articles/PMC7757199/). At about 90 femtoliters, a red cell holds roughly one-fortieth the volume of the cultured HeLa cell on this scale.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Red blood cell volume",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
-          "method": "direct",
+          "conversion_note": "90.24 fL rounded to 90 fL, with 1 fL = 10^-18 m^3.",
+          "method": "converted",
           "original_value_text": "9e-17",
-          "source_url": "https://en.wikipedia.org/wiki/Red_blood_cell"
+          "source_locator": "Tomaiuolo et al. (2012), Table 1, Coulter Counter blood test, five donors",
+          "source_url": "https://onlinelibrary.wiley.com/doi/10.1002/cyto.a.22215",
+          "source_value_text": "90.24 femtoliters, average across five donor mean cell volumes"
         }
       },
       "hook": null,
       "id": "obs:volume:entity-red-blood-cell-volume",
       "name": "Red blood cell volume",
       "qualifiers": {
-        "measurement": "cell volume"
+        "measurement": "representative mean cell volume"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Red_blood_cell",
+      "source": "https://onlinelibrary.wiley.com/doi/10.1002/cyto.a.22215",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-red-blood-cell",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-onlinelibrary-wiley-com-doi-10-1002-cyto-a-22215",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "onlinelibrary.wiley.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Red blood cell",
-          "url": "https://en.wikipedia.org/wiki/Red_blood_cell"
+          "title": "cyto.a.22215",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/cyto.a.22215"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -461,18 +475,18 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Typical volume of a human red blood cell.",
+      "summary_short": "Representative human red blood cell volume of 90 femtoliters.",
       "value": 9e-17,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Mean volume of cultured human HeLa cells grown with pooled human serum.",
+      "content_status": "curated",
+      "description": "This example is a cultured [HeLa cell](https://beta.nih.gov/hela-cells), descended from human cervical cancer cells. The researchers measured living cells after they rounded up, giving them a simple shape whose volume could be estimated from its diameter. A cell of the reported average volume would hold about as much as 40 red blood cells. Other human cell types fill very different amounts of space.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Mean volume of cultured human HeLa cells grown with pooled human serum.",
+      "description_medium": "This example is a cultured [HeLa cell](https://beta.nih.gov/hela-cells), descended from human cervical cancer cells. The researchers measured living cells after they rounded up, giving them a simple shape whose volume could be estimated from its diameter. A cell of the reported average volume would hold about as much as 40 red blood cells. Other human cell types fill very different amounts of space.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Human cell volume",
@@ -483,7 +497,7 @@
           "method": "derived",
           "original_value_text": "3.7e-15",
           "source_locator": "Puck, Marcus and Cieciura (1956), Table I, column A, printed page 280 (PDF page 8); measurement method on page 279",
-          "source_url": "https://bionumbers.hms.harvard.edu/files/273.full.pdf",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2136583/",
           "source_value_text": "Cell volume (3.7 \u00b1 1.5) \u00d7 10^3 \u00b5m^3, mean \u00b1 standard deviation"
         }
       },
@@ -507,19 +521,19 @@
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://bionumbers.hms.harvard.edu/files/273.full.pdf",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2136583/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-bionumbers-hms-harvard-edu-files-273-full-pdf",
+          "id": "src:https-pmc-ncbi-nlm-nih-gov-articles-pmc2136583",
           "license_text": null,
           "note": null,
-          "publisher": "bionumbers.hms.harvard.edu",
+          "publisher": "pmc.ncbi.nlm.nih.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "273.full.pdf",
-          "url": "https://bionumbers.hms.harvard.edu/files/273.full.pdf"
+          "title": "PMC2136583",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2136583/"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -540,11 +554,11 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Volume of a representative 0.5 mm canning-salt grain approximated as a sphere.",
+      "content_status": "curated",
+      "description": "Canning salt is made of small white grains that look like softened cubes under a microscope. The volume here uses a sphere about as wide as one grain to give a rough estimate for a single crystal. Scoop up a spoonful and you are also measuring the spaces between grains. Rounded cubes pack together more closely than many thin, irregular salt flakes.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Volume of a representative 0.5 mm canning-salt grain approximated as a sphere.",
+      "description_medium": "Canning salt is made of small white grains that look like softened cubes under a microscope. The volume here uses a sphere about as wide as one grain to give a rough estimate for a single crystal. Scoop up a spoonful and you are also measuring the spaces between grains. Rounded cubes pack together more closely than many thin, irregular salt flakes.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Grain of salt volume",
@@ -553,7 +567,10 @@
           "derivation_note": "(4/3)*pi*(diameter_mm*1e-3/2)^3",
           "method": "derived",
           "original_value_text": "6.544984694978736e-11",
-          "source_url": "https://ucanr.edu/program/uc-master-food-preserver-program/article/salt-only-rock-we-eat-may-2025"
+          "source_basis": "The reported characteristic width sets the diameter of an idealized sphere.",
+          "source_locator": "University of California Agriculture and Natural Resources, Figure 1 and Table 1",
+          "source_url": "https://ucanr.edu/program/uc-master-food-preserver-program/article/salt-only-rock-we-eat-may-2025",
+          "source_value_text": "Morton Canning & Pickling Salt grains, typically about 0.5 mm across"
         }
       },
       "hook": null,
@@ -601,44 +618,48 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Volume of a representative 1 mm sand grain treated as a sphere.",
+      "content_status": "curated",
+      "description": "A sand grain\u2019s volume depends on its shape as well as its width. On the [Wentworth scale](https://pubs.usgs.gov/publication/sim3530/full), doubling a grain\u2019s diameter can move it from coarse sand to very coarse sand. A grain twice as wide but with the same shape takes up eight times as much space. A pinch of sand also holds air between its grains, so the scoop\u2019s volume is larger than the volume of the grains alone.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Volume of a representative 1 mm sand grain treated as a sphere.",
+      "description_medium": "A sand grain\u2019s volume depends on its shape as well as its width. On the [Wentworth scale](https://pubs.usgs.gov/publication/sim3530/full), doubling a grain\u2019s diameter can move it from coarse sand to very coarse sand. A grain twice as wide but with the same shape takes up eight times as much space. A pinch of sand also holds air between its grains, so the scoop\u2019s volume is larger than the volume of the grains alone.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Grain of sand volume",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
-          "derivation_note": "(4/3)*pi*r^3",
+          "derivation_note": "pi*(diameter_mm*1e-3)^3/6, rounded to one significant figure",
           "method": "derived",
           "original_value_text": "5e-10",
-          "source_url": "https://en.wikipedia.org/wiki/Sand"
+          "source_locator": "USGS Scientific Investigations Report 2007-5254, Appendix A, Table A1",
+          "source_url": "https://pubs.usgs.gov/sir/2007/5254/sir2007-5254.pdf",
+          "source_value_text": "1 mm, lower diameter boundary of very coarse sand"
         }
       },
       "hook": null,
       "id": "obs:volume:scenario-grain-of-sand-volume",
       "name": "Grain of sand volume",
       "qualifiers": {
-        "derivation": "(4/3)*pi*r^3",
-        "measurement": "volume"
+        "boundary": "One idealized grain at the very-coarse-sand threshold. Intergranular space is excluded.",
+        "derivation": "pi*(diameter_mm*1e-3)^3/6, rounded to one significant figure",
+        "diameter_mm": "1",
+        "measurement": "single-grain spherical proxy"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Sand",
+      "source": "https://pubs.usgs.gov/sir/2007/5254/sir2007-5254.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-sand",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-pubs-usgs-gov-sir-2007-5254-sir2007-5254-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "pubs.usgs.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Sand",
-          "url": "https://en.wikipedia.org/wiki/Sand"
+          "title": "sir2007-5254.pdf",
+          "url": "https://pubs.usgs.gov/sir/2007/5254/sir2007-5254.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -652,51 +673,56 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Volume of a representative 1 mm sand grain treated as a sphere.",
+      "summary_short": "Rounded volume of a 1 mm diameter sphere representing a very coarse sand grain.",
       "value": 5e-10,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Volume of a 5 mm raindrop treated as a sphere.",
+      "content_status": "curated",
+      "description": "A raindrop with the volume of a five-millimeter bead changes shape as it falls. Air pressure flattens its underside, and some of the largest drops stretch into a thin pouch before they break apart. The [equivalent diameter](https://doi.org/10.1002/qj.49709640807), the width of a sphere containing the same amount of water, lets scientists compare the amount of water in drops of different shapes.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Volume of a 5 mm raindrop treated as a sphere.",
+      "description_medium": "A raindrop with the volume of a five-millimeter bead changes shape as it falls. Air pressure flattens its underside, and some of the largest drops stretch into a thin pouch before they break apart. The [equivalent diameter](https://doi.org/10.1002/qj.49709640807), the width of a sphere containing the same amount of water, lets scientists compare the amount of water in drops of different shapes.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Raindrop volume",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
-          "derivation_note": "(4/3)*pi*r^3",
+          "derivation_note": "pi*(diameter_mm*1e-3)^3/6, rounded to two significant figures",
           "method": "derived",
           "original_value_text": "6.5e-08",
-          "source_url": "https://en.wikipedia.org/wiki/Raindrop"
+          "source_basis": "A 5 mm equivalent diameter is an illustrative large raindrop, not a measured mean.",
+          "source_locator": "NASA GPM, Farewell, Cloud Country",
+          "source_url": "https://gpm.nasa.gov/science/anatomy-of-a-raindrop",
+          "source_value_text": "Large drops distort at diameters above about 4.5 mm"
         }
       },
       "hook": null,
       "id": "obs:volume:scenario-raindrop",
       "name": "Raindrop volume",
       "qualifiers": {
-        "derivation": "(4/3)*pi*r^3",
-        "measurement": "volume"
+        "derivation": "pi*(diameter_mm*1e-3)^3/6, rounded to two significant figures",
+        "diameter_convention": "Diameter of a sphere with the same water volume.",
+        "diameter_mm": "5",
+        "measurement": "liquid volume at a stated equivalent spherical diameter"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Raindrop",
+      "source": "https://gpm.nasa.gov/science/anatomy-of-a-raindrop",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-raindrop",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-gpm-nasa-gov-science-anatomy-of-a-raindrop",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "NASA",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Raindrop",
-          "url": "https://en.wikipedia.org/wiki/Raindrop"
+          "title": "anatomy-of-a-raindrop",
+          "url": "https://gpm.nasa.gov/science/anatomy-of-a-raindrop"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -710,49 +736,54 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Volume of a 5 mm raindrop treated as a sphere.",
+      "summary_short": "Rounded water volume of a large raindrop with a 5 mm equivalent spherical diameter.",
       "value": 6.5e-08,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Representative volume of a sugar cube.",
+      "content_status": "curated",
+      "description": "A sugar cube one centimeter across occupies about one milliliter, or one-fifth of a measuring teaspoon. Under a close look it is a cluster of much smaller sugar crystals. The volume includes the tiny spaces between them. Water can enter those spaces and reach crystals inside the cube, where it dissolves the sugar as well as at the surface.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Representative volume of a sugar cube.",
+      "description_medium": "A sugar cube one centimeter across occupies about one milliliter, or one-fifth of a measuring teaspoon. Under a close look it is a cluster of much smaller sugar crystals. The volume includes the tiny spaces between them. Water can enter those spaces and reach crystals inside the cube, where it dissolves the sugar as well as at the surface.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Sugar cube volume",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
+          "conversion_note": "1 cm^3 = 10^-6 m^3.",
           "method": "derived",
           "original_value_text": "1e-06",
-          "source_url": "https://en.wikipedia.org/wiki/Sugar_cube"
+          "source_basis": "Uses the low end of the disclosed small-piece range as a representative 1 cm^3 cube.",
+          "source_locator": "EP0218570A1, white molded pieces described in the specification",
+          "source_url": "https://patents.google.com/patent/EP0218570A1/en",
+          "source_value_text": "Volume approximately 1 to 1.5 cm^3 per piece"
         }
       },
       "hook": null,
       "id": "obs:volume:scenario-sugar-cube-volume",
       "name": "Sugar cube volume",
       "qualifiers": {
-        "measurement": "solid volume"
+        "measurement": "bulk exterior volume",
+        "nominal_cube_edge_mm": "10"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Sugar_cube",
+      "source": "https://patents.google.com/patent/EP0218570A1/en",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-sugar-cube",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-patents-google-com-patent-ep0218570a1-en",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "patents.google.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Sugar cube",
-          "url": "https://en.wikipedia.org/wiki/Sugar_cube"
+          "title": "en",
+          "url": "https://patents.google.com/patent/EP0218570A1/en"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -766,49 +797,53 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Representative volume of a sugar cube.",
+      "summary_short": "Bulk volume of a small sugar cube, including gaps between its crystals.",
       "value": 1e-06,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Volume of one teaspoon.",
+      "content_status": "curated",
+      "description": "A metric measuring teaspoon holds five milliliters. That much water would fill a narrow box one centimeter square and five centimeters deep. A shallow spoon bowl makes it easy to scoop dry ingredients and level them across the rim. Three level teaspoonfuls add up to one 15-milliliter tablespoon, whether you are measuring water, salt, or ground spices.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Volume of one teaspoon.",
+      "description_medium": "A metric measuring teaspoon holds five milliliters. That much water would fill a narrow box one centimeter square and five centimeters deep. A shallow spoon bowl makes it easy to scoop dry ingredients and level them across the rim. Three level teaspoonfuls add up to one 15-milliliter tablespoon, whether you are measuring water, salt, or ground spices.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Teaspoon",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
-          "method": "direct",
+          "conversion_note": "5 mL \u00d7 10^-6 m^3/mL.",
+          "method": "converted",
           "original_value_text": "5e-06",
-          "source_url": "https://en.wikipedia.org/wiki/Teaspoon"
+          "source_locator": "NIST Metric Kitchen, spoon equivalents",
+          "source_url": "https://www.nist.gov/pml/owm/metric-si/metric-kitchen/metric-kitchen-cooking-measurement-equivalencies",
+          "source_value_text": "1 measuring teaspoon, 5 mL"
         }
       },
       "hook": null,
       "id": "obs:volume:scenario-teaspoon",
       "name": "Teaspoon",
       "qualifiers": {
-        "measurement": "volume"
+        "boundary": "A level measuring spoon. The 5 mL convention also matches U.S. nutrition labeling.",
+        "measurement": "metric measuring-spoon capacity"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Teaspoon",
+      "source": "https://www.nist.gov/pml/owm/metric-si/metric-kitchen/metric-kitchen-cooking-measurement-equivalencies",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-teaspoon",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-nist-gov-pml-owm-metric-si-metric-kitchen-metric-kitchen-cooking-measurement-equivalencies",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.nist.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Teaspoon",
-          "url": "https://en.wikipedia.org/wiki/Teaspoon"
+          "title": "metric-kitchen-cooking-measurement-equivalencies",
+          "url": "https://www.nist.gov/pml/owm/metric-si/metric-kitchen/metric-kitchen-cooking-measurement-equivalencies"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -822,49 +857,114 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Volume of one teaspoon.",
+      "summary_short": "Capacity of a 5 mL metric measuring teaspoon.",
       "value": 5e-06,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Representative pour volume of a wine glass.",
+      "content_status": "curated",
+      "description": "A golf ball at the minimum size allowed by the rules fits inside a smooth sphere with a volume of about 41 milliliters. That is a little more than eight metric teaspoons. The dimples take a little space out of the surface and affect how air moves around the ball. The smooth sphere gives a way of comparing the ball\u2019s overall size with other objects.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Representative pour volume of a wine glass.",
+      "description_medium": "A golf ball at the minimum size allowed by the rules fits inside a smooth sphere with a volume of about 41 milliliters. That is a little more than eight metric teaspoons. The dimples take a little space out of the surface and affect how air moves around the ball. The smooth sphere gives a way of comparing the ball\u2019s overall size with other objects.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Golf ball volume",
+        "ingest_source": "dataset/raw/curated/volume.json",
+        "source_trace": {
+          "derivation_note": "pi*(diameter_in*0.0254)^3/6",
+          "method": "derived",
+          "original_value_text": "4.068e-05",
+          "source_locator": "The R&A and USGA Equipment Rules, Part 4, 3. Size",
+          "source_url": "https://www.usga.org/content/dam/usga/pdf/Equipment/Equipment%20Rules%20Final.pdf",
+          "source_value_text": "Minimum allowed diameter 1.680 inches (42.67 mm)"
+        }
+      },
+      "hook": null,
+      "id": "obs:volume:scenario-golf-ball-envelope",
+      "name": "Golf ball volume",
+      "qualifiers": {
+        "boundary": "Smooth envelope before subtracting dimples.",
+        "derivation": "pi*(diameter_in*0.0254)^3/6",
+        "diameter_in": "1.68",
+        "measurement": "spherical envelope at the minimum permitted diameter"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.usga.org/content/dam/usga/pdf/Equipment/Equipment%20Rules%20Final.pdf",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-usga-org-content-dam-usga-pdf-equipment-equipment-20rules-20final-pdf",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.usga.org",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "Equipment Rules Final.pdf",
+          "url": "https://www.usga.org/content/dam/usga/pdf/Equipment/Equipment%20Rules%20Final.pdf"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-volume-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/volume.json",
+          "url": "repo://dataset/raw/curated/volume.json"
+        }
+      ],
+      "summary_short": "Smooth spherical envelope of a golf ball at the minimum rule diameter.",
+      "value": 4.068e-05,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "A 175-milliliter serving is one of the serving sizes specified for still wine sold by the glass in Great Britain. A glass with room above the pour lets the wine swirl, spreading it up the sides and releasing aromas. Four servings at this measure use 700 milliliters, leaving a little wine in a 750-milliliter bottle.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "A 175-milliliter serving is one of the serving sizes specified for still wine sold by the glass in Great Britain. A glass with room above the pour lets the wine swirl, spreading it up the sides and releasing aromas. Four servings at this measure use 700 milliliters, leaving a little wine in a 750-milliliter bottle.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Wine glass volume",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
-          "method": "derived",
+          "conversion_note": "175 mL \u00d7 10^-6 m^3/mL.",
+          "method": "converted",
           "original_value_text": "0.000175",
-          "source_url": "https://en.wikipedia.org/wiki/Wine_glass"
+          "source_locator": "UK Government, Specified quantities, Alcohol by the glass, Still wine",
+          "source_url": "https://www.gov.uk/weights-measures-and-packaging-the-law/specified-quantities",
+          "source_value_text": "175 mL permitted by-the-glass measure for still wine"
         }
       },
       "hook": null,
       "id": "obs:volume:scenario-wine-glass-volume",
       "name": "Wine glass volume",
       "qualifiers": {
-        "measurement": "serving volume"
+        "measurement": "nominal serving volume"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Wine_glass",
+      "source": "https://www.gov.uk/weights-measures-and-packaging-the-law/specified-quantities",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-wine-glass",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-gov-uk-weights-measures-and-packaging-the-law-specified-quantities",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.gov.uk",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Wine glass",
-          "url": "https://en.wikipedia.org/wiki/Wine_glass"
+          "title": "specified-quantities",
+          "url": "https://www.gov.uk/weights-measures-and-packaging-the-law/specified-quantities"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -878,49 +978,52 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Representative pour volume of a wine glass.",
+      "summary_short": "A 175 mL by-the-glass serving of still wine in Great Britain.",
       "value": 0.000175,
-      "value_type": "derived",
+      "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Representative capacity of a coffee mug.",
+      "content_status": "curated",
+      "description": "A 300-milliliter mug is a little smaller in capacity than a standard 355-milliliter soda can. Its broad opening makes the liquid easy to sip or stir, and leaving room at the top helps keep coffee in the mug as you carry it. Two mugs filled to their rated capacity would hold 600 milliliters, enough for a small pot of coffee.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Representative capacity of a coffee mug.",
+      "description_medium": "A 300-milliliter mug is a little smaller in capacity than a standard 355-milliliter soda can. Its broad opening makes the liquid easy to sip or stir, and leaving room at the top helps keep coffee in the mug as you carry it. Two mugs filled to their rated capacity would hold 600 milliliters, enough for a small pot of coffee.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Coffee mug",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
-          "method": "derived",
+          "conversion_note": "30 cL = 300 mL = 0.0003 m^3.",
+          "method": "converted",
           "original_value_text": "0.0003",
-          "source_url": "https://en.wikipedia.org/wiki/Mug"
+          "source_locator": "IKEA V\u00c4RDERA article 102.773.66, Measurements",
+          "source_url": "https://www.ikea.com/se/en/p/vaerdera-mug-white-10277366/",
+          "source_value_text": "30 cL"
         }
       },
       "hook": null,
       "id": "obs:volume:scenario-coffee-mug",
       "name": "Coffee mug",
       "qualifiers": {
-        "measurement": "capacity"
+        "measurement": "rated liquid capacity"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Mug",
+      "source": "https://www.ikea.com/se/en/p/vaerdera-mug-white-10277366/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-mug",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-ikea-com-se-en-p-vaerdera-mug-white-10277366",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.ikea.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Mug",
-          "url": "https://en.wikipedia.org/wiki/Mug"
+          "title": "vaerdera-mug-white-10277366",
+          "url": "https://www.ikea.com/se/en/p/vaerdera-mug-white-10277366/"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -934,49 +1037,52 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Representative capacity of a coffee mug.",
+      "summary_short": "Rated 300 mL capacity of an IKEA V\u00c4RDERA coffee mug.",
       "value": 0.0003,
-      "value_type": "derived",
+      "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Representative internal volume of a standard soda can.",
+      "content_status": "curated",
+      "description": "A standard 355-milliliter soda can carries a little more liquid than the 300-milliliter mug on this scale. It trades that mug\u2019s wide opening for a narrow body and a sealed top. The amount printed on the package is the [net quantity](https://www.law.cornell.edu/cfr/text/21/101.105) of drink inside, so the metal and the small pocket of gas above the soda are outside the count.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Representative internal volume of a standard soda can.",
+      "description_medium": "A standard 355-milliliter soda can carries a little more liquid than the 300-milliliter mug on this scale. It trades that mug\u2019s wide opening for a narrow body and a sealed top. The amount printed on the package is the [net quantity](https://www.law.cornell.edu/cfr/text/21/101.105) of drink inside, so the metal and the small pocket of gas above the soda are outside the count.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Soda can volume",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
-          "method": "direct",
+          "conversion_note": "355 mL \u00d7 10^-6 m^3/mL.",
+          "method": "converted",
           "original_value_text": "0.000355",
-          "source_url": "https://en.wikipedia.org/wiki/Drink_can"
+          "source_locator": "Crown Beverage Packaging, 12 oz / 355 mL Standard, Specification",
+          "source_url": "https://www.crowncork.com/beverage-packaging/products/beverage-cans/12oz-355ml-standard",
+          "source_value_text": "355 mL nominal beverage volume"
         }
       },
       "hook": null,
       "id": "obs:volume:scenario-soda-can-volume",
       "name": "Soda can volume",
       "qualifiers": {
-        "measurement": "capacity"
+        "measurement": "nominal beverage fill"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Drink_can",
+      "source": "https://www.crowncork.com/beverage-packaging/products/beverage-cans/12oz-355ml-standard",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-drink-can",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-crowncork-com-beverage-packaging-products-beverage-cans-12oz-355ml-standard",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.crowncork.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Drink can",
-          "url": "https://en.wikipedia.org/wiki/Drink_can"
+          "title": "12oz-355ml-standard",
+          "url": "https://www.crowncork.com/beverage-packaging/products/beverage-cans/12oz-355ml-standard"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -990,49 +1096,52 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Representative internal volume of a standard soda can.",
+      "summary_short": "Nominal liquid fill of a 355 mL standard soda can.",
       "value": 0.000355,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Capacity of a typical wine bottle.",
+      "content_status": "curated",
+      "description": "A 750-milliliter bottle holds the contents of a little more than two standard soda cans. The narrow neck makes it easier to control a pour, and the space left between the wine and the closure is called headspace. This volume is the amount of wine sold in the bottle. It is one of several [specified bottle sizes](https://www.gov.uk/weights-measures-and-packaging-the-law/specified-quantities) for still wine.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Capacity of a typical wine bottle.",
+      "description_medium": "A 750-milliliter bottle holds the contents of a little more than two standard soda cans. The narrow neck makes it easier to control a pour, and the space left between the wine and the closure is called headspace. This volume is the amount of wine sold in the bottle. It is one of several [specified bottle sizes](https://www.gov.uk/weights-measures-and-packaging-the-law/specified-quantities) for still wine.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Wine bottle",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
-          "method": "direct",
+          "conversion_note": "750 mL \u00d7 10^-6 m^3/mL.",
+          "method": "converted",
           "original_value_text": "0.00075",
-          "source_url": "https://en.wikipedia.org/wiki/Wine_bottle"
+          "source_locator": "Directive 2007/45/EC, annex, nominal quantities for prepacked still wine",
+          "source_url": "https://eur-lex.europa.eu/eli/dir/2007/45/oj/eng",
+          "source_value_text": "750 mL, one of the listed nominal quantities"
         }
       },
       "hook": null,
       "id": "obs:volume:scenario-wine-bottle",
       "name": "Wine bottle",
       "qualifiers": {
-        "measurement": "capacity"
+        "measurement": "nominal wine fill"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Wine_bottle",
+      "source": "https://eur-lex.europa.eu/eli/dir/2007/45/oj/eng",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-wine-bottle",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-eur-lex-europa-eu-eli-dir-2007-45-oj-eng",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "eur-lex.europa.eu",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Wine bottle",
-          "url": "https://en.wikipedia.org/wiki/Wine_bottle"
+          "title": "eng",
+          "url": "https://eur-lex.europa.eu/eli/dir/2007/45/oj/eng"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -1046,49 +1155,52 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Capacity of a typical wine bottle.",
+      "summary_short": "Nominal liquid fill of a 750 mL bottle of still wine.",
       "value": 0.00075,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Representative capacity of a household bucket.",
+      "content_status": "curated",
+      "description": "Ten liters of water fit inside a household bucket like this one. A [graduated scale](https://ch.rotho.com/en/products/skaleneimer-10-l-daily) on the wall of a bucket turns it into a measuring vessel. In a bucket that gets wider toward the top, the same liter of water raises the surface less near the top than near the bottom. It would take 15 bucketfuls to fill the 150-liter bath on this scale.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Representative capacity of a household bucket.",
+      "description_medium": "Ten liters of water fit inside a household bucket like this one. A [graduated scale](https://ch.rotho.com/en/products/skaleneimer-10-l-daily) on the wall of a bucket turns it into a measuring vessel. In a bucket that gets wider toward the top, the same liter of water raises the surface less near the top than near the bottom. It would take 15 bucketfuls to fill the 150-liter bath on this scale.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Bucket",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
-          "method": "derived",
+          "conversion_note": "10 L \u00d7 10^-3 m^3/L.",
+          "method": "converted",
           "original_value_text": "0.01",
-          "source_url": "https://en.wikipedia.org/wiki/Bucket"
+          "source_locator": "keeeper Mika 10 L bucket, capacity and internal markings",
+          "source_url": "https://www.keeeper.com/product/mika/",
+          "source_value_text": "10 L rated capacity; internal scale marked from 1 to 10 L"
         }
       },
       "hook": null,
       "id": "obs:volume:scenario-bucket",
       "name": "Bucket",
       "qualifiers": {
-        "measurement": "capacity"
+        "measurement": "rated liquid capacity"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Bucket",
+      "source": "https://www.keeeper.com/product/mika/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-bucket",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-keeeper-com-product-mika",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.keeeper.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Bucket",
-          "url": "https://en.wikipedia.org/wiki/Bucket"
+          "title": "mika",
+          "url": "https://www.keeeper.com/product/mika/"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -1102,49 +1214,53 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Representative capacity of a household bucket.",
+      "summary_short": "Rated capacity of the 10 L keeeper Mika household bucket.",
       "value": 0.01,
-      "value_type": "derived",
+      "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Representative displaced volume of an adult human body.",
+      "content_status": "curated",
+      "description": "An adult body can take up about 70 liters, roughly seven household buckets. Researchers can measure that space by seating a person inside a chamber and observing how much air they displace. This technique, called [air displacement plethysmography](https://journals.physiology.org/doi/full/10.1152/jappl.1998.84.4.1475), accounts for the air in the lungs when estimating body volume. The result varies with body size and composition.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Representative displaced volume of an adult human body.",
+      "description_medium": "An adult body can take up about 70 liters, roughly seven household buckets. Researchers can measure that space by seating a person inside a chamber and observing how much air they displace. This technique, called [air displacement plethysmography](https://journals.physiology.org/doi/full/10.1152/jappl.1998.84.4.1475), accounts for the air in the lungs when estimating body volume. The result varies with body size and composition.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Human body volume",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
-          "method": "derived",
+          "conversion_note": "70.2 L rounded to 70 L for the scale, with 1 L = 0.001 m^3.",
+          "method": "converted",
           "original_value_text": "0.07",
-          "source_url": "https://en.wikipedia.org/wiki/Human_body"
+          "source_locator": "Christine Becker, Kiel dissertation, Table 4 (p. 32), corrected body volume for women aged 60 or above",
+          "source_url": "https://macau.uni-kiel.de/servlets/MCRFileNodeServlet/dissertation_derivate_00000709/d709.pdf",
+          "source_value_text": "70.2 \u00b1 9.7 L, mean \u00b1 standard deviation, 21 participants"
         }
       },
       "hook": null,
       "id": "obs:volume:entity-human",
       "name": "Human body volume",
       "qualifiers": {
-        "measurement": "body volume"
+        "boundary": "Corrected body volume, represented independently of the displayed clothed scan.",
+        "measurement": "air-displacement body volume"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Human_body",
+      "source": "https://macau.uni-kiel.de/servlets/MCRFileNodeServlet/dissertation_derivate_00000709/d709.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-human-body",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-macau-uni-kiel-de-servlets-mcrfilenodeservlet-dissertation-derivate-00000709-d709-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "macau.uni-kiel.de",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Human body",
-          "url": "https://en.wikipedia.org/wiki/Human_body"
+          "title": "d709.pdf",
+          "url": "https://macau.uni-kiel.de/servlets/MCRFileNodeServlet/dissertation_derivate_00000709/d709.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -1158,49 +1274,52 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Representative displaced volume of an adult human body.",
+      "summary_short": "Representative rounded adult body volume anchored to a measured cohort mean.",
       "value": 0.07,
-      "value_type": "derived",
+      "value_type": "measured",
       "wikidata_qid": "Q5"
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Representative fill volume of a household bathtub.",
+      "content_status": "curated",
+      "description": "This freestanding bathtub holds 150 liters when filled to its overflow opening. The opening limits how high water can rise in an empty tub with the main drain closed. Once someone gets in, their submerged body pushes water upward, so a bath can reach the same level with less water. The rated capacity is about 15 household buckets.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Representative fill volume of a household bathtub.",
+      "description_medium": "This freestanding bathtub holds 150 liters when filled to its overflow opening. The opening limits how high water can rise in an empty tub with the main drain closed. Once someone gets in, their submerged body pushes water upward, so a bath can reach the same level with less water. The rated capacity is about 15 household buckets.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Bathtub",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
-          "method": "derived",
+          "conversion_note": "150 L \u00d7 10^-3 m^3/L.",
+          "method": "converted",
           "original_value_text": "0.15",
-          "source_url": "https://en.wikipedia.org/wiki/Bathtub"
+          "source_locator": "Kohler Evok K-21351T-ACH-0, Capacity to Overflow",
+          "source_url": "https://me.kohler.com/wp-content/uploads/2022/01/K-21351T-ACH-0_spec_sheet.pdf",
+          "source_value_text": "150 L to overflow"
         }
       },
       "hook": null,
       "id": "obs:volume:scenario-bathtub",
       "name": "Bathtub",
       "qualifiers": {
-        "measurement": "capacity"
+        "measurement": "water capacity to overflow"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Bathtub",
+      "source": "https://me.kohler.com/wp-content/uploads/2022/01/K-21351T-ACH-0_spec_sheet.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-bathtub",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-me-kohler-com-wp-content-uploads-2022-01-k-21351t-ach-0-spec-sheet-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "me.kohler.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Bathtub",
-          "url": "https://en.wikipedia.org/wiki/Bathtub"
+          "title": "K-21351T-ACH-0 spec sheet.pdf",
+          "url": "https://me.kohler.com/wp-content/uploads/2022/01/K-21351T-ACH-0_spec_sheet.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -1214,49 +1333,57 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Representative fill volume of a household bathtub.",
+      "summary_short": "Water capacity of an empty Kohler Evok bath filled to the overflow.",
       "value": 0.15,
-      "value_type": "derived",
+      "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Approximate outer envelope volume of a family car.",
+      "content_status": "curated",
+      "description": "A rectangular box just big enough for the published length, width and height of a Honda Civic sedan would hold about 12 cubic meters. Much of that is open space around the sloping body, under the car and above the hood. This exterior envelope is a useful comparison with the space the car takes up, while the cabin and trunk have their own smaller capacities.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Approximate outer envelope volume of a family car.",
+      "description_medium": "A rectangular box just big enough for the published length, width and height of a Honda Civic sedan would hold about 12 cubic meters. Much of that is open space around the sloping body, under the car and above the hood. This exterior envelope is a useful comparison with the space the car takes up, while the cabin and trunk have their own smaller capacities.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Family car envelope volume",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
+          "derivation_note": "length_in*width_in*height_in*(0.0254)^3, rounded to two significant figures",
           "method": "derived",
           "original_value_text": "12.0",
-          "source_url": "https://en.wikipedia.org/wiki/Car"
+          "source_locator": "2026 Honda Civic Sedan specifications, Exterior Measurements",
+          "source_url": "https://www.hondainfocenter.com/2026/Civic-Sedan/Feature-Guide/Civic-Sedan-Specifications/",
+          "source_value_text": "184.8 in long, 70.9 in wide, 55.7 in high"
         }
       },
       "hook": null,
       "id": "obs:volume:scenario-family-car-envelope",
       "name": "Family car envelope volume",
       "qualifiers": {
-        "measurement": "outer envelope volume"
+        "boundary": "Box from published overall dimensions. Includes space outside the curved body.",
+        "derivation": "length_in*width_in*height_in*(0.0254)^3, rounded to two significant figures",
+        "height_in": "55.7",
+        "length_in": "184.8",
+        "measurement": "rectangular exterior envelope",
+        "width_in": "70.9"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Car",
+      "source": "https://www.hondainfocenter.com/2026/Civic-Sedan/Feature-Guide/Civic-Sedan-Specifications/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-car",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-hondainfocenter-com-2026-civic-sedan-feature-guide-civic-sedan-specifications",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.hondainfocenter.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Car",
-          "url": "https://en.wikipedia.org/wiki/Car"
+          "title": "Civic-Sedan-Specifications",
+          "url": "https://www.hondainfocenter.com/2026/Civic-Sedan/Feature-Guide/Civic-Sedan-Specifications/"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -1270,49 +1397,57 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Approximate outer envelope volume of a family car.",
+      "summary_short": "Rounded rectangular exterior envelope of a 2026 Honda Civic sedan.",
       "value": 12.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Representative interior volume of a single room.",
+      "content_status": "curated",
+      "description": "A small bedroom with a 12-square-meter floor and a 2.5-meter ceiling encloses 30 cubic meters when empty. Raising the ceiling adds a layer of air across the whole floor, even though the room looks the same on a floor plan. That extra space matters when figuring out how much air must pass through a filter for one [air change](https://www.cdc.gov/infection-control/hcp/environmental-control/glossary.html).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Representative interior volume of a single room.",
+      "description_medium": "A small bedroom with a 12-square-meter floor and a 2.5-meter ceiling encloses 30 cubic meters when empty. Raising the ceiling adds a layer of air across the whole floor, even though the room looks the same on a floor plan. That extra space matters when figuring out how much air must pass through a filter for one [air change](https://www.cdc.gov/infection-control/hcp/environmental-control/glossary.html).",
       "display_status": "display",
       "facts": {
         "canonical_name": "Room volume",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
+          "derivation_note": "length_m*width_m*ceiling_height_m",
           "method": "derived",
           "original_value_text": "30.0",
-          "source_url": "https://en.wikipedia.org/wiki/Room"
+          "source_basis": "This is a geometric example with chosen interior dimensions. The EPA guide supports the air-volume context, not the room dimensions.",
+          "source_locator": "U.S. EPA Guide to Air Cleaners in the Home, portable air cleaner sizing and ceiling height",
+          "source_url": "https://www.epa.gov/sites/default/files/2018-07/documents/guide_to_air_cleaners_in_the_home_2nd_edition.pdf",
+          "source_value_text": "Sizing guidance assumes an 8 ft ceiling and notes the effect of higher ceilings."
         }
       },
       "hook": null,
       "id": "obs:volume:scenario-room-volume",
       "name": "Room volume",
       "qualifiers": {
-        "measurement": "interior volume"
+        "ceiling_height_m": "2.5",
+        "derivation": "length_m*width_m*ceiling_height_m",
+        "length_m": "4",
+        "measurement": "empty room envelope",
+        "width_m": "3"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Room",
+      "source": "https://www.epa.gov/sites/default/files/2018-07/documents/guide_to_air_cleaners_in_the_home_2nd_edition.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-room",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-epa-gov-sites-default-files-2018-07-documents-guide-to-air-cleaners-in-the-home-2nd-edition-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.epa.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Room",
-          "url": "https://en.wikipedia.org/wiki/Room"
+          "title": "guide to air cleaners in the home 2nd edition.pdf",
+          "url": "https://www.epa.gov/sites/default/files/2018-07/documents/guide_to_air_cleaners_in_the_home_2nd_edition.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -1326,49 +1461,51 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Representative interior volume of a single room.",
+      "summary_short": "Empty interior volume of a 4 m by 3 m room under a 2.5 m ceiling.",
       "value": 30.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Representative internal volume of a standard shipping container.",
+      "content_status": "curated",
+      "description": "A 20-foot dry shipping container has about as much interior space as a small bedroom. The number on its name describes the outside length, while cargo fits inside a steel shell with a floor and doors. The door opening is smaller than the interior, so a bulky object can have a volume well below 33 cubic meters and still be too large to load.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Representative internal volume of a standard shipping container.",
+      "description_medium": "A 20-foot dry shipping container has about as much interior space as a small bedroom. The number on its name describes the outside length, while cargo fits inside a steel shell with a floor and doors. The door opening is smaller than the interior, so a bulky object can have a volume well below 33 cubic meters and still be too large to load.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Shipping container volume",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
-          "method": "derived",
+          "method": "direct",
           "original_value_text": "33.0",
-          "source_url": "https://en.wikipedia.org/wiki/Intermodal_container"
+          "source_locator": "Maersk dry equipment specifications, 20-foot standard steel container",
+          "source_url": "https://www.maersk.com/~/media_sc9/maersk/local-information/files/africa/south-africa/important-information/container-type-and-sizes/dry-equipment-specifications-updated.pdf",
+          "source_value_text": "33 m^3 (1,165 ft^3) nominal interior volume"
         }
       },
       "hook": null,
       "id": "obs:volume:scenario-shipping-container-volume",
       "name": "Shipping container volume",
       "qualifiers": {
-        "measurement": "interior capacity"
+        "measurement": "nominal internal cargo capacity"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Intermodal_container",
+      "source": "https://www.maersk.com/~/media_sc9/maersk/local-information/files/africa/south-africa/important-information/container-type-and-sizes/dry-equipment-specifications-updated.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-intermodal-container",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-maersk-com-media-sc9-maersk-local-information-files-africa-south-africa-important-information-container-type-and-sizes-dry-equipment-specifications-updated-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.maersk.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Intermodal container",
-          "url": "https://en.wikipedia.org/wiki/Intermodal_container"
+          "title": "dry-equipment-specifications-updated.pdf",
+          "url": "https://www.maersk.com/~/media_sc9/maersk/local-information/files/africa/south-africa/important-information/container-type-and-sizes/dry-equipment-specifications-updated.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -1382,49 +1519,57 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Representative internal volume of a standard shipping container.",
+      "summary_short": "Published interior cargo capacity of a 20-foot Maersk standard steel dry container.",
       "value": 33.0,
-      "value_type": "derived",
+      "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Representative volume of a small backyard swimming pool.",
+      "content_status": "curated",
+      "description": "Eight meters long and four meters wide, this backyard pool holds 40,000 liters with the water at a uniform depth of 1.25 meters. The water alone occupies more space than the interior of a 20-foot shipping container. Fill level matters even in a shallow pool. Raising the surface by just one centimeter across this footprint requires another 320 liters.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Representative volume of a small backyard swimming pool.",
+      "description_medium": "Eight meters long and four meters wide, this backyard pool holds 40,000 liters with the water at a uniform depth of 1.25 meters. The water alone occupies more space than the interior of a 20-foot shipping container. Fill level matters even in a shallow pool. Raising the surface by just one centimeter across this footprint requires another 320 liters.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Swimming pool",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
+          "derivation_note": "length_m*width_m*water_depth_m",
           "method": "derived",
           "original_value_text": "40.0",
-          "source_url": "https://en.wikipedia.org/wiki/Swimming_pool"
+          "source_basis": "The reference documents the volume method. The dimensions and uniform water depth are chosen for this example.",
+          "source_locator": "Pacific Northwest National Laboratory, calculating pool volume for a flat-bottomed rectangular pool",
+          "source_url": "https://basc.pnnl.gov/resource-guides/variable-speed-pool-pumps"
         }
       },
       "hook": null,
       "id": "obs:volume:scenario-swimming-pool",
       "name": "Swimming pool",
       "qualifiers": {
-        "measurement": "water volume"
+        "boundary": "Rectangular water body above a flat floor.",
+        "derivation": "length_m*width_m*water_depth_m",
+        "length_m": "8",
+        "measurement": "water volume",
+        "water_depth_m": "1.25",
+        "width_m": "4"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Swimming_pool",
+      "source": "https://basc.pnnl.gov/resource-guides/variable-speed-pool-pumps",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-swimming-pool",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-basc-pnnl-gov-resource-guides-variable-speed-pool-pumps",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "basc.pnnl.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Swimming pool",
-          "url": "https://en.wikipedia.org/wiki/Swimming_pool"
+          "title": "variable-speed-pool-pumps",
+          "url": "https://basc.pnnl.gov/resource-guides/variable-speed-pool-pumps"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -1438,49 +1583,57 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Representative volume of a small backyard swimming pool.",
+      "summary_short": "Water volume of a modeled 8 m by 4 m backyard pool filled to a uniform 1.25 m depth.",
       "value": 40.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Approximate outer envelope volume of a city bus.",
+      "content_status": "curated",
+      "description": "A box enclosing an Isuzu Erga Mio city bus has about twice the volume of a small bedroom. The box extends from the road to the top of the bus and includes the space under the chassis and around the corners of the body. Inside, the aisle, seats and space for standing passengers occupy only part of that envelope.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Approximate outer envelope volume of a city bus.",
+      "description_medium": "A box enclosing an Isuzu Erga Mio city bus has about twice the volume of a small bedroom. The box extends from the road to the top of the bus and includes the space under the chassis and around the corners of the body. Inside, the aisle, seats and space for standing passengers occupy only part of that envelope.",
       "display_status": "display",
       "facts": {
         "canonical_name": "City bus envelope volume",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
+          "derivation_note": "length_m*width_m*height_m, rounded to three significant figures",
           "method": "derived",
-          "original_value_text": "75.0",
-          "source_url": "https://en.wikipedia.org/wiki/Bus"
+          "original_value_text": "63.0",
+          "source_locator": "Isuzu Erga Mio 2KG-LR290J5 specifications, overall vehicle dimensions",
+          "source_url": "https://www.isuzu.co.jp/product/bus/ergamio_rt/common/pdf/ergamio_rt_syogen.pdf",
+          "source_value_text": "8,990 mm long, 2,300 mm wide, 3,045 mm high"
         }
       },
       "hook": null,
       "id": "obs:volume:scenario-bus-envelope",
       "name": "City bus envelope volume",
       "qualifiers": {
-        "measurement": "outer envelope volume"
+        "boundary": "Box from published overall dimensions, including open space under the bus.",
+        "derivation": "length_m*width_m*height_m, rounded to three significant figures",
+        "height_m": "3.045",
+        "length_m": "8.99",
+        "measurement": "rectangular exterior envelope",
+        "width_m": "2.3"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Bus",
+      "source": "https://www.isuzu.co.jp/product/bus/ergamio_rt/common/pdf/ergamio_rt_syogen.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-bus",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-isuzu-co-jp-product-bus-ergamio-rt-common-pdf-ergamio-rt-syogen-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.isuzu.co.jp",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Bus",
-          "url": "https://en.wikipedia.org/wiki/Bus"
+          "title": "ergamio rt syogen.pdf",
+          "url": "https://www.isuzu.co.jp/product/bus/ergamio_rt/common/pdf/ergamio_rt_syogen.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -1494,49 +1647,52 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Approximate outer envelope volume of a city bus.",
-      "value": 75.0,
+      "summary_short": "Rounded rectangular exterior envelope of an Isuzu Erga Mio 2KG-LR290J5.",
+      "value": 63.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Representative cargo volume of a freight train car.",
+      "content_status": "curated",
+      "description": "An open-top [gondola](https://www.up.com/news/service/tr181121-rail-car-types) for steel plate or scrap metal can offer about 100 cubic meters of cargo space, roughly three 20-foot shipping containers. The shape is long and low so freight can be lowered in from above. A dense load like steel can reach the car\u2019s weight limit with much of the space still empty.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Representative cargo volume of a freight train car.",
+      "description_medium": "An open-top [gondola](https://www.up.com/news/service/tr181121-rail-car-types) for steel plate or scrap metal can offer about 100 cubic meters of cargo space, roughly three 20-foot shipping containers. The shape is long and low so freight can be lowered in from above. A dense load like steel can reach the car\u2019s weight limit with much of the space still empty.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Freight train car volume",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
-          "method": "derived",
+          "conversion_note": "3,500 ft^3 \u00d7 (0.3048 m/ft)^3 \u2248 99.1 m^3, given as about 100 m^3.",
+          "method": "converted",
           "original_value_text": "100.0",
-          "source_url": "https://en.wikipedia.org/wiki/Freight_car"
+          "source_locator": "FreightCar America, Metals, model 3500",
+          "source_url": "https://freightcar.com/metals/",
+          "source_value_text": "3,500 ft^3 cubic capacity"
         }
       },
       "hook": null,
       "id": "obs:volume:scenario-freight-train-car-volume",
       "name": "Freight train car volume",
       "qualifiers": {
-        "measurement": "cargo hold volume"
+        "measurement": "nominal cargo capacity"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Freight_car",
+      "source": "https://freightcar.com/metals/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-freight-car",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-freightcar-com-metals",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "freightcar.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Freight car",
-          "url": "https://en.wikipedia.org/wiki/Freight_car"
+          "title": "metals",
+          "url": "https://freightcar.com/metals/"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -1550,49 +1706,58 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Representative cargo volume of a freight train car.",
+      "summary_short": "Approximate cargo capacity of the FreightCar America 3500 open-top gondola.",
       "value": 100.0,
-      "value_type": "derived",
+      "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Representative interior volume of a modest apartment.",
+      "content_status": "curated",
+      "description": "This one-bedroom apartment covers 48 square meters under a 2.5-meter ceiling. The resulting 120 cubic meters is the space bounded by the outer walls, floor and ceiling, with room for both the living spaces and their partitions. Opening the floor plan would make the apartment feel more spacious while keeping nearly the same total volume.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Representative interior volume of a modest apartment.",
+      "description_medium": "This one-bedroom apartment covers 48 square meters under a 2.5-meter ceiling. The resulting 120 cubic meters is the space bounded by the outer walls, floor and ceiling, with room for both the living spaces and their partitions. Opening the floor plan would make the apartment feel more spacious while keeping nearly the same total volume.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Apartment",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
+          "derivation_note": "length_m*width_m*ceiling_height_m",
           "method": "derived",
           "original_value_text": "120.0",
-          "source_url": "https://en.wikipedia.org/wiki/Apartment"
+          "source_basis": "Design example. The cited standard provides floor-area and ceiling-height context only.",
+          "source_locator": "England\u2019s nationally described space standard, Table 1 and paragraph 10(i)",
+          "source_url": "https://www.gov.uk/government/publications/technical-housing-standards-nationally-described-space-standard/technical-housing-standards-nationally-described-space-standard",
+          "source_value_text": "39 m^2 for a one-bedroom, one-person dwelling (37 m^2 with shower room), 50 m^2 for a one-storey, one-bedroom, two-person dwelling."
         }
       },
       "hook": null,
       "id": "obs:volume:scenario-apartment-volume",
       "name": "Apartment",
       "qualifiers": {
-        "measurement": "interior volume"
+        "bedrooms": "1",
+        "ceiling_height_m": "2.5",
+        "derivation": "length_m*width_m*ceiling_height_m",
+        "length_m": "8",
+        "measurement": "interior envelope including internal partitions",
+        "width_m": "6"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Apartment",
+      "source": "https://www.gov.uk/government/publications/technical-housing-standards-nationally-described-space-standard/technical-housing-standards-nationally-described-space-standard",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-apartment",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-gov-uk-government-publications-technical-housing-standards-nationally-described-space-standard-technical-housing-standards-nationally-described-space-standard",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.gov.uk",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Apartment",
-          "url": "https://en.wikipedia.org/wiki/Apartment"
+          "title": "technical-housing-standards-nationally-described-space-standard",
+          "url": "https://www.gov.uk/government/publications/technical-housing-standards-nationally-described-space-standard/technical-housing-standards-nationally-described-space-standard"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -1606,49 +1771,57 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Representative interior volume of a modest apartment.",
+      "summary_short": "Interior envelope of a modeled 48 m^2 one-bedroom apartment under a 2.5 m ceiling.",
       "value": 120.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Representative interior volume of a classroom.",
+      "content_status": "curated",
+      "description": "A 60-square-meter classroom with a 2.5-meter ceiling encloses 150 cubic meters, five times the volume of the small bedroom on this scale. That space can look generous before a class arrives. Once it fills with people, what matters for ventilation is how much fresh air enters over time. At a fixed airflow, a taller classroom takes longer to supply with one roomful of fresh air.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Representative interior volume of a classroom.",
+      "description_medium": "A 60-square-meter classroom with a 2.5-meter ceiling encloses 150 cubic meters, five times the volume of the small bedroom on this scale. That space can look generous before a class arrives. Once it fills with people, what matters for ventilation is how much fresh air enters over time. At a fixed airflow, a taller classroom takes longer to supply with one roomful of fresh air.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Classroom volume",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
+          "derivation_note": "length_m*width_m*ceiling_height_m",
           "method": "derived",
           "original_value_text": "150.0",
-          "source_url": "https://en.wikipedia.org/wiki/Classroom"
+          "source_basis": "Design example. The school guidance provides floor-area context, and the 2.5 m ceiling is a chosen dimension.",
+          "source_locator": "Building Bulletin 103, Figures 4\u20136, teaching spaces and sizes",
+          "source_url": "https://assets.publishing.service.gov.uk/media/5f23ec238fa8f57acac33720/BB103_Area_Guidelines_for_Mainstream_Schools.pdf"
         }
       },
       "hook": null,
       "id": "obs:volume:scenario-classroom-volume",
       "name": "Classroom volume",
       "qualifiers": {
-        "measurement": "interior air volume"
+        "ceiling_height_m": "2.5",
+        "derivation": "length_m*width_m*ceiling_height_m",
+        "length_m": "10",
+        "measurement": "empty classroom envelope",
+        "ventilation_context_source_url": "https://www.gov.uk/government/publications/building-bulletin-101-ventilation-for-school-buildings",
+        "width_m": "6"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Classroom",
+      "source": "https://assets.publishing.service.gov.uk/media/5f23ec238fa8f57acac33720/BB103_Area_Guidelines_for_Mainstream_Schools.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-classroom",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-assets-publishing-service-gov-uk-media-5f23ec238fa8f57acac33720-bb103-area-guidelines-for-mainstream-schools-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "assets.publishing.service.gov.uk",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Classroom",
-          "url": "https://en.wikipedia.org/wiki/Classroom"
+          "title": "BB103 Area Guidelines for Mainstream Schools.pdf",
+          "url": "https://assets.publishing.service.gov.uk/media/5f23ec238fa8f57acac33720/BB103_Area_Guidelines_for_Mainstream_Schools.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -1662,49 +1835,58 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Representative interior volume of a classroom.",
+      "summary_short": "Empty volume of a modeled 10 m by 6 m classroom with a 2.5 m ceiling.",
       "value": 150.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Representative interior volume of a small apartment.",
+      "content_status": "curated",
+      "description": "This two-bedroom apartment encloses 200 cubic meters from floor to ceiling. Its ceiling is the same height as the one-bedroom example, so the extra volume comes entirely from a larger floor plan. Those extra 80 cubic meters are enough to contain the air in more than two small bedrooms, whether the plan leaves that space open or divides it into rooms.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Representative interior volume of a small apartment.",
+      "description_medium": "This two-bedroom apartment encloses 200 cubic meters from floor to ceiling. Its ceiling is the same height as the one-bedroom example, so the extra volume comes entirely from a larger floor plan. Those extra 80 cubic meters are enough to contain the air in more than two small bedrooms, whether the plan leaves that space open or divides it into rooms.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Apartment volume",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
+          "derivation_note": "length_m*width_m*ceiling_height_m",
           "method": "derived",
           "original_value_text": "200.0",
-          "source_url": "https://en.wikipedia.org/wiki/Apartment"
+          "source_basis": "Design example. The cited standard provides context, not the chosen dimensions.",
+          "source_locator": "England\u2019s nationally described space standard, Table 1 and paragraph 10(i)",
+          "source_url": "https://www.gov.uk/government/publications/technical-housing-standards-nationally-described-space-standard/technical-housing-standards-nationally-described-space-standard",
+          "source_value_text": "79 m^2 for a one-storey, two-bedroom, four-person dwelling; ceiling-height criterion 2.3 m over at least 75% of gross internal area."
         }
       },
       "hook": null,
       "id": "obs:volume:scenario-apartment-volume:2",
       "name": "Apartment volume",
       "qualifiers": {
-        "measurement": "interior air volume"
+        "bedrooms": "2",
+        "ceiling_height_m": "2.5",
+        "derivation": "length_m*width_m*ceiling_height_m",
+        "length_m": "10",
+        "measurement": "interior envelope including internal partitions",
+        "width_m": "8"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Apartment",
+      "source": "https://www.gov.uk/government/publications/technical-housing-standards-nationally-described-space-standard/technical-housing-standards-nationally-described-space-standard",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-apartment",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-gov-uk-government-publications-technical-housing-standards-nationally-described-space-standard-technical-housing-standards-nationally-described-space-standard",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.gov.uk",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Apartment",
-          "url": "https://en.wikipedia.org/wiki/Apartment"
+          "title": "technical-housing-standards-nationally-described-space-standard",
+          "url": "https://www.gov.uk/government/publications/technical-housing-standards-nationally-described-space-standard/technical-housing-standards-nationally-described-space-standard"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -1718,49 +1900,58 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Representative interior volume of a small apartment.",
+      "summary_short": "Interior envelope of a modeled 80 m^2 two-bedroom apartment under a 2.5 m ceiling.",
       "value": 200.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Representative interior volume of a modest detached house.",
+      "content_status": "curated",
+      "description": "Stack two floors the size of the larger apartment on this scale and you get the 400 cubic meters inside this house. The staircase connects the floors, while the roof above them encloses a separate attic. Counting only the two stories\u2019 interior space makes it possible to compare houses with different roof shapes on the same footing.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Representative interior volume of a modest detached house.",
+      "description_medium": "Stack two floors the size of the larger apartment on this scale and you get the 400 cubic meters inside this house. The staircase connects the floors, while the roof above them encloses a separate attic. Counting only the two stories\u2019 interior space makes it possible to compare houses with different roof shapes on the same footing.",
       "display_status": "display",
       "facts": {
         "canonical_name": "House interior volume",
         "ingest_source": "dataset/raw/curated/volume.json",
         "source_trace": {
+          "derivation_note": "storeys*length_m*width_m*ceiling_height_m",
           "method": "derived",
           "original_value_text": "400.0",
-          "source_url": "https://en.wikipedia.org/wiki/House"
+          "source_basis": "Design example. Census statistics give floor-area context for new houses, not the model dimensions or volume.",
+          "source_locator": "U.S. Census Bureau, Characteristics of New Housing, Floor Area",
+          "source_url": "https://www.census.gov/construction/chars/highlights.html"
         }
       },
       "hook": null,
       "id": "obs:volume:scenario-house-interior",
       "name": "House interior volume",
       "qualifiers": {
-        "measurement": "interior volume"
+        "boundary": "Interior floor envelopes include thin partitions and exclude the attic and the thickness of the floor between stories.",
+        "ceiling_height_m": "2.5",
+        "derivation": "storeys*length_m*width_m*ceiling_height_m",
+        "length_m": "10",
+        "measurement": "combined interior envelope of the living stories",
+        "storeys": "2",
+        "width_m": "8"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/House",
+      "source": "https://www.census.gov/construction/chars/highlights.html",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-house",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-census-gov-construction-chars-highlights-html",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.census.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "House",
-          "url": "https://en.wikipedia.org/wiki/House"
+          "title": "highlights.html",
+          "url": "https://www.census.gov/construction/chars/highlights.html"
         },
         {
           "id": "src:repo-dataset-raw-curated-volume-json",
@@ -1774,7 +1965,7 @@
           "url": "repo://dataset/raw/curated/volume.json"
         }
       ],
-      "summary_short": "Representative interior volume of a modest detached house.",
+      "summary_short": "Combined interior envelope of two 80 m^2 stories under 2.5 m ceilings.",
       "value": 400.0,
       "value_type": "derived",
       "wikidata_qid": null
@@ -1950,6 +2141,67 @@
     {
       "caveats": null,
       "content_status": "curated",
+      "description": "When the north side of Mount St. Helens collapsed in 1980, the falling rock swept down into the valley of the North Fork Toutle River. The [debris avalanche](https://pubs.usgs.gov/publication/fs20213004) left roughly 2.5 cubic kilometers of rubble behind. Spread evenly over a square kilometer, that deposit would stand two and a half kilometers tall. In the valley it spread into a much thinner field of hills and hollows.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "When the north side of Mount St. Helens collapsed in 1980, the falling rock swept down into the valley of the North Fork Toutle River. The [debris avalanche](https://pubs.usgs.gov/publication/fs20213004) left roughly 2.5 cubic kilometers of rubble behind. Spread evenly over a square kilometer, that deposit would stand two and a half kilometers tall. In the valley it spread into a much thinner field of hills and hollows.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Mount St. Helens debris avalanche volume",
+        "ingest_source": "dataset/raw/curated/volume.json",
+        "source_trace": {
+          "conversion_note": "1 km^3 = 10^9 m^3.",
+          "method": "converted",
+          "original_value_text": "2500000000.0",
+          "source_locator": "USGS Fact Sheet 2013-3014, May 18, 1980 landslide deposit",
+          "source_url": "https://pubs.usgs.gov/fs/2013/3014/fs2013-3014_text.pdf",
+          "source_value_text": "2.5 km^3 deposit"
+        }
+      },
+      "hook": null,
+      "id": "obs:volume:event-mount-st-helens-1980-debris-avalanche",
+      "name": "Mount St. Helens debris avalanche volume",
+      "qualifiers": {
+        "boundary": "Rockslide deposit from the north-flank collapse. Includes voids in the deposit and excludes separate eruption products such as ashfall.",
+        "mapping_source_url": "https://pubs.usgs.gov/of/1996/0677/",
+        "measurement": "bulk debris-avalanche deposit volume"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://pubs.usgs.gov/fs/2013/3014/fs2013-3014_text.pdf",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-pubs-usgs-gov-fs-2013-3014-fs2013-3014-text-pdf",
+          "license_text": null,
+          "note": null,
+          "publisher": "pubs.usgs.gov",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "fs2013-3014 text.pdf",
+          "url": "https://pubs.usgs.gov/fs/2013/3014/fs2013-3014_text.pdf"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-volume-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/volume.json",
+          "url": "repo://dataset/raw/curated/volume.json"
+        }
+      ],
+      "summary_short": "Bulk volume of the deposit left by the May 18, 1980 Mount St.",
+      "value": 2500000000.0,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
       "description": "Lake Tahoe holds about 150 cubic kilometers of water. Spread across the lake's own footprint, that water would make a layer about 300 meters deep. The real basin isn't flat: a [multibeam sonar survey](https://pubs.usgs.gov/publication/ofr98509) mapped a floor nearly 500 meters below the surface at its deepest. The shoreline shows where the lake meets land, but depth accounts for much of its size.",
       "description_format": "markdown",
       "description_long": null,
@@ -2059,6 +2311,66 @@
       "summary_short": "Order-of-magnitude envelope volume for Mount Everest above surrounding terrain.",
       "value": 10000000000000.0,
       "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "The Mediterranean holds about 3.7 million cubic kilometers of water. Spread evenly across its own surface, that water would be nearly a kilometer and a half deep. The sea exchanges water with the Atlantic through the narrow [Strait of Gibraltar](https://www.noaa.gov/noaa-collections/photo-library/fish2206jpg). Despite the size of the basins between Europe, Africa and Asia, they contain less than one percent of all ocean water.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "The Mediterranean holds about 3.7 million cubic kilometers of water. Spread evenly across its own surface, that water would be nearly a kilometer and a half deep. The sea exchanges water with the Atlantic through the narrow [Strait of Gibraltar](https://www.noaa.gov/noaa-collections/photo-library/fish2206jpg). Despite the size of the basins between Europe, Africa and Asia, they contain less than one percent of all ocean water.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Mediterranean Sea volume",
+        "ingest_source": "dataset/raw/curated/volume.json",
+        "source_trace": {
+          "conversion_note": "1 km^3 = 10^9 m^3.",
+          "method": "converted",
+          "original_value_text": "3708000000000000.0",
+          "source_locator": "UNEP Mediterranean Action Plan, UNEP(DEPI)/MED WG.359/Inf.10, section 3.1",
+          "source_url": "https://www.rac-spa.org/sites/default/files/meetings/nfp10/wg_359_inf_10_en.pdf",
+          "source_value_text": "3,708,000 km^3 and 2,523,000 km^2, excluding the Black Sea"
+        }
+      },
+      "hook": null,
+      "id": "obs:volume:entity-mediterranean-sea",
+      "name": "Mediterranean Sea volume",
+      "qualifiers": {
+        "boundary": "Mediterranean and adjoining seas as defined in the regional report, excluding the Black Sea.",
+        "measurement": "basin water volume"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.rac-spa.org/sites/default/files/meetings/nfp10/wg_359_inf_10_en.pdf",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-rac-spa-org-sites-default-files-meetings-nfp10-wg-359-inf-10-en-pdf",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.rac-spa.org",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "wg 359 inf 10 en.pdf",
+          "url": "https://www.rac-spa.org/sites/default/files/meetings/nfp10/wg_359_inf_10_en.pdf"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-volume-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/volume.json",
+          "url": "repo://dataset/raw/curated/volume.json"
+        }
+      ],
+      "summary_short": "Water volume of the Mediterranean including adjoining basins such as the Adriatic and Aegean, excluding the Black Sea.",
+      "value": 3708000000000000.0,
+      "value_type": "measured",
       "wikidata_qid": null
     },
     {
