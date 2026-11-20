@@ -13,6 +13,30 @@ The main remaining work, in the owner's words:
 
 See also `DESCRIPTION_STYLE_GUIDE.md`.
 
+## 2026-11-18 Codex pacer (Claude)
+
+- `scripts/codex_pacer.mjs` runs unattended Codex jobs so this project uses 75% of the weekly
+  Codex limit. The launchd agent `~/Library/LaunchAgents/com.ethan.codex-pacer.plist` runs
+  `tick` hourly and at login, so a Mac that was off catches up. Commands: `status`, `tick [--dry]`,
+  `next`, `merged <id>`, `drop <id>`, `retry <id>`. Pause with `touch ~/.codex-pacer/PAUSE`.
+- Pace: the weekly % comes from Codex's rollout logs (`~/.codex/sessions`, read incrementally;
+  some files exceed 500 MB). This project's share is the weekly % times its weighted token share.
+  Starts a job when behind 75% x (elapsed week / 0.9); two at once when more than 12 points behind;
+  never above 85% total (97% in the last 24 h) or 80% of the 5-hour limit. Settings:
+  `handoff/codex-queue/config.json`.
+- Jobs: hand-written briefs in `handoff/codex-queue/jobs/*.md` (front matter `id`, `kind`,
+  `effort`, `claims`) run first; otherwise jobs are generated: 60% `draft` (30 Stub items of the
+  dimension with most stubs), 30% `model` (photo-only items), 10% `audit` (rigor pass on a drafted
+  dimension). Every prompt starts with `handoff/codex-queue/RULES.md`. Codex may build models from
+  scratch, but each needs a saved deterministic generator and a source note.
+- Each job runs in `../universe-scales-codex/<id>` on `codex/<id>` from `design-polish`. Codex's
+  sandbox keeps `.git` read-only, so the wrapper commits after a clean exit. Interrupted jobs
+  retry in the same worktree (3 attempts). Logs: `~/.codex-pacer/logs/<id>/`.
+- Review: check the diff, `handoff/<id>/REPORT.md` and tests; merge on the owner's OK; fold
+  `handoff/<id>/AGENTS_ENTRY.md` in here; when shared exports (sqlite, jsonl) conflict, take the
+  base and rerun `rebuild_dimension` for each merged dimension; then `codex_pacer.mjs merged <id>`
+  so the dimension can be queued again.
+
 ## 2026-11-18 Volume display corrections (Codex)
 
 - Both pools draw only the water surface over the opaque liner, not five coincident submerged
