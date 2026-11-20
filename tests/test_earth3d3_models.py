@@ -70,9 +70,12 @@ class Earth3DThirdRound(unittest.TestCase):
             self.assertEqual(evidence['author'], entry['sketchfab_author'])
             self.assertEqual(evidence['uid'], entry['sketchfab_uid'])
         registry = json.loads((ROOT/'content/visualizations/models.json').read_text())['models']
-        self.assertFalse(any('Giant Pacific Octopus' in e.get('matches', {}).get('length', []) for e in registry))
         pending = json.loads((ROOT/'handoff/earth3d3/pending/earth3d3-giant-pacific-octopus.candidate.json').read_text())
         self.assertEqual(inspect_glb((ROOT/pending['asset']).read_bytes())['sha256'], pending['sha256'])
+        self.assertFalse(any(
+            e.get('sketchfab_uid') == '7fb48f6cbcd54149bb23837a3ac09b2e'
+            or e.get('sha256') == pending['sha256'] for e in registry
+        ))
 
     def test_cpu_repeat_wrap_and_unlit_materials(self):
         # Translating a repeated UV atlas by an integer must preserve the image.
