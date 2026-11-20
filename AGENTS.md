@@ -13,6 +13,37 @@ The main remaining work, in the owner's words:
 
 See also `DESCRIPTION_STYLE_GUIDE.md`.
 
+## 2026-11-20 first Codex pacer round merged (Claude; 23 Codex jobs)
+
+- Merged on `codex/merge-1120`. Each job's details: `handoff/<job-id>/REPORT.md` and
+  `AGENTS_ENTRY.md`. Drafted items 744 -> 1,210 of 2,382; Length models 237 -> 247 of 258.
+- **Drafts** (30 stubs each, sourced plaques, value corrections listed in each report, some gap
+  items added): counts, frequency, information, information-rate, mass, temperature, volume,
+  surface-tension, current, density, friction-coefficient, moment-of-inertia, scoville, flow-rate.
+  Scoville now keeps sweet bell pepper at 0 SHU: `plot.js`/`script.js` draw zero values as a
+  selectable off-axis label on log scales, and the picker has a "No heat" band.
+- **Audits**: Length (the 21 photo-only items' plaques and sources, 15 image pairs), Duration
+  (60 observations, 41 CC0 diagrams), Energy (56 plaques, `build_energy_images.py`).
+- **Models** (each with a `scripts/build_*.py`, a source note and a test): Titan Beetle (155 mm
+  published male) and Queen Alexandra's Birdwing (`build_specimen_insect_models.py`), Wandering
+  Albatross and Giant Pacific Octopus (`build_animal_span_models.py`), Lake Baikal and Mauna Kea
+  from ETOPO 2022 (`build_length_relief.py`), Hunga Tonga plume top and Danyang-Kunshan alignment
+  from OSM (`build_hunga_plume.py`, `build_danyang_bridge.py`), the GOES-16 megaflash and the
+  Planck BAO sound horizon at 147.09 Mpc (`build_length_measurement_models.py`). Still photo-only
+  by choice (no honest geometry): Dust Mite, Cat Flea, Paedophryne, Bumblebee Bat, Bee
+  Hummingbird, Meganeura, Giant Siphonophore, Dinkinesh, Mammoth Cave, Magellanic Stream,
+  Putative Giant Arc.
+- **Merge rules used**: where `audit-length` and a model job edited the same Length item, the
+  model job's item (value, source, plaque, overrides) won for items it modeled, so values match
+  geometry; otherwise the audit won. `models.json` entries were merged by id. Shared exports were
+  rebuilt with `rebuild_dimension` for all 17 touched dimensions. Node 285 pass, Python 185 run
+  with one skip, dataset verifier, asset verify, status and version checks pass.
+- **Known**: Baikal and Mauna Kea are true-scale terrain about 17x wider than the listed
+  depth/height (model lab flags them); Mauna Kea reads as a flat tile at that scale. Codex's
+  sandbox cannot launch Chromium, so model jobs cannot run the model lab; check renders at merge.
+- **Held back**: `codex/models-volume-1118-mount-everest-envelo` redefines the Everest envelope as
+  rock above 8,000 m (1e13 m3 -> 0.83 km3); needs the owner's decision.
+
 ## 2026-11-18 Codex pacer (Claude)
 
 - `scripts/codex_pacer.mjs` runs unattended Codex jobs so this project uses 75% of the weekly
