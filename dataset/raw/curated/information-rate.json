@@ -5,17 +5,19 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "navigation message bit rate"
+      "measurement": "legacy navigation data bit rate on L1 C/A"
     },
-    "source_url": "https://en.wikipedia.org/wiki/GPS_signals",
+    "source_url": "https://prod-01-alb-www-gps.woc.noaa.gov/sites/default/files/2025-07/IS-GPS-200N.pdf",
     "subject_key": "entity:gps-ca-navigation-message",
     "subject_type": "entity",
-    "summary": "The coarse/acquisition GPS navigation message runs at 50 bits per second.",
+    "summary": "A GPS satellite broadcasts its legacy L1 C/A navigation message at 50 bit/s.",
     "value_base": 50.0,
     "value_type": "measured",
     "source_value_text": "50 bit/s",
     "source_unit": "bit/s",
-    "source_basis": "Reported GPS C/A navigation data rate."
+    "source_basis": "A GPS satellite broadcasts its legacy L1 C/A navigation message at 50 bit/s.",
+    "source_class": "official_dataset",
+    "source_locator": "IS-GPS-200N §§3.2.2, 20.3.2 and 20.3.3"
   },
   {
     "canonical_name": "Teletype Model 33",
@@ -23,17 +25,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "serial data rate"
+      "measurement": "nominal binary serial line rate including character framing"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Teletype_Model_33",
+    "source_url": "https://bitsavers.trailing-edge.com/communications/teletype/33/310B_Vol_1_33_Teletypewriter_Sets_Technical_Manual_Sep74.pdf",
     "subject_key": "entity:teletype-model-33",
     "subject_type": "entity",
-    "summary": "A classic electromechanical teletype communicating at 110 bits per second.",
+    "summary": "The Teletype Model 33 sends 110 serial bits per second, enough for ten characters.",
     "value_base": 110.0,
-    "value_type": "measured",
-    "source_value_text": "110 bit/s",
-    "source_unit": "bit/s",
-    "source_basis": "Reported Teletype Model 33 communication speed."
+    "value_type": "derived",
+    "source_value_text": "110 baud",
+    "source_unit": "baud",
+    "source_basis": "The manufacturer specifies 110 signaling intervals per second and ten characters per second.",
+    "source_class": "official_dataset",
+    "source_locator": "Teletype Bulletin 310B, volume 1, General Description and Operation",
+    "derivation_note": "110 baud × 1 bit per binary signaling interval = 110 bit/s."
   },
   {
     "canonical_name": "Bell 103 modem",
@@ -59,19 +64,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "single-pore base-calling rate",
-      "derivation": "bit rate = 450 bases/s x 2 bits/base"
+      "measurement": "two-bit sequence equivalent of the R9.4 single-pore DNA translocation rate"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Nanopore_sequencing",
+    "source_url": "https://nanoporetech.com/about/continuous-development-and-improvement",
     "subject_key": "entity:nanopore-sequencing-pore",
     "subject_type": "entity",
-    "summary": "A single nanopore reading roughly 450 DNA bases each second corresponds to about 900 bits/s of raw sequence information.",
+    "summary": "One Oxford Nanopore R9.4 pore reads about 450 DNA bases per second during a read.",
     "value_base": 900.0,
     "value_type": "derived",
     "source_value_text": "450 bases/s",
     "source_unit": "bases/s",
-    "source_basis": "Representative single-pore nanopore sequencing speed.",
-    "conversion_note": "Used 2 bits per DNA base for an information-theoretic estimate."
+    "source_basis": "Oxford Nanopore reports 450 bases/s for the R9.4 chemistry introduced in October 2016.",
+    "source_class": "official_dataset",
+    "source_locator": "Oxford Nanopore technology chronology, October 2016 R9.4 entry",
+    "derivation_note": "450 bases/s × 2 bits/base = 900 bit/s of fixed-width sequence symbols during a read. Excludes ionic-current samples, quality scores and time spent between reads."
   },
   {
     "canonical_name": "Bell 212A modem",
@@ -79,17 +85,19 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "maximum modem data rate"
+      "measurement": "high-speed dial-up data rate per direction"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Bell_212A",
+    "source_url": "https://www.telephonecollectors.info/index.php/browse/document-repository/catalogs-manuals/western-electric-bell-system/marketing-documents-by-date/14720-999-100-160-i1-nov76-how-to-operate-the-dataphone-300-1200-data-set-212a/file",
     "subject_key": "entity:bell-212a-modem",
     "subject_type": "entity",
-    "summary": "Bell 212A modems raised dial-up data rates to 1200 bit/s.",
+    "summary": "Bell's Dataphone 212A reaches 1,200 bit/s in each direction in its high-speed mode.",
     "value_base": 1200.0,
     "value_type": "measured",
     "source_value_text": "1200 bit/s",
     "source_unit": "bit/s",
-    "source_basis": "Reported Bell 212A modem speed."
+    "source_basis": "Bell's Dataphone 212A reaches 1,200 bit/s in each direction in its high-speed mode.",
+    "source_class": "official_dataset",
+    "source_locator": "Bell System, How to Operate the DATAPHONE 300/1200 Data Set 212A, November 1976, p. 1"
   },
   {
     "canonical_name": "DNA replication fork",
@@ -97,19 +105,21 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "genetic copying rate",
-      "derivation": "bit rate = 1000 bases/s x 2 bits/base"
+      "measurement": "two-bit sequence equivalent of one E. coli fork's mean advance at 37 °C"
     },
-    "source_url": "https://en.wikipedia.org/wiki/DNA_replication",
+    "source_url": "https://kowalczykowskilab.ucdavis.edu/PDF_files/Pham%20et%20al.,%202013,%20Mol%20Microbiol%2090,%20584-596.pdf",
     "subject_key": "entity:dna-replication-fork",
     "subject_type": "entity",
-    "summary": "A bacterial-style replication fork copying about 1000 bases per second corresponds to roughly 2000 bits/s of sequence information.",
-    "value_base": 2000.0,
+    "summary": "One replication fork in growing E. coli advances by about 653 base positions per second at 37 °C.",
+    "value_base": 1306.0,
     "value_type": "derived",
-    "source_value_text": "1000 bases/s",
-    "source_unit": "bases/s",
-    "source_basis": "Representative DNA replication speed in bacteria.",
-    "conversion_note": "Used 2 bits per DNA base for an information-theoretic estimate."
+    "source_value_text": "653 ± 9 nt/s (mean ± SEM)",
+    "source_unit": "nt/s",
+    "source_basis": "DNA-combing measurement of mean fork advance in exponentially growing E. coli K-12 eCOMB at 37 °C.",
+    "source_class": "official_dataset",
+    "source_locator": "Pham et al., Molecular Microbiology (2013), Fig. 4D, mean fork speed at 37 °C",
+    "derivation_note": "653 base positions/s × 2 bits per position = 1,306 bit/s of fixed-width sequence symbols. Count each base pair once, since one strand determines its complement.",
+    "uncertainty_text": "Source SEM of 9 nt/s corresponds to 18 bit/s after conversion. Individual forks have different rates."
   },
   {
     "canonical_name": "V.22bis modem",
@@ -117,17 +127,19 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "maximum modem data rate"
+      "measurement": "maximum duplex data rate per direction"
     },
-    "source_url": "https://en.wikipedia.org/wiki/V.22",
+    "source_url": "https://www.itu.int/rec/T-REC-V.22bis-198811-I/en",
     "subject_key": "entity:v22bis-modem",
     "subject_type": "entity",
-    "summary": "The V.22bis standard delivered 2400 bit/s over ordinary telephone lines.",
+    "summary": "The V.22bis dial-up modem standard carries 2,400 bit/s in each direction.",
     "value_base": 2400.0,
     "value_type": "measured",
     "source_value_text": "2400 bit/s",
     "source_unit": "bit/s",
-    "source_basis": "Reported V.22bis modem speed."
+    "source_basis": "The V.22bis dial-up modem standard carries 2,400 bit/s in each direction.",
+    "source_class": "official_dataset",
+    "source_locator": "ITU-T V.22bis (11/1988), §§1–2"
   },
   {
     "canonical_name": "Group 3 fax modem",
@@ -135,17 +147,19 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "fax transmission rate"
+      "measurement": "page-image transmission rate in the Group 3 V.29 9600 bit/s mode"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Fax",
+    "source_url": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-T.30-200307-S!!PDF-E&lang=e&type=items",
     "subject_key": "entity:group-3-fax-modem",
     "subject_type": "entity",
-    "summary": "A representative Group 3 fax modem transmits at 9600 bit/s.",
+    "summary": "A Group 3 fax sends page-image data at 9,600 bit/s in its V.29 mode.",
     "value_base": 9600.0,
     "value_type": "measured",
     "source_value_text": "9600 bit/s",
     "source_unit": "bit/s",
-    "source_basis": "Representative Group 3 fax modem rate."
+    "source_basis": "A Group 3 fax sends page-image data at 9,600 bit/s in its V.29 mode.",
+    "source_class": "official_dataset",
+    "source_locator": "ITU-T T.30 (07/2003), Table 2 and §5.3.6.2"
   },
   {
     "canonical_name": "GSM full-rate speech codec",
@@ -153,18 +167,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "speech codec bit rate"
+      "measurement": "active speech encoder output rate before radio error protection"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Full_Rate",
+    "source_url": "https://www.etsi.org/deliver/etsi_i_ets/300900_300999/300961/01_60/ets_300961e01p.pdf",
     "subject_key": "entity:gsm-full-rate-codec",
     "subject_type": "entity",
-    "summary": "The original GSM full-rate speech codec compresses voice to 13 kbit/s.",
+    "summary": "The original GSM full-rate codec represents active speech at 13 kbit/s.",
     "value_base": 13000.0,
     "value_type": "measured",
     "source_value_text": "13 kbit/s",
     "source_unit": "kbit/s",
-    "source_basis": "Reported GSM full-rate codec bit rate.",
-    "conversion_note": "Converted kilobits per second to bits per second."
+    "source_basis": "The original GSM full-rate codec represents active speech at 13 kbit/s.",
+    "source_class": "official_dataset",
+    "source_locator": "ETSI ETS 300 961 (GSM 06.10), §§1 and 3.1",
+    "conversion_note": "Multiply by 1,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "MIDI DIN link",
@@ -172,18 +188,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "serial transport bit rate"
+      "measurement": "nominal five-pin MIDI serial line rate including byte framing"
     },
-    "source_url": "https://en.wikipedia.org/wiki/MIDI",
+    "source_url": "https://midi.org/wp-content/uploads/wpforo/default_attachments/1709416667-ca33-MIDI-10-Electrical-Specification-Update.pdf",
     "subject_key": "entity:midi-din-link",
     "subject_type": "entity",
-    "summary": "Classic 5-pin DIN MIDI runs at 31.25 kbit/s.",
+    "summary": "A five-pin MIDI link sends serial commands at a nominal 31.25 kbit/s.",
     "value_base": 31250.0,
-    "value_type": "measured",
-    "source_value_text": "31.25 kbit/s",
-    "source_unit": "kbit/s",
-    "source_basis": "Reported MIDI serial line speed.",
-    "conversion_note": "Converted kilobits per second to bits per second."
+    "value_type": "derived",
+    "source_value_text": "31.25 kbaud ± 1%",
+    "source_unit": "kbaud",
+    "source_basis": "The electrical specification gives 31.25 kbaud, with one bit per signaling interval and ten bits per serial byte.",
+    "source_class": "official_dataset",
+    "source_locator": "MIDI 1.0 Electrical Specification Update, §1 Interface Hardware",
+    "derivation_note": "31.25 kbaud × 1,000 baud/kbaud × 1 bit per binary signaling interval = 31,250 bit/s."
   },
   {
     "canonical_name": "V.34 modem",
@@ -191,18 +209,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "maximum modem data rate"
+      "measurement": "maximum data signaling rate per direction in the 1998 recommendation"
     },
-    "source_url": "https://en.wikipedia.org/wiki/V.34",
+    "source_url": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-V.34-199802-I!!PDF-E&lang=e&type=items",
     "subject_key": "entity:v34-modem",
     "subject_type": "entity",
-    "summary": "V.34 modems reached 33.6 kbit/s near the end of the dial-up era.",
+    "summary": "The revised V.34 dial-up standard supports up to 33.6 kbit/s per direction.",
     "value_base": 33600.0,
     "value_type": "measured",
     "source_value_text": "33.6 kbit/s",
     "source_unit": "kbit/s",
-    "source_basis": "Reported V.34 modem speed.",
-    "conversion_note": "Converted kilobits per second to bits per second."
+    "source_basis": "The revised V.34 dial-up standard supports up to 33.6 kbit/s per direction.",
+    "source_class": "official_dataset",
+    "source_locator": "ITU-T V.34 (02/1998), §§1 and 11",
+    "conversion_note": "Multiply by 1,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "Dial-up modem (V.90)",
@@ -210,18 +230,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "maximum modem data rate"
+      "measurement": "maximum downstream data signaling rate"
     },
-    "source_url": "https://en.wikipedia.org/wiki/V.90",
+    "source_url": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-V.90-199809-I!!PDF-E&lang=e&type=items",
     "subject_key": "entity:v90-modem",
     "subject_type": "entity",
-    "summary": "Late dial-up modems topped out around 56 kbit/s.",
+    "summary": "V.90 dial-up permits up to 56 kbit/s downstream and 33.6 kbit/s upstream.",
     "value_base": 56000.0,
     "value_type": "measured",
     "source_value_text": "56 kbit/s",
     "source_unit": "kbit/s",
-    "source_basis": "Reported V.90 modem speed.",
-    "conversion_note": "Converted kilobits per second to bits per second."
+    "source_basis": "V.90 dial-up permits up to 56 kbit/s downstream and 33.6 kbit/s upstream.",
+    "source_class": "official_dataset",
+    "source_locator": "ITU-T V.90 (09/1998), §§1 and 5",
+    "conversion_note": "Multiply by 1,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "ISDN B channel",
@@ -229,18 +251,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "channel bit rate"
+      "measurement": "single ISDN bearer-channel bit rate per direction"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Integrated_Services_Digital_Network",
+    "source_url": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-I.412-198811-I!!PDF-E&lang=e&type=items",
     "subject_key": "entity:isdn-b-channel",
     "subject_type": "entity",
-    "summary": "One basic-rate ISDN bearer channel carries 64 kbit/s.",
+    "summary": "One ISDN bearer channel carries voice or data at 64 kbit/s.",
     "value_base": 64000.0,
     "value_type": "measured",
     "source_value_text": "64 kbit/s",
     "source_unit": "kbit/s",
-    "source_basis": "Reported ISDN B-channel rate.",
-    "conversion_note": "Converted kilobits per second to bits per second."
+    "source_basis": "One ISDN bearer channel carries voice or data at 64 kbit/s.",
+    "source_class": "official_dataset",
+    "source_locator": "ITU-T I.412 (11/1988), §§2.1 and 3.1",
+    "conversion_note": "Multiply by 1,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "Bluetooth 1.2 payload",
@@ -248,18 +272,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "maximum asymmetric user data rate"
+      "measurement": "maximum asymmetric forward ACL user payload rate using DH5 packets"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Bluetooth",
+    "source_url": "https://www.btnode.ethz.ch/pub/uploads/Documentation/BT_Core_v1_2.pdf",
     "subject_key": "entity:bluetooth-1-2-payload",
     "subject_type": "entity",
-    "summary": "Classic Bluetooth 1.2 supported a peak payload rate of 721 kbit/s in one direction.",
-    "value_base": 721000.0,
+    "summary": "Bluetooth 1.2 carries up to 723.2 kbit/s of forward payload using DH5 packets in asymmetric mode.",
+    "value_base": 723200.0,
     "value_type": "measured",
-    "source_value_text": "721 kbit/s",
+    "source_value_text": "723.2 kbit/s",
     "source_unit": "kbit/s",
-    "source_basis": "Reported Bluetooth 1.2 asymmetric payload rate.",
-    "conversion_note": "Converted kilobits per second to bits per second."
+    "source_basis": "Bluetooth 1.2 carries up to 723.2 kbit/s of forward payload using DH5 packets in asymmetric mode.",
+    "source_class": "official_dataset",
+    "source_locator": "Bluetooth Core Specification v1.2, Vol. 2, Part B §6.7, Table 6.9, DH5 row",
+    "conversion_note": "Multiply by 1,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "Compact Disc audio",
@@ -267,18 +293,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "raw stereo PCM data rate"
+      "measurement": "uncompressed two-channel PCM audio rate"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Compact_Disc_Digital_Audio",
+    "source_url": "https://www.manualslib.com/manual/3344799/Sony-Cdp-101.html",
     "subject_key": "entity:compact-disc-audio",
     "subject_type": "entity",
-    "summary": "Stereo CD audio at 44.1 kHz and 16 bits per sample comes to 1.4112 Mbit/s.",
+    "summary": "An audio CD carries 1.4112 Mbit/s of uncompressed stereo sound.",
     "value_base": 1411200.0,
-    "value_type": "measured",
-    "source_value_text": "1.4112 Mbit/s",
-    "source_unit": "Mbit/s",
-    "source_basis": "Computed from standard CD sampling and bit depth, commonly quoted as the CD audio data rate.",
-    "conversion_note": "Converted megabits per second to bits per second."
+    "value_type": "derived",
+    "source_value_text": "44.1 kHz, 16 bits/sample/channel, 2 channels",
+    "source_unit": "samples/s/channel × bits/sample × channels",
+    "source_basis": "The CDP-101 manual specifies 44.1 kHz sampling, 16-bit linear quantization per channel and two channels.",
+    "source_class": "official_dataset",
+    "source_locator": "Sony CDP-101 service manual, Specifications on p. 1",
+    "derivation_note": "44,100 samples/s/channel × 16 bits/sample × 2 channels = 1,411,200 bit/s. Disc framing, error correction and channel coding are outside the audio rate."
   },
   {
     "canonical_name": "USB low-speed",
@@ -286,18 +314,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "signaling rate"
+      "measurement": "nominal USB low-speed bus signaling rate"
     },
-    "source_url": "https://en.wikipedia.org/wiki/USB",
+    "source_url": "https://www.usb.org/document-library/usb-20-specification",
     "subject_key": "entity:usb-low-speed",
     "subject_type": "entity",
-    "summary": "USB low-speed mode runs at 1.5 Mbit/s.",
+    "summary": "USB low-speed signals at 1.5 Mbit/s for devices with modest data needs.",
     "value_base": 1500000.0,
     "value_type": "measured",
     "source_value_text": "1.5 Mbit/s",
     "source_unit": "Mbit/s",
-    "source_basis": "Reported USB low-speed signaling rate.",
-    "conversion_note": "Converted megabits per second to bits per second."
+    "source_basis": "USB low-speed signals at 1.5 Mbit/s for devices with modest data needs.",
+    "source_class": "official_dataset",
+    "source_locator": "USB 2.0 specification §§4.2.1 and 5.3.3",
+    "conversion_note": "Multiply by 1,000,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "T1 line",
@@ -305,18 +335,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "line bit rate"
+      "measurement": "DS1 line rate including framing"
     },
-    "source_url": "https://en.wikipedia.org/wiki/T-carrier",
+    "source_url": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-G.704-199810-I!!PDF-E&lang=e&type=items",
     "subject_key": "entity:t1-line",
     "subject_type": "entity",
-    "summary": "A North American T1 line carries 1.544 Mbit/s.",
+    "summary": "A T1 line transmits a framed DS1 stream at 1.544 Mbit/s.",
     "value_base": 1544000.0,
     "value_type": "measured",
     "source_value_text": "1.544 Mbit/s",
     "source_unit": "Mbit/s",
-    "source_basis": "Reported T1 line rate.",
-    "conversion_note": "Converted megabits per second to bits per second."
+    "source_basis": "A T1 line transmits a framed DS1 stream at 1.544 Mbit/s.",
+    "source_class": "official_dataset",
+    "source_locator": "ITU-T G.704 (10/1998), §§2.1 and 3.1",
+    "conversion_note": "Multiply by 1,000,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "E1 line",
@@ -324,18 +356,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "line bit rate"
+      "measurement": "E1 line rate including framing and signaling slots"
     },
-    "source_url": "https://en.wikipedia.org/wiki/E-carrier",
+    "source_url": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-G.704-199810-I!!PDF-E&lang=e&type=items",
     "subject_key": "entity:e1-line",
     "subject_type": "entity",
-    "summary": "An E1 line in the E-carrier system carries 2.048 Mbit/s.",
+    "summary": "An E1 line sends 2.048 Mbit/s across 32 recurring time slots.",
     "value_base": 2048000.0,
     "value_type": "measured",
     "source_value_text": "2.048 Mbit/s",
     "source_unit": "Mbit/s",
-    "source_basis": "Reported E1 line rate.",
-    "conversion_note": "Converted megabits per second to bits per second."
+    "source_basis": "An E1 line sends 2.048 Mbit/s across 32 recurring time slots.",
+    "source_class": "official_dataset",
+    "source_locator": "ITU-T G.704 (10/1998), §§2.3 and 5.1",
+    "conversion_note": "Multiply by 1,000,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "ADSL connection",
@@ -343,18 +377,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "maximum downstream bit rate"
+      "measurement": "rated maximum downstream for a first-generation full-rate ADSL modem"
     },
-    "source_url": "https://en.wikipedia.org/wiki/ADSL",
+    "source_url": "https://support.usr.com/support/9000/9000-ug/Standards%20and%20Protocols.htm",
     "subject_key": "entity:adsl-connection",
     "subject_type": "entity",
-    "summary": "A representative first-generation ADSL line tops out around 8 Mbit/s downstream.",
+    "summary": "A USRobotics SureConnect full-rate ADSL modem is rated for up to 8 Mbit/s downstream.",
     "value_base": 8000000.0,
     "value_type": "measured",
     "source_value_text": "8 Mbit/s",
     "source_unit": "Mbit/s",
-    "source_basis": "Reported maximum downstream ADSL rate.",
-    "conversion_note": "Converted megabits per second to bits per second."
+    "source_basis": "The SureConnect modem documentation rates full-rate G.992.1/T1.413 mode at up to 8 Mbit/s downstream and 1 Mbit/s upstream.",
+    "source_class": "official_dataset",
+    "source_locator": "USRobotics SureConnect ADSL USB Modem User Guide, ADSL Standards Supported (full-rate G.992.1)",
+    "conversion_note": "Multiply by 1,000,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "DVD-Video stream",
@@ -362,18 +398,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "maximum combined video and audio bit rate"
+      "measurement": "maximum combined standard-definition DVD-Video playback bit rate"
     },
-    "source_url": "https://en.wikipedia.org/wiki/DVD-Video",
+    "source_url": "https://www.manualsdir.com/manuals/548379/apple-dvd-studio-pro-4.html?page=40",
     "subject_key": "entity:dvd-video-stream",
     "subject_type": "entity",
-    "summary": "A DVD-Video stream peaks at 9.8 Mbit/s.",
-    "value_base": 9800000.0,
+    "summary": "A standard-definition DVD-Video stream has a combined limit of 10.08 Mbit/s.",
+    "value_base": 10080000.0,
     "value_type": "measured",
-    "source_value_text": "9.8 Mbit/s",
+    "source_value_text": "10.08 Mbit/s",
     "source_unit": "Mbit/s",
-    "source_basis": "Reported maximum DVD-Video bitrate.",
-    "conversion_note": "Converted megabits per second to bits per second."
+    "source_basis": "Apple's authoring manual lists 10.08 Mbit/s for video, audio and subtitles combined and 9.8 Mbit/s for video alone.",
+    "source_class": "official_dataset",
+    "source_locator": "Apple DVD Studio Pro 4 User Manual, Bit Rates for SD-Based DVDs",
+    "conversion_note": "Multiply by 1,000,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "802.11b Wi-Fi",
@@ -381,18 +419,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "maximum physical layer bit rate"
+      "measurement": "maximum physical-layer bit rate"
     },
-    "source_url": "https://en.wikipedia.org/wiki/IEEE_802.11b-1999",
+    "source_url": "https://www.cs.trinity.edu/~jhowland/class.files.cs4285.html/802.11-documents/802.11b-1999.pdf",
     "subject_key": "entity:80211b-wifi",
     "subject_type": "entity",
-    "summary": "The original mainstream Wi-Fi generation 802.11b reached 11 Mbit/s.",
+    "summary": "IEEE 802.11b radios send up to 11 Mbit/s in the 2.4 GHz band.",
     "value_base": 11000000.0,
     "value_type": "measured",
     "source_value_text": "11 Mbit/s",
     "source_unit": "Mbit/s",
-    "source_basis": "Reported 802.11b physical layer rate.",
-    "conversion_note": "Converted megabits per second to bits per second."
+    "source_basis": "IEEE 802.11b radios send up to 11 Mbit/s in the 2.4 GHz band.",
+    "source_class": "official_dataset",
+    "source_locator": "IEEE Std 802.11b-1999, §§18.1.1 and 18.2.3.3",
+    "conversion_note": "Multiply by 1,000,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "USB full-speed",
@@ -400,18 +440,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "signaling rate"
+      "measurement": "nominal USB full-speed bus signaling rate"
     },
-    "source_url": "https://en.wikipedia.org/wiki/USB",
+    "source_url": "https://www.usb.org/document-library/usb-20-specification",
     "subject_key": "entity:usb-full-speed",
     "subject_type": "entity",
-    "summary": "USB full-speed mode runs at 12 Mbit/s.",
+    "summary": "USB full-speed uses a nominal line rate of 12 Mbit/s.",
     "value_base": 12000000.0,
     "value_type": "measured",
     "source_value_text": "12 Mbit/s",
     "source_unit": "Mbit/s",
-    "source_basis": "Reported USB full-speed signaling rate.",
-    "conversion_note": "Converted megabits per second to bits per second."
+    "source_basis": "USB full-speed uses a nominal line rate of 12 Mbit/s.",
+    "source_class": "official_dataset",
+    "source_locator": "USB 2.0 specification §§4.2.1 and 5.6",
+    "conversion_note": "Multiply by 1,000,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "Blu-ray Disc",
@@ -419,18 +461,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "maximum transfer rate at 1x speed"
+      "measurement": "nominal disc data transfer rate at 1×"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Blu-ray",
+    "source_url": "https://docs.connect.panasonic.com/blu-ray_disc/",
     "subject_key": "entity:blu-ray-disc",
     "subject_type": "entity",
-    "summary": "A 1x Blu-ray Disc data stream is 54 Mbit/s.",
-    "value_base": 54000000.0,
+    "summary": "A Blu-ray drive transfers user data at 36 Mbit/s at the reference 1× speed.",
+    "value_base": 36000000.0,
     "value_type": "measured",
-    "source_value_text": "54 Mbit/s",
+    "source_value_text": "36 Mbit/s",
     "source_unit": "Mbit/s",
-    "source_basis": "Reported 1x Blu-ray transfer rate.",
-    "conversion_note": "Converted megabits per second to bits per second."
+    "source_basis": "A Blu-ray drive transfers user data at 36 Mbit/s at the reference 1× speed.",
+    "source_class": "official_dataset",
+    "source_locator": "Panasonic Global Blu-ray Disc specifications, 1× data transfer rate",
+    "conversion_note": "Multiply by 1,000,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "Fast Ethernet",
@@ -438,18 +482,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "line rate"
+      "measurement": "nominal Ethernet data rate per direction on a full-duplex link"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Fast_Ethernet",
+    "source_url": "https://standards.ieee.org/ieee/802.3u/1079/",
     "subject_key": "entity:fast-ethernet",
     "subject_type": "entity",
-    "summary": "Fast Ethernet standardized 100 Mbit/s local networking.",
+    "summary": "Fast Ethernet sets a nominal data rate of 100 Mbit/s.",
     "value_base": 100000000.0,
     "value_type": "measured",
     "source_value_text": "100 Mbit/s",
     "source_unit": "Mbit/s",
-    "source_basis": "Reported Fast Ethernet line rate.",
-    "conversion_note": "Converted megabits per second to bits per second."
+    "source_basis": "Fast Ethernet sets a nominal data rate of 100 Mbit/s.",
+    "source_class": "official_dataset",
+    "source_locator": "IEEE 802.3u-1995, 100BASE-T (Clauses 21–30)",
+    "conversion_note": "Multiply by 1,000,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "USB high-speed",
@@ -457,18 +503,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "signaling rate"
+      "measurement": "nominal USB 2.0 high-speed bus signaling rate"
     },
-    "source_url": "https://en.wikipedia.org/wiki/USB",
+    "source_url": "https://www.usb.org/document-library/usb-20-specification",
     "subject_key": "entity:usb-high-speed",
     "subject_type": "entity",
-    "summary": "USB 2.0 high-speed signaling reaches 480 Mbit/s.",
+    "summary": "USB 2.0 high-speed uses a nominal line rate of 480 Mbit/s.",
     "value_base": 480000000.0,
     "value_type": "measured",
     "source_value_text": "480 Mbit/s",
     "source_unit": "Mbit/s",
-    "source_basis": "Reported USB high-speed signaling rate.",
-    "conversion_note": "Converted megabits per second to bits per second."
+    "source_basis": "USB 2.0 high-speed uses a nominal line rate of 480 Mbit/s.",
+    "source_class": "official_dataset",
+    "source_locator": "USB 2.0 specification §§4.2.1, 5.7 and 5.11",
+    "conversion_note": "Multiply by 1,000,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "Gigabit Ethernet",
@@ -476,18 +524,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "line rate"
+      "measurement": "nominal Ethernet data rate per direction on a full-duplex link"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Gigabit_Ethernet",
+    "source_url": "https://standards.ieee.org/ieee/1100/1086/",
     "subject_key": "entity:gigabit-ethernet",
     "subject_type": "entity",
-    "summary": "Gigabit Ethernet carries one billion bits each second.",
+    "summary": "A full-duplex Gigabit Ethernet link can carry 1 Gbit/s in each direction.",
     "value_base": 1000000000.0,
     "value_type": "measured",
     "source_value_text": "1 Gbit/s",
     "source_unit": "Gbit/s",
-    "source_basis": "Reported Gigabit Ethernet line rate.",
-    "conversion_note": "Converted gigabits per second to bits per second."
+    "source_basis": "A full-duplex Gigabit Ethernet link can carry 1 Gbit/s in each direction.",
+    "source_class": "official_dataset",
+    "source_locator": "IEEE 802.3ab-1999, 1000BASE-T over four pairs of Category 5 copper",
+    "conversion_note": "Multiply by 1,000,000,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "SATA I",
@@ -495,18 +545,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "signaling rate"
+      "measurement": "first-generation Serial ATA physical link signaling rate"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Serial_ATA",
+    "source_url": "https://www.seagate.com/content/dam/seagate/migrated-assets/staticfiles/support/disc/manuals/notebook/momentus/Thin/100586949b.pdf",
     "subject_key": "entity:sata-i",
     "subject_type": "entity",
-    "summary": "First-generation Serial ATA links signaled at 1.5 Gbit/s.",
+    "summary": "First-generation Serial ATA signals at 1.5 Gbit/s per direction.",
     "value_base": 1500000000.0,
     "value_type": "measured",
     "source_value_text": "1.5 Gbit/s",
     "source_unit": "Gbit/s",
-    "source_basis": "Reported SATA I signaling rate.",
-    "conversion_note": "Converted gigabits per second to bits per second."
+    "source_basis": "First-generation Serial ATA signals at 1.5 Gbit/s per direction.",
+    "source_class": "official_dataset",
+    "source_locator": "Seagate Momentus Thin SATA Product Manual, §3.2, 1.5 Gbit/s mode",
+    "conversion_note": "Multiply by 1,000,000,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "2.5 Gigabit Ethernet",
@@ -533,18 +585,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "signaling rate"
+      "measurement": "second-generation Serial ATA physical link signaling rate"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Serial_ATA",
+    "source_url": "https://www.seagate.com/content/dam/seagate/migrated-assets/staticfiles/support/disc/manuals/notebook/momentus/Thin/100586949b.pdf",
     "subject_key": "entity:sata-ii",
     "subject_type": "entity",
-    "summary": "Second-generation Serial ATA doubled the signaling rate to 3 Gbit/s.",
+    "summary": "The second-generation Serial ATA link signals at 3 Gbit/s per direction.",
     "value_base": 3000000000.0,
     "value_type": "measured",
     "source_value_text": "3 Gbit/s",
     "source_unit": "Gbit/s",
-    "source_basis": "Reported SATA II signaling rate.",
-    "conversion_note": "Converted gigabits per second to bits per second."
+    "source_basis": "The second-generation Serial ATA link signals at 3 Gbit/s per direction.",
+    "source_class": "official_dataset",
+    "source_locator": "Seagate Momentus Thin SATA Product Manual, §3.2, 3.0 Gbit/s mode",
+    "conversion_note": "Multiply by 1,000,000,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "HDMI 1.0",
@@ -552,18 +606,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "maximum aggregate data rate"
+      "measurement": "maximum aggregate coded rate across three TMDS data lanes"
     },
-    "source_url": "https://en.wikipedia.org/wiki/HDMI",
+    "source_url": "https://www.hdmi.org/press/bodydetails/68",
     "subject_key": "entity:hdmi-1-0",
     "subject_type": "entity",
-    "summary": "The first HDMI specification carried up to 4.95 Gbit/s.",
+    "summary": "The first HDMI interface signals at up to 4.95 Gbit/s across its three data lanes.",
     "value_base": 4950000000.0,
     "value_type": "measured",
     "source_value_text": "4.95 Gbit/s",
     "source_unit": "Gbit/s",
-    "source_basis": "Reported HDMI 1.0 aggregate data rate.",
-    "conversion_note": "Converted gigabits per second to bits per second."
+    "source_basis": "The first HDMI interface signals at up to 4.95 Gbit/s across its three data lanes.",
+    "source_class": "official_dataset",
+    "source_locator": "HDMI Licensing, HDMI 1.3 release announcement, original 165 MHz and 4.95 Gbit/s single-link rate",
+    "conversion_note": "Multiply by 1,000,000,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "5 Gigabit Ethernet",
@@ -571,18 +627,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "line rate"
+      "measurement": "nominal 5GBASE-T Ethernet data rate per direction"
     },
-    "source_url": "https://en.wikipedia.org/wiki/2.5GBASE-T_and_5GBASE-T",
+    "source_url": "https://standards.ieee.org/ieee/802.3bz/6003/",
     "subject_key": "entity:5-gigabit-ethernet",
     "subject_type": "entity",
-    "summary": "5GBASE-T carries 5 Gbit/s over twisted-pair cabling.",
+    "summary": "5GBASE-T sends Ethernet frames at a nominal 5 Gbit/s over twisted-pair copper.",
     "value_base": 5000000000.0,
     "value_type": "measured",
     "source_value_text": "5 Gbit/s",
     "source_unit": "Gbit/s",
-    "source_basis": "Reported 5GBASE-T line rate.",
-    "conversion_note": "Converted gigabits per second to bits per second."
+    "source_basis": "5GBASE-T sends Ethernet frames at a nominal 5 Gbit/s over twisted-pair copper.",
+    "source_class": "official_dataset",
+    "source_locator": "IEEE 802.3bz-2016, 5GBASE-T amendment entry, Clause 126",
+    "conversion_note": "Multiply by 1,000,000,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "USB 3.0 SuperSpeed",
@@ -590,18 +648,20 @@
     "dimension": "information-rate",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "signaling rate"
+      "measurement": "nominal original SuperSpeed physical link signaling rate per direction"
     },
-    "source_url": "https://en.wikipedia.org/wiki/USB_3.0",
+    "source_url": "https://manuais.iessanclemente.net/images/4/4b/USB30-Specification-2008.pdf",
     "subject_key": "entity:usb-3-0-superspeed",
     "subject_type": "entity",
-    "summary": "USB 3.0 SuperSpeed signaling runs at 5 Gbit/s.",
+    "summary": "The original USB 3.0 SuperSpeed link signals at 5 Gbit/s per direction.",
     "value_base": 5000000000.0,
     "value_type": "measured",
     "source_value_text": "5 Gbit/s",
     "source_unit": "Gbit/s",
-    "source_basis": "Reported USB 3.0 signaling rate.",
-    "conversion_note": "Converted gigabits per second to bits per second."
+    "source_basis": "The original USB 3.0 SuperSpeed link signals at 5 Gbit/s per direction.",
+    "source_class": "official_dataset",
+    "source_locator": "Universal Serial Bus 3.0 specification rev. 1.0, §§3.1.1.1, 3.2 and 6.3.1",
+    "conversion_note": "Multiply by 1,000,000,000 to express the rate in bit/s."
   },
   {
     "canonical_name": "SATA III",
@@ -1064,5 +1124,48 @@
     "source_unit": "GB/s",
     "source_basis": "Reported HBM3 stack bandwidth.",
     "conversion_note": "Converted gigabytes per second to bits per second."
+  },
+  {
+    "canonical_name": "Opus stereo music",
+    "category": "media",
+    "dimension": "information-rate",
+    "display_eligible": true,
+    "qualifiers": {
+      "measurement": "representative encoded bitrate for fullband stereo music with 20 ms frames"
+    },
+    "subject_key": "entity:opus-stereo-music",
+    "subject_type": "entity",
+    "source_url": "https://datatracker.ietf.org/doc/html/rfc6716#section-2.1.1",
+    "source_class": "official_dataset",
+    "summary": "Opus recommends up to 128 kbit/s within its starting range for fullband stereo music.",
+    "value_base": 128000.0,
+    "value_type": "measured",
+    "source_value_text": "64–128 kbit/s, upper endpoint selected",
+    "source_unit": "kbit/s",
+    "source_basis": "RFC 6716 §2.1.1 lists 64–128 kbit/s as a recommended range for fullband stereo music with 20 ms frames. The selected figure is a representative operating point.",
+    "source_locator": "IETF RFC 6716 §2.1.1, upper end of the recommended range for fullband stereo music",
+    "conversion_note": "Multiply by 1,000 to express the rate in bit/s."
+  },
+  {
+    "canonical_name": "Psyche laser video downlink",
+    "category": "astronomy",
+    "dimension": "information-rate",
+    "display_eligible": true,
+    "qualifiers": {
+      "measurement": "demonstrated optical downlink bit rate from 31 million km"
+    },
+    "subject_key": "entity:psyche-laser-video-downlink",
+    "subject_type": "entity",
+    "source_url": "https://www.nasa.gov/missions/psyche-mission/nasas-optical-comms-demo-transmits-data-over-140-million-miles/",
+    "source_class": "official_dataset",
+    "summary": "Psyche's laser communications experiment sent video to Earth at 267 Mbit/s in December 2023.",
+    "value_base": 267000000.0,
+    "value_type": "measured",
+    "source_value_text": "267 Mbit/s",
+    "source_unit": "Mbit/s",
+    "source_basis": "Psyche's laser communications experiment sent video to Earth at 267 Mbit/s in December 2023.",
+    "source_locator": "NASA Psyche mission, Dec. 11, 2023 deep-space optical video demonstration",
+    "conversion_note": "Multiply by 1,000,000 to express the rate in bit/s.",
+    "snapshot_date": "2023-12-11"
   }
 ]
