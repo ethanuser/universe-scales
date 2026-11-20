@@ -5,15 +5,20 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "derivation": "(4/3)*pi*r^3",
-      "measurement": "volume"
+      "derivation": "(4/3)*pi*(radius_fm*1e-15)^3",
+      "measurement": "charge-radius sphere volume",
+      "radius_fm": 0.84075,
+      "radius_standard_uncertainty_fm": 0.00064,
+      "boundary": "Geometric comparison using the spread of electric charge as a radius. No physical surface is implied."
     },
-    "source_url": "https://en.wikipedia.org/wiki/Proton",
+    "source_url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf",
     "subject_key": "entity:proton",
     "subject_type": "entity",
-    "summary": "Geometric volume implied by the proton charge radius.",
+    "summary": "Volume of a sphere drawn to the proton root-mean-square charge radius, rounded to two significant figures.",
     "value_base": 2.5e-45,
-    "value_type": "derived"
+    "value_type": "derived",
+    "source_locator": "2022 CODATA, abbreviated table, proton rms charge radius",
+    "source_value_text": "Proton root-mean-square charge radius 0.84075 ± 0.00064 fm"
   },
   {
     "canonical_name": "Water molecule volume",
@@ -107,7 +112,7 @@
       "temperature_c": 37
     },
     "source_locator": "Puck, Marcus and Cieciura (1956), Table I, column A, printed page 280 (PDF page 8); measurement method on page 279",
-    "source_url": "https://bionumbers.hms.harvard.edu/files/273.full.pdf",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2136583/",
     "source_value_text": "Cell volume (3.7 ± 1.5) × 10^3 µm^3, mean ± standard deviation",
     "subject_key": "entity:human-cell",
     "subject_type": "entity",
@@ -121,15 +126,19 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "derivation": "(4/3)*pi*r^3",
-      "measurement": "volume"
+      "derivation": "pi*(diameter_mm*1e-3)^3/6, rounded to one significant figure",
+      "measurement": "single-grain spherical proxy",
+      "diameter_mm": 1,
+      "boundary": "One idealized grain at the very-coarse-sand threshold. Intergranular space is excluded."
     },
-    "source_url": "https://en.wikipedia.org/wiki/Sand",
+    "source_url": "https://pubs.usgs.gov/sir/2007/5254/sir2007-5254.pdf",
     "subject_key": "scenario:grain-of-sand-volume",
     "subject_type": "scenario",
-    "summary": "Volume of a representative 1 mm sand grain treated as a sphere.",
+    "summary": "Rounded volume of a 1 mm diameter sphere representing a very coarse sand grain.",
     "value_base": 5e-10,
-    "value_type": "derived"
+    "value_type": "derived",
+    "source_locator": "USGS Scientific Investigations Report 2007-5254, Appendix A, Table A1",
+    "source_value_text": "1 mm, lower diameter boundary of very coarse sand"
   },
   {
     "canonical_name": "Raindrop volume",
@@ -137,15 +146,20 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "derivation": "(4/3)*pi*r^3",
-      "measurement": "volume"
+      "derivation": "pi*(diameter_mm*1e-3)^3/6, rounded to two significant figures",
+      "measurement": "liquid volume at a stated equivalent spherical diameter",
+      "diameter_mm": 5,
+      "diameter_convention": "Diameter of a sphere with the same water volume."
     },
-    "source_url": "https://en.wikipedia.org/wiki/Raindrop",
+    "source_url": "https://gpm.nasa.gov/science/anatomy-of-a-raindrop",
     "subject_key": "scenario:raindrop",
     "subject_type": "scenario",
-    "summary": "Volume of a 5 mm raindrop treated as a sphere.",
+    "summary": "Rounded water volume of a large raindrop with a 5 mm equivalent spherical diameter.",
     "value_base": 6.5e-08,
-    "value_type": "derived"
+    "value_type": "derived",
+    "source_locator": "NASA GPM, Farewell, Cloud Country",
+    "source_value_text": "Large drops distort at diameters above about 4.5 mm",
+    "source_basis": "A 5 mm equivalent diameter is an illustrative large raindrop, not a measured mean."
   },
   {
     "canonical_name": "Teaspoon",
@@ -153,14 +167,18 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "volume"
+      "measurement": "metric measuring-spoon capacity",
+      "boundary": "A level measuring spoon. The 5 mL convention also matches U.S. nutrition labeling."
     },
-    "source_url": "https://en.wikipedia.org/wiki/Teaspoon",
+    "source_url": "https://www.nist.gov/pml/owm/metric-si/metric-kitchen/metric-kitchen-cooking-measurement-equivalencies",
     "subject_key": "scenario:teaspoon",
     "subject_type": "scenario",
-    "summary": "Volume of one teaspoon.",
+    "summary": "Capacity of a 5 mL metric measuring teaspoon.",
     "value_base": 5e-06,
-    "value_type": "measured"
+    "value_type": "measured",
+    "source_locator": "NIST Metric Kitchen, spoon equivalents",
+    "source_value_text": "1 measuring teaspoon, 5 mL",
+    "conversion_note": "5 mL × 10^-6 m^3/mL."
   },
   {
     "canonical_name": "Coffee mug",
@@ -168,14 +186,17 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "capacity"
+      "measurement": "rated liquid capacity"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Mug",
+    "source_url": "https://www.ikea.com/se/en/p/vaerdera-mug-white-10277366/",
     "subject_key": "scenario:coffee-mug",
     "subject_type": "scenario",
-    "summary": "Representative capacity of a coffee mug.",
+    "summary": "Rated 300 mL capacity of an IKEA VÄRDERA coffee mug.",
     "value_base": 0.0003,
-    "value_type": "derived"
+    "value_type": "measured",
+    "source_locator": "IKEA VÄRDERA article 102.773.66, Measurements",
+    "source_value_text": "30 cL",
+    "conversion_note": "30 cL = 300 mL = 0.0003 m^3."
   },
   {
     "canonical_name": "Human body volume",
@@ -183,15 +204,19 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "body volume"
+      "measurement": "air-displacement body volume",
+      "boundary": "Corrected body volume, represented independently of the displayed clothed scan."
     },
-    "source_url": "https://en.wikipedia.org/wiki/Human_body",
+    "source_url": "https://macau.uni-kiel.de/servlets/MCRFileNodeServlet/dissertation_derivate_00000709/d709.pdf",
     "subject_key": "entity:human",
     "subject_type": "entity",
-    "summary": "Representative displaced volume of an adult human body.",
+    "summary": "Representative rounded adult body volume anchored to a measured cohort mean.",
     "value_base": 0.07,
-    "value_type": "derived",
-    "wikidata_key": "human"
+    "value_type": "measured",
+    "wikidata_key": "human",
+    "source_locator": "Christine Becker, Kiel dissertation, Table 4 (p. 32), corrected body volume for women aged 60 or above",
+    "source_value_text": "70.2 ± 9.7 L, mean ± standard deviation, 21 participants",
+    "conversion_note": "70.2 L rounded to 70 L for the scale, with 1 L = 0.001 m^3."
   },
   {
     "canonical_name": "Family car envelope volume",
@@ -199,14 +224,21 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "outer envelope volume"
+      "measurement": "rectangular exterior envelope",
+      "length_in": 184.8,
+      "width_in": 70.9,
+      "height_in": 55.7,
+      "boundary": "Box from published overall dimensions. Includes space outside the curved body.",
+      "derivation": "length_in*width_in*height_in*(0.0254)^3, rounded to two significant figures"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Car",
+    "source_url": "https://www.hondainfocenter.com/2026/Civic-Sedan/Feature-Guide/Civic-Sedan-Specifications/",
     "subject_key": "scenario:family-car-envelope",
     "subject_type": "scenario",
-    "summary": "Approximate outer envelope volume of a family car.",
+    "summary": "Rounded rectangular exterior envelope of a 2026 Honda Civic sedan.",
     "value_base": 12.0,
-    "value_type": "derived"
+    "value_type": "derived",
+    "source_locator": "2026 Honda Civic Sedan specifications, Exterior Measurements",
+    "source_value_text": "184.8 in long, 70.9 in wide, 55.7 in high"
   },
   {
     "canonical_name": "City bus envelope volume",
@@ -214,14 +246,21 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "outer envelope volume"
+      "measurement": "rectangular exterior envelope",
+      "length_m": 8.99,
+      "width_m": 2.3,
+      "height_m": 3.045,
+      "boundary": "Box from published overall dimensions, including open space under the bus.",
+      "derivation": "length_m*width_m*height_m, rounded to three significant figures"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Bus",
+    "source_url": "https://www.isuzu.co.jp/product/bus/ergamio_rt/common/pdf/ergamio_rt_syogen.pdf",
     "subject_key": "scenario:bus-envelope",
     "subject_type": "scenario",
-    "summary": "Approximate outer envelope volume of a city bus.",
-    "value_base": 75.0,
-    "value_type": "derived"
+    "summary": "Rounded rectangular exterior envelope of an Isuzu Erga Mio 2KG-LR290J5.",
+    "value_base": 63.0,
+    "value_type": "derived",
+    "source_locator": "Isuzu Erga Mio 2KG-LR290J5 specifications, overall vehicle dimensions",
+    "source_value_text": "8,990 mm long, 2,300 mm wide, 3,045 mm high"
   },
   {
     "canonical_name": "House interior volume",
@@ -229,14 +268,22 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "interior volume"
+      "measurement": "combined interior envelope of the living stories",
+      "length_m": 10,
+      "width_m": 8,
+      "ceiling_height_m": 2.5,
+      "storeys": 2,
+      "boundary": "Interior floor envelopes include thin partitions and exclude the attic and the thickness of the floor between stories.",
+      "derivation": "storeys*length_m*width_m*ceiling_height_m"
     },
-    "source_url": "https://en.wikipedia.org/wiki/House",
+    "source_url": "https://www.census.gov/construction/chars/highlights.html",
     "subject_key": "scenario:house-interior",
     "subject_type": "scenario",
-    "summary": "Representative interior volume of a modest detached house.",
+    "summary": "Combined interior envelope of two 80 m^2 stories under 2.5 m ceilings.",
     "value_base": 400.0,
-    "value_type": "derived"
+    "value_type": "derived",
+    "source_locator": "U.S. Census Bureau, Characteristics of New Housing, Floor Area",
+    "source_basis": "Design example. Census statistics give floor-area context for new houses, not the model dimensions or volume."
   },
   {
     "canonical_name": "Great Pyramid of Giza volume",
@@ -524,15 +571,19 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "derivation": "(4/3)*pi*r^3",
-      "measurement": "volume"
+      "derivation": "(4/3)*pi*radius_m^3",
+      "measurement": "Bohr-radius sphere volume",
+      "radius_m": 5.29177210544e-11,
+      "boundary": "Characteristic sphere for the nonrelativistic ground-state model with a fixed nucleus. The orbital has no sharp outer surface."
     },
-    "source_url": "https://en.wikipedia.org/wiki/Hydrogen_atom",
+    "source_url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf",
     "subject_key": "entity:hydrogen-atom",
     "subject_type": "entity",
-    "summary": "Geometric volume implied by the Bohr radius.",
+    "summary": "Volume of a sphere drawn to the Bohr radius, rounded to two significant figures.",
     "value_base": 6.2e-31,
-    "value_type": "derived"
+    "value_type": "derived",
+    "source_locator": "2022 CODATA, abbreviated table, Atomic and Nuclear, Bohr radius",
+    "source_value_text": "Bohr radius 5.29177210544 × 10^-11 m"
   },
   {
     "canonical_name": "SARS-CoV-2 virion volume",
@@ -546,12 +597,14 @@
       "specimen": "Ke et al. 2020, unconcentrated VeroE6 virions, Extended Data Fig. 1a; same sample mean as Length Virus",
       "boundary": "lipid envelope, excluding spikes; sphere evaluated at the mean diameter, not the population mean of areas or volumes"
     },
-    "source_url": "https://pubmed.ncbi.nlm.nih.gov/32805734/",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7116492/",
     "subject_key": "entity:sars-cov-2",
     "subject_type": "entity",
     "summary": "Volume of a sphere with the 91 nm mean envelope diameter used for Virus in Length, excluding spikes.",
     "value_base": 3.945688529263856e-22,
-    "value_type": "derived"
+    "value_type": "derived",
+    "source_locator": "Ke et al. (2020), Results and Extended Data Figure 1a, diameter to the outside of the lipid bilayer",
+    "source_value_text": "Mean envelope diameter 91 nm, standard deviation 11 nm, 179 particles"
   },
   {
     "canonical_name": "Grain of salt volume",
@@ -570,13 +623,16 @@
     "subject_type": "scenario",
     "summary": "Volume of a representative 0.5 mm canning-salt grain approximated as a sphere.",
     "value_base": 6.544984694978736e-11,
-    "value_type": "derived"
+    "value_type": "derived",
+    "source_locator": "University of California Agriculture and Natural Resources, Figure 1 and Table 1",
+    "source_value_text": "Morton Canning & Pickling Salt grains, typically about 0.5 mm across",
+    "source_basis": "The reported characteristic width sets the diameter of an idealized sphere."
   },
   {
     "canonical_name": "Soda can",
     "category": "everyday",
     "dimension": "volume",
-    "display_eligible": true,
+    "display_eligible": false,
     "qualifiers": {
       "measurement": "capacity"
     },
@@ -593,14 +649,17 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "capacity"
+      "measurement": "nominal wine fill"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Wine_bottle",
+    "source_url": "https://eur-lex.europa.eu/eli/dir/2007/45/oj/eng",
     "subject_key": "scenario:wine-bottle",
     "subject_type": "scenario",
-    "summary": "Capacity of a typical wine bottle.",
+    "summary": "Nominal liquid fill of a 750 mL bottle of still wine.",
     "value_base": 0.00075,
-    "value_type": "measured"
+    "value_type": "measured",
+    "source_locator": "Directive 2007/45/EC, annex, nominal quantities for prepacked still wine",
+    "source_value_text": "750 mL, one of the listed nominal quantities",
+    "conversion_note": "750 mL × 10^-6 m^3/mL."
   },
   {
     "canonical_name": "Bucket",
@@ -608,14 +667,17 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "capacity"
+      "measurement": "rated liquid capacity"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Bucket",
+    "source_url": "https://www.keeeper.com/product/mika/",
     "subject_key": "scenario:bucket",
     "subject_type": "scenario",
-    "summary": "Representative capacity of a household bucket.",
+    "summary": "Rated capacity of the 10 L keeeper Mika household bucket.",
     "value_base": 0.01,
-    "value_type": "derived"
+    "value_type": "measured",
+    "source_locator": "keeeper Mika 10 L bucket, capacity and internal markings",
+    "source_value_text": "10 L rated capacity; internal scale marked from 1 to 10 L",
+    "conversion_note": "10 L × 10^-3 m^3/L."
   },
   {
     "canonical_name": "Bathtub",
@@ -623,14 +685,17 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "capacity"
+      "measurement": "water capacity to overflow"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Bathtub",
+    "source_url": "https://me.kohler.com/wp-content/uploads/2022/01/K-21351T-ACH-0_spec_sheet.pdf",
     "subject_key": "scenario:bathtub",
     "subject_type": "scenario",
-    "summary": "Representative fill volume of a household bathtub.",
+    "summary": "Water capacity of an empty Kohler Evok bath filled to the overflow.",
     "value_base": 0.15,
-    "value_type": "derived"
+    "value_type": "measured",
+    "source_locator": "Kohler Evok K-21351T-ACH-0, Capacity to Overflow",
+    "source_value_text": "150 L to overflow",
+    "conversion_note": "150 L × 10^-3 m^3/L."
   },
   {
     "canonical_name": "Room volume",
@@ -638,20 +703,27 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "interior volume"
+      "measurement": "empty room envelope",
+      "length_m": 4,
+      "width_m": 3,
+      "ceiling_height_m": 2.5,
+      "derivation": "length_m*width_m*ceiling_height_m"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Room",
+    "source_url": "https://www.epa.gov/sites/default/files/2018-07/documents/guide_to_air_cleaners_in_the_home_2nd_edition.pdf",
     "subject_key": "scenario:room-volume",
     "subject_type": "scenario",
-    "summary": "Representative interior volume of a single room.",
+    "summary": "Empty interior volume of a 4 m by 3 m room under a 2.5 m ceiling.",
     "value_base": 30.0,
-    "value_type": "derived"
+    "value_type": "derived",
+    "source_locator": "U.S. EPA Guide to Air Cleaners in the Home, portable air cleaner sizing and ceiling height",
+    "source_value_text": "Sizing guidance assumes an 8 ft ceiling and notes the effect of higher ceilings.",
+    "source_basis": "This is a geometric example with chosen interior dimensions. The EPA guide supports the air-volume context, not the room dimensions."
   },
   {
     "canonical_name": "Shipping container",
     "category": "engineering",
     "dimension": "volume",
-    "display_eligible": true,
+    "display_eligible": false,
     "qualifiers": {
       "measurement": "internal volume"
     },
@@ -668,14 +740,22 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "interior volume"
+      "measurement": "interior envelope including internal partitions",
+      "length_m": 8,
+      "width_m": 6,
+      "ceiling_height_m": 2.5,
+      "bedrooms": 1,
+      "derivation": "length_m*width_m*ceiling_height_m"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Apartment",
+    "source_url": "https://www.gov.uk/government/publications/technical-housing-standards-nationally-described-space-standard/technical-housing-standards-nationally-described-space-standard",
     "subject_key": "scenario:apartment-volume",
     "subject_type": "scenario",
-    "summary": "Representative interior volume of a modest apartment.",
+    "summary": "Interior envelope of a modeled 48 m^2 one-bedroom apartment under a 2.5 m ceiling.",
     "value_base": 120.0,
-    "value_type": "derived"
+    "value_type": "derived",
+    "source_locator": "England’s nationally described space standard, Table 1 and paragraph 10(i)",
+    "source_value_text": "39 m^2 for a one-bedroom, one-person dwelling (37 m^2 with shower room), 50 m^2 for a one-storey, one-bedroom, two-person dwelling.",
+    "source_basis": "Design example. The cited standard provides floor-area and ceiling-height context only."
   },
   {
     "canonical_name": "Swimming pool",
@@ -683,14 +763,21 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "water volume"
+      "measurement": "water volume",
+      "length_m": 8,
+      "width_m": 4,
+      "water_depth_m": 1.25,
+      "boundary": "Rectangular water body above a flat floor.",
+      "derivation": "length_m*width_m*water_depth_m"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Swimming_pool",
+    "source_url": "https://basc.pnnl.gov/resource-guides/variable-speed-pool-pumps",
     "subject_key": "scenario:swimming-pool",
     "subject_type": "scenario",
-    "summary": "Representative volume of a small backyard swimming pool.",
+    "summary": "Water volume of a modeled 8 m by 4 m backyard pool filled to a uniform 1.25 m depth.",
     "value_base": 40.0,
-    "value_type": "derived"
+    "value_type": "derived",
+    "source_locator": "Pacific Northwest National Laboratory, calculating pool volume for a flat-bottomed rectangular pool",
+    "source_basis": "The reference documents the volume method. The dimensions and uniform water depth are chosen for this example."
   },
   {
     "canonical_name": "Olympic swimming pool",
@@ -726,7 +813,7 @@
     "canonical_name": "Hydrogen atom volume",
     "category": "physics",
     "dimension": "volume",
-    "display_eligible": true,
+    "display_eligible": false,
     "qualifiers": {
       "measurement": "effective atomic volume"
     },
@@ -770,20 +857,23 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "cell volume"
+      "measurement": "representative mean cell volume"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Red_blood_cell",
+    "source_url": "https://onlinelibrary.wiley.com/doi/10.1002/cyto.a.22215",
     "subject_key": "entity:red-blood-cell-volume",
     "subject_type": "entity",
-    "summary": "Typical volume of a human red blood cell.",
+    "summary": "Representative human red blood cell volume of 90 femtoliters.",
     "value_base": 9e-17,
-    "value_type": "measured"
+    "value_type": "measured",
+    "source_locator": "Tomaiuolo et al. (2012), Table 1, Coulter Counter blood test, five donors",
+    "source_value_text": "90.24 femtoliters, average across five donor mean cell volumes",
+    "conversion_note": "90.24 fL rounded to 90 fL, with 1 fL = 10^-18 m^3."
   },
   {
     "canonical_name": "Grain of sand volume",
     "category": "geology",
     "dimension": "volume",
-    "display_eligible": true,
+    "display_eligible": false,
     "qualifiers": {
       "measurement": "particle volume"
     },
@@ -800,14 +890,19 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "solid volume"
+      "measurement": "bulk exterior volume",
+      "nominal_cube_edge_mm": 10
     },
-    "source_url": "https://en.wikipedia.org/wiki/Sugar_cube",
+    "source_url": "https://patents.google.com/patent/EP0218570A1/en",
     "subject_key": "scenario:sugar-cube-volume",
     "subject_type": "scenario",
-    "summary": "Representative volume of a sugar cube.",
+    "summary": "Bulk volume of a small sugar cube, including gaps between its crystals.",
     "value_base": 1e-06,
-    "value_type": "derived"
+    "value_type": "derived",
+    "source_locator": "EP0218570A1, white molded pieces described in the specification",
+    "source_value_text": "Volume approximately 1 to 1.5 cm^3 per piece",
+    "source_basis": "Uses the low end of the disclosed small-piece range as a representative 1 cm^3 cube.",
+    "conversion_note": "1 cm^3 = 10^-6 m^3."
   },
   {
     "canonical_name": "Soda can volume",
@@ -815,14 +910,17 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "capacity"
+      "measurement": "nominal beverage fill"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Drink_can",
+    "source_url": "https://www.crowncork.com/beverage-packaging/products/beverage-cans/12oz-355ml-standard",
     "subject_key": "scenario:soda-can-volume",
     "subject_type": "scenario",
-    "summary": "Representative internal volume of a standard soda can.",
+    "summary": "Nominal liquid fill of a 355 mL standard soda can.",
     "value_base": 0.000355,
-    "value_type": "measured"
+    "value_type": "measured",
+    "source_locator": "Crown Beverage Packaging, 12 oz / 355 mL Standard, Specification",
+    "source_value_text": "355 mL nominal beverage volume",
+    "conversion_note": "355 mL × 10^-6 m^3/mL."
   },
   {
     "canonical_name": "Wine glass volume",
@@ -830,14 +928,17 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "serving volume"
+      "measurement": "nominal serving volume"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Wine_glass",
+    "source_url": "https://www.gov.uk/weights-measures-and-packaging-the-law/specified-quantities",
     "subject_key": "scenario:wine-glass-volume",
     "subject_type": "scenario",
-    "summary": "Representative pour volume of a wine glass.",
+    "summary": "A 175 mL by-the-glass serving of still wine in Great Britain.",
     "value_base": 0.000175,
-    "value_type": "derived"
+    "value_type": "measured",
+    "source_locator": "UK Government, Specified quantities, Alcohol by the glass, Still wine",
+    "source_value_text": "175 mL permitted by-the-glass measure for still wine",
+    "conversion_note": "175 mL × 10^-6 m^3/mL."
   },
   {
     "canonical_name": "Bathtub volume",
@@ -860,14 +961,22 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "interior air volume"
+      "measurement": "interior envelope including internal partitions",
+      "length_m": 10,
+      "width_m": 8,
+      "ceiling_height_m": 2.5,
+      "bedrooms": 2,
+      "derivation": "length_m*width_m*ceiling_height_m"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Apartment",
+    "source_url": "https://www.gov.uk/government/publications/technical-housing-standards-nationally-described-space-standard/technical-housing-standards-nationally-described-space-standard",
     "subject_key": "scenario:apartment-volume",
     "subject_type": "scenario",
-    "summary": "Representative interior volume of a small apartment.",
+    "summary": "Interior envelope of a modeled 80 m^2 two-bedroom apartment under a 2.5 m ceiling.",
     "value_base": 200.0,
-    "value_type": "derived"
+    "value_type": "derived",
+    "source_locator": "England’s nationally described space standard, Table 1 and paragraph 10(i)",
+    "source_value_text": "79 m^2 for a one-storey, two-bedroom, four-person dwelling; ceiling-height criterion 2.3 m over at least 75% of gross internal area.",
+    "source_basis": "Design example. The cited standard provides context, not the chosen dimensions."
   },
   {
     "canonical_name": "Shipping container volume",
@@ -875,14 +984,16 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "interior capacity"
+      "measurement": "nominal internal cargo capacity"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Intermodal_container",
+    "source_url": "https://www.maersk.com/~/media_sc9/maersk/local-information/files/africa/south-africa/important-information/container-type-and-sizes/dry-equipment-specifications-updated.pdf",
     "subject_key": "scenario:shipping-container-volume",
     "subject_type": "scenario",
-    "summary": "Representative internal volume of a standard shipping container.",
+    "summary": "Published interior cargo capacity of a 20-foot Maersk standard steel dry container.",
     "value_base": 33.0,
-    "value_type": "derived"
+    "value_type": "measured",
+    "source_locator": "Maersk dry equipment specifications, 20-foot standard steel container",
+    "source_value_text": "33 m^3 (1,165 ft^3) nominal interior volume"
   },
   {
     "canonical_name": "Classroom volume",
@@ -890,20 +1001,27 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "interior air volume"
+      "measurement": "empty classroom envelope",
+      "length_m": 10,
+      "width_m": 6,
+      "ceiling_height_m": 2.5,
+      "ventilation_context_source_url": "https://www.gov.uk/government/publications/building-bulletin-101-ventilation-for-school-buildings",
+      "derivation": "length_m*width_m*ceiling_height_m"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Classroom",
+    "source_url": "https://assets.publishing.service.gov.uk/media/5f23ec238fa8f57acac33720/BB103_Area_Guidelines_for_Mainstream_Schools.pdf",
     "subject_key": "scenario:classroom-volume",
     "subject_type": "scenario",
-    "summary": "Representative interior volume of a classroom.",
+    "summary": "Empty volume of a modeled 10 m by 6 m classroom with a 2.5 m ceiling.",
     "value_base": 150.0,
-    "value_type": "derived"
+    "value_type": "derived",
+    "source_locator": "Building Bulletin 103, Figures 4–6, teaching spaces and sizes",
+    "source_basis": "Design example. The school guidance provides floor-area context, and the 2.5 m ceiling is a chosen dimension."
   },
   {
     "canonical_name": "Swimming pool volume",
     "category": "recreation",
     "dimension": "volume",
-    "display_eligible": true,
+    "display_eligible": false,
     "qualifiers": {
       "measurement": "water volume"
     },
@@ -920,14 +1038,17 @@
     "dimension": "volume",
     "display_eligible": true,
     "qualifiers": {
-      "measurement": "cargo hold volume"
+      "measurement": "nominal cargo capacity"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Freight_car",
+    "source_url": "https://freightcar.com/metals/",
     "subject_key": "scenario:freight-train-car-volume",
     "subject_type": "scenario",
-    "summary": "Representative cargo volume of a freight train car.",
+    "summary": "Approximate cargo capacity of the FreightCar America 3500 open-top gondola.",
     "value_base": 100.0,
-    "value_type": "derived"
+    "value_type": "measured",
+    "source_locator": "FreightCar America, Metals, model 3500",
+    "source_value_text": "3,500 ft^3 cubic capacity",
+    "conversion_note": "3,500 ft^3 × (0.3048 m/ft)^3 ≈ 99.1 m^3, given as about 100 m^3."
   },
   {
     "canonical_name": "Mercury volume", "category": "astronomy", "dimension": "volume", "display_eligible": true,
@@ -970,5 +1091,64 @@
     "qualifiers": {"derivation": "(4/3)*pi*r^3", "measurement": "equivalent-volume sphere", "mean_radius_km": 1188.3},
     "source_url": "https://ssd.jpl.nasa.gov/planets/phys_par.html", "subject_key": "entity:pluto", "subject_type": "entity",
     "summary": "Pluto's volume is about 0.65% of Earth's, excluding its companion Charon.", "value_base": 7.02857e18, "value_type": "derived"
+  },
+  {
+    "canonical_name": "Golf ball volume",
+    "category": "everyday",
+    "dimension": "volume",
+    "display_eligible": true,
+    "qualifiers": {
+      "diameter_in": 1.68,
+      "boundary": "Smooth envelope before subtracting dimples.",
+      "measurement": "spherical envelope at the minimum permitted diameter",
+      "derivation": "pi*(diameter_in*0.0254)^3/6"
+    },
+    "subject_key": "scenario:golf-ball-envelope",
+    "subject_type": "scenario",
+    "source_url": "https://www.usga.org/content/dam/usga/pdf/Equipment/Equipment%20Rules%20Final.pdf",
+    "source_locator": "The R&A and USGA Equipment Rules, Part 4, 3. Size",
+    "source_value_text": "Minimum allowed diameter 1.680 inches (42.67 mm)",
+    "summary": "Smooth spherical envelope of a golf ball at the minimum rule diameter.",
+    "value_base": 4.068e-05,
+    "value_type": "derived"
+  },
+  {
+    "canonical_name": "Mount St. Helens debris avalanche volume",
+    "category": "geography",
+    "dimension": "volume",
+    "display_eligible": true,
+    "qualifiers": {
+      "boundary": "Rockslide deposit from the north-flank collapse. Includes voids in the deposit and excludes separate eruption products such as ashfall.",
+      "measurement": "bulk debris-avalanche deposit volume",
+      "mapping_source_url": "https://pubs.usgs.gov/of/1996/0677/"
+    },
+    "subject_key": "event:mount-st-helens-1980-debris-avalanche",
+    "subject_type": "event",
+    "source_url": "https://pubs.usgs.gov/fs/2013/3014/fs2013-3014_text.pdf",
+    "source_locator": "USGS Fact Sheet 2013-3014, May 18, 1980 landslide deposit",
+    "source_value_text": "2.5 km^3 deposit",
+    "summary": "Bulk volume of the deposit left by the May 18, 1980 Mount St. Helens debris avalanche.",
+    "conversion_note": "1 km^3 = 10^9 m^3.",
+    "value_base": 2500000000.0,
+    "value_type": "measured"
+  },
+  {
+    "canonical_name": "Mediterranean Sea volume",
+    "category": "geography",
+    "dimension": "volume",
+    "display_eligible": true,
+    "qualifiers": {
+      "boundary": "Mediterranean and adjoining seas as defined in the regional report, excluding the Black Sea.",
+      "measurement": "basin water volume"
+    },
+    "subject_key": "entity:mediterranean-sea",
+    "subject_type": "entity",
+    "source_url": "https://www.rac-spa.org/sites/default/files/meetings/nfp10/wg_359_inf_10_en.pdf",
+    "source_locator": "UNEP Mediterranean Action Plan, UNEP(DEPI)/MED WG.359/Inf.10, section 3.1",
+    "source_value_text": "3,708,000 km^3 and 2,523,000 km^2, excluding the Black Sea",
+    "summary": "Water volume of the Mediterranean including adjoining basins such as the Adriatic and Aegean, excluding the Black Sea.",
+    "conversion_note": "1 km^3 = 10^9 m^3.",
+    "value_base": 3708000000000000.0,
+    "value_type": "measured"
   }
 ]
