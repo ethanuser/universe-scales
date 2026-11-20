@@ -2,21 +2,23 @@
   "base_unit": "bytes",
   "coverage_report": {
     "bin_count": 24,
-    "candidate_count": 53,
+    "candidate_count": 57,
     "candidate_shortfall_to_preferred_target": 0,
-    "empty_bin_count": 7,
+    "duplicate_candidate_count": 0,
+    "empty_bin_count": 4,
     "preferred_max_items": 80,
-    "preferred_target_items": 50,
+    "preferred_target_items": 54,
+    "raw_candidate_count": 57,
     "required_min_items": 24,
-    "selected_count": 50,
-    "selected_primary_count": 17,
-    "selected_secondary_count": 33,
+    "selected_count": 54,
+    "selected_primary_count": 20,
+    "selected_secondary_count": 34,
     "selected_shortfall_to_required_min": 0,
     "source_class_distribution": {
-      "official_dataset": 4,
-      "secondary_reference": 46
+      "official_dataset": 38,
+      "secondary_reference": 16
     },
-    "target_selected_count": 50
+    "target_selected_count": 54
   },
   "description_format": "markdown",
   "dimension": "information",
@@ -27,24 +29,25 @@
   "items": [
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A single DNA base carries about two bits of sequence information, or one quarter of a byte.",
+      "content_status": "curated",
+      "description": "Two bits can label the base at one position on a strand of DNA. There are four standard choices, A, C, G and T, and [complementary pairing](https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet) lets the other strand be inferred from the first. Four positions fit in one byte using this simple code, the same amount of space as one ordinary English letter in a UTF-8 text file.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A single DNA base carries about two bits of sequence information, or one quarter of a byte.",
+      "description_medium": "Two bits can label the base at one position on a strand of DNA. There are four standard choices, A, C, G and T, and [complementary pairing](https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet) lets the other strand be inferred from the first. Four positions fit in one byte using this simple code, the same amount of space as one ordinary English letter in a UTF-8 text file.",
       "display_status": "display",
       "facts": {
         "canonical_name": "One DNA nucleotide",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Converted bits to bytes.",
-          "derivation_note": "bytes = 2 bits / 8",
+          "conversion_note": "The fractional byte is a per-base contribution to a packed sequence.",
+          "derivation_note": "bytes = log2(4) / 8 in a fixed-width code for unambiguous bases",
           "method": "derived",
           "original_value_text": "0.25",
-          "source_basis": "A four-symbol DNA alphabet carries two bits per nucleotide in an information-theoretic encoding.",
-          "source_unit": "bits per base",
-          "source_url": "https://en.wikipedia.org/wiki/DNA",
-          "source_value_text": "2"
+          "source_basis": "NHGRI identifies four standard DNA bases. The code assigns the same number of bits to each possible base.",
+          "source_locator": "Definition, four DNA bases and complementary pairing",
+          "source_unit": "possible bases",
+          "source_url": "https://www.genome.gov/genetics-glossary/Base-Pair",
+          "source_value_text": "4"
         }
       },
       "hook": null,
@@ -53,19 +56,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/DNA",
+      "source": "https://www.genome.gov/genetics-glossary/Base-Pair",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-dna",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-genome-gov-genetics-glossary-base-pair",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.genome.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "DNA",
-          "url": "https://en.wikipedia.org/wiki/DNA"
+          "title": "Base-Pair",
+          "url": "https://www.genome.gov/genetics-glossary/Base-Pair"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -79,30 +82,147 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "A single DNA base carries about two bits of sequence information, or one quarter of a byte.",
+      "summary_short": "Each position in a DNA sequence has four standard base choices.",
       "value": 0.25,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A UUID is 128 bits long, making it 16 bytes of binary information.",
+      "content_status": "curated",
+      "description": "An ASCII character such as A has a seven-bit code. That is enough room for the English alphabet in upper and lower case, digits, punctuation and control codes like carriage return. A file normally gives each ASCII character a whole byte, and [UTF-8](https://www.unicode.org/faq/utf_bom.html) preserves the same single-byte codes for this set.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A UUID is 128 bits long, making it 16 bytes of binary information.",
+      "description_medium": "An ASCII character such as A has a seven-bit code. That is enough room for the English alphabet in upper and lower case, digits, punctuation and control codes like carriage return. A file normally gives each ASCII character a whole byte, and [UTF-8](https://www.unicode.org/faq/utf_bom.html) preserves the same single-byte codes for this set.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "One ASCII character",
+        "ingest_source": "dataset/raw/curated/information.json",
+        "source_trace": {
+          "conversion_note": "7 bits / 8 = 0.875 bytes before padding.",
+          "method": "derived",
+          "original_value_text": "0.875",
+          "source_basis": "One 7-bit code for one of 128 ASCII positions. Counts the code width when packed without padding.",
+          "source_locator": "RFC 20, US-ASCII code and embedding in an 8-bit byte",
+          "source_unit": "bits",
+          "source_url": "https://www.rfc-editor.org/rfc/rfc20",
+          "source_value_text": "7"
+        }
+      },
+      "hook": null,
+      "id": "obs:information:scenario-information-one-ascii-character",
+      "name": "One ASCII character",
+      "qualifiers": {},
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.rfc-editor.org/rfc/rfc20",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-rfc-editor-org-rfc-rfc20",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.rfc-editor.org",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "rfc20",
+          "url": "https://www.rfc-editor.org/rfc/rfc20"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-information-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/information.json",
+          "url": "repo://dataset/raw/curated/information.json"
+        }
+      ],
+      "summary_short": "One packed ASCII code takes seven bits.",
+      "value": 0.875,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "The [grinning face emoji](https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f600/) is one numbered character in Unicode. It takes four bytes in UTF-8, as much space as four plain ASCII letters. Other emoji can combine multiple characters in a single displayed symbol, so even two strings that look like one emoji apiece can have different sizes on disk.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "The [grinning face emoji](https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f600/) is one numbered character in Unicode. It takes four bytes in UTF-8, as much space as four plain ASCII letters. Other emoji can combine multiple characters in a single displayed symbol, so even two strings that look like one emoji apiece can have different sizes on disk.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Grinning face emoji in UTF-8",
+        "ingest_source": "dataset/raw/curated/information.json",
+        "source_trace": {
+          "method": "direct",
+          "original_value_text": "4.0",
+          "source_basis": "UTF-8 encoding of the single Unicode code point U+1F600. Counts the plain character alone.",
+          "source_locator": "RFC 3629 section 3, U+10000 through U+10FFFF use four octets. Unicode Emoji Charts identify GRINNING FACE as U+1F600.",
+          "source_unit": "octets",
+          "source_url": "https://www.rfc-editor.org/rfc/rfc3629#section-3",
+          "source_value_text": "4"
+        }
+      },
+      "hook": null,
+      "id": "obs:information:scenario-information-grinning-face-emoji-utf8",
+      "name": "Grinning face emoji in UTF-8",
+      "qualifiers": {},
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.rfc-editor.org/rfc/rfc3629#section-3",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-rfc-editor-org-rfc-rfc3629-section-3",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.rfc-editor.org",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "rfc3629",
+          "url": "https://www.rfc-editor.org/rfc/rfc3629#section-3"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-information-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/information.json",
+          "url": "repo://dataset/raw/curated/information.json"
+        }
+      ],
+      "summary_short": "The single grinning face character occupies four UTF-8 bytes.",
+      "value": 4.0,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "A UUID takes 16 bytes in binary and can identify things like files or database records. A randomly generated UUID lets two systems create identifiers independently with an extremely small chance of choosing the same one. The familiar [hexadecimal](https://www.rfc-editor.org/rfc/rfc4648#section-8) form is longer because it spells out the bits with 32 digits and adds four hyphens.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "A UUID takes 16 bytes in binary and can identify things like files or database records. A randomly generated UUID lets two systems create identifiers independently with an extremely small chance of choosing the same one. The familiar [hexadecimal](https://www.rfc-editor.org/rfc/rfc4648#section-8) form is longer because it spells out the bits with 32 digits and adds four hyphens.",
       "display_status": "display",
       "facts": {
         "canonical_name": "UUID",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Converted bits to bytes.",
-          "derivation_note": "bytes = 128 bits / 8",
+          "conversion_note": "128 bits / 8 = 16 bytes.",
           "method": "derived",
           "original_value_text": "16.0",
-          "source_basis": "UUIDs are 128-bit identifiers.",
+          "source_basis": "RFC 9562 specifies a fixed 128-bit binary identifier, including version and variant fields.",
+          "source_locator": "Sections 4 and 5.4, format and random UUIDs",
           "source_unit": "bits",
-          "source_url": "https://en.wikipedia.org/wiki/Universally_unique_identifier",
+          "source_url": "https://www.rfc-editor.org/rfc/rfc9562",
           "source_value_text": "128"
         }
       },
@@ -112,19 +232,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Universally_unique_identifier",
+      "source": "https://www.rfc-editor.org/rfc/rfc9562",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-universally-unique-identifier",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-rfc-editor-org-rfc-rfc9562",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.rfc-editor.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Universally unique identifier",
-          "url": "https://en.wikipedia.org/wiki/Universally_unique_identifier"
+          "title": "rfc9562",
+          "url": "https://www.rfc-editor.org/rfc/rfc9562"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -138,29 +258,31 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "A UUID is 128 bits long, making it 16 bytes of binary information.",
+      "summary_short": "A binary universally unique identifier is 16 bytes wide.",
       "value": 16.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The minimum IPv4 packet header is 20 bytes before options or payload are added.",
+      "content_status": "curated",
+      "description": "An IPv4 packet starts with at least 20 bytes of addressing and delivery information. The header holds two 32-bit addresses and a [time to live](https://www.rfc-editor.org/rfc/rfc1812#section-5.3.1) field that routers reduce as they forward it. Those 20 bytes are the minimum overhead even for a packet that carries just one byte of data.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The minimum IPv4 packet header is 20 bytes before options or payload are added.",
+      "description_medium": "An IPv4 packet starts with at least 20 bytes of addressing and delivery information. The header holds two 32-bit addresses and a [time to live](https://www.rfc-editor.org/rfc/rfc1812#section-5.3.1) field that routers reduce as they forward it. Those 20 bytes are the minimum overhead even for a packet that carries just one byte of data.",
       "display_status": "display",
       "facts": {
         "canonical_name": "IPv4 header",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "method": "direct",
+          "derivation_note": "bytes = 5 x 32 / 8",
+          "method": "derived",
           "original_value_text": "20.0",
-          "source_basis": "Reported minimum IPv4 header size.",
-          "source_unit": "bytes",
-          "source_url": "https://en.wikipedia.org/wiki/IPv4",
-          "source_value_text": "20"
+          "source_basis": "The minimum Internet Header Length is five 32-bit words, covering the fixed header without options.",
+          "source_locator": "Section 3.1, Internet Header Length (IHL)",
+          "source_unit": "32-bit words",
+          "source_url": "https://www.rfc-editor.org/rfc/rfc791",
+          "source_value_text": "5"
         }
       },
       "hook": null,
@@ -169,19 +291,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/IPv4",
+      "source": "https://www.rfc-editor.org/rfc/rfc791",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-ipv4",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-rfc-editor-org-rfc-rfc791",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.rfc-editor.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "IPv4",
-          "url": "https://en.wikipedia.org/wiki/IPv4"
+          "title": "rfc791",
+          "url": "https://www.rfc-editor.org/rfc/rfc791"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -195,30 +317,30 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "The minimum IPv4 packet header is 20 bytes before options or payload are added.",
+      "summary_short": "The minimum IPv4 header takes 20 bytes before packet data.",
       "value": 20.0,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A SHA-256 hash output is 256 bits, or 32 bytes.",
+      "content_status": "curated",
+      "description": "A [cryptographic hash](https://csrc.nist.gov/glossary/term/cryptographic_hash_function) turns a message into a fixed-size fingerprint. A one-line note and a gigabyte download both produce a 32-byte SHA-256 digest, and a tiny edit can change the fingerprint throughout. If you already have the expected fingerprint from a trusted source, those 32 bytes are enough to check whether a download matches.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A SHA-256 hash output is 256 bits, or 32 bytes.",
+      "description_medium": "A [cryptographic hash](https://csrc.nist.gov/glossary/term/cryptographic_hash_function) turns a message into a fixed-size fingerprint. A one-line note and a gigabyte download both produce a 32-byte SHA-256 digest, and a tiny edit can change the fingerprint throughout. If you already have the expected fingerprint from a trusted source, those 32 bytes are enough to check whether a download matches.",
       "display_status": "display",
       "facts": {
         "canonical_name": "SHA-256 digest",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Converted bits to bytes.",
-          "derivation_note": "bytes = 256 bits / 8",
+          "conversion_note": "256 bits / 8 = 32 bytes. Hexadecimal text takes 64 ASCII bytes.",
           "method": "derived",
           "original_value_text": "32.0",
-          "source_basis": "SHA-256 produces 256-bit digests.",
+          "source_basis": "FIPS 180-4 specifies a 256-bit binary result for SHA-256.",
+          "source_locator": "FIPS 180-4, sections 3.2 and 6.2",
           "source_unit": "bits",
-          "source_url": "https://en.wikipedia.org/wiki/SHA-2",
+          "source_url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
           "source_value_text": "256"
         }
       },
@@ -228,19 +350,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/SHA-2",
+      "source": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-sha-2",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-csrc-nist-gov-pubs-fips-180-4-upd1-final",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "csrc.nist.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "SHA-2",
-          "url": "https://en.wikipedia.org/wiki/SHA-2"
+          "title": "final",
+          "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -254,29 +376,31 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "A SHA-256 hash output is 256 bits, or 32 bytes.",
+      "summary_short": "SHA-256 gives any input a fixed 32-byte fingerprint.",
       "value": 32.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The fixed IPv6 header is 40 bytes long.",
+      "content_status": "curated",
+      "description": "The IPv6 base header uses 40 bytes, and its two addresses account for 32 of them. Each [IPv6 address](https://www.rfc-editor.org/rfc/rfc4291) takes as much space as a whole binary UUID. IPv6 keeps the base header the same size in every packet and puts optional information in extension headers that follow it, so 40 bytes is the starting cost.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The fixed IPv6 header is 40 bytes long.",
+      "description_medium": "The IPv6 base header uses 40 bytes, and its two addresses account for 32 of them. Each [IPv6 address](https://www.rfc-editor.org/rfc/rfc4291) takes as much space as a whole binary UUID. IPv6 keeps the base header the same size in every packet and puts optional information in extension headers that follow it, so 40 bytes is the starting cost.",
       "display_status": "display",
       "facts": {
         "canonical_name": "IPv6 header",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "method": "direct",
+          "derivation_note": "bytes = (4 + 8 + 20 + 16 + 8 + 8 + 128 + 128) / 8 from the header diagram",
+          "method": "derived",
           "original_value_text": "40.0",
-          "source_basis": "Reported IPv6 fixed header size.",
-          "source_unit": "bytes",
-          "source_url": "https://en.wikipedia.org/wiki/IPv6",
-          "source_value_text": "40"
+          "source_basis": "The fixed IPv6 base header comprises 320 bits. Extension headers follow it when present.",
+          "source_locator": "Section 3, IPv6 Header Format, and section 4, extension headers",
+          "source_unit": "bits",
+          "source_url": "https://www.rfc-editor.org/rfc/rfc8200",
+          "source_value_text": "320"
         }
       },
       "hook": null,
@@ -285,19 +409,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/IPv6",
+      "source": "https://www.rfc-editor.org/rfc/rfc8200",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-ipv6",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-rfc-editor-org-rfc-rfc8200",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.rfc-editor.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "IPv6",
-          "url": "https://en.wikipedia.org/wiki/IPv6"
+          "title": "rfc8200",
+          "url": "https://www.rfc-editor.org/rfc/rfc8200"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -311,30 +435,30 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "The fixed IPv6 header is 40 bytes long.",
+      "summary_short": "The fixed IPv6 base header takes 40 bytes.",
       "value": 40.0,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A SHA-512 hash output is 512 bits, or 64 bytes.",
+      "content_status": "curated",
+      "description": "SHA-512 produces a 64-byte [digest](https://csrc.nist.gov/glossary/term/message_digest), twice the size of a SHA-256 digest. The extra bits give vastly more possible fingerprints, which makes it much harder in principle to find two messages with the same digest. A short note and a long recording still use the same 64 bytes for their fingerprints.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A SHA-512 hash output is 512 bits, or 64 bytes.",
+      "description_medium": "SHA-512 produces a 64-byte [digest](https://csrc.nist.gov/glossary/term/message_digest), twice the size of a SHA-256 digest. The extra bits give vastly more possible fingerprints, which makes it much harder in principle to find two messages with the same digest. A short note and a long recording still use the same 64 bytes for their fingerprints.",
       "display_status": "display",
       "facts": {
         "canonical_name": "SHA-512 digest",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Converted bits to bytes.",
-          "derivation_note": "bytes = 512 bits / 8",
+          "conversion_note": "512 bits / 8 = 64 bytes. Hexadecimal text takes 128 ASCII bytes.",
           "method": "derived",
           "original_value_text": "64.0",
-          "source_basis": "SHA-512 produces 512-bit digests.",
+          "source_basis": "FIPS 180-4 specifies a 512-bit binary result for SHA-512.",
+          "source_locator": "FIPS 180-4, sections 3.2 and 6.4",
           "source_unit": "bits",
-          "source_url": "https://en.wikipedia.org/wiki/SHA-2",
+          "source_url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
           "source_value_text": "512"
         }
       },
@@ -344,19 +468,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/SHA-2",
+      "source": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-sha-2",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-csrc-nist-gov-pubs-fips-180-4-upd1-final",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "csrc.nist.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "SHA-2",
-          "url": "https://en.wikipedia.org/wiki/SHA-2"
+          "title": "final",
+          "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -370,29 +494,30 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "A SHA-512 hash output is 512 bits, or 64 bytes.",
+      "summary_short": "SHA-512 gives any input a fixed 64-byte fingerprint.",
       "value": 64.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "An 80-column punch card became a classic benchmark for a tiny unit of text storage.",
+      "content_status": "curated",
+      "description": "A standard [IBM punched card](https://www.ibm.com/history/punched-card) stored one line of up to 80 characters. Each column represented a character with a pattern of holes, so a deck of cards could hold a program one line at a time. As single-byte text, a fully used card is just 80 bytes, about the length of a short sentence.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "An 80-column punch card became a classic benchmark for a tiny unit of text storage.",
+      "description_medium": "A standard [IBM punched card](https://www.ibm.com/history/punched-card) stored one line of up to 80 characters. Each column represented a character with a pattern of holes, so a deck of cards could hold a program one line at a time. As single-byte text, a fully used card is just 80 bytes, about the length of a short sentence.",
       "display_status": "display",
       "facts": {
         "canonical_name": "IBM punch card",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Treated one character column as one byte of text.",
-          "method": "converted",
+          "derivation_note": "bytes = 80 character positions x 1 byte per position",
+          "method": "derived",
           "original_value_text": "80.0",
-          "source_basis": "Standard IBM punched cards carried 80 character columns.",
-          "source_unit": "columns",
-          "source_url": "https://en.wikipedia.org/wiki/Punched_card",
+          "source_basis": "One character per column across the standard 80-column card. One byte per character is a digital text equivalent.",
+          "source_locator": "IBM HLASM PUNCH documentation, character positions and card record limit",
+          "source_unit": "characters",
+          "source_url": "https://www.ibm.com/docs/en/hla-and-tf/1.6.0?topic=statements-punch-instruction",
           "source_value_text": "80"
         }
       },
@@ -402,19 +527,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Punched_card",
+      "source": "https://www.ibm.com/docs/en/hla-and-tf/1.6.0?topic=statements-punch-instruction",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-punched-card",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-ibm-com-docs-en-hla-and-tf-1-6-0-topic-statements-punch-instruction",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.ibm.com",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Punched card",
-          "url": "https://en.wikipedia.org/wiki/Punched_card"
+          "title": "1.6.0",
+          "url": "https://www.ibm.com/docs/en/hla-and-tf/1.6.0?topic=statements-punch-instruction"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -428,18 +553,18 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "An 80-column punch card became a classic benchmark for a tiny unit of text storage.",
+      "summary_short": "An IBM 80-column card holds 80 characters, or 80 bytes in single-byte text.",
       "value": 80.0,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A standard SMS payload is 140 bytes before multipart tricks or richer encodings are involved.",
+      "content_status": "curated",
+      "description": "An SMS segment has 140 bytes of space for its user data. With the default [GSM alphabet](https://www.etsi.org/deliver/etsi_ts/123000_123099/123038/17.00.00_60/ts_123038v170000p.pdf), common letters take seven bits each, so 160 of them fit in one segment. A longer message can use several segments, with part of each segment taken up by the instructions the receiving phone uses to put the pieces in order.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A standard SMS payload is 140 bytes before multipart tricks or richer encodings are involved.",
+      "description_medium": "An SMS segment has 140 bytes of space for its user data. With the default [GSM alphabet](https://www.etsi.org/deliver/etsi_ts/123000_123099/123038/17.00.00_60/ts_123038v170000p.pdf), common letters take seven bits each, so 160 of them fit in one segment. A longer message can use several segments, with part of each segment taken up by the instructions the receiving phone uses to put the pieces in order.",
       "display_status": "display",
       "facts": {
         "canonical_name": "SMS text message",
@@ -447,9 +572,10 @@
         "source_trace": {
           "method": "direct",
           "original_value_text": "140.0",
-          "source_basis": "Reported SMS payload size.",
-          "source_unit": "bytes",
-          "source_url": "https://en.wikipedia.org/wiki/SMS",
+          "source_basis": "Maximum TP-UD field for one short message. Any user-data header shares this capacity.",
+          "source_locator": "3GPP TS 23.040, sections 9.2.3.16 and 9.2.3.24",
+          "source_unit": "octets",
+          "source_url": "https://www.etsi.org/deliver/etsi_ts/123000_123099/123040/17.03.00_60/ts_123040v170300p.pdf",
           "source_value_text": "140"
         }
       },
@@ -459,19 +585,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/SMS",
+      "source": "https://www.etsi.org/deliver/etsi_ts/123000_123099/123040/17.03.00_60/ts_123040v170300p.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-sms",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-etsi-org-deliver-etsi-ts-123000-123099-123040-17-03-00-60-ts-123040v170300p-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.etsi.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "SMS",
-          "url": "https://en.wikipedia.org/wiki/SMS"
+          "title": "ts 123040v170300p.pdf",
+          "url": "https://www.etsi.org/deliver/etsi_ts/123000_123099/123040/17.03.00_60/ts_123040v170300p.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -485,29 +611,30 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "A standard SMS payload is 140 bytes before multipart tricks or richer encodings are involved.",
+      "summary_short": "A single SMS segment can carry up to 140 bytes of user data.",
       "value": 140.0,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A post at the classic 280-character limit is a few hundred bytes if stored as plain ASCII text.",
+      "content_status": "curated",
+      "description": "An ordinary post filled with 280 plain English letters and spaces takes 280 bytes in [UTF-8](https://www.unicode.org/faq/utf_bom.html). The service counts by weight, so the same limit allows only 140 emoji. An emoji can take several bytes or consist of several Unicode characters, which is why reaching the limit can produce different amounts of text data.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A post at the classic 280-character limit is a few hundred bytes if stored as plain ASCII text.",
+      "description_medium": "An ordinary post filled with 280 plain English letters and spaces takes 280 bytes in [UTF-8](https://www.unicode.org/faq/utf_bom.html). The service counts by weight, so the same limit allows only 140 emoji. An emoji can take several bytes or consist of several Unicode characters, which is why reaching the limit can produce different amounts of text data.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Tweet at the 280-character limit",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Treated one ASCII character as one byte.",
+          "derivation_note": "bytes = 280 single-weight ASCII characters x 1 UTF-8 byte",
           "method": "derived",
           "original_value_text": "280.0",
-          "source_basis": "Twitter's standard post length limit is 280 characters.",
-          "source_unit": "characters",
-          "source_url": "https://en.wikipedia.org/wiki/Twitter",
+          "source_basis": "A standard post filled with single-weight ASCII letters and spaces uses one UTF-8 byte per character. Excludes URLs, post metadata and attachments.",
+          "source_locator": "Character weights for ordinary posts, with UTF-8 encoding per RFC 3629 section 3",
+          "source_unit": "weighted characters",
+          "source_url": "https://docs.x.com/fundamentals/counting-characters",
           "source_value_text": "280"
         }
       },
@@ -517,19 +644,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Twitter",
+      "source": "https://docs.x.com/fundamentals/counting-characters",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-twitter",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-docs-x-com-fundamentals-counting-characters",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "docs.x.com",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Twitter",
-          "url": "https://en.wikipedia.org/wiki/Twitter"
+          "title": "counting-characters",
+          "url": "https://docs.x.com/fundamentals/counting-characters"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -543,18 +670,18 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "A post at the classic 280-character limit is a few hundred bytes if stored as plain ASCII text.",
+      "summary_short": "An ordinary post of 280 ASCII characters occupies 280 UTF-8 bytes.",
       "value": 280.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The classic Ethernet maximum transmission unit carries 1500 bytes of payload.",
+      "content_status": "curated",
+      "description": "A standard Ethernet frame can carry up to 1,500 bytes of payload, the [maximum transmission unit](https://www.rfc-editor.org/rfc/rfc8201#section-1) for this link. When it carries Internet traffic, the IP header takes its share of those bytes, so there is less room for the message itself. A full-size frame holds roughly the text of half a printed page.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The classic Ethernet maximum transmission unit carries 1500 bytes of payload.",
+      "description_medium": "A standard Ethernet frame can carry up to 1,500 bytes of payload, the [maximum transmission unit](https://www.rfc-editor.org/rfc/rfc8201#section-1) for this link. When it carries Internet traffic, the IP header takes its share of those bytes, so there is less room for the message itself. A full-size frame holds roughly the text of half a printed page.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Ethernet MTU payload",
@@ -562,9 +689,10 @@
         "source_trace": {
           "method": "direct",
           "original_value_text": "1500.0",
-          "source_basis": "Reported Ethernet MTU payload size.",
-          "source_unit": "bytes",
-          "source_url": "https://en.wikipedia.org/wiki/Ethernet_frame",
+          "source_basis": "RFC 894 specifies a maximum 1,500-byte IP datagram for conventional Ethernet. The IP header is inside the Ethernet payload.",
+          "source_locator": "Frame Format, maximum IP datagram on Ethernet",
+          "source_unit": "octets",
+          "source_url": "https://www.rfc-editor.org/rfc/rfc894",
           "source_value_text": "1500"
         }
       },
@@ -574,19 +702,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Ethernet_frame",
+      "source": "https://www.rfc-editor.org/rfc/rfc894",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-ethernet-frame",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-rfc-editor-org-rfc-rfc894",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.rfc-editor.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Ethernet frame",
-          "url": "https://en.wikipedia.org/wiki/Ethernet_frame"
+          "title": "rfc894",
+          "url": "https://www.rfc-editor.org/rfc/rfc894"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -600,76 +728,18 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "The classic Ethernet maximum transmission unit carries 1500 bytes of payload.",
+      "summary_short": "A conventional Ethernet frame can carry 1,500 payload bytes.",
       "value": 1500.0,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "An 80-column by 25-row text screen holds 2000 character cells before attributes or metadata.",
+      "content_status": "curated",
+      "description": "The largest regular QR code is a grid 177 squares on each side. At level L it can hold just under 3,000 bytes of arbitrary data, about two full Ethernet payloads. It still devotes some of its squares to [error correction](https://www.qrcode.com/en/about/error_correction.html), so a reader can recover the message even when part of the printed pattern is obscured.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "An 80-column by 25-row text screen holds 2000 character cells before attributes or metadata.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "80x25 text screen",
-        "ingest_source": "dataset/raw/curated/information.json",
-        "source_trace": {
-          "derivation_note": "bytes = 80 x 25",
-          "method": "derived",
-          "original_value_text": "2000.0",
-          "source_basis": "Classic text-mode screens often used an 80 by 25 character grid.",
-          "source_unit": "characters",
-          "source_url": "https://en.wikipedia.org/wiki/Text_mode",
-          "source_value_text": "80 x 25"
-        }
-      },
-      "hook": null,
-      "id": "obs:information:scenario-information-80x25-text-screen",
-      "name": "80x25 text screen",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Text_mode",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-text-mode",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Text mode",
-          "url": "https://en.wikipedia.org/wiki/Text_mode"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-information-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/information.json",
-          "url": "repo://dataset/raw/curated/information.json"
-        }
-      ],
-      "summary_short": "An 80-column by 25-row text screen holds 2000 character cells before attributes or metadata.",
-      "value": 2000.0,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "A maximum-size low-error-correction QR code can store 2953 bytes of binary data.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "A maximum-size low-error-correction QR code can store 2953 bytes of binary data.",
+      "description_medium": "The largest regular QR code is a grid 177 squares on each side. At level L it can hold just under 3,000 bytes of arbitrary data, about two full Ethernet payloads. It still devotes some of its squares to [error correction](https://www.qrcode.com/en/about/error_correction.html), so a reader can recover the message even when part of the printed pattern is obscured.",
       "display_status": "display",
       "facts": {
         "canonical_name": "QR code Version 40-L",
@@ -677,9 +747,10 @@
         "source_trace": {
           "method": "direct",
           "original_value_text": "2953.0",
-          "source_basis": "Reported binary storage capacity of a Version 40-L QR code.",
-          "source_unit": "bytes",
-          "source_url": "https://en.wikipedia.org/wiki/QR_code",
+          "source_basis": "Maximum byte-mode message payload for the 177 by 177 module Version 40 symbol at error correction level L.",
+          "source_locator": "DENSO WAVE, Version 40 row, L, Binary column",
+          "source_unit": "binary bytes",
+          "source_url": "https://www.qrcode.com/en/about/versionPage/versionPage31_40.html",
           "source_value_text": "2953"
         }
       },
@@ -689,19 +760,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/QR_code",
+      "source": "https://www.qrcode.com/en/about/versionPage/versionPage31_40.html",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-qr-code",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-qrcode-com-en-about-versionpage-versionpage31-40-html",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.qrcode.com",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "QR code",
-          "url": "https://en.wikipedia.org/wiki/QR_code"
+          "title": "versionPage31 40.html",
+          "url": "https://www.qrcode.com/en/about/versionPage/versionPage31_40.html"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -715,29 +786,89 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "A maximum-size low-error-correction QR code can store 2953 bytes of binary data.",
+      "summary_short": "The largest standard QR code at correction level L can carry 2,953 binary bytes.",
       "value": 2953.0,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A 4 KiB page is a common basic block of virtual memory and storage systems.",
+      "content_status": "curated",
+      "description": "An original IBM PC text screen stores 2,000 characters in a grid of 80 columns and 25 rows. Each cell gets one byte for its symbol and one for its appearance, such as underlined or blinking text. The adapter draws each symbol from a built-in font, so all the visible text and styling fit into roughly one [memory page](https://docs.kernel.org/mm/page_tables.html).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A 4 KiB page is a common basic block of virtual memory and storage systems.",
+      "description_medium": "An original IBM PC text screen stores 2,000 characters in a grid of 80 columns and 25 rows. Each cell gets one byte for its symbol and one for its appearance, such as underlined or blinking text. The adapter draws each symbol from a built-in font, so all the visible text and styling fit into roughly one [memory page](https://docs.kernel.org/mm/page_tables.html).",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "80x25 text screen",
+        "ingest_source": "dataset/raw/curated/information.json",
+        "source_trace": {
+          "derivation_note": "bytes = 80 x 25 x 2",
+          "method": "derived",
+          "original_value_text": "4000.0",
+          "source_basis": "The original IBM PC monochrome adapter stores one character code and one display attribute per cell. Counts active cells only, excluding memory padding and the font.",
+          "source_locator": "IBM PC Technical Reference (Aug. 1981), Monochrome Display and Parallel Printer Adapter, regen buffer",
+          "source_unit": "columns x rows x bytes per cell",
+          "source_url": "https://bitsavers.trailing-edge.com/pdf/ibm/pc/pc/6025008_PC_Technical_Reference_Aug81.pdf",
+          "source_value_text": "80 x 25 x 2"
+        }
+      },
+      "hook": null,
+      "id": "obs:information:scenario-information-80x25-text-screen",
+      "name": "80x25 text screen",
+      "qualifiers": {},
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://bitsavers.trailing-edge.com/pdf/ibm/pc/pc/6025008_PC_Technical_Reference_Aug81.pdf",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-bitsavers-trailing-edge-com-pdf-ibm-pc-pc-6025008-pc-technical-reference-aug81-pdf",
+          "license_text": null,
+          "note": null,
+          "publisher": "bitsavers.trailing-edge.com",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "6025008 PC Technical Reference Aug81.pdf",
+          "url": "https://bitsavers.trailing-edge.com/pdf/ibm/pc/pc/6025008_PC_Technical_Reference_Aug81.pdf"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-information-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/information.json",
+          "url": "repo://dataset/raw/curated/information.json"
+        }
+      ],
+      "summary_short": "The original IBM PC uses 4,000 bytes for characters and attributes in one 80-by-25 text screen.",
+      "value": 4000.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "A 4 KiB page is a common building block of [virtual memory](https://docs.kernel.org/admin-guide/mm/concepts.html). Page tables let a computer map a whole block of addresses to physical memory at once, sparing it from keeping a separate mapping for every byte. One block is about the size of the entire human mitochondrial reference sequence when that sequence is packed tightly.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "A 4 KiB page is a common building block of [virtual memory](https://docs.kernel.org/admin-guide/mm/concepts.html). Page tables let a computer map a whole block of addresses to physical memory at once, sparing it from keeping a separate mapping for every byte. One block is about the size of the entire human mitochondrial reference sequence when that sequence is packed tightly.",
       "display_status": "display",
       "facts": {
         "canonical_name": "4 KiB memory page",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Converted kibibytes to bytes.",
-          "method": "converted",
+          "conversion_note": "4 KiB x 1,024 bytes per KiB = 4,096 bytes.",
+          "method": "derived",
           "original_value_text": "4096.0",
-          "source_basis": "A 4 KiB page is a common memory page size.",
+          "source_basis": "Standard small page size on Intel 64 and IA-32. The manual spells it 4 KByte.",
+          "source_locator": "Intel 64 and IA-32 Software Developer\u2019s Manual, vol. 3A, chapter 3, Paging",
           "source_unit": "KiB",
-          "source_url": "https://en.wikipedia.org/wiki/Page_(computer_memory)",
+          "source_url": "https://www.intel.com/content/dam/support/us/en/documents/processors/pentium4/sb/25366821.pdf",
           "source_value_text": "4"
         }
       },
@@ -747,19 +878,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Page_(computer_memory)",
+      "source": "https://www.intel.com/content/dam/support/us/en/documents/processors/pentium4/sb/25366821.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-page-computer-memory",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-intel-com-content-dam-support-us-en-documents-processors-pentium4-sb-25366821-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.intel.com",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Page (computer memory)",
-          "url": "https://en.wikipedia.org/wiki/Page_(computer_memory)"
+          "title": "25366821.pdf",
+          "url": "https://www.intel.com/content/dam/support/us/en/documents/processors/pentium4/sb/25366821.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -773,31 +904,32 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "A 4 KiB page is a common basic block of virtual memory and storage systems.",
+      "summary_short": "A standard small x86 memory page spans 4,096 bytes.",
       "value": 4096.0,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The human mitochondrial genome is tiny by genomic standards but already several kilobytes in a two-bit encoding.",
+      "content_status": "curated",
+      "description": "Human [mitochondria](https://www.genome.gov/genetics-glossary/Mitochondria) carry a small ring of DNA of their own. It contains 37 genes, some of which help make the machinery that supplies energy to the cell. The compact letter-by-letter representation is about the size of one computer memory page, and a cell can carry many copies of the ring.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The human mitochondrial genome is tiny by genomic standards but already several kilobytes in a two-bit encoding.",
+      "description_medium": "Human [mitochondria](https://www.genome.gov/genetics-glossary/Mitochondria) carry a small ring of DNA of their own. It contains 37 genes, some of which help make the machinery that supplies energy to the cell. The compact letter-by-letter representation is about the size of one computer memory page, and a cell can carry many copies of the ring.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Human mitochondrial genome",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Used 2 bits per base pair and converted bits to bytes.",
-          "derivation_note": "bytes = base_pairs x 2 / 8",
+          "conversion_note": "Fixed-width sequence proxy. Excludes file headers, byte padding and annotation.",
+          "derivation_note": "bytes = base pairs x 2 bits / 8, since one strand determines its complement",
           "method": "derived",
-          "original_value_text": "4142.25",
-          "source_basis": "Reported human mitochondrial genome length.",
+          "original_value_text": "4142.0",
+          "source_basis": "Revised Cambridge Reference Sequence NC_012920.1 has 16,569 numbered positions. The count excludes the historical spacer at position 3107.",
+          "source_locator": "NIST, Advanced Topics in Forensic DNA Typing: Methodology, chapter 14, Table 14.3 and accompanying text on the Andrews et al. reanalysis",
           "source_unit": "base pairs",
-          "source_url": "https://en.wikipedia.org/wiki/Human_mitochondrial_DNA",
-          "source_value_text": "16,569"
+          "source_url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=908011",
+          "source_value_text": "16,568"
         }
       },
       "hook": null,
@@ -806,19 +938,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Human_mitochondrial_DNA",
+      "source": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=908011",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-human-mitochondrial-dna",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-tsapps-nist-gov-publication-get-pdf-cfm-pub-id-908011",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "tsapps.nist.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Human mitochondrial DNA",
-          "url": "https://en.wikipedia.org/wiki/Human_mitochondrial_DNA"
+          "title": "get pdf.cfm",
+          "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=908011"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -832,30 +964,31 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "The human mitochondrial genome is tiny by genomic standards but already several kilobytes in a two-bit encoding.",
-      "value": 4142.25,
+      "summary_short": "One copy of the human mitochondrial reference sequence occupies just over 4 kB in a two-bit code.",
+      "value": 4142.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The coronavirus genome fits into only a few kilobytes when treated as a compact four-letter sequence.",
+      "content_status": "curated",
+      "description": "The SARS-CoV-2 reference genome is a strand of [RNA](https://www.genome.gov/genetics-glossary/Ribonucleic-Acid-RNA) just under 30,000 letters long. Its sequence can be represented in about 7.5 kB when each of the four RNA letters gets a two-bit code. That is nearly twice the size of the same representation for human mitochondrial DNA and far below the size of a typical digital photo.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The coronavirus genome fits into only a few kilobytes when treated as a compact four-letter sequence.",
+      "description_medium": "The SARS-CoV-2 reference genome is a strand of [RNA](https://www.genome.gov/genetics-glossary/Ribonucleic-Acid-RNA) just under 30,000 letters long. Its sequence can be represented in about 7.5 kB when each of the four RNA letters gets a two-bit code. That is nearly twice the size of the same representation for human mitochondrial DNA and far below the size of a typical digital photo.",
       "display_status": "display",
       "facts": {
         "canonical_name": "SARS-CoV-2 genome",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Used 2 bits per base pair and converted bits to bytes.",
-          "derivation_note": "bytes = base_pairs x 2 / 8",
+          "conversion_note": "Fixed-width sequence proxy. Excludes file headers, byte padding and annotation.",
+          "derivation_note": "bytes = nucleotides x 2 bits / 8",
           "method": "derived",
           "original_value_text": "7475.75",
-          "source_basis": "Reported SARS-CoV-2 genome length.",
-          "source_unit": "base pairs",
-          "source_url": "https://en.wikipedia.org/wiki/SARS-CoV-2",
+          "source_basis": "Wuhan-Hu-1 reference genome length in single-stranded RNA nucleotides.",
+          "source_locator": "Wu et al. (2020), section Identification and characterization of a new coronavirus",
+          "source_unit": "nucleotides",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/7094943/",
           "source_value_text": "29,903"
         }
       },
@@ -865,19 +998,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/SARS-CoV-2",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/7094943/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-sars-cov-2",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-pmc-ncbi-nlm-nih-gov-articles-7094943",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "pmc.ncbi.nlm.nih.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "SARS-CoV-2",
-          "url": "https://en.wikipedia.org/wiki/SARS-CoV-2"
+          "title": "7094943",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/7094943/"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -891,29 +1024,30 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "The coronavirus genome fits into only a few kilobytes when treated as a compact four-letter sequence.",
+      "summary_short": "The Wuhan-Hu-1 reference sequence occupies about 7.5 kB in a two-bit code.",
       "value": 7475.75,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The Commodore 64 famously shipped with 64 kilobytes of RAM, once a whole computer's working memory.",
+      "content_status": "curated",
+      "description": "The Commodore 64 was named for the 64 KiB of working memory that held programs and data while it ran. Its startup screen reported 38,911 bytes free for [BASIC](https://www.computerhistory.org/revolution/mainframe-computers/7/178/723), a smaller figure because the interpreter used a particular region of memory for programs. The full installed RAM held a little over a third of a second of uncompressed CD audio.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The Commodore 64 famously shipped with 64 kilobytes of RAM, once a whole computer's working memory.",
+      "description_medium": "The Commodore 64 was named for the 64 KiB of working memory that held programs and data while it ran. Its startup screen reported 38,911 bytes free for [BASIC](https://www.computerhistory.org/revolution/mainframe-computers/7/178/723), a smaller figure because the interpreter used a particular region of memory for programs. The full installed RAM held a little over a third of a second of uncompressed CD audio.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Commodore 64 RAM",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Converted kilobytes to bytes.",
-          "method": "converted",
+          "conversion_note": "64 KiB x 1,024 bytes per KiB = 65,536 bytes.",
+          "method": "derived",
           "original_value_text": "65536.0",
-          "source_basis": "Reported Commodore 64 memory capacity.",
-          "source_unit": "KB",
-          "source_url": "https://en.wikipedia.org/wiki/Commodore_64",
+          "source_basis": "The installed RAM that gave the Commodore 64 its name. The guide labels capacity 64K RAM.",
+          "source_locator": "Commodore 64 User\u2019s Guide, second edition, Chapter 1 startup display",
+          "source_unit": "KiB",
+          "source_url": "https://retro-bobbel.de/zimmers/cbm/c64/manuals/C64_User_Manual_1984_2nd_Edition.pdf",
           "source_value_text": "64"
         }
       },
@@ -923,19 +1057,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Commodore_64",
+      "source": "https://retro-bobbel.de/zimmers/cbm/c64/manuals/C64_User_Manual_1984_2nd_Edition.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-commodore-64",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-retro-bobbel-de-zimmers-cbm-c64-manuals-c64-user-manual-1984-2nd-edition-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "retro-bobbel.de",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Commodore 64",
-          "url": "https://en.wikipedia.org/wiki/Commodore_64"
+          "title": "C64 User Manual 1984 2nd Edition.pdf",
+          "url": "https://retro-bobbel.de/zimmers/cbm/c64/manuals/C64_User_Manual_1984_2nd_Edition.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -949,30 +1083,31 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "The Commodore 64 famously shipped with 64 kilobytes of RAM, once a whole computer's working memory.",
+      "summary_short": "The Commodore 64 shipped with 64 KiB of working memory.",
       "value": 65536.0,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The fixed rope memory that guided Apollo missions held only tens of kilobytes by modern standards.",
+      "content_status": "curated",
+      "description": "The Apollo Guidance Computer kept its flight programs in [core rope memory](https://www.nasa.gov/wp-content/uploads/static/history/computers/Ch2-5.html), with the bits set by how wires passed through magnetic rings. Its tens of thousands of words included a check bit on each word to help detect errors. The woven program store held a little more total information than the working memory in a Commodore 64.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The fixed rope memory that guided Apollo missions held only tens of kilobytes by modern standards.",
+      "description_medium": "The Apollo Guidance Computer kept its flight programs in [core rope memory](https://www.nasa.gov/wp-content/uploads/static/history/computers/Ch2-5.html), with the bits set by how wires passed through magnetic rings. Its tens of thousands of words included a check bit on each word to help detect errors. The woven program store held a little more total information than the working memory in a Commodore 64.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Apollo Guidance Computer rope memory",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Converted kilobytes to bytes.",
-          "method": "converted",
+          "derivation_note": "bytes = 36,864 x (15 + 1) / 8",
+          "method": "derived",
           "original_value_text": "73728.0",
-          "source_basis": "Reported Apollo Guidance Computer rope-memory capacity.",
-          "source_unit": "KB",
-          "source_url": "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer",
-          "source_value_text": "72"
+          "source_basis": "Block II fixed storage holds 36,864 words of 15 data bits and one parity bit. The physical storage includes parity, leaving 69,120 bytes of program and data bits.",
+          "source_locator": "Draper Laboratory, Software Systems Development: A CSDL Project History (RADC-TR-77-213), Block II computer",
+          "source_unit": "words x bits per word",
+          "source_url": "https://www.ibiblio.org/apollo/Documents/a042186.pdf",
+          "source_value_text": "36,864 x 16"
         }
       },
       "hook": null,
@@ -981,19 +1116,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer",
+      "source": "https://www.ibiblio.org/apollo/Documents/a042186.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-apollo-guidance-computer",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-ibiblio-org-apollo-documents-a042186-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.ibiblio.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Apollo Guidance Computer",
-          "url": "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer"
+          "title": "a042186.pdf",
+          "url": "https://www.ibiblio.org/apollo/Documents/a042186.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -1007,29 +1142,30 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "The fixed rope memory that guided Apollo missions held only tens of kilobytes by modern standards.",
+      "summary_short": "Apollo Block II rope memory held 36,864 words including a check bit per word.",
       "value": 73728.0,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The original Macintosh's defining spec was its 128 kilobytes of RAM.",
+      "content_status": "curated",
+      "description": "The first Macintosh ran its graphical desktop with 128 KiB of working memory. Its monochrome display could represent every pixel with a single bit, so the whole displayed image took about 21 KiB to hold. That left most of the machine\u2019s memory for software and data, even though its total was only twice that of the Commodore 64.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The original Macintosh's defining spec was its 128 kilobytes of RAM.",
+      "description_medium": "The first Macintosh ran its graphical desktop with 128 KiB of working memory. Its monochrome display could represent every pixel with a single bit, so the whole displayed image took about 21 KiB to hold. That left most of the machine\u2019s memory for software and data, even though its total was only twice that of the Commodore 64.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Macintosh 128K",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Converted kilobytes to bytes.",
-          "method": "converted",
+          "conversion_note": "128 KiB x 1,024 bytes per KiB = 131,072 bytes.",
+          "method": "derived",
           "original_value_text": "131072.0",
-          "source_basis": "Reported Macintosh 128K memory capacity.",
-          "source_unit": "KB",
-          "source_url": "https://en.wikipedia.org/wiki/Macintosh_128K",
+          "source_basis": "The original Macintosh shipped with 128 KiB of installed RAM. Apple labels the binary unit kB.",
+          "source_locator": "Apple technical specifications, Memory and Display",
+          "source_unit": "KiB",
+          "source_url": "https://support.apple.com/en-us/112190",
           "source_value_text": "128"
         }
       },
@@ -1039,19 +1175,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Macintosh_128K",
+      "source": "https://support.apple.com/en-us/112190",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-macintosh-128k",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-support-apple-com-en-us-112190",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "support.apple.com",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Macintosh 128K",
-          "url": "https://en.wikipedia.org/wiki/Macintosh_128K"
+          "title": "112190",
+          "url": "https://support.apple.com/en-us/112190"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -1065,31 +1201,31 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "The original Macintosh's defining spec was its 128 kilobytes of RAM.",
+      "summary_short": "The original Macintosh shipped with 128 KiB of working memory.",
       "value": 131072.0,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "One second of uncompressed CD-quality stereo audio is already a substantial chunk of data.",
+      "content_status": "curated",
+      "description": "A second of music on an audio CD is stored as 44,100 pairs of samples, one number for each stereo channel at each instant. Each number uses 16 bits in [pulse-code modulation](https://www.loc.gov/preservation/digital/formats/fdd/fdd000016.shtml), which represents sound as a series of measured amplitudes. A single second already takes more bytes than the original Macintosh had in working memory.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "One second of uncompressed CD-quality stereo audio is already a substantial chunk of data.",
+      "description_medium": "A second of music on an audio CD is stored as 44,100 pairs of samples, one number for each stereo channel at each instant. Each number uses 16 bits in [pulse-code modulation](https://www.loc.gov/preservation/digital/formats/fdd/fdd000016.shtml), which represents sound as a series of measured amplitudes. A single second already takes more bytes than the original Macintosh had in working memory.",
       "display_status": "display",
       "facts": {
         "canonical_name": "One second of CD audio",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Converted bits per second to bytes per second.",
-          "derivation_note": "bytes = sample_rate x bit_depth x channels / 8",
+          "derivation_note": "bytes = 44,100 x 16 x 2 x 1 s / 8",
           "method": "derived",
           "original_value_text": "176400.0",
-          "source_basis": "Compact Disc Digital Audio uses 44.1 kHz stereo at 16 bits per sample.",
-          "source_unit": "PCM",
-          "source_url": "https://en.wikipedia.org/wiki/Compact_Disc_Digital_Audio",
-          "source_value_text": "44,100 samples/s x 16 bits x 2 channels"
+          "source_basis": "Two channels at 44,100 samples per second each and 16 bits per sample. Counts audio samples alone, excluding disc coding and error-correction data.",
+          "source_locator": "The Emergence of the Compact Disc, pp. 15\u201316, Philips\u2013Sony standard negotiations",
+          "source_unit": "samples/s/channel x bits/sample x channels",
+          "source_url": "https://www.philips.com/c-dam/corporate/research/technologies/cd/The-Emergence-of-the-Compact-Disc_v2.pdf",
+          "source_value_text": "44,100 x 16 x 2"
         }
       },
       "hook": null,
@@ -1098,19 +1234,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Compact_Disc_Digital_Audio",
+      "source": "https://www.philips.com/c-dam/corporate/research/technologies/cd/The-Emergence-of-the-Compact-Disc_v2.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-compact-disc-digital-audio",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-philips-com-c-dam-corporate-research-technologies-cd-the-emergence-of-the-compact-disc-v2-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.philips.com",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Compact Disc Digital Audio",
-          "url": "https://en.wikipedia.org/wiki/Compact_Disc_Digital_Audio"
+          "title": "The-Emergence-of-the-Compact-Disc v2.pdf",
+          "url": "https://www.philips.com/c-dam/corporate/research/technologies/cd/The-Emergence-of-the-Compact-Disc_v2.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -1124,31 +1260,32 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "One second of uncompressed CD-quality stereo audio is already a substantial chunk of data.",
+      "summary_short": "One second of uncompressed stereo CD samples occupies 176,400 bytes.",
       "value": 176400.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The genome of E. coli contains millions of base pairs, corresponding to about a megabyte in a compact sequence encoding.",
+      "content_status": "curated",
+      "description": "The laboratory strain K-12 MG1655 of Escherichia coli carries its main genome on one circular [chromosome](https://www.genome.gov/genetics-glossary/Chromosome). The sequence has about 4.64 million base pairs, enough for the work of a free-living single cell. Tightly packed, the letters would fit on a high-density 3.5-inch floppy disk with room left over for a short guide to the sequence.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The genome of E. coli contains millions of base pairs, corresponding to about a megabyte in a compact sequence encoding.",
+      "description_medium": "The laboratory strain K-12 MG1655 of Escherichia coli carries its main genome on one circular [chromosome](https://www.genome.gov/genetics-glossary/Chromosome). The sequence has about 4.64 million base pairs, enough for the work of a free-living single cell. Tightly packed, the letters would fit on a high-density 3.5-inch floppy disk with room left over for a short guide to the sequence.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Escherichia coli genome",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Used 2 bits per base pair and converted bits to bytes.",
-          "derivation_note": "bytes = base_pairs x 2 / 8",
+          "conversion_note": "Fixed-width sequence proxy. Excludes file headers, byte padding and annotation.",
+          "derivation_note": "bytes = base pairs x 2 bits / 8, since one strand determines its complement",
           "method": "derived",
-          "original_value_text": "1150000.0",
-          "source_basis": "Reported E. coli genome size.",
+          "original_value_text": "1160413.0",
+          "source_basis": "Length of the single reference chromosome of laboratory strain K-12 MG1655.",
+          "source_locator": "NCBI RefSeq NC_000913.3, K-12 substrain MG1655",
           "source_unit": "base pairs",
-          "source_url": "https://en.wikipedia.org/wiki/Escherichia_coli",
-          "source_value_text": "4.6 million"
+          "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NC_000913.3",
+          "source_value_text": "4,641,652"
         }
       },
       "hook": null,
@@ -1157,19 +1294,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Escherichia_coli",
+      "source": "https://www.ncbi.nlm.nih.gov/nuccore/NC_000913.3",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-escherichia-coli",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-ncbi-nlm-nih-gov-nuccore-nc-000913-3",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.ncbi.nlm.nih.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Escherichia coli",
-          "url": "https://en.wikipedia.org/wiki/Escherichia_coli"
+          "title": "NC 000913.3",
+          "url": "https://www.ncbi.nlm.nih.gov/nuccore/NC_000913.3"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -1183,30 +1320,31 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "The genome of E.",
-      "value": 1150000.0,
+      "summary_short": "The reference chromosome of laboratory E. coli K-12 occupies about 1.16 MB in a two-bit code.",
+      "value": 1160413.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The 1.44 MB floppy disk became a familiar benchmark for tiny removable storage.",
+      "content_status": "curated",
+      "description": "A high-density 3.5-inch floppy holds 1,474,560 bytes in its formatted [sectors](https://ecma-international.org/publications-and-standards/standards/ecma-125/), the blocks a drive reads and writes. The familiar \u201c1.44 MB\u201d label comes from a convention that mixes decimal and binary units. A five-minute MP3 at 128 kbit/s would need four of these disks even if you filled each one nearly to capacity.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The 1.44 MB floppy disk became a familiar benchmark for tiny removable storage.",
+      "description_medium": "A high-density 3.5-inch floppy holds 1,474,560 bytes in its formatted [sectors](https://ecma-international.org/publications-and-standards/standards/ecma-125/), the blocks a drive reads and writes. The familiar \u201c1.44 MB\u201d label comes from a convention that mixes decimal and binary units. A five-minute MP3 at 128 kbit/s would need four of these disks even if you filled each one nearly to capacity.",
       "display_status": "display",
       "facts": {
         "canonical_name": "3.5-inch floppy disk",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Converted megabytes to bytes.",
-          "method": "converted",
+          "derivation_note": "bytes = 80 x 2 x 18 x 512",
+          "method": "derived",
           "original_value_text": "1474560.0",
-          "source_basis": "Standard high-density 3.5-inch floppy capacity.",
-          "source_unit": "MB",
-          "source_url": "https://en.wikipedia.org/wiki/Floppy_disk",
-          "source_value_text": "1.44"
+          "source_basis": "High-density MS-DOS format. Sector data capacity includes the space used by the file system.",
+          "source_locator": "Microsoft Knowledge Base 75131, 1.44 MB 3.5-inch configuration",
+          "source_unit": "tracks per side x sides x sectors per track x bytes per sector",
+          "source_url": "https://ftp.zx.net.nz/pub/Patches/ftp.microsoft.com/MISC/KB/en-us/75/131.HTM",
+          "source_value_text": "80 x 2 x 18 x 512"
         }
       },
       "hook": null,
@@ -1215,19 +1353,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Floppy_disk",
+      "source": "https://ftp.zx.net.nz/pub/Patches/ftp.microsoft.com/MISC/KB/en-us/75/131.HTM",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-floppy-disk",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-ftp-zx-net-nz-pub-patches-ftp-microsoft-com-misc-kb-en-us-75-131-htm",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "ftp.zx.net.nz",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Floppy disk",
-          "url": "https://en.wikipedia.org/wiki/Floppy_disk"
+          "title": "131.HTM",
+          "url": "https://ftp.zx.net.nz/pub/Patches/ftp.microsoft.com/MISC/KB/en-us/75/131.HTM"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -1241,31 +1379,32 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "The 1.44 MB floppy disk became a familiar benchmark for tiny removable storage.",
+      "summary_short": "A 1.44 MB high-density floppy holds 1,474,560 bytes in its formatted sectors.",
       "value": 1474560.0,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The baker's yeast genome is a few megabytes in a compact two-bit sequence encoding.",
+      "content_status": "curated",
+      "description": "The nuclear genome of baker\u2019s yeast spans about 12 million base pairs on 16 chromosomes. In 1996, it became the first organism with a cell [nucleus](https://www.genome.gov/genetics-glossary/Nucleus) to have its genome sequenced in full, giving researchers a way to study that kind of cell gene by gene. Its packed nuclear sequence would take just over twice the space on a high-density floppy disk.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The baker's yeast genome is a few megabytes in a compact two-bit sequence encoding.",
+      "description_medium": "The nuclear genome of baker\u2019s yeast spans about 12 million base pairs on 16 chromosomes. In 1996, it became the first organism with a cell [nucleus](https://www.genome.gov/genetics-glossary/Nucleus) to have its genome sequenced in full, giving researchers a way to study that kind of cell gene by gene. Its packed nuclear sequence would take just over twice the space on a high-density floppy disk.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Yeast genome",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Used 2 bits per base pair and converted bits to bytes.",
-          "derivation_note": "bytes = base_pairs x 2 / 8",
+          "conversion_note": "Fixed-width sequence proxy. Excludes file headers, byte padding and annotation.",
+          "derivation_note": "bytes = base pairs x 2 bits / 8, since one strand determines its complement",
           "method": "derived",
-          "original_value_text": "3025000.0",
-          "source_basis": "Reported Saccharomyces cerevisiae genome size.",
+          "original_value_text": "3017831.5",
+          "source_basis": "S. cerevisiae strain S288C, 16 nuclear chromosomes. Mitochondrial sequence is outside this count.",
+          "source_locator": "NCBI Datasets, R64, total sequence length of the nuclear assembly",
           "source_unit": "base pairs",
-          "source_url": "https://en.wikipedia.org/wiki/Saccharomyces_cerevisiae",
-          "source_value_text": "12.1 million"
+          "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000146045.2/",
+          "source_value_text": "12,071,326"
         }
       },
       "hook": null,
@@ -1274,19 +1413,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Saccharomyces_cerevisiae",
+      "source": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000146045.2/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-saccharomyces-cerevisiae",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-ncbi-nlm-nih-gov-datasets-genome-gcf-000146045-2",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.ncbi.nlm.nih.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Saccharomyces cerevisiae",
-          "url": "https://en.wikipedia.org/wiki/Saccharomyces_cerevisiae"
+          "title": "GCF 000146045.2",
+          "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000146045.2/"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -1300,31 +1439,31 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "The baker's yeast genome is a few megabytes in a compact two-bit sequence encoding.",
-      "value": 3025000.0,
+      "summary_short": "Baker\u2019s yeast has about 3 MB of nuclear sequence in a two-bit code.",
+      "value": 3017831.5,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A typical compressed song file lands around a few megabytes rather than hundreds of megabytes.",
+      "content_status": "curated",
+      "description": "At 128 kbit/s, an MP3 stream uses about one-eleventh of the space per second of uncompressed CD audio. MP3 uses [lossy compression](https://www.loc.gov/preservation/digital/formats/fdd/fdd000012.shtml) that spends fewer bits on parts of the sound that are harder to hear. Five minutes of music can fit in less space than a single uncompressed high-definition video frame.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A typical compressed song file lands around a few megabytes rather than hundreds of megabytes.",
+      "description_medium": "At 128 kbit/s, an MP3 stream uses about one-eleventh of the space per second of uncompressed CD audio. MP3 uses [lossy compression](https://www.loc.gov/preservation/digital/formats/fdd/fdd000012.shtml) that spends fewer bits on parts of the sound that are harder to hear. Five minutes of music can fit in less space than a single uncompressed high-definition video frame.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Five-minute MP3 song at 128 kbit/s",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Converted kilobits per second over five minutes into bytes.",
-          "derivation_note": "bytes = bitrate x duration / 8",
+          "derivation_note": "bytes = 128,000 bits/s x 300 s / 8",
           "method": "derived",
           "original_value_text": "4800000.0",
-          "source_basis": "Representative MP3 bitrate over a five-minute track.",
-          "source_unit": "kbit/s for 300 s",
-          "source_url": "https://en.wikipedia.org/wiki/MP3",
-          "source_value_text": "128"
+          "source_basis": "Nominal audio stream size at the scenario\u2019s constant bitrate over 300 seconds. Possible frame rounding, tags and cover art are outside the estimate.",
+          "source_locator": "Fraunhofer IIS mp3 overview, format and compression. The bitrate and duration are scenario inputs.",
+          "source_unit": "kbit/s x seconds",
+          "source_url": "https://www.iis.fraunhofer.de/en/ff/amm/consumer-electronics/mp3.html",
+          "source_value_text": "128 x 300"
         }
       },
       "hook": null,
@@ -1333,19 +1472,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/MP3",
+      "source": "https://www.iis.fraunhofer.de/en/ff/amm/consumer-electronics/mp3.html",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-mp3",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-iis-fraunhofer-de-en-ff-amm-consumer-electronics-mp3-html",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.iis.fraunhofer.de",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "MP3",
-          "url": "https://en.wikipedia.org/wiki/MP3"
+          "title": "mp3.html",
+          "url": "https://www.iis.fraunhofer.de/en/ff/amm/consumer-electronics/mp3.html"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -1359,30 +1498,31 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "A typical compressed song file lands around a few megabytes rather than hundreds of megabytes.",
+      "summary_short": "Five minutes of an MP3 audio stream at 128 kbit/s takes about 4.8 MB.",
       "value": 4800000.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "One uncompressed 1080p RGB frame is already several megabytes.",
+      "content_status": "curated",
+      "description": "One uncompressed 1080p image contains just over two million pixels. In [RGB](https://developer.mozilla.org/en-US/docs/Glossary/RGB) with eight bits per channel, each pixel gets a byte apiece for red, green and blue. The frame takes over six megabytes whether it shows a blank wall or a crowd, because every pixel gets the same amount of space.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "One uncompressed 1080p RGB frame is already several megabytes.",
+      "description_medium": "One uncompressed 1080p image contains just over two million pixels. In [RGB](https://developer.mozilla.org/en-US/docs/Glossary/RGB) with eight bits per channel, each pixel gets a byte apiece for red, green and blue. The frame takes over six megabytes whether it shows a blank wall or a crowd, because every pixel gets the same amount of space.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Raw 1080p RGB frame",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "derivation_note": "bytes = width x height x 3 color bytes",
+          "derivation_note": "bytes = 1,920 x 1,080 x 3",
           "method": "derived",
           "original_value_text": "6220800.0",
-          "source_basis": "Computed for one 24-bit RGB frame at 1920 by 1080 resolution.",
-          "source_unit": "bytes",
-          "source_url": "https://en.wikipedia.org/wiki/1080p",
-          "source_value_text": "1920 x 1080 x 3"
+          "source_basis": "One progressive frame, tightly packed with one byte each for red, green and blue per pixel. Excludes alpha, row padding and container data.",
+          "source_locator": "ITU-R BT.709-6, Picture spatial characteristics. The packing is an explicit scenario assumption.",
+          "source_unit": "active pixels",
+          "source_url": "https://www.itu.int/rec/R-REC-BT.709/en",
+          "source_value_text": "1920 x 1080"
         }
       },
       "hook": null,
@@ -1391,19 +1531,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/1080p",
+      "source": "https://www.itu.int/rec/R-REC-BT.709/en",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-1080p",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-itu-int-rec-r-rec-bt-709-en",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.itu.int",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "1080p",
-          "url": "https://en.wikipedia.org/wiki/1080p"
+          "title": "en",
+          "url": "https://www.itu.int/rec/R-REC-BT.709/en"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -1417,31 +1557,31 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "One uncompressed 1080p RGB frame is already several megabytes.",
+      "summary_short": "One tightly packed 1080p frame at eight bits per RGB channel takes about 6.2 MB.",
       "value": 6220800.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "One minute of uncompressed CD audio is already around ten megabytes.",
+      "content_status": "curated",
+      "description": "A minute of stereo CD audio contains more than five million individual [samples](https://www.loc.gov/preservation/digital/formats/fdd/fdd000016.shtml) across both channels. Each is a number describing the signal at one instant, so a minute of silence takes the same space as a minute of an orchestra. With the samples left uncompressed, even seven high-density floppy disks would fall short.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "One minute of uncompressed CD audio is already around ten megabytes.",
+      "description_medium": "A minute of stereo CD audio contains more than five million individual [samples](https://www.loc.gov/preservation/digital/formats/fdd/fdd000016.shtml) across both channels. Each is a number describing the signal at one instant, so a minute of silence takes the same space as a minute of an orchestra. With the samples left uncompressed, even seven high-density floppy disks would fall short.",
       "display_status": "display",
       "facts": {
         "canonical_name": "One minute of CD audio",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Converted bits to bytes over one minute.",
-          "derivation_note": "bytes = sample_rate x bit_depth x channels x duration / 8",
+          "derivation_note": "bytes = 44,100 x 16 x 2 x 60 s / 8",
           "method": "derived",
           "original_value_text": "10584000.0",
-          "source_basis": "Compact Disc Digital Audio uses 44.1 kHz stereo at 16 bits per sample.",
-          "source_unit": "PCM",
-          "source_url": "https://en.wikipedia.org/wiki/Compact_Disc_Digital_Audio",
-          "source_value_text": "44,100 samples/s x 16 bits x 2 channels for 60 s"
+          "source_basis": "Two channels at 44,100 samples per second each and 16 bits per sample. Counts audio samples alone, excluding disc coding and error-correction data.",
+          "source_locator": "The Emergence of the Compact Disc, pp. 15\u201316, Philips\u2013Sony standard negotiations",
+          "source_unit": "samples/s/channel x bits/sample x channels",
+          "source_url": "https://www.philips.com/c-dam/corporate/research/technologies/cd/The-Emergence-of-the-Compact-Disc_v2.pdf",
+          "source_value_text": "44,100 x 16 x 2"
         }
       },
       "hook": null,
@@ -1450,19 +1590,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Compact_Disc_Digital_Audio",
+      "source": "https://www.philips.com/c-dam/corporate/research/technologies/cd/The-Emergence-of-the-Compact-Disc_v2.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-compact-disc-digital-audio",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-philips-com-c-dam-corporate-research-technologies-cd-the-emergence-of-the-compact-disc-v2-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.philips.com",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Compact Disc Digital Audio",
-          "url": "https://en.wikipedia.org/wiki/Compact_Disc_Digital_Audio"
+          "title": "The-Emergence-of-the-Compact-Disc v2.pdf",
+          "url": "https://www.philips.com/c-dam/corporate/research/technologies/cd/The-Emergence-of-the-Compact-Disc_v2.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -1476,30 +1616,31 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "One minute of uncompressed CD audio is already around ten megabytes.",
+      "summary_short": "A minute of uncompressed stereo CD samples occupies about 10.6 MB.",
       "value": 10584000.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A single uncompressed 4K RGB frame is roughly twenty-five megabytes.",
+      "content_status": "curated",
+      "description": "This uncompressed 4K UHD image has twice as many pixels across and twice as many down as a 1080p image. At the same [color depth](https://developer.mozilla.org/en-US/docs/Web/API/Screen/colorDepth), it uses four times the storage, nearly 25 MB for one picture. At video frame rates, that much data per picture is a strong reason to compress the stream.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A single uncompressed 4K RGB frame is roughly twenty-five megabytes.",
+      "description_medium": "This uncompressed 4K UHD image has twice as many pixels across and twice as many down as a 1080p image. At the same [color depth](https://developer.mozilla.org/en-US/docs/Web/API/Screen/colorDepth), it uses four times the storage, nearly 25 MB for one picture. At video frame rates, that much data per picture is a strong reason to compress the stream.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Raw 4K UHD RGB frame",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "derivation_note": "bytes = width x height x 3 color bytes",
+          "derivation_note": "bytes = 3,840 x 2,160 x 3",
           "method": "derived",
           "original_value_text": "24883200.0",
-          "source_basis": "Computed for one 24-bit RGB frame at 3840 by 2160 resolution.",
-          "source_unit": "bytes",
-          "source_url": "https://en.wikipedia.org/wiki/4K_resolution",
-          "source_value_text": "3840 x 2160 x 3"
+          "source_basis": "One frame, tightly packed with one byte each for red, green and blue per pixel. Excludes alpha, row padding and container data.",
+          "source_locator": "ITU-R BT.2020-2, Picture spatial characteristics. The example uses 8-bit RGB packing independently of the recommendation\u2019s bit depths.",
+          "source_unit": "active pixels",
+          "source_url": "https://www.itu.int/rec/R-REC-BT.2020-2-201510-I/en",
+          "source_value_text": "3840 x 2160"
         }
       },
       "hook": null,
@@ -1508,19 +1649,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/4K_resolution",
+      "source": "https://www.itu.int/rec/R-REC-BT.2020-2-201510-I/en",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-4k-resolution",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-itu-int-rec-r-rec-bt-2020-2-201510-i-en",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.itu.int",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "4K resolution",
-          "url": "https://en.wikipedia.org/wiki/4K_resolution"
+          "title": "en",
+          "url": "https://www.itu.int/rec/R-REC-BT.2020-2-201510-I/en"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -1534,31 +1675,32 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "A single uncompressed 4K RGB frame is roughly twenty-five megabytes.",
+      "summary_short": "One tightly packed 4K UHD frame at eight bits per RGB channel takes about 24.9 MB.",
       "value": 24883200.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The nematode C. elegans genome is around 100 million base pairs, or tens of megabytes in a compact encoding.",
+      "content_status": "curated",
+      "description": "The tiny roundworm Caenorhabditis elegans was the first animal whose genome was [sequenced](https://www.sanger.ac.uk/data/worm-genome/). Its roughly 100 million nuclear base pairs gave researchers a common map for studying how a single cell develops into an animal. As packed sequence, its six chromosomes take up roughly the same space as one uncompressed 4K UHD RGB frame.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The nematode C. elegans genome is around 100 million base pairs, or tens of megabytes in a compact encoding.",
+      "description_medium": "The tiny roundworm Caenorhabditis elegans was the first animal whose genome was [sequenced](https://www.sanger.ac.uk/data/worm-genome/). Its roughly 100 million nuclear base pairs gave researchers a common map for studying how a single cell develops into an animal. As packed sequence, its six chromosomes take up roughly the same space as one uncompressed 4K UHD RGB frame.",
       "display_status": "display",
       "facts": {
         "canonical_name": "C. elegans genome",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Used 2 bits per base pair and converted bits to bytes.",
-          "derivation_note": "bytes = base_pairs x 2 / 8",
+          "conversion_note": "Fixed-width sequence proxy. Excludes file headers, byte padding and annotation.",
+          "derivation_note": "bytes = base pairs x 2 bits / 8, since one strand determines its complement",
           "method": "derived",
-          "original_value_text": "25000000.0",
-          "source_basis": "Reported Caenorhabditis elegans genome size.",
+          "original_value_text": "25068151.75",
+          "source_basis": "Nuclear sequence across the six chromosomes of the C. elegans N2 reference. Excludes the mitochondrial genome.",
+          "source_locator": "NCBI Datasets, WBcel235, total sequence length of the nuclear assembly",
           "source_unit": "base pairs",
-          "source_url": "https://en.wikipedia.org/wiki/Caenorhabditis_elegans",
-          "source_value_text": "100 million"
+          "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000002985.6/",
+          "source_value_text": "100,272,607"
         }
       },
       "hook": null,
@@ -1567,19 +1709,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Caenorhabditis_elegans",
+      "source": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000002985.6/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-caenorhabditis-elegans",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-ncbi-nlm-nih-gov-datasets-genome-gcf-000002985-6",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.ncbi.nlm.nih.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Caenorhabditis elegans",
-          "url": "https://en.wikipedia.org/wiki/Caenorhabditis_elegans"
+          "title": "GCF 000002985.6",
+          "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000002985.6/"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -1593,31 +1735,32 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "The nematode C.",
-      "value": 25000000.0,
+      "summary_short": "The reference roundworm has about 25 MB of nuclear sequence in a two-bit code.",
+      "value": 25068151.75,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The fruit fly genome occupies a few dozen megabytes in a two-bit sequence representation.",
+      "content_status": "curated",
+      "description": "The lab fruit fly Drosophila melanogaster has about 143 million known DNA letters in its nuclear [reference assembly](https://pmc.ncbi.nlm.nih.gov/articles/4454838/). Some highly repetitive regions were hard to piece together, so refinements to the map revealed stretches previous versions had missed. Packing just the resolved letters takes about one and a half times the space of an uncompressed 4K UHD RGB frame.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The fruit fly genome occupies a few dozen megabytes in a two-bit sequence representation.",
+      "description_medium": "The lab fruit fly Drosophila melanogaster has about 143 million known DNA letters in its nuclear [reference assembly](https://pmc.ncbi.nlm.nih.gov/articles/4454838/). Some highly repetitive regions were hard to piece together, so refinements to the map revealed stretches previous versions had missed. Packing just the resolved letters takes about one and a half times the space of an uncompressed 4K UHD RGB frame.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Fruit fly genome",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Used 2 bits per base pair and converted bits to bytes.",
-          "derivation_note": "bytes = base_pairs x 2 / 8",
+          "conversion_note": "Fixed-width sequence proxy. Excludes file headers, byte padding and annotation.",
+          "derivation_note": "bytes = base pairs x 2 bits / 8, since one strand determines its complement",
           "method": "derived",
-          "original_value_text": "35000000.0",
-          "source_basis": "Reported Drosophila melanogaster genome size.",
+          "original_value_text": "35638375.0",
+          "source_basis": "Count of resolved A, C, G and T bases in the nuclear assembly, including unplaced nuclear scaffolds. Excludes gaps and the mitochondrial genome.",
+          "source_locator": "NCBI Datasets, Release 6 plus ISO1 MT, assembly_stats.atgc_count",
           "source_unit": "base pairs",
-          "source_url": "https://en.wikipedia.org/wiki/Drosophila_melanogaster",
-          "source_value_text": "140 million"
+          "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001215.4/",
+          "source_value_text": "142,553,500"
         }
       },
       "hook": null,
@@ -1626,19 +1769,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Drosophila_melanogaster",
+      "source": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001215.4/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-drosophila-melanogaster",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-ncbi-nlm-nih-gov-datasets-genome-gcf-000001215-4",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.ncbi.nlm.nih.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Drosophila melanogaster",
-          "url": "https://en.wikipedia.org/wiki/Drosophila_melanogaster"
+          "title": "GCF 000001215.4",
+          "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001215.4/"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -1652,29 +1795,90 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "The fruit fly genome occupies a few dozen megabytes in a two-bit sequence representation.",
-      "value": 35000000.0,
+      "summary_short": "The reference fruit fly has about 35.6 MB of resolved nuclear sequence in a two-bit code.",
+      "value": 35638375.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A Zip 100 disk marked the jump from floppy-like storage into the hundred-megabyte range.",
+      "content_status": "curated",
+      "description": "The [Nipponbare reference](https://pubmed.ncbi.nlm.nih.gov/23299411/) represents a variety of Asian rice. Its known nuclear sequence is about 374 million DNA letters, including repeats that make the order of some pieces difficult to resolve. Those letters would nearly fill a Zip 100 disk in a compact encoding and occupy more than twice the space needed for the fruit fly reference.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A Zip 100 disk marked the jump from floppy-like storage into the hundred-megabyte range.",
+      "description_medium": "The [Nipponbare reference](https://pubmed.ncbi.nlm.nih.gov/23299411/) represents a variety of Asian rice. Its known nuclear sequence is about 374 million DNA letters, including repeats that make the order of some pieces difficult to resolve. Those letters would nearly fill a Zip 100 disk in a compact encoding and occupy more than twice the space needed for the fruit fly reference.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Rice genome",
+        "ingest_source": "dataset/raw/curated/information.json",
+        "source_trace": {
+          "conversion_note": "Fixed-width sequence proxy. Excludes file headers, byte padding and annotation.",
+          "derivation_note": "bytes = base pairs x 2 bits / 8, since one strand determines its complement",
+          "method": "derived",
+          "original_value_text": "93419350.25",
+          "source_basis": "Resolved A, C, G and T bases in the Nipponbare nuclear assembly, including unplaced nuclear scaffolds. Excludes unresolved positions and organellar genomes.",
+          "source_locator": "NCBI Datasets, IRGSP-1.0, assembly_stats.atgc_count",
+          "source_unit": "base pairs",
+          "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_001433935.1/",
+          "source_value_text": "373,677,401"
+        }
+      },
+      "hook": null,
+      "id": "obs:information:entity-rice-genome-information",
+      "name": "Rice genome",
+      "qualifiers": {},
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_001433935.1/",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-ncbi-nlm-nih-gov-datasets-genome-gcf-001433935-1",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.ncbi.nlm.nih.gov",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "GCF 001433935.1",
+          "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_001433935.1/"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-information-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/information.json",
+          "url": "repo://dataset/raw/curated/information.json"
+        }
+      ],
+      "summary_short": "The Nipponbare rice reference has about 93 MB of resolved nuclear sequence in a two-bit code.",
+      "value": 93419350.25,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "An Iomega Zip 100 cartridge offered about 100 MB of removable magnetic storage. That is roughly the capacity of 68 high-density floppy disks, so a single cartridge could move work that might otherwise span a box of floppies. Its nominal capacity is also close to the size of a compact copy of the rice reference genome.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "An Iomega Zip 100 cartridge offered about 100 MB of removable magnetic storage. That is roughly the capacity of 68 high-density floppy disks, so a single cartridge could move work that might otherwise span a box of floppies. Its nominal capacity is also close to the size of a compact copy of the rice reference genome.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Zip 100 disk",
         "ingest_source": "dataset/raw/curated/information.json",
         "source_trace": {
-          "conversion_note": "Converted megabytes to bytes.",
-          "method": "converted",
+          "conversion_note": "100 MB x 1,000,000 bytes per MB = 100,000,000 bytes.",
+          "method": "derived",
           "original_value_text": "100000000.0",
-          "source_basis": "Reported Zip 100 cartridge capacity.",
-          "source_unit": "MB",
-          "source_url": "https://en.wikipedia.org/wiki/Zip_drive",
+          "source_basis": "Advertised formatted capacity as defined by Iomega. The figure is nominal rather than a specific sector count or free space measurement.",
+          "source_locator": "Iomega Zip ATAPI User\u2019s Guide, 100 MB capacity footnote",
+          "source_unit": "decimal MB",
+          "source_url": "https://lastin.dti.supsi.ch/VET/disks/Iomega-ZIP/Iomega-ZIP-100-UG.pdf",
           "source_value_text": "100"
         }
       },
@@ -1684,19 +1888,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Zip_drive",
+      "source": "https://lastin.dti.supsi.ch/VET/disks/Iomega-ZIP/Iomega-ZIP-100-UG.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-zip-drive",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-lastin-dti-supsi-ch-vet-disks-iomega-zip-iomega-zip-100-ug-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "lastin.dti.supsi.ch",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Zip drive",
-          "url": "https://en.wikipedia.org/wiki/Zip_drive"
+          "title": "Iomega-ZIP-100-UG.pdf",
+          "url": "https://lastin.dti.supsi.ch/VET/disks/Iomega-ZIP/Iomega-ZIP-100-UG.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-information-json",
@@ -1710,67 +1914,8 @@
           "url": "repo://dataset/raw/curated/information.json"
         }
       ],
-      "summary_short": "A Zip 100 disk marked the jump from floppy-like storage into the hundred-megabyte range.",
+      "summary_short": "Iomega rated the Zip 100 cartridge at a nominal 100 MB.",
       "value": 100000000.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "The rice genome is larger than many animal genomes and lands near one hundred megabytes in a compact encoding.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "The rice genome is larger than many animal genomes and lands near one hundred megabytes in a compact encoding.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Rice genome",
-        "ingest_source": "dataset/raw/curated/information.json",
-        "source_trace": {
-          "conversion_note": "Used 2 bits per base pair and converted bits to bytes.",
-          "derivation_note": "bytes = base_pairs x 2 / 8",
-          "method": "derived",
-          "original_value_text": "107500000.0",
-          "source_basis": "Reported Oryza sativa genome size.",
-          "source_unit": "base pairs",
-          "source_url": "https://en.wikipedia.org/wiki/Oryza_sativa",
-          "source_value_text": "430 million"
-        }
-      },
-      "hook": null,
-      "id": "obs:information:entity-rice-genome-information",
-      "name": "Rice genome",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Oryza_sativa",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-oryza-sativa",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Oryza sativa",
-          "url": "https://en.wikipedia.org/wiki/Oryza_sativa"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-information-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/information.json",
-          "url": "repo://dataset/raw/curated/information.json"
-        }
-      ],
-      "summary_short": "The rice genome is larger than many animal genomes and lands near one hundred megabytes in a compact encoding.",
-      "value": 107500000.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
@@ -2772,6 +2917,124 @@
     },
     {
       "caveats": null,
+      "content_status": "curated",
+      "description": "AWS introduced its 210 TB storage-optimized [Snowball Edge](https://aws.amazon.com/snowball/faqs/) in 2023. A single device can carry that much data in one shippable case. Moving that volume over a 1 gigabit-per-second connection would take about nineteen days even at full speed, which is why physically moving a storage device can make sense. It carries about as much as a dozen LTO-9 tapes at native capacity.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "AWS introduced its 210 TB storage-optimized [Snowball Edge](https://aws.amazon.com/snowball/faqs/) in 2023. A single device can carry that much data in one shippable case. Moving that volume over a 1 gigabit-per-second connection would take about nineteen days even at full speed, which is why physically moving a storage device can make sense. It carries about as much as a dozen LTO-9 tapes at native capacity.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "AWS Snowball Edge 210 TB",
+        "ingest_source": "dataset/raw/curated/information.json",
+        "source_trace": {
+          "conversion_note": "210 TB x 10^12 bytes per TB = 210,000,000,000,000 bytes.",
+          "method": "derived",
+          "original_value_text": "210000000000000.0",
+          "source_basis": "Usable capacity of one Storage Optimized 210 TB device.",
+          "source_locator": "AWS News Blog, May 31, 2023, Storage Optimized 210 TB model announcement",
+          "source_unit": "decimal TB",
+          "source_url": "https://aws.amazon.com/blogs/aws/new-snowball-edge-storage-optimized-devices-with-more-storage-and-bandwidth/",
+          "source_value_text": "210"
+        }
+      },
+      "hook": null,
+      "id": "obs:information:entity-aws-snowball-edge-210-tb",
+      "name": "AWS Snowball Edge 210 TB",
+      "qualifiers": {},
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://aws.amazon.com/blogs/aws/new-snowball-edge-storage-optimized-devices-with-more-storage-and-bandwidth/",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-aws-amazon-com-blogs-aws-new-snowball-edge-storage-optimized-devices-with-more-storage-and-bandwidth",
+          "license_text": null,
+          "note": null,
+          "publisher": "aws.amazon.com",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "new-snowball-edge-storage-optimized-devices-with-more-storage-and-bandwidth",
+          "url": "https://aws.amazon.com/blogs/aws/new-snowball-edge-storage-optimized-devices-with-more-storage-and-bandwidth/"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-information-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/information.json",
+          "url": "repo://dataset/raw/curated/information.json"
+        }
+      ],
+      "summary_short": "One shippable Snowball Edge 210 TB device has 210 terabytes of usable storage.",
+      "value": 210000000000000.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "By the end of 2012, CERN reported 27 PB of Large Hadron Collider data on tape. The detectors measure far more collisions than can be saved, so a [trigger system](https://home.cern/science/computing/storage/) selects which events to record. Even after that filtering, holding the resulting collection would take the native capacity of about 1,500 LTO-9 cartridges.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "By the end of 2012, CERN reported 27 PB of Large Hadron Collider data on tape. The detectors measure far more collisions than can be saved, so a [trigger system](https://home.cern/science/computing/storage/) selects which events to record. Even after that filtering, holding the resulting collection would take the native capacity of about 1,500 LTO-9 cartridges.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "LHC collision data on tape in 2012",
+        "ingest_source": "dataset/raw/curated/information.json",
+        "source_trace": {
+          "conversion_note": "27 PB x 10^15 bytes per PB = 27,000,000,000,000,000 bytes.",
+          "method": "derived",
+          "original_value_text": "2.7e+16",
+          "source_basis": "Historical tape-data figure CERN reported in December 2012. Distinct from total CERN mass storage.",
+          "source_locator": "CERN end-of-2012 report, archived data available during the forthcoming first long shutdown",
+          "source_unit": "decimal PB",
+          "source_url": "https://home.cern/another-vintage-year/",
+          "source_value_text": "27"
+        }
+      },
+      "hook": null,
+      "id": "obs:information:scenario-information-lhc-collision-data-tape-2012",
+      "name": "LHC collision data on tape in 2012",
+      "qualifiers": {},
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://home.cern/another-vintage-year/",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-home-cern-another-vintage-year",
+          "license_text": null,
+          "note": null,
+          "publisher": "home.cern",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "another-vintage-year",
+          "url": "https://home.cern/another-vintage-year/"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-information-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/information.json",
+          "url": "repo://dataset/raw/curated/information.json"
+        }
+      ],
+      "summary_short": "CERN reported 27 petabytes of Large Hadron Collider data on tape by the end of 2012.",
+      "value": 2.7e+16,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
       "content_status": "seeded",
       "description": "At YouTube's reported upload rate, one year of new uploads is already a few tenths of an exabyte even under a modest compression assumption.",
       "description_format": "markdown",
@@ -2955,7 +3218,7 @@
     }
   ],
   "preferred_max_items": 80,
-  "preferred_target_items": 50,
+  "preferred_target_items": 54,
   "related_resources": [
     {
       "name": "Information",
