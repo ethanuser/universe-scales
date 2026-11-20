@@ -34,39 +34,41 @@ frontend_group: materials
 frontend_group_label: Materials & Matter
 frontend_order: 460
 items:
-- id: obs:flow-rate:scenario-flow-rate-patch-clamp
-  name: Patch-clamp perfusion
-  value: 1.0e-13
-  description: Patch-clamp and single-cell perfusion systems operate at truly tiny volumetric flow rates.
+- id: obs:flow-rate:entity-nist-nanoflow-meter-flow
+  name: NIST nanoflow meter
+  value: 1.6666666666666667e-14
+  description: At one nanoliter per minute, a flow takes nearly seventeen hours to carry a single microliter. NIST's lab chip tracks such a trickle by shining light on a dye as it passes through a narrow channel. The dye fades under the light through [photobleaching](https://www.nist.gov/news-events/news/2019/09/nist-goes-slow-flow-new-technique-could-improve-biotech-precision-medicine). Slowly moving liquid stays exposed longer, so the amount of fading gives the flow rate.
   description_format: markdown
-  summary_short: Patch-clamp and single-cell perfusion systems operate at truly tiny volumetric flow rates.
-  description_medium: Patch-clamp and single-cell perfusion systems operate at truly tiny volumetric flow rates.
+  summary_short: A NIST lab chip can track a flow as small as one nanoliter per minute using light.
+  description_medium: At one nanoliter per minute, a flow takes nearly seventeen hours to carry a single microliter. NIST's lab chip tracks such a trickle by shining light on a dye as it passes through a narrow channel. The dye fades under the light through [photobleaching](https://www.nist.gov/news-events/news/2019/09/nist-goes-slow-flow-new-technique-could-improve-biotech-precision-medicine). Slowly moving liquid stays exposed longer, so the amount of fading gives the flow rate.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Patch-clamp perfusion
+    canonical_name: NIST nanoflow meter
     ingest_source: dataset/raw/curated/flow-rate.json
     source_trace:
-      method: direct
-      original_value_text: 1e-13
-      source_basis: Representative single-cell perfusion flow rate.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/Patch_clamp
-      source_value_text: 1e-13 m^3/s
-  source: https://en.wikipedia.org/wiki/Patch_clamp
+      conversion_note: 1 nL/min × 10⁻¹² m³/nL ÷ 60 s/min.
+      method: converted
+      original_value_text: 1 nL/min
+      source_basis: Flow scale demonstrated using NIST's optical flow meter, with roughly 5% relative uncertainty.
+      source_locator: Relaxation times and dynamic behavior of an optofluidic flow meter, abstract
+      source_unit: nL/min
+      source_url: https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=956719
+      source_value_text: '1'
+  source: https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=956719
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-patch-clamp
-    url: https://en.wikipedia.org/wiki/Patch_clamp
-    title: Patch clamp
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-tsapps-nist-gov-publication-get-pdf-cfm-pub-id-956719
+    url: https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=956719
+    title: get pdf.cfm
+    publisher: tsapps.nist.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -82,17 +84,67 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers: {}
-- id: obs:flow-rate:entity-microfluidic-channel-flow
-  name: Microfluidic channel
-  value: 1.0e-12
-  description: A tiny microfluidic flow rate on the picoliter-per-second scale.
+- id: obs:flow-rate:entity-insulin-pump-flow
+  name: Insulin pump basal delivery
+  value: 1.388888888888889e-13
+  description: An insulin pump can deliver a background supply through the day. This is called [basal delivery](https://en.wikipedia.org/wiki/Insulin_pump#Basal_rates), and at this low bench-test setting the pump averages only half a microliter of liquid per hour. At that scale, delivery is evaluated over long intervals because even a whole hour accounts for a volume far smaller than an ordinary drop.
   description_format: markdown
-  summary_short: A tiny microfluidic flow rate on the picoliter-per-second scale.
-  description_medium: A tiny microfluidic flow rate on the picoliter-per-second scale.
+  summary_short: A low basal bench-test rate on the Omnipod DASH averages half a microliter per hour.
+  description_medium: An insulin pump can deliver a background supply through the day. This is called [basal delivery](https://en.wikipedia.org/wiki/Insulin_pump#Basal_rates), and at this low bench-test setting the pump averages only half a microliter of liquid per hour. At that scale, delivery is evaluated over long intervals because even a whole hour accounts for a volume far smaller than an ordinary drop.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Insulin pump basal delivery
+    ingest_source: dataset/raw/curated/flow-rate.json
+    source_trace:
+      derivation_note: Convert the nominal bench-test setpoint by multiplying 0.5 µL/h by 10⁻⁹ m³/µL and dividing by 3,600 s/h.
+      method: derived
+      original_value_text: 0.5 µL/h
+      source_basis: Omnipod DASH bench-test setpoint for low basal delivery, equivalent to 0.05 U/h with U-100 insulin.
+      source_locator: Technical specifications, accuracy test results for low basal rate
+      source_unit: µL/h
+      source_url: https://www.omnipod.com/sites/default/files/omnipod-dash_technical-user-guide_is-english.pdf
+      source_value_text: '0.5'
+  source: https://www.omnipod.com/sites/default/files/omnipod-dash_technical-user-guide_is-english.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-omnipod-com-sites-default-files-omnipod-dash-technical-user-guide-is-english-pdf
+    url: https://www.omnipod.com/sites/default/files/omnipod-dash_technical-user-guide_is-english.pdf
+    title: omnipod-dash technical-user-guide is-english.pdf
+    publisher: www.omnipod.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flow-rate-json
+    url: repo://dataset/raw/curated/flow-rate.json
+    title: dataset/raw/curated/flow-rate.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
+- id: obs:flow-rate:entity-microfluidic-channel-flow
+  name: Microfluidic channel
+  value: 1.0e-12
+  description: A lab chip can send a sample through a channel at a nanoliter per second. In this experiment a fluorescently tagged protein made the liquid's progress visible. Researchers timed it as it passed between two reservoirs in the chip. The same nanoliter that would be hard to see on a countertop is enough to move a sample through a [microfluidic](https://en.wikipedia.org/wiki/Microfluidics) device.
+  description_format: markdown
+  summary_short: A fluorescent protein tracer revealed a flow of about one nanoliter per second through a lab chip.
+  description_medium: A lab chip can send a sample through a channel at a nanoliter per second. In this experiment a fluorescently tagged protein made the liquid's progress visible. Researchers timed it as it passed between two reservoirs in the chip. The same nanoliter that would be hard to see on a countertop is enough to move a sample through a [microfluidic](https://en.wikipedia.org/wiki/Microfluidics) device.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -100,20 +152,22 @@ items:
     canonical_name: Microfluidic channel
     ingest_source: dataset/raw/curated/flow-rate.json
     source_trace:
-      method: direct
-      original_value_text: 1e-12
-      source_basis: Representative microfluidic flow rate.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/Microfluidics
-      source_value_text: 1e-12
-  source: https://en.wikipedia.org/wiki/Microfluidics
+      conversion_note: 60 nL/min × 10⁻¹² m³/nL ÷ 60 s/min.
+      method: converted
+      original_value_text: about 60 nL/min
+      source_basis: Experimental flow estimate from the transit time of a fluorescent protein between reservoirs 2 and 5 in the monolith-integrated chip.
+      source_locator: Results and Discussion, fluorescent protein transit from reservoir 2 to 5
+      source_unit: nL/min
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2605317/
+      source_value_text: about 60
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC2605317/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-microfluidics
-    url: https://en.wikipedia.org/wiki/Microfluidics
-    title: Microfluidics
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc2605317
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2605317/
+    title: PMC2605317
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -133,14 +187,14 @@ items:
 - id: obs:flow-rate:entity-inkjet-nozzle-flow
   name: Inkjet nozzle
   value: 1.0e-11
-  description: Inkjet droplets correspond to extremely small volumetric flow rates when averaged over firing time.
+  description: One inkjet nozzle can fire a thousand drops a second and still move only about ten nanoliters of ink. A [piezoelectric](https://en.wikipedia.org/wiki/Piezoelectricity) actuator pulses the ink chamber to eject each drop through a tiny opening. The average flow while firing is set by two small-scale quantities working together, the volume of each drop and how often the nozzle fires.
   description_format: markdown
-  summary_short: Inkjet droplets correspond to extremely small volumetric flow rates when averaged over firing time.
-  description_medium: Inkjet droplets correspond to extremely small volumetric flow rates when averaged over firing time.
+  summary_short: One printhead nozzle firing a thousand nominal ten-picoliter drops a second moves about ten nanoliters per second.
+  description_medium: One inkjet nozzle can fire a thousand drops a second and still move only about ten nanoliters of ink. A [piezoelectric](https://en.wikipedia.org/wiki/Piezoelectricity) actuator pulses the ink chamber to eject each drop through a tiny opening. The average flow while firing is set by two small-scale quantities working together, the volume of each drop and how often the nozzle fires.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -148,117 +202,21 @@ items:
     canonical_name: Inkjet nozzle
     ingest_source: dataset/raw/curated/flow-rate.json
     source_trace:
-      method: direct
-      original_value_text: 1e-11
-      source_basis: Representative inkjet nozzle flow rate.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/Inkjet_printing
-      source_value_text: 1e-11
-  source: https://en.wikipedia.org/wiki/Inkjet_printing
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-inkjet-printing
-    url: https://en.wikipedia.org/wiki/Inkjet_printing
-    title: Inkjet printing
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flow-rate-json
-    url: repo://dataset/raw/curated/flow-rate.json
-    title: dataset/raw/curated/flow-rate.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flow-rate:entity-insulin-pump-flow
-  name: Insulin pump basal delivery
-  value: 5.0e-11
-  description: A slow medical infusion can be just tens of picoliters per second.
-  description_format: markdown
-  summary_short: A slow medical infusion can be just tens of picoliters per second.
-  description_medium: A slow medical infusion can be just tens of picoliters per second.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Insulin pump basal delivery
-    ingest_source: dataset/raw/curated/flow-rate.json
-    source_trace:
-      method: direct
-      original_value_text: 5e-11
-      source_basis: Representative slow insulin-pump delivery rate.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/Insulin_pump
-      source_value_text: 5e-11
-  source: https://en.wikipedia.org/wiki/Insulin_pump
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-insulin-pump
-    url: https://en.wikipedia.org/wiki/Insulin_pump
-    title: Insulin pump
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flow-rate-json
-    url: repo://dataset/raw/curated/flow-rate.json
-    title: dataset/raw/curated/flow-rate.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flow-rate:scenario-flow-rate-drip-irrigation-emitter
-  name: Drip irrigation emitter
-  value: 1.0e-09
-  description: A drip emitter releases water only by the milliliter over long intervals.
-  description_format: markdown
-  summary_short: A drip emitter releases water only by the milliliter over long intervals.
-  description_medium: A drip emitter releases water only by the milliliter over long intervals.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Drip irrigation emitter
-    ingest_source: dataset/raw/curated/flow-rate.json
-    source_trace:
-      conversion_note: Converted milliliters per hour to cubic meters per second.
+      derivation_note: 10 pL/drop × 1,000 drops/s × 10⁻¹⁵ m³/pL.
       method: derived
-      original_value_text: 1e-09
-      source_basis: Converted a representative drip-emitter rate from milliliters per hour to cubic meters per second.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/Drip_irrigation
-      source_value_text: 3.6 mL/h
-  source: https://en.wikipedia.org/wiki/Drip_irrigation
+      original_value_text: 10 pL nominal per drop at 1 kHz
+      source_basis: Single-nozzle operation of a Fujifilm Dimatix 2831 in a printing experiment.
+      source_locator: Experimental section, Dimatix Materials Printer 2831
+      source_url: https://library.imaging.org/admin/apis/public/api/ist/website/downloadArticle/print4fab/27/1/art00103_2
+      source_value_text: 10 pL nominal per drop at 1 kHz
+  source: https://library.imaging.org/admin/apis/public/api/ist/website/downloadArticle/print4fab/27/1/art00103_2
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-drip-irrigation
-    url: https://en.wikipedia.org/wiki/Drip_irrigation
-    title: Drip irrigation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-library-imaging-org-admin-apis-public-api-ist-website-downloadarticle-print4fab-27-1-art00103-2
+    url: https://library.imaging.org/admin/apis/public/api/ist/website/downloadArticle/print4fab/27/1/art00103_2
+    title: art00103 2
+    publisher: library.imaging.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -275,17 +233,67 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers: {}
-- id: obs:flow-rate:scenario-flow-rate-iv-drip
-  name: IV drip
-  value: 1.7e-08
-  description: A slow intravenous drip is a tiny but concrete human-scale flow.
+- id: obs:flow-rate:scenario-flow-rate-patch-clamp
+  name: Patch-clamp perfusion
+  value: 3.0e-11
+  description: A fine glass capillary can pass just 30 nanoliters of test solution per second. In a [patch-clamp](https://en.wikipedia.org/wiki/Patch_clamp) experiment, a tiny electrode records electrical activity at a cell's membrane while the stream around the cell changes. A reservoir placed above the preparation supplies the pressure, so even this small flow can replace the liquid right next to the cell.
   description_format: markdown
-  summary_short: A slow intravenous drip is a tiny but concrete human-scale flow.
-  description_medium: A slow intravenous drip is a tiny but concrete human-scale flow.
+  summary_short: A glass capillary supplies 30 nanoliters of test solution per second.
+  description_medium: A fine glass capillary can pass just 30 nanoliters of test solution per second. In a [patch-clamp](https://en.wikipedia.org/wiki/Patch_clamp) experiment, a tiny electrode records electrical activity at a cell's membrane while the stream around the cell changes. A reservoir placed above the preparation supplies the pressure, so even this small flow can replace the liquid right next to the cell.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Patch-clamp perfusion
+    ingest_source: dataset/raw/curated/flow-rate.json
+    source_trace:
+      conversion_note: 30 nL/s × 10⁻¹² m³/nL.
+      method: converted
+      original_value_text: 30 nL/s
+      source_basis: Vorobjev, Sharonova and Haas's reported liquid flow through the perfusion capillary in a two-capillary system.
+      source_locator: Abstract, flow through the capillaries and bath tube
+      source_unit: nL/s
+      source_url: https://pubmed.ncbi.nlm.nih.gov/8912205/
+      source_value_text: '30'
+  source: https://pubmed.ncbi.nlm.nih.gov/8912205/
+  source_count: 2
+  sources:
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-8912205
+    url: https://pubmed.ncbi.nlm.nih.gov/8912205/
+    title: '8912205'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flow-rate-json
+    url: repo://dataset/raw/curated/flow-rate.json
+    title: dataset/raw/curated/flow-rate.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers: {}
+- id: obs:flow-rate:scenario-flow-rate-iv-drip
+  name: IV drip
+  value: 2.083333333333333e-08
+  description: A gravity-fed intravenous drip turns an almost invisible stream into drops you can count. This example delivers just over a milliliter per minute. How fast the drops fall depends on the tubing's [drop factor](https://openstax.org/books/clinical-nursing-skills/pages/13-3-intravenous-infusion), the number of drops that make up one milliliter. Tubing that makes smaller drops can show more drops passing through the chamber while carrying the same volume.
+  description_format: markdown
+  summary_short: A gravity-fed intravenous infusion moving 75 milliliters an hour gives a visible train of drops.
+  description_medium: A gravity-fed intravenous drip turns an almost invisible stream into drops you can count. This example delivers just over a milliliter per minute. How fast the drops fall depends on the tubing's [drop factor](https://openstax.org/books/clinical-nursing-skills/pages/13-3-intravenous-infusion), the number of drops that make up one milliliter. Tubing that makes smaller drops can show more drops passing through the chamber while carrying the same volume.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -293,21 +301,22 @@ items:
     canonical_name: IV drip
     ingest_source: dataset/raw/curated/flow-rate.json
     source_trace:
-      derivation_note: m^3/s from mL/min
+      derivation_note: 75 mL/h × 10⁻⁶ m³/mL ÷ 3,600 s/h.
       method: derived
-      original_value_text: '1.7e-08'
-      source_basis: Representative drip rate of 1 mL/min.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/Intravenous_therapy
-      source_value_text: '1.7e-08'
-  source: https://en.wikipedia.org/wiki/Intravenous_therapy
+      original_value_text: 75 mL/h
+      source_basis: Example volumetric rate in a gravity infusion chart, equivalent to 1.25 mL/min.
+      source_locator: Section 1.8, Gravity Flow Rate Drip Chart, 75 mL/hr row
+      source_unit: mL/h
+      source_url: https://jknjohor.moh.gov.my/jknj/wp-content/uploads/2025/01/Essential-Guidelines-for-Emergency-Drugs-Preparation-and-Administration-in-Johor-EMTS.pdf
+      source_value_text: '75'
+  source: https://jknjohor.moh.gov.my/jknj/wp-content/uploads/2025/01/Essential-Guidelines-for-Emergency-Drugs-Preparation-and-Administration-in-Johor-EMTS.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-intravenous-therapy
-    url: https://en.wikipedia.org/wiki/Intravenous_therapy
-    title: Intravenous therapy
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-jknjohor-moh-gov-my-jknj-wp-content-uploads-2025-01-essential-guidelines-for-emergency-drugs-preparation-and-administration-in-johor-emts-pdf
+    url: https://jknjohor.moh.gov.my/jknj/wp-content/uploads/2025/01/Essential-Guidelines-for-Emergency-Drugs-Preparation-and-Administration-in-Johor-EMTS.pdf
+    title: Essential-Guidelines-for-Emergency-Drugs-Preparation-and-Administration-in-Johor-EMTS.pdf
+    publisher: jknjohor.moh.gov.my
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -325,17 +334,67 @@ items:
   value_type: derived
   qualifiers:
     measurement: fluid delivery rate
-- id: obs:flow-rate:entity-garden-drip-emitter-flow
-  name: Garden drip emitter
-  value: 5.555555555555555e-07
-  description: A drip emitter delivers water at a very small but practical gardening flow rate.
+- id: obs:flow-rate:scenario-flow-rate-drip-irrigation-emitter
+  name: Drip irrigation emitter
+  value: 9.722222222222222e-08
+  description: One outlet in a farm dripline can release only a third of a liter an hour. The thin tube carries many outlets, each taking a small share of the stream and releasing it beside the crop. In this [drip irrigation](https://en.wikipedia.org/wiki/Drip_irrigation) line, a winding passage inside the emitter restricts flow, so irrigating an entire row means adding up many tiny flows.
   description_format: markdown
-  summary_short: A drip emitter delivers water at a very small but practical gardening flow rate.
-  description_medium: A drip emitter delivers water at a very small but practical gardening flow rate.
+  summary_short: A low-flow agricultural dripline outlet releases about a third of a liter per hour.
+  description_medium: One outlet in a farm dripline can release only a third of a liter an hour. The thin tube carries many outlets, each taking a small share of the stream and releasing it beside the crop. In this [drip irrigation](https://en.wikipedia.org/wiki/Drip_irrigation) line, a winding passage inside the emitter restricts flow, so irrigating an entire row means adding up many tiny flows.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Drip irrigation emitter
+    ingest_source: dataset/raw/curated/flow-rate.json
+    source_trace:
+      derivation_note: 0.35 L/h × 10⁻³ m³/L ÷ 3,600 s/h for the manufacturer-rated pressure.
+      method: derived
+      original_value_text: 0.35 L/h
+      source_basis: Nominal discharge of one low-flow Netafim Streamline X emitter at 1 bar.
+      source_locator: Drippers flow rate vs. working pressure table, 0.35 L/h model at 1.0 bar
+      source_unit: L/h
+      source_url: https://www.netafim.com/siteassets/documentos/lineas-de-goteo/nov2023_kc_023-streamline-x-technical-ps-231026.pdf?v=4af75c
+      source_value_text: '0.35'
+  source: https://www.netafim.com/siteassets/documentos/lineas-de-goteo/nov2023_kc_023-streamline-x-technical-ps-231026.pdf?v=4af75c
+  source_count: 2
+  sources:
+  - id: src:https-www-netafim-com-siteassets-documentos-lineas-de-goteo-nov2023-kc-023-streamline-x-technical-ps-231026-pdf-v-4af75c
+    url: https://www.netafim.com/siteassets/documentos/lineas-de-goteo/nov2023_kc_023-streamline-x-technical-ps-231026.pdf?v=4af75c
+    title: nov2023 kc 023-streamline-x-technical-ps-231026.pdf
+    publisher: www.netafim.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flow-rate-json
+    url: repo://dataset/raw/curated/flow-rate.json
+    title: dataset/raw/curated/flow-rate.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
+- id: obs:flow-rate:entity-garden-drip-emitter-flow
+  name: Garden drip emitter
+  value: 5.555555555555555e-07
+  description: This small garden fitting supplies a single pot with two liters of water in an hour. A [pressure-compensating](https://agriculture.vic.gov.au/farm-management/water/irrigation/drip-irrigation/planning-a-drip-irrigation-system) element keeps the flow steady across its operating range. It helps pots at different points on a shared supply tube receive comparable amounts of water. The water has time to soak into the soil close to the roots.
+  description_format: markdown
+  summary_short: A pressure-regulating garden drip head feeds an individual pot at two liters per hour.
+  description_medium: This small garden fitting supplies a single pot with two liters of water in an hour. A [pressure-compensating](https://agriculture.vic.gov.au/farm-management/water/irrigation/drip-irrigation/planning-a-drip-irrigation-system) element keeps the flow steady across its operating range. It helps pots at different points on a shared supply tube receive comparable amounts of water. The water has time to soak into the soil close to the roots.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -343,21 +402,22 @@ items:
     canonical_name: Garden drip emitter
     ingest_source: dataset/raw/curated/flow-rate.json
     source_trace:
-      conversion_note: Converted liters per hour to cubic meters per second.
+      derivation_note: 2 L/h × 10⁻³ m³/L ÷ 3,600 s/h.
       method: derived
-      original_value_text: '5.555555555555555e-07'
-      source_basis: Representative garden drip-emitter flow rate.
+      original_value_text: 2 L/h
+      source_basis: Rated discharge of the GARDENA pressure-regulating Endline Drip Head, article 13302-20.
+      source_locator: Product description, Endline Drip Head 2 l/h
       source_unit: L/h
-      source_url: https://en.wikipedia.org/wiki/Drip_irrigation
-      source_value_text: 2 L/h
-  source: https://en.wikipedia.org/wiki/Drip_irrigation
+      source_url: https://www.gardena.com/uk/products/watering/micro-drip-system/endline-drip-head-2-lh-pressure-regulating/970619001.html
+      source_value_text: '2'
+  source: https://www.gardena.com/uk/products/watering/micro-drip-system/endline-drip-head-2-lh-pressure-regulating/970619001.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-drip-irrigation
-    url: https://en.wikipedia.org/wiki/Drip_irrigation
-    title: Drip irrigation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-gardena-com-uk-products-watering-micro-drip-system-endline-drip-head-2-lh-pressure-regulating-970619001-html
+    url: https://www.gardena.com/uk/products/watering/micro-drip-system/endline-drip-head-2-lh-pressure-regulating/970619001.html
+    title: 970619001.html
+    publisher: www.gardena.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -377,14 +437,14 @@ items:
 - id: obs:flow-rate:scenario-flow-rate-espresso-shot
   name: Espresso shot extraction
   value: 1.0e-06
-  description: A 30 mL espresso shot pulled in 30 seconds averages a microliter-scale flow per second.
+  description: An Italian espresso flows into the cup at about a milliliter per second, on average, through the pull. The pressure above the bed of finely ground coffee forces hot water through narrow paths between the grounds. The volume in the cup includes the [crema](https://iei.coffee/en/espresso-italiano-certificato/), a layer of foam that takes up some of the visible space.
   description_format: markdown
-  summary_short: A 30 mL espresso shot pulled in 30 seconds averages a microliter-scale flow per second.
-  description_medium: A 30 mL espresso shot pulled in 30 seconds averages a microliter-scale flow per second.
+  summary_short: A certified Italian espresso recipe yields about one milliliter in the cup per second of extraction.
+  description_medium: An Italian espresso flows into the cup at about a milliliter per second, on average, through the pull. The pressure above the bed of finely ground coffee forces hot water through narrow paths between the grounds. The volume in the cup includes the [crema](https://iei.coffee/en/espresso-italiano-certificato/), a layer of foam that takes up some of the visible space.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -392,21 +452,21 @@ items:
     canonical_name: Espresso shot extraction
     ingest_source: dataset/raw/curated/flow-rate.json
     source_trace:
-      derivation_note: Q = volume / time
+      derivation_note: 25 mL × 10⁻⁶ m³/mL ÷ 25 s. This uses beverage volume including foam.
       method: derived
-      original_value_text: 1e-06
-      source_basis: Representative espresso extraction rate.
-      source_unit: mL and s
-      source_url: https://en.wikipedia.org/wiki/Espresso
-      source_value_text: 30 mL in 30 s
-  source: https://en.wikipedia.org/wiki/Espresso
+      original_value_text: 25 mL in 25 s
+      source_basis: Traditional Italian espresso specification sets an optimal 25 s pull and a cup volume of at most 25–30 mL. The Istituto Espresso Italiano's certified description gives a nominal cup volume of about 25 mL.
+      source_locator: Disciplinare, Condizioni di estrazione; nominal cup volume from Istituto Espresso Italiano's Certified Italian Espresso description
+      source_url: https://www.espressoitalianotradizionale.it/il-disciplinare/
+      source_value_text: 25 mL in 25 s
+  source: https://www.espressoitalianotradizionale.it/il-disciplinare/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-espresso
-    url: https://en.wikipedia.org/wiki/Espresso
-    title: Espresso
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-espressoitalianotradizionale-it-il-disciplinare
+    url: https://www.espressoitalianotradizionale.it/il-disciplinare/
+    title: il-disciplinare
+    publisher: www.espressoitalianotradizionale.it
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -425,15 +485,15 @@ items:
   qualifiers: {}
 - id: obs:flow-rate:scenario-flow-rate-pour-over-coffee
   name: Pour-over coffee dripper
-  value: 1.6666666666666665e-06
-  description: A pour-over dripper sits just above espresso on a volumetric-flow scale.
+  value: 1.4285714285714284e-06
+  description: In this pour-over recipe, the water added to a V60 dripper averages about 1.4 milliliters per second over the brew. The kettle pours in stages and gravity draws the water through the grounds and paper. During the first wetting, called the [bloom](https://en.wikipedia.org/wiki/Bloom_(coffee)), gas escapes from the coffee. Some water stays in the grounds, so the cup collects a smaller volume.
   description_format: markdown
-  summary_short: A pour-over dripper sits just above espresso on a volumetric-flow scale.
-  description_medium: A pour-over dripper sits just above espresso on a volumetric-flow scale.
+  summary_short: Tetsu Kasuya's pour-over recipe averages about 1.4 milliliters of input water per second.
+  description_medium: In this pour-over recipe, the water added to a V60 dripper averages about 1.4 milliliters per second over the brew. The kettle pours in stages and gravity draws the water through the grounds and paper. During the first wetting, called the [bloom](https://en.wikipedia.org/wiki/Bloom_(coffee)), gas escapes from the coffee. Some water stays in the grounds, so the cup collects a smaller volume.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -441,21 +501,21 @@ items:
     canonical_name: Pour-over coffee dripper
     ingest_source: dataset/raw/curated/flow-rate.json
     source_trace:
-      derivation_note: Q = volume / time
+      derivation_note: 300 mL × 10⁻⁶ m³/mL ÷ 210 s. Brew-cycle average of input water, including the pauses between pours.
       method: derived
-      original_value_text: '1.6666666666666665e-06'
-      source_basis: Representative pour-over coffee flow rate.
-      source_unit: mL and min
-      source_url: https://en.wikipedia.org/wiki/Coffee_preparation
-      source_value_text: 300 mL in 3 min
-  source: https://en.wikipedia.org/wiki/Coffee_preparation
+      original_value_text: 300 mL over 3 min 30 s
+      source_basis: Tetsu Kasuya's V60 recipe, based on total input water over total brew time.
+      source_locator: Tetsu Kasuya V60 Recipe, water volume and total brew time
+      source_url: https://www.hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-tetsu-kasuya
+      source_value_text: 300 mL over 3 min 30 s
+  source: https://www.hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-tetsu-kasuya
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-coffee-preparation
-    url: https://en.wikipedia.org/wiki/Coffee_preparation
-    title: Coffee preparation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-hario-co-uk-blogs-hario-ambassadors-hario-v60-recipe-interview-with-hario-ambassador-tetsu-kasuya
+    url: https://www.hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-tetsu-kasuya
+    title: hario-v60-recipe-interview-with-hario-ambassador-tetsu-kasuya
+    publisher: www.hario.co.uk
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -472,114 +532,17 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers: {}
-- id: obs:flow-rate:scenario-flow-rate-aorta
-  name: Blood through the aorta
-  value: 5.0e-05
-  description: The aorta carries blood at a rate on the order of liters per minute.
-  description_format: markdown
-  summary_short: The aorta carries blood at a rate on the order of liters per minute.
-  description_medium: The aorta carries blood at a rate on the order of liters per minute.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Blood through the aorta
-    ingest_source: dataset/raw/curated/flow-rate.json
-    source_trace:
-      method: direct
-      original_value_text: 5e-05
-      source_basis: Representative resting cardiac output through the aorta.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/Aorta
-      source_value_text: 5e-05
-  source: https://en.wikipedia.org/wiki/Aorta
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-aorta
-    url: https://en.wikipedia.org/wiki/Aorta
-    title: Aorta
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flow-rate-json
-    url: repo://dataset/raw/curated/flow-rate.json
-    title: dataset/raw/curated/flow-rate.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: physiological flow
-- id: obs:flow-rate:scenario-flow-rate-low-flow-shower-head
-  name: Water-efficient shower head
-  value: 5.0e-05
-  description: A low-flow shower head cuts the discharge to conserve water while remaining usable.
-  description_format: markdown
-  summary_short: A low-flow shower head cuts the discharge to conserve water while remaining usable.
-  description_medium: A low-flow shower head cuts the discharge to conserve water while remaining usable.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Water-efficient shower head
-    ingest_source: dataset/raw/curated/flow-rate.json
-    source_trace:
-      method: direct
-      original_value_text: 5e-05
-      source_basis: Representative low-flow shower head discharge.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/Shower_head
-      source_value_text: 0.05 L/s
-  source: https://en.wikipedia.org/wiki/Shower_head
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-shower-head
-    url: https://en.wikipedia.org/wiki/Shower_head
-    title: Shower head
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flow-rate-json
-    url: repo://dataset/raw/curated/flow-rate.json
-    title: dataset/raw/curated/flow-rate.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
 - id: obs:flow-rate:scenario-flow-rate-cardiac-output
   name: Cardiac output
-  value: 8.3e-05
-  description: Resting cardiac output is a useful physiology benchmark in liters per minute.
+  value: 8.8e-05
+  description: At rest, the heart pumps about five liters of blood each minute. This average combines how often it beats with its [stroke volume](https://openstax.org/books/anatomy-and-physiology/pages/19-4-cardiac-physiology), the volume pushed out on each beat. Only a fraction of that minute's flow leaves the heart during any one contraction. The same blood keeps circulating through the body and returning for another pass.
   description_format: markdown
-  summary_short: Resting cardiac output is a useful physiology benchmark in liters per minute.
-  description_medium: Resting cardiac output is a useful physiology benchmark in liters per minute.
+  summary_short: At rest, the heart pumps about five liters of blood per minute.
+  description_medium: At rest, the heart pumps about five liters of blood each minute. This average combines how often it beats with its [stroke volume](https://openstax.org/books/anatomy-and-physiology/pages/19-4-cardiac-physiology), the volume pushed out on each beat. Only a fraction of that minute's flow leaves the heart during any one contraction. The same blood keeps circulating through the body and returning for another pass.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -587,21 +550,22 @@ items:
     canonical_name: Cardiac output
     ingest_source: dataset/raw/curated/flow-rate.json
     source_trace:
-      derivation_note: 5 L/min to m^3/s
-      method: derived
-      original_value_text: '8.3e-05'
-      source_basis: Representative adult resting cardiac output of about 5 L/min.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/Cardiac_output
-      source_value_text: '8.3e-05'
-  source: https://en.wikipedia.org/wiki/Cardiac_output
+      conversion_note: 5.28 L/min × 10⁻³ m³/L ÷ 60 s/min.
+      method: converted
+      original_value_text: 5.28 ± 0.25 L/min
+      source_basis: Mean resting cardiac output by thermodilution in the study's healthy adult volunteers.
+      source_locator: Table 2, resting cardiac output (thermodilution)
+      source_unit: L/min
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2689346/
+      source_value_text: 5.28 ± 0.25
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC2689346/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-cardiac-output
-    url: https://en.wikipedia.org/wiki/Cardiac_output
-    title: Cardiac output
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc2689346
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2689346/
+    title: PMC2689346
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -616,69 +580,20 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: derived
+  value_type: measured
   qualifiers:
     measurement: heart pump output
-- id: obs:flow-rate:entity-kitchen-faucet-flow
-  name: Kitchen faucet
-  value: 0.0001
-  description: A typical faucet flow rate is around a tenth of a liter each second.
-  description_format: markdown
-  summary_short: A typical faucet flow rate is around a tenth of a liter each second.
-  description_medium: A typical faucet flow rate is around a tenth of a liter each second.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Kitchen faucet
-    ingest_source: dataset/raw/curated/flow-rate.json
-    source_trace:
-      conversion_note: Converted liters per minute to cubic meters per second.
-      method: derived
-      original_value_text: '0.0001'
-      source_basis: Representative kitchen-faucet flow rate.
-      source_unit: L/min
-      source_url: https://en.wikipedia.org/wiki/Tap_(valve)
-      source_value_text: 6 L/min
-  source: https://en.wikipedia.org/wiki/Tap_(valve)
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-tap-valve
-    url: https://en.wikipedia.org/wiki/Tap_(valve)
-    title: Tap (valve)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flow-rate-json
-    url: repo://dataset/raw/curated/flow-rate.json
-    title: dataset/raw/curated/flow-rate.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
 - id: obs:flow-rate:scenario-flow-rate-faucet
   name: Faucet
-  value: 0.0001
-  description: A typical household faucet is a familiar plumbing benchmark.
+  value: 9.463529460000001e-05
+  description: An efficient bathroom faucet can deliver water to wash your hands at one and a half gallons per minute or less. A faucet [aerator](https://www.epa.gov/watersense/bathroom-faucets) can mix air into the stream and spread it out, making a modest amount of water feel fuller. The limit applies at a specified supply pressure because that pressure affects how much water a tap delivers.
   description_format: markdown
-  summary_short: A typical household faucet is a familiar plumbing benchmark.
-  description_medium: A typical household faucet is a familiar plumbing benchmark.
+  summary_short: The WaterSense bathroom faucet limit is one and a half gallons per minute.
+  description_medium: An efficient bathroom faucet can deliver water to wash your hands at one and a half gallons per minute or less. A faucet [aerator](https://www.epa.gov/watersense/bathroom-faucets) can mix air into the stream and spread it out, making a modest amount of water feel fuller. The limit applies at a specified supply pressure because that pressure affects how much water a tap delivers.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -686,21 +601,22 @@ items:
     canonical_name: Faucet
     ingest_source: dataset/raw/curated/flow-rate.json
     source_trace:
-      derivation_note: 6 L/min to m^3/s
+      derivation_note: Convert the specification limit by multiplying by 0.003785411784 m³/US gal and dividing by 60 s/min.
       method: derived
-      original_value_text: '0.0001'
-      source_basis: Representative kitchen faucet flow rate around 6 L/min.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/Faucet
-      source_value_text: '0.0001'
-  source: https://en.wikipedia.org/wiki/Faucet
+      original_value_text: 1.5 US gal/min
+      source_basis: EPA WaterSense rated maximum at 60 psi for a private-use bathroom sink faucet.
+      source_locator: Bathroom Sink Faucets technical sheet, Understand
+      source_unit: US gal/min
+      source_url: https://www.epa.gov/system/files/documents/2023-08/ws-homes-TRM-3-BathroomSinkFaucetsTechSheet.pdf
+      source_value_text: '1.5'
+  source: https://www.epa.gov/system/files/documents/2023-08/ws-homes-TRM-3-BathroomSinkFaucetsTechSheet.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-faucet
-    url: https://en.wikipedia.org/wiki/Faucet
-    title: Faucet
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-epa-gov-system-files-documents-2023-08-ws-homes-trm-3-bathroomsinkfaucetstechsheet-pdf
+    url: https://www.epa.gov/system/files/documents/2023-08/ws-homes-TRM-3-BathroomSinkFaucetsTechSheet.pdf
+    title: ws-homes-TRM-3-BathroomSinkFaucetsTechSheet.pdf
+    publisher: www.epa.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -720,15 +636,15 @@ items:
     measurement: tap flow
 - id: obs:flow-rate:scenario-flow-rate-garden-sprinkler
   name: Garden sprinkler
-  value: 0.0001
-  description: A garden sprinkler pushes a modest stream that is easy to visualize at household scale.
+  value: 9.5266196564e-05
+  description: A rotary garden sprinkler can spread about six liters a minute across a broad arc. Small jets sweep over one patch of lawn after another instead of pouring the whole stream onto one spot. The listed flow is for a particular pressure and arc setting. Changing how much of the circle it waters changes how much water this nozzle delivers.
   description_format: markdown
-  summary_short: A garden sprinkler pushes a modest stream that is easy to visualize at household scale.
-  description_medium: A garden sprinkler pushes a modest stream that is easy to visualize at household scale.
+  summary_short: One rotary garden sprinkler spreads a tap-sized flow across a broad arc.
+  description_medium: A rotary garden sprinkler can spread about six liters a minute across a broad arc. Small jets sweep over one patch of lawn after another instead of pouring the whole stream onto one spot. The listed flow is for a particular pressure and arc setting. Changing how much of the circle it waters changes how much water this nozzle delivers.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -736,21 +652,123 @@ items:
     canonical_name: Garden sprinkler
     ingest_source: dataset/raw/curated/flow-rate.json
     source_trace:
-      method: direct
-      original_value_text: '0.0001'
-      source_basis: Representative household sprinkler discharge.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/Sprinkler
-      source_value_text: 0.1 L/s
-  source: https://en.wikipedia.org/wiki/Sprinkler
+      derivation_note: Convert the manufacturer's rating by multiplying by 0.003785411784 m³/US gal and dividing by 60 s/min.
+      method: derived
+      original_value_text: 1.51 US gal/min
+      source_basis: Rated Rain Bird R-VAN18 output with arc at 270° and pressure at 45 psi.
+      source_locator: Rotary Nozzle Performance Data, R-VAN18, 270° at 45 psi
+      source_unit: US gal/min
+      source_url: https://www.rainbird.com/sites/default/files/media/documents/2018-02/bro_R-VAN-Reference_standard.pdf
+      source_value_text: '1.51'
+  source: https://www.rainbird.com/sites/default/files/media/documents/2018-02/bro_R-VAN-Reference_standard.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-sprinkler
-    url: https://en.wikipedia.org/wiki/Sprinkler
-    title: Sprinkler
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-rainbird-com-sites-default-files-media-documents-2018-02-bro-r-van-reference-standard-pdf
+    url: https://www.rainbird.com/sites/default/files/media/documents/2018-02/bro_R-VAN-Reference_standard.pdf
+    title: bro R-VAN-Reference standard.pdf
+    publisher: www.rainbird.com
+    license_text: null
     source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flow-rate-json
+    url: repo://dataset/raw/curated/flow-rate.json
+    title: dataset/raw/curated/flow-rate.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
+- id: obs:flow-rate:entity-kitchen-faucet-flow
+  name: Kitchen faucet
+  value: 0.00011356235352
+  description: At its rated flow, this pull-down kitchen faucet fills a liter jug in about nine seconds. The supply pressure and the opening in the faucet set the flow. The pull-down head can turn the same supply into either a narrow stream or a wider spray, which spreads the water across a larger part of a dish.
+  description_format: markdown
+  summary_short: A rated kitchen faucet fills a one-liter jug in about nine seconds at its specified pressure.
+  description_medium: At its rated flow, this pull-down kitchen faucet fills a liter jug in about nine seconds. The supply pressure and the opening in the faucet set the flow. The pull-down head can turn the same supply into either a narrow stream or a wider spray, which spreads the water across a larger part of a dish.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Kitchen faucet
+    ingest_source: dataset/raw/curated/flow-rate.json
+    source_trace:
+      derivation_note: Convert the manufacturer's rating by multiplying by 0.003785411784 m³/US gal and dividing by 60 s/min.
+      method: derived
+      original_value_text: 1.8 US gal/min
+      source_basis: Rated flow of the Delta 19842-DST pull-down kitchen faucet at 60 psi (414 kPa).
+      source_locator: Special Features, flow rate
+      source_unit: US gal/min
+      source_url: https://www.deltafaucet.com/kitchen/product/19842-DST.html
+      source_value_text: '1.8'
+  source: https://www.deltafaucet.com/kitchen/product/19842-DST.html
+  source_count: 2
+  sources:
+  - id: src:https-www-deltafaucet-com-kitchen-product-19842-dst-html
+    url: https://www.deltafaucet.com/kitchen/product/19842-DST.html
+    title: 19842-DST.html
+    publisher: www.deltafaucet.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flow-rate-json
+    url: repo://dataset/raw/curated/flow-rate.json
+    title: dataset/raw/curated/flow-rate.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
+- id: obs:flow-rate:scenario-resting-breathing-air-flow
+  name: Human resting breathing air intake
+  value: 0.000125
+  description: A resting adult can draw about seven and a half liters of air into the lungs each minute, a little at a time with each breath. This [minute ventilation](https://en.wikipedia.org/wiki/Minute_ventilation) counts the inhaled volume across the full minute, even while the person is breathing out. Some of the incoming air fills the nose, throat and windpipe, so the amount reaching the lung's gas-exchanging sacs is smaller.
+  description_format: markdown
+  summary_short: Quiet breathing moves several liters of air into the lungs each minute.
+  description_medium: A resting adult can draw about seven and a half liters of air into the lungs each minute, a little at a time with each breath. This [minute ventilation](https://en.wikipedia.org/wiki/Minute_ventilation) counts the inhaled volume across the full minute, even while the person is breathing out. Some of the incoming air fills the nose, throat and windpipe, so the amount reaching the lung's gas-exchanging sacs is smaller.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Human resting breathing air intake
+    ingest_source: dataset/raw/curated/flow-rate.json
+    source_trace:
+      conversion_note: 7.5 L/min × 10⁻³ m³/L ÷ 60 s/min.
+      method: converted
+      original_value_text: 7.5 L/min
+      source_basis: ICRP Reference Man adult male resting ventilation benchmark, reproduced by California OEHHA.
+      source_locator: Chapter 3, Table 3.6, adult male at rest
+      source_unit: L/min
+      source_url: https://oehha.ca.gov/sites/default/files/media/downloads/crnr/chapter32012.pdf
+      source_value_text: '7.5'
+  source: https://oehha.ca.gov/sites/default/files/media/downloads/crnr/chapter32012.pdf
+  source_count: 2
+  sources:
+  - id: src:https-oehha-ca-gov-sites-default-files-media-downloads-crnr-chapter32012-pdf
+    url: https://oehha.ca.gov/sites/default/files/media/downloads/crnr/chapter32012.pdf
+    title: chapter32012.pdf
+    publisher: oehha.ca.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -766,137 +784,40 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers: {}
-- id: obs:flow-rate:scenario-resting-breathing-air-flow
-  name: Human resting breathing air intake
-  value: 0.000125
-  description: At rest, a person moves on the order of a tenth of a liter of air each second.
+- id: obs:flow-rate:scenario-flow-rate-low-flow-shower-head
+  name: Water-efficient shower head
+  value: 0.0001261803928
+  description: A showerhead can cover the body with spray while limiting its flow to two gallons a minute, the U.S. [WaterSense](https://www.epa.gov/watersense/showerheads) limit. Certification also checks how hard the spray hits and how widely it spreads. The design problem is to distribute less water across the spray pattern while still making the individual streams strong enough to rinse.
   description_format: markdown
-  summary_short: At rest, a person moves on the order of a tenth of a liter of air each second.
-  description_medium: At rest, a person moves on the order of a tenth of a liter of air each second.
+  summary_short: EPA's WaterSense label caps a showerhead's rated flow at two gallons per minute.
+  description_medium: A showerhead can cover the body with spray while limiting its flow to two gallons a minute, the U.S. [WaterSense](https://www.epa.gov/watersense/showerheads) limit. Certification also checks how hard the spray hits and how widely it spreads. The design problem is to distribute less water across the spray pattern while still making the individual streams strong enough to rinse.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Human resting breathing air intake
+    canonical_name: Water-efficient shower head
     ingest_source: dataset/raw/curated/flow-rate.json
     source_trace:
-      conversion_note: Converted liters per minute to cubic meters per second.
+      derivation_note: Convert the specification limit by multiplying 2.0 US gal/min by 0.003785411784 m³/US gal and dividing by 60 s/min.
       method: derived
-      original_value_text: '0.000125'
-      source_basis: Representative resting ventilation.
-      source_unit: L/min
-      source_url: https://en.wikipedia.org/wiki/Tidal_volume
-      source_value_text: 7.5 L/min
-  source: https://en.wikipedia.org/wiki/Tidal_volume
+      original_value_text: 2.0 US gal/min
+      source_basis: EPA WaterSense maximum specified flow for a certified showerhead.
+      source_locator: Version 1.1, section 3.1.1, maximum rated flow
+      source_unit: US gal/min
+      source_url: https://www.epa.gov/sites/default/files/2018-07/documents/ws-products-specification-showerheads-v1-1.pdf
+      source_value_text: '2.0'
+  source: https://www.epa.gov/sites/default/files/2018-07/documents/ws-products-specification-showerheads-v1-1.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-tidal-volume
-    url: https://en.wikipedia.org/wiki/Tidal_volume
-    title: Tidal volume
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flow-rate-json
-    url: repo://dataset/raw/curated/flow-rate.json
-    title: dataset/raw/curated/flow-rate.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
-- id: obs:flow-rate:entity-shower-head-flow
-  name: Shower head
-  value: 0.00016
-  description: A low-flow shower head still moves more water than a kitchen faucet.
-  description_format: markdown
-  summary_short: A low-flow shower head still moves more water than a kitchen faucet.
-  description_medium: A low-flow shower head still moves more water than a kitchen faucet.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Shower head
-    ingest_source: dataset/raw/curated/flow-rate.json
-    source_trace:
-      conversion_note: Converted liters per minute to cubic meters per second.
-      method: derived
-      original_value_text: '0.00016'
-      source_basis: Representative shower-head flow rate.
-      source_unit: L/min
-      source_url: https://en.wikipedia.org/wiki/Shower
-      source_value_text: 9.5 L/min
-  source: https://en.wikipedia.org/wiki/Shower
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-shower
-    url: https://en.wikipedia.org/wiki/Shower
-    title: Shower
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flow-rate-json
-    url: repo://dataset/raw/curated/flow-rate.json
-    title: dataset/raw/curated/flow-rate.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
-- id: obs:flow-rate:entity-cpap-airflow
-  name: CPAP machine airflow
-  value: 0.00016666666666666666
-  description: A CPAP system pushes continuous airflow on the order of ten liters per minute.
-  description_format: markdown
-  summary_short: A CPAP system pushes continuous airflow on the order of ten liters per minute.
-  description_medium: A CPAP system pushes continuous airflow on the order of ten liters per minute.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: CPAP machine airflow
-    ingest_source: dataset/raw/curated/flow-rate.json
-    source_trace:
-      conversion_note: Converted liters per minute to cubic meters per second.
-      method: derived
-      original_value_text: '0.00016666666666666666'
-      source_basis: Representative CPAP airflow.
-      source_unit: L/min
-      source_url: https://en.wikipedia.org/wiki/Continuous_positive_airway_pressure
-      source_value_text: 10 L/min
-  source: https://en.wikipedia.org/wiki/Continuous_positive_airway_pressure
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-continuous-positive-airway-pressure
-    url: https://en.wikipedia.org/wiki/Continuous_positive_airway_pressure
-    title: Continuous positive airway pressure
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-epa-gov-sites-default-files-2018-07-documents-ws-products-specification-showerheads-v1-1-pdf
+    url: https://www.epa.gov/sites/default/files/2018-07/documents/ws-products-specification-showerheads-v1-1.pdf
+    title: ws-products-specification-showerheads-v1-1.pdf
+    publisher: www.epa.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -915,15 +836,15 @@ items:
   qualifiers: {}
 - id: obs:flow-rate:scenario-flow-rate-shower
   name: Shower
-  value: 0.0002
-  description: A shower head delivers noticeably more water than a faucet.
+  value: 0.00013248941244000002
+  description: The showers recorded in a 2016 study of single-family homes averaged about eight liters per minute. To identify a shower in the water-meter record, researchers used the size, shape and duration of the [flow trace](https://www.waterrf.org/research/projects/residential-end-uses-water-version-2). At the study average, each extra minute adds another eight liters to the water sent down the drain.
   description_format: markdown
-  summary_short: A shower head delivers noticeably more water than a faucet.
-  description_medium: A shower head delivers noticeably more water than a faucet.
+  summary_short: Household shower events in a water-use study averaged just over two gallons per minute.
+  description_medium: The showers recorded in a 2016 study of single-family homes averaged about eight liters per minute. To identify a shower in the water-meter record, researchers used the size, shape and duration of the [flow trace](https://www.waterrf.org/research/projects/residential-end-uses-water-version-2). At the study average, each extra minute adds another eight liters to the water sent down the drain.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -931,21 +852,73 @@ items:
     canonical_name: Shower
     ingest_source: dataset/raw/curated/flow-rate.json
     source_trace:
-      derivation_note: liters per minute to cubic meters per second
-      method: derived
-      original_value_text: '0.0002'
-      source_basis: Representative shower flow near 12 L/min.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/Shower
-      source_value_text: '0.0002'
-  source: https://en.wikipedia.org/wiki/Shower
+      conversion_note: 2.1 US gal/min × 0.003785411784 m³/US gal ÷ 60 s/min.
+      method: converted
+      original_value_text: 2.1 ± 0.04 US gal/min
+      source_basis: Mean flow in the 2016 Residential End Uses of Water study, tabulated by study co-principal investigator Peter Mayer in his WaterDM submission to EPA.
+      source_locator: WaterDM memo, Results from 1999 and 2016 Residential End Uses of Water Studies, Table 2
+      source_unit: US gal/min
+      source_url: https://www.epa.gov/sites/default/files/2021-02/documents/watersense_frn_comment_compilation_08-28-20.pdf
+      source_value_text: 2.1 ± 0.04
+  source: https://www.epa.gov/sites/default/files/2021-02/documents/watersense_frn_comment_compilation_08-28-20.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-shower
-    url: https://en.wikipedia.org/wiki/Shower
-    title: Shower
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-epa-gov-sites-default-files-2021-02-documents-watersense-frn-comment-compilation-08-28-20-pdf
+    url: https://www.epa.gov/sites/default/files/2021-02/documents/watersense_frn_comment_compilation_08-28-20.pdf
+    title: watersense frn comment compilation 08-28-20.pdf
+    publisher: www.epa.gov
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flow-rate-json
+    url: repo://dataset/raw/curated/flow-rate.json
+    title: dataset/raw/curated/flow-rate.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: shower flow
+- id: obs:flow-rate:entity-shower-head-flow
+  name: Shower head
+  value: 0.000157725491
+  description: At the U.S. federal limit, a showerhead turns about nine and a half liters a minute into dozens of small streams. That would fill a ten-liter bucket in just over a minute. The [test procedure](https://www.law.cornell.edu/cfr/text/10/appendix-S_to_subpart_B_of_part_430) specifies flowing pressure so the rating compares fixtures on the same footing, even though pressure varies from one bathroom to another.
+  description_format: markdown
+  summary_short: The federal showerhead limit sets a benchmark of two and a half gallons per minute.
+  description_medium: At the U.S. federal limit, a showerhead turns about nine and a half liters a minute into dozens of small streams. That would fill a ten-liter bucket in just over a minute. The [test procedure](https://www.law.cornell.edu/cfr/text/10/appendix-S_to_subpart_B_of_part_430) specifies flowing pressure so the rating compares fixtures on the same footing, even though pressure varies from one bathroom to another.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Shower head
+    ingest_source: dataset/raw/curated/flow-rate.json
+    source_trace:
+      derivation_note: Convert the regulatory limit by multiplying by 0.003785411784 m³/US gal and dividing by 60 s/min.
+      method: derived
+      original_value_text: 2.5 US gal/min
+      source_basis: U.S. federal maximum at a flowing pressure of 80 psi for showerheads.
+      source_locator: 10 CFR 430.32(p), showerheads
+      source_unit: US gal/min
+      source_url: https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-430/subpart-C/section-430.32
+      source_value_text: '2.5'
+  source: https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-430/subpart-C/section-430.32
+  source_count: 2
+  sources:
+  - id: src:https-www-ecfr-gov-current-title-10-chapter-ii-subchapter-d-part-430-subpart-c-section-430-32
+    url: https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-430/subpart-C/section-430.32
+    title: section-430.32
+    publisher: www.ecfr.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -961,19 +934,69 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers:
-    measurement: shower flow
-- id: obs:flow-rate:scenario-flow-rate-garden-hose
-  name: Garden hose
-  value: 0.0003
-  description: A garden hose occupies the upper household range.
+  qualifiers: {}
+- id: obs:flow-rate:scenario-flow-rate-aorta
+  name: Blood through the aorta
+  value: 0.000396
+  description: Blood surges through the ascending aorta as the left ventricle contracts during [systole](https://openstax.org/books/anatomy-and-physiology/pages/19-3-cardiac-cycle). In one MRI study, the average peak reached nearly 400 milliliters per second in healthy volunteers. The surge lasts only part of each beat, while the heart is pushing blood into the artery. Averaged across the full heartbeat, the heart moves much less blood per second.
   description_format: markdown
-  summary_short: A garden hose occupies the upper household range.
-  description_medium: A garden hose occupies the upper household range.
+  summary_short: Peak ascending-aorta flow briefly approaches 0.4 liters per second during a heartbeat.
+  description_medium: Blood surges through the ascending aorta as the left ventricle contracts during [systole](https://openstax.org/books/anatomy-and-physiology/pages/19-3-cardiac-cycle). In one MRI study, the average peak reached nearly 400 milliliters per second in healthy volunteers. The surge lasts only part of each beat, while the heart is pushing blood into the artery. Averaged across the full heartbeat, the heart moves much less blood per second.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Blood through the aorta
+    ingest_source: dataset/raw/curated/flow-rate.json
+    source_trace:
+      conversion_note: 396 mL/s × 10⁻⁶ m³/mL.
+      method: converted
+      original_value_text: 396 ± 99 mL/s
+      source_basis: Group mean and standard deviation of peak ascending-aorta flow measured with 4D flow MRI in healthy volunteers.
+      source_locator: Table 2, AA 4D flow, Peak Q
+      source_unit: mL/s
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5096729/
+      source_value_text: 396 ± 99
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC5096729/
+  source_count: 2
+  sources:
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc5096729
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5096729/
+    title: PMC5096729
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flow-rate-json
+    url: repo://dataset/raw/curated/flow-rate.json
+    title: dataset/raw/curated/flow-rate.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: physiological flow
+- id: obs:flow-rate:scenario-flow-rate-garden-hose
+  name: Garden hose
+  value: 0.0006939921604
+  description: A long garden hose can move about 42 liters a minute at household pressure. The longer the hose, the more pressure is lost to [friction](https://en.wikipedia.org/wiki/Darcy%E2%80%93Weisbach_equation) along the inside wall. A wider hose can carry more water under the same supply conditions. This example is for a 100-foot hose with a five-eighths-inch bore, delivering water at its open end.
+  description_format: markdown
+  summary_short: A 100-foot garden hose can deliver about 42 liters of water each minute.
+  description_medium: A long garden hose can move about 42 liters a minute at household pressure. The longer the hose, the more pressure is lost to [friction](https://en.wikipedia.org/wiki/Darcy%E2%80%93Weisbach_equation) along the inside wall. A wider hose can carry more water under the same supply conditions. This example is for a 100-foot hose with a five-eighths-inch bore, delivering water at its open end.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -981,21 +1004,22 @@ items:
     canonical_name: Garden hose
     ingest_source: dataset/raw/curated/flow-rate.json
     source_trace:
-      derivation_note: liters per minute to cubic meters per second
+      derivation_note: Convert the extension's representative flow by multiplying by 0.003785411784 m³/US gal and dividing by 60 s/min.
       method: derived
-      original_value_text: '0.0003'
-      source_basis: Representative hose flow around 18 L/min.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/Garden_hose
-      source_value_text: '0.0003'
-  source: https://en.wikipedia.org/wiki/Garden_hose
+      original_value_text: 11 US gal/min
+      source_basis: Iowa State Extension benchmark for a 100 ft, 5/8 in diameter hose at about 40 psi household water pressure.
+      source_locator: Hose Care, hose diameter and flow examples
+      source_unit: US gal/min
+      source_url: https://yardandgarden.extension.iastate.edu/article/1996/6-28-1996/hosecare.html
+      source_value_text: '11'
+  source: https://yardandgarden.extension.iastate.edu/article/1996/6-28-1996/hosecare.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-garden-hose
-    url: https://en.wikipedia.org/wiki/Garden_hose
-    title: Garden hose
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-yardandgarden-extension-iastate-edu-article-1996-6-28-1996-hosecare-html
+    url: https://yardandgarden.extension.iastate.edu/article/1996/6-28-1996/hosecare.html
+    title: hosecare.html
+    publisher: yardandgarden.extension.iastate.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1015,15 +1039,15 @@ items:
     measurement: hose flow
 - id: obs:flow-rate:entity-toilet-flush-flow
   name: Toilet flush peak flow
-  value: 0.002
-  description: A toilet flush briefly produces a few liters per second.
+  value: 0.00119
+  description: A toilet flush sends a short pulse of water down the drain. In one plumbing test, the flow in a horizontal branch briefly reached about 1.2 liters per second before tapering off. Drains carry this uneven pulse, which is why the peak rate has a different meaning from the total number of liters released each time the toilet is flushed.
   description_format: markdown
-  summary_short: A toilet flush briefly produces a few liters per second.
-  description_medium: A toilet flush briefly produces a few liters per second.
+  summary_short: The discharge from a single flush briefly reached about 1.2 liters per second in a laboratory drain.
+  description_medium: A toilet flush sends a short pulse of water down the drain. In one plumbing test, the flow in a horizontal branch briefly reached about 1.2 liters per second before tapering off. Drains carry this uneven pulse, which is why the peak rate has a different meaning from the total number of liters released each time the toilet is flushed.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1031,21 +1055,22 @@ items:
     canonical_name: Toilet flush peak flow
     ingest_source: dataset/raw/curated/flow-rate.json
     source_trace:
-      conversion_note: Converted liters per second to cubic meters per second.
-      method: derived
-      original_value_text: '0.002'
-      source_basis: Representative flush peak flow.
+      conversion_note: 1.19 L/s × 10⁻³ m³/L.
+      method: converted
+      original_value_text: 1.19 L/s
+      source_basis: Single-flush peak in the 1 m horizontal fixture drain branch testing configuration.
+      source_locator: CIB W062 Symposium 2017 proceedings, Fig. 9, single-flush trace labeled qmax 1.19 L/s
       source_unit: L/s
-      source_url: https://en.wikipedia.org/wiki/Flush_toilet
-      source_value_text: 2 L/s
-  source: https://en.wikipedia.org/wiki/Flush_toilet
+      source_url: https://www.irbnet.de/daten/iconda/CIB_DC30478.pdf
+      source_value_text: '1.19'
+  source: https://www.irbnet.de/daten/iconda/CIB_DC30478.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-flush-toilet
-    url: https://en.wikipedia.org/wiki/Flush_toilet
-    title: Flush toilet
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-irbnet-de-daten-iconda-cib-dc30478-pdf
+    url: https://www.irbnet.de/daten/iconda/CIB_DC30478.pdf
+    title: CIB DC30478.pdf
+    publisher: www.irbnet.de
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1060,19 +1085,69 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: derived
+  value_type: measured
   qualifiers: {}
-- id: obs:flow-rate:entity-fire-hose-flow
-  name: Fire hose
-  value: 0.01
-  description: A fire hose can deliver roughly ten liters each second.
+- id: obs:flow-rate:entity-cpap-airflow
+  name: CPAP machine airflow
+  value: 0.003
+  description: A [CPAP](https://www.nhlbi.nih.gov/health/cpap) machine supplies air to maintain pressure in a mask and help keep the airway open during sleep. One model reached three liters per second in a bench test with standard tubing. That figure describes the blower's capacity at the test pressure. The flow during use rises and falls as the sleeper breathes and air leaves through the mask's vent.
   description_format: markdown
-  summary_short: A fire hose can deliver roughly ten liters each second.
-  description_medium: A fire hose can deliver roughly ten liters each second.
+  summary_short: An AirSense 10 CPAP blower can move three liters of air per second in a specified tubing test.
+  description_medium: A [CPAP](https://www.nhlbi.nih.gov/health/cpap) machine supplies air to maintain pressure in a mask and help keep the airway open during sleep. One model reached three liters per second in a bench test with standard tubing. That figure describes the blower's capacity at the test pressure. The flow during use rises and falls as the sleeper breathes and air leaves through the mask's vent.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: CPAP machine airflow
+    ingest_source: dataset/raw/curated/flow-rate.json
+    source_trace:
+      conversion_note: 180 L/min × 10⁻³ m³/L ÷ 60 s/min.
+      method: converted
+      original_value_text: 180 L/min
+      source_basis: ResMed AirSense 10 bench-test maximum at end of standard air tubing at 4 cm H₂O, without humidification.
+      source_locator: Technical specifications, Flow (maximum) at set pressures, AirSense 10 and Standard column
+      source_unit: L/min
+      source_url: https://document.resmed.com/en-us/documents/products/machine/airsense-series/user-guide/airsense10_userguide_eur0_row.pdf
+      source_value_text: '180'
+  source: https://document.resmed.com/en-us/documents/products/machine/airsense-series/user-guide/airsense10_userguide_eur0_row.pdf
+  source_count: 2
+  sources:
+  - id: src:https-document-resmed-com-en-us-documents-products-machine-airsense-series-user-guide-airsense10-userguide-eur0-row-pdf
+    url: https://document.resmed.com/en-us/documents/products/machine/airsense-series/user-guide/airsense10_userguide_eur0_row.pdf
+    title: airsense10 userguide eur0 row.pdf
+    publisher: document.resmed.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flow-rate-json
+    url: repo://dataset/raw/curated/flow-rate.json
+    title: dataset/raw/curated/flow-rate.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers: {}
+- id: obs:flow-rate:entity-fire-hose-flow
+  name: Fire hose
+  value: 0.010094431424
+  description: This fire hose and nozzle combination delivers about ten liters of water per second at its rated nozzle pressure. At that rate, every second sends a bucketful through the opening. The moving water pushes back on the nozzle as it leaves. The push is strong because the nozzle sends a large volume of water forward at high speed.
+  description_format: markdown
+  summary_short: A fire hose fitted with a rated nozzle puts out about ten liters per second.
+  description_medium: This fire hose and nozzle combination delivers about ten liters of water per second at its rated nozzle pressure. At that rate, every second sends a bucketful through the opening. The moving water pushes back on the nozzle as it leaves. The push is strong because the nozzle sends a large volume of water forward at high speed.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1080,21 +1155,22 @@ items:
     canonical_name: Fire hose
     ingest_source: dataset/raw/curated/flow-rate.json
     source_trace:
-      conversion_note: Converted liters per second to cubic meters per second.
+      derivation_note: Convert the manufacturer's rating by multiplying by 0.003785411784 m³/US gal and dividing by 60 s/min.
       method: derived
-      original_value_text: '0.01'
-      source_basis: Representative fire-hose flow rate.
-      source_unit: L/s
-      source_url: https://en.wikipedia.org/wiki/Fire_hose
-      source_value_text: 10 L/s
-  source: https://en.wikipedia.org/wiki/Fire_hose
+      original_value_text: 160 US gal/min
+      source_basis: Rated flow of the 50 psi Task Force Tips Working Fire fixed-flow nozzle.
+      source_locator: Working Fire series catalog, 160 GPM at 50 PSI model
+      source_unit: US gal/min
+      source_url: https://webdataapi.tft.com/documents/lot-022_rev29.pdf
+      source_value_text: '160'
+  source: https://webdataapi.tft.com/documents/lot-022_rev29.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-fire-hose
-    url: https://en.wikipedia.org/wiki/Fire_hose
-    title: Fire hose
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-webdataapi-tft-com-documents-lot-022-rev29-pdf
+    url: https://webdataapi.tft.com/documents/lot-022_rev29.pdf
+    title: lot-022 rev29.pdf
+    publisher: webdataapi.tft.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1113,15 +1189,15 @@ items:
   qualifiers: {}
 - id: obs:flow-rate:scenario-flow-rate-fire-hydrant
   name: Fire hydrant
-  value: 0.1
-  description: A hydrant sits far above domestic plumbing and into emergency-response scale.
+  value: 0.0924
+  description: Two outlets on a single hydrant in Mississauga, Ontario, delivered about 92 liters per second in a flow test. Opening both outlets draws water from the mains that also supply the surrounding neighborhood. A separate hydrant served as a gauge point so the test could also track the [residual pressure](https://www.mtas.tennessee.edu/reference/flow-test-fire-hydrant) left in the network while the first was flowing.
   description_format: markdown
-  summary_short: A hydrant sits far above domestic plumbing and into emergency-response scale.
-  description_medium: A hydrant sits far above domestic plumbing and into emergency-response scale.
+  summary_short: A city hydrant test with two outlets flowing delivered about 92 liters per second.
+  description_medium: Two outlets on a single hydrant in Mississauga, Ontario, delivered about 92 liters per second in a flow test. Opening both outlets draws water from the mains that also supply the surrounding neighborhood. A separate hydrant served as a gauge point so the test could also track the [residual pressure](https://www.mtas.tennessee.edu/reference/flow-test-fire-hydrant) left in the network while the first was flowing.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1129,20 +1205,22 @@ items:
     canonical_name: Fire hydrant
     ingest_source: dataset/raw/curated/flow-rate.json
     source_trace:
-      method: direct
-      original_value_text: '0.1'
-      source_basis: Representative hydrant discharge on the order of 100 L/s.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/Fire_hydrant
-      source_value_text: '0.1'
-  source: https://en.wikipedia.org/wiki/Fire_hydrant
+      conversion_note: 92.4 L/s × 10⁻³ m³/L.
+      method: converted
+      original_value_text: 92.4 L/s (1,465 US gal/min)
+      source_basis: Observed total from two outlets of the flowing hydrant in a 26 November 2020 test at 904 Mississauga Heights Drive.
+      source_locator: Hydrant Flow Test Results, Test No. 1, Nozzle 1 + 2
+      source_unit: L/s
+      source_url: https://www.mississauga.ca/wp-content/uploads/2022/02/04162750/W7_900_Functional_Servicing_and_Stormwater_Management_Report_Nov2021.pdf
+      source_value_text: '92.4'
+  source: https://www.mississauga.ca/wp-content/uploads/2022/02/04162750/W7_900_Functional_Servicing_and_Stormwater_Management_Report_Nov2021.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-fire-hydrant
-    url: https://en.wikipedia.org/wiki/Fire_hydrant
-    title: Fire hydrant
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-mississauga-ca-wp-content-uploads-2022-02-04162750-w7-900-functional-servicing-and-stormwater-management-report-nov2021-pdf
+    url: https://www.mississauga.ca/wp-content/uploads/2022/02/04162750/W7_900_Functional_Servicing_and_Stormwater_Management_Report_Nov2021.pdf
+    title: W7 900 Functional Servicing and Stormwater Management Report Nov2021.pdf
+    publisher: www.mississauga.ca
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1160,114 +1238,17 @@ items:
   value_type: measured
   qualifiers:
     measurement: hydrant discharge
-- id: obs:flow-rate:entity-oil-pipeline-flow
-  name: Oil pipeline segment
-  value: 1.0
-  description: An oil pipeline moves flow on the order of whole cubic meters per second.
-  description_format: markdown
-  summary_short: An oil pipeline moves flow on the order of whole cubic meters per second.
-  description_medium: An oil pipeline moves flow on the order of whole cubic meters per second.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Oil pipeline segment
-    ingest_source: dataset/raw/curated/flow-rate.json
-    source_trace:
-      method: direct
-      original_value_text: '1.0'
-      source_basis: Representative pipeline flow rate.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/Pipeline_transport
-      source_value_text: '1'
-  source: https://en.wikipedia.org/wiki/Pipeline_transport
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-pipeline-transport
-    url: https://en.wikipedia.org/wiki/Pipeline_transport
-    title: Pipeline transport
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flow-rate-json
-    url: repo://dataset/raw/curated/flow-rate.json
-    title: dataset/raw/curated/flow-rate.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flow-rate:scenario-flow-rate-municipal-water-main
-  name: Municipal water main
-  value: 1.0
-  description: Large water mains bridge household plumbing and city-scale infrastructure.
-  description_format: markdown
-  summary_short: Large water mains bridge household plumbing and city-scale infrastructure.
-  description_medium: Large water mains bridge household plumbing and city-scale infrastructure.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Municipal water main
-    ingest_source: dataset/raw/curated/flow-rate.json
-    source_trace:
-      method: direct
-      original_value_text: '1.0'
-      source_basis: Representative distribution-main flow for a large city segment.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/Water_distribution_system
-      source_value_text: '1'
-  source: https://en.wikipedia.org/wiki/Water_distribution_system
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-water-distribution-system
-    url: https://en.wikipedia.org/wiki/Water_distribution_system
-    title: Water distribution system
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flow-rate-json
-    url: repo://dataset/raw/curated/flow-rate.json
-    title: dataset/raw/curated/flow-rate.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: main flow
 - id: obs:flow-rate:entity-old-faithful-flow
   name: Old Faithful eruption
-  value: 14.0
-  description: Old Faithful expels water at tens of cubic meters per second during eruption.
+  value: 0.11624999999999999
+  description: Old Faithful can send a column of water and steam dozens of meters into the air. The volume of water changes from eruption to eruption, and the [visible burst](https://www.nps.gov/places/old-faithful-geyser.htm) lasts only a few minutes. A four-minute burst with the measured average volume would release about 120 liters of water per second on average while it lasts.
   description_format: markdown
-  summary_short: Old Faithful expels water at tens of cubic meters per second during eruption.
-  description_medium: Old Faithful expels water at tens of cubic meters per second during eruption.
+  summary_short: A four-minute Old Faithful eruption of the measured average volume corresponds to about 120 liters a second.
+  description_medium: Old Faithful can send a column of water and steam dozens of meters into the air. The volume of water changes from eruption to eruption, and the [visible burst](https://www.nps.gov/places/old-faithful-geyser.htm) lasts only a few minutes. A four-minute burst with the measured average volume would release about 120 liters of water per second on average while it lasts.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1275,20 +1256,121 @@ items:
     canonical_name: Old Faithful eruption
     ingest_source: dataset/raw/curated/flow-rate.json
     source_trace:
-      method: direct
-      original_value_text: '14.0'
-      source_basis: Representative Old Faithful eruption flow.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/Old_Faithful
-      source_value_text: 14 m^3/s
-  source: https://en.wikipedia.org/wiki/Old_Faithful
+      derivation_note: 27.9 m³ ÷ 240 s. Four minutes is a chosen duration within the study authors’ 3–5 minute range for longer eruptions.
+      method: derived
+      original_value_text: 27.9 m³ per eruption and an assumed 4 min
+      source_basis: Representative eruption-average water discharge. The volume is the April 2025 mean of 45 eruptions. Four minutes is an illustrative duration within the reported range for longer eruptions.
+      source_locator: Yellowstone Volcano Observatory, April 27, 2026, average volume of 45 eruptions and typical duration of longer eruptions
+      source_url: https://www.usgs.gov/observatories/yvo/news/how-much-water-erupts-old-faithful-geyser
+      source_value_text: 27.9 m³ per eruption and an assumed 4 min
+  source: https://www.usgs.gov/observatories/yvo/news/how-much-water-erupts-old-faithful-geyser
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-old-faithful
-    url: https://en.wikipedia.org/wiki/Old_Faithful
-    title: Old Faithful
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-usgs-gov-observatories-yvo-news-how-much-water-erupts-old-faithful-geyser
+    url: https://www.usgs.gov/observatories/yvo/news/how-much-water-erupts-old-faithful-geyser
+    title: how-much-water-erupts-old-faithful-geyser
+    publisher: www.usgs.gov
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flow-rate-json
+    url: repo://dataset/raw/curated/flow-rate.json
+    title: dataset/raw/curated/flow-rate.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
+- id: obs:flow-rate:scenario-flow-rate-municipal-water-main
+  name: Municipal water main
+  value: 0.3953777654500283
+  description: A water main wide enough to span a dinner plate can carry hundreds of liters a second. This estimate uses a sixteen-inch bore and the upper water speed allowed by the design standards in Cotati, California. A trunk pipe can supply many smaller branches downstream, while [friction losses](https://en.wikipedia.org/wiki/Darcy%E2%80%93Weisbach_equation) grow as the water is driven faster through it.
+  description_format: markdown
+  summary_short: A sixteen-inch water main at a city design velocity ceiling would carry about 400 liters per second.
+  description_medium: A water main wide enough to span a dinner plate can carry hundreds of liters a second. This estimate uses a sixteen-inch bore and the upper water speed allowed by the design standards in Cotati, California. A trunk pipe can supply many smaller branches downstream, while [friction losses](https://en.wikipedia.org/wiki/Darcy%E2%80%93Weisbach_equation) grow as the water is driven faster through it.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Municipal water main
+    ingest_source: dataset/raw/curated/flow-rate.json
+    source_trace:
+      derivation_note: Q = π(d/2)²v, with nominal d = 16 × 0.0254 m and v = 10 × 0.3048 m/s. This is an illustrative upper-velocity case, not an observed service flow.
+      method: derived
+      original_value_text: 16 in nominal diameter and 10 ft/s
+      source_basis: Illustrative flow at Cotati's water-main velocity ceiling using 16 inches as the model pipe bore. Actual bore depends on pipe specification.
+      source_locator: Water Design Standards, section VII, Main Sizing Criteria
+      source_url: https://www.cotaticity.gov/DocumentCenter/View/472/Volume-1---Design-Standards-PDF
+      source_value_text: 16 in nominal diameter and 10 ft/s
+  source: https://www.cotaticity.gov/DocumentCenter/View/472/Volume-1---Design-Standards-PDF
+  source_count: 2
+  sources:
+  - id: src:https-www-cotaticity-gov-documentcenter-view-472-volume-1-design-standards-pdf
+    url: https://www.cotaticity.gov/DocumentCenter/View/472/Volume-1---Design-Standards-PDF
+    title: Volume-1---Design-Standards-PDF
+    publisher: www.cotaticity.gov
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flow-rate-json
+    url: repo://dataset/raw/curated/flow-rate.json
+    title: dataset/raw/curated/flow-rate.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: main flow
+- id: obs:flow-rate:entity-oil-pipeline-flow
+  name: Oil pipeline segment
+  value: 0.8516511438179616
+  description: The Trans Alaska Pipeline moved about 850 liters of crude oil per second on average in 2025. Slower oil cools more on the long trip to Valdez. That changes how easily wax deposits inside the pipe and how much maintenance the operator needs to keep the line clear. The rate is the year's average throughput through the system.
+  description_format: markdown
+  summary_short: In 2025 the Trans Alaska Pipeline carried an average of about 0.85 cubic meters of oil per second.
+  description_medium: The Trans Alaska Pipeline moved about 850 liters of crude oil per second on average in 2025. Slower oil cools more on the long trip to Valdez. That changes how easily wax deposits inside the pipe and how much maintenance the operator needs to keep the line clear. The rate is the year's average throughput through the system.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Oil pipeline segment
+    ingest_source: dataset/raw/curated/flow-rate.json
+    source_trace:
+      conversion_note: One US oil barrel is 42 US gallons. Multiply by 42 × 0.003785411784 m³/US gal and divide by 86,400 s/day.
+      method: converted
+      original_value_text: 462,821 US oil bbl/day
+      source_basis: Alyeska's reported average throughput of the Trans Alaska Pipeline System in calendar year 2025.
+      source_locator: 'TAPS Operations: Flow Assurance, 2025 daily throughput average'
+      source_unit: US oil bbl/day
+      source_url: https://www.alyeska-pipeline.com/taps-operations-flow-assurance/
+      source_value_text: 462,821
+  source: https://www.alyeska-pipeline.com/taps-operations-flow-assurance/
+  source_count: 2
+  sources:
+  - id: src:https-www-alyeska-pipeline-com-taps-operations-flow-assurance
+    url: https://www.alyeska-pipeline.com/taps-operations-flow-assurance/
+    title: taps-operations-flow-assurance
+    publisher: www.alyeska-pipeline.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1305,17 +1387,67 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers: {}
-- id: obs:flow-rate:entity-thames-river-flow
-  name: Thames River
-  value: 65.0
-  description: The River Thames provides a city-scale river-flow benchmark.
+- id: obs:flow-rate:scenario-flow-rate-kilauea-2018-lava
+  name: Kīlauea lava discharge
+  value: 7.0
+  description: In early May 2018, lava from Kīlauea's lower East Rift Zone emerged at roughly seven cubic meters per second. The researchers combined measurements of the growing lava fields across multiple vents. Their rate uses the volume the lava would occupy as dense rock, accounting for bubbles. When the eruption focused at a major vent, the [lava discharge](https://www.usgs.gov/volcanoes/kilauea/science/2018-lower-east-rift-zone-eruption-and-summit-collapse) grew many times larger.
   description_format: markdown
-  summary_short: The River Thames provides a city-scale river-flow benchmark.
-  description_medium: The River Thames provides a city-scale river-flow benchmark.
+  summary_short: Early in the 2018 Kīlauea eruption, lava emerged at roughly seven cubic meters per second.
+  description_medium: In early May 2018, lava from Kīlauea's lower East Rift Zone emerged at roughly seven cubic meters per second. The researchers combined measurements of the growing lava fields across multiple vents. Their rate uses the volume the lava would occupy as dense rock, accounting for bubbles. When the eruption focused at a major vent, the [lava discharge](https://www.usgs.gov/volcanoes/kilauea/science/2018-lower-east-rift-zone-eruption-and-summit-collapse) grew many times larger.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Kīlauea lava discharge
+    ingest_source: dataset/raw/curated/flow-rate.json
+    source_trace:
+      derivation_note: Dietterich et al. estimated effusion from changes in lava-flow volume across surveys, expressed as dense-rock-equivalent volume per unit time.
+      method: derived
+      original_value_text: about 7 m³/s
+      source_basis: Estimated whole-field dense-rock-equivalent effusion rate in early May 2018 on Kīlauea's lower East Rift Zone.
+      source_locator: Dietterich et al., abstract, early May whole-flow-field estimate
+      source_unit: m³/s
+      source_url: https://link.springer.com/article/10.1007/s00445-021-01443-6
+      source_value_text: about 7
+  source: https://link.springer.com/article/10.1007/s00445-021-01443-6
+  source_count: 2
+  sources:
+  - id: src:https-link-springer-com-article-10-1007-s00445-021-01443-6
+    url: https://link.springer.com/article/10.1007/s00445-021-01443-6
+    title: s00445-021-01443-6
+    publisher: link.springer.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flow-rate-json
+    url: repo://dataset/raw/curated/flow-rate.json
+    title: dataset/raw/curated/flow-rate.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
+- id: obs:flow-rate:entity-thames-river-flow
+  name: Thames River
+  value: 65.3
+  description: Near the head of the tidal reach, a long gauging record puts the Thames at about 65 cubic meters per second on average. This is the freshwater [discharge](https://www.usgs.gov/special-topics/water-science-school/science/how-streamflow-measured) making its way toward London. The river can rise far above that average after widespread rain, and water stored in the catchment feeds it even in dry spells.
+  description_format: markdown
+  summary_short: The Thames averaged about 65 cubic meters per second near the head of its tidal reach.
+  description_medium: Near the head of the tidal reach, a long gauging record puts the Thames at about 65 cubic meters per second on average. This is the freshwater [discharge](https://www.usgs.gov/special-topics/water-science-school/science/how-streamflow-measured) making its way toward London. The river can rise far above that average after widespread rain, and water stored in the catchment feeds it even in dry spells.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1323,21 +1455,23 @@ items:
     canonical_name: Thames River
     ingest_source: dataset/raw/curated/flow-rate.json
     source_trace:
-      method: direct
-      original_value_text: '65.0'
-      source_basis: Representative mean discharge of the Thames.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/River_Thames
-      source_value_text: 65 m^3/s
-  source: https://en.wikipedia.org/wiki/River_Thames
+      derivation_note: Arithmetic mean of the complete daily gauged series for 1883–2022, rounded to 0.1 m³/s.
+      method: derived
+      original_value_text: 51,134 gauged daily means in m³/s, 1883–2022
+      source_basis: Mean of 51,134 gauged daily flows for NRFA station 39001, Thames at Kingston, 1883–2022 inclusive.
+      source_locator: Gauged daily flow series (gdf), 1883-01-01 through 2022-12-31 inclusive
+      source_unit: m³/s
+      source_url: https://nrfa.ceh.ac.uk/data/station/info/39001
+      source_value_text: Daily gauged flows, 1883–2022
+  source: https://nrfa.ceh.ac.uk/data/station/info/39001
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-river-thames
-    url: https://en.wikipedia.org/wiki/River_Thames
-    title: River Thames
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-nrfa-ceh-ac-uk-data-station-info-39001
+    url: https://nrfa.ceh.ac.uk/data/station/info/39001
+    title: '39001'
+    publisher: nrfa.ceh.ac.uk
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1351,67 +1485,19 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flow-rate:entity-colorado-river-flow
-  name: Colorado River
-  value: 620.0
-  description: The Colorado River discharge is a recognizable mid-sized river flow.
-  description_format: markdown
-  summary_short: The Colorado River discharge is a recognizable mid-sized river flow.
-  description_medium: The Colorado River discharge is a recognizable mid-sized river flow.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Colorado River
-    ingest_source: dataset/raw/curated/flow-rate.json
-    source_trace:
-      method: direct
-      original_value_text: '620.0'
-      source_basis: Representative discharge for the Colorado River.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/Colorado_River
-      source_value_text: 620 m^3/s
-  source: https://en.wikipedia.org/wiki/Colorado_River
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-colorado-river
-    url: https://en.wikipedia.org/wiki/Colorado_River
-    title: Colorado River
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flow-rate-json
-    url: repo://dataset/raw/curated/flow-rate.json
-    title: dataset/raw/curated/flow-rate.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers: {}
 - id: obs:flow-rate:entity-hoover-dam-penstock-flow
   name: Hoover Dam penstock
-  value: 700.0
-  description: A large hydropower penstock carries a major engineered water flow.
+  value: 86.7
+  description: At Hoover Dam, [penstocks](https://www.usbr.gov/tsc/techreferences/hydraulics_lab/pubs/EM/EM03.pdf) carry water under pressure from Lake Mead toward the turbines. The large supply pipes split into smaller branches that feed individual turbines in the two powerhouses. Dividing the estimated full-plant turbine flow among the branches gives about 87 cubic meters per second per branch on average, a river-sized flow through one pipe.
   description_format: markdown
-  summary_short: A large hydropower penstock carries a major engineered water flow.
-  description_medium: A large hydropower penstock carries a major engineered water flow.
+  summary_short: At the plant's estimated full discharge, the average share per turbine branch is about 87 cubic meters per second.
+  description_medium: At Hoover Dam, [penstocks](https://www.usbr.gov/tsc/techreferences/hydraulics_lab/pubs/EM/EM03.pdf) carry water under pressure from Lake Mead toward the turbines. The large supply pipes split into smaller branches that feed individual turbines in the two powerhouses. Dividing the estimated full-plant turbine flow among the branches gives about 87 cubic meters per second per branch on average, a river-sized flow through one pipe.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1419,20 +1505,21 @@ items:
     canonical_name: Hoover Dam penstock
     ingest_source: dataset/raw/curated/flow-rate.json
     source_trace:
-      method: direct
-      original_value_text: '700.0'
-      source_basis: Representative Hoover Dam turbine-penstock flow.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/Hoover_Dam
-      source_value_text: 700 m^3/s
-  source: https://en.wikipedia.org/wiki/Hoover_Dam
+      derivation_note: 49,000 ft³/s × 0.028316846592 m³/ft³ ÷ 16 branches, rounded to 0.1 m³/s. This is a capacity-based mean share.
+      method: derived
+      original_value_text: 49,000 ft³/s across 16 turbine penstocks
+      source_basis: Mean share per 13 ft turbine branch at the estimated combined plant discharge capacity. Individual branch flows can differ.
+      source_locator: Reclamation, Hydrology Technical Appendix, Hoover Dam intake and release works
+      source_url: https://www.usbr.gov/ColoradoRiverBasin/post2026/draft-eis/docs/vol-3/P26-DEIS-TA-15.pdf
+      source_value_text: 49,000 ft³/s across 16 turbine penstocks
+  source: https://www.usbr.gov/ColoradoRiverBasin/post2026/draft-eis/docs/vol-3/P26-DEIS-TA-15.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-hoover-dam
-    url: https://en.wikipedia.org/wiki/Hoover_Dam
-    title: Hoover Dam
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-usbr-gov-coloradoriverbasin-post2026-draft-eis-docs-vol-3-p26-deis-ta-15-pdf
+    url: https://www.usbr.gov/ColoradoRiverBasin/post2026/draft-eis/docs/vol-3/P26-DEIS-TA-15.pdf
+    title: P26-DEIS-TA-15.pdf
+    publisher: www.usbr.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1447,41 +1534,43 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers: {}
-- id: obs:flow-rate:entity-niagara-falls-flow
-  name: Niagara Falls
-  value: 2400.0
-  description: Niagara Falls discharges a few thousand cubic meters of water each second.
+- id: obs:flow-rate:entity-colorado-river-flow
+  name: Colorado River
+  value: 505.5
+  description: At Lees Ferry, above the Grand Canyon, the Colorado River carried about 505 cubic meters per second on average in the half-century before Glen Canyon Dam began regulating its flow. Spring and early summer snowmelt once produced a much stronger seasonal pulse at this site. Today, releases from the dam shape how much water passes the [USGS gauge](https://waterdata.usgs.gov/monitoring-location/USGS-09380000/).
   description_format: markdown
-  summary_short: Niagara Falls discharges a few thousand cubic meters of water each second.
-  description_medium: Niagara Falls discharges a few thousand cubic meters of water each second.
+  summary_short: Before Glen Canyon Dam began regulating flows, the Colorado at Lees Ferry averaged about 505 cubic meters per second.
+  description_medium: At Lees Ferry, above the Grand Canyon, the Colorado River carried about 505 cubic meters per second on average in the half-century before Glen Canyon Dam began regulating its flow. Spring and early summer snowmelt once produced a much stronger seasonal pulse at this site. Today, releases from the dam shape how much water passes the [USGS gauge](https://waterdata.usgs.gov/monitoring-location/USGS-09380000/).
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Niagara Falls
+    canonical_name: Colorado River
     ingest_source: dataset/raw/curated/flow-rate.json
     source_trace:
-      method: direct
-      original_value_text: '2400.0'
-      source_basis: Representative Niagara discharge.
-      source_unit: m^3/s
-      source_url: https://en.wikipedia.org/wiki/Niagara_Falls
-      source_value_text: '2400'
-  source: https://en.wikipedia.org/wiki/Niagara_Falls
+      conversion_note: 17,850 ft³/s × 0.028316846592 m³/ft³, rounded to 0.1 m³/s.
+      method: converted
+      original_value_text: 17,850 ft³/s
+      source_basis: USGS mean discharge at Lees Ferry, Arizona, for water years 1912–1962, before closure of Glen Canyon Dam in 1963.
+      source_locator: Colorado River Main Stem, USGS station 09380000, average discharge
+      source_unit: ft³/s
+      source_url: https://pubs.usgs.gov/wdr/WDRUT02/PDF/ADRUT02.pdf
+      source_value_text: 17,850
+  source: https://pubs.usgs.gov/wdr/WDRUT02/PDF/ADRUT02.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-niagara-falls
-    url: https://en.wikipedia.org/wiki/Niagara_Falls
-    title: Niagara Falls
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-pubs-usgs-gov-wdr-wdrut02-pdf-adrut02-pdf
+    url: https://pubs.usgs.gov/wdr/WDRUT02/PDF/ADRUT02.pdf
+    title: ADRUT02.pdf
+    publisher: pubs.usgs.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1544,6 +1633,56 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
+  qualifiers: {}
+- id: obs:flow-rate:entity-niagara-falls-flow
+  name: Niagara Falls
+  value: 2832.0
+  description: At Niagara Falls, the U.S. and Canada reserve a minimum flow of about 2,800 cubic meters per second during specified daytime hours in the tourist season. The [Niagara Treaty](https://ijc.org/en/docket-64-niagara-river-treaty-1950-02-27pdf) allows a lower minimum at other times, so more water can be diverted through power stations. The rate describes water passing over the falls themselves, including both the American and Horseshoe Falls.
+  description_format: markdown
+  summary_short: During specified tourist-season daytime hours the treaty minimum over Niagara Falls is 2,832 cubic meters per second.
+  description_medium: At Niagara Falls, the U.S. and Canada reserve a minimum flow of about 2,800 cubic meters per second during specified daytime hours in the tourist season. The [Niagara Treaty](https://ijc.org/en/docket-64-niagara-river-treaty-1950-02-27pdf) allows a lower minimum at other times, so more water can be diverted through power stations. The rate describes water passing over the falls themselves, including both the American and Horseshoe Falls.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Niagara Falls
+    ingest_source: dataset/raw/curated/flow-rate.json
+    source_trace:
+      derivation_note: Use the IJC's published rounded metric equivalent of the treaty minimum.
+      method: derived
+      original_value_text: 2,832 m³/s
+      source_basis: International Joint Commission's rounded SI equivalent of the Niagara Treaty's scenic daytime minimum of 100,000 ft³/s during specified tourist-season hours.
+      source_locator: 1950 Niagara Treaty, question on minimum requirements for flow over Niagara Falls
+      source_unit: m³/s
+      source_url: https://www.ijc.org/en/nbc/watershed/faq/2
+      source_value_text: 2,832
+  source: https://www.ijc.org/en/nbc/watershed/faq/2
+  source_count: 2
+  sources:
+  - id: src:https-www-ijc-org-en-nbc-watershed-faq-2
+    url: https://www.ijc.org/en/nbc/watershed/faq/2
+    title: '2'
+    publisher: www.ijc.org
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flow-rate-json
+    url: repo://dataset/raw/curated/flow-rate.json
+    title: dataset/raw/curated/flow-rate.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
   qualifiers: {}
 - id: obs:flow-rate:entity-danube-river-flow
   name: Danube River
@@ -1866,6 +2005,56 @@ items:
     title: Gulf Stream
     publisher: Wikipedia
     license_text: CC BY-SA 4.0
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flow-rate-json
+    url: repo://dataset/raw/curated/flow-rate.json
+    title: dataset/raw/curated/flow-rate.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers: {}
+- id: obs:flow-rate:entity-antarctic-circumpolar-current-transport
+  name: Antarctic Circumpolar Current transport
+  value: 173300000.0
+  description: Between South America and Antarctica, the Antarctic Circumpolar Current swept about 173 million cubic meters of seawater per second eastward through Drake Passage during a four-year study. Moorings let researchers count deep currents as well as the flow higher up. Oceanographers work on such a large scale that they use the [sverdrup](https://en.wikipedia.org/wiki/Sverdrup), a unit equal to a million cubic meters every second.
+  description_format: markdown
+  summary_short: The Antarctic Circumpolar Current moved about 173 million cubic meters of seawater per second through Drake Passage.
+  description_medium: Between South America and Antarctica, the Antarctic Circumpolar Current swept about 173 million cubic meters of seawater per second eastward through Drake Passage during a four-year study. Moorings let researchers count deep currents as well as the flow higher up. Oceanographers work on such a large scale that they use the [sverdrup](https://en.wikipedia.org/wiki/Sverdrup), a unit equal to a million cubic meters every second.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Antarctic Circumpolar Current transport
+    ingest_source: dataset/raw/curated/flow-rate.json
+    source_trace:
+      conversion_note: 173.3 Sv × 10⁶ m³/s per Sv.
+      method: converted
+      original_value_text: 173.3 ± 10.7 Sv
+      source_basis: Mean full-depth Antarctic Circumpolar Current transport from the 2007–2011 cDrake array across Drake Passage.
+      source_locator: Donohue et al. (2016), abstract and combined barotropic and baroclinic transport
+      source_unit: Sv
+      source_url: https://ri.conicet.gov.ar/server/api/core/bitstreams/8447593f-5ef7-4863-9858-69c45bcbae92/content
+      source_value_text: 173.3 ± 10.7
+  source: https://ri.conicet.gov.ar/server/api/core/bitstreams/8447593f-5ef7-4863-9858-69c45bcbae92/content
+  source_count: 2
+  sources:
+  - id: src:https-ri-conicet-gov-ar-server-api-core-bitstreams-8447593f-5ef7-4863-9858-69c45bcbae92-content
+    url: https://ri.conicet.gov.ar/server/api/core/bitstreams/8447593f-5ef7-4863-9858-69c45bcbae92/content
+    title: content
+    publisher: ri.conicet.gov.ar
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
