@@ -1,0 +1,353 @@
+#!/usr/bin/env python3
+"""Build the Energy chart's schematic and archival JPEGs and 300 px thumbnails."""
+
+from __future__ import annotations
+
+import argparse
+from hashlib import sha256
+from io import BytesIO
+import json
+import math
+from pathlib import Path
+import re
+import subprocess
+import tarfile
+from urllib.request import Request, urlopen
+from xml.etree import ElementTree
+
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parents[1]
+SIZE = (768, 432)
+NASA_MEDIA = "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+LUCIDE = "https://registry.npmjs.org/lucide-static/-/lucide-static-0.468.0.tgz"
+LUCIDE_SHA = "d87c47325f0b2ac3ad2d6f056889da32b8f1216eafe4ed6534bc02786effe8cc"
+LUCIDE_SOURCE = "https://github.com/lucide-icons/lucide/tree/0.468.0"
+FEATHER_LICENSE = "https://raw.githubusercontent.com/feathericons/feather/v4.29.2/LICENSE"
+FEATHER_LICENSE_SHA = "308028e93fcf84972523cdf6e616f73168546b4953895f516d01287f16fe7bee"
+CC0 = "https://creativecommons.org/publicdomain/zero/1.0/"
+
+# Each pair depicts a mechanism or identifies the inputs represented by the energy value.
+DIAGRAMS = {
+    "atp_hydrolysis": ("ATP", "ADP + Pi", "Hydrolysis releases free energy"),
+    "glucose_oxidation": ("C6H12O6 + 6 O2", "6 CO2 + 6 H2O", "Complete oxidation"),
+    "hydrogen_ionization": ("H", "H+ + e-", "Ground-state ionization threshold"),
+    "chemical_bond": ("CH3-H", "CH3 + H", "Methane bond dissociation"),
+    "photon_radio": ("wave", 2, "100 kHz  /  about 3 km"),
+    "photon_visible": ("wave", 5, "550 nm  /  green light"),
+    "x_ray_photon": ("wave", 12, "10 keV  /  about 0.124 nm"),
+    "aa_battery": ("battery-full", "timer", "Lithium AA at a 250 mW load"),
+    "apple_drop": ("apple", "arrow-down-to-line", "100 g dropped 1 m"),
+    "boil_a_mug_of_water": ("cup-soda", "thermometer-sun", "250 mL  /  20 to 100 °C"),
+    "boiling_kettle_1_liter": ("droplets", "thermometer-sun", "1 L  /  20 to 100 °C"),
+    "bread_baking_1_loaf": ("wheat", "microwave", "Oven energy per 500 g of dough"),
+    "bus_stop_recovery": ("bus-front", "battery-charging", "Available before braking losses"),
+    "car_at_60_mph": ("car-front", "gauge", "1,500 kg at 60 mph"),
+    "car_battery": ("battery-full", "car-front", "12 V  /  40 Ah"),
+    "data_center_rack_hour": ("server", "timer", "6.8 kW for one hour"),
+    "elevator_ride_10_floors": ("person-standing", "arrow-up-from-line", "One passenger rises 30 m"),
+    "ev_battery_pack": ("battery-charging", "car-front", "75 kWh pack capacity"),
+    "fastball_pitch": ("baseball", "gauge", "Regulation baseball at 95 mph"),
+    "football_kick": ("soccer", "gauge", "Regulation soccer ball at 32.1 m/s"),
+    "gasoline_1_liter": ("fuel", "flame", "1 L of gasoline / E10"),
+    "global_datacenter_electricity_1_year": ("earth", "server", "Worldwide data-center use in 2024"),
+    "heartbeat": ("heart-pulse", "activity", "Left-ventricular work per beat"),
+    "household_daily": ("utility-pole", "house", "U.S. grid purchases per day, 2022"),
+    "human_daily": ("utensils", "calendar-days", "Food-label reference for one day"),
+    "human_lifetime_food": ("utensils", "hourglass", "80 years at the food-label reference"),
+    "jet_flight_per_passenger": ("plane", "user-round", "Fuel share over 4,000 km"),
+    "laptop_charge": ("battery-charging", "laptop", "ThinkPad battery rated at 57 Wh"),
+    "lift_bag_of_rice": ("weight", "arrow-up-from-line", "A 10 kg bag raised 1 m"),
+    "light_bulb_1_hour": ("lightbulb", "timer", "100 W for one hour"),
+    "marathon_effort": ("footprints", "flag", "60 kg runner over 42.195 km"),
+    "nuclear_bomb_1_kt": ("1 kt", "1,000 t", "Conventional TNT energy equivalent"),
+    "one_chatgpt_style_response": ("messages-square", "cpu", "Median Gemini Apps text prompt"),
+    "one_h100_gpu_hour": ("cpu", "timer", "700 W for one hour"),
+    "one_kilogram_lifted_one_meter": ("weight", "arrow-up-from-line", "1 kg raised 1 m"),
+    "one_kilogram_of_uranium_fissioned": ("atom", "thermometer-sun", "Reactor heat from uranium-235 fission"),
+    "one_step_up_a_stair": ("footprints", "arrow-up-right", "A 70 kg person ascends 18 cm"),
+    "one_ton_of_tnt": ("1 tonne", "4.184 GJ", "Conventional TNT energy equivalent"),
+    "planck_energy": ("Mass", "Energy", "Planck mass expressed as rest energy"),
+    "refrigerator_annual": ("refrigerator", "calendar-days", "367 kWh for one test year"),
+    "rifle_cartridge": ("move-right", "gauge", "Projectile kinetic energy at the muzzle"),
+    "smartphone_battery": ("battery-full", "smartphone", "Fairphone 5, approximately 16 Wh"),
+    "tnt_1_kg": ("1 kg", "4.184 MJ", "Conventional TNT energy equivalent"),
+    "transportation_energy_use_1_year": ("earth", "train-front", "Worldwide final transport energy in 2023"),
+    "tsar_bomba": ("50 Mt TNT", "209 PJ", "Yield estimate for the Novaya Zemlya test"),
+    "warm_room_air_1_m3_plus_10_c": ("wind", "thermometer-sun", "1 m³ of dry air, warmed by 10 °C"),
+    "workday_computing": ("monitor", "timer", "Short-idle desktop and lit display"),
+    "world_electricity_use_1_year": ("earth", "utility-pole", "Worldwide final electricity use in 2023"),
+    "earthquake_magnitude_7": ("activity", "waves", "Energy radiated as seismic waves"),
+    "solar_flare": ("sun", "flare", "X17 flare on 28 October 2003"),
+}
+
+# Only the unit illustrations already in the image library are replaced.
+UNIT_DIAGRAMS = {
+    "joules": ("1 W for 1 s", "1 J", "Power sustained over time transfers energy"),
+    "kilojoules": ("1 kJ", "1,000 J", "SI energy conversion"),
+    "megajoules": ("1 MJ", "1,000,000 J", "SI energy conversion"),
+    "kilowatt_hours": ("1 kW for 1 h", "3.6 MJ", "One kilowatt-hour"),
+    "calories": ("1 cal", "4.184 J", "Thermochemical calorie"),
+    "electronvolts": ("e across 1 V", "1 eV", "Energy gained by one elementary charge"),
+    "planck_energies": ("m(P)", "E(P)", "Rest-energy equivalent of the Planck mass"),
+}
+
+PHOTOS = {
+    "sun_1_second": (
+        "https://science.nasa.gov/photojournal/image-of-sun-from-nasas-solar-dynamics-observatory/",
+        "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26681/PIA26681.jpg",
+        "8b829280455d14fa7bbeac4d5ebe18fabacb74221344634947359ed0efd28a82",
+        "NASA/GSFC/Solar Dynamics Observatory", "NASA media usage terms", NASA_MEDIA,
+        "Solar Dynamics Observatory  /  PIA26681",
+    ),
+    "supernova": (
+        "https://esawebb.org/images/SN1987a-1/",
+        "https://cdn.esawebb.org/archives/images/large/SN1987a-1.jpg",
+        "8f3f9eafedaf2f453d9e358b515207f855551c81505ec79b577dcee31f509984",
+        "NASA, ESA, CSA, M. Matsuura, R. Arendt, C. Fransson, J. Larsson, A. Pagan",
+        "CC BY 4.0", "https://esawebb.org/copyright/",
+        "SN 1987A remnant in near-infrared light",
+    ),
+    "gamma_ray_burst": (
+        "https://svs.gsfc.nasa.gov/14227/",
+        "https://svs.gsfc.nasa.gov/vis/a010000/a014200/a014227/XRT_image_crop.jpg",
+        "2b1814aa810a372f87d92f602c59fa29a335b99f43ad7132b1748cdd8784783e",
+        "NASA/Swift/A. Beardmore (University of Leicester)", "NASA media usage terms", NASA_MEDIA,
+        "GRB 221009A in X-ray light, about an hour later",
+    ),
+    "chicxulub_impact": (
+        "https://science.nasa.gov/photojournal/space-radar-image-of-the-yucatan-impact-crater-site/",
+        "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia01/pia01723/PIA01723.jpg",
+        "7c76e119a9b1c5fd0b12d28f0762d3f2bdb566a5098cc9ef6c91549f61b6bd03",
+        "NASA/JPL-Caltech", "NASA media usage terms", NASA_MEDIA,
+        "Radar view of the buried crater’s southwest rim",
+    ),
+    "hiroshima_bomb": (
+        "https://commons.wikimedia.org/wiki/File:Atomic_cloud_over_Hiroshima_-_NARA_542192_-_Edit.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/2/2f/Atomic_cloud_over_Hiroshima_-_NARA_542192_-_Edit.jpg",
+        "9f3d3623e0b76b8965e62334e6f3e0df5125f0e060938b44f6ce2b2ec98025db",
+        "George R. Caron / U.S. National Archives, 542192", "U.S. public domain",
+        "https://www.archives.gov/research/still-pictures/permissions",
+        "Hiroshima, 6 August 1945",
+    ),
+    "lightning_bolt": (
+        "https://www.weather.gov/ffc/ltg7504",
+        "https://www.weather.gov/images/ffc/ltg7504.jpg",
+        "9fc9e4034b8ec570836a6dead0decc06a0eb31fecc1587e65cd98c59ca59b0d4",
+        "Brandon McGahee and Dana Barker", "Reuse permitted with attribution",
+        "https://www.weather.gov/ffc/gallery",
+        "Cloud-to-ground lightning near Columbus, Georgia",
+    ),
+}
+
+PALETTE = {
+    "astronomy": ("#f4ba7a", "#35243c"),
+    "biology": ("#f8a6a0", "#472b3a"),
+    "chemistry": ("#f5c987", "#402d38"),
+    "computing": ("#a1bef9", "#283051"),
+    "everyday": ("#f6c488", "#40313c"),
+    "geophysics": ("#a8d8ca", "#254044"),
+    "history": ("#d7b9a1", "#40353b"),
+    "infrastructure": ("#a1d8bf", "#254044"),
+    "physics": ("#9ecefc", "#253549"),
+    "sports": ("#b8df9e", "#2c4038"),
+    "transport": ("#9fdce2", "#243c50"),
+}
+
+
+def filename(name: str) -> str:
+    """Mirror the chart's ASCII image naming."""
+    return re.sub(r"[-\s]+", "_", re.sub(r"[^\w\s-]", "", name, flags=re.ASCII)).lower()
+
+
+def pinned_input(url: str, expected_hash: str, cache: Path) -> bytes:
+    cache.mkdir(parents=True, exist_ok=True)
+    path = cache / expected_hash
+    if path.exists():
+        data = path.read_bytes()
+    else:
+        request = Request(url, headers={"User-Agent": "Universe Scales energy image builder"})
+        with urlopen(request, timeout=40) as response:
+            data = response.read()
+    if sha256(data).hexdigest() != expected_hash:
+        raise ValueError(f"Input hash mismatch for {url}")
+    if not path.exists():
+        path.write_bytes(data)
+    return data
+
+
+def icon_shape(name: str, archive: tarfile.TarFile) -> str | None:
+    original_shapes = {
+        "baseball": '<circle cx="12" cy="12" r="9"/><path d="M7 4.5c4 5 4 10 0 15M17 4.5c-4 5-4 10 0 15"/>',
+        "soccer": '<circle cx="12" cy="12" r="9"/><path d="m12 8 4 3-1.5 4.5h-5L8 11zM12 8V3M16 11l4.5-1.5m-6 6 3 4m-8-4-3 4M8 11 3.5 9.5"/>',
+        "flare": '<path d="M3 18c4-9 5-12 7-12s2 9 4 9c2 0 4-9 7-12M3 21c6-3 12-3 18 0"/>',
+    }
+    if name in original_shapes:
+        return original_shapes[name]
+    if not re.fullmatch(r"[a-z][a-z-]*", name):
+        return None
+    with archive.extractfile(f"package/icons/{name}.svg") as source:
+        outer = source.read().decode()
+    return re.search(r"<svg[^>]*>(.*)</svg>", outer, re.S).group(1)
+
+
+def raster_icon(name: str, archive: tarfile.TarFile, color: str) -> Image.Image | None:
+    shapes = icon_shape(name, archive)
+    if shapes is None:
+        return None
+    drawing = ["scale 6,6", "fill none", f"stroke '{color}'",
+               "stroke-width 1.35", "stroke-linecap round", "stroke-linejoin round"]
+    for node in ElementTree.fromstring(f"<shapes>{shapes}</shapes>"):
+        drawing.append(icon_primitive(node))
+    png = subprocess.check_output(["magick", "-size", "144x144", "xc:none",
+                                   "-draw", "\n".join(drawing), "png32:-"])
+    icon = Image.open(BytesIO(png)).convert("RGBA")
+    if not icon.getbbox():
+        raise ValueError(f"Empty glyph: {name}")
+    return icon
+
+
+def icon_primitive(node: ElementTree.Element) -> str:
+    """Translate the simple SVG shapes used by the pinned Lucide glyphs."""
+    attributes = node.attrib
+    match node.tag:
+        case "path":
+            return f"path '{attributes['d']}'"
+        case "circle":
+            cx, cy, radius = (float(attributes[key]) for key in ("cx", "cy", "r"))
+            return f"circle {cx},{cy} {cx + radius},{cy}"
+        case "ellipse":
+            return f"ellipse {attributes['cx']},{attributes['cy']} {attributes['rx']},{attributes['ry']} 0,360"
+        case "line":
+            return f"line {attributes['x1']},{attributes['y1']} {attributes['x2']},{attributes['y2']}"
+        case "polyline" | "polygon":
+            return f"{node.tag} {attributes['points']}"
+        case "rect":
+            x, y = float(attributes.get("x", 0)), float(attributes.get("y", 0))
+            corner = f"{attributes.get('rx', 0)},{attributes.get('ry', attributes.get('rx', 0))}"
+            return f"roundrectangle {x},{y} {x + float(attributes['width'])},{y + float(attributes['height'])} {corner}"
+        case _:
+            raise ValueError(f"Unsupported Lucide SVG shape: {node.tag}")
+
+
+def diagram(row: tuple, category: str, archive: tarfile.TarFile, key: str) -> Image.Image:
+    left, right, caption = row
+    color, tint = PALETTE[category]
+    canvas = Image.new("RGB", SIZE, "#131d2b")
+    draw = ImageDraw.Draw(canvas)
+    width, height = SIZE
+    for y in range(height):
+        blend = y / height
+        start = tuple(int(tint[i:i+2], 16) for i in (1, 3, 5))
+        rgb = tuple(round(a*(1-blend)+b*blend) for a, b in zip(start, (16, 27, 39)))
+        draw.line((0, y, width, y), fill=rgb)
+    draw.rounded_rectangle((33, 32, 735, 400), radius=32, outline="#435164", width=2)
+    draw.line((60, 314, 708, 314), fill="#435164", width=2)
+    draw.text((384, 355), caption, font=ImageFont.load_default(27), fill="#eef3fa", anchor="mm")
+
+    if left == "wave":
+        if key == "photon_visible":
+            color = "#9bea9d"
+        draw.line((102, 180, 666, 180), fill="#54657a", width=2)
+        points = [(x, 180 + 48 * math.sin(math.tau * right * (x - 104) / 560)) for x in range(104, 666)]
+        draw.line(points, fill=color, width=6)
+        for x in (104, 664):
+            draw.line((x, 107, x, 244), fill="#748ba7", width=2)
+        return canvas
+
+    for x, element in ((218, left), (550, right)):
+        glyph = raster_icon(element, archive, color)
+        draw.rounded_rectangle((x-132, 82, x+132, 272), radius=26, fill="#1a2535", outline="#43566a", width=2)
+        if glyph is None:
+            font = ImageFont.load_default(36)
+            while draw.textlength(element, font=font) > 238:
+                font = ImageFont.load_default(font.size - 1)
+            draw.text((x, 177), element, font=font, fill=color, anchor="mm")
+        else:
+            canvas.paste(glyph, (x-72, 105), glyph)
+    draw.line((365, 177, 401, 177), fill="#a5b5c9", width=4)
+    draw.line(((391, 167), (401, 177), (391, 187)), fill="#a5b5c9", width=4)
+    return canvas
+
+
+def photo(row: tuple, cache: Path) -> Image.Image:
+    _source, url, checksum, credit, _license, _license_url, caption = row
+    with Image.open(BytesIO(pinned_input(url, checksum, cache))) as im:
+        image = im.convert("RGB")
+    image.thumbnail((730, 339), Image.Resampling.LANCZOS)
+    canvas = Image.new("RGB", SIZE, "#121821")
+    canvas.paste(image, ((SIZE[0] - image.width) // 2, 9 + (339 - image.height) // 2))
+    draw = ImageDraw.Draw(canvas)
+    draw.text((384, 373), caption, font=ImageFont.load_default(24), fill="#f4f5f7", anchor="mm")
+    draw.text((384, 403), credit, font=ImageFont.load_default(16), fill="#becadb", anchor="mm")
+    return canvas
+
+
+def jpeg(image: Image.Image, quality: int) -> bytes:
+    stream = BytesIO()
+    image.save(stream, "JPEG", quality=quality, optimize=True, progressive=True)
+    return stream.getvalue()
+
+
+def sync(relative: str, data: bytes, check: bool) -> None:
+    path = ROOT / relative
+    if check:
+        if not path.exists() or path.read_bytes() != data:
+            raise SystemExit(f"Stale Energy image artifact: {relative}")
+    else:
+        path.write_bytes(data)
+
+
+def build(cache: Path, check: bool) -> None:
+    curated = json.loads((ROOT / "dataset/raw/curated/energy.json").read_text())
+    items = {filename(row["canonical_name"]): row for row in curated}
+    if set(items) != DIAGRAMS.keys() | PHOTOS.keys():
+        raise ValueError("Energy item and image names differ")
+    sync("images/credits/energy-feather-LICENSE.txt",
+         pinned_input(FEATHER_LICENSE, FEATHER_LICENSE_SHA, cache), check)
+    credits = []
+    with tarfile.open(fileobj=BytesIO(pinned_input(LUCIDE, LUCIDE_SHA, cache))) as archive:
+        with archive.extractfile("package/LICENSE") as notice:
+            sync("images/credits/energy-lucide-LICENSE.txt", notice.read(), check)
+        for key, row in sorted((DIAGRAMS | UNIT_DIAGRAMS | PHOTOS).items()):
+            file = f"images/energy_{key}.jpg"
+            if key in PHOTOS:
+                source, url, checksum, author, license_name, license_url, caption = row
+                image = photo(row, cache)
+                changes = "Resized and framed with an explanatory caption and visible credit."
+                provenance = {"download_url": url, "source_sha256": checksum}
+            else:
+                item = items.get(key, {})
+                source = item.get("source_url", "https://www.bipm.org/en/publications/si-brochure")
+                category = item.get("category", "physics")
+                image = diagram(row, category, archive, key)
+                icon_names = [name for name in row[:2] if isinstance(name, str) and
+                              f"package/icons/{name}.svg" in archive.getnames()]
+                author = "Universe Scales"
+                caption = row[2]
+                license_name, license_url = "CC0 1.0 (original illustration)", CC0
+                changes = "Original conceptual diagram. Schematic geometry and wave cycles are illustrative."
+                provenance = {}
+                if icon_names:
+                    provenance["icons"] = {"names": icon_names, "source": LUCIDE_SOURCE,
+                                           "license": "ISC (Feather portions MIT)"}
+            sync(file, jpeg(image, 88), check)
+            image.thumbnail((300, 300), Image.Resampling.LANCZOS)
+            sync(file.replace("images/", "images/thumbs/"), jpeg(image, 86), check)
+            credits.append({"file": file, "title": caption, "author": author, "source": source,
+                            "license": license_name, "license_url": license_url, "changes": changes, **provenance})
+    manifest = {"note": "Image credits for the Energy scale. Rebuild with scripts/build_energy_images.py.",
+                "icon_archive": {"url": LUCIDE, "sha256": LUCIDE_SHA,
+                                 "notice": "images/credits/energy-lucide-LICENSE.txt"},
+                "feather_license": {"url": FEATHER_LICENSE, "sha256": FEATHER_LICENSE_SHA,
+                                    "notice": "images/credits/energy-feather-LICENSE.txt"},
+                "images": credits}
+    sync("images/credits/energy.json", (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode(), check)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cache-dir", type=Path, required=True, help="Directory for SHA-256 pinned source bytes.")
+    parser.add_argument("--check", action="store_true", help="Fail if committed assets differ from a fresh render.")
+    options = parser.parse_args()
+    build(options.cache_dir, options.check)
