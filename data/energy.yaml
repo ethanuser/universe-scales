@@ -1,217 +1,2843 @@
-base_unit: joules
 dimension: energy
-dimension_description: Energy measures the capacity to cause change, whether moving a mass, breaking a bond, or warming a room. In practice it ties together force, distance, and heat with a single bookkeeping number that must be conserved. For any process you care about, from a heartbeat to a supernova, energy is the currency that balances the before and after. Here we compare characteristic amounts for specific objects and conditions so the numbers map to lived experience.
-items:
-- description: A radio photon at tens of kilohertz carries this much energy per quantum, typical of long-range communication bands. It assumes a frequency around 100 kHz where wavelengths are about 3 km. Individually powerless, these quanta add up through enormous photon counts to drive antennas and receivers. This value anchors the low end of the electromagnetic spectrum in everyday technology.
-  name: Photon (Radio)
-  source: https://en.wikipedia.org/wiki/Photon
-  value: 1e-24
-- description: A green visible photon near 550 nm holds this energy, close to the peak sensitivity of the human eye. It is the quantum that flips retinal molecules and starts your perception of color. In photosynthesis, many such photons are pooled to drive chemical work in chloroplasts. The number is per photon, not per second or per square meter.
-  name: Photon (Visible)
-  source: https://en.wikipedia.org/wiki/Photon
-  value: 3e-19
-- description: A medical diagnostic X ray photon around 10 keV carries this amount of energy per quantum. At this scale, photons penetrate soft tissue but are attenuated by bone, which is why contrast images form. The value here is representative for imaging, not for therapy beams which can be orders of magnitude higher. Shielding and dose limits follow directly from this per photon energy.
-  name: X-ray Photon
-  source: https://en.wikipedia.org/wiki/X-ray
-  value: 1e-15
-- description: The ionization energy of hydrogen is the work required to liberate the electron from its ground state. It is defined at zero temperature for an isolated atom without external fields. This threshold sets the ultraviolet cutoff for neutral hydrogen in astrophysical gas. The number is exact within the nonrelativistic Bohr model with small corrections in precision measurements.
-  name: Hydrogen Ionization
-  source: https://en.wikipedia.org/wiki/Ionization_energy
-  value: 2.18e-18
-- description: A typical covalent bond stores this much energy per bond, averaged over common bonds like C H and C C. At room temperature thermal agitation is far too weak to break it, which is why molecules are stable. Catalysts work by lowering barriers, not by supplying this energy outright. Combustion releases many such bond energies in rapid recombination.
-  name: Chemical Bond
-  source: https://en.wikipedia.org/wiki/Chemical_bond
-  value: 1e-18
-- description: Hydrolyzing one ATP molecule under cellular conditions frees this energy that can be coupled to mechanical or transport work. The value depends on concentrations of ATP, ADP, and phosphate; the figure here assumes physiological ranges. Muscle myosin and ion pumps spend this budget in discrete steps. Life maintains these gradients to keep the work margin positive.
-  name: ATP Hydrolysis
-  source: https://en.wikipedia.org/wiki/Adenosine_triphosphate
-  value: 5e-20
-- description: Oxidizing one glucose molecule to carbon dioxide and water yields this energy as chemical work potential. Cells harvest it through glycolysis and oxidative phosphorylation with finite efficiency, not as a single hot release. A marathoner turns a great many glucose molecules into steady power over hours. This number is for complete oxidation per molecule, not dietary kilocalories per gram.
-  name: Glucose Oxidation
-  source: https://en.wikipedia.org/wiki/Cellular_respiration
-  value: 2.9e-18
-- description: The mechanical energy expended by one human heartbeat is on the order of a joule, averaged over an adult at rest. It accounts for pressure times stroke volume against vascular resistance. During exercise this number rises with both rate and pressure, increasing total cardiac work. Each beat is a small burst that keeps the macroscopic system in motion.
-  name: Heartbeat
-  source: https://en.wikipedia.org/wiki/Heart
-  value: 1
-- description: Dropping a 0.1 kg apple one meter gives it about a joule of kinetic energy just before impact. This estimate assumes near Earth gravity and no air drag over the short fall. It is the same scale as the energy you feel when a small object bumps your hand. Simple as it is, the number links school experiments to everyday intuition.
-  name: Apple Drop
-  source: https://en.wikipedia.org/wiki/Kinetic_energy
-  value: 1
-- description: A person’s daily metabolic intake around two thousand food kilocalories corresponds to this many joules available for heat and work. Only a fraction becomes mechanical work; most leaves as heat that keeps you warm and drives biochemistry. The value depends on diet and activity but serves as a household planning scale. Power averaged over a day is near 100 watts, like a bright bulb.
-  name: Human Daily
-  source: https://en.wikipedia.org/wiki/Human_nutrition
-  value: 8.4e6
-- description: A 100 watt light bulb running for one hour uses this energy, by definition of the kilowatt hour. In a home bill it is a convenient unit, because hours and hundreds of watts match appliance scales. Nearly all becomes heat eventually, even if first emitted as light. The number is exactly 3600 seconds times 100 joules per second.
-  name: Light Bulb (1 hour)
-  source: https://en.wikipedia.org/wiki/Incandescent_light_bulb
-  value: 360000
-- description: A typical 12 volt 40 ampere hour car battery stores this much chemical energy when fully charged. The usable fraction depends on discharge rate and temperature, so cold mornings often feel worse. Starting an engine spends a small burst; long headlights drain it steadily. The same arithmetic sets expectations for phones and e bikes.
-  name: Car Battery
-  source: https://en.wikipedia.org/wiki/Car_battery
-  value: 1.8e6
-- description: A household in an industrialized country may consume this energy per day in electricity and heating combined. The value swings with climate, insulation, and habits like laundry temperature. It translates to about a kilowatt average power per home, a community sized load in aggregate. Efficiency upgrades aim to shave this baseline without loss of comfort.
-  name: Household (Daily)
-  source: https://en.wikipedia.org/wiki/Electricity
-  value: 3.6e7
-- description: A single lightning bolt releases this many joules in a fraction of a second, mostly as heat and light in the channel. Peak power is enormous, but total energy is like running a kettle for a few minutes. The precise value varies by storm type and geography. It is a natural pulse generator humanity has watched since antiquity.
-  name: Lightning Bolt
-  source: https://en.wikipedia.org/wiki/Lightning
-  value: 1e9
-- description: The chemical energy equivalent of 1 kilogram of TNT is conventionally set to this number. It is a bookkeeping convenience that lets engineers compare blast sizes and impacts. Real explosives differ in pressure profile and coupling efficiency to targets. The value here is the standard used for hazard and yield reporting.
-  name: TNT (1 kg)
-  source: https://en.wikipedia.org/wiki/TNT_equivalent
-  value: 4.2e6
-- description: One kiloton of TNT equivalent corresponds to this energy, a historical yardstick for nuclear test reporting. The conversion is linear from the 1 kilogram reference. Actual device yields can partition energy into blast, heat, and radiation differently. The number offers scale against civil engineering and seismic monitoring.
-  name: Nuclear Bomb (1 kt)
-  source: https://en.wikipedia.org/wiki/Nuclear_weapon
-  value: 4.2e12
-- description: A large solar flare can liberate this much magnetic energy into plasma and radiation over minutes to hours. The energy originates from twisted solar magnetic fields that reconnect. Effects reach Earth as aurora and sometimes as damaging space weather. The number is characteristic for major events, not quiet Sun days.
-  name: Solar Flare
-  source: https://en.wikipedia.org/wiki/Solar_flare
-  value: 1e25
-- description: A core collapse supernova radiates and ejects about this much energy, mostly carried by neutrinos that we barely detect. The optical display is only a small fraction but dominates what we see. The blast resets the chemical inventory of galaxies by forging heavy elements. This figure is for a typical event, not the rare hyper luminous outliers.
-  name: Supernova
-  source: https://en.wikipedia.org/wiki/Supernova
-  value: 1e44
-- description: A bright gamma ray burst can release this energy if beaming is corrected to an isotropic equivalent. The event unfolds over seconds to minutes and then fades through afterglows. Central engines are thought to be newly formed black holes or magnetars. The number marks the dramatic high end of transient astrophysics.
-  name: Gamma Ray Burst
-  source: https://en.wikipedia.org/wiki/Gamma-ray_burst
-  value: 1e47
-- description: The Sun radiates this much energy into space each second, which is why life on Earth runs on a small share of it. Fusion in the core converts mass to energy with modest efficiency but colossal throughput. Only a tiny fraction intersects Earth, yet it drives weather and ecosystems. The value is known precisely from solar constant measurements.
-  name: Sun (1 second)
-  source: https://en.wikipedia.org/wiki/Sun
-  value: 3.8e26
-- description: Heating one liter of water from room temperature to a rolling boil takes on this order of energy. The exact amount depends on starting temperature and altitude which shifts the boiling point. Cooks feel it as waiting time on a stovetop and pay for it on the utility bill. It is a friendly mid scale benchmark for thermodynamics at home.
-  name: Boiling Kettle (1 liter)
-  source: https://en.wikipedia.org/wiki/Specific_heat_capacity
-  value: 3e5
-- description: A smartphone battery around 12 watt hours stores this many joules when new. Streaming video drains it faster than standby because power integrates to energy over time. Cold weather reduces effective capacity by slowing chemistry. The number helps compare battery sizes without brand jargon.
-  name: Smartphone Battery
-  source: https://en.wikipedia.org/wiki/Battery_(electricity)
-  value: 4.3e4
-- description: A modern electric car with a 75 kilowatt hour pack holds this energy chemically when fully charged. On the road that translates to a few hundred kilometers depending on speed and terrain. Regenerative braking recovers a portion but not all of what was spent climbing hills. The value highlights why fast charging requires serious power delivery.
-  name: EV Battery Pack
-  source: https://en.wikipedia.org/wiki/Electric_vehicle_battery
-  value: 2.7e8
-- description: The kinetic energy of a 1500 kilogram car traveling at 27 meters per second about 60 miles per hour is of this order. It explains why stopping distances grow with speed, not linearly but as velocity squared. Seat belts and crumple zones are designed to manage the dissipation of exactly this energy. The number is for the moving car just before braking, not idling.
-  name: Car at 60 mph
-  source: https://en.wikipedia.org/wiki/Kinetic_energy
-  value: 5.5e5
-- description: The gravitational potential energy change for riding an elevator up 10 floors, about 30 meters, for a 70 kilogram person is here. You pay for this in calories at lunch or in electricity at the motor. Coming down, the same amount must be removed as heat or recovered in a counterweight. Stairs trade time for metabolism at the same energy accounting.
-  name: Elevator Ride (10 floors)
-  source: https://en.wikipedia.org/wiki/Gravitational_potential
-  value: 2.1e4
-- description: A typical football punt imparts this energy to the ball at launch, given masses and speeds common in professional play. Air drag quickly drains it, so range is less than ideal vacuum formulas predict. Spectators intuitively sense the budget by the thump they hear across the stadium. The number depends on style and weather but sets the athletic scale.
-  name: Football Kick
-  source: https://en.wikipedia.org/wiki/Projectile_motion
-  value: 400
-- description: Charging a laptop from empty to full often moves this many joules from the wall to the pack. The transfer is not perfectly efficient, so the wall draw is higher than what the battery stores. Heavy computing drains it faster because power tracks activity. The figure provides a practical sense of daily digital work costs.
-  name: Laptop Charge
-  source: https://en.wikipedia.org/wiki/Laptop
-  value: 2e5
-- description: The energy required to bake a loaf of bread in a home oven for an hour at moderate heat is roughly this amount. Most is heat that warms metal and air rather than the dough, which is why preheating matters. Bakers tune recipes to the thermal history, not merely to temperature. The number connects culinary art with heat transfer.
-  name: Bread Baking (1 loaf)
-  source: https://en.wikipedia.org/wiki/Baking
-  value: 8e5
-- description: A commercial airliner on a transcontinental flight consumes on the order of this many joules of chemical energy per passenger. The count divides total fuel by seat kilometers and multiplies by a trip distance. It is why direct flights can be both faster and more energy efficient per person. The number varies with aircraft, load, and winds aloft.
-  name: Jet Flight (per passenger)
-  source: https://en.wikipedia.org/wiki/Fuel_economy_in_aircraft
-  value: 1e9
-- description: Lifting a 10 kilogram bag of rice onto a shoulder about one meter high costs this much work against gravity. The feeling of effort maps directly to this small energy transfer. Repeating the motion many times turns it into real exercise. The figure shows how everyday tasks accumulate to meaningful totals.
-  name: Lift Bag of Rice
-  source: https://en.wikipedia.org/wiki/Work_(physics)
-  value: 100
-- description: The kinetic energy of a single 95 mile per hour baseball pitch is around this number at the moment it leaves the hand. Catchers wear padding because this energy must be dissipated in milliseconds. Spin and seam orientation change flight, but not the basic energy budget. Fans sense the difference between 80 and 95 in the thud.
-  name: Fastball Pitch
-  source: https://en.wikipedia.org/wiki/Baseball
-  value: 150
-- description: A desktop computer and monitor running for an eight hour workday consume on this order of magnitude in joules. Background processes and screen brightness push it up or down. Over a year the total becomes a modest but noticeable share of a household bill. The number translates the abstract watt into daily activity.
-  name: Workday Computing
-  source: https://en.wikipedia.org/wiki/Computer_energy_use
-  value: 1e6
-- description: The annual electricity use of a small refrigerator is roughly this many joules in an efficient modern unit. The compressor cycles on to remove heat as it leaks in through insulation. Opening the door adds transient load that you can hear. The number gives a sense for appliance labels in physical terms.
-  name: Refrigerator (Annual)
-  source: https://en.wikipedia.org/wiki/Refrigerator
-  value: 1.5e9
-- description: Running a marathon at amateur pace expends kinetic and metabolic energy totaling about this many joules in a few hours. Most becomes heat that must be removed through sweat and airflow. Food and body stores supply the chemical input, while muscles convert some fraction into motion. The number is a testament to endurance more than to speed.
-  name: Marathon Effort
-  source: https://en.wikipedia.org/wiki/Marathon
-  value: 1e7
-- description: A city bus braking from 50 kilometers per hour to a stop sheds about this much kinetic energy, which modern systems can partially recover. Each stop converts speed to heat unless regenerative hardware stores it in a battery or flywheel. Over a day, the sum drives fuel costs and brake wear. The figure helps size energy storage for transit.
-  name: Bus Stop Recovery
-  source: https://en.wikipedia.org/wiki/Regenerative_brake
-  value: 2e6
-- description: A cubic meter of air heated by 10 degrees Celsius at constant pressure stores roughly this many joules more internal energy. Heating, ventilation, and air conditioning design lives on numbers like this. In winter it is what furnaces must deliver repeatedly as rooms exchange air. The figure ties thermodynamics to comfort in buildings.
-  name: Warm Room Air (1 m3, plus 10 C)
-  source: https://en.wikipedia.org/wiki/Heat_capacity
-  value: 7e3
-- name: AA Battery
-  value: 11000.0
-  source: https://en.wikipedia.org/wiki/AA_battery
-  description: A typical AA battery stores around ten thousand joules, enough for remote controls and flashlights but tiny next to vehicles or the human body over a day. It is an excellent everyday energy packet. Many low-power devices live inside this budget.
-- name: One Step Up a Stair
-  value: 50.0
-  source: https://en.wikipedia.org/wiki/Work_(physics)
-  description: Lifting your body by a single stair costs only a few dozen joules, which feels negligible in isolation but adds up fast over flights of stairs or hikes. Everyday effort is often many small energy transfers stacked together. This is a good bodily benchmark.
-- name: One Kilogram Lifted One Meter
-  value: 9.8
-  source: https://en.wikipedia.org/wiki/Gravitational_energy
-  description: Raising one kilogram by one meter on Earth takes just under ten joules. This is one of the cleanest everyday gravitational-energy benchmarks in physics. It makes work feel concrete.
-- name: Liter of Gasoline
-  value: 34000000.0
-  source: https://en.wikipedia.org/wiki/Gasoline
-  description: A liter of gasoline stores tens of megajoules of chemical energy, which is why liquid fuels have dominated transport for so long. The number is startling compared with batteries or food. Combustion packs a lot of change into a small bottle.
-- name: One Ton of TNT
-  value: 4200000000.0
-  source: https://en.wikipedia.org/wiki/TNT_equivalent
-  description: A ton of TNT is a standard explosive-energy yardstick, large enough to matter for demolitions and accidents but still tiny next to nuclear or planetary events. It provides a useful step between lightning and kiloton-scale blasts. Hazard scales often lean on it.
-- name: Earthquake (Magnitude 7)
-  value: 2000000000000000.0
-  source: https://en.wikipedia.org/wiki/Moment_magnitude_scale
-  description: A magnitude-7 earthquake releases energy on the order of a petajoule, enough to rearrange landscapes and infrastructure across a region. Seismic scales are logarithmic, which is why one extra magnitude matters so much. Geological events climb the energy ladder fast.
-- name: Tsar Bomba
-  value: 2.1e+17
-  source: https://en.wikipedia.org/wiki/Tsar_Bomba
-  description: The largest nuclear device ever tested released about 2e17 joules, pushing human-made explosions far above ordinary industrial scales. At this point energy becomes geopolitical and planetary in consequence. Few benchmarks make that jump so starkly.
-- name: One Kilogram of Uranium Fissioned
-  value: 80000000000000.0
-  source: https://en.wikipedia.org/wiki/Nuclear_fission
-  description: If one kilogram of fissile uranium were fully fissioned, it would release tens of terajoules. This helps explain why nuclear fuels are so energy-dense compared with chemical fuels. Mass-energy bookkeeping starts to become visible here.
-- name: World Electricity Use (1 year)
-  value: 1.0e+20
-  source: https://en.wikipedia.org/wiki/World_energy_supply_and_consumption
-  description: Human civilization uses around 10^20 joules of electricity per year, a scale where infrastructure, climate, and economics all meet. It is large enough to feel planetary but still tiny next to the Suns output. This is a good civilization-scale anchor.
-- name: Chicxulub Impact
-  value: 4.0e+23
-  source: https://en.wikipedia.org/wiki/Chicxulub_crater
-  description: The Chicxulub impact released on the order of 10^23 joules, enough to reshape climate and ecosystems globally. This is where geology and extinction connect through energy. Planetary history contains events vastly beyond any human technology.
+base_unit: joules
+dimension_description: Energy can be transferred as work, heat, or radiation. This scale compares quantities as different as the energy of one photon, the energy stored in a battery, the electricity a region uses in a year, and the light emitted by a star. Each example specifies what is counted and, where relevant, the duration or conditions.
+related_resources: []
+show_limitations: true
 units:
 - conversion_factor: 1
-  description: The joule is the SI work and energy unit defined as one newton applied over one meter. It relates directly to heat through mechanical equivalence and to electricity via watts times seconds. Counting in joules lets you add chemical, thermal, mechanical, and radiant budgets without changing units. In this dataset all item values are recorded in joules before conversion.
+  description: The SI unit of work and energy. One joule is the work of a force of one newton through one meter in the direction of the force, or the energy transferred by one watt in one second.
   name: joules
   symbol: J
 - conversion_factor: 0.001
-  description: A kilojoule is one thousand joules, a convenient scale for food labels and small appliances. Cooking, exercise, and small batteries often live in this unit. Using kilojoules keeps numbers readable while staying tied to SI definitions. It bridges chemistry lab quantities with everyday tasks like boiling water.
+  description: One kilojoule equals 1,000 joules.
   name: kilojoules
   symbol: kJ
-- conversion_factor: 1e-6
-  description: A megajoule is one million joules, useful for vehicles, industrial heaters, and large batteries. It lets us compare a car’s kinetic energy and a home appliance on the same footing. Many engineering datasheets report capacities or outputs in this range. It compresses big but not astronomical numbers into human friendly form.
+- conversion_factor: 1.0e-06
+  description: One megajoule equals one million joules.
   name: megajoules
   symbol: MJ
-- conversion_factor: 2.77778e-07
-  description: The kilowatt hour is the energy delivered by one kilowatt sustained for one hour. Electric utilities bill in this unit because time based use is central to grids. One kilowatt hour equals 3.6 million joules, so you can convert bills into physics cleanly. It couples power intuition to calendar time.
+- conversion_factor: 2.7777777777777776e-07
+  description: One kilowatt-hour equals 3.6 million joules, the energy transferred by one kilowatt in one hour.
   name: kilowatt-hours
   symbol: kWh
-- conversion_factor: 0.239006
-  description: The calorie in scientific use is the heat needed to warm one gram of water by one degree Celsius. Food packaging typically uses kilocalories, which are a thousand times larger, but the conversion to joules is fixed. Chemists favor calories in solution thermodynamics because water is the reference. Here we use the precise factor to align dietary and laboratory numbers.
+- conversion_factor: 0.2390057361376673
+  description: One thermochemical calorie equals exactly 4.184 joules. One food Calorie is 1,000 of these calories.
   name: calories
   symbol: cal
-- conversion_factor: 6.242e18
-  description: The electronvolt measures the energy gained by a single electron when it moves through one volt of potential. It is natural for atomic and particle physics where energies arrive as quanta. Large numbers of electronvolts map comfortably to keV, MeV, and GeV in accelerators and detectors. Converting to joules ties the microscopic to macroscopic engines.
+- conversion_factor: 6.241509074460763e+18
+  description: One electronvolt equals exactly 1.602176634 × 10^−19 joules, the energy gained by a particle with one elementary charge moving through a one-volt potential difference in the accelerating direction.
   name: electronvolts
   symbol: eV
-- conversion_factor: 5.112262516908872e-10
-  description: Planck energy is the natural high-energy scale from fundamental constants.
+- conversion_factor: 5.112261874486515e-10
+  description: One Planck energy is the rest-energy equivalent of one Planck mass. This conversion uses the 2022 CODATA Planck mass and the exact speed of light.
   name: Planck energies
   symbol: E_P
+- conversion_factor: 1.0e-09
+  description: One gigajoule equals one billion joules.
+  name: gigajoules
+  symbol: GJ
+- conversion_factor: 1.0e-12
+  description: One terajoule equals one trillion joules.
+  name: terajoules
+  symbol: TJ
+- conversion_factor: 1.0e-15
+  description: One petajoule equals one quadrillion joules.
+  name: petajoules
+  symbol: PJ
+- conversion_factor: 1.0e-18
+  description: One exajoule equals one quintillion joules.
+  name: exajoules
+  symbol: EJ
+- name: watt-hours
+  symbol: Wh
+  conversion_factor: 0.0002777777777777778
+  description: One watt-hour equals exactly 3,600 joules.
+- name: megawatt-hours
+  symbol: MWh
+  conversion_factor: 2.7777777777777777e-10
+  description: One megawatt-hour equals exactly 3.6 billion joules.
+- name: tons of TNT
+  symbol: t TNT
+  conversion_factor: 2.390057361376673e-10
+  description: One metric ton of TNT equivalent is conventionally 4.184 billion joules.
+required_min_items: 24
+preferred_target_items: 56
+preferred_max_items: 80
+selection_bin_count: 24
+description_format: markdown
+scale_mode: log
+frontend_group: motion
+frontend_group_label: Motion & Mechanics
+frontend_order: 310
+items:
+- id: obs:energy:scenario-energy-photon-radio
+  name: Photon (Radio)
+  value: 6.62607015e-29
+  description: A 100 kilohertz radio wave has a wavelength of about three kilometers. A single [photon](https://science.nasa.gov/ems/01_intro/) in that wave carries so little energy that a receiver picks up the combined effect of many quanta. A green-light photon carries more than five billion times as much energy. The difference helps explain why a radio signal can induce a current in an antenna while visible light can set off chemical changes in the eye.
+  description_format: markdown
+  summary_short: Energy of one 100 kHz radio photon.
+  description_medium: A 100 kilohertz radio wave has a wavelength of about three kilometers. A single [photon](https://science.nasa.gov/ems/01_intro/) in that wave carries so little energy that a receiver picks up the combined effect of many quanta. A green-light photon carries more than five billion times as much energy. The difference helps explain why a radio signal can induce a current in an antenna while visible light can set off chemical changes in the eye.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Photon (Radio)
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: E = h × 100,000 Hz.
+      method: derived
+      original_value_text: '6.62607015e-29'
+      source_locator: SI defining constants, Planck constant
+      source_url: https://www.bipm.org/en/measurement-units/si-defining-constants
+      source_value_text: h = 6.62607015e−34 J s. Chosen frequency 100 kHz.
+  source: https://www.bipm.org/en/measurement-units/si-defining-constants
+  source_count: 2
+  sources:
+  - id: src:https-www-bipm-org-en-measurement-units-si-defining-constants
+    url: https://www.bipm.org/en/measurement-units/si-defining-constants
+    title: si-defining-constants
+    publisher: www.bipm.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Energy of one 100 kHz radio photon.
+    supporting_sources: '{''photon_energy'': ''https://science.nasa.gov/ems/01_intro/''}'
+- id: obs:energy:scenario-energy-atp-hydrolysis
+  name: ATP Hydrolysis
+  value: 7.5e-20
+  description: When ATP reacts with water to form ADP and phosphate, the drop in [Gibbs energy](https://goldbook.iupac.org/terms/view/G02629) can drive chemical reactions or mechanical work. The energy per molecule depends on how much ATP and how much of its products are around. Cells keep making ATP to sustain that difference, which powers tasks from moving ions across a membrane to contracting a muscle.
+  description_format: markdown
+  summary_short: Free energy available per ATP hydrolyzed to ADP and phosphate at a millimolar biochemical reference state.
+  description_medium: When ATP reacts with water to form ADP and phosphate, the drop in [Gibbs energy](https://goldbook.iupac.org/terms/view/G02629) can drive chemical reactions or mechanical work. The energy per molecule depends on how much ATP and how much of its products are around. Cells keep making ATP to sustain that difference, which powers tasks from moving ions across a membrane to contracting a muscle.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: ATP Hydrolysis
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: Take the magnitude and divide by the Avogadro constant, to two significant figures.
+      method: derived
+      original_value_text: '7.5e-20'
+      source_locator: eQuilibrator, Energy Currency and ATP Hydrolysis, millimolar reference state
+      source_url: https://equilibrator.weizmann.ac.il/static/classic_rxns/classic_reactions/atp.html
+      source_value_text: Approximate transformed reaction Gibbs energy −45 kJ/mol at millimolar reference concentrations.
+  source: https://equilibrator.weizmann.ac.il/static/classic_rxns/classic_reactions/atp.html
+  source_count: 2
+  sources:
+  - id: src:https-equilibrator-weizmann-ac-il-static-classic-rxns-classic-reactions-atp-html
+    url: https://equilibrator.weizmann.ac.il/static/classic_rxns/classic_reactions/atp.html
+    title: atp.html
+    publisher: equilibrator.weizmann.ac.il
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Free energy available per ATP hydrolyzed to ADP and phosphate at a millimolar biochemical reference state.
+    supporting_sources: '{''method_paper'': ''https://pmc.ncbi.nlm.nih.gov/articles/PMC3245061/'', ''avogadro_constant'': ''https://www.bipm.org/en/measurement-units/si-defining-constants''}'
+- id: obs:energy:scenario-energy-photon-visible
+  name: Photon (Visible)
+  value: 3.61e-19
+  description: A single photon of green light at 550 nanometers carries a few electronvolts of energy. A [photon](https://science.nasa.gov/ems/01_intro/) at the red end of the visible spectrum carries less because its wavelength is longer. That difference is small in joules, but on the scale of atoms it can determine whether a material absorbs or transmits a particular color.
+  description_format: markdown
+  summary_short: Energy of one 550 nm photon in vacuum.
+  description_medium: A single photon of green light at 550 nanometers carries a few electronvolts of energy. A [photon](https://science.nasa.gov/ems/01_intro/) at the red end of the visible spectrum carries less because its wavelength is longer. That difference is small in joules, but on the scale of atoms it can determine whether a material absorbs or transmits a particular color.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Photon (Visible)
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: E = hc / 550 nm, to three significant figures.
+      method: derived
+      original_value_text: '3.61e-19'
+      source_locator: SI defining constants, Planck constant and speed of light
+      source_url: https://www.bipm.org/en/measurement-units/si-defining-constants
+      source_value_text: h = 6.62607015e−34 J s. c = 299,792,458 m/s. Chosen vacuum wavelength 550 nm.
+  source: https://www.bipm.org/en/measurement-units/si-defining-constants
+  source_count: 2
+  sources:
+  - id: src:https-www-bipm-org-en-measurement-units-si-defining-constants
+    url: https://www.bipm.org/en/measurement-units/si-defining-constants
+    title: si-defining-constants
+    publisher: www.bipm.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Energy of one 550 nm photon in vacuum.
+    supporting_sources: '{''photon_energy'': ''https://science.nasa.gov/ems/01_intro/''}'
+- id: obs:energy:scenario-energy-chemical-bond
+  name: Chemical Bond
+  value: 7.294e-19
+  description: Separating a hydrogen atom from a methane molecule takes about 4.6 electronvolts. This [bond dissociation](https://goldbook.iupac.org/terms/view/B00699) leaves one electron with each fragment. Methane combustion still releases energy overall because forming the bonds in carbon dioxide and water returns more energy than it took to break the original bonds.
+  description_format: markdown
+  summary_short: Standard gas-phase enthalpy needed to split one C–H bond in methane.
+  description_medium: Separating a hydrogen atom from a methane molecule takes about 4.6 electronvolts. This [bond dissociation](https://goldbook.iupac.org/terms/view/B00699) leaves one electron with each fragment. Methane combustion still releases energy overall because forming the bonds in carbon dioxide and water returns more energy than it took to break the original bonds.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Chemical Bond
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: Divide the molar enthalpy by the Avogadro constant and round to four significant figures.
+      method: derived
+      original_value_text: '7.294e-19'
+      source_locator: Ruscic et al. (2005), p. 608, methane C–H bond dissociation at 298.15 K
+      source_url: https://atct.anl.gov/~ruscic/reprints/Ruscic%202005.pdf
+      source_value_text: 439.27 ± 0.14 kJ/mol.
+  source: https://atct.anl.gov/~ruscic/reprints/Ruscic%202005.pdf
+  source_count: 2
+  sources:
+  - id: src:https-atct-anl-gov-ruscic-reprints-ruscic-202005-pdf
+    url: https://atct.anl.gov/~ruscic/reprints/Ruscic%202005.pdf
+    title: Ruscic 2005.pdf
+    publisher: atct.anl.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Standard gas-phase enthalpy needed to split one C–H bond in methane.
+    supporting_sources: '{''avogadro_constant'': ''https://www.bipm.org/en/measurement-units/si-defining-constants''}'
+- id: obs:energy:scenario-energy-hydrogen-ionization
+  name: Hydrogen Ionization
+  value: 2.18e-18
+  description: It takes 13.6 electronvolts to free the electron from an isolated hydrogen atom in its lowest energy state. A single [ultraviolet photon](https://science.nasa.gov/ems/01_intro/) can do this if it carries at least that much energy, at wavelengths of about 91 nanometers or shorter. The threshold explains why clouds of neutral hydrogen can absorb the most energetic ultraviolet light from nearby stars.
+  description_format: markdown
+  summary_short: Minimum energy to remove the electron from isolated ground-state hydrogen.
+  description_medium: It takes 13.6 electronvolts to free the electron from an isolated hydrogen atom in its lowest energy state. A single [ultraviolet photon](https://science.nasa.gov/ems/01_intro/) can do this if it carries at least that much energy, at wavelengths of about 91 nanometers or shorter. The threshold explains why clouds of neutral hydrogen can absorb the most energetic ultraviolet light from nearby stars.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Hydrogen Ionization
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: Multiply by 1.602176634e−19 J/eV, rounded to three significant figures.
+      method: derived
+      original_value_text: '2.18e-18'
+      source_locator: NIST Elemental Data Index, hydrogen ionization energy
+      source_url: https://physics.nist.gov/cgi-bin/Elements/elInfo.pl?context=noframes&element=1
+      source_value_text: 13.598434599702 eV (ground state).
+  source: https://physics.nist.gov/cgi-bin/Elements/elInfo.pl?context=noframes&element=1
+  source_count: 2
+  sources:
+  - id: src:https-physics-nist-gov-cgi-bin-elements-elinfo-pl-context-noframes-element-1
+    url: https://physics.nist.gov/cgi-bin/Elements/elInfo.pl?context=noframes&element=1
+    title: elInfo.pl
+    publisher: physics.nist.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Minimum energy to remove the electron from isolated ground-state hydrogen.
+    supporting_sources: '{''electronvolt'': ''https://www.bipm.org/en/measurement-units/si-defining-constants''}'
+- id: obs:energy:scenario-energy-glucose-oxidation
+  name: Glucose Oxidation
+  value: 4.658e-18
+  description: Fully oxidizing a molecule of glucose releases energy on the scale of a few dozen electronvolts. Burning glucose in a calorimeter converts its chemical energy to heat as it forms carbon dioxide and water. Our cells reach the same products through a series of controlled reactions, capturing some of the energy in ATP before the rest is dispersed as heat.
+  description_format: markdown
+  summary_short: Heat released per molecule by complete standard combustion of crystalline alpha-D-glucose.
+  description_medium: Fully oxidizing a molecule of glucose releases energy on the scale of a few dozen electronvolts. Burning glucose in a calorimeter converts its chemical energy to heat as it forms carbon dioxide and water. Our cells reach the same products through a series of controlled reactions, capturing some of the energy in ATP before the rest is dispersed as heat.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Glucose Oxidation
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: Take the magnitude, multiply by 4184 J/kcal, then divide by the Avogadro constant and round to four significant figures.
+      method: derived
+      original_value_text: '4.658e-18'
+      source_locator: NIST Chemistry WebBook, alpha-D-glucose, condensed-phase thermochemistry
+      source_url: https://webbook.nist.gov/cgi/cbook.cgi?Mask=20EF&Source=1951DOU%2FBAL1360-1361&Units=CAL
+      source_value_text: 'Ponomarev and Migarskaya row, reanalyzed by Cox and Pilcher: −670.40 ± 0.31 kcal/mol.'
+  source: https://webbook.nist.gov/cgi/cbook.cgi?Mask=20EF&Source=1951DOU%2FBAL1360-1361&Units=CAL
+  source_count: 2
+  sources:
+  - id: src:https-webbook-nist-gov-cgi-cbook-cgi-mask-20ef-source-1951dou-2fbal1360-1361-units-cal
+    url: https://webbook.nist.gov/cgi/cbook.cgi?Mask=20EF&Source=1951DOU%2FBAL1360-1361&Units=CAL
+    title: cbook.cgi
+    publisher: webbook.nist.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Heat released per molecule by complete standard combustion of crystalline alpha-D-glucose.
+    supporting_sources: '{''avogadro_constant'': ''https://www.bipm.org/en/measurement-units/si-defining-constants'', ''calorie'': ''https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8''}'
+- id: obs:energy:scenario-energy-x-ray-photon
+  name: X-ray Photon
+  value: 1.602176634e-15
+  description: A 10 kiloelectronvolt X-ray photon carries thousands of times the energy of a green-light photon. Its short wavelength is on the scale of distances between atoms in solids, which makes X-rays useful for studying crystal structure. The same energy falls inside the band of NASA’s [NuSTAR telescope](https://science.nasa.gov/resource/nustar-nuclear-spectroscopic-telescope-array/), which observes high-energy radiation from objects such as black holes.
+  description_format: markdown
+  summary_short: Energy of one 10 keV X-ray photon.
+  description_medium: A 10 kiloelectronvolt X-ray photon carries thousands of times the energy of a green-light photon. Its short wavelength is on the scale of distances between atoms in solids, which makes X-rays useful for studying crystal structure. The same energy falls inside the band of NASA’s [NuSTAR telescope](https://science.nasa.gov/resource/nustar-nuclear-spectroscopic-telescope-array/), which observes high-energy radiation from objects such as black holes.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: X-ray Photon
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: 10,000 eV × the joules per electronvolt.
+      method: derived
+      original_value_text: '1.602176634e-15'
+      source_locator: SI defining constants, elementary charge
+      source_url: https://www.bipm.org/en/measurement-units/si-defining-constants
+      source_value_text: 1 eV = 1.602176634e−19 J. Chosen photon energy 10 keV.
+  source: https://www.bipm.org/en/measurement-units/si-defining-constants
+  source_count: 2
+  sources:
+  - id: src:https-www-bipm-org-en-measurement-units-si-defining-constants
+    url: https://www.bipm.org/en/measurement-units/si-defining-constants
+    title: si-defining-constants
+    publisher: www.bipm.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Energy of one 10 keV X-ray photon.
+    supporting_sources: '{''xray_band'': ''https://science.nasa.gov/ems/01_intro/''}'
+- id: obs:energy:scenario-energy-apple-drop
+  name: Apple Drop
+  value: 1.0
+  description: A small apple dropped from a meter up carries about a joule just before it hits the floor. As it falls, [gravitational potential energy](https://openstax.org/books/college-physics/pages/7-3-gravitational-potential-energy) becomes motion. Doubling the drop height doubles the energy available to bruise the apple or make a thud. That one joule is also roughly the mechanical work of a resting heartbeat.
+  description_format: markdown
+  summary_short: Kinetic energy of a 100 g apple falling one meter from rest, neglecting drag.
+  description_medium: A small apple dropped from a meter up carries about a joule just before it hits the floor. As it falls, [gravitational potential energy](https://openstax.org/books/college-physics/pages/7-3-gravitational-potential-energy) becomes motion. Doubling the drop height doubles the energy available to bruise the apple or make a thud. That one joule is also roughly the mechanical work of a resting heartbeat.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Apple Drop
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: E = mgh, about 0.98 J, rounded to 1 J.
+      method: derived
+      original_value_text: '1'
+      source_locator: 3rd CGPM, Resolution 2, standard acceleration of gravity
+      source_url: https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2
+      source_value_text: g = 9.80665 m/s². Chosen apple mass 0.10 kg and vertical drop 1.0 m.
+  source: https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2
+  source_count: 2
+  sources:
+  - id: src:https-www-bipm-org-en-committees-cg-cgpm-3-1901-resolution-2
+    url: https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2
+    title: resolution-2
+    publisher: www.bipm.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Kinetic energy of a 100 g apple falling one meter from rest, neglecting drag.
+    supporting_sources: '{''work_energy'': ''https://openstax.org/books/physics/pages/9-1-work-power-and-the-work-energy-theorem''}'
+- id: obs:energy:scenario-energy-heartbeat
+  name: Heartbeat
+  value: 1.3
+  description: With each beat at rest, the heart’s left ventricle does about a joule of mechanical work pushing blood into the aorta. Researchers estimate that work from a [pressure–volume loop](https://pmc.ncbi.nlm.nih.gov/articles/PMC8285573/), which traces pressure as the chamber fills and empties. The value rises when the heart pumps more blood per beat or has to pump against a greater pressure.
+  description_format: markdown
+  summary_short: Approximate mechanical work of the left ventricle in one resting heartbeat.
+  description_medium: With each beat at rest, the heart’s left ventricle does about a joule of mechanical work pushing blood into the aorta. Researchers estimate that work from a [pressure–volume loop](https://pmc.ncbi.nlm.nih.gov/articles/PMC8285573/), which traces pressure as the chamber fills and empties. The value rises when the heart pumps more blood per beat or has to pump against a greater pressure.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Heartbeat
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      method: direct
+      original_value_text: '1.3'
+      source_locator: Non-invasive quantification of pressure-volume loops, healthy participants at rest
+      source_url: https://doi.org/10.1111/cpf.12718
+      source_value_text: 1.3 ± 0.3 J mean resting left-ventricular stroke work in 16 healthy participants.
+  source: https://doi.org/10.1111/cpf.12718
+  source_count: 2
+  sources:
+  - id: src:https-doi-org-10-1111-cpf-12718
+    url: https://doi.org/10.1111/cpf.12718
+    title: cpf.12718
+    publisher: doi.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: estimated
+  qualifiers:
+    measurement: Approximate mechanical work of the left ventricle in one resting heartbeat.
+- id: obs:energy:scenario-energy-one-kilogram-lifted-one-meter
+  name: One Kilogram Lifted One Meter
+  value: 9.8
+  description: Lifting a kilogram one meter against Earth’s gravity takes just under ten joules. The energy is stored as [gravitational potential energy](https://openstax.org/books/college-physics/pages/7-3-gravitational-potential-energy) and can return as motion if the object falls. A carefully lowered object can give the energy back to a generator or a counterweight. The same lift on the Moon would take less work.
+  description_format: markdown
+  summary_short: Gravitational work to lift one kilogram one meter.
+  description_medium: Lifting a kilogram one meter against Earth’s gravity takes just under ten joules. The energy is stored as [gravitational potential energy](https://openstax.org/books/college-physics/pages/7-3-gravitational-potential-energy) and can return as motion if the object falls. A carefully lowered object can give the energy back to a generator or a counterweight. The same lift on the Moon would take less work.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: One Kilogram Lifted One Meter
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: E = mgh, rounded to 9.8 J.
+      method: derived
+      original_value_text: '9.8'
+      source_locator: 3rd CGPM, Resolution 2, standard acceleration of gravity
+      source_url: https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2
+      source_value_text: g = 9.80665 m/s². Chosen mass 1 kg, rise 1 m.
+  source: https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2
+  source_count: 2
+  sources:
+  - id: src:https-www-bipm-org-en-committees-cg-cgpm-3-1901-resolution-2
+    url: https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2
+    title: resolution-2
+    publisher: www.bipm.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Gravitational work to lift one kilogram one meter.
+    supporting_sources: '{''gravitational_potential_energy'': ''https://openstax.org/books/college-physics/pages/7-3-gravitational-potential-energy''}'
+- id: obs:energy:scenario-energy-lift-bag-of-rice
+  name: Lift Bag of Rice
+  value: 100.0
+  description: Lifting a ten-kilogram bag of rice from the floor to a one-meter counter adds about 100 joules of [gravitational potential energy](https://openstax.org/books/college-physics/pages/7-3-gravitational-potential-energy). Raising two identical bags one after the other takes twice the mechanical work. Your body spends more energy than the bags gain because muscles also produce heat and have to move and support the rest of your body.
+  description_format: markdown
+  summary_short: Gravitational work to raise a 10 kg rice bag by one meter.
+  description_medium: Lifting a ten-kilogram bag of rice from the floor to a one-meter counter adds about 100 joules of [gravitational potential energy](https://openstax.org/books/college-physics/pages/7-3-gravitational-potential-energy). Raising two identical bags one after the other takes twice the mechanical work. Your body spends more energy than the bags gain because muscles also produce heat and have to move and support the rest of your body.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Lift Bag of Rice
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: E = mgh ≈ 98 J, rounded to 100 J.
+      method: derived
+      original_value_text: '100'
+      source_locator: 3rd CGPM, Resolution 2, standard acceleration of gravity
+      source_url: https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2
+      source_value_text: g = 9.80665 m/s². Chosen mass 10 kg, rise 1.0 m.
+  source: https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2
+  source_count: 2
+  sources:
+  - id: src:https-www-bipm-org-en-committees-cg-cgpm-3-1901-resolution-2
+    url: https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2
+    title: resolution-2
+    publisher: www.bipm.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Gravitational work to raise a 10 kg rice bag by one meter.
+    supporting_sources: '{''gravitational_potential_energy'': ''https://openstax.org/books/college-physics/pages/7-3-gravitational-potential-energy''}'
+- id: obs:energy:scenario-energy-one-step-up-a-stair
+  name: One Step Up a Stair
+  value: 124.0
+  description: Stepping up an 18-centimeter stair raises a 70-kilogram person’s center of mass enough to add about 120 joules of [gravitational potential energy](https://openstax.org/books/college-physics/pages/7-3-gravitational-potential-energy). Each equal step adds the same amount if the person starts and ends in the same posture. The body uses additional chemical energy because muscles also give off heat.
+  description_format: markdown
+  summary_short: Gravitational work gained by a 70 kg person stepping up an 18 cm stair.
+  description_medium: Stepping up an 18-centimeter stair raises a 70-kilogram person’s center of mass enough to add about 120 joules of [gravitational potential energy](https://openstax.org/books/college-physics/pages/7-3-gravitational-potential-energy). Each equal step adds the same amount if the person starts and ends in the same posture. The body uses additional chemical energy because muscles also give off heat.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: One Step Up a Stair
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: E = mgh, rounded to the nearest joule.
+      method: derived
+      original_value_text: '124'
+      source_locator: 3rd CGPM, Resolution 2, standard acceleration of gravity
+      source_url: https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2
+      source_value_text: g = 9.80665 m/s². Chosen mass 70 kg and stair rise 18 cm.
+  source: https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2
+  source_count: 2
+  sources:
+  - id: src:https-www-bipm-org-en-committees-cg-cgpm-3-1901-resolution-2
+    url: https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2
+    title: resolution-2
+    publisher: www.bipm.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Gravitational work gained by a 70 kg person stepping up an 18 cm stair.
+    supporting_sources: '{''gravitational_potential_energy'': ''https://openstax.org/books/college-physics/pages/7-3-gravitational-potential-energy''}'
+- id: obs:energy:scenario-energy-fastball-pitch
+  name: Fastball Pitch
+  value: 131.0
+  description: A 95-mile-per-hour fastball carries about 130 joules as it leaves the pitcher’s hand. Even a small rise in speed produces a larger proportional rise in the ball’s energy. Air drag slows the ball over the roughly 60 feet between the mound and home plate. A catcher’s glove and arm absorb much of the energy that remains.
+  description_format: markdown
+  summary_short: Translational kinetic energy of a regulation baseball released at 95 mph.
+  description_medium: A 95-mile-per-hour fastball carries about 130 joules as it leaves the pitcher’s hand. Even a small rise in speed produces a larger proportional rise in the ball’s energy. Air drag slows the ball over the roughly 60 feet between the mound and home plate. A catcher’s glove and arm absorb much of the energy that remains.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Fastball Pitch
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: ½ × ball mass in kg × release speed in m/s squared, rounded to the nearest joule.
+      method: derived
+      original_value_text: '131'
+      source_locator: MLB Official Baseball Rules, Rule 3.01, baseball mass
+      source_url: https://content.mlb.com/documents/2/2/4/305750224/2019_Official_Baseball_Rules_FINAL_.pdf
+      source_value_text: 5 to 5.25 oz. Use the midpoint 5.125 oz. Chosen release speed 95 mph.
+  source: https://content.mlb.com/documents/2/2/4/305750224/2019_Official_Baseball_Rules_FINAL_.pdf
+  source_count: 2
+  sources:
+  - id: src:https-content-mlb-com-documents-2-2-4-305750224-2019-official-baseball-rules-final-pdf
+    url: https://content.mlb.com/documents/2/2/4/305750224/2019_Official_Baseball_Rules_FINAL_.pdf
+    title: 2019 Official Baseball Rules FINAL .pdf
+    publisher: content.mlb.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Translational kinetic energy of a regulation baseball released at 95 mph.
+    supporting_sources: '{''unit_conversions'': ''https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8''}'
+- id: obs:energy:scenario-energy-football-kick
+  name: Football Kick
+  value: 222.0
+  description: In a study of skilled soccer players, a strong instep kick with the preferred foot sent the ball off at about 32 meters per second. A regulation ball at that speed carries a little over 200 joules of motion. It is much slower than a fastball, but weighs about three times as much, so it carries more energy.
+  description_format: markdown
+  summary_short: Translational energy of a regulation soccer ball at the mean launch speed in a small instep-kick study.
+  description_medium: In a study of skilled soccer players, a strong instep kick with the preferred foot sent the ball off at about 32 meters per second. A regulation ball at that speed carries a little over 200 joules of motion. It is much slower than a fastball, but weighs about three times as much, so it carries more energy.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Football Kick
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: Translational kinetic energy = ½ × 0.430 kg × (32.1 m/s)², rounded to the nearest joule.
+      method: derived
+      original_value_text: '222'
+      source_locator: Nunome et al. (2006), mean preferred-leg ball velocity
+      source_url: https://pubmed.ncbi.nlm.nih.gov/16608767/
+      source_value_text: 32.1 m/s. Representative 0.430 kg soccer ball, center of the IFAB legal mass range.
+  source: https://pubmed.ncbi.nlm.nih.gov/16608767/
+  source_count: 2
+  sources:
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-16608767
+    url: https://pubmed.ncbi.nlm.nih.gov/16608767/
+    title: '16608767'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Translational energy of a regulation soccer ball at the mean launch speed in a small instep-kick study.
+    supporting_sources: '{''ball_mass'': ''https://www.theifab.com/laws/2025-26/the-ball/''}'
+- id: obs:energy:scenario-energy-one-chatgpt-style-response
+  name: One ChatGPT-Style Response
+  value: 864.0
+  description: Google measured a median of 0.24 watt-hours to serve a Gemini Apps text prompt in a May 2025 study. The total includes the chips that generate the reply plus host computers, idle equipment, and data-center overhead. Short and long replies can have very different energy costs, and other services use different hardware and models.
+  description_format: markdown
+  summary_short: Median serving energy for a Gemini Apps text prompt and response in Google’s May 2025 study.
+  description_medium: Google measured a median of 0.24 watt-hours to serve a Gemini Apps text prompt in a May 2025 study. The total includes the chips that generate the reply plus host computers, idle equipment, and data-center overhead. Short and long replies can have very different energy costs, and other services use different hardware and models.
+  description_long: null
+  hook: null
+  caveats: The title describes the kind of interaction. The underlying measurement is for Gemini Apps.
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: One ChatGPT-Style Response
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: 0.24 Wh × 3600 J/Wh.
+      method: derived
+      original_value_text: '864'
+      source_locator: Google, Measuring the environmental impact of delivering AI at Google Scale, median Gemini Apps text prompt
+      source_url: https://arxiv.org/abs/2508.15734
+      source_value_text: 0.24 Wh in the study’s May 2025 sample.
+  source: https://arxiv.org/abs/2508.15734
+  source_count: 2
+  sources:
+  - id: src:https-arxiv-org-abs-2508-15734
+    url: https://arxiv.org/abs/2508.15734
+    title: '2508.15734'
+    publisher: arxiv.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Median serving energy for a Gemini Apps text prompt and response in Google’s May 2025 study.
+- id: obs:energy:scenario-energy-rifle-cartridge
+  name: Rifle Cartridge
+  value: 3000.0
+  description: A rifle projectile can leave the barrel carrying a few kilojoules of motion. Even a small projectile can carry much more energy than a baseball because kinetic energy grows with the square of speed. The value here is for one published example at the moment it leaves the barrel. As the projectile travels through air, drag transfers some of its energy to the surroundings.
+  description_format: markdown
+  summary_short: Approximate published projectile kinetic energy at the muzzle for one .308 Winchester example.
+  description_medium: A rifle projectile can leave the barrel carrying a few kilojoules of motion. Even a small projectile can carry much more energy than a baseball because kinetic energy grows with the square of speed. The value here is for one published example at the moment it leaves the barrel. As the projectile travels through air, drag transfers some of its energy to the surroundings.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Rifle Cartridge
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: Multiply by 1.355817948 J per ft lbf and round to one significant figure.
+      method: derived
+      original_value_text: '3000'
+      source_locator: Winchester 2021 specifications, W308ST energy column
+      source_url: https://primedfor22.winchester.com/wp-content/uploads/2021/01/Winchester_2021_New-Products.pdf.pdf
+      source_value_text: 2,286 foot-pounds of energy.
+  source: https://primedfor22.winchester.com/wp-content/uploads/2021/01/Winchester_2021_New-Products.pdf.pdf
+  source_count: 2
+  sources:
+  - id: src:https-primedfor22-winchester-com-wp-content-uploads-2021-01-winchester-2021-new-products-pdf-pdf
+    url: https://primedfor22.winchester.com/wp-content/uploads/2021/01/Winchester_2021_New-Products.pdf.pdf
+    title: Winchester 2021 New-Products.pdf.pdf
+    publisher: primedfor22.winchester.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Approximate published projectile kinetic energy at the muzzle for one .308 Winchester example.
+    supporting_sources: '{''unit_conversion'': ''https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8''}'
+- id: obs:energy:scenario-energy-warm-room-air-1-m3-plus-10-c
+  name: Warm Room Air (1 m3, plus 10 C)
+  value: 12100.0
+  description: Warming a cubic meter of room air by ten degrees takes only about 12 kilojoules if the air is free to expand at the same pressure. Air is light, so this is far less than it takes to warm even a mug of water. Heating a real room also warms its surfaces and replaces heat that escapes through walls and ventilation.
+  description_format: markdown
+  summary_short: Heat absorbed by an initially one-cubic-meter parcel of dry air warmed from 20 to 30 °C at constant pressure.
+  description_medium: Warming a cubic meter of room air by ten degrees takes only about 12 kilojoules if the air is free to expand at the same pressure. Air is light, so this is far less than it takes to warm even a mug of water. Heating a real room also warms its surfaces and replaces heat that escapes through walls and ventilation.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Warm Room Air (1 m3, plus 10 C)
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: Ideal-gas density p/(R_air T), then heat Q = m cp ΔT for a freely expanding parcel at constant pressure.
+      method: derived
+      original_value_text: '12100.0'
+      source_locator: NIST study of dry-air heat capacity, WMO reference cp
+      source_url: https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=929976
+      source_value_text: cp ≈ 1005 J/(kg K). 1 m³ dry air initially at 20 °C and 101.325 kPa has mass ≈ 1.204 kg.
+  source: https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=929976
+  source_count: 2
+  sources:
+  - id: src:https-tsapps-nist-gov-publication-get-pdf-cfm-pub-id-929976
+    url: https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=929976
+    title: get pdf.cfm
+    publisher: tsapps.nist.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Heat absorbed by an initially one-cubic-meter parcel of dry air warmed from 20 to 30 °C at constant pressure.
+    supporting_sources: '{''air_properties'': ''https://handbook.ashrae.org/Handbooks/F25/SI/F25_Ch01/F25_Ch01_si.aspx''}'
+- id: obs:energy:scenario-energy-aa-battery
+  name: AA Battery
+  value: 18000.0
+  description: A lithium AA cell can deliver about five watt-hours in a quarter-watt test. A remote control needs brief bursts of power, so a cell with such a small energy budget can last a long time in it. The energy you get out of a battery varies with the current and the lowest voltage at which the device still works.
+  description_format: markdown
+  summary_short: Approximate electrical energy delivered by a lithium iron disulfide AA at a continuous 250 mW load.
+  description_medium: A lithium AA cell can deliver about five watt-hours in a quarter-watt test. A remote control needs brief bursts of power, so a cell with such a small energy budget can last a long time in it. The energy you get out of a battery varies with the current and the lowest voltage at which the device still works.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: AA Battery
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: 0.250 W × 20 h × 3600 s/h ≈ 18 kJ.
+      method: derived
+      original_value_text: '18000'
+      source_locator: Energizer Cylindrical Primary Lithium Handbook, p. 8, Fig. 6 (lithium trace)
+      source_url: https://energizer.com/apac/phillippines/wp-content/uploads/sites/11/2024/09/lithiuml91l92_appman.pdf
+      source_value_text: About 20 hours at 250 mW to a 1.0 V cutoff at 21 °C, read from the lithium trace.
+  source: https://energizer.com/apac/phillippines/wp-content/uploads/sites/11/2024/09/lithiuml91l92_appman.pdf
+  source_count: 2
+  sources:
+  - id: src:https-energizer-com-apac-phillippines-wp-content-uploads-sites-11-2024-09-lithiuml91l92-appman-pdf
+    url: https://energizer.com/apac/phillippines/wp-content/uploads/sites/11/2024/09/lithiuml91l92_appman.pdf
+    title: lithiuml91l92 appman.pdf
+    publisher: energizer.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Approximate electrical energy delivered by a lithium iron disulfide AA at a continuous 250 mW load.
+- id: obs:energy:scenario-energy-elevator-ride-10-floors
+  name: Elevator Ride (10 floors)
+  value: 21000.0
+  description: A 70-kilogram passenger gains about 21 kilojoules of [gravitational potential energy](https://openstax.org/books/college-physics/pages/7-3-gravitational-potential-energy) riding up ten floors, assuming a total rise of 30 meters. A passenger who climbs the stairs gains the same amount. The elevator’s own electricity use depends on the moving cab, the counterweight, and how efficiently the drive moves them.
+  description_format: markdown
+  summary_short: Gain in gravitational potential energy of a 70 kg passenger raised 30 m.
+  description_medium: A 70-kilogram passenger gains about 21 kilojoules of [gravitational potential energy](https://openstax.org/books/college-physics/pages/7-3-gravitational-potential-energy) riding up ten floors, assuming a total rise of 30 meters. A passenger who climbs the stairs gains the same amount. The elevator’s own electricity use depends on the moving cab, the counterweight, and how efficiently the drive moves them.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Elevator Ride (10 floors)
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: E = mgh = 20,594 J, rounded to 21 kJ.
+      method: derived
+      original_value_text: '21000.0'
+      source_locator: 3rd CGPM, Resolution 2, standard acceleration of gravity
+      source_url: https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2
+      source_value_text: g = 9.80665 m/s². Chosen passenger 70 kg and rise 30 m.
+  source: https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2
+  source_count: 2
+  sources:
+  - id: src:https-www-bipm-org-en-committees-cg-cgpm-3-1901-resolution-2
+    url: https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2
+    title: resolution-2
+    publisher: www.bipm.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Gain in gravitational potential energy of a 70 kg passenger raised 30 m.
+    supporting_sources: '{''gravitational_potential_energy'': ''https://openstax.org/books/college-physics/pages/7-3-gravitational-potential-energy''}'
+- id: obs:energy:scenario-energy-smartphone-battery
+  name: Smartphone Battery
+  value: 58500.0
+  description: This Fairphone 5 battery stores about 16 watt-hours when new. A screen left lit can drain the battery far faster than a phone asleep in a pocket, even though the two modes use the same battery. Capacity measures the whole energy budget. Run time depends on how quickly the screen, radios, and processor spend it.
+  description_format: markdown
+  summary_short: Nominal electrical capacity of the Fairphone 5 F5AC1 smartphone battery.
+  description_medium: This Fairphone 5 battery stores about 16 watt-hours when new. A screen left lit can drain the battery far faster than a phone asleep in a pocket, even though the two modes use the same battery. Capacity measures the whole energy budget. Run time depends on how quickly the screen, radios, and processor spend it.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Smartphone Battery
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: Multiply by nominal voltage and 3600 J/Wh, to three significant figures.
+      method: derived
+      original_value_text: '58500.0'
+      source_locator: Fairphone 5 repair and recycling information, section 6, battery F5AC1
+      source_url: https://www.fairphone.com/resources/pdf/Fairphone-5_-Information-on-how-to-repair-and-recycle.pdf
+      source_value_text: 4.2 Ah nominal capacity at 3.87 V nominal.
+  source: https://www.fairphone.com/resources/pdf/Fairphone-5_-Information-on-how-to-repair-and-recycle.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-fairphone-com-resources-pdf-fairphone-5-information-on-how-to-repair-and-recycle-pdf
+    url: https://www.fairphone.com/resources/pdf/Fairphone-5_-Information-on-how-to-repair-and-recycle.pdf
+    title: Fairphone-5 -Information-on-how-to-repair-and-recycle.pdf
+    publisher: www.fairphone.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Nominal electrical capacity of the Fairphone 5 F5AC1 smartphone battery.
+- id: obs:energy:scenario-energy-boil-a-mug-of-water
+  name: Boil a Mug of Water
+  value: 80000.0
+  description: A mug of water absorbs about 80 kilojoules as it warms from room temperature to its boiling point. That is a quarter of the energy needed for a full liter over the same temperature range. The container and heating element warm too, so the electricity used by a kettle is higher than the amount absorbed by the water.
+  description_format: markdown
+  summary_short: Heat absorbed by 250 mL of water from 20 °C to the onset of boiling near sea level.
+  description_medium: A mug of water absorbs about 80 kilojoules as it warms from room temperature to its boiling point. That is a quarter of the energy needed for a full liter over the same temperature range. The container and heating element warm too, so the electricity used by a kettle is higher than the amount absorbed by the water.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Boil a Mug of Water
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: Multiply by approximately 0.250 kg, yielding 84 kJ, rounded to 80 kJ.
+      method: derived
+      original_value_text: '80000.0'
+      source_locator: NISTIR 5078, ordinary water, near atmospheric pressure
+      source_url: https://www.nist.gov/srd/nistir-5078
+      source_value_text: Liquid enthalpy rise about 335 kJ/kg from 20 to 100 °C. Chosen initial water volume 250 mL.
+  source: https://www.nist.gov/srd/nistir-5078
+  source_count: 2
+  sources:
+  - id: src:https-www-nist-gov-srd-nistir-5078
+    url: https://www.nist.gov/srd/nistir-5078
+    title: nistir-5078
+    publisher: www.nist.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Heat absorbed by 250 mL of water from 20 °C to the onset of boiling near sea level.
+- id: obs:energy:scenario-energy-laptop-charge
+  name: Laptop Charge
+  value: 205200.0
+  description: An empty-to-full charge of a 57-watt-hour ThinkPad battery puts about 0.2 megajoules of energy into the pack at its rated capacity. The wall outlet has to supply more because the charger and charging circuit give off some heat. The battery stores several times as much as the Fairphone battery on this scale.
+  description_format: markdown
+  summary_short: Rated energy capacity of the Lenovo ThinkPad Battery 70+.
+  description_medium: An empty-to-full charge of a 57-watt-hour ThinkPad battery puts about 0.2 megajoules of energy into the pack at its rated capacity. The wall outlet has to supply more because the charger and charging circuit give off some heat. The battery stores several times as much as the Fairphone battery on this scale.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Laptop Charge
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: 57 Wh × 3600 J/Wh.
+      method: derived
+      original_value_text: '205200'
+      source_locator: Lenovo ThinkPad Battery 70+ specification
+      source_url: https://support.lenovo.com/au/en/solutions/pd024285-thinkpad-battery-70-6-cell-and-thinkpad-battery-70-9-cell-overview
+      source_value_text: 57 Wh.
+  source: https://support.lenovo.com/au/en/solutions/pd024285-thinkpad-battery-70-6-cell-and-thinkpad-battery-70-9-cell-overview
+  source_count: 2
+  sources:
+  - id: src:https-support-lenovo-com-au-en-solutions-pd024285-thinkpad-battery-70-6-cell-and-thinkpad-battery-70-9-cell-overview
+    url: https://support.lenovo.com/au/en/solutions/pd024285-thinkpad-battery-70-6-cell-and-thinkpad-battery-70-9-cell-overview
+    title: pd024285-thinkpad-battery-70-6-cell-and-thinkpad-battery-70-9-cell-overview
+    publisher: support.lenovo.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Rated energy capacity of the Lenovo ThinkPad Battery 70+.
+- id: obs:energy:scenario-energy-boiling-kettle-1-liter
+  name: Boiling Kettle (1 liter)
+  value: 334000.0
+  description: A liter of room-temperature water absorbs roughly a third of a megajoule by the time it reaches a boil. A plug-in kettle supplies a little more energy because its walls and the surrounding air warm too. Once the water is boiling, further heat mainly turns liquid into vapor. That takes a separate energy input even though the liquid temperature holds steady.
+  description_format: markdown
+  summary_short: Heat absorbed by one liter of water from 20 °C to the onset of boiling near sea level.
+  description_medium: A liter of room-temperature water absorbs roughly a third of a megajoule by the time it reaches a boil. A plug-in kettle supplies a little more energy because its walls and the surrounding air warm too. Once the water is boiling, further heat mainly turns liquid into vapor. That takes a separate energy input even though the liquid temperature holds steady.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Boiling Kettle (1 liter)
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: Multiply the liquid enthalpy rise by the initial mass of 1.0 L.
+      method: derived
+      original_value_text: '334000.0'
+      source_locator: NISTIR 5078, ordinary water, near atmospheric pressure
+      source_url: https://www.nist.gov/srd/nistir-5078
+      source_value_text: 'At 20 °C: density about 998.2 kg/m³ and enthalpy about 84.0 kJ/kg. Saturated liquid at 100 °C: about 419.2 kJ/kg.'
+  source: https://www.nist.gov/srd/nistir-5078
+  source_count: 2
+  sources:
+  - id: src:https-www-nist-gov-srd-nistir-5078
+    url: https://www.nist.gov/srd/nistir-5078
+    title: nistir-5078
+    publisher: www.nist.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Heat absorbed by one liter of water from 20 °C to the onset of boiling near sea level.
+- id: obs:energy:scenario-energy-light-bulb-1-hour
+  name: Light Bulb (1 hour)
+  value: 360000.0
+  description: Leave a 100-watt bulb on for an hour and it draws one tenth of a kilowatt-hour. An incandescent filament gets hot enough to glow, emitting much of its energy as infrared. An [LED](https://www.energy.gov/energysaver/led-lighting) can provide similar visible light with less electricity, so the same hour of lighting can occupy a different spot on the energy scale.
+  description_format: markdown
+  summary_short: Electrical input to a 100 W light bulb running for one hour.
+  description_medium: Leave a 100-watt bulb on for an hour and it draws one tenth of a kilowatt-hour. An incandescent filament gets hot enough to glow, emitting much of its energy as infrared. An [LED](https://www.energy.gov/energysaver/led-lighting) can provide similar visible light with less electricity, so the same hour of lighting can occupy a different spot on the energy scale.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Light Bulb (1 hour)
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: E = 100 W × 3600 s.
+      method: derived
+      original_value_text: '360000'
+      source_locator: SI derived units and non-SI units accepted for use with SI
+      source_url: https://www.bipm.org/en/publications/si-brochure
+      source_value_text: 1 W = 1 J/s and 1 h = 3600 s. Chosen lamp input power 100 W.
+  source: https://www.bipm.org/en/publications/si-brochure
+  source_count: 2
+  sources:
+  - id: src:https-www-bipm-org-en-publications-si-brochure
+    url: https://www.bipm.org/en/publications/si-brochure
+    title: si-brochure
+    publisher: www.bipm.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Electrical input to a 100 W light bulb running for one hour.
+- id: obs:energy:scenario-energy-car-at-60-mph
+  name: Car at 60 mph
+  value: 540000.0
+  description: At highway speed, a 1,500-kilogram car carries roughly half a megajoule of [kinetic energy](https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy). Slowing the same car from 60 to 30 miles per hour removes three quarters of that energy. Brakes normally turn much of it into heat. An electric car can send some back to its battery as electricity.
+  description_format: markdown
+  summary_short: Translational kinetic energy of a 1,500 kg car traveling at 60 mph.
+  description_medium: At highway speed, a 1,500-kilogram car carries roughly half a megajoule of [kinetic energy](https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy). Slowing the same car from 60 to 30 miles per hour removes three quarters of that energy. Brakes normally turn much of it into heat. An electric car can send some back to its battery as electricity.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Car at 60 mph
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: Translational kinetic energy = ½ × 1500 kg × (26.8224 m/s)², to three significant figures.
+      method: derived
+      original_value_text: '540000.0'
+      source_locator: NIST SP 811, mile per hour to meters per second
+      source_url: https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8
+      source_value_text: 1 mph = 0.44704 m/s. Chosen mass 1500 kg, speed 60 mph.
+  source: https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8
+  source_count: 2
+  sources:
+  - id: src:https-www-nist-gov-pml-special-publication-811-nist-guide-si-appendix-b-conversion-factors-nist-guide-si-appendix-b8
+    url: https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8
+    title: nist-guide-si-appendix-b8
+    publisher: www.nist.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Translational kinetic energy of a 1,500 kg car traveling at 60 mph.
+    supporting_sources: '{''kinetic_energy'': ''https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy''}'
+- id: obs:energy:scenario-energy-workday-computing
+  name: Workday Computing
+  value: 778000.0
+  description: A Dell desktop left in short idle beside a lit 27-inch monitor would use about 0.22 kilowatt-hours in an eight-hour day. In this example the display draws slightly more than the idling computer. The total drops if the monitor sleeps during breaks and rises when the computer runs demanding jobs. This is why two desks with identical equipment can draw very different amounts of electricity over a day.
+  description_format: markdown
+  summary_short: Eight hours at the rated short-idle desktop and on-mode display input powers.
+  description_medium: A Dell desktop left in short idle beside a lit 27-inch monitor would use about 0.22 kilowatt-hours in an eight-hour day. In this example the display draws slightly more than the idling computer. The total drops if the monitor sleeps during breaks and rises when the computer runs demanding jobs. This is why two desks with identical equipment can draw very different amounts of electricity over a day.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Workday Computing
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: Add the two input powers, multiply by 28,800 s and round to three significant figures.
+      method: derived
+      original_value_text: '778000.0'
+      source_locator: ENERGY STAR, Dell ECS1250 short idle and Dell E2725HMc on mode
+      source_url: https://www.energystar.gov/productfinder/product/certified-computers/details/4020851/export/pdf
+      source_value_text: Desktop 12.3 W in short idle. Monitor 14.71 W in on mode. Assumed constant for 8 h.
+  source: https://www.energystar.gov/productfinder/product/certified-computers/details/4020851/export/pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-energystar-gov-productfinder-product-certified-computers-details-4020851-export-pdf
+    url: https://www.energystar.gov/productfinder/product/certified-computers/details/4020851/export/pdf
+    title: pdf
+    publisher: www.energystar.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Eight hours at the rated short-idle desktop and on-mode display input powers.
+    supporting_sources: '{''monitor'': ''https://www.energystar.gov/productfinder/product/certified-displays/details/3722182/export/pdf/download''}'
+- id: obs:energy:scenario-energy-bread-baking-1-loaf
+  name: Bread Baking (1 loaf)
+  value: 800000.0
+  description: In a conventional baking trial, the oven used roughly 0.8 megajoules for each half kilogram of dough in the batch. The dough warms and loses moisture while the oven also heats its trays and surrounding air. The amount allocated to one loaf depends on how the oven is loaded, so baking a single loaf at home can use a different amount.
+  description_format: markdown
+  summary_short: Per-loaf share of laboratory oven energy for a half-kilogram portion of dough in a conventional baking batch.
+  description_medium: In a conventional baking trial, the oven used roughly 0.8 megajoules for each half kilogram of dough in the batch. The dough warms and loses moisture while the oven also heats its trays and surrounding air. The amount allocated to one loaf depends on how the oven is loaded, so baking a single loaf at home can use a different amount.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Bread Baking (1 loaf)
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: 1.58 MJ/kg × 0.50 kg ≈ 0.8 MJ allocated per loaf.
+      method: derived
+      original_value_text: '800000.0'
+      source_locator: Le-Bail et al. (2010), Table 4, conventional oven trial CONV4
+      source_url: https://www.sciencedirect.com/science/article/abs/pii/S0260877409004397
+      source_value_text: 1.58 MJ per kg of dough. Chosen dough mass 0.50 kg per loaf.
+  source: https://www.sciencedirect.com/science/article/abs/pii/S0260877409004397
+  source_count: 2
+  sources:
+  - id: src:https-www-sciencedirect-com-science-article-abs-pii-s0260877409004397
+    url: https://www.sciencedirect.com/science/article/abs/pii/S0260877409004397
+    title: S0260877409004397
+    publisher: www.sciencedirect.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Per-loaf share of laboratory oven energy for a half-kilogram portion of dough in a conventional baking batch.
+- id: obs:energy:scenario-energy-car-battery
+  name: Car Battery
+  value: 1728000.0
+  description: A 12-volt starter battery rated at 40 ampere-hours has a nominal capacity of just under half a kilowatt-hour. The battery’s job is to deliver a large burst of current to the starter motor for a few seconds. An electric car has to keep supplying its motor for an entire trip, so it carries a battery with a much larger energy capacity.
+  description_format: markdown
+  summary_short: Nominal electrical capacity of a GS Yuasa YBX1063 lead-acid starter battery.
+  description_medium: A 12-volt starter battery rated at 40 ampere-hours has a nominal capacity of just under half a kilowatt-hour. The battery’s job is to deliver a large burst of current to the starter motor for a few seconds. An electric car has to keep supplying its motor for an entire trip, so it carries a battery with a much larger energy capacity.
+  description_long: null
+  hook: null
+  caveats: Usable energy varies with discharge rate, temperature, cutoff voltage, and battery condition.
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Car Battery
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: 'Nominal energy estimate: 12 V × 40 Ah × 3600 J/Wh.'
+      method: derived
+      original_value_text: '1728000'
+      source_locator: GS Yuasa YBX1063 product specification
+      source_url: https://www.yuasa.com/en-fr/ybx1063
+      source_value_text: 12 V nominal, 40 Ah.
+  source: https://www.yuasa.com/en-fr/ybx1063
+  source_count: 2
+  sources:
+  - id: src:https-www-yuasa-com-en-fr-ybx1063
+    url: https://www.yuasa.com/en-fr/ybx1063
+    title: ybx1063
+    publisher: www.yuasa.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Nominal electrical capacity of a GS Yuasa YBX1063 lead-acid starter battery.
+- id: obs:energy:scenario-energy-bus-stop-recovery
+  name: Bus Stop Recovery
+  value: 1930000.0
+  description: A loaded 20-tonne city bus traveling at 50 kilometers per hour has close to two megajoules of forward motion to shed at the next stop. With regenerative braking, the motor runs as a generator and returns some of that energy to the battery. The stored amount is lower because of losses and limits on how quickly the battery can accept power.
+  description_format: markdown
+  summary_short: Translational kinetic energy available when an illustrative 20-tonne bus brakes to a stop from 50 km/h.
+  description_medium: A loaded 20-tonne city bus traveling at 50 kilometers per hour has close to two megajoules of forward motion to shed at the next stop. With regenerative braking, the motor runs as a generator and returns some of that energy to the battery. The stored amount is lower because of losses and limits on how quickly the battery can accept power.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Bus Stop Recovery
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: ½ × bus mass × initial speed squared, to three significant figures. This is the translational kinetic energy available before losses.
+      method: derived
+      original_value_text: '1930000.0'
+      source_locator: DOE AFDC regenerative braking mechanism; stated vehicle scenario
+      source_url: https://afdc.energy.gov/fueleconomy/animations/hybrids/hybrid/hybridbraking.html
+      source_value_text: Chosen total bus mass 20,000 kg and starting speed 50 km/h.
+  source: https://afdc.energy.gov/fueleconomy/animations/hybrids/hybrid/hybridbraking.html
+  source_count: 2
+  sources:
+  - id: src:https-afdc-energy-gov-fueleconomy-animations-hybrids-hybrid-hybridbraking-html
+    url: https://afdc.energy.gov/fueleconomy/animations/hybrids/hybrid/hybridbraking.html
+    title: hybridbraking.html
+    publisher: afdc.energy.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Translational kinetic energy available when an illustrative 20-tonne bus brakes to a stop from 50 km/h.
+    supporting_sources: '{''kinetic_energy'': ''https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy''}'
+- id: obs:energy:scenario-energy-one-h100-gpu-hour
+  name: One H100 GPU-Hour
+  value: 2520000.0
+  description: An H100 SXM running for one hour at its 700-watt design rating would use about two and a half megajoules. Real power varies with the workload and settings. This is the energy budget for a single accelerator at the stated rating. Servers also have processors, fans, and other components that draw power of their own.
+  description_format: markdown
+  summary_short: One hour at the NVIDIA H100 SXM’s maximum stated power rating.
+  description_medium: An H100 SXM running for one hour at its 700-watt design rating would use about two and a half megajoules. Real power varies with the workload and settings. This is the energy budget for a single accelerator at the stated rating. Servers also have processors, fans, and other components that draw power of their own.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: One H100 GPU-Hour
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: 700 W × 3600 s.
+      method: derived
+      original_value_text: '2520000'
+      source_locator: NVIDIA H100 specifications, SXM maximum thermal design power
+      source_url: https://www.nvidia.com/en-eu/data-center/h100/
+      source_value_text: Up to 700 W, configurable. Chosen duration 1 h.
+  source: https://www.nvidia.com/en-eu/data-center/h100/
+  source_count: 2
+  sources:
+  - id: src:https-www-nvidia-com-en-eu-data-center-h100
+    url: https://www.nvidia.com/en-eu/data-center/h100/
+    title: h100
+    publisher: www.nvidia.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: One hour at the NVIDIA H100 SXM’s maximum stated power rating.
+- id: obs:energy:scenario-energy-tnt-1-kg
+  name: TNT (1 kg)
+  value: 4184000.0
+  description: One kilogram of TNT equivalent is defined as a little over four megajoules. Scientists use the same yardstick for events with very different causes, such as a meteor breaking up in the atmosphere and a historical explosion. The equivalence compares total energy. The duration of the release and how the energy spreads determine what people on the ground experience.
+  description_format: markdown
+  summary_short: Conventional TNT energy equivalent for one kilogram.
+  description_medium: One kilogram of TNT equivalent is defined as a little over four megajoules. Scientists use the same yardstick for events with very different causes, such as a meteor breaking up in the atmosphere and a historical explosion. The equivalence compares total energy. The duration of the release and how the energy spreads determine what people on the ground experience.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: TNT (1 kg)
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: Divide by 1,000 kg per metric ton.
+      method: derived
+      original_value_text: '4184000.0'
+      source_locator: NIST SP 811 Appendix B.8, ton of TNT (energy equivalent)
+      source_url: https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8
+      source_value_text: 1 metric ton of TNT equivalent = 4.184 GJ.
+  source: https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8
+  source_count: 2
+  sources:
+  - id: src:https-www-nist-gov-pml-special-publication-811-nist-guide-si-appendix-b-conversion-factors-nist-guide-si-appendix-b8
+    url: https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8
+    title: nist-guide-si-appendix-b8
+    publisher: www.nist.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Conventional TNT energy equivalent for one kilogram.
+- id: obs:energy:scenario-energy-human-daily
+  name: Human Daily
+  value: 8368000.0
+  description: The 2,000 Calories on a nutrition label add up to roughly the energy a 100-watt bulb draws in a day. A body uses its share to keep cells working, circulate blood, move, and maintain body temperature. The label gives a single reference for reading food packages. Actual daily intake varies with factors including age, body size, and activity.
+  description_format: markdown
+  summary_short: One day of food energy at the FDA’s 2,000-Calorie reference intake.
+  description_medium: The 2,000 Calories on a nutrition label add up to roughly the energy a 100-watt bulb draws in a day. A body uses its share to keep cells working, circulate blood, move, and maintain body temperature. The label gives a single reference for reading food packages. Actual daily intake varies with factors including age, body size, and activity.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Human Daily
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: 2,000 kcal × 4184 J per kcal.
+      method: derived
+      original_value_text: '8368000.0'
+      source_locator: Calories on the Nutrition Facts Label, 2,000 Calories a day
+      source_url: https://www.fda.gov/food/nutrition-facts-label/calories-nutrition-facts-label
+      source_value_text: 2,000 dietary kcal/day, a labeling reference.
+  source: https://www.fda.gov/food/nutrition-facts-label/calories-nutrition-facts-label
+  source_count: 2
+  sources:
+  - id: src:https-www-fda-gov-food-nutrition-facts-label-calories-nutrition-facts-label
+    url: https://www.fda.gov/food/nutrition-facts-label/calories-nutrition-facts-label
+    title: calories-nutrition-facts-label
+    publisher: www.fda.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: One day of food energy at the FDA’s 2,000-Calorie reference intake.
+    supporting_sources: '{''thermochemical_calorie'': ''https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8''}'
+- id: obs:energy:scenario-energy-marathon-effort
+  name: Marathon Effort
+  value: 10000000.0
+  description: A runner can spend around ten megajoules over a flat marathon. The body keeps using energy to support weight, swing the legs, and push off even when the runner holds a steady pace. Much of that energy becomes heat, which the body has to shed over the course of the race. For the same runner, a half marathon at a similar pace takes roughly half as much energy.
+  description_format: markdown
+  summary_short: Approximate net metabolic energy to run a flat marathon at a body mass of 60 kg.
+  description_medium: A runner can spend around ten megajoules over a flat marathon. The body keeps using energy to support weight, swing the legs, and push off even when the runner holds a steady pace. Much of that energy becomes heat, which the body has to shed over the course of the race. For the same runner, a half marathon at a similar pace takes roughly half as much energy.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Marathon Effort
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: 1 kcal/(kg km) × 60 kg × 42.195 km × 4184 J/kcal ≈ 10.6 MJ, rounded to 10 MJ.
+      method: derived
+      original_value_text: '10000000.0'
+      source_locator: Margaria et al. (1963), approximate net energy cost of level running
+      source_url: https://journals.physiology.org/doi/10.1152/jappl.1963.18.2.367
+      source_value_text: About 1 kcal/(kg km). Chosen runner mass 60 kg. World Athletics marathon distance 42.195 km.
+  source: https://journals.physiology.org/doi/10.1152/jappl.1963.18.2.367
+  source_count: 2
+  sources:
+  - id: src:https-journals-physiology-org-doi-10-1152-jappl-1963-18-2-367
+    url: https://journals.physiology.org/doi/10.1152/jappl.1963.18.2.367
+    title: jappl.1963.18.2.367
+    publisher: journals.physiology.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Approximate net metabolic energy to run a flat marathon at a body mass of 60 kg.
+    supporting_sources: '{''distance'': ''https://worldathletics.org/disciplines/road-running-event/marathon'', ''calorie'': ''https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8''}'
+- id: obs:energy:scenario-energy-data-center-rack-hour
+  name: Data Center Rack-Hour
+  value: 24480000.0
+  description: A rack drawing 6.8 kilowatts for an hour uses about as much electricity as ten H100 accelerators running at their maximum rated power for that time. Its electrical draw matters to the facility because much of it ends up as heat. Cooling and electrical distribution add to what the building draws from the grid.
+  description_format: markdown
+  summary_short: One hour of IT energy at a 6.8 kW rack load.
+  description_medium: A rack drawing 6.8 kilowatts for an hour uses about as much electricity as ten H100 accelerators running at their maximum rated power for that time. Its electrical draw matters to the facility because much of it ends up as heat. Cooling and electrical distribution add to what the building draws from the grid.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Data Center Rack-Hour
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: 6.8 kW × 3600 s.
+      method: derived
+      original_value_text: '24480000.0'
+      source_locator: Uptime Institute Global Data Center Survey 2025, Rack Density, 2024 comparison excluding facilities at 30 kW or more
+      source_url: https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.Annual.Survey.Report.pdf?version=0
+      source_value_text: 6.8 kW per rack (2024 figure restated by the survey authors). Chosen duration 1 h.
+  source: https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.Annual.Survey.Report.pdf?version=0
+  source_count: 2
+  sources:
+  - id: src:https-datacenter-uptimeinstitute-com-rs-711-ria-145-images-2025-annual-survey-report-pdf-version-0
+    url: https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.Annual.Survey.Report.pdf?version=0
+    title: 2025.Annual.Survey.Report.pdf
+    publisher: datacenter.uptimeinstitute.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: One hour of IT energy at a 6.8 kW rack load.
+- id: obs:energy:scenario-energy-gasoline-1-liter
+  name: Gasoline (1 liter)
+  value: 32000000.0
+  description: One liter of gasoline holds roughly 32 megajoules of chemical energy. Its [lower heating value](https://afdc.energy.gov/fuels/equivalency-methodology) counts the heat available when water in the exhaust stays as vapor. A car engine transfers only part of this energy to the wheels. Much of the rest leaves with the exhaust and cooling system.
+  description_format: markdown
+  summary_short: Representative lower heating value of one liter of U.S.
+  description_medium: One liter of gasoline holds roughly 32 megajoules of chemical energy. Its [lower heating value](https://afdc.energy.gov/fuels/equivalency-methodology) counts the heat available when water in the exhaust stays as vapor. A car engine transfers only part of this energy to the wheels. Much of the rest leaves with the exhaust and cooling system.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Gasoline (1 liter)
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: Use a rounded representative 32 MJ/L from the converted range.
+      method: derived
+      original_value_text: '32000000.0'
+      source_locator: DOE AFDC Fuel Properties Comparison, gasoline/E10 lower heating value
+      source_url: https://afdc.energy.gov/fuels/properties
+      source_value_text: 112,114 to 116,090 Btu per U.S. gallon, about 31.2 to 32.4 MJ/L.
+  source: https://afdc.energy.gov/fuels/properties
+  source_count: 2
+  sources:
+  - id: src:https-afdc-energy-gov-fuels-properties
+    url: https://afdc.energy.gov/fuels/properties
+    title: properties
+    publisher: afdc.energy.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Representative lower heating value of one liter of U.S. gasoline/E10.
+    supporting_sources: '{''unit_conversion'': ''https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8''}'
+- id: obs:energy:scenario-energy-household-daily
+  name: Household (Daily)
+  value: 106400000.0
+  description: In 2022, the average U.S. residential utility customer bought close to 30 kilowatt-hours of electricity per day. A water heater or air conditioner can use a large share of that total by running for hours. The figure covers purchases from the grid, so a home with rooftop solar can use more electricity than its utility bill shows.
+  description_format: markdown
+  summary_short: Mean daily grid electricity purchased per U.S.
+  description_medium: In 2022, the average U.S. residential utility customer bought close to 30 kilowatt-hours of electricity per day. A water heater or air conditioner can use a large share of that total by running for hours. The figure covers purchases from the grid, so a home with rooftop solar can use more electricity than its utility bill shows.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Household (Daily)
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: Multiply by 3.6 MJ/kWh, divide by 365 days and round to four significant figures.
+      method: derived
+      original_value_text: '106400000.0'
+      source_locator: EIA residential electricity purchases, 2022
+      source_url: https://www.eia.gov/tools/faqs/faq.php?id=97&t=3
+      source_value_text: 10,791 kWh per U.S. residential electric-utility customer during 2022.
+  source: https://www.eia.gov/tools/faqs/faq.php?id=97&t=3
+  source_count: 2
+  sources:
+  - id: src:https-www-eia-gov-tools-faqs-faq-php-id-97-t-3
+    url: https://www.eia.gov/tools/faqs/faq.php?id=97&t=3
+    title: faq.php
+    publisher: www.eia.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Mean daily grid electricity purchased per U.S. residential customer in 2022.
+- id: obs:energy:scenario-energy-ev-battery-pack
+  name: EV Battery Pack
+  value: 270000000.0
+  description: NIO’s 75-kilowatt-hour pack holds about as much energy as an average U.S. household buys from the grid in two and a half days. The number is the advertised capacity of the pack. How far it takes the car depends on speed, hills, temperature, and the fraction of the battery that the car makes available.
+  description_format: markdown
+  summary_short: Advertised energy capacity of NIO’s 75 kWh standard-range battery pack.
+  description_medium: NIO’s 75-kilowatt-hour pack holds about as much energy as an average U.S. household buys from the grid in two and a half days. The number is the advertised capacity of the pack. How far it takes the car depends on speed, hills, temperature, and the fraction of the battery that the car makes available.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: EV Battery Pack
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: 75 kWh × 3.6 MJ/kWh.
+      method: derived
+      original_value_text: '270000000.0'
+      source_locator: NIO 2021 Standard-Range Hybrid-Cell Battery announcement
+      source_url: https://www.nio.com/news/nio-launches-standard-range-hybrid-cell-battery
+      source_value_text: 75 kWh advertised pack capacity.
+  source: https://www.nio.com/news/nio-launches-standard-range-hybrid-cell-battery
+  source_count: 2
+  sources:
+  - id: src:https-www-nio-com-news-nio-launches-standard-range-hybrid-cell-battery
+    url: https://www.nio.com/news/nio-launches-standard-range-hybrid-cell-battery
+    title: nio-launches-standard-range-hybrid-cell-battery
+    publisher: www.nio.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Advertised energy capacity of NIO’s 75 kWh standard-range battery pack.
+- id: obs:energy:scenario-energy-lightning-bolt
+  name: Lightning Bolt
+  value: 950000000.0
+  description: The flicker in a lightning flash can be several strokes following the same path. One model estimates that a four-stroke flash to the ground dissipates nearly a billion joules, enough energy to equal several fully charged electric-car batteries. The channel heats almost instantly, making the surrounding air expand and launch the pressure wave we hear as thunder.
+  description_format: markdown
+  summary_short: Modeled electrical energy dissipated by a four-stroke cloud-to-ground flash.
+  description_medium: The flicker in a lightning flash can be several strokes following the same path. One model estimates that a four-stroke flash to the ground dissipates nearly a billion joules, enough energy to equal several fully charged electric-car batteries. The channel heats almost instantly, making the surrounding air expand and launch the pressure wave we hear as thunder.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Lightning Bolt
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      method: direct
+      original_value_text: '950000000.0'
+      source_locator: Cooray (1997), abstract, modeled four-stroke ground flash
+      source_url: https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/96JD01917
+      source_value_text: About 9.5 × 10^8 J.
+  source: https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/96JD01917
+  source_count: 2
+  sources:
+  - id: src:https-agupubs-onlinelibrary-wiley-com-doi-abs-10-1029-96jd01917
+    url: https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/96JD01917
+    title: 96JD01917
+    publisher: agupubs.onlinelibrary.wiley.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: estimated
+  qualifiers:
+    measurement: Modeled electrical energy dissipated by a four-stroke cloud-to-ground flash.
+- id: obs:energy:scenario-energy-refrigerator-annual
+  name: Refrigerator (Annual)
+  value: 1321200000.0
+  description: The annual label for this Kenmore refrigerator says 367 kilowatt-hours, about one kilowatt-hour per day. The compressor turns on periodically to move heat out of the cold compartments as warmth leaks through the insulation or enters when the door opens. The yearly rating adds up those cycles under standard test conditions, so home use will vary.
+  description_format: markdown
+  summary_short: Rated annual electricity use of one Kenmore 18.1 ft³ top-freezer refrigerator.
+  description_medium: The annual label for this Kenmore refrigerator says 367 kilowatt-hours, about one kilowatt-hour per day. The compressor turns on periodically to move heat out of the cold compartments as warmth leaks through the insulation or enters when the door opens. The yearly rating adds up those cycles under standard test conditions, so home use will vary.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Refrigerator (Annual)
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: 367 kWh × 3.6 MJ/kWh.
+      method: derived
+      original_value_text: '1321200000.0'
+      source_locator: ENERGY STAR product finder, Kenmore 896.61342420
+      source_url: https://www.energystar.gov/productfinder/product/certified-residential-refrigerators/details/3543891/export/pdf/download
+      source_value_text: 367 kWh/year certified annual energy use.
+  source: https://www.energystar.gov/productfinder/product/certified-residential-refrigerators/details/3543891/export/pdf/download
+  source_count: 2
+  sources:
+  - id: src:https-www-energystar-gov-productfinder-product-certified-residential-refrigerators-details-3543891-export-pdf-download
+    url: https://www.energystar.gov/productfinder/product/certified-residential-refrigerators/details/3543891/export/pdf/download
+    title: download
+    publisher: www.energystar.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Rated annual electricity use of one Kenmore 18.1 ft³ top-freezer refrigerator.
+- id: obs:energy:scenario-energy-planck-energy
+  name: Planck Energy
+  value: 1956081328.678887
+  description: The Planck energy comes from combining the constants of [quantum mechanics](https://www.energy.gov/science/doe-explainsquantum-mechanics), relativity, and gravity. A few billion joules can fit in a large battery bank, but giving that much energy to a single particle would put it far beyond any accelerator. Physicists use this scale to reason about where quantum effects of gravity may become important.
+  description_format: markdown
+  summary_short: Planck mass expressed as rest energy.
+  description_medium: The Planck energy comes from combining the constants of [quantum mechanics](https://www.energy.gov/science/doe-explainsquantum-mechanics), relativity, and gravity. A few billion joules can fit in a large battery bank, but giving that much energy to a single particle would put it far beyond any accelerator. Physicists use this scale to reason about where quantum effects of gravity may become important.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Planck Energy
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: m_P × c² using c = 299,792,458 m/s.
+      method: derived
+      original_value_text: '1956081328.678887'
+      source_locator: 2022 CODATA summary, Planck mass
+      source_url: https://physics.nist.gov/cuu/pdf/all.pdf
+      source_value_text: Planck mass 2.176434(24) × 10^−8 kg.
+  source: https://physics.nist.gov/cuu/pdf/all.pdf
+  source_count: 2
+  sources:
+  - id: src:https-physics-nist-gov-cuu-pdf-all-pdf
+    url: https://physics.nist.gov/cuu/pdf/all.pdf
+    title: all.pdf
+    publisher: physics.nist.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Planck mass expressed as rest energy.
+    supporting_sources: '{''speed_of_light'': ''https://www.bipm.org/en/measurement-units/si-defining-constants''}'
+- id: obs:energy:scenario-energy-one-ton-of-tnt
+  name: One Ton of TNT
+  value: 4184000000.0
+  description: A metric ton of TNT equivalent is a little over four gigajoules. It gives researchers a common language for the total energy of very different sudden events. In this convention a ton means 1,000 kilograms, so a kiloton is exactly a thousand of these units. One ton of TNT equivalent also works out to about 1,160 kilowatt-hours, a useful comparison with electricity on the same scale.
+  description_format: markdown
+  summary_short: Conventional energy equivalent of one metric ton of TNT.
+  description_medium: A metric ton of TNT equivalent is a little over four gigajoules. It gives researchers a common language for the total energy of very different sudden events. In this convention a ton means 1,000 kilograms, so a kiloton is exactly a thousand of these units. One ton of TNT equivalent also works out to about 1,160 kilowatt-hours, a useful comparison with electricity on the same scale.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: One Ton of TNT
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: Use the conventional 4.184 GJ per metric ton directly.
+      method: derived
+      original_value_text: '4184000000.0'
+      source_locator: NIST SP 811 Appendix B.8, ton of TNT (energy equivalent)
+      source_url: https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8
+      source_value_text: 1 ton of TNT equivalent = 4.184 × 10^9 J.
+  source: https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8
+  source_count: 2
+  sources:
+  - id: src:https-www-nist-gov-pml-special-publication-811-nist-guide-si-appendix-b-conversion-factors-nist-guide-si-appendix-b8
+    url: https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8
+    title: nist-guide-si-appendix-b8
+    publisher: www.nist.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Conventional energy equivalent of one metric ton of TNT.
+- id: obs:energy:scenario-energy-jet-flight-per-passenger
+  name: Jet Flight (per passenger)
+  value: 5200000000.0
+  description: On a 4,000-kilometer domestic flight, one passenger’s share of the fuel comes to roughly five gigajoules at the 2019 U.S. fleet average. Each traveler’s share depends on how many passengers fly, the aircraft, and the route. The energy includes keeping the aircraft in the air and overcoming drag over the whole flight.
+  description_format: markdown
+  summary_short: Modeled jet-fuel energy allocated to one passenger for 4,000 km at 2019 U.S.
+  description_medium: On a 4,000-kilometer domestic flight, one passenger’s share of the fuel comes to roughly five gigajoules at the 2019 U.S. fleet average. Each traveler’s share depends on how many passengers fly, the aircraft, and the route. The energy includes keeping the aircraft in the air and overcoming drag over the whole flight.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Jet Flight (per passenger)
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: Convert passenger CO₂ to allocated fuel mass, multiply by fuel heating value and trip distance, then round to two significant figures.
+      method: derived
+      original_value_text: '5200000000.0'
+      source_locator: ICCT report, Table 6, 2019 U.S. domestic passenger CO₂ intensity and fuel carbon factor
+      source_url: https://theicct.org/wp-content/uploads/2021/06/CO2-commercial-aviation-oct2020.pdf
+      source_value_text: 96 g CO₂ per revenue passenger-km, 3.16 kg CO₂/kg fuel. Jet fuel net heating value 43 MJ/kg. Chosen distance 4,000 km.
+  source: https://theicct.org/wp-content/uploads/2021/06/CO2-commercial-aviation-oct2020.pdf
+  source_count: 2
+  sources:
+  - id: src:https-theicct-org-wp-content-uploads-2021-06-co2-commercial-aviation-oct2020-pdf
+    url: https://theicct.org/wp-content/uploads/2021/06/CO2-commercial-aviation-oct2020.pdf
+    title: CO2-commercial-aviation-oct2020.pdf
+    publisher: theicct.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Modeled jet-fuel energy allocated to one passenger for 4,000 km at 2019 U.S. domestic fleet intensity.
+    supporting_sources: '{''fuel_heating_value'': ''https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf''}'
+- id: obs:energy:scenario-energy-human-lifetime-food
+  name: Human Lifetime Food
+  value: 244512960000.0
+  description: Eighty years at the food-label reference of 2,000 Calories a day adds up to about 245 gigajoules. Spread over a lifetime, that is an average input of roughly 100 watts. Each day’s share goes into maintaining the body and supporting activity. Growing children and adults eat different amounts, so this serves as an illustrative lifetime budget.
+  description_format: markdown
+  summary_short: Illustrative 80-year food energy budget at a constant 2,000 Calories per day.
+  description_medium: Eighty years at the food-label reference of 2,000 Calories a day adds up to about 245 gigajoules. Spread over a lifetime, that is an average input of roughly 100 watts. Each day’s share goes into maintaining the body and supporting activity. Growing children and adults eat different amounts, so this serves as an illustrative lifetime budget.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Human Lifetime Food
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: 2,000 kcal/day × 4184 J/kcal × 365.25 days/year × 80 years.
+      method: derived
+      original_value_text: '244512960000.0'
+      source_locator: FDA food-label reference calorie intake
+      source_url: https://www.fda.gov/food/nutrition-facts-label/calories-nutrition-facts-label
+      source_value_text: 2,000 kcal per day. Assumed 80 years of 365.25 days each.
+  source: https://www.fda.gov/food/nutrition-facts-label/calories-nutrition-facts-label
+  source_count: 2
+  sources:
+  - id: src:https-www-fda-gov-food-nutrition-facts-label-calories-nutrition-facts-label
+    url: https://www.fda.gov/food/nutrition-facts-label/calories-nutrition-facts-label
+    title: calories-nutrition-facts-label
+    publisher: www.fda.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Illustrative 80-year food energy budget at a constant 2,000 Calories per day.
+    supporting_sources: '{''calorie'': ''https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8''}'
+- id: obs:energy:scenario-energy-nuclear-bomb-1-kt
+  name: Nuclear Bomb (1 kt)
+  value: 4184000000000.0
+  description: A one-kiloton yield is an energy release equivalent to one thousand metric tons of TNT. Historical reports use the same unit for nuclear explosions of many different sizes. This much energy would run a one-megawatt electrical load for about 48 days. An explosion releases that total in a brief pulse of blast, heat, and radiation.
+  description_format: markdown
+  summary_short: Energy equivalent of a one-kiloton nuclear yield.
+  description_medium: A one-kiloton yield is an energy release equivalent to one thousand metric tons of TNT. Historical reports use the same unit for nuclear explosions of many different sizes. This much energy would run a one-megawatt electrical load for about 48 days. An explosion releases that total in a brief pulse of blast, heat, and radiation.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Nuclear Bomb (1 kt)
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: Multiply by 1,000 metric tons.
+      method: derived
+      original_value_text: '4184000000000.0'
+      source_locator: NIST SP 811 Appendix B.8, ton of TNT (energy equivalent)
+      source_url: https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8
+      source_value_text: 1 metric ton of TNT equivalent = 4.184 GJ.
+  source: https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8
+  source_count: 2
+  sources:
+  - id: src:https-www-nist-gov-pml-special-publication-811-nist-guide-si-appendix-b-conversion-factors-nist-guide-si-appendix-b8
+    url: https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8
+    title: nist-guide-si-appendix-b8
+    publisher: www.nist.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Energy equivalent of a one-kiloton nuclear yield.
+- id: obs:energy:scenario-energy-hiroshima-bomb
+  name: Hiroshima Bomb
+  value: 66944000000000.0
+  description: The atomic bombing of Hiroshima on 6 August 1945 released energy equivalent to about 16,000 metric tons of TNT. That estimate helps researchers reconstruct the radiation exposure of survivors, along with information about their locations and shielding. The bombing also caused widespread blast and fire damage in the city. The yield places the event on the energy scale, while the pattern of harm depends on how that energy reached people and buildings.
+  description_format: markdown
+  summary_short: DS02 estimated explosive yield of the 6 August 1945 Hiroshima bombing.
+  description_medium: The atomic bombing of Hiroshima on 6 August 1945 released energy equivalent to about 16,000 metric tons of TNT. That estimate helps researchers reconstruct the radiation exposure of survivors, along with information about their locations and shielding. The bombing also caused widespread blast and fire damage in the city. The yield places the event on the energy scale, while the pattern of harm depends on how that energy reached people and buildings.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Hiroshima Bomb
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      conversion_note: Multiply 16,000 tons by 4.184 GJ/ton.
+      method: converted
+      original_value_text: '66944000000000.0'
+      source_locator: Radiation Effects Research Foundation, DS02 revised Hiroshima yield
+      source_url: https://www.rerf.or.jp/en/library/archives-en/scientific_pub/rrtoc/rr2006-en/rr0607-en/
+      source_value_text: 16 kilotons of TNT equivalent. The bomb-parameters chapter gives ±2 kt.
+  source: https://www.rerf.or.jp/en/library/archives-en/scientific_pub/rrtoc/rr2006-en/rr0607-en/
+  source_count: 2
+  sources:
+  - id: src:https-www-rerf-or-jp-en-library-archives-en-scientific-pub-rrtoc-rr2006-en-rr0607-en
+    url: https://www.rerf.or.jp/en/library/archives-en/scientific_pub/rrtoc/rr2006-en/rr0607-en/
+    title: rr0607-en
+    publisher: www.rerf.or.jp
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: estimated
+  qualifiers:
+    measurement: DS02 estimated explosive yield of the 6 August 1945 Hiroshima bombing.
+    supporting_sources: '{''uncertainty'': ''https://www.rerf.or.jp/library/scidata/scids/ds02/pdf/chapter01/cha01-p42-61.pdf'', ''tnt_conversion'': ''https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8''}'
+- id: obs:energy:scenario-energy-one-kilogram-of-uranium-fissioned
+  name: One Kilogram of Uranium Fissioned
+  value: 80000000000000.0
+  description: If a kilogram of uranium-235 nuclei all split, a reactor could recover about 80 trillion joules as heat. Each split releases only a small amount on a human scale, but a kilogram contains trillions of trillions of nuclei. In ordinary reactor fuel, only part of the fuel is uranium-235, and actual heat production depends on which nuclei fission.
+  description_format: markdown
+  summary_short: Approximate recoverable reactor heat if the nuclei in one kilogram of uranium-235 all undergo fission.
+  description_medium: If a kilogram of uranium-235 nuclei all split, a reactor could recover about 80 trillion joules as heat. Each split releases only a small amount on a human scale, but a kilogram contains trillions of trillions of nuclei. In ordinary reactor fuel, only part of the fuel is uranium-235, and actual heat production depends on which nuclei fission.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: One Kilogram of Uranium Fissioned
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: One kilogram / approximately 235 g/mol × Avogadro constant × 200 MeV ≈ 8.2 × 10^13 J, rounded to 8 × 10^13 J.
+      method: derived
+      original_value_text: '80000000000000.0'
+      source_locator: DOE Fundamentals Handbook, Nuclear Physics and Reactor Theory, energy release from fission
+      source_url: https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1019-93_VOL1.pdf
+      source_value_text: About 200 MeV recoverable per fission of uranium-235.
+  source: https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1019-93_VOL1.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-energy-gov-sites-default-files-2026-04-doe-hdbk-1019-93-vol1-pdf
+    url: https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1019-93_VOL1.pdf
+    title: DOE-HDBK-1019-93 VOL1.pdf
+    publisher: www.energy.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Approximate recoverable reactor heat if the nuclei in one kilogram of uranium-235 all undergo fission.
+    supporting_sources: '{''fundamental_constants'': ''https://www.bipm.org/en/measurement-units/si-defining-constants''}'
+- id: obs:energy:scenario-energy-earthquake-magnitude-7
+  name: Earthquake (Magnitude 7)
+  value: 2000000000000000.0
+  description: A magnitude 7 earthquake sends on the order of a quadrillion joules away from the fault as seismic waves. Magnitude tracks the size of the rupture, while the mix of waves depends on how the fault slips. A one-step rise in magnitude corresponds to roughly 28 times as much radiated energy under a common rule of thumb.
+  description_format: markdown
+  summary_short: Order-of-magnitude radiated seismic energy of a magnitude 7 earthquake.
+  description_medium: A magnitude 7 earthquake sends on the order of a quadrillion joules away from the fault as seismic waves. Magnitude tracks the size of the rupture, while the mix of waves depends on how the fault slips. A one-step rise in magnitude corresponds to roughly 28 times as much radiated energy under a common rule of thumb.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Earthquake (Magnitude 7)
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: For Mw = 7, 10^(5.24 + 1.44 × 7) J ≈ 2.1 × 10^15 J, rounded to one significant figure.
+      method: derived
+      original_value_text: '2000000000000000.0'
+      source_locator: USGS earthquake magnitude and energy release, rough relation log10(E in J) = 5.24 + 1.44 Mw
+      source_url: https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity
+      source_value_text: USGS notes radiated energy is frequency dependent and offers an approximate magnitude-to-energy conversion.
+  source: https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity
+  source_count: 2
+  sources:
+  - id: src:https-www-usgs-gov-programs-earthquake-hazards-earthquake-magnitude-energy-release-and-shaking-intensity
+    url: https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity
+    title: earthquake-magnitude-energy-release-and-shaking-intensity
+    publisher: www.usgs.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Order-of-magnitude radiated seismic energy of a magnitude 7 earthquake.
+- id: obs:energy:scenario-energy-tsar-bomba
+  name: Tsar Bomba
+  value: 2.092e+17
+  description: The Soviet Union’s October 1961 test over Novaya Zemlya released an estimated 50 megatons of TNT equivalent. That is about three thousand times the revised yield estimate for Hiroshima. It remains the largest nuclear explosion recorded, an extreme case even among twentieth-century atmospheric tests. As an energy reference, it falls well below the Chicxulub impact that reshaped Earth’s biosphere.
+  description_format: markdown
+  summary_short: Conventional 50-megaton yield estimate for the 1961 Soviet atmospheric test at Novaya Zemlya.
+  description_medium: The Soviet Union’s October 1961 test over Novaya Zemlya released an estimated 50 megatons of TNT equivalent. That is about three thousand times the revised yield estimate for Hiroshima. It remains the largest nuclear explosion recorded, an extreme case even among twentieth-century atmospheric tests. As an energy reference, it falls well below the Chicxulub impact that reshaped Earth’s biosphere.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Tsar Bomba
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      conversion_note: 50 million metric tons × 4.184 GJ/ton.
+      method: converted
+      original_value_text: '2.092e+17'
+      source_locator: CTBTO, International Day against Nuclear Tests, conventional 50 megaton figure
+      source_url: https://www.ctbto.org/news-and-events/news/international-day-against-nuclear-tests-2012
+      source_value_text: 50 megatons TNT equivalent.
+  source: https://www.ctbto.org/news-and-events/news/international-day-against-nuclear-tests-2012
+  source_count: 2
+  sources:
+  - id: src:https-www-ctbto-org-news-and-events-news-international-day-against-nuclear-tests-2012
+    url: https://www.ctbto.org/news-and-events/news/international-day-against-nuclear-tests-2012
+    title: international-day-against-nuclear-tests-2012
+    publisher: www.ctbto.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: estimated
+  qualifiers:
+    measurement: Conventional 50-megaton yield estimate for the 1961 Soviet atmospheric test at Novaya Zemlya.
+    supporting_sources: '{''tnt_conversion'': ''https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8''}'
+- id: obs:energy:scenario-energy-global-datacenter-electricity-1-year
+  name: Global Datacenter Electricity (1 year)
+  value: 1.494e+18
+  description: Worldwide, data centers used an estimated 415 terawatt-hours in 2024. Servers account for much of that draw, and cooling and power equipment also need electricity. The total is about one and a half percent of worldwide electricity use. It includes facilities that support everything from online storage and websites to AI. The United States, China, and Europe together accounted for about 85 percent of the total.
+  description_format: markdown
+  summary_short: IEA estimate of global data-center electricity consumption during 2024.
+  description_medium: Worldwide, data centers used an estimated 415 terawatt-hours in 2024. Servers account for much of that draw, and cooling and power equipment also need electricity. The total is about one and a half percent of worldwide electricity use. It includes facilities that support everything from online storage and websites to AI. The United States, China, and Europe together accounted for about 85 percent of the total.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Global Datacenter Electricity (1 year)
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      conversion_note: 415 TWh × 3.6 × 10^15 J/TWh.
+      method: converted
+      original_value_text: '1.494e+18'
+      source_locator: IEA Energy and AI, executive summary, global data-center electricity in 2024
+      source_url: https://www.iea.org/reports/energy-and-ai/executive-summary
+      source_value_text: Estimated 415 TWh.
+  source: https://www.iea.org/reports/energy-and-ai/executive-summary
+  source_count: 2
+  sources:
+  - id: src:https-www-iea-org-reports-energy-and-ai-executive-summary
+    url: https://www.iea.org/reports/energy-and-ai/executive-summary
+    title: executive-summary
+    publisher: www.iea.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: estimated
+  qualifiers:
+    measurement: IEA estimate of global data-center electricity consumption during 2024.
+- id: obs:energy:scenario-energy-world-electricity-use-1-year
+  name: World Electricity Use (1 year)
+  value: 8.8e+19
+  description: The world used roughly 88 exajoules of electricity at the point of use in 2023. That includes motors, lighting, appliances, and other electrical loads. Some additional electricity is lost on the way from generators to customers. The energy statistic also leaves out fuels burned directly for jobs like driving a gasoline car or heating a home with gas.
+  description_format: markdown
+  summary_short: Worldwide final electricity consumption in 2023.
+  description_medium: The world used roughly 88 exajoules of electricity at the point of use in 2023. That includes motors, lighting, appliances, and other electrical loads. Some additional electricity is lost on the way from generators to customers. The energy statistic also leaves out fuels burned directly for jobs like driving a gasoline car or heating a home with gas.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: World Electricity Use (1 year)
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      conversion_note: Convert exajoules to joules, 1 EJ = 10^18 J.
+      method: converted
+      original_value_text: '8.8e+19'
+      source_locator: 'Tracking SDG 7: The Energy Progress Report 2026, electricity in total final energy consumption'
+      source_url: https://www.iea.org/files/5e20ffbb-fdb0-4bc4-98ea-41add3575f2f/TrackingSDG7TheEnergyProgressReport%2C2026.pdf
+      source_value_text: 88 EJ of global electricity consumption in 2023.
+  source: https://www.iea.org/files/5e20ffbb-fdb0-4bc4-98ea-41add3575f2f/TrackingSDG7TheEnergyProgressReport%2C2026.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-iea-org-files-5e20ffbb-fdb0-4bc4-98ea-41add3575f2f-trackingsdg7theenergyprogressreport-2c2026-pdf
+    url: https://www.iea.org/files/5e20ffbb-fdb0-4bc4-98ea-41add3575f2f/TrackingSDG7TheEnergyProgressReport%2C2026.pdf
+    title: TrackingSDG7TheEnergyProgressReport,2026.pdf
+    publisher: www.iea.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: estimated
+  qualifiers:
+    measurement: Worldwide final electricity consumption in 2023.
+- id: obs:energy:scenario-energy-transportation-energy-use-1-year
+  name: Transportation Energy Use (1 year)
+  value: 1.22e+20
+  description: Moving people and freight used about 122 exajoules in 2023, just over a quarter of the world’s final energy consumption. It includes fuel bought for cars, aircraft, and ships, as well as electricity used in transport. The two annual totals for transport and electricity partly overlap because trains and some other vehicles run on electricity.
+  description_format: markdown
+  summary_short: Worldwide final energy consumption in transportation during 2023.
+  description_medium: Moving people and freight used about 122 exajoules in 2023, just over a quarter of the world’s final energy consumption. It includes fuel bought for cars, aircraft, and ships, as well as electricity used in transport. The two annual totals for transport and electricity partly overlap because trains and some other vehicles run on electricity.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Transportation Energy Use (1 year)
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      conversion_note: Convert exajoules to joules.
+      method: converted
+      original_value_text: '1.22e+20'
+      source_locator: IEA Energy Efficiency 2024, §2.4, total final transport consumption
+      source_url: https://www.iea.org/files/f304f2ba-e9a2-4e6d-b529-fb67cd13f646/EnergyEfficiency2024.pdf
+      source_value_text: About 122 EJ in 2023, including international bunkers.
+  source: https://www.iea.org/files/f304f2ba-e9a2-4e6d-b529-fb67cd13f646/EnergyEfficiency2024.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-iea-org-files-f304f2ba-e9a2-4e6d-b529-fb67cd13f646-energyefficiency2024-pdf
+    url: https://www.iea.org/files/f304f2ba-e9a2-4e6d-b529-fb67cd13f646/EnergyEfficiency2024.pdf
+    title: EnergyEfficiency2024.pdf
+    publisher: www.iea.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: estimated
+  qualifiers:
+    measurement: Worldwide final energy consumption in transportation during 2023.
+- id: obs:energy:scenario-energy-chicxulub-impact
+  name: Chicxulub Impact
+  value: 4.9e+23
+  description: The asteroid that struck near today’s Yucatán Peninsula excavated a crater about 180 kilometers across. In one simulation that reproduces key features of the crater, the incoming asteroid carried nearly half a trillion trillion joules. The impact drove dust and gases into the atmosphere, changing the climate around the time the non-avian dinosaurs disappeared.
+  description_format: markdown
+  summary_short: Incoming kinetic energy of the impactor in one crater-matching Chicxulub simulation.
+  description_medium: The asteroid that struck near today’s Yucatán Peninsula excavated a crater about 180 kilometers across. In one simulation that reproduces key features of the crater, the incoming asteroid carried nearly half a trillion trillion joules. The impact drove dust and gases into the atmosphere, changing the climate around the time the non-avian dinosaurs disappeared.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Chicxulub Impact
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: Spherical mass = 4πr³ρ/3 and impact kinetic energy = ½mv². Round to two significant figures.
+      method: derived
+      original_value_text: '4.9e+23'
+      source_locator: Collins et al. (2020), Figure 2, representative 60° impact simulation
+      source_url: https://www.nature.com/articles/s41467-020-15269-x
+      source_value_text: Diameter 17 km, density 2,630 kg/m³, impact speed 12 km/s.
+  source: https://www.nature.com/articles/s41467-020-15269-x
+  source_count: 2
+  sources:
+  - id: src:https-www-nature-com-articles-s41467-020-15269-x
+    url: https://www.nature.com/articles/s41467-020-15269-x
+    title: s41467-020-15269-x
+    publisher: www.nature.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Incoming kinetic energy of the impactor in one crater-matching Chicxulub simulation.
+    supporting_sources: '{''crater_imagery'': ''https://science.nasa.gov/photojournal/space-radar-image-of-the-yucatan-impact-crater-site/''}'
+- id: obs:energy:scenario-energy-solar-flare
+  name: Solar Flare
+  value: 6.26e+25
+  description: The X17 solar flare of October 2003 released about as much light across all wavelengths as the whole Sun normally emits in a sixth of a second. As stressed magnetic fields rapidly rearrange through [magnetic reconnection](https://science.nasa.gov/sun/solar-storms-and-flares/), the plasma brightens. Satellites tracked this flare as a small, brief increase in the total sunlight reaching Earth.
+  description_format: markdown
+  summary_short: Estimated total radiant energy of the X17 solar flare on 28 October 2003.
+  description_medium: The X17 solar flare of October 2003 released about as much light across all wavelengths as the whole Sun normally emits in a sixth of a second. As stressed magnetic fields rapidly rearrange through [magnetic reconnection](https://science.nasa.gov/sun/solar-storms-and-flares/), the plasma brightens. Satellites tracked this flare as a small, brief increase in the total sunlight reaching Earth.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Solar Flare
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      conversion_note: Multiply by 10^−7 J/erg.
+      method: converted
+      original_value_text: '6.26e+25'
+      source_locator: Moore, Chamberlin and Hock (2014), Table 1, 2003 October 28, TSI-Tot
+      source_url: https://ntrs.nasa.gov/citations/20150007700
+      source_value_text: 626 × 10^30 erg.
+  source: https://ntrs.nasa.gov/citations/20150007700
+  source_count: 2
+  sources:
+  - id: src:https-ntrs-nasa-gov-citations-20150007700
+    url: https://ntrs.nasa.gov/citations/20150007700
+    title: '20150007700'
+    publisher: NASA
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: estimated
+  qualifiers:
+    measurement: Estimated total radiant energy of the X17 solar flare on 28 October 2003.
+- id: obs:energy:scenario-energy-sun-1-second
+  name: Sun (1 second)
+  value: 3.828e+26
+  description: All the light and other electromagnetic radiation the Sun sends into space in a single second adds up to nearly four hundred trillion trillion joules. Earth intercepts a tiny portion of that outward flow, yet it is enough to power much of the planet’s [weather and water cycle](https://science.nasa.gov/earth/earth-observatory/climate-and-earths-energy-budget/). The Sun’s output varies slightly, so astronomers use an agreed reference luminosity for comparisons.
+  description_format: markdown
+  summary_short: Radiant energy emitted in one second at the IAU’s nominal solar luminosity.
+  description_medium: All the light and other electromagnetic radiation the Sun sends into space in a single second adds up to nearly four hundred trillion trillion joules. Earth intercepts a tiny portion of that outward flow, yet it is enough to power much of the planet’s [weather and water cycle](https://science.nasa.gov/earth/earth-observatory/climate-and-earths-energy-budget/). The Sun’s output varies slightly, so astronomers use an agreed reference luminosity for comparisons.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Sun (1 second)
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      derivation_note: Multiply by one second.
+      method: derived
+      original_value_text: '3.828e+26'
+      source_locator: IAU 2015 Resolution B3, nominal solar luminosity
+      source_url: https://www.iau.org/static/resolutions/IAU2015_English.pdf
+      source_value_text: 3.828 × 10^26 W nominal luminosity.
+  source: https://www.iau.org/static/resolutions/IAU2015_English.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-iau-org-static-resolutions-iau2015-english-pdf
+    url: https://www.iau.org/static/resolutions/IAU2015_English.pdf
+    title: IAU2015 English.pdf
+    publisher: www.iau.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Radiant energy emitted in one second at the IAU’s nominal solar luminosity.
+- id: obs:energy:scenario-energy-supernova
+  name: Supernova
+  value: 2.0e+46
+  description: When the core of the star that became SN 1987A collapsed, the newborn compact remnant shed energy in a burst of [neutrinos](https://www.energy.gov/science/doe-explainsneutrinos). These particles rarely interact with matter, so detectors on Earth caught only a handful. Their arrival times and energies let researchers estimate an energy release far greater than the light of the visible supernova.
+  description_format: markdown
+  summary_short: Compact remnant binding energy inferred from the SN 1987A neutrino burst in a cooling model.
+  description_medium: When the core of the star that became SN 1987A collapsed, the newborn compact remnant shed energy in a burst of [neutrinos](https://www.energy.gov/science/doe-explainsneutrinos). These particles rarely interact with matter, so detectors on Earth caught only a handful. Their arrival times and energies let researchers estimate an energy release far greater than the light of the visible supernova.
+  description_long: null
+  hook: null
+  caveats: Model dependent. This estimate describes the energy released in neutrino cooling of the remnant.
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Supernova
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      conversion_note: Multiply by 10^−7 J/erg.
+      method: converted
+      original_value_text: 2e+46
+      source_locator: Kahana, Cooperstein and Baron (1987), abstract, inferred compact remnant binding energy
+      source_url: https://www.sciencedirect.com/science/article/pii/0370269387907271
+      source_value_text: (2.0 ± 0.50) × 10^53 erg.
+  source: https://www.sciencedirect.com/science/article/pii/0370269387907271
+  source_count: 2
+  sources:
+  - id: src:https-www-sciencedirect-com-science-article-pii-0370269387907271
+    url: https://www.sciencedirect.com/science/article/pii/0370269387907271
+    title: 0370269387907271
+    publisher: www.sciencedirect.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: estimated
+  qualifiers:
+    measurement: Compact remnant binding energy inferred from the SN 1987A neutrino burst in a cooling model.
+- id: obs:energy:scenario-energy-gamma-ray-burst
+  name: Gamma Ray Burst
+  value: 1.2e+48
+  description: The gamma rays from GRB 221009A came from a narrow jet pointed nearly toward Earth. To compare it with other bursts, astronomers ask how much energy the source would have needed to look that bright in every direction. This [isotropic-equivalent energy](https://science.nasa.gov/universe/gamma-ray-bursts-harvesting-knowledge-from-the-universes-most-powerful-explosions/) is much larger than the energy a narrowly directed jet actually radiates.
+  description_format: markdown
+  summary_short: Isotropic-equivalent prompt radiation energy of GRB 221009A.
+  description_medium: The gamma rays from GRB 221009A came from a narrow jet pointed nearly toward Earth. To compare it with other bursts, astronomers ask how much energy the source would have needed to look that bright in every direction. This [isotropic-equivalent energy](https://science.nasa.gov/universe/gamma-ray-bursts-harvesting-knowledge-from-the-universes-most-powerful-explosions/) is much larger than the energy a narrowly directed jet actually radiates.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Gamma Ray Burst
+    ingest_source: dataset/raw/curated/energy.json
+    source_trace:
+      conversion_note: Multiply by 10^−7 J/erg.
+      method: converted
+      original_value_text: '1.2e+48'
+      source_locator: Frederiks et al. (2023), Konus-Wind and SRG/ART-XC, abstract and isotropic energy estimate
+      source_url: https://arxiv.org/abs/2302.13383
+      source_value_text: Approximately 1.2 × 10^55 erg isotropic-equivalent prompt energy.
+  source: https://arxiv.org/abs/2302.13383
+  source_count: 2
+  sources:
+  - id: src:https-arxiv-org-abs-2302-13383
+    url: https://arxiv.org/abs/2302.13383
+    title: '2302.13383'
+    publisher: arxiv.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-energy-json
+    url: repo://dataset/raw/curated/energy.json
+    title: dataset/raw/curated/energy.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: estimated
+  qualifiers:
+    measurement: Isotropic-equivalent prompt radiation energy of GRB 221009A.
