@@ -912,7 +912,7 @@ class ItemEditor {
                 </div>
                 <div class="item-editor-form-group">
                     <label>Value *</label>
-                    <input type="number" name="value" step="any" value="${item.value || ''}" required>
+                    <input type="number" name="value" step="any" value="${item.value ?? ''}" required>
                 </div>
                 <div class="item-editor-form-group">
                     <label>Description</label>

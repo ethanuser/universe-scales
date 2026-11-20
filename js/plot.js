@@ -451,11 +451,25 @@ class PlotRenderer {
         
         return positionedItems;
     }
+
+    isOffAxisZero(item) {
+        return !this.isLinearScale() && item.convertedValue === 0;
+    }
+
+    itemX(item) {
+        return this.isOffAxisZero(item) ? 12 - this.margin.left : this.xScale(item.convertedValue);
+    }
+
+    itemLabel(item) {
+        if (!this.isOffAxisZero(item)) return item.name;
+        const unit = this.app.getCurrentUnitDefinition()?.symbol || 'SHU';
+        return `${item.name} (0 ${unit})`;
+    }
     
     calculateHorizontalOffsets(positionedItems) {
         // Add horizontal buffer for points near the left edge to prevent text overflow
         positionedItems.forEach(item => {
-            const xPosition = this.xScale(item.convertedValue);
+            const xPosition = this.itemX(item);
             const estimatedTextWidth = item.name.length * CONFIG.TEXT_WIDTH_ESTIMATE;
             const minXPosition = estimatedTextWidth + CONFIG.TEXT_BUFFER;
             
@@ -475,7 +489,7 @@ class PlotRenderer {
             .attr('class', 'vertical-lines-group');
         
         verticalLinesGroup.selectAll('.vertical-line')
-            .data(positionedItems)
+            .data(positionedItems.filter(item => !this.isOffAxisZero(item)))
             .enter().append('line')
             .attr('class', 'vertical-line')
             .attr('x1', d => this.xScale(d.convertedValue))
@@ -493,7 +507,7 @@ class PlotRenderer {
             .enter().append('g')
             .attr('class', 'item-group')
             .attr('transform', d => {
-                const x = this.xScale(d.convertedValue); // Keep points at true position
+                const x = this.itemX(d);
                 // Use yScale to convert yPosition (in domain units) to screen coordinates
                 // This ensures consistent positioning even when height changes
                 const y = this.yScale(d.yPosition);
@@ -501,7 +515,8 @@ class PlotRenderer {
             });
         
         // Item circles
-        const circle = itemGroup.append('circle')
+        const plottedGroups = itemGroup.filter(d => !this.isOffAxisZero(d));
+        const circle = plottedGroups.append('circle')
             .attr('class', 'plot-item')
             .attr('r', CONFIG.POINT_RADIUS)
             .attr('fill', CONFIG.POINT_FILL_COLOR)
@@ -511,7 +526,7 @@ class PlotRenderer {
 
         // On touch devices, add a generous invisible tap target around each item
         if (('ontouchstart' in window) || window.matchMedia('(hover: none)').matches) {
-            const tapTarget = itemGroup.append('circle')
+            const tapTarget = plottedGroups.append('circle')
                 .attr('class', 'tap-target')
                 .attr('r', CONFIG.TAP_TARGET_RADIUS) // larger hit area for fingers
                 .attr('fill', 'transparent')
@@ -557,6 +572,7 @@ class PlotRenderer {
         labelGroup.append('rect')
             .attr('class', 'label-hover-area')
             .attr('x', d => {
+                if (this.isOffAxisZero(d)) return 0;
                 const estimatedTextWidth = d.name.length * CONFIG.TEXT_WIDTH_ESTIMATE;
                 // Position to the left of the circle, same as text
                 return CONFIG.LABEL_OFFSET_X - estimatedTextWidth;
@@ -568,7 +584,7 @@ class PlotRenderer {
                     : CONFIG.LABEL_OFFSET_Y;
             }) // Start above the circle
             .attr('width', d => {
-                const estimatedTextWidth = d.name.length * CONFIG.TEXT_WIDTH_ESTIMATE;
+                const estimatedTextWidth = this.itemLabel(d).length * CONFIG.TEXT_WIDTH_ESTIMATE;
                 // Total width: text width + padding + circle diameter + padding
                 return estimatedTextWidth + CONFIG.LABEL_PADDING + (CONFIG.POINT_RADIUS * 2) + CONFIG.LABEL_CIRCLE_PADDING;
             })
@@ -677,14 +693,14 @@ class PlotRenderer {
         // Add the actual text with smart positioning
         labelGroup.append('text')
             .attr('class', 'item-label')
-            .attr('x', CONFIG.LABEL_OFFSET_X) // Keep text at consistent distance from point
+            .attr('x', d => this.isOffAxisZero(d) ? 0 : CONFIG.LABEL_OFFSET_X)
             .attr('dy', 0)
             .attr('font-size', CONFIG.LABEL_FONT_SIZE)
             .attr('fill', 'currentColor')
-            .attr('text-anchor', 'end') // Right-align text since it's to the left of the point
+            .attr('text-anchor', d => this.isOffAxisZero(d) ? 'start' : 'end')
             .attr('dominant-baseline', 'central')
             .attr('pointer-events', 'none')
-            .text(d => d.name);
+            .text(d => this.itemLabel(d));
     }
     
     updatePlot() {
@@ -700,7 +716,8 @@ class PlotRenderer {
         this.ensureXScaleMode();
         
         // Update scales
-        const values = allItems.map(item => item.convertedValue);
+        const values = allItems.filter(item => !this.isOffAxisZero(item)).map(item => item.convertedValue);
+        if (!values.length && allItems.length) values.push(1, 10);
         const extent = d3.extent(values);
         
         // Store actual item extent (for zoom limits)
@@ -911,7 +928,7 @@ class PlotRenderer {
         // This ensures items stay in the same relative position even when height changes
         this.mainGroup.selectAll('.item-group')
             .attr('transform', d => {
-                const x = this.xScale(d.convertedValue);
+                const x = this.itemX(d);
                 // yPosition is stored as distance from bottom in domain units (0 to itemsHeight)
                 // Use yScale to convert to screen coordinates, accounting for any height changes
                 const y = this.yScale(d.yPosition);
@@ -925,12 +942,6 @@ class PlotRenderer {
             .attr('y1', -this.margin.top)
             .attr('y2', this.height + this.margin.bottom)
             .attr('stroke-opacity', CONFIG.VERTICAL_LINE_OPACITY);
-        
-        // Update label positions - labels should follow their points
-        // The label x position is relative to the item-group transform, so it automatically follows
-        // We just need to ensure it uses the correct offset
-        this.mainGroup.selectAll('.item-label')
-            .attr('x', CONFIG.LABEL_OFFSET_X);
         
         // Update sticky top axis after zoom update
         if (this.app.updateStickyAxis) {
