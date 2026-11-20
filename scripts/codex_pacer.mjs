@@ -389,8 +389,10 @@ else if (cmd === 'merged' || cmd === 'drop') {
     if (!job) { console.error(`no job ${arg}`); process.exit(1); }
     job.status = cmd === 'merged' ? 'merged' : 'dropped';
     for (const c of job.claims || []) if (state.claims[c] === arg) delete state.claims[c];
+    // Each worktree is a full checkout (about 1 GB); the branch keeps the work.
+    if (job.dir && fs.existsSync(job.dir)) git('worktree', 'remove', '--force', job.dir);
     saveState(state);
-    log(`${arg} marked ${job.status}; claims released`);
+    log(`${arg} marked ${job.status}; claims released, worktree removed`);
 } else if (cmd === 'retry') {
     const job = state.jobs[arg];
     if (!job) { console.error(`no job ${arg}`); process.exit(1); }

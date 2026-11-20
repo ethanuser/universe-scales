@@ -66,7 +66,7 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
 - Review: check the diff, `handoff/<id>/REPORT.md` and tests; merge on the owner's OK; fold
   `handoff/<id>/AGENTS_ENTRY.md` in here; when shared exports (sqlite, jsonl) conflict, take the
   base and rerun `rebuild_dimension` for each merged dimension; then `codex_pacer.mjs merged <id>`
-  so the dimension can be queued again.
+  so the dimension can be queued again; it also removes the job's worktree (the branch stays).
 
 ## 2026-11-18 Volume display corrections (Codex)
 
