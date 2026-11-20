@@ -48,6 +48,16 @@ test('other dimensions group by powers of a thousand', () => {
     assert.deepEqual(runs.map(run => [run.label, run.indices]), [['Ones to hundreds', [0, 1]], ['Thousands', [2]], ['Millions', [3]]]);
 });
 
+test('sweet bell pepper exports as a sourced zero and has a picker band', () => {
+    const { items } = require('../exports/json/dimensions/scoville.json');
+    const { band } = require('../js/item-search.js');
+    const { itemLevel } = require('../js/item-status.js');
+    const bell = items.find(item => item.name === 'Sweet bell pepper');
+    assert.equal(bell.value, 0);
+    assert.equal(itemLevel(bell), 1);
+    assert.deepEqual(band(bell.value, 'scoville'), { key: 'zero', label: 'No heat', range: '0 SHU' });
+});
+
 test('powers of ten render with superscript digits, and one for ten to the zero', () => {
     const { power } = require('../js/item-search.js');
     assert.equal(power(-35), '10⁻³⁵');
