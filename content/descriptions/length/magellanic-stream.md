@@ -1,8 +1,8 @@
 ---
 dimension: length
 item_name: Magellanic Stream
-summary_short: An approximate arc length for the hydrogen stream and its Leading Arm.
+summary_short: The trailing hydrogen stream sweeps across at least 140 degrees of the sky.
 content_status: curated
 ---
 
-Radio maps trace a ribbon of hydrogen from the Magellanic Clouds across the sky. The trailing stream and its Leading Arm together span at least 200 degrees, more than half a turn. Placing that arc at roughly the Large Magellanic Cloud's distance gives a scale of about 180 kiloparsecs, or 600,000 light-years. [Absorption measurements toward stars](https://arxiv.org/abs/2503.14368) set lower limits along a few lines of sight, and the distance to most of the gas is still uncertain.
+Radio maps trace the trailing Magellanic Stream across at least 140 degrees of the sky. Placing that sweep at a constant distance of 55 kiloparsecs gives an illustrative arc length of about 440,000 light-years. [Absorption measurements toward stars](https://arxiv.org/abs/2503.14368) put the gas beyond 42 kiloparsecs in one region and beyond 20 kiloparsecs in another. Its distance along most of the trail remains uncertain, leaving the full physical length unresolved.
