@@ -2,22 +2,23 @@
   "base_unit": "pascal_seconds",
   "coverage_report": {
     "bin_count": 24,
-    "candidate_count": 33,
-    "candidate_shortfall_to_preferred_target": 17,
-    "duplicate_candidate_count": 1,
-    "empty_bin_count": 11,
+    "candidate_count": 37,
+    "candidate_shortfall_to_preferred_target": 13,
+    "duplicate_candidate_count": 0,
+    "empty_bin_count": 9,
     "preferred_max_items": 80,
     "preferred_target_items": 50,
-    "raw_candidate_count": 34,
+    "raw_candidate_count": 37,
     "required_min_items": 24,
-    "selected_count": 33,
-    "selected_primary_count": 13,
-    "selected_secondary_count": 20,
+    "selected_count": 37,
+    "selected_primary_count": 15,
+    "selected_secondary_count": 22,
     "selected_shortfall_to_required_min": 0,
     "source_class_distribution": {
-      "secondary_reference": 33
+      "official_dataset": 1,
+      "secondary_reference": 36
     },
-    "target_selected_count": 33
+    "target_selected_count": 37
   },
   "description_format": "markdown",
   "dimension": "viscosity",
@@ -28,45 +29,49 @@
   "items": [
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Liquid helium has an exceptionally low viscosity among ordinary fluids.",
+      "content_status": "curated",
+      "description": "Liquid helium near its boiling point has about one-sixth the viscosity of room-temperature air. At 4.2 K it still behaves as an ordinary liquid, with a small but measurable resistance to flow. Cool it below about 2.17 K and it enters a different regime, [superfluidity](https://en.wikipedia.org/wiki/Superfluid_helium-4), where part of the liquid can flow without viscous resistance.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Liquid helium has an exceptionally low viscosity among ordinary fluids.",
+      "description_medium": "Liquid helium near its boiling point has about one-sixth the viscosity of room-temperature air. At 4.2 K it still behaves as an ordinary liquid, with a small but measurable resistance to flow. Cool it below about 2.17 K and it enters a different regime, [superfluidity](https://en.wikipedia.org/wiki/Superfluid_helium-4), where part of the liquid can flow without viscous resistance.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Liquid helium near boiling",
         "ingest_source": "dataset/raw/curated/viscosity.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "3e-06",
-          "source_basis": "Representative viscosity of liquid helium near its boiling point.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Viscosity",
-          "source_value_text": "3 uPa*s"
+          "derivation_note": "Rounded NIST reference-correlation output. Multiply \u00b5Pa s by 10\u207b\u2076 to obtain Pa s.",
+          "method": "derived",
+          "original_value_text": "3.1682 \u00b5Pa s",
+          "source_basis": "NIST reference correlation for saturated liquid helium at 4.2 K, rounded to one significant figure.",
+          "source_locator": "Saturation data by temperature, 4.2 K, liquid viscosity column",
+          "source_unit": "\u00b5Pa s",
+          "source_url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7440597&Type=SatP&Digits=5&TLow=4.2&THigh=4.2&TInc=1&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF",
+          "source_value_text": "3.1682"
         }
       },
       "hook": null,
       "id": "obs:viscosity:entity-liquid-helium-viscosity",
       "name": "Liquid helium near boiling",
       "qualifiers": {
-        "measurement": "dynamic viscosity"
+        "measurement": "dynamic viscosity",
+        "pressure": "0.99076 bar, saturation",
+        "temperature": "4.2 K"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Viscosity",
+      "source": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7440597&Type=SatP&Digits=5&TLow=4.2&THigh=4.2&TInc=1&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-viscosity",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-webbook-nist-gov-cgi-fluid-cgi-action-load-id-c7440597-type-satp-digits-5-tlow-4-2-thigh-4-2-tinc-1-tunit-k-punit-bar-dunit-kg-2fm3-hunit-kj-2fkg-wunit-m-2fs-visunit-upa-s-stunit-n-2fm-refstate-def",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "webbook.nist.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Viscosity",
-          "url": "https://en.wikipedia.org/wiki/Viscosity"
+          "title": "fluid.cgi",
+          "url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7440597&Type=SatP&Digits=5&TLow=4.2&THigh=4.2&TInc=1&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF"
         },
         {
           "id": "src:repo-dataset-raw-curated-viscosity-json",
@@ -80,52 +85,57 @@
           "url": "repo://dataset/raw/curated/viscosity.json"
         }
       ],
-      "summary_short": "Liquid helium has an exceptionally low viscosity among ordinary fluids.",
+      "summary_short": "At 4.2 K, liquid helium has only about one-sixth the dynamic viscosity of room-temperature air.",
       "value": 3e-06,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Liquid hydrogen is still only in the tens-of-micropascal-second range.",
+      "content_status": "curated",
+      "description": "Liquid hydrogen around 20 K is slightly less viscous than room-temperature air. Even with its molecules packed closely enough to form a liquid, it takes little force to slide one layer past another. The comparison is for [saturated liquid](https://en.wikipedia.org/wiki/Vapor%E2%80%93liquid_equilibrium), where liquid and vapor can coexist at the same temperature and pressure.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Liquid hydrogen is still only in the tens-of-micropascal-second range.",
+      "description_medium": "Liquid hydrogen around 20 K is slightly less viscous than room-temperature air. Even with its molecules packed closely enough to form a liquid, it takes little force to slide one layer past another. The comparison is for [saturated liquid](https://en.wikipedia.org/wiki/Vapor%E2%80%93liquid_equilibrium), where liquid and vapor can coexist at the same temperature and pressure.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Liquid hydrogen",
         "ingest_source": "dataset/raw/curated/viscosity.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "1.3e-05",
-          "source_basis": "Representative liquid-hydrogen viscosity.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Liquid_hydrogen",
-          "source_value_text": "13 uPa*s"
+          "derivation_note": "Rounded NIST reference-correlation output. Multiply \u00b5Pa s by 10\u207b\u2076 to obtain Pa s.",
+          "method": "derived",
+          "original_value_text": "13.456 \u00b5Pa s",
+          "source_basis": "NIST reference correlation for saturated normal hydrogen at 20.4 K, rounded to two significant figures.",
+          "source_locator": "Saturation data by temperature, 20.4 K, liquid viscosity column",
+          "source_unit": "\u00b5Pa s",
+          "source_url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C1333740&Type=SatP&Digits=5&TLow=20.4&THigh=20.4&TInc=1&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF",
+          "source_value_text": "13.456"
         }
       },
       "hook": null,
       "id": "obs:viscosity:entity-liquid-hydrogen-viscosity",
       "name": "Liquid hydrogen",
       "qualifiers": {
-        "measurement": "dynamic viscosity"
+        "material": "normal hydrogen",
+        "measurement": "dynamic viscosity",
+        "pressure": "1.0226 bar, saturation",
+        "temperature": "20.4 K"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Liquid_hydrogen",
+      "source": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C1333740&Type=SatP&Digits=5&TLow=20.4&THigh=20.4&TInc=1&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-liquid-hydrogen",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-webbook-nist-gov-cgi-fluid-cgi-action-load-id-c1333740-type-satp-digits-5-tlow-20-4-thigh-20-4-tinc-1-tunit-k-punit-bar-dunit-kg-2fm3-hunit-kj-2fkg-wunit-m-2fs-visunit-upa-s-stunit-n-2fm-refstate-def",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "webbook.nist.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Liquid hydrogen",
-          "url": "https://en.wikipedia.org/wiki/Liquid_hydrogen"
+          "title": "fluid.cgi",
+          "url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C1333740&Type=SatP&Digits=5&TLow=20.4&THigh=20.4&TInc=1&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF"
         },
         {
           "id": "src:repo-dataset-raw-curated-viscosity-json",
@@ -139,53 +149,56 @@
           "url": "repo://dataset/raw/curated/viscosity.json"
         }
       ],
-      "summary_short": "Liquid hydrogen is still only in the tens-of-micropascal-second range.",
+      "summary_short": "Liquid hydrogen near 20 K has a lower dynamic viscosity than room-temperature air.",
       "value": 1.3e-05,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Carbon dioxide gas has a room-temperature viscosity comparable to other common gases.",
+      "content_status": "curated",
+      "description": "Carbon dioxide gas at 25 \u00b0C and one atmosphere is slightly less viscous than air at the same temperature. In a gas, molecules crossing between faster and slower layers carry [momentum](https://en.wikipedia.org/wiki/Momentum) with them. How that momentum is transferred depends on the gas, which is why carbon dioxide can be denser than air while offering less resistance to this kind of motion.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Carbon dioxide gas has a room-temperature viscosity comparable to other common gases.",
+      "description_medium": "Carbon dioxide gas at 25 \u00b0C and one atmosphere is slightly less viscous than air at the same temperature. In a gas, molecules crossing between faster and slower layers carry [momentum](https://en.wikipedia.org/wiki/Momentum) with them. How that momentum is transferred depends on the gas, which is why carbon dioxide can be denser than air while offering less resistance to this kind of motion.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Carbon dioxide gas at room temperature",
         "ingest_source": "dataset/raw/curated/viscosity.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "1.5e-05",
-          "source_basis": "Representative dynamic viscosity of CO2 gas near room temperature.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Viscosity",
-          "source_value_text": "15 uPa*s"
+          "derivation_note": "Rounded NIST reference-correlation output. Multiply \u00b5Pa s by 10\u207b\u2076 to obtain Pa s.",
+          "method": "derived",
+          "original_value_text": "14.915 \u00b5Pa s",
+          "source_basis": "NIST reference correlation at 25 \u00b0C and one atmosphere, rounded to two significant figures.",
+          "source_locator": "Isobaric data, 25 \u00b0C and 1.01325 bar, vapor row",
+          "source_unit": "\u00b5Pa s",
+          "source_url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C124389&Type=IsoBar&Digits=5&P=1.01325&TLow=25&THigh=25&TInc=1&TUnit=C&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF",
+          "source_value_text": "14.915"
         }
       },
       "hook": null,
       "id": "obs:viscosity:entity-carbon-dioxide-viscosity",
       "name": "Carbon dioxide gas at room temperature",
       "qualifiers": {
-        "assumption": "near room temperature",
-        "measurement": "dynamic viscosity"
+        "measurement": "dynamic viscosity",
+        "pressure": "101.325 kPa",
+        "temperature": "25 \u00b0C"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Viscosity",
+      "source": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C124389&Type=IsoBar&Digits=5&P=1.01325&TLow=25&THigh=25&TInc=1&TUnit=C&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-viscosity",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-webbook-nist-gov-cgi-fluid-cgi-action-load-id-c124389-type-isobar-digits-5-p-1-01325-tlow-25-thigh-25-tinc-1-tunit-c-punit-bar-dunit-kg-2fm3-hunit-kj-2fkg-wunit-m-2fs-visunit-upa-s-stunit-n-2fm-refstate-def",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "webbook.nist.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Viscosity",
-          "url": "https://en.wikipedia.org/wiki/Viscosity"
+          "title": "fluid.cgi",
+          "url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C124389&Type=IsoBar&Digits=5&P=1.01325&TLow=25&THigh=25&TInc=1&TUnit=C&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF"
         },
         {
           "id": "src:repo-dataset-raw-curated-viscosity-json",
@@ -199,112 +212,57 @@
           "url": "repo://dataset/raw/curated/viscosity.json"
         }
       ],
-      "summary_short": "Carbon dioxide gas has a room-temperature viscosity comparable to other common gases.",
+      "summary_short": "Carbon dioxide at 25 \u00b0C is a little less viscous than air at the same temperature.",
       "value": 1.5e-05,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Air is thin enough that its viscosity is only a few tens of micropascal-seconds.",
+      "content_status": "curated",
+      "description": "The standard atmosphere uses dry air at 15 \u00b0C for its sea-level reference. Air\u2019s viscosity is small, but it matters right next to a surface, where the air slows from the speed of the surrounding flow to the speed of the surface. In this [boundary layer](https://en.wikipedia.org/wiki/Boundary_layer), even air\u2019s slight resistance to shearing contributes to drag.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Air is thin enough that its viscosity is only a few tens of micropascal-seconds.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Air at room temperature",
-        "ingest_source": "dataset/raw/curated/viscosity.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "1.8e-05",
-          "source_basis": "Representative dynamic viscosity of air at room temperature.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Viscosity",
-          "source_value_text": "18 uPa*s"
-        }
-      },
-      "hook": null,
-      "id": "obs:viscosity:entity-air-room-temperature-viscosity",
-      "name": "Air at room temperature",
-      "qualifiers": {
-        "assumption": "near room temperature",
-        "measurement": "dynamic viscosity"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Viscosity",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-viscosity",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Viscosity",
-          "url": "https://en.wikipedia.org/wiki/Viscosity"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-viscosity-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/viscosity.json",
-          "url": "repo://dataset/raw/curated/viscosity.json"
-        }
-      ],
-      "summary_short": "Air is thin enough that its viscosity is only a few tens of micropascal-seconds.",
-      "value": 1.8e-05,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Air provides a low-viscosity gas reference point.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Air provides a low-viscosity gas reference point.",
+      "description_medium": "The standard atmosphere uses dry air at 15 \u00b0C for its sea-level reference. Air\u2019s viscosity is small, but it matters right next to a surface, where the air slows from the speed of the surrounding flow to the speed of the surface. In this [boundary layer](https://en.wikipedia.org/wiki/Boundary_layer), even air\u2019s slight resistance to shearing contributes to drag.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Air",
         "ingest_source": "dataset/raw/curated/viscosity.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "1.8e-05",
-          "source_basis": "Representative dynamic viscosity of air at room temperature.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Air",
-          "source_value_text": "1.8e-05"
+          "derivation_note": "Rounded from the standard model\u2019s tabulated sea-level viscosity.",
+          "method": "derived",
+          "original_value_text": "1.7894 \u00d7 10\u207b\u2075 Pa s",
+          "source_basis": "U.S. Standard Atmosphere dry-air reference at sea level, rounded to two significant figures.",
+          "source_locator": "Table 2B, sea-level dynamic viscosity, \u00b5\u2080",
+          "source_unit": "Pa s",
+          "source_url": "https://ntrs.nasa.gov/api/citations/19770009539/downloads/19770009539.pdf",
+          "source_value_text": "1.7894 \u00d7 10\u207b\u2075"
         }
       },
       "hook": null,
       "id": "obs:viscosity:scenario-viscosity-air",
       "name": "Air",
       "qualifiers": {
-        "measurement": "dynamic viscosity"
+        "material": "U.S. Standard Atmosphere dry air at sea level",
+        "measurement": "dynamic viscosity",
+        "pressure": "101.325 kPa",
+        "temperature": "15 \u00b0C"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Air",
+      "source": "https://ntrs.nasa.gov/api/citations/19770009539/downloads/19770009539.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-air",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-ntrs-nasa-gov-api-citations-19770009539-downloads-19770009539-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "NASA",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Air",
-          "url": "https://en.wikipedia.org/wiki/Air"
+          "title": "19770009539.pdf",
+          "url": "https://ntrs.nasa.gov/api/citations/19770009539/downloads/19770009539.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-viscosity-json",
@@ -318,52 +276,57 @@
           "url": "repo://dataset/raw/curated/viscosity.json"
         }
       ],
-      "summary_short": "Air provides a low-viscosity gas reference point.",
+      "summary_short": "Standard sea-level air has a dynamic viscosity of about 18 micropascal-seconds at 15 \u00b0C.",
       "value": 1.8e-05,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Acetone is substantially thinner than water.",
+      "content_status": "curated",
+      "description": "Dry air at 25 \u00b0C has about one-fiftieth the viscosity of room-temperature water. When the air warms, its molecules move faster and transfer more momentum between layers of gas. That dependence on temperature is captured by [Sutherland\u2019s law](https://en.wikipedia.org/wiki/Temperature_dependence_of_viscosity#Viscosity_of_gases), the relationship used here for air near atmospheric pressure.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Acetone is substantially thinner than water.",
+      "description_medium": "Dry air at 25 \u00b0C has about one-fiftieth the viscosity of room-temperature water. When the air warms, its molecules move faster and transfer more momentum between layers of gas. That dependence on temperature is captured by [Sutherland\u2019s law](https://en.wikipedia.org/wiki/Temperature_dependence_of_viscosity#Viscosity_of_gases), the relationship used here for air near atmospheric pressure.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Acetone",
+        "canonical_name": "Air at room temperature",
         "ingest_source": "dataset/raw/curated/viscosity.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.00032",
-          "source_basis": "Representative acetone viscosity near room temperature.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Acetone",
-          "source_value_text": "0.32 mPa*s"
+          "derivation_note": "Evaluate 1.458 \u00d7 10\u207b\u2076 \u00d7 T^(3/2) / (T + 110.4) with T = 298.15 K and round to three significant figures.",
+          "method": "derived",
+          "original_value_text": "1.458 \u00d7 10\u207b\u2076; 110.4 kg/(m s K^\u00bd); K",
+          "source_basis": "U.S. Standard Atmosphere dry-air model evaluated at 298.15 K.",
+          "source_locator": "Part 1, \u00a71.3.11, Eq. 51 and Table 2B",
+          "source_unit": "kg/(m s K^\u00bd); K",
+          "source_url": "https://ntrs.nasa.gov/api/citations/19770009539/downloads/19770009539.pdf",
+          "source_value_text": "1.458 \u00d7 10\u207b\u2076; 110.4"
         }
       },
       "hook": null,
-      "id": "obs:viscosity:entity-acetone-viscosity",
-      "name": "Acetone",
+      "id": "obs:viscosity:entity-air-room-temperature-viscosity",
+      "name": "Air at room temperature",
       "qualifiers": {
-        "measurement": "dynamic viscosity"
+        "material": "dry air",
+        "measurement": "dynamic viscosity",
+        "pressure": "near one atmosphere",
+        "temperature": "25 \u00b0C"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Acetone",
+      "source": "https://ntrs.nasa.gov/api/citations/19770009539/downloads/19770009539.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-acetone",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-ntrs-nasa-gov-api-citations-19770009539-downloads-19770009539-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "NASA",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Acetone",
-          "url": "https://en.wikipedia.org/wiki/Acetone"
+          "title": "19770009539.pdf",
+          "url": "https://ntrs.nasa.gov/api/citations/19770009539/downloads/19770009539.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-viscosity-json",
@@ -377,52 +340,57 @@
           "url": "repo://dataset/raw/curated/viscosity.json"
         }
       ],
-      "summary_short": "Acetone is substantially thinner than water.",
-      "value": 0.00032,
-      "value_type": "measured",
+      "summary_short": "Room-temperature air has about one-fiftieth the dynamic viscosity of liquid water.",
+      "value": 1.84e-05,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Gasoline is much less viscous than water.",
+      "content_status": "curated",
+      "description": "Liquid nitrogen near its normal boiling point has roughly one-sixth the viscosity of room-temperature water. It resists flow much more than liquid hydrogen does near its own boiling point, even though both pour freely. The figure is for the liquid itself. The bubbles and fog seen when it meets a warm surface come from boiling and condensation in the surrounding air.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Gasoline is much less viscous than water.",
+      "description_medium": "Liquid nitrogen near its normal boiling point has roughly one-sixth the viscosity of room-temperature water. It resists flow much more than liquid hydrogen does near its own boiling point, even though both pour freely. The figure is for the liquid itself. The bubbles and fog seen when it meets a warm surface come from boiling and condensation in the surrounding air.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Gasoline",
+        "canonical_name": "Liquid nitrogen",
         "ingest_source": "dataset/raw/curated/viscosity.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.0006",
-          "source_basis": "Representative gasoline viscosity.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Gasoline",
-          "source_value_text": "0.6 mPa*s"
+          "derivation_note": "Rounded NIST reference-correlation output. Multiply \u00b5Pa s by 10\u207b\u2076 to obtain Pa s.",
+          "method": "derived",
+          "original_value_text": "160.38 \u00b5Pa s",
+          "source_basis": "NIST reference correlation for saturated liquid nitrogen near its normal boiling point.",
+          "source_locator": "Saturation data by temperature, 77.4 K, liquid viscosity column",
+          "source_unit": "\u00b5Pa s",
+          "source_url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7727379&Type=SatP&Digits=5&TLow=77.4&THigh=77.4&TInc=1&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF",
+          "source_value_text": "160.38"
         }
       },
       "hook": null,
-      "id": "obs:viscosity:entity-gasoline-viscosity",
-      "name": "Gasoline",
+      "id": "obs:viscosity:entity-liquid-nitrogen-viscosity",
+      "name": "Liquid nitrogen",
       "qualifiers": {
-        "measurement": "dynamic viscosity"
+        "material": "pure nitrogen",
+        "measurement": "dynamic viscosity",
+        "pressure": "1.0186 bar, saturation",
+        "temperature": "77.4 K"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Gasoline",
+      "source": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7727379&Type=SatP&Digits=5&TLow=77.4&THigh=77.4&TInc=1&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-gasoline",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-webbook-nist-gov-cgi-fluid-cgi-action-load-id-c7727379-type-satp-digits-5-tlow-77-4-thigh-77-4-tinc-1-tunit-k-punit-bar-dunit-kg-2fm3-hunit-kj-2fkg-wunit-m-2fs-visunit-upa-s-stunit-n-2fm-refstate-def",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "webbook.nist.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Gasoline",
-          "url": "https://en.wikipedia.org/wiki/Gasoline"
+          "title": "fluid.cgi",
+          "url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7727379&Type=SatP&Digits=5&TLow=77.4&THigh=77.4&TInc=1&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF"
         },
         {
           "id": "src:repo-dataset-raw-curated-viscosity-json",
@@ -436,112 +404,56 @@
           "url": "repo://dataset/raw/curated/viscosity.json"
         }
       ],
-      "summary_short": "Gasoline is much less viscous than water.",
-      "value": 0.0006,
-      "value_type": "measured",
+      "summary_short": "Liquid nitrogen near its normal boiling point has about one-sixth the viscosity of room-temperature water.",
+      "value": 0.00016,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Water sets the familiar baseline of about one millipascal-second.",
+      "content_status": "curated",
+      "description": "Water just short of boiling, at 95 \u00b0C, has less than a third of its room-temperature viscosity. Heat makes it easier for neighboring molecules to move past one another. In [laminar flow](https://en.wikipedia.org/wiki/Laminar_flow), where liquid moves in smooth layers, that change means less pressure is needed to push the same volume per second through a narrow tube.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Water sets the familiar baseline of about one millipascal-second.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Liquid water at room temperature",
-        "ingest_source": "dataset/raw/curated/viscosity.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.001",
-          "source_basis": "Representative dynamic viscosity of water near room temperature.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Viscosity",
-          "source_value_text": "1.0 mPa*s"
-        }
-      },
-      "hook": null,
-      "id": "obs:viscosity:entity-water-room-temperature-viscosity",
-      "name": "Liquid water at room temperature",
-      "qualifiers": {
-        "assumption": "near room temperature",
-        "measurement": "dynamic viscosity"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Viscosity",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-viscosity",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Viscosity",
-          "url": "https://en.wikipedia.org/wiki/Viscosity"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-viscosity-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/viscosity.json",
-          "url": "repo://dataset/raw/curated/viscosity.json"
-        }
-      ],
-      "summary_short": "Water sets the familiar baseline of about one millipascal-second.",
-      "value": 0.001,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Water is the classic low-viscosity liquid reference.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Water is the classic low-viscosity liquid reference.",
+      "description_medium": "Water just short of boiling, at 95 \u00b0C, has less than a third of its room-temperature viscosity. Heat makes it easier for neighboring molecules to move past one another. In [laminar flow](https://en.wikipedia.org/wiki/Laminar_flow), where liquid moves in smooth layers, that change means less pressure is needed to push the same volume per second through a narrow tube.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Water",
         "ingest_source": "dataset/raw/curated/viscosity.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.001",
-          "source_basis": "Representative dynamic viscosity of water at room temperature.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Water",
-          "source_value_text": "0.001"
+          "derivation_note": "Rounded NIST reference-correlation output. Multiply \u00b5Pa s by 10\u207b\u2076 to obtain Pa s.",
+          "method": "derived",
+          "original_value_text": "297.09 \u00b5Pa s",
+          "source_basis": "NIST reference correlation for liquid water at 95 \u00b0C and one atmosphere.",
+          "source_locator": "Isobaric data, 95 \u00b0C and 1.01325 bar, liquid row",
+          "source_unit": "\u00b5Pa s",
+          "source_url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7732185&Type=IsoBar&Digits=5&P=1.01325&TLow=95&THigh=95&TInc=1&TUnit=C&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF",
+          "source_value_text": "297.09"
         }
       },
       "hook": null,
       "id": "obs:viscosity:scenario-viscosity-water",
       "name": "Water",
       "qualifiers": {
-        "measurement": "dynamic viscosity"
+        "measurement": "dynamic viscosity",
+        "pressure": "101.325 kPa",
+        "temperature": "95 \u00b0C"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Water",
+      "source": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7732185&Type=IsoBar&Digits=5&P=1.01325&TLow=95&THigh=95&TInc=1&TUnit=C&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-water",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-webbook-nist-gov-cgi-fluid-cgi-action-load-id-c7732185-type-isobar-digits-5-p-1-01325-tlow-95-thigh-95-tinc-1-tunit-c-punit-bar-dunit-kg-2fm3-hunit-kj-2fkg-wunit-m-2fs-visunit-upa-s-stunit-n-2fm-refstate-def",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "webbook.nist.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Water",
-          "url": "https://en.wikipedia.org/wiki/Water"
+          "title": "fluid.cgi",
+          "url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7732185&Type=IsoBar&Digits=5&P=1.01325&TLow=95&THigh=95&TInc=1&TUnit=C&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF"
         },
         {
           "id": "src:repo-dataset-raw-curated-viscosity-json",
@@ -555,52 +467,245 @@
           "url": "repo://dataset/raw/curated/viscosity.json"
         }
       ],
-      "summary_short": "Water is the classic low-viscosity liquid reference.",
-      "value": 0.001,
+      "summary_short": "Water at 95 \u00b0C has less than one-third the dynamic viscosity it has at 20 \u00b0C.",
+      "value": 0.000297,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Acetone at 25 \u00b0C has about a third the viscosity of water at that temperature. It is a useful solvent for comparing how quickly dissolved molecules move through liquids, since lower viscosity generally makes [diffusion](https://en.wikipedia.org/wiki/Diffusion) easier. The thickness you feel when pouring acetone and the speed at which something dissolves also depend on other properties of the liquid and solute.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Acetone at 25 \u00b0C has about a third the viscosity of water at that temperature. It is a useful solvent for comparing how quickly dissolved molecules move through liquids, since lower viscosity generally makes [diffusion](https://en.wikipedia.org/wiki/Diffusion) easier. The thickness you feel when pouring acetone and the speed at which something dissolves also depend on other properties of the liquid and solute.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Acetone",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "method": "direct",
+          "original_value_text": "0.0003027 Pa s",
+          "source_basis": "Measured viscosity of pure liquid acetone at 25 \u00b0C and atmospheric pressure, rounded to three significant figures.",
+          "source_locator": "Pure acetone viscosity series, 298.15 K. Also the pure-acetone endpoint of Table 2 in the paper.",
+          "source_unit": "Pa s",
+          "source_url": "https://trc.nist.gov/ThermoML/10.1021/je900523k.html",
+          "source_value_text": "0.0003027"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:entity-acetone-viscosity",
+      "name": "Acetone",
+      "qualifiers": {
+        "measurement": "dynamic viscosity",
+        "pressure": "atmospheric",
+        "temperature": "25 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://trc.nist.gov/ThermoML/10.1021/je900523k.html",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-trc-nist-gov-thermoml-10-1021-je900523k-html",
+          "license_text": null,
+          "note": null,
+          "publisher": "trc.nist.gov",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "je900523k.html",
+          "url": "https://trc.nist.gov/ThermoML/10.1021/je900523k.html"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "Acetone at 25 \u00b0C is roughly a third as viscous as water.",
+      "value": 0.000303,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Seawater is only slightly more viscous than fresh water.",
+      "content_status": "curated",
+      "description": "This gasoline had about two-fifths the viscosity of water at 20 \u00b0C. Fuel labs often report [kinematic viscosity](https://en.wikipedia.org/wiki/Viscosity#Kinematic_viscosity), which expresses the resistance to flow relative to the liquid\u2019s density. Accounting for both properties puts this sample close to acetone on the scale. Gasoline is a blend, so the comparison is for the fuel tested before ethanol was added.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Seawater is only slightly more viscous than fresh water.",
+      "description_medium": "This gasoline had about two-fifths the viscosity of water at 20 \u00b0C. Fuel labs often report [kinematic viscosity](https://en.wikipedia.org/wiki/Viscosity#Kinematic_viscosity), which expresses the resistance to flow relative to the liquid\u2019s density. Accounting for both properties puts this sample close to acetone on the scale. Gasoline is a blend, so the comparison is for the fuel tested before ethanol was added.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Gasoline",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "derivation_note": "0.490 \u00d7 10\u207b\u2076 m\u00b2/s \u00d7 769 kg/m\u00b3 = 0.00037681 Pa s, rounded to three significant figures.",
+          "method": "derived",
+          "original_value_text": "0.490 and 0.769 mm\u00b2/s and g/cm\u00b3",
+          "source_basis": "Dynamic viscosity calculated from the measured kinematic viscosity and density of the study\u2019s 95-RON gasoline before blending.",
+          "source_locator": "Table 2, gasoline feedstock, ASTM D445 kinematic viscosity and ASTM D4052 density at 20 \u00b0C",
+          "source_unit": "mm\u00b2/s and g/cm\u00b3",
+          "source_url": "https://umpir.ump.edu.my/id/eprint/42870/1/Influence%20of%20PODE1%20additive%20into%20ethanol-gasoline%20blends%20%28E10%29.pdf",
+          "source_value_text": "0.490 and 0.769"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:entity-gasoline-viscosity",
+      "name": "Gasoline",
+      "qualifiers": {
+        "material": "95-RON gasoline before ethanol blending",
+        "measurement": "dynamic viscosity",
+        "temperature": "20 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://umpir.ump.edu.my/id/eprint/42870/1/Influence%20of%20PODE1%20additive%20into%20ethanol-gasoline%20blends%20%28E10%29.pdf",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-umpir-ump-edu-my-id-eprint-42870-1-influence-20of-20pode1-20additive-20into-20ethanol-gasoline-20blends-20-28e10-29-pdf",
+          "license_text": null,
+          "note": null,
+          "publisher": "umpir.ump.edu.my",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "Influence of PODE1 additive into ethanol-gasoline blends (E10).pdf",
+          "url": "https://umpir.ump.edu.my/id/eprint/42870/1/Influence%20of%20PODE1%20additive%20into%20ethanol-gasoline%20blends%20%28E10%29.pdf"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "One unleaded gasoline sample at 20 \u00b0C had about two-fifths the dynamic viscosity of water.",
+      "value": 0.000377,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "At 20 \u00b0C, liquid water has a viscosity of almost exactly one millipascal-second, the same as one [centipoise](https://en.wikipedia.org/wiki/Poise). That makes it a handy reference for calibrating instruments and comparing familiar liquids. At the same temperature, seawater is only a little more viscous, while olive oil can be about eighty times as viscous.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "At 20 \u00b0C, liquid water has a viscosity of almost exactly one millipascal-second, the same as one [centipoise](https://en.wikipedia.org/wiki/Poise). That makes it a handy reference for calibrating instruments and comparing familiar liquids. At the same temperature, seawater is only a little more viscous, while olive oil can be about eighty times as viscous.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Liquid water at room temperature",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "derivation_note": "Rounded NIST reference-correlation output. Multiply \u00b5Pa s by 10\u207b\u2076 to obtain Pa s.",
+          "method": "derived",
+          "original_value_text": "1001.6 \u00b5Pa s",
+          "source_basis": "NIST reference correlation for liquid water at 20 \u00b0C and one atmosphere, rounded to 1.0 mPa s.",
+          "source_locator": "Isobaric data, 20 \u00b0C and 1.01325 bar, liquid row",
+          "source_unit": "\u00b5Pa s",
+          "source_url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7732185&Type=IsoBar&Digits=5&P=1.01325&TLow=20&THigh=20&TInc=1&TUnit=C&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF",
+          "source_value_text": "1001.6"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:entity-water-room-temperature-viscosity",
+      "name": "Liquid water at room temperature",
+      "qualifiers": {
+        "measurement": "dynamic viscosity",
+        "pressure": "101.325 kPa",
+        "temperature": "20 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7732185&Type=IsoBar&Digits=5&P=1.01325&TLow=20&THigh=20&TInc=1&TUnit=C&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-webbook-nist-gov-cgi-fluid-cgi-action-load-id-c7732185-type-isobar-digits-5-p-1-01325-tlow-20-thigh-20-tinc-1-tunit-c-punit-bar-dunit-kg-2fm3-hunit-kj-2fkg-wunit-m-2fs-visunit-upa-s-stunit-n-2fm-refstate-def",
+          "license_text": null,
+          "note": null,
+          "publisher": "webbook.nist.gov",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "fluid.cgi",
+          "url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7732185&Type=IsoBar&Digits=5&P=1.01325&TLow=20&THigh=20&TInc=1&TUnit=C&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "At 20 \u00b0C, water is almost exactly one millipascal-second.",
+      "value": 0.001,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "At 20 \u00b0C, seawater with about 35 grams of dissolved salts per kilogram is roughly 8% more viscous than fresh water. Dissolved salts raise the resistance to flow at the same temperature. Temperature can have a larger effect than ordinary differences in [salinity](https://en.wikipedia.org/wiki/Salinity), so cooling a seawater sample can move it farther along the scale than adding a little salt.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "At 20 \u00b0C, seawater with about 35 grams of dissolved salts per kilogram is roughly 8% more viscous than fresh water. Dissolved salts raise the resistance to flow at the same temperature. Temperature can have a larger effect than ordinary differences in [salinity](https://en.wikipedia.org/wiki/Salinity), so cooling a seawater sample can move it farther along the scale than adding a little salt.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Seawater",
         "ingest_source": "dataset/raw/curated/viscosity.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.00108",
-          "source_basis": "Representative seawater viscosity.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Seawater",
-          "source_value_text": "1.08 mPa*s"
+          "derivation_note": "Evaluate the published seawater viscosity fit at 20 \u00b0C and salinity 0.035 kg/kg to obtain 0.00107663 Pa s, rounded to three significant figures.",
+          "method": "derived",
+          "original_value_text": "20 and 35 \u00b0C and g/kg",
+          "source_basis": "Reference seawater at 20 \u00b0C and 35 g/kg salinity, at atmospheric pressure.",
+          "source_locator": "Sharqawy, Lienhard and Zubair (2010), \u00a75, Eqs. 22\u201323",
+          "source_unit": "\u00b0C and g/kg",
+          "source_url": "https://web.mit.edu/lienhard/www/papers/journal/Thermophysical_properties_of_seawater-DWT-16-354-2010.pdf",
+          "source_value_text": "20 and 35"
         }
       },
       "hook": null,
       "id": "obs:viscosity:entity-seawater-viscosity",
       "name": "Seawater",
       "qualifiers": {
-        "measurement": "dynamic viscosity"
+        "material": "35 g/kg salinity",
+        "measurement": "dynamic viscosity",
+        "pressure": "atmospheric",
+        "temperature": "20 \u00b0C"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Seawater",
+      "source": "https://web.mit.edu/lienhard/www/papers/journal/Thermophysical_properties_of_seawater-DWT-16-354-2010.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-seawater",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-web-mit-edu-lienhard-www-papers-journal-thermophysical-properties-of-seawater-dwt-16-354-2010-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "web.mit.edu",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Seawater",
-          "url": "https://en.wikipedia.org/wiki/Seawater"
+          "title": "Thermophysical properties of seawater-DWT-16-354-2010.pdf",
+          "url": "https://web.mit.edu/lienhard/www/papers/journal/Thermophysical_properties_of_seawater-DWT-16-354-2010.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-viscosity-json",
@@ -614,53 +719,57 @@
           "url": "repo://dataset/raw/curated/viscosity.json"
         }
       ],
-      "summary_short": "Seawater is only slightly more viscous than fresh water.",
+      "summary_short": "Seawater at 20 \u00b0C and ocean salinity is about 8% more viscous than fresh water.",
       "value": 0.00108,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Ethanol is only slightly more viscous than water.",
+      "content_status": "curated",
+      "description": "Pure ethanol at 25 \u00b0C is more viscous than water at the same temperature, even though a volume of ethanol weighs less. Its molecules can form [hydrogen bonds](https://en.wikipedia.org/wiki/Hydrogen_bond), and neighboring molecules must rearrange as the liquid flows. Adding water changes those interactions, so mixtures such as diluted alcohol have their own place on the scale.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Ethanol is only slightly more viscous than water.",
+      "description_medium": "Pure ethanol at 25 \u00b0C is more viscous than water at the same temperature, even though a volume of ethanol weighs less. Its molecules can form [hydrogen bonds](https://en.wikipedia.org/wiki/Hydrogen_bond), and neighboring molecules must rearrange as the liquid flows. Adding water changes those interactions, so mixtures such as diluted alcohol have their own place on the scale.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Ethanol",
         "ingest_source": "dataset/raw/curated/viscosity.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.0011",
-          "source_basis": "Representative ethanol viscosity near room temperature.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Ethanol",
-          "source_value_text": "1.1 mPa*s"
+          "derivation_note": "Evaluate Eq. 13 at 298.15 K with \u03b8 = 273.15/298.15 to obtain 1084.4 \u00b5Pa s, rounded to two significant figures. Multiply \u00b5Pa s by 10\u207b\u2076 to obtain Pa s.",
+          "method": "derived",
+          "original_value_text": "25 and 0.1 \u00b0C and MPa",
+          "source_basis": "Reference correlation for pure liquid ethanol at 25 \u00b0C and 0.1 MPa, rounded to two significant figures.",
+          "source_locator": "Sotiriadou et al., \u00a72.5, Eq. 13, atmospheric-pressure correlation",
+          "source_unit": "\u00b0C and MPa",
+          "source_url": "https://link.springer.com/article/10.1007/s10765-022-03149-z",
+          "source_value_text": "25 and 0.1"
         }
       },
       "hook": null,
       "id": "obs:viscosity:entity-ethanol-viscosity",
       "name": "Ethanol",
       "qualifiers": {
-        "assumption": "near room temperature",
-        "measurement": "dynamic viscosity"
+        "material": "pure ethanol",
+        "measurement": "dynamic viscosity",
+        "pressure": "0.1 MPa",
+        "temperature": "25 \u00b0C"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Ethanol",
+      "source": "https://link.springer.com/article/10.1007/s10765-022-03149-z",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-ethanol",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-link-springer-com-article-10-1007-s10765-022-03149-z",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "link.springer.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Ethanol",
-          "url": "https://en.wikipedia.org/wiki/Ethanol"
+          "title": "s10765-022-03149-z",
+          "url": "https://link.springer.com/article/10.1007/s10765-022-03149-z"
         },
         {
           "id": "src:repo-dataset-raw-curated-viscosity-json",
@@ -674,52 +783,56 @@
           "url": "repo://dataset/raw/curated/viscosity.json"
         }
       ],
-      "summary_short": "Ethanol is only slightly more viscous than water.",
+      "summary_short": "At 25 \u00b0C, pure ethanol is modestly more viscous than water.",
       "value": 0.0011,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Milk is a bit more viscous than water.",
+      "content_status": "curated",
+      "description": "Whole milk at 20 \u00b0C is about twice as viscous as water. The liquid carries proteins and tiny droplets of fat, an [emulsion](https://en.wikipedia.org/wiki/Emulsion) that adds resistance to flow. The same milk in this study rose from 1.75 to 2.5 millipascal-seconds when cooled by ten degrees, a change that matters when sizing pumps for cold milk.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Milk is a bit more viscous than water.",
+      "description_medium": "Whole milk at 20 \u00b0C is about twice as viscous as water. The liquid carries proteins and tiny droplets of fat, an [emulsion](https://en.wikipedia.org/wiki/Emulsion) that adds resistance to flow. The same milk in this study rose from 1.75 to 2.5 millipascal-seconds when cooled by ten degrees, a change that matters when sizing pumps for cold milk.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Milk",
         "ingest_source": "dataset/raw/curated/viscosity.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.002",
-          "source_basis": "Representative milk viscosity.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Milk",
-          "source_value_text": "2 mPa*s"
+          "conversion_note": "1 cP equals 0.001 Pa s.",
+          "method": "converted",
+          "original_value_text": "1.75 cP",
+          "source_basis": "Directly reported commercial whole-milk viscosity at 20 \u00b0C.",
+          "source_locator": "Bakshi and Smith (1984), Results and Discussion, Viscosity, and Fig. 1",
+          "source_unit": "cP",
+          "source_url": "https://www.sciencedirect.com/science/article/pii/S0022030284814174",
+          "source_value_text": "1.75"
         }
       },
       "hook": null,
       "id": "obs:viscosity:entity-milk-viscosity",
       "name": "Milk",
       "qualifiers": {
-        "measurement": "dynamic viscosity"
+        "material": "commercial whole cow\u2019s milk",
+        "measurement": "dynamic viscosity",
+        "temperature": "20 \u00b0C"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Milk",
+      "source": "https://www.sciencedirect.com/science/article/pii/S0022030284814174",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-milk",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-sciencedirect-com-science-article-pii-s0022030284814174",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.sciencedirect.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Milk",
-          "url": "https://en.wikipedia.org/wiki/Milk"
+          "title": "S0022030284814174",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022030284814174"
         },
         {
           "id": "src:repo-dataset-raw-curated-viscosity-json",
@@ -733,52 +846,56 @@
           "url": "repo://dataset/raw/curated/viscosity.json"
         }
       ],
-      "summary_short": "Milk is a bit more viscous than water.",
-      "value": 0.002,
+      "summary_short": "A whole-milk sample was 1.75 times as viscous as water at 20 \u00b0C.",
+      "value": 0.00175,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Blood is only a few times thicker than water under ordinary conditions.",
+      "content_status": "curated",
+      "description": "Human whole blood measured a little over four millipascal-seconds at a [shear rate](https://en.wikipedia.org/wiki/Shear_rate) of 300 per second. At higher shear, red blood cells tend to align and deform as layers of blood slide past each other. The blood flows more readily than it does at low shear, as the companion measurement on this scale shows.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Blood is only a few times thicker than water under ordinary conditions.",
+      "description_medium": "Human whole blood measured a little over four millipascal-seconds at a [shear rate](https://en.wikipedia.org/wiki/Shear_rate) of 300 per second. At higher shear, red blood cells tend to align and deform as layers of blood slide past each other. The blood flows more readily than it does at low shear, as the companion measurement on this scale shows.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Human blood",
         "ingest_source": "dataset/raw/curated/viscosity.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.0035",
-          "source_basis": "Representative human blood viscosity.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Blood",
-          "source_value_text": "3.5 mPa*s"
+          "conversion_note": "Multiply mPa s by 10\u207b\u00b3 to obtain Pa s.",
+          "method": "converted",
+          "original_value_text": "4.35 \u00b1 0.70 mPa s",
+          "source_basis": "Mean apparent whole-blood viscosity across 300 paired clinical samples at the higher shear rate.",
+          "source_locator": "Table 1, Rheovis 2000A column, 300 s\u207b\u00b9 row",
+          "source_unit": "mPa s",
+          "source_url": "https://www.mdpi.com/2075-4418/16/8/1232",
+          "source_value_text": "4.35 \u00b1 0.70"
         }
       },
       "hook": null,
       "id": "obs:viscosity:entity-blood-viscosity",
       "name": "Human blood",
       "qualifiers": {
-        "measurement": "dynamic viscosity"
+        "material": "human whole blood, Rheovis 2000A",
+        "measurement": "apparent viscosity",
+        "shear_rate": "300 s\u207b\u00b9"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Blood",
+      "source": "https://www.mdpi.com/2075-4418/16/8/1232",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-blood",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-mdpi-com-2075-4418-16-8-1232",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.mdpi.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Blood",
-          "url": "https://en.wikipedia.org/wiki/Blood"
+          "title": "1232",
+          "url": "https://www.mdpi.com/2075-4418/16/8/1232"
         },
         {
           "id": "src:repo-dataset-raw-curated-viscosity-json",
@@ -792,289 +909,56 @@
           "url": "repo://dataset/raw/curated/viscosity.json"
         }
       ],
-      "summary_short": "Blood is only a few times thicker than water under ordinary conditions.",
-      "value": 0.0035,
+      "summary_short": "Human whole blood measured about four millipascal-seconds at a high shear rate in this study.",
+      "value": 0.00435,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Blood is slightly thicker than water, which is important physiologically.",
+      "content_status": "curated",
+      "description": "At 100 \u00b0C the same SAE 15W-40 motor oil has about one twenty-fifth of its room-temperature viscosity. The drop helps hot oil circulate through narrow passages. Its remaining viscosity matters because it helps support a [lubricating film](https://en.wikipedia.org/wiki/Fluid_bearing) between moving parts, so engineers care about both ends of the temperature range.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Blood is slightly thicker than water, which is important physiologically.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Blood",
-        "ingest_source": "dataset/raw/curated/viscosity.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.0035",
-          "source_basis": "Representative whole-blood viscosity.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Blood",
-          "source_value_text": "0.0035"
-        }
-      },
-      "hook": null,
-      "id": "obs:viscosity:scenario-viscosity-blood",
-      "name": "Blood",
-      "qualifiers": {
-        "measurement": "dynamic viscosity"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Blood",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-blood",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Blood",
-          "url": "https://en.wikipedia.org/wiki/Blood"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-viscosity-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/viscosity.json",
-          "url": "repo://dataset/raw/curated/viscosity.json"
-        }
-      ],
-      "summary_short": "Blood is slightly thicker than water, which is important physiologically.",
-      "value": 0.0035,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Cream is noticeably thicker than milk, moving into centipoise-to-decipoise territory.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Cream is noticeably thicker than milk, moving into centipoise-to-decipoise territory.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Cream",
-        "ingest_source": "dataset/raw/curated/viscosity.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.02",
-          "source_basis": "Representative cream viscosity.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Cream",
-          "source_value_text": "0.02 Pa*s"
-        }
-      },
-      "hook": null,
-      "id": "obs:viscosity:entity-cream-viscosity",
-      "name": "Cream",
-      "qualifiers": {
-        "measurement": "dynamic viscosity"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Cream",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-cream",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Cream",
-          "url": "https://en.wikipedia.org/wiki/Cream"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-viscosity-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/viscosity.json",
-          "url": "repo://dataset/raw/curated/viscosity.json"
-        }
-      ],
-      "summary_short": "Cream is noticeably thicker than milk, moving into centipoise-to-decipoise territory.",
-      "value": 0.02,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Olive oil is noticeably more resistant to flow than water.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Olive oil is noticeably more resistant to flow than water.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Olive oil",
-        "ingest_source": "dataset/raw/curated/viscosity.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.08",
-          "source_basis": "Representative olive-oil viscosity.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Olive_oil",
-          "source_value_text": "0.08 Pa*s"
-        }
-      },
-      "hook": null,
-      "id": "obs:viscosity:entity-olive-oil-viscosity",
-      "name": "Olive oil",
-      "qualifiers": {
-        "measurement": "dynamic viscosity"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Olive_oil",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-olive-oil",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Olive oil",
-          "url": "https://en.wikipedia.org/wiki/Olive_oil"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-viscosity-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/viscosity.json",
-          "url": "repo://dataset/raw/curated/viscosity.json"
-        }
-      ],
-      "summary_short": "Olive oil is noticeably more resistant to flow than water.",
-      "value": 0.08,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Motor oil is hundreds of times more viscous than water.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Motor oil is hundreds of times more viscous than water.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Motor oil at room temperature",
-        "ingest_source": "dataset/raw/curated/viscosity.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.25",
-          "source_basis": "Representative room-temperature motor-oil viscosity.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Motor_oil",
-          "source_value_text": "0.25 Pa*s"
-        }
-      },
-      "hook": null,
-      "id": "obs:viscosity:entity-motor-oil-viscosity",
-      "name": "Motor oil at room temperature",
-      "qualifiers": {
-        "assumption": "order-of-magnitude representative value",
-        "measurement": "dynamic viscosity"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Motor_oil",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-motor-oil",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Motor oil",
-          "url": "https://en.wikipedia.org/wiki/Motor_oil"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-viscosity-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/viscosity.json",
-          "url": "repo://dataset/raw/curated/viscosity.json"
-        }
-      ],
-      "summary_short": "Motor oil is hundreds of times more viscous than water.",
-      "value": 0.25,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Motor oil is thicker still and is tuned for lubrication.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Motor oil is thicker still and is tuned for lubrication.",
+      "description_medium": "At 100 \u00b0C the same SAE 15W-40 motor oil has about one twenty-fifth of its room-temperature viscosity. The drop helps hot oil circulate through narrow passages. Its remaining viscosity matters because it helps support a [lubricating film](https://en.wikipedia.org/wiki/Fluid_bearing) between moving parts, so engineers care about both ends of the temperature range.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Motor oil",
         "ingest_source": "dataset/raw/curated/viscosity.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.25",
-          "source_basis": "Representative engine-oil viscosity.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Motor_oil",
-          "source_value_text": "0.25"
+          "conversion_note": "Multiply mPa s by 10\u207b\u00b3 to obtain Pa s. Rounded to three significant figures.",
+          "method": "converted",
+          "original_value_text": "11.316 mPa s",
+          "source_basis": "Dynamic viscosity of the same SAE 15W-40 oil measured at 100 \u00b0C.",
+          "source_locator": "Anton Paar measurement table, SAE 15W-40, 100 \u00b0C row",
+          "source_unit": "mPa s",
+          "source_url": "https://wiki.anton-paar.com/ca-en/engine-oil/#sae-15w-40",
+          "source_value_text": "11.316"
         }
       },
       "hook": null,
       "id": "obs:viscosity:scenario-viscosity-motor-oil",
       "name": "Motor oil",
       "qualifiers": {
-        "measurement": "dynamic viscosity"
+        "material": "SAE 15W-40 engine oil",
+        "measurement": "dynamic viscosity",
+        "temperature": "100 \u00b0C"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Motor_oil",
+      "source": "https://wiki.anton-paar.com/ca-en/engine-oil/#sae-15w-40",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-motor-oil",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-wiki-anton-paar-com-ca-en-engine-oil-sae-15w-40",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "wiki.anton-paar.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Motor oil",
-          "url": "https://en.wikipedia.org/wiki/Motor_oil"
+          "title": "engine-oil",
+          "url": "https://wiki.anton-paar.com/ca-en/engine-oil/#sae-15w-40"
         },
         {
           "id": "src:repo-dataset-raw-curated-viscosity-json",
@@ -1088,702 +972,56 @@
           "url": "repo://dataset/raw/curated/viscosity.json"
         }
       ],
-      "summary_short": "Motor oil is thicker still and is tuned for lubrication.",
-      "value": 0.25,
+      "summary_short": "At the 100 \u00b0C test point, the same 15W-40 oil is about 25 times less viscous than at 20 \u00b0C.",
+      "value": 0.0113,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Pure glycerol is thick enough to reach around one or two pascal-seconds near room temperature.",
+      "content_status": "curated",
+      "description": "Tar covers a range of materials. This sample, produced by heating Shankodi coal in a process called [pyrolysis](https://en.wikipedia.org/wiki/Pyrolysis), was a liquid at the 45 \u00b0C test point. Its viscosity was closer to warm motor oil than to the pitch in the drop experiment, showing how widely flow behavior can vary among these dark mixtures.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Pure glycerol is thick enough to reach around one or two pascal-seconds near room temperature.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Glycerol",
-        "ingest_source": "dataset/raw/curated/viscosity.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "1.5",
-          "source_basis": "Representative glycerol viscosity near room temperature.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Glycerol",
-          "source_value_text": "1.5 Pa*s"
-        }
-      },
-      "hook": null,
-      "id": "obs:viscosity:entity-glycerol-viscosity",
-      "name": "Glycerol",
-      "qualifiers": {
-        "measurement": "dynamic viscosity"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Glycerol",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-glycerol",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Glycerol",
-          "url": "https://en.wikipedia.org/wiki/Glycerol"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-viscosity-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/viscosity.json",
-          "url": "repo://dataset/raw/curated/viscosity.json"
-        }
-      ],
-      "summary_short": "Pure glycerol is thick enough to reach around one or two pascal-seconds near room temperature.",
-      "value": 1.5,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Maple syrup flows slowly because its viscosity is a few pascal-seconds.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Maple syrup flows slowly because its viscosity is a few pascal-seconds.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Maple syrup",
-        "ingest_source": "dataset/raw/curated/viscosity.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "3.0",
-          "source_basis": "Representative maple-syrup viscosity.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Syrup",
-          "source_value_text": "3 Pa*s"
-        }
-      },
-      "hook": null,
-      "id": "obs:viscosity:entity-maple-syrup-viscosity",
-      "name": "Maple syrup",
-      "qualifiers": {
-        "measurement": "dynamic viscosity"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Syrup",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-syrup",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Syrup",
-          "url": "https://en.wikipedia.org/wiki/Syrup"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-viscosity-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/viscosity.json",
-          "url": "repo://dataset/raw/curated/viscosity.json"
-        }
-      ],
-      "summary_short": "Maple syrup flows slowly because its viscosity is a few pascal-seconds.",
-      "value": 3.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Shampoo often lands in the several-pascal-second range.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Shampoo often lands in the several-pascal-second range.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Shampoo",
-        "ingest_source": "dataset/raw/curated/viscosity.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "5.0",
-          "source_basis": "Representative shampoo viscosity.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Shampoo",
-          "source_value_text": "5 Pa*s"
-        }
-      },
-      "hook": null,
-      "id": "obs:viscosity:entity-shampoo-viscosity",
-      "name": "Shampoo",
-      "qualifiers": {
-        "measurement": "apparent viscosity"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Shampoo",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-shampoo",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Shampoo",
-          "url": "https://en.wikipedia.org/wiki/Shampoo"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-viscosity-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/viscosity.json",
-          "url": "repo://dataset/raw/curated/viscosity.json"
-        }
-      ],
-      "summary_short": "Shampoo often lands in the several-pascal-second range.",
-      "value": 5.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Honey is one of the classic everyday examples of a roughly ten-pascal-second fluid.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Honey is one of the classic everyday examples of a roughly ten-pascal-second fluid.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Honey",
-        "ingest_source": "dataset/raw/curated/viscosity.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "10.0",
-          "source_basis": "Representative honey viscosity.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Honey",
-          "source_value_text": "10 Pa*s"
-        }
-      },
-      "hook": null,
-      "id": "obs:viscosity:entity-honey-viscosity",
-      "name": "Honey",
-      "qualifiers": {
-        "measurement": "dynamic viscosity"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Honey",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-honey",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Honey",
-          "url": "https://en.wikipedia.org/wiki/Honey"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-viscosity-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/viscosity.json",
-          "url": "repo://dataset/raw/curated/viscosity.json"
-        }
-      ],
-      "summary_short": "Honey is one of the classic everyday examples of a roughly ten-pascal-second fluid.",
-      "value": 10.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Ketchup can behave as a very thick fluid when it is not being shaken or squeezed.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Ketchup can behave as a very thick fluid when it is not being shaken or squeezed.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Ketchup",
-        "ingest_source": "dataset/raw/curated/viscosity.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "50.0",
-          "source_basis": "Representative low-shear ketchup viscosity.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Ketchup",
-          "source_value_text": "50 Pa*s"
-        }
-      },
-      "hook": null,
-      "id": "obs:viscosity:entity-ketchup-viscosity",
-      "name": "Ketchup",
-      "qualifiers": {
-        "assumption": "low-shear representative value",
-        "measurement": "apparent viscosity"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Ketchup",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-ketchup",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Ketchup",
-          "url": "https://en.wikipedia.org/wiki/Ketchup"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-viscosity-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/viscosity.json",
-          "url": "repo://dataset/raw/curated/viscosity.json"
-        }
-      ],
-      "summary_short": "Ketchup can behave as a very thick fluid when it is not being shaken or squeezed.",
-      "value": 50.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Runny basaltic lava is still far more viscous than water, often around a hundred pascal-seconds.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Runny basaltic lava is still far more viscous than water, often around a hundred pascal-seconds.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Basaltic lava",
-        "ingest_source": "dataset/raw/curated/viscosity.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "100.0",
-          "source_basis": "Representative basaltic lava viscosity.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Lava",
-          "source_value_text": "100 Pa*s"
-        }
-      },
-      "hook": null,
-      "id": "obs:viscosity:entity-basaltic-lava-viscosity",
-      "name": "Basaltic lava",
-      "qualifiers": {
-        "measurement": "dynamic viscosity"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Lava",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-lava",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Lava",
-          "url": "https://en.wikipedia.org/wiki/Lava"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-viscosity-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/viscosity.json",
-          "url": "repo://dataset/raw/curated/viscosity.json"
-        }
-      ],
-      "summary_short": "Runny basaltic lava is still far more viscous than water, often around a hundred pascal-seconds.",
-      "value": 100.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Peanut butter reaches into the hundreds of pascal-seconds as a spreadable paste.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Peanut butter reaches into the hundreds of pascal-seconds as a spreadable paste.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Peanut butter",
-        "ingest_source": "dataset/raw/curated/viscosity.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "250.0",
-          "source_basis": "Representative peanut-butter apparent viscosity.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Peanut_butter",
-          "source_value_text": "250 Pa*s"
-        }
-      },
-      "hook": null,
-      "id": "obs:viscosity:entity-peanut-butter-viscosity",
-      "name": "Peanut butter",
-      "qualifiers": {
-        "measurement": "apparent viscosity"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Peanut_butter",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-peanut-butter",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Peanut butter",
-          "url": "https://en.wikipedia.org/wiki/Peanut_butter"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-viscosity-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/viscosity.json",
-          "url": "repo://dataset/raw/curated/viscosity.json"
-        }
-      ],
-      "summary_short": "Peanut butter reaches into the hundreds of pascal-seconds as a spreadable paste.",
-      "value": 250.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Toothpaste behaves more like a paste than a simple liquid and can reach thousands of pascal-seconds.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Toothpaste behaves more like a paste than a simple liquid and can reach thousands of pascal-seconds.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Toothpaste",
-        "ingest_source": "dataset/raw/curated/viscosity.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "5000.0",
-          "source_basis": "Representative toothpaste apparent viscosity.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Toothpaste",
-          "source_value_text": "5000 Pa*s"
-        }
-      },
-      "hook": null,
-      "id": "obs:viscosity:entity-toothpaste-viscosity",
-      "name": "Toothpaste",
-      "qualifiers": {
-        "measurement": "apparent viscosity"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Toothpaste",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-toothpaste",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Toothpaste",
-          "url": "https://en.wikipedia.org/wiki/Toothpaste"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-viscosity-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/viscosity.json",
-          "url": "repo://dataset/raw/curated/viscosity.json"
-        }
-      ],
-      "summary_short": "Toothpaste behaves more like a paste than a simple liquid and can reach thousands of pascal-seconds.",
-      "value": 5000.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "More silica-rich lava can climb into the tens of kilopascal-seconds.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "More silica-rich lava can climb into the tens of kilopascal-seconds.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Andesitic lava",
-        "ingest_source": "dataset/raw/curated/viscosity.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "10000.0",
-          "source_basis": "Representative andesitic lava viscosity.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Lava",
-          "source_value_text": "10 kPa*s"
-        }
-      },
-      "hook": null,
-      "id": "obs:viscosity:entity-andesitic-lava-viscosity",
-      "name": "Andesitic lava",
-      "qualifiers": {
-        "measurement": "dynamic viscosity"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Lava",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-lava",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Lava",
-          "url": "https://en.wikipedia.org/wiki/Lava"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-viscosity-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/viscosity.json",
-          "url": "repo://dataset/raw/curated/viscosity.json"
-        }
-      ],
-      "summary_short": "More silica-rich lava can climb into the tens of kilopascal-seconds.",
-      "value": 10000.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Bitumen is thick enough that it can look solid while still flowing over long enough times.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Bitumen is thick enough that it can look solid while still flowing over long enough times.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Bitumen",
-        "ingest_source": "dataset/raw/curated/viscosity.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "1000000.0",
-          "source_basis": "Representative bitumen viscosity.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Bitumen",
-          "source_value_text": "1 MPa*s"
-        }
-      },
-      "hook": null,
-      "id": "obs:viscosity:entity-bitumen-viscosity",
-      "name": "Bitumen",
-      "qualifiers": {
-        "measurement": "dynamic viscosity"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Bitumen",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-bitumen",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Bitumen",
-          "url": "https://en.wikipedia.org/wiki/Bitumen"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-viscosity-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/viscosity.json",
-          "url": "repo://dataset/raw/curated/viscosity.json"
-        }
-      ],
-      "summary_short": "Bitumen is thick enough that it can look solid while still flowing over long enough times.",
-      "value": 1000000.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Rhyolitic magma can be so viscous that it behaves almost like a soft solid.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Rhyolitic magma can be so viscous that it behaves almost like a soft solid.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Rhyolitic lava",
-        "ingest_source": "dataset/raw/curated/viscosity.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "100000000.0",
-          "source_basis": "Representative rhyolitic lava viscosity.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Lava",
-          "source_value_text": "100 MPa*s"
-        }
-      },
-      "hook": null,
-      "id": "obs:viscosity:entity-rhyolitic-lava-viscosity",
-      "name": "Rhyolitic lava",
-      "qualifiers": {
-        "measurement": "dynamic viscosity"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Lava",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-lava",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Lava",
-          "url": "https://en.wikipedia.org/wiki/Lava"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-viscosity-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/viscosity.json",
-          "url": "repo://dataset/raw/curated/viscosity.json"
-        }
-      ],
-      "summary_short": "Rhyolitic magma can be so viscous that it behaves almost like a soft solid.",
-      "value": 100000000.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Tar is a useful near-solid viscosity benchmark.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Tar is a useful near-solid viscosity benchmark.",
+      "description_medium": "Tar covers a range of materials. This sample, produced by heating Shankodi coal in a process called [pyrolysis](https://en.wikipedia.org/wiki/Pyrolysis), was a liquid at the 45 \u00b0C test point. Its viscosity was closer to warm motor oil than to the pitch in the drop experiment, showing how widely flow behavior can vary among these dark mixtures.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Tar",
         "ingest_source": "dataset/raw/curated/viscosity.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "100000000.0",
-          "source_basis": "Representative high-viscosity tar or pitch-like material.",
-          "source_unit": "Pa*s",
-          "source_url": "https://en.wikipedia.org/wiki/Tar",
-          "source_value_text": "1e+08"
+          "conversion_note": "1 cP equals 0.001 Pa s.",
+          "method": "converted",
+          "original_value_text": "18.0 cP",
+          "source_basis": "Brookfield viscosity of a light tar obtained from Shankodi coal, measured at 45 \u00b0C using a T95 spindle.",
+          "source_locator": "Makan et al. (2017), \u00a72.3.3 and Table 1, Shankodi coal tar",
+          "source_unit": "cP",
+          "source_url": "https://content.scirp.org/pdf/jmmce_2017090815371976.pdf",
+          "source_value_text": "18.0"
         }
       },
       "hook": null,
       "id": "obs:viscosity:scenario-viscosity-tar",
       "name": "Tar",
       "qualifiers": {
-        "measurement": "dynamic viscosity"
+        "material": "Shankodi coal tar, T95 spindle",
+        "measurement": "apparent viscosity",
+        "temperature": "45 \u00b0C"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Tar",
+      "source": "https://content.scirp.org/pdf/jmmce_2017090815371976.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-tar",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-content-scirp-org-pdf-jmmce-2017090815371976-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "content.scirp.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Tar",
-          "url": "https://en.wikipedia.org/wiki/Tar"
+          "title": "jmmce 2017090815371976.pdf",
+          "url": "https://content.scirp.org/pdf/jmmce_2017090815371976.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-viscosity-json",
@@ -1797,8 +1035,1016 @@
           "url": "repo://dataset/raw/curated/viscosity.json"
         }
       ],
-      "summary_short": "Tar is a useful near-solid viscosity benchmark.",
-      "value": 100000000.0,
+      "summary_short": "A warm, light Shankodi coal tar had a dynamic viscosity comparable to warm motor oil.",
+      "value": 0.018,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "With neighboring layers moving past each other slowly, human whole blood can be several times more viscous than at high shear. Red blood cells can form loose stacks called [rouleaux](https://en.wikipedia.org/wiki/Rouleaux) that resist flow and tend to disperse when shear increases. At a shear rate of one per second, the same samples averaged nearly seven times their high-shear viscosity.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "With neighboring layers moving past each other slowly, human whole blood can be several times more viscous than at high shear. Red blood cells can form loose stacks called [rouleaux](https://en.wikipedia.org/wiki/Rouleaux) that resist flow and tend to disperse when shear increases. At a shear rate of one per second, the same samples averaged nearly seven times their high-shear viscosity.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Blood",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "conversion_note": "Multiply mPa s by 10\u207b\u00b3 to obtain Pa s.",
+          "method": "converted",
+          "original_value_text": "28.52 \u00b1 7.36 mPa s",
+          "source_basis": "Mean apparent whole-blood viscosity across 300 paired clinical samples at the lower shear rate.",
+          "source_locator": "Table 1, Rheovis 2000A column, 1 s\u207b\u00b9 row",
+          "source_unit": "mPa s",
+          "source_url": "https://www.mdpi.com/2075-4418/16/8/1232",
+          "source_value_text": "28.52 \u00b1 7.36"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:scenario-viscosity-blood",
+      "name": "Blood",
+      "qualifiers": {
+        "material": "human whole blood, Rheovis 2000A",
+        "measurement": "apparent viscosity",
+        "shear_rate": "1 s\u207b\u00b9"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.mdpi.com/2075-4418/16/8/1232",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-mdpi-com-2075-4418-16-8-1232",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.mdpi.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "1232",
+          "url": "https://www.mdpi.com/2075-4418/16/8/1232"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "At low shear, the human whole-blood samples averaged almost seven times their high-shear viscosity.",
+      "value": 0.02852,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "A 30%-fat whipping cream at 20 \u00b0C can be roughly seventeen times as viscous as whole milk at the same temperature. Both liquids contain an [emulsion](https://en.wikipedia.org/wiki/Emulsion) of fat droplets in water, but the droplets are much more crowded in cream. Cooling makes the difference more pronounced, which is why dairy pump specifications depend on the temperature as well as the fat content.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "A 30%-fat whipping cream at 20 \u00b0C can be roughly seventeen times as viscous as whole milk at the same temperature. Both liquids contain an [emulsion](https://en.wikipedia.org/wiki/Emulsion) of fat droplets in water, but the droplets are much more crowded in cream. Cooling makes the difference more pronounced, which is why dairy pump specifications depend on the temperature as well as the fat content.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Cream",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "derivation_note": "exp(2721.5 / 293.15 + 0.1 \u00d7 30 \u2212 8.9) = 29.478 cP, rounded to 29.5 cP. 1 cP equals 0.001 Pa s.",
+          "method": "derived",
+          "original_value_text": "20 and 30 \u00b0C and % fat",
+          "source_basis": "Regression estimate for 30%-fat whipping cream at 20 \u00b0C based on measurements of fluid dairy products.",
+          "source_locator": "Bakshi and Smith (1984), Fig. 1 and Eq. 1, 30% fat at 20 \u00b0C",
+          "source_unit": "\u00b0C and % fat",
+          "source_url": "https://www.sciencedirect.com/science/article/pii/S0022030284814174",
+          "source_value_text": "20 and 30"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:entity-cream-viscosity",
+      "name": "Cream",
+      "qualifiers": {
+        "material": "whipping cream, 30% fat",
+        "measurement": "dynamic viscosity",
+        "temperature": "20 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.sciencedirect.com/science/article/pii/S0022030284814174",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-sciencedirect-com-science-article-pii-s0022030284814174",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.sciencedirect.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "S0022030284814174",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022030284814174"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "A 30%-fat whipping cream estimate is roughly seventeen times the viscosity of whole milk at 20 \u00b0C.",
+      "value": 0.0295,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "At 20 \u00b0C, the olive oil in this test was about eighty times as viscous as water. Its long [triglyceride](https://en.wikipedia.org/wiki/Triglyceride) molecules give layers of oil much more resistance to sliding past one another. By 40 \u00b0C, the same sample had lost more than half its viscosity, so warming can make a noticeable difference to how it pours.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "At 20 \u00b0C, the olive oil in this test was about eighty times as viscous as water. Its long [triglyceride](https://en.wikipedia.org/wiki/Triglyceride) molecules give layers of oil much more resistance to sliding past one another. By 40 \u00b0C, the same sample had lost more than half its viscosity, so warming can make a noticeable difference to how it pours.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Olive oil",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "conversion_note": "1 cP equals 0.001 Pa s. The display uses one significant figure.",
+          "method": "converted",
+          "original_value_text": "80.5 cP",
+          "source_basis": "One olive-oil sample at 20 \u00b0C, rounded to one significant figure.",
+          "source_locator": "Nierat, Chapter 4, comparison of viscosity values at 20, 25, and 40 \u00b0C",
+          "source_unit": "cP",
+          "source_url": "https://scholar.najah.edu/sites/default/files/all-thesis/tajweed_hashim_nierat.pdf",
+          "source_value_text": "80.5"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:entity-olive-oil-viscosity",
+      "name": "Olive oil",
+      "qualifiers": {
+        "measurement": "dynamic viscosity",
+        "temperature": "20 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://scholar.najah.edu/sites/default/files/all-thesis/tajweed_hashim_nierat.pdf",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-scholar-najah-edu-sites-default-files-all-thesis-tajweed-hashim-nierat-pdf",
+          "license_text": null,
+          "note": null,
+          "publisher": "scholar.najah.edu",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "tajweed hashim nierat.pdf",
+          "url": "https://scholar.najah.edu/sites/default/files/all-thesis/tajweed_hashim_nierat.pdf"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "One olive oil at 20 \u00b0C was about eighty times as viscous as water.",
+      "value": 0.08,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "This SAE 15W-40 motor oil is nearly three hundred times as viscous as water at 20 \u00b0C. Oil that thick can form a protective film between moving parts, but it takes more work to circulate it when the engine is cold. The [SAE grade](https://en.wikipedia.org/wiki/SAE_J300) includes separate criteria for cold and hot performance.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "This SAE 15W-40 motor oil is nearly three hundred times as viscous as water at 20 \u00b0C. Oil that thick can form a protective film between moving parts, but it takes more work to circulate it when the engine is cold. The [SAE grade](https://en.wikipedia.org/wiki/SAE_J300) includes separate criteria for cold and hot performance.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Motor oil at room temperature",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "conversion_note": "Multiply mPa s by 10\u207b\u00b3 to obtain Pa s. Rounded to three significant figures.",
+          "method": "converted",
+          "original_value_text": "287.23 mPa s",
+          "source_basis": "Dynamic viscosity of SAE 15W-40 engine oil at 20 \u00b0C measured with an SVM viscometer.",
+          "source_locator": "Anton Paar measurement table, SAE 15W-40, 20 \u00b0C row",
+          "source_unit": "mPa s",
+          "source_url": "https://wiki.anton-paar.com/ca-en/engine-oil/#sae-15w-40",
+          "source_value_text": "287.23"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:entity-motor-oil-viscosity",
+      "name": "Motor oil at room temperature",
+      "qualifiers": {
+        "material": "SAE 15W-40 engine oil",
+        "measurement": "dynamic viscosity",
+        "temperature": "20 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://wiki.anton-paar.com/ca-en/engine-oil/#sae-15w-40",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-wiki-anton-paar-com-ca-en-engine-oil-sae-15w-40",
+          "license_text": null,
+          "note": null,
+          "publisher": "wiki.anton-paar.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "engine-oil",
+          "url": "https://wiki.anton-paar.com/ca-en/engine-oil/#sae-15w-40"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "A 15W-40 engine oil at 20 \u00b0C is nearly 300 times as viscous as water.",
+      "value": 0.287,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Maple syrup pours in a thicker ribbon than water because boiling the sap concentrates its dissolved sugar. One syrup tested at 25 \u00b0C had about 360 times the viscosity of water at the same temperature. Maple syrup can behave approximately as a [Newtonian fluid](https://en.wikipedia.org/wiki/Newtonian_fluid), so temperature and concentration are usually more important than how fast you stir it.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Maple syrup pours in a thicker ribbon than water because boiling the sap concentrates its dissolved sugar. One syrup tested at 25 \u00b0C had about 360 times the viscosity of water at the same temperature. Maple syrup can behave approximately as a [Newtonian fluid](https://en.wikipedia.org/wiki/Newtonian_fluid), so temperature and concentration are usually more important than how fast you stir it.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Maple syrup",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "method": "direct",
+          "original_value_text": "0.32 \u00b1 0.03 Pa s",
+          "source_basis": "Measured maple syrup viscosity at 25 \u00b0C and 1 bar.",
+          "source_locator": "Baker, Dalp\u00e9 and Poirier (2004), abstract, maple syrup result",
+          "source_unit": "Pa s",
+          "source_url": "https://www.tandfonline.com/doi/abs/10.5408/1089-9995-52.4.363",
+          "source_value_text": "0.32 \u00b1 0.03"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:entity-maple-syrup-viscosity",
+      "name": "Maple syrup",
+      "qualifiers": {
+        "measurement": "dynamic viscosity",
+        "pressure": "1 bar",
+        "temperature": "25 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.tandfonline.com/doi/abs/10.5408/1089-9995-52.4.363",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-tandfonline-com-doi-abs-10-5408-1089-9995-52-4-363",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.tandfonline.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "1089-9995-52.4.363",
+          "url": "https://www.tandfonline.com/doi/abs/10.5408/1089-9995-52.4.363"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "A maple syrup sample at 25 \u00b0C had about 360 times the viscosity of water at the same temperature.",
+      "value": 0.32,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Pure glycerol at 20 \u00b0C has about fourteen hundred times the viscosity of water. Each glycerol molecule has three [hydroxyl groups](https://en.wikipedia.org/wiki/Hydroxy_group), which can form hydrogen bonds with their neighbors. A little water makes a disproportionate difference. With water making up just 5% of the mass, the viscosity falls below half that of pure glycerol.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Pure glycerol at 20 \u00b0C has about fourteen hundred times the viscosity of water. Each glycerol molecule has three [hydroxyl groups](https://en.wikipedia.org/wiki/Hydroxy_group), which can form hydrogen bonds with their neighbors. A little water makes a disproportionate difference. With water making up just 5% of the mass, the viscosity falls below half that of pure glycerol.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Glycerol",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "conversion_note": "1 cP equals 0.001 Pa s.",
+          "method": "converted",
+          "original_value_text": "1412 cP",
+          "source_basis": "Reported viscosity for pure glycerol at 20 \u00b0C.",
+          "source_locator": "Segur and Oberstar (1951), Table V, 100% glycerol at 20 \u00b0C",
+          "source_unit": "cP",
+          "source_url": "https://www.cse.sc.edu/~gatzke/460/EEEE-glycerol.pdf",
+          "source_value_text": "1412"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:entity-glycerol-viscosity",
+      "name": "Glycerol",
+      "qualifiers": {
+        "material": "pure glycerol",
+        "measurement": "dynamic viscosity",
+        "temperature": "20 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.cse.sc.edu/~gatzke/460/EEEE-glycerol.pdf",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-cse-sc-edu-gatzke-460-eeee-glycerol-pdf",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.cse.sc.edu",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "EEEE-glycerol.pdf",
+          "url": "https://www.cse.sc.edu/~gatzke/460/EEEE-glycerol.pdf"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "Pure glycerol at 20 \u00b0C is about fourteen hundred times as viscous as water.",
+      "value": 1.412,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "This shampoo formulation had a viscosity of about five pascal-seconds in a rotating-spindle test. Shampoo often [shear-thins](https://en.wikipedia.org/wiki/Shear_thinning), so it can resist dripping in your hand and still spread easily as you work it through wet hair. The formulation and the spindle speed matter because both affect the measured resistance to flow.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "This shampoo formulation had a viscosity of about five pascal-seconds in a rotating-spindle test. Shampoo often [shear-thins](https://en.wikipedia.org/wiki/Shear_thinning), so it can resist dripping in your hand and still spread easily as you work it through wet hair. The formulation and the spindle speed matter because both affect the measured resistance to flow.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Shampoo",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "conversion_note": "1 cP equals 0.001 Pa s.",
+          "method": "converted",
+          "original_value_text": "5180 cP",
+          "source_basis": "Brookfield LVT apparent viscosity of a clear shampoo formulation with a cellulose-based thickener, measured at 25 \u00b0C.",
+          "source_locator": "US6025311, Example 12, Table 12, suspension 1A after two weeks",
+          "source_unit": "cP",
+          "source_url": "https://patentimages.storage.googleapis.com/8d/08/11/7d9d00adad623f/US6025311.pdf",
+          "source_value_text": "5180"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:entity-shampoo-viscosity",
+      "name": "Shampoo",
+      "qualifiers": {
+        "material": "Example 12 shampoo, thickener suspension 1A, two weeks",
+        "measurement": "apparent viscosity",
+        "shear_rate": "30 rpm, Brookfield LVT spindle speed",
+        "temperature": "25 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://patentimages.storage.googleapis.com/8d/08/11/7d9d00adad623f/US6025311.pdf",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-patentimages-storage-googleapis-com-8d-08-11-7d9d00adad623f-us6025311-pdf",
+          "license_text": null,
+          "note": null,
+          "publisher": "patentimages.storage.googleapis.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "US6025311.pdf",
+          "url": "https://patentimages.storage.googleapis.com/8d/08/11/7d9d00adad623f/US6025311.pdf"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "A thickened shampoo formulation measured about five pascal-seconds at 25 \u00b0C.",
+      "value": 5.18,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Ketchup resists the first squeeze because its structure can support a small stress before it starts flowing. Once moving, it [shear-thins](https://en.wikipedia.org/wiki/Shear_thinning), which helps it pass through the opening. The reading here is for a starch-thickened lab ketchup at 25 \u00b0C under steady shear. The initial squeeze has to overcome a separate property called [yield stress](https://en.wikipedia.org/wiki/Yield_stress).",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Ketchup resists the first squeeze because its structure can support a small stress before it starts flowing. Once moving, it [shear-thins](https://en.wikipedia.org/wiki/Shear_thinning), which helps it pass through the opening. The reading here is for a starch-thickened lab ketchup at 25 \u00b0C under steady shear. The initial squeeze has to overcome a separate property called [yield stress](https://en.wikipedia.org/wiki/Yield_stress).",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Ketchup",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "derivation_note": "The study divided shear stress by 10 s\u207b\u00b9 at that shear rate.",
+          "method": "derived",
+          "original_value_text": "9.79 (0.60) Pa s",
+          "source_basis": "Apparent viscosity of a model tomato ketchup with 0.5% modified starch at a shear rate of 10 s\u207b\u00b9.",
+          "source_locator": "Shin et al., Table 2, MS 0.5 row, \u03b7\u2081\u2080 column",
+          "source_unit": "Pa s",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12408873/",
+          "source_value_text": "9.79 (0.60)"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:entity-ketchup-viscosity",
+      "name": "Ketchup",
+      "qualifiers": {
+        "material": "model tomato ketchup with 0.5% modified starch by mass",
+        "measurement": "apparent viscosity",
+        "shear_rate": "10 s\u207b\u00b9",
+        "temperature": "25 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12408873/",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-pmc-ncbi-nlm-nih-gov-articles-pmc12408873",
+          "license_text": null,
+          "note": null,
+          "publisher": "pmc.ncbi.nlm.nih.gov",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "PMC12408873",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12408873/"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "A lab ketchup with added starch had an apparent viscosity of about ten pascal-seconds under steady shear.",
+      "value": 9.79,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "The white clover honey here, at 25 \u00b0C, contains 15.5% water. In the same experiment, raising the water content to 18.2% cut the viscosity to about a third. That sensitivity reflects how crowded the dissolved sugars are, and helps explain why two honeys can pour at very different speeds even when the jars are at the same temperature.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "The white clover honey here, at 25 \u00b0C, contains 15.5% water. In the same experiment, raising the water content to 18.2% cut the viscosity to about a third. That sensitivity reflects how crowded the dissolved sugars are, and helps explain why two honeys can pour at very different speeds even when the jars are at the same temperature.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Honey",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "conversion_note": "1 poise equals 0.1 Pa s.",
+          "method": "converted",
+          "original_value_text": "138 P",
+          "source_basis": "Munro\u2019s measured white clover honey viscosity at 25 \u00b0C and 15.5% water by mass.",
+          "source_locator": "FAO, Value-added products from beekeeping, Table 2.2, reproducing Munro (1943)",
+          "source_unit": "P",
+          "source_url": "https://www.fao.org/4/W0076e/w0076e04.htm",
+          "source_value_text": "138"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:entity-honey-viscosity",
+      "name": "Honey",
+      "qualifiers": {
+        "material": "white clover honey, 15.5% water by mass",
+        "measurement": "dynamic viscosity",
+        "temperature": "25 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.fao.org/4/W0076e/w0076e04.htm",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-fao-org-4-w0076e-w0076e04-htm",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.fao.org",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "w0076e04.htm",
+          "url": "https://www.fao.org/4/W0076e/w0076e04.htm"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "A drier white clover honey sample at 25 \u00b0C was nearly three times as viscous as one with slightly more water.",
+      "value": 13.8,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "A ribbon of toothpaste can keep its shape on a brush and still flow through a small opening when you squeeze the tube. One lab formulation measured about 45 pascal-seconds under rotation. As a [shear-thinning](https://en.wikipedia.org/wiki/Shear_thinning) paste, toothpaste can have a very different apparent viscosity as it moves through the nozzle or spreads under the brush.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "A ribbon of toothpaste can keep its shape on a brush and still flow through a small opening when you squeeze the tube. One lab formulation measured about 45 pascal-seconds under rotation. As a [shear-thinning](https://en.wikipedia.org/wiki/Shear_thinning) paste, toothpaste can have a very different apparent viscosity as it moves through the nozzle or spreads under the brush.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Toothpaste",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "method": "direct",
+          "original_value_text": "45.1 \u00b1 0.6 Pa s",
+          "source_basis": "Mean apparent viscosity from three measurements of model toothpaste with 2.5% abrasive hydrated silica.",
+          "source_locator": "Table 2, Formulation 1, and \u00a72.1 rotational rheometer setup",
+          "source_unit": "Pa s",
+          "source_url": "https://www.mdpi.com/2304-6767/11/3/79/pdf?version=1678610217",
+          "source_value_text": "45.1 \u00b1 0.6"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:entity-toothpaste-viscosity",
+      "name": "Toothpaste",
+      "qualifiers": {
+        "material": "model toothpaste with 2.5% abrasive hydrated silica by mass",
+        "measurement": "apparent viscosity",
+        "temperature": "23 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.mdpi.com/2304-6767/11/3/79/pdf?version=1678610217",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-mdpi-com-2304-6767-11-3-79-pdf-version-1678610217",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.mdpi.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "pdf",
+          "url": "https://www.mdpi.com/2304-6767/11/3/79/pdf?version=1678610217"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "One laboratory toothpaste measured about 45 pascal-seconds in a rotational test.",
+      "value": 45.1,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Paving bitumen is the dark binder that holds stones together in [asphalt pavement](https://en.wikipedia.org/wiki/Asphalt_concrete). This set of Australian Class 170 binders averaged about 190 pascal-seconds at 60 \u00b0C, a temperature used to compare paving grades. Its resistance to flow helps govern how readily the binder moves under traffic, and the same material flows more easily when heated for mixing.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Paving bitumen is the dark binder that holds stones together in [asphalt pavement](https://en.wikipedia.org/wiki/Asphalt_concrete). This set of Australian Class 170 binders averaged about 190 pascal-seconds at 60 \u00b0C, a temperature used to compare paving grades. Its resistance to flow helps govern how readily the binder moves under traffic, and the same material flows more easily when heated for mixing.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Bitumen",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "method": "direct",
+          "original_value_text": "191.00 Pa s",
+          "source_basis": "Mean dynamic viscosity of 16 samples of Australian Class 170 paving-grade bitumen at 60 \u00b0C.",
+          "source_locator": "Materials and Methods, 60 \u00b0C dynamic-viscosity test, and Table 3, \u03b7 C170 average",
+          "source_unit": "Pa s",
+          "source_url": "https://www.mdpi.com/2076-3417/16/5/2208",
+          "source_value_text": "191.00"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:entity-bitumen-viscosity",
+      "name": "Bitumen",
+      "qualifiers": {
+        "material": "Australian Class 170 paving bitumen, 16 samples",
+        "measurement": "dynamic viscosity",
+        "temperature": "60 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.mdpi.com/2076-3417/16/5/2208",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-mdpi-com-2076-3417-16-5-2208",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.mdpi.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "2208",
+          "url": "https://www.mdpi.com/2076-3417/16/5/2208"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "Australian Class 170 paving bitumen averaged about 190 pascal-seconds at 60 \u00b0C.",
+      "value": 191.0,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Even the relatively mobile lava at K\u012blauea can resist flow hundreds of thousands of times more than room-temperature water. Scientists measured this value by turning a vane inside a hot, active [p\u0101hoehoe](https://en.wikipedia.org/wiki/P%C4%81hoehoe) lobe in 2016. The lobe\u2019s interior could still move beneath a cooling surface, and the measured resistance included the effects of crystals and bubbles.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Even the relatively mobile lava at K\u012blauea can resist flow hundreds of thousands of times more than room-temperature water. Scientists measured this value by turning a vane inside a hot, active [p\u0101hoehoe](https://en.wikipedia.org/wiki/P%C4%81hoehoe) lobe in 2016. The lobe\u2019s interior could still move beneath a cooling surface, and the measured resistance included the effects of crystals and bubbles.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Basaltic lava",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "method": "direct",
+          "original_value_text": "about 380 Pa s",
+          "source_basis": "Field apparent viscosity of active K\u012blauea p\u0101hoehoe at 1,144 \u00b0C and strain rates of 1.6\u20135 s\u207b\u00b9.",
+          "source_locator": "Chevrel et al. (2018), abstract and \u00a76, 61G flow field measurements",
+          "source_unit": "Pa s",
+          "source_url": "https://eprints.lancs.ac.uk/id/eprint/124855/1/Chevrel_et_al._2018b_accepeted_EPSL.pdf",
+          "source_value_text": "about 380"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:entity-basaltic-lava-viscosity",
+      "name": "Basaltic lava",
+      "qualifiers": {
+        "material": "K\u012blauea 61G p\u0101hoehoe, 2016",
+        "measurement": "apparent viscosity",
+        "shear_rate": "1.6\u20135 s\u207b\u00b9",
+        "temperature": "1,144 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://eprints.lancs.ac.uk/id/eprint/124855/1/Chevrel_et_al._2018b_accepeted_EPSL.pdf",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-eprints-lancs-ac-uk-id-eprint-124855-1-chevrel-et-al-2018b-accepeted-epsl-pdf",
+          "license_text": null,
+          "note": null,
+          "publisher": "eprints.lancs.ac.uk",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "Chevrel et al. 2018b accepeted EPSL.pdf",
+          "url": "https://eprints.lancs.ac.uk/id/eprint/124855/1/Chevrel_et_al._2018b_accepeted_EPSL.pdf"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "The interiors of active K\u012blauea lava lobes averaged about 380 pascal-seconds.",
+      "value": 380.0,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "An andesite from Ecuador\u2019s Tungurahua volcano reached about eleven thousand pascal-seconds while still hot enough to flow. In the lab, crystals grew in the melt as it was held at 1,162 \u00b0C and increased the resistance to motion. That makes [crystallization](https://en.wikipedia.org/wiki/Crystallization) one reason an advancing lava flow can stiffen before the rock fully solidifies.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "An andesite from Ecuador\u2019s Tungurahua volcano reached about eleven thousand pascal-seconds while still hot enough to flow. In the lab, crystals grew in the melt as it was held at 1,162 \u00b0C and increased the resistance to motion. That makes [crystallization](https://en.wikipedia.org/wiki/Crystallization) one reason an advancing lava flow can stiffen before the rock fully solidifies.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Andesitic lava",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "conversion_note": "10^4.05 Pa s, rounded to three significant figures.",
+          "method": "converted",
+          "original_value_text": "4.05 log\u2081\u2080(Pa s)",
+          "source_basis": "Apparent viscosity of Tungurahua andesite after crystallization stabilized in laboratory run 3.",
+          "source_locator": "Chevrel et al. (2015), Table 5, 1,162 \u00b0C run 3",
+          "source_unit": "log\u2081\u2080(Pa s)",
+          "source_url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2014GC005661",
+          "source_value_text": "4.05"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:entity-andesitic-lava-viscosity",
+      "name": "Andesitic lava",
+      "qualifiers": {
+        "material": "Tungurahua andesite, lab run 3",
+        "measurement": "apparent viscosity",
+        "shear_rate": "0.042 s\u207b\u00b9",
+        "temperature": "1,162 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2014GC005661",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-agupubs-onlinelibrary-wiley-com-doi-full-10-1002-2014gc005661",
+          "license_text": null,
+          "note": null,
+          "publisher": "agupubs.onlinelibrary.wiley.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "2014GC005661",
+          "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2014GC005661"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "As crystals grew in a Tungurahua andesite sample, it reached about eleven thousand pascal-seconds.",
+      "value": 11200.0,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Smooth peanut butter is a suspension of ground peanut particles in oil. Its resistance to flow changes with [shear rate](https://en.wikipedia.org/wiki/Shear_rate), which helps explain how it can hold a mound in the jar and still spread under a knife. In one room-temperature experiment its apparent viscosity was comparable to that of some hot, silica-rich rock melts.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Smooth peanut butter is a suspension of ground peanut particles in oil. Its resistance to flow changes with [shear rate](https://en.wikipedia.org/wiki/Shear_rate), which helps explain how it can hold a mound in the jar and still spread under a knife. In one room-temperature experiment its apparent viscosity was comparable to that of some hot, silica-rich rock melts.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Peanut butter",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "method": "direct",
+          "original_value_text": "1.2 \u00b1 0.9 \u00d7 10\u2075 Pa s",
+          "source_basis": "Test-specific apparent viscosity of smooth peanut butter at 25 \u00b0C and 1 bar.",
+          "source_locator": "Baker, Dalp\u00e9 and Poirier (2004), abstract, smooth peanut butter result",
+          "source_unit": "Pa s",
+          "source_url": "https://www.tandfonline.com/doi/abs/10.5408/1089-9995-52.4.363",
+          "source_value_text": "1.2 \u00b1 0.9 \u00d7 10\u2075"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:entity-peanut-butter-viscosity",
+      "name": "Peanut butter",
+      "qualifiers": {
+        "material": "smooth peanut butter",
+        "measurement": "apparent viscosity",
+        "pressure": "1 bar",
+        "temperature": "25 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.tandfonline.com/doi/abs/10.5408/1089-9995-52.4.363",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-tandfonline-com-doi-abs-10-5408-1089-9995-52-4-363",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.tandfonline.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "1089-9995-52.4.363",
+          "url": "https://www.tandfonline.com/doi/abs/10.5408/1089-9995-52.4.363"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "Smooth peanut butter under this test resisted slow flow about as strongly as some silica-rich melts.",
+      "value": 120000.0,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "At about 1,585 \u00b0C, this grade of fused silica reaches its [softening point](https://en.wikipedia.org/wiki/Softening_point). In the standard test, a thin fiber elongates under its own weight at a specified rate. The glass can deform, yet its viscosity at that point is still measured in millions of pascal-seconds, thousands of times that of the hot basaltic lava on this scale.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "At about 1,585 \u00b0C, this grade of fused silica reaches its [softening point](https://en.wikipedia.org/wiki/Softening_point). In the standard test, a thin fiber elongates under its own weight at a specified rate. The glass can deform, yet its viscosity at that point is still measured in millions of pascal-seconds, thousands of times that of the hot basaltic lava on this scale.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Fused silica at its softening point",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "conversion_note": "10^7.6 poise \u00d7 0.1 = 3.9811 \u00d7 10\u2076 Pa s, rounded to three significant figures.",
+          "method": "converted",
+          "original_value_text": "10^7.6 P",
+          "source_basis": "Corning viscosity convention at the softening point of HPFS 7980 fused silica, 1,585 \u00b0C.",
+          "source_locator": "HPFS Data and Properties, Viscosity table, Grade 7980, Softening Point",
+          "source_unit": "P",
+          "source_url": "https://www.corning.com/media/worldwide/csm/documents/HPFS_Product_Brochure_All_Grades_2022_6.pdf",
+          "source_value_text": "10^7.6"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:scenario-viscosity-fused-silica-softening",
+      "name": "Fused silica at its softening point",
+      "qualifiers": {
+        "material": "Corning HPFS 7980 fused silica",
+        "measurement": "dynamic viscosity",
+        "temperature": "1,585 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.corning.com/media/worldwide/csm/documents/HPFS_Product_Brochure_All_Grades_2022_6.pdf",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-corning-com-media-worldwide-csm-documents-hpfs-product-brochure-all-grades-2022-6-pdf",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.corning.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "HPFS Product Brochure All Grades 2022 6.pdf",
+          "url": "https://www.corning.com/media/worldwide/csm/documents/HPFS_Product_Brochure_All_Grades_2022_6.pdf"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "At its softening point, a thin fiber of fused silica can stretch under its own weight.",
+      "value": 3980000.0,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "A rhyolitic melt from Lipari resisted flow even at 1,000 \u00b0C, reaching about 74 million pascal-seconds. The melt\u2019s high silica content lets linked [silicate units](https://en.wikipedia.org/wiki/Silicate_mineral#Structure) form a network that takes time to rearrange. Cooling increases the resistance still further, so a lava this thick can pile into a dome near the vent.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "A rhyolitic melt from Lipari resisted flow even at 1,000 \u00b0C, reaching about 74 million pascal-seconds. The melt\u2019s high silica content lets linked [silicate units](https://en.wikipedia.org/wiki/Silicate_mineral#Structure) form a network that takes time to rearrange. Cooling increases the resistance still further, so a lava this thick can pile into a dome near the vent.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Rhyolitic lava",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "conversion_note": "10^7.87 Pa s, rounded to two significant figures.",
+          "method": "converted",
+          "original_value_text": "7.87 log\u2081\u2080(Pa s)",
+          "source_basis": "Single-phase natural rhyolitic melt from Lipari, measured at 1,000 \u00b0C without added bubbles.",
+          "source_locator": "Stein and Spera (2002), Table 3a, Lipari melt M981023, 1,000 \u00b0C, log shear rate \u22122.383",
+          "source_unit": "log\u2081\u2080(Pa s)",
+          "source_url": "https://magma.geol.ucsb.edu/papers/BVGR-FINAL.pdf",
+          "source_value_text": "7.87"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:entity-rhyolitic-lava-viscosity",
+      "name": "Rhyolitic lava",
+      "qualifiers": {
+        "material": "Lipari rhyolitic melt M981023, single phase",
+        "measurement": "dynamic viscosity",
+        "shear_rate": "about 0.00414 s\u207b\u00b9",
+        "temperature": "1,000 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://magma.geol.ucsb.edu/papers/BVGR-FINAL.pdf",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-magma-geol-ucsb-edu-papers-bvgr-final-pdf",
+          "license_text": null,
+          "note": null,
+          "publisher": "magma.geol.ucsb.edu",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "BVGR-FINAL.pdf",
+          "url": "https://magma.geol.ucsb.edu/papers/BVGR-FINAL.pdf"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "A bubble-free rhyolitic melt from Lipari measured about 74 million pascal-seconds at 1,000 \u00b0C.",
+      "value": 74000000.0,
       "value_type": "measured",
       "wikidata_qid": null
     },
@@ -1861,6 +2107,69 @@
     },
     {
       "caveats": null,
+      "content_status": "curated",
+      "description": "At 1,042 \u00b0C this fused silica can relax internal stresses while largely holding its shape. That balance makes the [annealing point](https://en.wikipedia.org/wiki/Annealing_%28glass%29) useful when cooling glass components whose surfaces and interiors would otherwise contract at different times. The viscosity is about a quarter of a million times higher than at the same glass\u2019s softening point.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "At 1,042 \u00b0C this fused silica can relax internal stresses while largely holding its shape. That balance makes the [annealing point](https://en.wikipedia.org/wiki/Annealing_%28glass%29) useful when cooling glass components whose surfaces and interiors would otherwise contract at different times. The viscosity is about a quarter of a million times higher than at the same glass\u2019s softening point.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Fused silica at its annealing point",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "conversion_note": "10^13 poise \u00d7 0.1 = 10\u00b9\u00b2 Pa s.",
+          "method": "converted",
+          "original_value_text": "10^13 P",
+          "source_basis": "Corning viscosity convention at the annealing point of HPFS 7980 fused silica, 1,042 \u00b0C.",
+          "source_locator": "HPFS Data and Properties, Viscosity table, Grade 7980, Annealing Point",
+          "source_unit": "P",
+          "source_url": "https://www.corning.com/media/worldwide/csm/documents/HPFS_Product_Brochure_All_Grades_2022_6.pdf",
+          "source_value_text": "10^13"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:scenario-viscosity-fused-silica-annealing",
+      "name": "Fused silica at its annealing point",
+      "qualifiers": {
+        "material": "Corning HPFS 7980 fused silica",
+        "measurement": "dynamic viscosity",
+        "temperature": "1,042 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.corning.com/media/worldwide/csm/documents/HPFS_Product_Brochure_All_Grades_2022_6.pdf",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-corning-com-media-worldwide-csm-documents-hpfs-product-brochure-all-grades-2022-6-pdf",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.corning.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "HPFS Product Brochure All Grades 2022 6.pdf",
+          "url": "https://www.corning.com/media/worldwide/csm/documents/HPFS_Product_Brochure_All_Grades_2022_6.pdf"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "At the annealing point, stresses can relax in fused silica while the piece largely holds its shape.",
+      "value": 1000000000000.0,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
       "content_status": "seeded",
       "description": "On long timescales glacier ice flows like a fluid with an enormous effective viscosity.",
       "description_format": "markdown",
@@ -1916,6 +2225,68 @@
       "summary_short": "On long timescales glacier ice flows like a fluid with an enormous effective viscosity.",
       "value": 10000000000000.0,
       "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "As Iceland\u2019s Vatnaj\u00f6kull ice cap thins, the land around it rises. Scientists used GPS to measure this [glacial rebound](https://en.wikipedia.org/wiki/Post-glacial_rebound) and model how the rock underneath deforms as the load lifts. In one model the underlying layer has a viscosity of eight quintillion pascal-seconds, far above the ice itself, yet low enough for its motion to affect the ground within years.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "As Iceland\u2019s Vatnaj\u00f6kull ice cap thins, the land around it rises. Scientists used GPS to measure this [glacial rebound](https://en.wikipedia.org/wiki/Post-glacial_rebound) and model how the rock underneath deforms as the load lifts. In one model the underlying layer has a viscosity of eight quintillion pascal-seconds, far above the ice itself, yet low enough for its motion to affect the ground within years.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Rock beneath the Vatnaj\u00f6kull ice cap",
+        "ingest_source": "dataset/raw/curated/viscosity.json",
+        "source_trace": {
+          "derivation_note": "Earth-model parameter fitted to GPS velocities, conditional on the assumed elastic thickness and ice retreat history.",
+          "method": "derived",
+          "original_value_text": "8 \u00d7 10\u00b9\u2078 Pa s",
+          "source_basis": "Effective viscosity of the model\u2019s layer underlying a 10 km elastic plate, constrained by GPS velocities around Vatnaj\u00f6kull using a 35 km model ice cap radius.",
+          "source_locator": "Pagli et al. (2007), Table 1 and \u00a75, 10 km elastic layer and 35 km ice cap radius",
+          "source_unit": "Pa s",
+          "source_url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2006JB004421",
+          "source_value_text": "8 \u00d7 10\u00b9\u2078"
+        }
+      },
+      "hook": null,
+      "id": "obs:viscosity:scenario-viscosity-vatnajokull-underlying-rock",
+      "name": "Rock beneath the Vatnaj\u00f6kull ice cap",
+      "qualifiers": {
+        "material": "layer below a 10 km elastic plate in the Vatnaj\u00f6kull model",
+        "measurement": "effective viscosity"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2006JB004421",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-agupubs-onlinelibrary-wiley-com-doi-full-10-1029-2006jb004421",
+          "license_text": null,
+          "note": null,
+          "publisher": "agupubs.onlinelibrary.wiley.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "2006JB004421",
+          "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2006JB004421"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-viscosity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/viscosity.json",
+          "url": "repo://dataset/raw/curated/viscosity.json"
+        }
+      ],
+      "summary_short": "GPS measurements of Iceland rebounding as its ice thins constrain how slowly the underlying rock flows.",
+      "value": 8e+18,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
