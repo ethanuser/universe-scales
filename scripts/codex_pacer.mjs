@@ -215,7 +215,8 @@ function generateJob(state) {
             };
         }
         if (kind === 'model') {
-            const open = photoOnly().filter(x => !claimed.has(`item:${x.dim}:${x.name}`));
+            const skip = new Set(config.skipModelItems || []);
+            const open = photoOnly().filter(x => !claimed.has(`item:${x.dim}:${x.name}`) && !skip.has(x.name));
             const free = open.filter(x => x.dim === open[0]?.dim).slice(0, config.modelBatch);
             if (!free.length) continue;
             return {
