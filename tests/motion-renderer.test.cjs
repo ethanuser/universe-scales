@@ -399,11 +399,27 @@ test('high angular rates freeze the phase guide until fitted; other modes do not
     assert.deepEqual(guide().attributes, before);
     assert.match(ctx.stage.textContent, /Too fast to resolve/);
     click('Fit time to item');
+    assert.match(ctx.stage.textContent, /Slow motion \(1\.57e-3x\), 0\.25 turns \/ real s/);
     ctx.renderer.render(0.001);
     assert.notDeepEqual(guide().attributes, before);
     for (const dim of ['speed', 'acceleration', 'jerk', 'frequency', 'sound-frequency']) {
         assert.equal(fixture(dim).requests.length, 0);
     }
+});
+
+test('fitting a slow 32-pattern angular model stays within the aliasing threshold', () => {
+    class ModelStage {
+        entry() { return { angular_motion: { repetitions: 32 } }; }
+        begin() {}
+        finish() {}
+        draw() { return true; }
+    }
+    const { ctx, click } = fixture('angular-velocity', [2 * Math.PI / 1800], ['London Eye'], { models: { ModelStage } });
+    assert.equal(ctx.timeSlider.input.step, 'any');
+    assert.match(ctx.stage.textContent, /Real time \(1x\)/);
+    click('Fit time to item');
+    assert.ok(Math.abs(ctx.clock.rate - 450) < 1e-9);
+    assert.match(ctx.stage.textContent, /Sped up \(450x\), 0\.25 turns \/ real s/);
 });
 
 test('renderer geometry and displayed rates stay finite at corpus extremes and bounds', () => {

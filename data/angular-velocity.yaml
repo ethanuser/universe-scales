@@ -630,14 +630,14 @@ items:
 - id: obs:angular-velocity:entity-london-eye-angular-velocity
   name: London Eye
   value: 0.003490658503988659
-  description: The London Eye turns slowly enough that riders barely notice the rotation.
+  description: The London Eye makes one turn in about half an hour. The 120-meter wheel moves slowly enough for regular boarding while it turns. Each capsule has its own motor to keep the floor level, so a rider circles the main axle while remaining upright.
   description_format: markdown
-  summary_short: The London Eye turns slowly enough that riders barely notice the rotation.
-  description_medium: The London Eye turns slowly enough that riders barely notice the rotation.
+  summary_short: London Eye capsules complete a turn in about half an hour.
+  description_medium: The London Eye makes one turn in about half an hour. The 120-meter wheel moves slowly enough for regular boarding while it turns. Each capsule has its own motor to keep the floor level, so a rider circles the main axle while remaining upright.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -648,19 +648,19 @@ items:
       derivation_note: omega = 2*pi / T
       method: derived
       original_value_text: '0.003490658503988659'
-      source_basis: Angular speed from a typical London Eye revolution time.
+      source_basis: The operator gives a 30-minute rotation for the 120 m wheel.
       source_unit: period
-      source_url: https://en.wikipedia.org/wiki/London_Eye
+      source_url: https://www.londoneye.com/about-us/history/
       source_value_text: 30 min per revolution
-  source: https://en.wikipedia.org/wiki/London_Eye
+  source: https://www.londoneye.com/about-us/history/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-london-eye
-    url: https://en.wikipedia.org/wiki/London_Eye
-    title: London Eye
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-londoneye-com-about-us-history
+    url: https://www.londoneye.com/about-us/history/
+    title: history
+    publisher: www.londoneye.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1022,14 +1022,14 @@ items:
 - id: obs:angular-velocity:scenario-angular-velocity-car-wheel-60mph
   name: Car wheel at 60 mph
   value: 83.82
-  description: A passenger-car wheel at highway speed spins at around eighty radians per second.
+  description: At 60 mph, a passenger-car wheel with an effective rolling radius of 32 centimeters makes about 800 turns a minute. That radius describes how far the loaded tire covers in one turn. [Inflation pressure and load](https://www.michelinman.com/auto/assistance/michelin-faqs) can change it, so two tires at the same road speed can turn at slightly different rates.
   description_format: markdown
-  summary_short: A passenger-car wheel at highway speed spins at around eighty radians per second.
-  description_medium: A passenger-car wheel at highway speed spins at around eighty radians per second.
+  summary_short: At 60 mph, a tire with a 32 cm effective rolling radius turns about 800 times a minute.
+  description_medium: At 60 mph, a passenger-car wheel with an effective rolling radius of 32 centimeters makes about 800 turns a minute. That radius describes how far the loaded tire covers in one turn. [Inflation pressure and load](https://www.michelinman.com/auto/assistance/michelin-faqs) can change it, so two tires at the same road speed can turn at slightly different rates.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1037,22 +1037,23 @@ items:
     canonical_name: Car wheel at 60 mph
     ingest_source: dataset/raw/curated/angular-velocity.json
     source_trace:
+      conversion_note: 60 mph = 26.8224 m/s. Divide by 0.32 m for ideal rolling.
       derivation_note: omega = v / r
       method: derived
       original_value_text: '83.82'
-      source_basis: Angular speed for a 0.32 m radius wheel at 60 mph.
+      source_basis: Ideal rolling at 60 mph with an assumed effective rolling radius of 0.32 m. NIST supplies the exact mile conversion.
       source_unit: mph
-      source_url: https://en.wikipedia.org/wiki/Wheel
+      source_url: https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors
       source_value_text: 60 mph
-  source: https://en.wikipedia.org/wiki/Wheel
+  source: https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-wheel
-    url: https://en.wikipedia.org/wiki/Wheel
-    title: Wheel
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-nist-gov-pml-us-surveyfoot-revised-unit-conversion-factors
+    url: https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors
+    title: revised-unit-conversion-factors
+    publisher: www.nist.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1170,14 +1171,14 @@ items:
 - id: obs:angular-velocity:entity-hard-drive-5400rpm
   name: Hard drive platter at 5400 rpm
   value: 565.4866776461628
-  description: A 5400 rpm hard drive spins far faster than a record player.
+  description: The platter in Seagate’s ST500LM030 passes under the read and write heads 90 times each second. Once a head has moved to the right circular track, it still has to wait for the desired part of that track to arrive. At 5400 rpm, the wait averages about 5.6 milliseconds if the starting position is random.
   description_format: markdown
-  summary_short: A 5400 rpm hard drive spins far faster than a record player.
-  description_medium: A 5400 rpm hard drive spins far faster than a record player.
+  summary_short: A 5400 rpm hard drive turns 90 times per second.
+  description_medium: The platter in Seagate’s ST500LM030 passes under the read and write heads 90 times each second. Once a head has moved to the right circular track, it still has to wait for the desired part of that track to arrive. At 5400 rpm, the wait averages about 5.6 milliseconds if the starting position is random.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1188,19 +1189,19 @@ items:
       conversion_note: Converted rpm to radians per second.
       method: derived
       original_value_text: '565.4866776461628'
-      source_basis: Converted 5400 rpm to radians per second.
+      source_basis: Seagate BarraCuda ST500LM030 specified spindle speed.
       source_unit: rpm
-      source_url: https://en.wikipedia.org/wiki/Hard_disk_drive
+      source_url: https://www.seagate.com/www-content/product-content/seagate-laptop-fam/barracuda_25/en-us/docs/100807728h.pdf
       source_value_text: 5400 rpm
-  source: https://en.wikipedia.org/wiki/Hard_disk_drive
+  source: https://www.seagate.com/www-content/product-content/seagate-laptop-fam/barracuda_25/en-us/docs/100807728h.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-hard-disk-drive
-    url: https://en.wikipedia.org/wiki/Hard_disk_drive
-    title: Hard disk drive
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-seagate-com-www-content-product-content-seagate-laptop-fam-barracuda-25-en-us-docs-100807728h-pdf
+    url: https://www.seagate.com/www-content/product-content/seagate-laptop-fam/barracuda_25/en-us/docs/100807728h.pdf
+    title: 100807728h.pdf
+    publisher: www.seagate.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1268,14 +1269,14 @@ items:
 - id: obs:angular-velocity:entity-hard-drive-7200rpm
   name: Hard drive platter at 7200 rpm
   value: 753.9822368615503
-  description: A common hard-drive spindle speed converted to radians per second.
+  description: Seagate’s ST500LM021 spins its platter 120 times a second. At this speed it takes 8.3 milliseconds for every part of a circular track to pass under a head. The average wait for a particular spot after the head reaches the track is about 4.2 milliseconds, roughly a quarter shorter than for a 5400 rpm drive.
   description_format: markdown
-  summary_short: A common hard-drive spindle speed converted to radians per second.
-  description_medium: A common hard-drive spindle speed converted to radians per second.
+  summary_short: A 7200 rpm hard drive turns 120 times per second.
+  description_medium: Seagate’s ST500LM021 spins its platter 120 times a second. At this speed it takes 8.3 milliseconds for every part of a circular track to pass under a head. The average wait for a particular spot after the head reaches the track is about 4.2 milliseconds, roughly a quarter shorter than for a 5400 rpm drive.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1286,19 +1287,19 @@ items:
       conversion_note: Converted rpm to rad/s.
       method: derived
       original_value_text: '753.9822368615503'
-      source_basis: Common hard-drive spindle speed.
+      source_basis: Seagate Laptop Thin ST500LM021 specified spindle speed.
       source_unit: rpm
-      source_url: https://en.wikipedia.org/wiki/Hard_disk_drive
+      source_url: https://www.seagate.com/files/www-content/product-content/momentus-fam/momentus-thin/en-us/docs/100737930h.pdf
       source_value_text: 7200 rpm
-  source: https://en.wikipedia.org/wiki/Hard_disk_drive
+  source: https://www.seagate.com/files/www-content/product-content/momentus-fam/momentus-thin/en-us/docs/100737930h.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-hard-disk-drive
-    url: https://en.wikipedia.org/wiki/Hard_disk_drive
-    title: Hard disk drive
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-seagate-com-files-www-content-product-content-momentus-fam-momentus-thin-en-us-docs-100737930h-pdf
+    url: https://www.seagate.com/files/www-content/product-content/momentus-fam/momentus-thin/en-us/docs/100737930h.pdf
+    title: 100737930h.pdf
+    publisher: www.seagate.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1314,56 +1315,6 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers: {}
-- id: obs:angular-velocity:scenario-angular-velocity-pulsar
-  name: Pulsar
-  value: 1000.0
-  description: Fast neutron stars push angular velocity far beyond familiar machinery.
-  description_format: markdown
-  summary_short: Fast neutron stars push angular velocity far beyond familiar machinery.
-  description_medium: Fast neutron stars push angular velocity far beyond familiar machinery.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Pulsar
-    ingest_source: dataset/raw/curated/angular-velocity.json
-    source_trace:
-      derivation_note: omega = 2*pi / period
-      method: derived
-      original_value_text: '1000.0'
-      source_basis: Representative pulsar spin rate from a few hundred milliseconds per rotation.
-      source_unit: rad/s
-      source_url: https://en.wikipedia.org/wiki/Pulsar
-      source_value_text: '1000'
-  source: https://en.wikipedia.org/wiki/Pulsar
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-pulsar
-    url: https://en.wikipedia.org/wiki/Pulsar
-    title: Pulsar
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-angular-velocity-json
-    url: repo://dataset/raw/curated/angular-velocity.json
-    title: dataset/raw/curated/angular-velocity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers:
-    measurement: stellar spin
 - id: obs:angular-velocity:entity-gas-turbine-angular-velocity
   name: Fast gas turbine
   value: 1047.1975511965977
@@ -1413,6 +1364,56 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers: {}
+- id: obs:angular-velocity:scenario-angular-velocity-pulsar
+  name: Pulsar
+  value: 1091.3135628732146
+  description: PSR J0437−4715 turns about 174 times a second. As hotter regions on its surface sweep around the spin axis, the X-rays reaching Earth rise and fall in a repeating pattern. By fitting the shape of those pulses, the [NICER team](https://heasarc.gsfc.nasa.gov/docs/nicer/science_nuggets/20240822.html) inferred that the star is roughly 23 kilometers across at the equator.
+  description_format: markdown
+  summary_short: PSR J0437−4715 makes a turn in 5.76 milliseconds.
+  description_medium: PSR J0437−4715 turns about 174 times a second. As hotter regions on its surface sweep around the spin axis, the X-rays reaching Earth rise and fall in a repeating pattern. By fitting the shape of those pulses, the [NICER team](https://heasarc.gsfc.nasa.gov/docs/nicer/science_nuggets/20240822.html) inferred that the star is roughly 23 kilometers across at the equator.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Pulsar
+    ingest_source: dataset/raw/curated/angular-velocity.json
+    source_trace:
+      derivation_note: omega = 2*pi*f
+      method: derived
+      original_value_text: '1091.3135628732146'
+      source_basis: PSR J0437−4715 spin frequency at MJD 57920, Table 2 of New Timing Results of MSPs from NICER Observations.
+      source_unit: Hz
+      source_url: https://www.mdpi.com/2218-1997/10/4/174
+      source_value_text: 173.68794799450 Hz
+  source: https://www.mdpi.com/2218-1997/10/4/174
+  source_count: 2
+  sources:
+  - id: src:https-www-mdpi-com-2218-1997-10-4-174
+    url: https://www.mdpi.com/2218-1997/10/4/174
+    title: '174'
+    publisher: www.mdpi.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-angular-velocity-json
+    url: repo://dataset/raw/curated/angular-velocity.json
+    title: dataset/raw/curated/angular-velocity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: stellar spin
 - id: obs:angular-velocity:entity-blender-blade-speed
   name: Blender blade
   value: 2094.3951023931954
@@ -1464,15 +1465,15 @@ items:
   qualifiers: {}
 - id: obs:angular-velocity:entity-psr-j1748-2446ad-angular-velocity
   name: Fastest known pulsar
-  value: 4498.760679940584
-  description: The fastest known pulsar spins hundreds of times per second.
+  value: 4500.994729308404
+  description: Radio pulses from PSR J1748−2446ad recur every 1.396 milliseconds. At that spin rate, material at the equator would need stronger gravity to stay bound if the star were larger. The discovery team used this [mass-shedding limit](https://www.aanda.org/articles/aa/full_html/2018/12/aa33521-18/aa33521-18.html) to constrain the radius, with the result depending on the star’s unknown mass.
   description_format: markdown
-  summary_short: The fastest known pulsar spins hundreds of times per second.
-  description_medium: The fastest known pulsar spins hundreds of times per second.
+  summary_short: The radio pulsar PSR J1748−2446ad turns 716 times every second.
+  description_medium: Radio pulses from PSR J1748−2446ad recur every 1.396 milliseconds. At that spin rate, material at the equator would need stronger gravity to stay bound if the star were larger. The discovery team used this [mass-shedding limit](https://www.aanda.org/articles/aa/full_html/2018/12/aa33521-18/aa33521-18.html) to constrain the radius, with the result depending on the star’s unknown mass.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1482,20 +1483,20 @@ items:
     source_trace:
       derivation_note: omega = 2*pi*f
       method: derived
-      original_value_text: '4498.760679940584'
-      source_basis: Angular speed of pulsar PSR J1748-2446ad.
+      original_value_text: '4500.994729308404'
+      source_basis: Hessels et al. Table 1 reports the spin frequency of PSR J1748−2446ad at MJD 53500.
       source_unit: Hz
-      source_url: https://en.wikipedia.org/wiki/PSR_J1748%E2%88%922446ad
-      source_value_text: 716 Hz
-  source: https://en.wikipedia.org/wiki/PSR_J1748%E2%88%922446ad
+      source_url: https://arxiv.org/abs/astro-ph/0601337
+      source_value_text: 716.35556 Hz
+  source: https://arxiv.org/abs/astro-ph/0601337
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-psr-j1748-e2-88-922446ad
-    url: https://en.wikipedia.org/wiki/PSR_J1748%E2%88%922446ad
-    title: PSR J1748−2446ad
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-arxiv-org-abs-astro-ph-0601337
+    url: https://arxiv.org/abs/astro-ph/0601337
+    title: '0601337'
+    publisher: arxiv.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1514,14 +1515,14 @@ items:
 - id: obs:angular-velocity:entity-ultracentrifuge-rotor
   name: Ultracentrifuge rotor
   value: 10471.975511965979
-  description: A 100,000 rpm ultracentrifuge rotor reaches over ten thousand radians per second.
+  description: The TLA-100.3 [fixed-angle rotor](https://www.beckman.com/resources/technologies/centrifugation/principles/rotor-types) makes nearly 1,667 turns a second at 100,000 rpm. Each tube holds its angle to the spindle throughout the spin. The sample near the outer end experiences a greater acceleration than the sample near the inner end, because it covers a larger circle in the same time.
   description_format: markdown
-  summary_short: A 100,000 rpm ultracentrifuge rotor reaches over ten thousand radians per second.
-  description_medium: A 100,000 rpm ultracentrifuge rotor reaches over ten thousand radians per second.
+  summary_short: At 100,000 rpm, the TLA-100.3 rotor spins nearly 1,667 times a second.
+  description_medium: The TLA-100.3 [fixed-angle rotor](https://www.beckman.com/resources/technologies/centrifugation/principles/rotor-types) makes nearly 1,667 turns a second at 100,000 rpm. Each tube holds its angle to the spindle throughout the spin. The sample near the outer end experiences a greater acceleration than the sample near the inner end, because it covers a larger circle in the same time.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1532,19 +1533,19 @@ items:
       conversion_note: Converted rpm to rad/s.
       method: derived
       original_value_text: '10471.975511965979'
-      source_basis: Representative ultracentrifuge speed.
+      source_basis: Beckman Coulter TLA-100.3 rated speed in the manufacturer’s fixed-angle rotor catalog.
       source_unit: rpm
-      source_url: https://en.wikipedia.org/wiki/Centrifuge
+      source_url: https://www.beckman.com/centrifuges/rotors/fixed-angle
       source_value_text: 100000 rpm
-  source: https://en.wikipedia.org/wiki/Centrifuge
+  source: https://www.beckman.com/centrifuges/rotors/fixed-angle
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-centrifuge
-    url: https://en.wikipedia.org/wiki/Centrifuge
-    title: Centrifuge
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-beckman-com-centrifuges-rotors-fixed-angle
+    url: https://www.beckman.com/centrifuges/rotors/fixed-angle
+    title: fixed-angle
+    publisher: www.beckman.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1563,14 +1564,14 @@ items:
 - id: obs:angular-velocity:entity-dentist-drill-speed
   name: Dentist drill turbine
   value: 41887.90204786391
-  description: A very fast dental drill can reach hundreds of thousands of rpm.
+  description: Compressed air drives a tiny turbine in the head of this dental handpiece. The turbine spins the [bur](https://en.wikipedia.org/wiki/Dental_drill#Dental_bur), the cutting tool held on the same shaft. At the Synea TK-97’s nominal 400,000 rpm, the bur completes a turn in about 150 microseconds.
   description_format: markdown
-  summary_short: A very fast dental drill can reach hundreds of thousands of rpm.
-  description_medium: A very fast dental drill can reach hundreds of thousands of rpm.
+  summary_short: The W&H Synea TK-97 air turbine is rated at 400,000 rpm.
+  description_medium: Compressed air drives a tiny turbine in the head of this dental handpiece. The turbine spins the [bur](https://en.wikipedia.org/wiki/Dental_drill#Dental_bur), the cutting tool held on the same shaft. At the Synea TK-97’s nominal 400,000 rpm, the bur completes a turn in about 150 microseconds.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1581,19 +1582,19 @@ items:
       conversion_note: Converted rpm to rad/s.
       method: derived
       original_value_text: '41887.90204786391'
-      source_basis: Representative dental turbine speed.
+      source_basis: W&H Synea TK-97 nominal manufacturer rating, with a tolerance of ±30,000 rpm.
       source_unit: rpm
-      source_url: https://en.wikipedia.org/wiki/Dental_drill
+      source_url: https://www.wh.com/en_global/dental-products/restoration-prosthetics/turbines/synea
       source_value_text: 400000 rpm
-  source: https://en.wikipedia.org/wiki/Dental_drill
+  source: https://www.wh.com/en_global/dental-products/restoration-prosthetics/turbines/synea
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-dental-drill
-    url: https://en.wikipedia.org/wiki/Dental_drill
-    title: Dental drill
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-wh-com-en-global-dental-products-restoration-prosthetics-turbines-synea
+    url: https://www.wh.com/en_global/dental-products/restoration-prosthetics/turbines/synea
+    title: synea
+    publisher: www.wh.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null

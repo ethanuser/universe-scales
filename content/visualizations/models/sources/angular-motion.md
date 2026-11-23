@@ -9,8 +9,15 @@ Cabinets, dials, tonearms, forks, jar walls and housings stay fixed.
 The camera normally looks along the main spindle, perpendicular to the screen. Clockwise
 is a consistent display convention for the dataset's unsigned speed magnitudes.
 The same sign change applies to every geared member so relative ratios survive.
-Earth and Jupiter are viewed from the south pole, where their usual spin appears
-clockwise. The blender's lid is removed for this axial inspection view.
+Earth, Jupiter and Saturn are viewed from the south side of their orbital planes,
+so their prograde spins appear clockwise. Their spin axes sit 23.44°, 3.13° and
+26.73° off the respective orbital normals. The view azimuth of each tilt is chosen
+for legibility. This uses the existing globe meshes and keeps Saturn's rings as
+static context. [Earth](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html),
+[Jupiter](https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html),
+[Saturn](https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html)
+
+The blender's lid is removed for axial inspection.
 The engine uses an authored 55-degree inspection tilt to expose the crank
 journals beyond its end flange; projected rotation keeps the same clockwise sense.
 
@@ -74,7 +81,8 @@ repeating patterns per real second, both the model and phase dial freeze. An
 wheel can alias well below eight complete turns per second. These counts are
 display-policy hints taken from the rendered geometry, not measured machine
 specifications. Fitted time remains one complete turn per four real seconds.
-The interface labels this as a static view, and Fit time to item exposes motion.
+The interface labels unresolved rotation as static. When motion is visible,
+the stage gives its real-time multiplier and observed turns per real second.
 
 ## Verification
 
@@ -89,7 +97,8 @@ Use the screenshots for visual review; matrix checks alone do not certify a mode
 
 Angular framing measures a full rotation once, rather than fitting the rest
 pose. This fixes the thin drone propeller's almost fourfold growth in projected
-height as it turns. `angular_motion.view_tilt` optionally exposes a long shaft.
+height as it turns. `angular_motion.view_tilt` moves the viewing direction off
+the shaft. `angular_motion.view_roll` orients that tilt in the image plane.
 
 If Chromium cannot launch, `node scripts/audit_angular_models.mjs /tmp/angular
 --previews` checks every dataset observation with the vendored glTF loader and

@@ -8,9 +8,9 @@ import { SCREEN_LINE_PX, addDistanceBracket, moleculeScene, proceduralModels, pr
 import { waveAnimation } from './wave-models.js?v=d9360c0030';
 import './neuron-animation.js?v=a744312505';
 import { prepareModelPoints } from './model-points.js?v=c77d6e1266';
-import { angularEntry, angularScene } from './angular-models.js?v=d1fdf1228b';
+import { angularEntry, angularScene } from './angular-models.js?v=90c47ab5b8';
 import { orbitalAssets, orbitalEntry } from './angular-orbits.js?v=99c0eec686';
-import { createAngularRig, angularSweepBounds } from './angular-rig.js?v=8f269aade6';
+import { createAngularRig, angularSweepBounds } from './angular-rig.js?v=e427c2a83f';
 import { ModelCache } from './model-cache.js?v=1f3b449d69';
 import { modelBytes, retainModelResources, releaseModelResources } from './model-resources.js?v=75ad13d002';
 
@@ -777,8 +777,10 @@ export class ModelStage {
             instance.rotation.order = 'XYZ';
             instance.rotation.set(THREE.MathUtils.degToRad(pose.pitch || 0),
                 THREE.MathUtils.degToRad(pose.yaw || 0), THREE.MathUtils.degToRad(pose.roll || 0));
-            if (instance.userData.angularRig)
-                instance.userData.axialPose = instance.userData.angularRig.faceCamera(entry.angular_motion.view_side, entry.angular_motion.view_tilt);
+            if (instance.userData.angularRig) {
+                const { view_side, view_tilt, view_roll } = entry.angular_motion;
+                instance.userData.axialPose = instance.userData.angularRig.faceCamera(view_side, view_tilt, view_roll);
+            }
             instance.updateMatrixWorld(true);
             // Precise bounds so rotated poses sit on the ground instead of floating.
             const defaultBounds = instance.userData.angularRig

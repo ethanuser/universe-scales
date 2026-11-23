@@ -185,6 +185,11 @@ export const angularModelEntries = Object.fromEntries(specifications.flatMap(([k
                 ? Array.from({ length: 32 }, (_, i) => ({ node: `Capsule${i}`, axis: [0, 0, 1], ratio: -1 })) : [])] } };
     return names.map(name => [name, entry]);
 }));
+const planetObliquities = {
+    'nasa-earth': [23.44, 'earth'],
+    'nasa-jupiter': [3.13, 'jupiter'],
+    'nasa-saturn-angular': [26.73, 'saturn']
+};
 for (const [name, hand] of [['Hour hand', 'HourHand'], ['Minute hand', 'MinuteHand'], ['Second hand', 'SecondHand']]) {
     angularModelEntries[name] = { id: `angular-clock-${hand}`, procedural: 'angular-machine', angular_kind: `clock-${hand}`,
         geometry: 'mesh', representation: 'illustrative-mechanism', author: 'Universe Scales', license: 'MIT',
@@ -209,10 +214,16 @@ export function angularEntry(item, entries) {
     if (entry.id === 'ceiling-fan') return { ...entry, presentation: { ...entry.presentation, pitch: -26 },
         angular_motion: { view_side: 'negative', repetitions: 4,
             rotations: [{ node: 'ceiling_fan_blades', axis: [0, 1, 0] }] } };
-    if (['nasa-earth', 'nasa-jupiter'].includes(entry.id)) return { ...entry,
-        presentation: { ...entry.presentation, roll: -12 },
-        note: `${entry.note} Viewed along the polar axis from the south pole, the globe turns clockwise at the listed angular speed. Atmospheric differential rotation is not simulated.`,
-        angular_motion: { view_side: 'negative', rotations: [{ node: '$model', axis: [0, 1, 0] }] } };
+    const planet = planetObliquities[entry.id];
+    if (planet) {
+        const [obliquity, factSheet] = planet;
+        return { ...entry,
+            note: `${entry.note} The globe turns clockwise as seen from the south side of its orbital plane. Its spin axis is ${obliquity}° from the orbital normal.`,
+            additional_sources: [{ label: 'NASA fact sheet and axial tilt',
+                url: `https://nssdc.gsfc.nasa.gov/planetary/factsheet/${factSheet}fact.html` }],
+            angular_motion: { rotations: [{ node: '$model', axis: [0, 1, 0] }], ...entry.angular_motion,
+                view_side: 'negative', view_tilt: obliquity, view_roll: -65 } };
+    }
     if (entry.id === 'innerscene-city-bicycle-angular') return { ...entry,
         angular_motion: { ...entry.angular_motion, repetitions: 28 } };
     if (entry.id === 'sketchfab-drone-motor') return { ...entry,
