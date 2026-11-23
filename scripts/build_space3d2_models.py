@@ -398,7 +398,7 @@ def build_orbit(body):
     center = np.array([a*e/span, 0, 0])
     # Translation is applied to all nodes together at the end.
     sun = np.zeros(3)
-    marker(glb, 'Sun', sun, (1, .67, .22), 'Sun, marker')
+    marker(glb, 'Sun', sun, (1, .67, .22), 'Sun')
     aphelion = view(kepler_position(elements, np.array([np.pi])))[0]
     perihelion = view(kepler_position(elements, np.array([0.])))[0]
     marker(glb, 'Aphelion', aphelion, (.66, .87, 1), f"Q = {a*(1+e):.1f} AU")
