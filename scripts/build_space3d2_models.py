@@ -383,7 +383,8 @@ def build_orbit(body):
     doc = json.loads((SOURCES/(body+'.json')).read_text())
     elements = {e['name']: float(e['value']) for e in doc['orbit']['elements']}
     e, a = elements['e'], elements['a']
-    span = (5306834865211.8 if body == 'halley' else 140000000000000)/AU_M
+    # Normalize to the sourced quantity that the ruler measures, in AU.
+    span = 2*a if body == 'halley' else a*(1+e)
     # In-plane inspection frame, preserving relative ecliptic geometry. The
     # source long axis is horizontal; authored 18-degree tilt exposes depth.
     source_to_view = np.array([[-1, 0, 0], [0, 1, 0], [0, 0, -1]]) @ orbital_matrix(elements).T
@@ -427,7 +428,7 @@ def build_orbit(body):
         node['translation'] = (np.array(node.get('translation', [0, 0, 0]))-center).tolist()
     item = "Halley's Comet Orbit" if body == 'halley' else 'Sedna Aphelion'
     note = ('JPL SBDB heliocentric osculating ellipse for 1P/Halley, at the returned 1968 epoch; the ruler measures the entire major axis, not a Sun-to-comet radius or traveled path. Faint Earth/Jupiter ellipses are JPL J2000 reference orbits for context. This is a static two-body orbital diagram, not a current comet position or a full N-body trajectory. The Sun and endpoint dots are enlarged location markers, not true body diameters.' if body == 'halley' else
-            'JPL SBDB heliocentric osculating ellipse for Sedna at the pinned 2026 epoch. The ruler runs from the Sun’s focus to aphelion, not across the whole ellipse. This source solution gives Q about 1,011 AU, differing from the catalog’s older approximate 937 AU; coordinates are preserved without stretching. The diagram is a two-body snapshot, not a measured future trajectory. Sun and endpoint dots are enlarged location markers, not physical bodies.')
+            'JPL SBDB heliocentric osculating ellipse for Sedna at the pinned 2026 epoch. The ruler runs from the Sun’s focus to aphelion, about 1,011 AU in this solution. The diagram is a two-body snapshot and its Sun and endpoint dots are enlarged location markers.')
     entry = agency(base_entry('jpl-'+body+'-orbit', item, 'catalog-orbit-diagram', note,
                               'https://ssd-api.jpl.nasa.gov/doc/sbdb.html', 'NASA/JPL Solar System Dynamics; diagram by Universe Scales'))
     attach_source(entry, body+'.json')
@@ -436,7 +437,7 @@ def build_orbit(body):
         source_orbit_id=doc['orbit']['orbit_id'], physical_reference_AU=span,
         source_to_inspection_rotation=source_to_view.tolist(),
         operations=['Solve Kepler equation for pinned JPL elements', 'Rotate rigidly to an orbital-plane inspection frame',
-                    'Use catalog meters/AU as calibration; never normalize the coordinate bounds'])
+                    'Use the pinned major axis or aphelion distance as the unit ruler'])
     return save(glb, entry)
 
 

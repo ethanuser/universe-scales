@@ -1,10 +1,10 @@
 # Sedna Aphelion — model source and limitations
 
-JPL SBDB heliocentric osculating ellipse for Sedna at the pinned 2026 epoch. The ruler runs from the Sun’s focus to aphelion, not across the whole ellipse. This source solution gives Q about 1,011 AU, differing from the catalog’s older approximate 937 AU; coordinates are preserved without stretching. The diagram is a two-body snapshot, not a measured future trajectory. Sun and endpoint dots are enlarged location markers, not physical bodies.
+JPL SBDB heliocentric osculating ellipse for Sedna at the pinned 2026 epoch. The ruler runs from the Sun’s focus to aphelion, about 1,011 AU in this solution. The diagram is a two-body snapshot and its Sun and endpoint dots are enlarged location markers.
 
 ## Scientific and geometric basis
 
-The pinned source solution is epoch JD 2461200.5 TDB (9 June 2026), a = 543.7195289104732 AU, e = 0.8598824585187618; Q = 1011.254414174674 AU, about 1.512815071e14 m. The catalog remains 1.4e14 m (~937 AU). Calibration retains the catalog meters/AU reference while the native source ellipse is never stretched. The ruler starts at the Sun's focus and ends at aphelion; it does not measure the full ellipse. A two-body osculating ellipse does not predict the exact future trajectory under planetary perturbations.
+The pinned source solution is epoch JD 2461200.5 TDB (9 June 2026), a = 543.7195289104732 AU, e = 0.8598824585187618. The aphelion distance Q = a(1 + e) is 1011.254414174674 AU, about 1.512815071e14 m. The builder divides all coordinates by that distance, so the focus-to-aphelion ruler is exactly one model unit. The ellipse describes the orbit fitted at the stated epoch.
 
 ## Source, credit and rights
 
@@ -17,7 +17,7 @@ The pinned source solution is epoch JD 2461200.5 TDB (9 June 2026), a = 543.7195
 
 ## Reproduction and review
 
-Run `./venv/bin/python scripts/build_space3d2_models.py` from the repository root. Inputs are pinned under `content/visualizations/models/sources/space3d2/`; they are not fetched at runtime. The preparation script refreshes inputs separately. No decoder extensions or external texture dependencies are used.
+Run `./venv/bin/python scripts/build_space3d2_models.py --only orbits` from the repository root. The builder checks the pinned inputs under `content/visualizations/models/sources/space3d2/` before registering both orbit models.
 
 Units and calibration are recorded in the final entry JSON under `handoff/space3d2/`. Original sphere/Roche geometry uses km; small-body meshes retain source km; orbit coordinates preserve their AU relationships before a uniform catalog-reference conversion. Nominal solar radius and AU conversions follow [IAU 2015 B3](https://arxiv.org/html/1510.07674v1) and [JPL constants](https://ssd.jpl.nasa.gov/astro_par.html).
 
