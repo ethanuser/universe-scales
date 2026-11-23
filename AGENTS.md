@@ -13,6 +13,16 @@ The main remaining work, in the owner's words:
 
 See also `DESCRIPTION_STYLE_GUIDE.md`.
 
+## 2026-11-23 third Codex round merged (Claude; 3 Codex jobs) and terrain blocks
+
+- Drafts for torque (watch and toothbrush values use patent figures), probability (two gap
+  benchmarks, seven labels matched to their populations) and roughness (28 values updated, Coarse
+  sandpaper added, duplicate Human skin record deprecated). Drafted 1,468 -> 1,564 of 2,406.
+- Lake Baikal and Mauna Kea are now cut-away blocks (`build_length_relief.py`): the front face runs
+  through the deepest sounding or the summit, with earth-coloured walls, translucent water and a
+  height or depth guide. Mauna Kea's guide runs 10,211 m from the sampled summit to the block
+  base. Notes in their source files; `tests/test_length_relief.py` shares the cut rule.
+
 ## 2026-11-23 second Codex pacer round merged (Claude; 12 Codex jobs)
 
 - Drafted items 1,210 -> 1,468 of 2,400. Drafts: concentration, magnetic-field, visual-angle,
