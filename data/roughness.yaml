@@ -1,9 +1,11 @@
 dimension: roughness
 base_unit: meters
-dimension_description: This roughness scale treats surface roughness as a characteristic amplitude, usually comparable to an Ra-style average roughness. It connects optical polishing, semiconductor surfaces, paper, skin, machined parts, and construction materials. Surface texture is method-dependent, so the labels and notes matter here more than for simpler geometric scales.
+dimension_description: This scale compares the size of height variations on surfaces, from polished optics to paving stones. Ra and Sa average how far heights lie from a mean line or surface, respectively. Root mean square (RMS) height gives more weight to larger deviations. Other entries use measures such as peak-to-valley roughness or pavement texture depth. Each value applies to its stated specimen and method. The area or length scanned, and which features the instrument filters out, affect the result.
 related_resources:
-- name: Surface roughness
-  url: https://en.wikipedia.org/wiki/Surface_roughness
+- name: Surface roughness measurements
+  url: https://www.nist.gov/publications/nist-surface-roughness-and-step-height-calibrations-measurement-conditions-and-sources
+- name: Pavement texture depth
+  url: https://highways.fhwa.dot.gov/sites/fhwa.dot.gov/files/2023-06/FHWA%20Pavement%20Friction%20for%20Road%20Safety%20Primer.pdf
 show_limitations: true
 units:
 - name: meters
@@ -35,14 +37,14 @@ items:
 - id: obs:roughness:entity-optical-flat-roughness
   name: Optical flat
   value: 1.0e-10
-  description: Precision optical flats approach the angstrom-to-subnanometer roughness regime.
+  description: A superpolished fused-silica flat can be specified to have height variations of at most one ångström RMS at the scale of fine surface texture. Placed close to another polished surface, a reference flat makes [interference fringes](https://en.wikipedia.org/wiki/Interference_(wave_propagation)) visible in the thin air gap. Those bands reveal departures from flatness over the face, while the ångström specification describes much finer texture.
   description_format: markdown
-  summary_short: Precision optical flats approach the angstrom-to-subnanometer roughness regime.
-  description_medium: Precision optical flats approach the angstrom-to-subnanometer roughness regime.
+  summary_short: A superpolished fused-silica flat can be specified to have height variations of at most one ångström RMS at the scale of fine surface texture.
+  description_medium: A superpolished fused-silica flat can be specified to have height variations of at most one ångström RMS at the scale of fine surface texture. Placed close to another polished surface, a reference flat makes [interference fringes](https://en.wikipedia.org/wiki/Interference_(wave_propagation)) visible in the thin air gap. Those bands reveal departures from flatness over the face, while the ångström specification describes much finer texture.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -50,68 +52,22 @@ items:
     canonical_name: Optical flat
     ingest_source: dataset/raw/curated/roughness.json
     source_trace:
-      method: direct
+      conversion_note: One Å equals 10^-10 m.
+      method: converted
       original_value_text: 1e-10
-      source_basis: Representative roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Optical_flat
-      source_value_text: 1e-10 m
-  source: https://en.wikipedia.org/wiki/Optical_flat
+      source_basis: Manufacturer's upper limit for both polished faces of an uncoated fused-silica flat.
+      source_locator: Edmund Optics, superpolished substrates, surface roughness and surface flatness specifications
+      source_unit: Å
+      source_url: https://www.edmundoptics.com/f/PdfExport/39670
+      source_value_text: ≤1 Å RMS
+  source: https://www.edmundoptics.com/f/PdfExport/39670
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-optical-flat
-    url: https://en.wikipedia.org/wiki/Optical_flat
-    title: Optical flat
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-roughness-json
-    url: repo://dataset/raw/curated/roughness.json
-    title: dataset/raw/curated/roughness.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:roughness:scenario-roughness-silicon-wafer
-  name: Silicon wafer
-  value: 5.0e-10
-  description: A polished silicon wafer is nearly atomically flat by macroscopic standards.
-  description_format: markdown
-  summary_short: A polished silicon wafer is nearly atomically flat by macroscopic standards.
-  description_medium: A polished silicon wafer is nearly atomically flat by macroscopic standards.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Silicon wafer
-    ingest_source: dataset/raw/curated/roughness.json
-    source_trace:
-      method: direct
-      original_value_text: 5e-10
-      source_basis: Representative RMS roughness for polished semiconductor wafers.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Silicon
-      source_value_text: 5e-10
-  source: https://en.wikipedia.org/wiki/Silicon
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-silicon
-    url: https://en.wikipedia.org/wiki/Silicon
-    title: Silicon
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-edmundoptics-com-f-pdfexport-39670
+    url: https://www.edmundoptics.com/f/PdfExport/39670
+    title: '39670'
+    publisher: www.edmundoptics.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -128,18 +84,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: surface roughness
+    measurement: RMS microroughness limit
 - id: obs:roughness:entity-silicon-wafer-roughness
   name: Polished silicon wafer
-  value: 1.0e-09
-  description: Semiconductor wafers are astonishingly smooth.
+  value: 1.0e-10
+  description: The chemical-mechanically polished face of a silicon wafer showed just a tenth of a nanometer of RMS height variation in a microscopic scan. [Chemical-mechanical polishing](https://en.wikipedia.org/wiki/Chemical-mechanical_polishing) combines surface chemistry with abrasion from a fine slurry. In the same study, the mechanically polished face was roughly 100 times rougher, enough for its scratches to show through a thin polymer film.
   description_format: markdown
-  summary_short: Semiconductor wafers are astonishingly smooth.
-  description_medium: Semiconductor wafers are astonishingly smooth.
+  summary_short: The chemical-mechanically polished face of a silicon wafer showed just a tenth of a nanometer of RMS height variation in a microscopic scan.
+  description_medium: The chemical-mechanically polished face of a silicon wafer showed just a tenth of a nanometer of RMS height variation in a microscopic scan. [Chemical-mechanical polishing](https://en.wikipedia.org/wiki/Chemical-mechanical_polishing) combines surface chemistry with abrasion from a fine slurry. In the same study, the mechanically polished face was roughly 100 times rougher, enough for its scratches to show through a thin polymer film.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -147,20 +103,22 @@ items:
     canonical_name: Polished silicon wafer
     ingest_source: dataset/raw/curated/roughness.json
     source_trace:
-      method: direct
-      original_value_text: 1e-09
-      source_basis: Representative roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Wafer_(electronics)
-      source_value_text: 1e-9 m
-  source: https://en.wikipedia.org/wiki/Wafer_(electronics)
+      conversion_note: One nm equals 10^-9 m.
+      method: converted
+      original_value_text: 1e-10
+      source_basis: Chemical-mechanically polished wafer face, amplitude-modulation AFM, 10 × 10 µm scans. Reported 0.10 ± 0.025 nm.
+      source_locator: Di Silvestro et al., section 3.1 and Figure 1b
+      source_unit: nm
+      source_url: https://www.mdpi.com/1996-1944/17/3/592
+      source_value_text: 0.10 nm
+  source: https://www.mdpi.com/1996-1944/17/3/592
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-wafer-electronics
-    url: https://en.wikipedia.org/wiki/Wafer_(electronics)
-    title: Wafer (electronics)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-mdpi-com-1996-1944-17-3-592
+    url: https://www.mdpi.com/1996-1944/17/3/592
+    title: '592'
+    publisher: www.mdpi.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -176,66 +134,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
-- id: obs:roughness:entity-mirror-polish-roughness
-  name: Mirror polish
-  value: 2.0e-09
-  description: A mirror-polished metal surface is still rough on nanometer scales.
-  description_format: markdown
-  summary_short: A mirror-polished metal surface is still rough on nanometer scales.
-  description_medium: A mirror-polished metal surface is still rough on nanometer scales.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Mirror polish
-    ingest_source: dataset/raw/curated/roughness.json
-    source_trace:
-      method: direct
-      original_value_text: 2e-09
-      source_basis: Representative roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Polishing
-      source_value_text: 2e-9 m
-  source: https://en.wikipedia.org/wiki/Polishing
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-polishing
-    url: https://en.wikipedia.org/wiki/Polishing
-    title: Polishing
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-roughness-json
-    url: repo://dataset/raw/curated/roughness.json
-    title: dataset/raw/curated/roughness.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  qualifiers:
+    measurement: RMS height, Rq
 - id: obs:roughness:scenario-roughness-optical-mirror
   name: Optical mirror
-  value: 5.0e-09
-  description: Optical mirrors sit in the nanometer roughness regime.
+  value: 1.732e-10
+  description: Across a 160-millimeter aperture, a polished mirror measured for Advanced LIGO varied in height by just 0.17 nanometers RMS. At that scale even a tiny increase in texture can scatter some of the laser light out of its intended path. Keeping light in the detector’s long arms helps [LIGO](https://www.ligo.caltech.edu/page/what-is-ligo) detect gravitational waves by tracking the changing lengths of its arms.
   description_format: markdown
-  summary_short: Optical mirrors sit in the nanometer roughness regime.
-  description_medium: Optical mirrors sit in the nanometer roughness regime.
+  summary_short: Across a 160-millimeter aperture, a polished mirror measured for Advanced LIGO varied in height by just 0.17 nanometers RMS.
+  description_medium: Across a 160-millimeter aperture, a polished mirror measured for Advanced LIGO varied in height by just 0.17 nanometers RMS. At that scale even a tiny increase in texture can scatter some of the laser light out of its intended path. Keeping light in the detector’s long arms helps [LIGO](https://www.ligo.caltech.edu/page/what-is-ligo) detect gravitational waves by tracking the changing lengths of its arms.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -243,21 +154,23 @@ items:
     canonical_name: Optical mirror
     ingest_source: dataset/raw/curated/roughness.json
     source_trace:
-      method: direct
-      original_value_text: 5e-09
-      source_basis: Representative optical mirror surface roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Mirror
-      source_value_text: 5e-09
-  source: https://en.wikipedia.org/wiki/Mirror
+      conversion_note: One nm equals 10^-9 m.
+      method: converted
+      original_value_text: '1.732e-10'
+      source_basis: Polished mirror surface before coating, 160 mm aperture.
+      source_locator: LIGO T1600463-v1, section 2.2.1, map 1
+      source_unit: nm
+      source_url: https://dcc.ligo.org/public/0139/T1600463/001/T1600463-v1.pdf
+      source_value_text: 0.1732 nm
+  source: https://dcc.ligo.org/public/0139/T1600463/001/T1600463-v1.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-mirror
-    url: https://en.wikipedia.org/wiki/Mirror
-    title: Mirror
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-dcc-ligo-org-public-0139-t1600463-001-t1600463-v1-pdf
+    url: https://dcc.ligo.org/public/0139/T1600463/001/T1600463-v1.pdf
+    title: T1600463-v1.pdf
+    publisher: dcc.ligo.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -273,115 +186,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: surface roughness
-- id: obs:roughness:entity-cd-surface-roughness
-  name: Compact disc surface
-  value: 1.0e-08
-  description: Optical media are smoother than most everyday materials.
-  description_format: markdown
-  summary_short: Optical media are smoother than most everyday materials.
-  description_medium: Optical media are smoother than most everyday materials.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Compact disc surface
-    ingest_source: dataset/raw/curated/roughness.json
-    source_trace:
-      method: direct
-      original_value_text: 1e-08
-      source_basis: Representative roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Compact_disc
-      source_value_text: 1e-8 m
-  source: https://en.wikipedia.org/wiki/Compact_disc
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-compact-disc
-    url: https://en.wikipedia.org/wiki/Compact_disc
-    title: Compact disc
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-roughness-json
-    url: repo://dataset/raw/curated/roughness.json
-    title: dataset/raw/curated/roughness.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:roughness:scenario-roughness-polished-glass
-  name: Polished glass
-  value: 1.0e-08
-  description: Polished glass remains very smooth, but not atomic-flat.
-  description_format: markdown
-  summary_short: Polished glass remains very smooth, but not atomic-flat.
-  description_medium: Polished glass remains very smooth, but not atomic-flat.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Polished glass
-    ingest_source: dataset/raw/curated/roughness.json
-    source_trace:
-      method: direct
-      original_value_text: 1e-08
-      source_basis: Representative polished-glass roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Glass
-      source_value_text: 1e-08
-  source: https://en.wikipedia.org/wiki/Glass
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-glass
-    url: https://en.wikipedia.org/wiki/Glass
-    title: Glass
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-roughness-json
-    url: repo://dataset/raw/curated/roughness.json
-    title: dataset/raw/curated/roughness.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: surface roughness
+    measurement: RMS surface height
 - id: obs:roughness:entity-smartphone-glass-roughness
   name: Smartphone glass
-  value: 5.0e-08
-  description: Touchscreen glass feels smooth because its roughness is tiny relative to skin ridges.
+  value: 3.0e-10
+  description: The broad face of a chemically strengthened phone-cover glass prototype measured just three-tenths of a nanometer Ra. The same piece had a rougher cut edge, where the surface averaged around one and a half nanometers. The two faces are made by different processes, and the broad face starts as a smooth sheet drawn from molten glass before [ion exchange](https://en.wikipedia.org/wiki/Chemically_strengthened_glass) strengthens it.
   description_format: markdown
-  summary_short: Touchscreen glass feels smooth because its roughness is tiny relative to skin ridges.
-  description_medium: Touchscreen glass feels smooth because its roughness is tiny relative to skin ridges.
+  summary_short: The broad face of a chemically strengthened phone-cover glass prototype measured just three-tenths of a nanometer Ra.
+  description_medium: The broad face of a chemically strengthened phone-cover glass prototype measured just three-tenths of a nanometer Ra. The same piece had a rougher cut edge, where the surface averaged around one and a half nanometers. The two faces are made by different processes, and the broad face starts as a smooth sheet drawn from molten glass before [ion exchange](https://en.wikipedia.org/wiki/Chemically_strengthened_glass) strengthens it.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -389,20 +205,22 @@ items:
     canonical_name: Smartphone glass
     ingest_source: dataset/raw/curated/roughness.json
     source_trace:
-      method: direct
-      original_value_text: 5e-08
-      source_basis: Representative roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Glass
-      source_value_text: 5e-8 m
-  source: https://en.wikipedia.org/wiki/Glass
+      conversion_note: One nm equals 10^-9 m.
+      method: converted
+      original_value_text: 3e-10
+      source_basis: AFM measurement of the main face of a chemically strengthened prototype cover glass for a mobile terminal.
+      source_locator: EP2233447A1, Example 2, paragraphs 0055–0056
+      source_unit: nm
+      source_url: https://data.epo.org/publication-server/rest/v1.2/publication-dates/20100929/patents/EP2233447NWA1/document.pdf
+      source_value_text: 0.3 nm
+  source: https://data.epo.org/publication-server/rest/v1.2/publication-dates/20100929/patents/EP2233447NWA1/document.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-glass
-    url: https://en.wikipedia.org/wiki/Glass
-    title: Glass
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-data-epo-org-publication-server-rest-v1-2-publication-dates-20100929-patents-ep2233447nwa1-document-pdf
+    url: https://data.epo.org/publication-server/rest/v1.2/publication-dates/20100929/patents/EP2233447NWA1/document.pdf
+    title: document.pdf
+    publisher: data.epo.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -418,39 +236,42 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
-- id: obs:roughness:entity-machined-metal-roughness
-  name: Machined metal finish
-  value: 1.0e-06
-  description: Typical machined parts land in the micron roughness regime.
+  qualifiers:
+    measurement: mean roughness, Ra
+- id: obs:roughness:entity-mirror-polish-roughness
+  name: Mirror polish
+  value: 2.0e-09
+  description: With a specialized polish, flat specimens of stainless steel reached an Rz roughness of only two nanometers. The researchers stopped polishing just before the boundaries between the metal’s individual [crystal grains](https://en.wikipedia.org/wiki/Crystallite) began to show in relief. The grain boundaries matter because polishing can reveal new texture even on a surface already smooth enough to reflect a sharp image.
   description_format: markdown
-  summary_short: Typical machined parts land in the micron roughness regime.
-  description_medium: Typical machined parts land in the micron roughness regime.
+  summary_short: With a specialized polish, flat specimens of stainless steel reached an Rz roughness of only two nanometers.
+  description_medium: With a specialized polish, flat specimens of stainless steel reached an Rz roughness of only two nanometers. The researchers stopped polishing just before the boundaries between the metal’s individual [crystal grains](https://en.wikipedia.org/wiki/Crystallite) began to show in relief. The grain boundaries matter because polishing can reveal new texture even on a surface already smooth enough to reflect a sharp image.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Machined metal finish
+    canonical_name: Mirror polish
     ingest_source: dataset/raw/curated/roughness.json
     source_trace:
-      method: direct
-      original_value_text: 1e-06
-      source_basis: Representative roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Machining
-      source_value_text: 1e-6 m
-  source: https://en.wikipedia.org/wiki/Machining
+      conversion_note: One Å equals 10^-10 m.
+      method: converted
+      original_value_text: 2e-09
+      source_basis: Reported Rz for supersmooth flat AISI 304 stainless steel specimens. Rz uses peak and valley heights, so comparison with mean or RMS values is approximate.
+      source_locator: Surface Properties of Polished Stainless Steel, abstract
+      source_unit: Å
+      source_url: https://www.sciencedirect.com/science/article/pii/S0007850607613614
+      source_value_text: 20 Å
+  source: https://www.sciencedirect.com/science/article/pii/S0007850607613614
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-machining
-    url: https://en.wikipedia.org/wiki/Machining
-    title: Machining
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-sciencedirect-com-science-article-pii-s0007850607613614
+    url: https://www.sciencedirect.com/science/article/pii/S0007850607613614
+    title: S0007850607613614
+    publisher: www.sciencedirect.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -466,18 +287,172 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
-- id: obs:roughness:scenario-roughness-ground-steel
-  name: Ground steel
-  value: 1.0e-06
-  description: Ground steel is a classic micrometer-scale surface finish.
+  qualifiers:
+    measurement: profile roughness, Rz
+- id: obs:roughness:scenario-roughness-polished-glass
+  name: Polished glass
+  value: 5.7e-09
+  description: Fine abrasive particles can polish fused silica until the remaining texture is only a few nanometers high on average. In one experiment a flat glass blank reached 5.7 nanometers Ra, the mean absolute height along a surface profile. At that scale the glass can look clear and smooth while still carrying enough fine texture to matter when an optical system needs to control [scattered light](https://en.wikipedia.org/wiki/Scattering).
   description_format: markdown
-  summary_short: Ground steel is a classic micrometer-scale surface finish.
-  description_medium: Ground steel is a classic micrometer-scale surface finish.
+  summary_short: Fine abrasive particles can polish fused silica until the remaining texture is only a few nanometers high on average.
+  description_medium: Fine abrasive particles can polish fused silica until the remaining texture is only a few nanometers high on average. In one experiment a flat glass blank reached 5.7 nanometers Ra, the mean absolute height along a surface profile. At that scale the glass can look clear and smooth while still carrying enough fine texture to matter when an optical system needs to control [scattered light](https://en.wikipedia.org/wiki/Scattering).
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Polished glass
+    ingest_source: dataset/raw/curated/roughness.json
+    source_trace:
+      conversion_note: One nm equals 10^-9 m.
+      method: converted
+      original_value_text: '5.7e-09'
+      source_basis: Measured Ra after optical polishing of a flat fused-silica substrate using the study's optimized parameters.
+      source_locator: Optical polishing process, verification experiment and abstract
+      source_unit: nm
+      source_url: https://www.sciencedirect.com/science/article/pii/S1526612517303134
+      source_value_text: 5.7 nm
+  source: https://www.sciencedirect.com/science/article/pii/S1526612517303134
+  source_count: 2
+  sources:
+  - id: src:https-www-sciencedirect-com-science-article-pii-s1526612517303134
+    url: https://www.sciencedirect.com/science/article/pii/S1526612517303134
+    title: S1526612517303134
+    publisher: www.sciencedirect.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-roughness-json
+    url: repo://dataset/raw/curated/roughness.json
+    title: dataset/raw/curated/roughness.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: mean profile roughness, Ra
+- id: obs:roughness:scenario-roughness-silicon-wafer
+  name: Silicon wafer
+  value: 1.07e-08
+  description: Mechanically polishing a silicon wafer can leave a landscape of tiny parallel scratches. On this wafer face, an [atomic force microscope](https://en.wikipedia.org/wiki/Atomic_force_microscopy) picked up about 11 nanometers of RMS height variation. The scratches were deep enough to leave traces in a thin polymer film deposited over them, so a surface that appeared shiny still shaped what was laid on top.
+  description_format: markdown
+  summary_short: Mechanically polishing a silicon wafer can leave a landscape of tiny parallel scratches.
+  description_medium: Mechanically polishing a silicon wafer can leave a landscape of tiny parallel scratches. On this wafer face, an [atomic force microscope](https://en.wikipedia.org/wiki/Atomic_force_microscopy) picked up about 11 nanometers of RMS height variation. The scratches were deep enough to leave traces in a thin polymer film deposited over them, so a surface that appeared shiny still shaped what was laid on top.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Silicon wafer
+    ingest_source: dataset/raw/curated/roughness.json
+    source_trace:
+      conversion_note: One nm equals 10^-9 m.
+      method: converted
+      original_value_text: '1.07e-08'
+      source_basis: Mechanically polished wafer face, amplitude-modulation AFM, 10 × 10 µm scans. Reported 10.7 ± 1.2 nm.
+      source_locator: Di Silvestro et al., section 3.1 and Figure 1a
+      source_unit: nm
+      source_url: https://www.mdpi.com/1996-1944/17/3/592
+      source_value_text: 10.7 nm
+  source: https://www.mdpi.com/1996-1944/17/3/592
+  source_count: 2
+  sources:
+  - id: src:https-www-mdpi-com-1996-1944-17-3-592
+    url: https://www.mdpi.com/1996-1944/17/3/592
+    title: '592'
+    publisher: www.mdpi.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-roughness-json
+    url: repo://dataset/raw/curated/roughness.json
+    title: dataset/raw/curated/roughness.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: RMS height, Rq
+- id: obs:roughness:entity-cd-surface-roughness
+  name: Compact disc surface
+  value: 4.95e-08
+  description: Inside a recordable compact disc, a fine spiral groove helps the drive follow the track. A microscope scan across several grooves on the exposed gold layer of one CD-R gave a roughness of about 50 nanometers. This is the buried face of the disc, and the periodic up-and-down pattern belongs to the recording structure, beneath the clear plastic the laser passes through.
+  description_format: markdown
+  summary_short: Inside a recordable compact disc, a fine spiral groove helps the drive follow the track.
+  description_medium: Inside a recordable compact disc, a fine spiral groove helps the drive follow the track. A microscope scan across several grooves on the exposed gold layer of one CD-R gave a roughness of about 50 nanometers. This is the buried face of the disc, and the periodic up-and-down pattern belongs to the recording structure, beneath the clear plastic the laser passes through.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Compact disc surface
+    ingest_source: dataset/raw/curated/roughness.json
+    source_trace:
+      conversion_note: One nm equals 10^-9 m.
+      method: converted
+      original_value_text: '4.95e-08'
+      source_basis: Exposed gold recording layer of an Inkjet CD-R. The reported roughness covers multiple grooves. The paper's table calls the quantity roughness without identifying it as Ra or Rq.
+      source_locator: Comparison of Gold CD-R Types, Table 1, Inkjet CD-R, inner region, 10 × 10 µm scan
+      source_unit: nm
+      source_url: https://doi.org/10.5935/0103-5053.20150308
+      source_value_text: 49.5 nm
+  source: https://doi.org/10.5935/0103-5053.20150308
+  source_count: 2
+  sources:
+  - id: src:https-doi-org-10-5935-0103-5053-20150308
+    url: https://doi.org/10.5935/0103-5053.20150308
+    title: 0103-5053.20150308
+    publisher: doi.org
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-roughness-json
+    url: repo://dataset/raw/curated/roughness.json
+    title: dataset/raw/curated/roughness.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: AFM roughness of exposed recording layer
+- id: obs:roughness:scenario-roughness-ground-steel
+  name: Ground steel
+  value: 2.0e-07
+  description: On a sample of hardened bearing steel, grinding with a fine abrasive wheel left an average roughness of about a fifth of a micrometer. Many tiny grains in the wheel act as cutting edges, leaving a field of narrow scratches. The same study found a rougher finish on aluminum ground with the same wheel, so the tool and the metal together determine the resulting [surface finish](https://en.wikipedia.org/wiki/Surface_finish).
+  description_format: markdown
+  summary_short: On a sample of hardened bearing steel, grinding with a fine abrasive wheel left an average roughness of about a fifth of a micrometer.
+  description_medium: On a sample of hardened bearing steel, grinding with a fine abrasive wheel left an average roughness of about a fifth of a micrometer. Many tiny grains in the wheel act as cutting edges, leaving a field of narrow scratches. The same study found a rougher finish on aluminum ground with the same wheel, so the tool and the metal together determine the resulting [surface finish](https://en.wikipedia.org/wiki/Surface_finish).
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -485,20 +460,22 @@ items:
     canonical_name: Ground steel
     ingest_source: dataset/raw/curated/roughness.json
     source_trace:
-      method: direct
-      original_value_text: 1e-06
-      source_basis: Representative machined steel roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Steel
-      source_value_text: 1e-06
-  source: https://en.wikipedia.org/wiki/Steel
+      conversion_note: One µm equals 10^-6 m.
+      method: converted
+      original_value_text: 2e-07
+      source_basis: Hardened 100Cr6 bearing steel ground with silicon-carbide wheel C-50-K.
+      source_locator: Digital light processing-based additive manufacturing of resin bonded SiC grinding wheels, Figure 18 and accompanying text
+      source_unit: µm
+      source_url: https://opus.hs-furtwangen.de/frontdoor/deliver/index/docId/7585/file/s00170-021-08016-z.pdf
+      source_value_text: 0.2 µm
+  source: https://opus.hs-furtwangen.de/frontdoor/deliver/index/docId/7585/file/s00170-021-08016-z.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-steel
-    url: https://en.wikipedia.org/wiki/Steel
-    title: Steel
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-opus-hs-furtwangen-de-frontdoor-deliver-index-docid-7585-file-s00170-021-08016-z-pdf
+    url: https://opus.hs-furtwangen.de/frontdoor/deliver/index/docId/7585/file/s00170-021-08016-z.pdf
+    title: s00170-021-08016-z.pdf
+    publisher: opus.hs-furtwangen.de
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -515,39 +492,41 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: surface roughness
-- id: obs:roughness:scenario-roughness-machined-aluminum
-  name: Machined aluminum
-  value: 1.6e-06
-  description: Machined aluminum is a standard engineering finish.
+    measurement: mean profile roughness, Ra
+- id: obs:roughness:entity-machined-metal-roughness
+  name: Machined metal finish
+  value: 1.03e-06
+  description: A lathe leaves a fine spiral as the cutting tool advances across a spinning part. On this turned steel specimen, the profile’s height differed from its centerline by about one micrometer on average. In [turning](https://en.wikipedia.org/wiki/Turning), the distance the tool advances per revolution and the shape of its tip help set the texture, so two steel parts of the same size can leave the lathe with noticeably different finishes.
   description_format: markdown
-  summary_short: Machined aluminum is a standard engineering finish.
-  description_medium: Machined aluminum is a standard engineering finish.
+  summary_short: A lathe leaves a fine spiral as the cutting tool advances across a spinning part.
+  description_medium: A lathe leaves a fine spiral as the cutting tool advances across a spinning part. On this turned steel specimen, the profile’s height differed from its centerline by about one micrometer on average. In [turning](https://en.wikipedia.org/wiki/Turning), the distance the tool advances per revolution and the shape of its tip help set the texture, so two steel parts of the same size can leave the lathe with noticeably different finishes.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Machined aluminum
+    canonical_name: Machined metal finish
     ingest_source: dataset/raw/curated/roughness.json
     source_trace:
-      method: direct
-      original_value_text: '1.6e-06'
-      source_basis: Representative machined aluminum roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Aluminium
-      source_value_text: '1.6e-06'
-  source: https://en.wikipedia.org/wiki/Aluminium
+      conversion_note: One µm equals 10^-6 m.
+      method: converted
+      original_value_text: '1.03e-06'
+      source_basis: Mean of three Ra profiles of a wet-turned AISI 1045 steel specimen.
+      source_locator: Experimental Investigation of Turning AISI 1045 Steel for Surface Roughness and Chip Formation, Table 4.9, experiment 1
+      source_unit: µm
+      source_url: https://etd.astu.edu.et/server/api/core/bitstreams/a7755278-d7db-4989-af99-5a4572295c3c/content
+      source_value_text: 1.03 µm
+  source: https://etd.astu.edu.et/server/api/core/bitstreams/a7755278-d7db-4989-af99-5a4572295c3c/content
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-aluminium
-    url: https://en.wikipedia.org/wiki/Aluminium
-    title: Aluminium
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-etd-astu-edu-et-server-api-core-bitstreams-a7755278-d7db-4989-af99-5a4572295c3c-content
+    url: https://etd.astu.edu.et/server/api/core/bitstreams/a7755278-d7db-4989-af99-5a4572295c3c/content
+    title: content
+    publisher: etd.astu.edu.et
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -564,18 +543,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: surface roughness
+    measurement: mean profile roughness, Ra
 - id: obs:roughness:entity-frosted-glass-roughness
   name: Frosted glass
-  value: 2.0e-06
-  description: Frosted surfaces are deliberately roughened to diffuse light.
+  value: 1.34e-06
+  description: A frosting bath gives glass a field of tiny facets, with micrometer-scale height variations across one of these samples. The facets send light in different directions by [refraction](https://en.wikipedia.org/wiki/Refraction), which lets light through while blurring the shapes behind it. Changing the bath changes both the texture and how steep its facets are, so two sheets with a similar average roughness can still look different.
   description_format: markdown
-  summary_short: Frosted surfaces are deliberately roughened to diffuse light.
-  description_medium: Frosted surfaces are deliberately roughened to diffuse light.
+  summary_short: A frosting bath gives glass a field of tiny facets, with micrometer-scale height variations across one of these samples.
+  description_medium: A frosting bath gives glass a field of tiny facets, with micrometer-scale height variations across one of these samples. The facets send light in different directions by [refraction](https://en.wikipedia.org/wiki/Refraction), which lets light through while blurring the shapes behind it. Changing the bath changes both the texture and how steep its facets are, so two sheets with a similar average roughness can still look different.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -583,68 +562,22 @@ items:
     canonical_name: Frosted glass
     ingest_source: dataset/raw/curated/roughness.json
     source_trace:
-      method: direct
-      original_value_text: 2e-06
-      source_basis: Representative roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Frosted_glass
-      source_value_text: 2e-6 m
-  source: https://en.wikipedia.org/wiki/Frosted_glass
+      conversion_note: One µm equals 10^-6 m.
+      method: converted
+      original_value_text: '1.34e-06'
+      source_basis: Chemically frosted glass. Reported Sa 1.34 ± 0.05 µm.
+      source_locator: Frayret et al., Table 1, sample AF(H)Cl(L)W(L)
+      source_unit: µm
+      source_url: https://opg.optica.org/ao/abstract.cfm?uri=ao-47-21-3932
+      source_value_text: 1.34 µm
+  source: https://opg.optica.org/ao/abstract.cfm?uri=ao-47-21-3932
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-frosted-glass
-    url: https://en.wikipedia.org/wiki/Frosted_glass
-    title: Frosted glass
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-roughness-json
-    url: repo://dataset/raw/curated/roughness.json
-    title: dataset/raw/curated/roughness.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:roughness:scenario-roughness-paper
-  name: Paper
-  value: 5.0e-06
-  description: Paper is rough enough to feel, yet much smoother than sandpaper.
-  description_format: markdown
-  summary_short: Paper is rough enough to feel, yet much smoother than sandpaper.
-  description_medium: Paper is rough enough to feel, yet much smoother than sandpaper.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Paper
-    ingest_source: dataset/raw/curated/roughness.json
-    source_trace:
-      method: direct
-      original_value_text: 5e-06
-      source_basis: Representative paper-surface roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Paper
-      source_value_text: 5e-06
-  source: https://en.wikipedia.org/wiki/Paper
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-paper
-    url: https://en.wikipedia.org/wiki/Paper
-    title: Paper
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-opg-optica-org-ao-abstract-cfm-uri-ao-47-21-3932
+    url: https://opg.optica.org/ao/abstract.cfm?uri=ao-47-21-3932
+    title: abstract.cfm
+    publisher: opg.optica.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -661,18 +594,69 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: surface roughness
-- id: obs:roughness:entity-printer-paper-roughness
-  name: Printer paper
-  value: 1.0e-05
-  description: Paper texture is obvious at the tens-of-microns scale.
+    measurement: mean areal roughness, Sa
+- id: obs:roughness:scenario-roughness-machined-aluminum
+  name: Machined aluminum
+  value: 1.581e-06
+  description: A milling cutter takes a series of small bites as it passes across aluminum, leaving shallow tool marks. One dry-milled specimen of 6061 aluminum had an Ra of about 1.6 micrometers. Neighboring runs in the same experiment produced different finishes, illustrating how [milling](https://en.wikipedia.org/wiki/Milling_(machining)) settings such as the speed of the cutter relative to the advancing workpiece can change the relief.
   description_format: markdown
-  summary_short: Paper texture is obvious at the tens-of-microns scale.
-  description_medium: Paper texture is obvious at the tens-of-microns scale.
+  summary_short: A milling cutter takes a series of small bites as it passes across aluminum, leaving shallow tool marks.
+  description_medium: A milling cutter takes a series of small bites as it passes across aluminum, leaving shallow tool marks. One dry-milled specimen of 6061 aluminum had an Ra of about 1.6 micrometers. Neighboring runs in the same experiment produced different finishes, illustrating how [milling](https://en.wikipedia.org/wiki/Milling_(machining)) settings such as the speed of the cutter relative to the advancing workpiece can change the relief.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Machined aluminum
+    ingest_source: dataset/raw/curated/roughness.json
+    source_trace:
+      conversion_note: One µm equals 10^-6 m.
+      method: converted
+      original_value_text: '1.581e-06'
+      source_basis: Dry-milled 6061 aluminum, measured surface roughness reported for experimental run 5.
+      source_locator: Dry Milling Machining, Table 5, experiment 5
+      source_unit: µm
+      source_url: https://ijtech.eng.ui.ac.id/download/article/4208
+      source_value_text: 1.581 µm
+  source: https://ijtech.eng.ui.ac.id/download/article/4208
+  source_count: 2
+  sources:
+  - id: src:https-ijtech-eng-ui-ac-id-download-article-4208
+    url: https://ijtech.eng.ui.ac.id/download/article/4208
+    title: '4208'
+    publisher: ijtech.eng.ui.ac.id
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-roughness-json
+    url: repo://dataset/raw/curated/roughness.json
+    title: dataset/raw/curated/roughness.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: mean profile roughness, Ra
+- id: obs:roughness:entity-printer-paper-roughness
+  name: Printer paper
+  value: 2.288e-06
+  description: A sheet of ordinary uncoated copy paper is a mat of pressed fibers, with ridges where they lie over one another and small hollows between them. An optical height map of one sheet gave a mean roughness of just over two micrometers. On the same instrument, a small patch gave a similar average while making the network of fibers much easier to see.
+  description_format: markdown
+  summary_short: A sheet of ordinary uncoated copy paper is a mat of pressed fibers, with ridges where they lie over one another and small hollows between them.
+  description_medium: A sheet of ordinary uncoated copy paper is a mat of pressed fibers, with ridges where they lie over one another and small hollows between them. An optical height map of one sheet gave a mean roughness of just over two micrometers. On the same instrument, a small patch gave a similar average while making the network of fibers much easier to see.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -680,212 +664,22 @@ items:
     canonical_name: Printer paper
     ingest_source: dataset/raw/curated/roughness.json
     source_trace:
-      method: direct
-      original_value_text: 1e-05
-      source_basis: Representative roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Paper
-      source_value_text: 1e-5 m
-  source: https://en.wikipedia.org/wiki/Paper
+      conversion_note: One µm equals 10^-6 m.
+      method: converted
+      original_value_text: '2.288e-06'
+      source_basis: Optically profiled uncoated multipurpose copy paper, large-area scan.
+      source_locator: Nanovea, A Better Look at Paper, Figure 3, 50 × 50 mm copy paper scan
+      source_unit: µm
+      source_url: https://nanovea.com/App-Notes/paper-roughness.pdf
+      source_value_text: 2.288 µm
+  source: https://nanovea.com/App-Notes/paper-roughness.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-paper
-    url: https://en.wikipedia.org/wiki/Paper
-    title: Paper
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-roughness-json
-    url: repo://dataset/raw/curated/roughness.json
-    title: dataset/raw/curated/roughness.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:roughness:entity-fine-sandpaper-roughness
-  name: Fine sandpaper
-  value: 2.0e-05
-  description: Fine abrasives are still much rougher than precision surfaces.
-  description_format: markdown
-  summary_short: Fine abrasives are still much rougher than precision surfaces.
-  description_medium: Fine abrasives are still much rougher than precision surfaces.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Fine sandpaper
-    ingest_source: dataset/raw/curated/roughness.json
-    source_trace:
-      method: direct
-      original_value_text: 2e-05
-      source_basis: Representative roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Sandpaper
-      source_value_text: 2e-5 m
-  source: https://en.wikipedia.org/wiki/Sandpaper
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-sandpaper
-    url: https://en.wikipedia.org/wiki/Sandpaper
-    title: Sandpaper
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-roughness-json
-    url: repo://dataset/raw/curated/roughness.json
-    title: dataset/raw/curated/roughness.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:roughness:entity-drywall-roughness
-  name: Unpainted drywall
-  value: 5.0e-05
-  description: Interior walls still have visible texture in oblique light.
-  description_format: markdown
-  summary_short: Interior walls still have visible texture in oblique light.
-  description_medium: Interior walls still have visible texture in oblique light.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Unpainted drywall
-    ingest_source: dataset/raw/curated/roughness.json
-    source_trace:
-      method: direct
-      original_value_text: 5e-05
-      source_basis: Representative roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Drywall
-      source_value_text: 5e-5 m
-  source: https://en.wikipedia.org/wiki/Drywall
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-drywall
-    url: https://en.wikipedia.org/wiki/Drywall
-    title: Drywall
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-roughness-json
-    url: repo://dataset/raw/curated/roughness.json
-    title: dataset/raw/curated/roughness.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:roughness:entity-planed-wood-roughness
-  name: Planed wood
-  value: 5.0e-05
-  description: Finished wood is smooth to the hand but not microscopically smooth.
-  description_format: markdown
-  summary_short: Finished wood is smooth to the hand but not microscopically smooth.
-  description_medium: Finished wood is smooth to the hand but not microscopically smooth.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Planed wood
-    ingest_source: dataset/raw/curated/roughness.json
-    source_trace:
-      method: direct
-      original_value_text: 5e-05
-      source_basis: Representative roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Wood
-      source_value_text: 5e-5 m
-  source: https://en.wikipedia.org/wiki/Wood
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-wood
-    url: https://en.wikipedia.org/wiki/Wood
-    title: Wood
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-roughness-json
-    url: repo://dataset/raw/curated/roughness.json
-    title: dataset/raw/curated/roughness.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:roughness:scenario-roughness-human-skin
-  name: Human skin
-  value: 5.0e-05
-  description: Skin is a biologically textured surface with visible roughness at the tens-of-microns scale.
-  description_format: markdown
-  summary_short: Skin is a biologically textured surface with visible roughness at the tens-of-microns scale.
-  description_medium: Skin is a biologically textured surface with visible roughness at the tens-of-microns scale.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Human skin
-    ingest_source: dataset/raw/curated/roughness.json
-    source_trace:
-      method: direct
-      original_value_text: 5e-05
-      source_basis: Representative skin-surface roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Human_skin
-      source_value_text: 5e-05
-  source: https://en.wikipedia.org/wiki/Human_skin
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-human-skin
-    url: https://en.wikipedia.org/wiki/Human_skin
-    title: Human skin
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-nanovea-com-app-notes-paper-roughness-pdf
+    url: https://nanovea.com/App-Notes/paper-roughness.pdf
+    title: paper-roughness.pdf
+    publisher: nanovea.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -902,260 +696,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: surface roughness
-- id: obs:roughness:entity-felt-roughness
-  name: Felt fabric
-  value: 0.0001
-  description: A fabric-texture benchmark.
-  description_format: markdown
-  summary_short: A fabric-texture benchmark.
-  description_medium: A fabric-texture benchmark.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Felt fabric
-    ingest_source: dataset/raw/curated/roughness.json
-    source_trace:
-      method: direct
-      original_value_text: '0.0001'
-      source_basis: Representative roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Felt
-      source_value_text: 1e-4 m
-  source: https://en.wikipedia.org/wiki/Felt
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-felt
-    url: https://en.wikipedia.org/wiki/Felt
-    title: Felt
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-roughness-json
-    url: repo://dataset/raw/curated/roughness.json
-    title: dataset/raw/curated/roughness.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:roughness:entity-orange-peel-roughness
-  name: Orange peel texture
-  value: 0.0001
-  description: A familiar food texture benchmark.
-  description_format: markdown
-  summary_short: A familiar food texture benchmark.
-  description_medium: A familiar food texture benchmark.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Orange peel texture
-    ingest_source: dataset/raw/curated/roughness.json
-    source_trace:
-      method: direct
-      original_value_text: '0.0001'
-      source_basis: Representative roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Orange_(fruit)
-      source_value_text: 1e-4 m
-  source: https://en.wikipedia.org/wiki/Orange_(fruit)
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-orange-fruit
-    url: https://en.wikipedia.org/wiki/Orange_(fruit)
-    title: Orange (fruit)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-roughness-json
-    url: repo://dataset/raw/curated/roughness.json
-    title: dataset/raw/curated/roughness.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:roughness:scenario-roughness-3d-printed-plastic
-  name: 3D-printed plastic
-  value: 0.0001
-  description: Layer lines in 3D printing often leave a roughness around the hundred-micron scale.
-  description_format: markdown
-  summary_short: Layer lines in 3D printing often leave a roughness around the hundred-micron scale.
-  description_medium: Layer lines in 3D printing often leave a roughness around the hundred-micron scale.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: 3D-printed plastic
-    ingest_source: dataset/raw/curated/roughness.json
-    source_trace:
-      method: direct
-      original_value_text: '0.0001'
-      source_basis: Representative fused-filament 3D-print surface roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/3D_printing
-      source_value_text: '0.0001'
-  source: https://en.wikipedia.org/wiki/3D_printing
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-3d-printing
-    url: https://en.wikipedia.org/wiki/3D_printing
-    title: 3D printing
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-roughness-json
-    url: repo://dataset/raw/curated/roughness.json
-    title: dataset/raw/curated/roughness.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: surface roughness
-- id: obs:roughness:scenario-roughness-sanded-wood
-  name: Sanded wood
-  value: 0.0001
-  description: Sanded wood is rough enough to be clearly tactile.
-  description_format: markdown
-  summary_short: Sanded wood is rough enough to be clearly tactile.
-  description_medium: Sanded wood is rough enough to be clearly tactile.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Sanded wood
-    ingest_source: dataset/raw/curated/roughness.json
-    source_trace:
-      method: direct
-      original_value_text: '0.0001'
-      source_basis: Representative sanded wood roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Wood
-      source_value_text: '0.0001'
-  source: https://en.wikipedia.org/wiki/Wood
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-wood
-    url: https://en.wikipedia.org/wiki/Wood
-    title: Wood
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-roughness-json
-    url: repo://dataset/raw/curated/roughness.json
-    title: dataset/raw/curated/roughness.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: surface roughness
-- id: obs:roughness:entity-cast-iron-pan-roughness
-  name: Cast iron skillet surface
-  value: 0.0002
-  description: Even seasoned cookware is much rougher than polished glass.
-  description_format: markdown
-  summary_short: Even seasoned cookware is much rougher than polished glass.
-  description_medium: Even seasoned cookware is much rougher than polished glass.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Cast iron skillet surface
-    ingest_source: dataset/raw/curated/roughness.json
-    source_trace:
-      method: direct
-      original_value_text: '0.0002'
-      source_basis: Representative roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Cast-iron_cookware
-      source_value_text: 2e-4 m
-  source: https://en.wikipedia.org/wiki/Cast-iron_cookware
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-cast-iron-cookware
-    url: https://en.wikipedia.org/wiki/Cast-iron_cookware
-    title: Cast-iron cookware
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-roughness-json
-    url: repo://dataset/raw/curated/roughness.json
-    title: dataset/raw/curated/roughness.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+    measurement: mean areal roughness, Sa
 - id: obs:roughness:entity-pumice-roughness
   name: Pumice stone
-  value: 0.0005
-  description: Pumice is coarse enough to feel strongly abrasive.
+  value: 2.39e-06
+  description: Pumice is riddled with [vesicles](https://en.wikipedia.org/wiki/Vesicular_texture), the cavities left by expanding gas bubbles as volcanic material solidifies. At the much smaller scale of a microscope scan across a grain, the surface still varies in height by a few micrometers. A whole stone can have much larger holes, so the roughness you measure depends strongly on how wide a patch you look at.
   description_format: markdown
-  summary_short: Pumice is coarse enough to feel strongly abrasive.
-  description_medium: Pumice is coarse enough to feel strongly abrasive.
+  summary_short: Pumice is riddled with vesicles, the cavities left by expanding gas bubbles as volcanic material solidifies.
+  description_medium: Pumice is riddled with [vesicles](https://en.wikipedia.org/wiki/Vesicular_texture), the cavities left by expanding gas bubbles as volcanic material solidifies. At the much smaller scale of a microscope scan across a grain, the surface still varies in height by a few micrometers. A whole stone can have much larger holes, so the roughness you measure depends strongly on how wide a patch you look at.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1163,20 +715,22 @@ items:
     canonical_name: Pumice stone
     ingest_source: dataset/raw/curated/roughness.json
     source_trace:
-      method: direct
-      original_value_text: '0.0005'
-      source_basis: Representative roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Pumice
-      source_value_text: 5e-4 m
-  source: https://en.wikipedia.org/wiki/Pumice
+      conversion_note: One µm equals 10^-6 m.
+      method: converted
+      original_value_text: '2.39e-06'
+      source_basis: The published comparison reports 2.39 µm for the pumice grains measured by He and Senetakis. This is local grain texture on a field of view tens of micrometers wide.
+      source_locator: Predicting residual friction angle of lunar regolith, section 3.1, p. 732, citing He and Senetakis (2019)
+      source_unit: µm
+      source_url: https://files.sciengine.com/pdfs/2095-9273/E1797BBAFCED4D2B90842C90FAF15AC4.pdf
+      source_value_text: 2.39 µm
+  source: https://files.sciengine.com/pdfs/2095-9273/E1797BBAFCED4D2B90842C90FAF15AC4.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-pumice
-    url: https://en.wikipedia.org/wiki/Pumice
-    title: Pumice
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-files-sciengine-com-pdfs-2095-9273-e1797bbafced4d2b90842c90faf15ac4-pdf
+    url: https://files.sciengine.com/pdfs/2095-9273/E1797BBAFCED4D2B90842C90FAF15AC4.pdf
+    title: E1797BBAFCED4D2B90842C90FAF15AC4.pdf
+    publisher: files.sciengine.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1192,39 +746,42 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
-- id: obs:roughness:entity-concrete-roughness
-  name: Concrete sidewalk
-  value: 0.001
-  description: Concrete has clearly perceptible millimeter-scale texture.
+  qualifiers:
+    measurement: RMS areal grain roughness, Sq
+- id: obs:roughness:scenario-roughness-paper
+  name: Paper
+  value: 3.503e-06
+  description: An embossed linen-finish paper gets its crosshatch from shallow relief pressed into the sheet. A broad optical scan put its mean surface roughness at about 3.5 micrometers. Its woven-looking pattern stood out in the map of the full patch, but was much harder to pick out in a tiny crop where the individual paper fibers became easier to see.
   description_format: markdown
-  summary_short: Concrete has clearly perceptible millimeter-scale texture.
-  description_medium: Concrete has clearly perceptible millimeter-scale texture.
+  summary_short: An embossed linen-finish paper gets its crosshatch from shallow relief pressed into the sheet.
+  description_medium: An embossed linen-finish paper gets its crosshatch from shallow relief pressed into the sheet. A broad optical scan put its mean surface roughness at about 3.5 micrometers. Its woven-looking pattern stood out in the map of the full patch, but was much harder to pick out in a tiny crop where the individual paper fibers became easier to see.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Concrete sidewalk
+    canonical_name: Paper
     ingest_source: dataset/raw/curated/roughness.json
     source_trace:
-      method: direct
-      original_value_text: '0.001'
-      source_basis: Representative roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Concrete
-      source_value_text: 1e-3 m
-  source: https://en.wikipedia.org/wiki/Concrete
+      conversion_note: One µm equals 10^-6 m.
+      method: converted
+      original_value_text: '3.503e-06'
+      source_basis: Optically profiled, uncoated embossed linen-finish paper, large-area scan.
+      source_locator: Nanovea, A Better Look at Paper, Figure 5, 50 × 50 mm linen paper scan
+      source_unit: µm
+      source_url: https://nanovea.com/App-Notes/paper-roughness.pdf
+      source_value_text: 3.503 µm
+  source: https://nanovea.com/App-Notes/paper-roughness.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-concrete
-    url: https://en.wikipedia.org/wiki/Concrete
-    title: Concrete
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-nanovea-com-app-notes-paper-roughness-pdf
+    url: https://nanovea.com/App-Notes/paper-roughness.pdf
+    title: paper-roughness.pdf
+    publisher: nanovea.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1240,18 +797,529 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
-- id: obs:roughness:scenario-roughness-road-asphalt
-  name: Road asphalt
-  value: 0.001
-  description: Road asphalt is a coarse macroscopic surface.
+  qualifiers:
+    measurement: mean areal roughness, Sa
+- id: obs:roughness:scenario-roughness-sanded-wood
+  name: Sanded wood
+  value: 5.311e-06
+  description: A P120 abrasive belt left scratches averaging about five micrometers in height on this oak sample. Oak has natural pores that can run deeper than the scratches, so the researchers separated the wood’s anatomy from the marks made by the abrasive. The distinction helps explain why sanding with finer grit can make the surface feel smoother while plenty of [open grain](https://en.wikipedia.org/wiki/Wood_grain) remains visible.
   description_format: markdown
-  summary_short: Road asphalt is a coarse macroscopic surface.
-  description_medium: Road asphalt is a coarse macroscopic surface.
+  summary_short: A P120 abrasive belt left scratches averaging about five micrometers in height on this oak sample.
+  description_medium: A P120 abrasive belt left scratches averaging about five micrometers in height on this oak sample. Oak has natural pores that can run deeper than the scratches, so the researchers separated the wood’s anatomy from the marks made by the abrasive. The distinction helps explain why sanding with finer grit can make the surface feel smoother while plenty of [open grain](https://en.wikipedia.org/wiki/Wood_grain) remains visible.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Sanded wood
+    ingest_source: dataset/raw/curated/roughness.json
+    source_trace:
+      conversion_note: One µm equals 10^-6 m.
+      method: converted
+      original_value_text: '5.311e-06'
+      source_basis: Oak sanded with a P120 belt. The authors separated wood anatomy from processing marks before reporting mean Ra.
+      source_locator: Gurau, Testing the Processing-Induced Roughness of Sanded Wood Surfaces, Table 1, Oak P120
+      source_unit: µm
+      source_url: https://www.mdpi.com/1999-4907/13/2/331
+      source_value_text: 5.311 µm
+  source: https://www.mdpi.com/1999-4907/13/2/331
+  source_count: 2
+  sources:
+  - id: src:https-www-mdpi-com-1999-4907-13-2-331
+    url: https://www.mdpi.com/1999-4907/13/2/331
+    title: '331'
+    publisher: www.mdpi.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-roughness-json
+    url: repo://dataset/raw/curated/roughness.json
+    title: dataset/raw/curated/roughness.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: processing roughness, Ra
+- id: obs:roughness:entity-planed-wood-roughness
+  name: Planed wood
+  value: 5.7e-06
+  description: A plane shears off a thin layer, leaving shallow blade traces where it passes. On untreated beech, a profile taken across the grain averaged about six micrometers in roughness. The wood’s water-carrying [vessels](https://en.wikipedia.org/wiki/Vessel_element) opened into much deeper pits in the same surface, so the final texture records the tree’s anatomy as well as the work of the blade.
+  description_format: markdown
+  summary_short: A plane shears off a thin layer, leaving shallow blade traces where it passes.
+  description_medium: A plane shears off a thin layer, leaving shallow blade traces where it passes. On untreated beech, a profile taken across the grain averaged about six micrometers in roughness. The wood’s water-carrying [vessels](https://en.wikipedia.org/wiki/Vessel_element) opened into much deeper pits in the same surface, so the final texture records the tree’s anatomy as well as the work of the blade.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Planed wood
+    ingest_source: dataset/raw/curated/roughness.json
+    source_trace:
+      conversion_note: One µm equals 10^-6 m.
+      method: converted
+      original_value_text: '5.7e-06'
+      source_basis: Mean Ra measured across the grain of unheated European beech after planing.
+      source_locator: Gurau et al., Table 3, untreated control across the grain
+      source_unit: µm
+      source_url: https://bioresources.cnr.ncsu.edu/wp-content/uploads/2017/05/BioRes_12_2_4283_Gurau_Surface_Quality_Planed_Thermally_Treat_Beech_Wood_11613.pdf
+      source_value_text: 5.7 µm
+  source: https://bioresources.cnr.ncsu.edu/wp-content/uploads/2017/05/BioRes_12_2_4283_Gurau_Surface_Quality_Planed_Thermally_Treat_Beech_Wood_11613.pdf
+  source_count: 2
+  sources:
+  - id: src:https-bioresources-cnr-ncsu-edu-wp-content-uploads-2017-05-biores-12-2-4283-gurau-surface-quality-planed-thermally-treat-beech-wood-11613-pdf
+    url: https://bioresources.cnr.ncsu.edu/wp-content/uploads/2017/05/BioRes_12_2_4283_Gurau_Surface_Quality_Planed_Thermally_Treat_Beech_Wood_11613.pdf
+    title: BioRes 12 2 4283 Gurau Surface Quality Planed Thermally Treat Beech Wood 11613.pdf
+    publisher: bioresources.cnr.ncsu.edu
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-roughness-json
+    url: repo://dataset/raw/curated/roughness.json
+    title: dataset/raw/curated/roughness.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: mean profile roughness, Ra
+- id: obs:roughness:scenario-roughness-human-skin
+  name: Human skin
+  value: 6.7e-06
+  description: The skin on the inner forearm has a fine network of ridges and furrows. A replica of dry skin measured about seven micrometers in average surface relief, falling to just under five after an hour of water exposure in the same study. The outer [stratum corneum](https://en.wikipedia.org/wiki/Stratum_corneum) takes up water and swells, so even the same patch of skin can have different texture at different times.
+  description_format: markdown
+  summary_short: The skin on the inner forearm has a fine network of ridges and furrows.
+  description_medium: The skin on the inner forearm has a fine network of ridges and furrows. A replica of dry skin measured about seven micrometers in average surface relief, falling to just under five after an hour of water exposure in the same study. The outer [stratum corneum](https://en.wikipedia.org/wiki/Stratum_corneum) takes up water and swells, so even the same patch of skin can have different texture at different times.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Human skin
+    ingest_source: dataset/raw/curated/roughness.json
+    source_trace:
+      conversion_note: One µm equals 10^-6 m.
+      method: converted
+      original_value_text: '6.7e-06'
+      source_basis: Optical topography of a replica of the inner forearm, dry baseline before immersion. Reported Sa 6.7 ± 0.7 µm.
+      source_locator: Dąbrowska et al., Figure 9e, before water exposure
+      source_unit: µm
+      source_url: https://www.research-collection.ethz.ch/server/api/core/bitstreams/1d68ac1c-a630-4727-8b37-c1c0faa19737/content
+      source_value_text: 6.7 µm
+  source: https://www.research-collection.ethz.ch/server/api/core/bitstreams/1d68ac1c-a630-4727-8b37-c1c0faa19737/content
+  source_count: 2
+  sources:
+  - id: src:https-www-research-collection-ethz-ch-server-api-core-bitstreams-1d68ac1c-a630-4727-8b37-c1c0faa19737-content
+    url: https://www.research-collection.ethz.ch/server/api/core/bitstreams/1d68ac1c-a630-4727-8b37-c1c0faa19737/content
+    title: content
+    publisher: www.research-collection.ethz.ch
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-roughness-json
+    url: repo://dataset/raw/curated/roughness.json
+    title: dataset/raw/curated/roughness.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: mean areal roughness, Sa
+- id: obs:roughness:entity-fine-sandpaper-roughness
+  name: Fine sandpaper
+  value: 1.061e-05
+  description: Fine P400 sandpaper is a sheet of tiny cutting points held by a coating. The grains on this sheet averaged about 35 micrometers across, while the mean height deviation of its working face was about 11 micrometers. When choosing an [abrasive](https://en.wikipedia.org/wiki/Abrasive), the grit number tells you about the grains. The surface measurement describes the relief they make together.
+  description_format: markdown
+  summary_short: Fine P400 sandpaper is a sheet of tiny cutting points held by a coating.
+  description_medium: Fine P400 sandpaper is a sheet of tiny cutting points held by a coating. The grains on this sheet averaged about 35 micrometers across, while the mean height deviation of its working face was about 11 micrometers. When choosing an [abrasive](https://en.wikipedia.org/wiki/Abrasive), the grit number tells you about the grains. The surface measurement describes the relief they make together.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Fine sandpaper
+    ingest_source: dataset/raw/curated/roughness.json
+    source_trace:
+      conversion_note: One µm equals 10^-6 m.
+      method: converted
+      original_value_text: '1.061e-05'
+      source_basis: Measured P400 abrasive sheet. Mean grit diameter was about 35 µm, distinct from the measured Ra.
+      source_locator: Barreau, Table 3.1, substrate SP2
+      source_unit: µm
+      source_url: https://opus.bsz-bw.de/inmdok/files/259/SciDok_2017_Barreau.pdf
+      source_value_text: 10.61 µm
+  source: https://opus.bsz-bw.de/inmdok/files/259/SciDok_2017_Barreau.pdf
+  source_count: 2
+  sources:
+  - id: src:https-opus-bsz-bw-de-inmdok-files-259-scidok-2017-barreau-pdf
+    url: https://opus.bsz-bw.de/inmdok/files/259/SciDok_2017_Barreau.pdf
+    title: SciDok 2017 Barreau.pdf
+    publisher: opus.bsz-bw.de
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-roughness-json
+    url: repo://dataset/raw/curated/roughness.json
+    title: dataset/raw/curated/roughness.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: mean profile roughness, Ra
+- id: obs:roughness:entity-orange-peel-roughness
+  name: Orange peel texture
+  value: 1.094e-05
+  description: An orange rind looks dimpled to the eye, and there is finer relief even inside a patch barely wider than a hair. In one study those small patches averaged about 11 micrometers of height variation. A [confocal microscope](https://en.wikipedia.org/wiki/Confocal_microscopy) assembled the height map from slices in focus at different depths, tracing hills and hollows too small to make out by eye.
+  description_format: markdown
+  summary_short: An orange rind looks dimpled to the eye, and there is finer relief even inside a patch barely wider than a hair.
+  description_medium: An orange rind looks dimpled to the eye, and there is finer relief even inside a patch barely wider than a hair. In one study those small patches averaged about 11 micrometers of height variation. A [confocal microscope](https://en.wikipedia.org/wiki/Confocal_microscopy) assembled the height map from slices in focus at different depths, tracing hills and hollows too small to make out by eye.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Orange peel texture
+    ingest_source: dataset/raw/curated/roughness.json
+    source_trace:
+      conversion_note: One µm equals 10^-6 m.
+      method: converted
+      original_value_text: '1.094e-05'
+      source_basis: Mean absolute height from the mean plane of 100 × 100 µm confocal scans. Reported 10.94 ± 0.07 µm.
+      source_locator: Wang et al., Table 2, orange, and roughness calculation method
+      source_unit: µm
+      source_url: https://ift.onlinelibrary.wiley.com/doi/10.1111/j.1750-3841.2008.00998.x
+      source_value_text: 10.94 µm
+  source: https://ift.onlinelibrary.wiley.com/doi/10.1111/j.1750-3841.2008.00998.x
+  source_count: 2
+  sources:
+  - id: src:https-ift-onlinelibrary-wiley-com-doi-10-1111-j-1750-3841-2008-00998-x
+    url: https://ift.onlinelibrary.wiley.com/doi/10.1111/j.1750-3841.2008.00998.x
+    title: j.1750-3841.2008.00998.x
+    publisher: ift.onlinelibrary.wiley.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-roughness-json
+    url: repo://dataset/raw/curated/roughness.json
+    title: dataset/raw/curated/roughness.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: mean areal roughness, reported as Ra
+- id: obs:roughness:scenario-roughness-3d-printed-plastic
+  name: 3D-printed plastic
+  value: 1.351e-05
+  description: On this printed PLA part, the side wall is built from stacked beads of plastic. A line across the side recorded an average roughness of about 14 micrometers, even though the layers were 200 micrometers tall. With [fused filament fabrication](https://en.wikipedia.org/wiki/Fused_filament_fabrication), layers set the spacing of the ridges, while the shallower bulges between layers give the wall its texture.
+  description_format: markdown
+  summary_short: On this printed PLA part, the side wall is built from stacked beads of plastic.
+  description_medium: On this printed PLA part, the side wall is built from stacked beads of plastic. A line across the side recorded an average roughness of about 14 micrometers, even though the layers were 200 micrometers tall. With [fused filament fabrication](https://en.wikipedia.org/wiki/Fused_filament_fabrication), layers set the spacing of the ridges, while the shallower bulges between layers give the wall its texture.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: 3D-printed plastic
+    ingest_source: dataset/raw/curated/roughness.json
+    source_trace:
+      conversion_note: One µm equals 10^-6 m.
+      method: converted
+      original_value_text: '1.351e-05'
+      source_basis: Side surface of a fused-deposition PLA specimen, 0.2 mm layer height, 0.6 mm nozzle, 80 mm/s and 230 °C.
+      source_locator: Impact of Printing Parameters, Tables 3, 4 and 6, specimen L1 side face
+      source_unit: µm
+      source_url: https://www.mdpi.com/2076-3417/16/6/2904
+      source_value_text: 13.51 µm
+  source: https://www.mdpi.com/2076-3417/16/6/2904
+  source_count: 2
+  sources:
+  - id: src:https-www-mdpi-com-2076-3417-16-6-2904
+    url: https://www.mdpi.com/2076-3417/16/6/2904
+    title: '2904'
+    publisher: www.mdpi.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-roughness-json
+    url: repo://dataset/raw/curated/roughness.json
+    title: dataset/raw/curated/roughness.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: mean profile roughness, Ra
+- id: obs:roughness:entity-cast-iron-pan-roughness
+  name: Cast iron skillet surface
+  value: 1.4428e-05
+  description: The cooking face of a new Lodge cast-iron skillet has rounded high spots and deep hollows under an optical microscope. In one mapped patch, the RMS height variation was about 14 micrometers. At the same vertical scale, the lab’s comparison pan with a nonstick coating had smaller height variations, although the cast iron can still release food readily when it is well seasoned and oiled.
+  description_format: markdown
+  summary_short: The cooking face of a new Lodge cast-iron skillet has rounded high spots and deep hollows under an optical microscope.
+  description_medium: The cooking face of a new Lodge cast-iron skillet has rounded high spots and deep hollows under an optical microscope. In one mapped patch, the RMS height variation was about 14 micrometers. At the same vertical scale, the lab’s comparison pan with a nonstick coating had smaller height variations, although the cast iron can still release food readily when it is well seasoned and oiled.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Cast iron skillet surface
+    ingest_source: dataset/raw/curated/roughness.json
+    source_trace:
+      conversion_note: One µm equals 10^-6 m.
+      method: converted
+      original_value_text: '1.4428e-05'
+      source_basis: Sq read from the published statistics image for a new Lodge pan, measured with a Zygo ZeGage Plus at 10× and leveled by least-squares plane removal.
+      source_locator: Digital Metrology, Lodge cast iron pan, form-removed height map with statistics
+      source_unit: µm
+      source_url: https://digitalmetrology.com/dataset/cast-iron-pan/
+      source_value_text: 14.428 µm
+  source: https://digitalmetrology.com/dataset/cast-iron-pan/
+  source_count: 2
+  sources:
+  - id: src:https-digitalmetrology-com-dataset-cast-iron-pan
+    url: https://digitalmetrology.com/dataset/cast-iron-pan/
+    title: cast-iron-pan
+    publisher: digitalmetrology.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-roughness-json
+    url: repo://dataset/raw/curated/roughness.json
+    title: dataset/raw/curated/roughness.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: RMS areal roughness, Sq
+- id: obs:roughness:entity-felt-roughness
+  name: Felt fabric
+  value: 3.0e-05
+  description: The relief of felt comes from overlapping fibers and stray ends rising out of the mat. A carbon-fiber felt used as a [gas diffusion layer](https://en.wikipedia.org/wiki/Proton-exchange_membrane_fuel_cell#Gas_diffusion_layer) in a fuel cell had a measured roughness of about 30 micrometers. Profiling the sample showed local heights above 80 micrometers, where protruding fibers rose well above the surrounding material.
+  description_format: markdown
+  summary_short: The relief of felt comes from overlapping fibers and stray ends rising out of the mat.
+  description_medium: The relief of felt comes from overlapping fibers and stray ends rising out of the mat. A carbon-fiber felt used as a [gas diffusion layer](https://en.wikipedia.org/wiki/Proton-exchange_membrane_fuel_cell#Gas_diffusion_layer) in a fuel cell had a measured roughness of about 30 micrometers. Profiling the sample showed local heights above 80 micrometers, where protruding fibers rose well above the surrounding material.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Felt fabric
+    ingest_source: dataset/raw/curated/roughness.json
+    source_trace:
+      conversion_note: One µm equals 10^-6 m.
+      method: converted
+      original_value_text: 3e-05
+      source_basis: Approximate Sa for the tested carbon-fiber felt gas diffusion layer, measured by profilometry.
+      source_locator: Investigation of Surface Properties and Heterogeneity in Gas Diffusion Layers, section 2.3.1 and Figure 2.2
+      source_unit: µm
+      source_url: https://www.collectionscanada.ca/obj/thesescanada/vol2/OTU/TC-OTU-25581.pdf
+      source_value_text: 30 µm
+  source: https://www.collectionscanada.ca/obj/thesescanada/vol2/OTU/TC-OTU-25581.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-collectionscanada-ca-obj-thesescanada-vol2-otu-tc-otu-25581-pdf
+    url: https://www.collectionscanada.ca/obj/thesescanada/vol2/OTU/TC-OTU-25581.pdf
+    title: TC-OTU-25581.pdf
+    publisher: www.collectionscanada.ca
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-roughness-json
+    url: repo://dataset/raw/curated/roughness.json
+    title: dataset/raw/curated/roughness.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: mean areal roughness, Sa
+- id: obs:roughness:entity-drywall-roughness
+  name: Unpainted drywall
+  value: 4.68e-05
+  description: The face of ordinary drywall is paper wrapped around a gypsum core. An optical scan series found that the gap from peaks to valleys in the bare paper facing was about 47 micrometers by the Rz measure. The fibers help set that texture, so a board can look quite flat across a wall and still have a finely uneven face before priming.
+  description_format: markdown
+  summary_short: The face of ordinary drywall is paper wrapped around a gypsum core.
+  description_medium: The face of ordinary drywall is paper wrapped around a gypsum core. An optical scan series found that the gap from peaks to valleys in the bare paper facing was about 47 micrometers by the Rz measure. The fibers help set that texture, so a board can look quite flat across a wall and still have a finely uneven face before priming.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Unpainted drywall
+    ingest_source: dataset/raw/curated/roughness.json
+    source_trace:
+      conversion_note: One µm equals 10^-6 m.
+      method: converted
+      original_value_text: '4.68e-05'
+      source_basis: Mean Rz for 15 scans of the gray paper facing of 12.5 mm type A gypsum board. Standard deviation 6.8 µm.
+      source_locator: Braun, section 3.2.2, text accompanying Figure 22
+      source_unit: µm
+      source_url: https://www.faps.fau.de/wp-content/uploads/2023/12/Braun_Diss_MB_424.pdf
+      source_value_text: 46.8 µm
+  source: https://www.faps.fau.de/wp-content/uploads/2023/12/Braun_Diss_MB_424.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-faps-fau-de-wp-content-uploads-2023-12-braun-diss-mb-424-pdf
+    url: https://www.faps.fau.de/wp-content/uploads/2023/12/Braun_Diss_MB_424.pdf
+    title: Braun Diss MB 424.pdf
+    publisher: www.faps.fau.de
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-roughness-json
+    url: repo://dataset/raw/curated/roughness.json
+    title: dataset/raw/curated/roughness.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: profile roughness depth, Rz
+- id: obs:roughness:scenario-roughness-coarse-sandpaper
+  name: Coarse sandpaper
+  value: 8.394e-05
+  description: On a coarse P60 abrasive sheet, the tallest grains stand well above the valleys between them. A profile across this sheet gave an average height variation of about 84 micrometers, nearly eight times that of the P400 sheet measured in the same study. Coarse grit can cut deeper scratches in a workpiece, which is why sanding usually progresses through finer grades.
+  description_format: markdown
+  summary_short: On a coarse P60 abrasive sheet, the tallest grains stand well above the valleys between them.
+  description_medium: On a coarse P60 abrasive sheet, the tallest grains stand well above the valleys between them. A profile across this sheet gave an average height variation of about 84 micrometers, nearly eight times that of the P400 sheet measured in the same study. Coarse grit can cut deeper scratches in a workpiece, which is why sanding usually progresses through finer grades.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Coarse sandpaper
+    ingest_source: dataset/raw/curated/roughness.json
+    source_trace:
+      conversion_note: One µm equals 10^-6 m.
+      method: converted
+      original_value_text: '8.394e-05'
+      source_basis: Measured P60 abrasive sheet. Mean grit diameter was about 269 µm.
+      source_locator: Barreau, Table 3.1, substrate SP4
+      source_unit: µm
+      source_url: https://opus.bsz-bw.de/inmdok/files/259/SciDok_2017_Barreau.pdf
+      source_value_text: 83.94 µm
+  source: https://opus.bsz-bw.de/inmdok/files/259/SciDok_2017_Barreau.pdf
+  source_count: 2
+  sources:
+  - id: src:https-opus-bsz-bw-de-inmdok-files-259-scidok-2017-barreau-pdf
+    url: https://opus.bsz-bw.de/inmdok/files/259/SciDok_2017_Barreau.pdf
+    title: SciDok 2017 Barreau.pdf
+    publisher: opus.bsz-bw.de
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-roughness-json
+    url: repo://dataset/raw/curated/roughness.json
+    title: dataset/raw/curated/roughness.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: mean profile roughness, Ra
+- id: obs:roughness:scenario-roughness-road-asphalt
+  name: Road asphalt
+  value: 0.00065
+  description: Zoom in on dense-graded road asphalt and the visible texture comes from the exposed stone and the gaps between its high points. A laser scan of one such sample gave a mean profile depth of about two-thirds of a millimeter. The [aggregate](https://en.wikipedia.org/wiki/Construction_aggregate) includes smaller particles that fill much of the space between large stones, leaving shallower surface relief than on the open-graded sample tested alongside it.
+  description_format: markdown
+  summary_short: Zoom in on dense-graded road asphalt and the visible texture comes from the exposed stone and the gaps between its high points.
+  description_medium: Zoom in on dense-graded road asphalt and the visible texture comes from the exposed stone and the gaps between its high points. A laser scan of one such sample gave a mean profile depth of about two-thirds of a millimeter. The [aggregate](https://en.wikipedia.org/wiki/Construction_aggregate) includes smaller particles that fill much of the space between large stones, leaving shallower surface relief than on the open-graded sample tested alongside it.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1259,20 +1327,22 @@ items:
     canonical_name: Road asphalt
     ingest_source: dataset/raw/curated/roughness.json
     source_trace:
-      method: direct
-      original_value_text: '0.001'
-      source_basis: Representative asphalt macrotexture roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Asphalt_concrete
-      source_value_text: '0.001'
-  source: https://en.wikipedia.org/wiki/Asphalt_concrete
+      conversion_note: One mm equals 10^-3 m.
+      method: converted
+      original_value_text: '0.00065'
+      source_basis: Mean profile depth of the dense-graded asphalt concrete specimen, measured from laser profiles.
+      source_locator: Laser Scanning on Road Pavements, Table 3, DGAC
+      source_unit: mm
+      source_url: https://www.mdpi.com/1424-8220/12/7/9110
+      source_value_text: 0.65 mm
+  source: https://www.mdpi.com/1424-8220/12/7/9110
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-asphalt-concrete
-    url: https://en.wikipedia.org/wiki/Asphalt_concrete
-    title: Asphalt concrete
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-mdpi-com-1424-8220-12-7-9110
+    url: https://www.mdpi.com/1424-8220/12/7/9110
+    title: '9110'
+    publisher: www.mdpi.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1289,39 +1359,42 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: surface roughness
-- id: obs:roughness:entity-tree-bark-roughness
-  name: Tree bark
-  value: 0.002
-  description: Bark surface texture is coarse on the millimeter scale.
+    measurement: mean profile depth, MPD
+- id: obs:roughness:entity-concrete-roughness
+  name: Concrete sidewalk
+  value: 0.00084
+  description: At a concrete-block sidewalk in Braga, Portugal, laser profiles gave an estimated texture depth of about eight-tenths of a millimeter. The measurement captures the coarse texture that includes the narrow joints between blocks. It is one aspect of how the paving feels underfoot, alongside the finer grit on the blocks themselves and any unevenness you feel as you step from one block to the next.
   description_format: markdown
-  summary_short: Bark surface texture is coarse on the millimeter scale.
-  description_medium: Bark surface texture is coarse on the millimeter scale.
+  summary_short: At a concrete-block sidewalk in Braga, Portugal, laser profiles gave an estimated texture depth of about eight-tenths of a millimeter.
+  description_medium: At a concrete-block sidewalk in Braga, Portugal, laser profiles gave an estimated texture depth of about eight-tenths of a millimeter. The measurement captures the coarse texture that includes the narrow joints between blocks. It is one aspect of how the paving feels underfoot, alongside the finer grit on the blocks themselves and any unevenness you feel as you step from one block to the next.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Tree bark
+    canonical_name: Concrete sidewalk
     ingest_source: dataset/raw/curated/roughness.json
     source_trace:
-      method: direct
-      original_value_text: '0.002'
-      source_basis: Representative roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Bark_(botany)
-      source_value_text: 2e-3 m
-  source: https://en.wikipedia.org/wiki/Bark_(botany)
+      conversion_note: One mm equals 10^-3 m.
+      derivation_note: The study calculated ETD from laser mean profile depth. The chart uses the published ETD.
+      method: derived
+      original_value_text: '0.00084'
+      source_basis: Concrete block sidewalk in Braga, Portugal. The authors converted laser mean profile depth to estimated texture depth.
+      source_locator: Pedestrian Perceptions of Sidewalk Paving Attributes, Table 8, site P6
+      source_unit: mm
+      source_url: https://www.mdpi.com/2412-3811/10/4/79
+      source_value_text: 0.84 mm
+  source: https://www.mdpi.com/2412-3811/10/4/79
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-bark-botany
-    url: https://en.wikipedia.org/wiki/Bark_(botany)
-    title: Bark (botany)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-mdpi-com-2412-3811-10-4-79
+    url: https://www.mdpi.com/2412-3811/10/4/79
+    title: '79'
+    publisher: www.mdpi.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1336,19 +1409,20 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    measurement: estimated texture depth, ETD
 - id: obs:roughness:entity-asphalt-roughness
   name: Asphalt road
-  value: 0.005
-  description: Road surfaces are rough on the millimeter scale.
+  value: 0.00154
+  description: Open-graded asphalt leaves more space between stones so water can move through the surface layer. The sample here had a mean profile depth of about one and a half millimeters, more than twice that of the dense-graded sample measured with the same laser. Those open spaces are large enough to matter at a tire’s contact patch, where [pavement texture](https://en.wikipedia.org/wiki/Road_texture) influences how water escapes.
   description_format: markdown
-  summary_short: Road surfaces are rough on the millimeter scale.
-  description_medium: Road surfaces are rough on the millimeter scale.
+  summary_short: Open-graded asphalt leaves more space between stones so water can move through the surface layer.
+  description_medium: Open-graded asphalt leaves more space between stones so water can move through the surface layer. The sample here had a mean profile depth of about one and a half millimeters, more than twice that of the dense-graded sample measured with the same laser. Those open spaces are large enough to matter at a tire’s contact patch, where [pavement texture](https://en.wikipedia.org/wiki/Road_texture) influences how water escapes.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1356,116 +1430,22 @@ items:
     canonical_name: Asphalt road
     ingest_source: dataset/raw/curated/roughness.json
     source_trace:
-      method: direct
-      original_value_text: '0.005'
-      source_basis: Representative roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Asphalt_concrete
-      source_value_text: 5e-3 m
-  source: https://en.wikipedia.org/wiki/Asphalt_concrete
+      conversion_note: One mm equals 10^-3 m.
+      method: converted
+      original_value_text: '0.00154'
+      source_basis: Mean profile depth of the open-graded asphalt concrete specimen, measured from laser profiles.
+      source_locator: Laser Scanning on Road Pavements, Table 3, OGAC
+      source_unit: mm
+      source_url: https://www.mdpi.com/1424-8220/12/7/9110
+      source_value_text: 1.54 mm
+  source: https://www.mdpi.com/1424-8220/12/7/9110
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-asphalt-concrete
-    url: https://en.wikipedia.org/wiki/Asphalt_concrete
-    title: Asphalt concrete
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-roughness-json
-    url: repo://dataset/raw/curated/roughness.json
-    title: dataset/raw/curated/roughness.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:roughness:entity-gravel-roughness
-  name: Gravel surface
-  value: 0.01
-  description: Loose gravel reaches centimeter-scale roughness.
-  description_format: markdown
-  summary_short: Loose gravel reaches centimeter-scale roughness.
-  description_medium: Loose gravel reaches centimeter-scale roughness.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Gravel surface
-    ingest_source: dataset/raw/curated/roughness.json
-    source_trace:
-      method: direct
-      original_value_text: '0.01'
-      source_basis: Representative roughness.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Gravel
-      source_value_text: 1e-2 m
-  source: https://en.wikipedia.org/wiki/Gravel
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-gravel
-    url: https://en.wikipedia.org/wiki/Gravel
-    title: Gravel
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-roughness-json
-    url: repo://dataset/raw/curated/roughness.json
-    title: dataset/raw/curated/roughness.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:roughness:scenario-roughness-cobblestone
-  name: Cobblestone
-  value: 0.01
-  description: Cobblestones are highly rough by everyday-surface standards.
-  description_format: markdown
-  summary_short: Cobblestones are highly rough by everyday-surface standards.
-  description_medium: Cobblestones are highly rough by everyday-surface standards.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Cobblestone
-    ingest_source: dataset/raw/curated/roughness.json
-    source_trace:
-      method: direct
-      original_value_text: '0.01'
-      source_basis: Representative cobblestone surface amplitude.
-      source_unit: m
-      source_url: https://en.wikipedia.org/wiki/Cobblestone
-      source_value_text: '0.01'
-  source: https://en.wikipedia.org/wiki/Cobblestone
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-cobblestone
-    url: https://en.wikipedia.org/wiki/Cobblestone
-    title: Cobblestone
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-mdpi-com-1424-8220-12-7-9110
+    url: https://www.mdpi.com/1424-8220/12/7/9110
+    title: '9110'
+    publisher: www.mdpi.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1482,4 +1462,158 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: surface roughness
+    measurement: mean profile depth, MPD
+- id: obs:roughness:entity-tree-bark-roughness
+  name: Tree bark
+  value: 0.002064
+  description: The ridges and furrows of pedunculate oak bark averaged about two millimeters in relief in a German forest study. On beech trunks measured the same way, the ridges averaged less than a millimeter. Bark can store rain in its grooves and change how much [stemflow](https://en.wikipedia.org/wiki/Stemflow), the water running down a trunk, reaches the ground during a storm.
+  description_format: markdown
+  summary_short: The ridges and furrows of pedunculate oak bark averaged about two millimeters in relief in a German forest study.
+  description_medium: The ridges and furrows of pedunculate oak bark averaged about two millimeters in relief in a German forest study. On beech trunks measured the same way, the ridges averaged less than a millimeter. Bark can store rain in its grooves and change how much [stemflow](https://en.wikipedia.org/wiki/Stemflow), the water running down a trunk, reaches the ground during a storm.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Tree bark
+    ingest_source: dataset/raw/curated/roughness.json
+    source_trace:
+      conversion_note: One mm equals 10^-3 m.
+      method: converted
+      original_value_text: '0.002064'
+      source_basis: Mean for 16 pedunculate oak trunks, from laser cross sections corrected for overall trunk curvature. Reported SD 0.519 mm.
+      source_locator: Van Stan et al., Table 3, Quercus robur, metric R
+      source_unit: mm
+      source_url: https://www.tandfonline.com/doi/pdf/10.1080/02626667.2015.1083104
+      source_value_text: 2.064 mm
+  source: https://www.tandfonline.com/doi/pdf/10.1080/02626667.2015.1083104
+  source_count: 2
+  sources:
+  - id: src:https-www-tandfonline-com-doi-pdf-10-1080-02626667-2015-1083104
+    url: https://www.tandfonline.com/doi/pdf/10.1080/02626667.2015.1083104
+    title: 02626667.2015.1083104
+    publisher: www.tandfonline.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-roughness-json
+    url: repo://dataset/raw/curated/roughness.json
+    title: dataset/raw/curated/roughness.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: mean ridge-to-furrow amplitude
+- id: obs:roughness:scenario-roughness-cobblestone
+  name: Cobblestone
+  value: 0.00243
+  description: A sidewalk paved in small granite blocks had an estimated texture depth of about two and a half millimeters in a study in Braga, Portugal. Gaps between the individual stones contributed to the relief picked up by the laser as it crossed the paving. These repeated edges and joints help explain how a group of hard, fairly smooth stones can make a bumpy surface to roll over.
+  description_format: markdown
+  summary_short: A sidewalk paved in small granite blocks had an estimated texture depth of about two and a half millimeters in a study in Braga, Portugal.
+  description_medium: A sidewalk paved in small granite blocks had an estimated texture depth of about two and a half millimeters in a study in Braga, Portugal. Gaps between the individual stones contributed to the relief picked up by the laser as it crossed the paving. These repeated edges and joints help explain how a group of hard, fairly smooth stones can make a bumpy surface to roll over.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Cobblestone
+    ingest_source: dataset/raw/curated/roughness.json
+    source_trace:
+      conversion_note: One mm equals 10^-3 m.
+      derivation_note: The study calculated ETD from laser mean profile depth. The chart uses the published ETD.
+      method: derived
+      original_value_text: '0.00243'
+      source_basis: Sidewalk laid with small granite blocks in Braga, Portugal. The authors converted laser mean profile depth to estimated texture depth.
+      source_locator: Pedestrian Perceptions of Sidewalk Paving Attributes, Table 8, site P1
+      source_unit: mm
+      source_url: https://www.mdpi.com/2412-3811/10/4/79
+      source_value_text: 2.43 mm
+  source: https://www.mdpi.com/2412-3811/10/4/79
+  source_count: 2
+  sources:
+  - id: src:https-www-mdpi-com-2412-3811-10-4-79
+    url: https://www.mdpi.com/2412-3811/10/4/79
+    title: '79'
+    publisher: www.mdpi.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-roughness-json
+    url: repo://dataset/raw/curated/roughness.json
+    title: dataset/raw/curated/roughness.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: estimated texture depth, ETD
+- id: obs:roughness:entity-gravel-roughness
+  name: Gravel surface
+  value: 0.0045
+  description: A mobile robot scanning a gravel road found millimeter-scale height variations even along the smoothest part of its travel corridor. The roughness estimate averaged about four and a half millimeters across the gravel stretches. A loose stone can stick up much farther on its own, while the robot was looking for a short, smooth route among many stones.
+  description_format: markdown
+  summary_short: A mobile robot scanning a gravel road found millimeter-scale height variations even along the smoothest part of its travel corridor.
+  description_medium: A mobile robot scanning a gravel road found millimeter-scale height variations even along the smoothest part of its travel corridor. The roughness estimate averaged about four and a half millimeters across the gravel stretches. A loose stone can stick up much farther on its own, while the robot was looking for a short, smooth route among many stones.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Gravel surface
+    ingest_source: dataset/raw/curated/roughness.json
+    source_trace:
+      conversion_note: One mm equals 10^-3 m.
+      method: converted
+      original_value_text: '0.0045'
+      source_basis: Mean of the robot's minimum local roughness estimates over traversable gravel segments within a 0.45 m corridor. The instrument's noise also contributes to the estimate.
+      source_locator: DTU thesis, section 3.6.4, Figure 3.12 and Table 3.2, gravel row
+      source_unit: mm
+      source_url: https://backend.orbit.dtu.dk/ws/files/4724729/oersted-dtu2868.pdf
+      source_value_text: 4.5 mm
+  source: https://backend.orbit.dtu.dk/ws/files/4724729/oersted-dtu2868.pdf
+  source_count: 2
+  sources:
+  - id: src:https-backend-orbit-dtu-dk-ws-files-4724729-oersted-dtu2868-pdf
+    url: https://backend.orbit.dtu.dk/ws/files/4724729/oersted-dtu2868.pdf
+    title: oersted-dtu2868.pdf
+    publisher: backend.orbit.dtu.dk
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-roughness-json
+    url: repo://dataset/raw/curated/roughness.json
+    title: dataset/raw/curated/roughness.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: mean of local laser roughness estimates
