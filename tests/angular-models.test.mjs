@@ -51,8 +51,12 @@ test('downloaded fan targets only its blades and planet rigs are angular-only ov
     const before = JSON.stringify(registry);
     const fan = angularEntry({ name: 'Ceiling fan' }, registry.models);
     assert.deepEqual(fan.angular_motion.rotations, [{ node: 'ceiling_fan_blades', axis: [0, 1, 0] }]);
-    for (const name of ['Earth rotation', 'Jupiter rotation']) {
-        assert.equal(angularEntry({ name }, registry.models).angular_motion.rotations[0].node, '$model');
+    for (const [name, node, tilt] of [['Earth rotation', '$model', 23.44], ['Jupiter rotation', '$model', 3.13],
+        ['Saturn rotation', 'Saturn001', 26.73]]) {
+        const { angular_motion: motion } = angularEntry({ name }, registry.models);
+        assert.equal(motion.rotations[0].node, node);
+        assert.equal(motion.view_tilt, tilt);
+        assert.equal(motion.view_side, 'negative');
     }
     assert.equal(JSON.stringify(registry), before, 'Length/Area/Volume registry is unchanged');
     assert.equal(angularEntry({ name: 'Unknown' }, registry.models), null);

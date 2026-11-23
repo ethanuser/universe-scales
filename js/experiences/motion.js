@@ -111,6 +111,9 @@
             ctx.settings.append(anchors);
         }
         ctx.timeControls(0);
+        // Retain the exact fitted rate. Rounding up a 32-spoke wheel's fit can
+        // cross the eight-pattern limit and freeze the very motion Fit should show.
+        if (angular) ctx.timeSlider.input.step = 'any';
         ctx.timeSlider.format = (exponent) =>
             exponent === 0
                 ? '1x (real time)'
@@ -130,7 +133,7 @@
             translating
                 ? `${notes[dim]} Both lanes start at $x=0$ and share the same distance and simulated time. Dots mark four equal time intervals, not equal distances. Each trial restarts both lanes when the selected item reaches the end; that reset is not a physical reversal or sudden braking. Images are identifiers, not scaled lengths. This is a hypothetical straight-line, constant-value model, not a reconstruction of impacts, gravity fields, or centripetal motion. A linear acceleration alone cannot determine a rotation rate without a radius and a motion model. Classical equations cease to apply near relativistic speeds. Above two trials per real second, the view shows a labeled static timing diagram instead of misleading sampled motion.`
                 : angular
-                  ? 'Angular velocity measures angle per second: $\\theta=\\omega t$. One turn is $2\\pi$ radians, so $f=\\omega/(2\\pi)$ and the period is $T=2\\pi/\\omega$. Views look along the spindle, with an oblique engine view to expose its journals. Clockwise is the display convention for these speed magnitudes. Planets are viewed from the south pole. Only moving assemblies rotate; fixtures stay fixed, and observation-wheel cabins stay level. The circular marker counts turns. Orbital examples are circular mean-speed diagrams, not to scale. When a model cannot load, reference photos stay fixed. Apparatus proportions are illustrative. Fit time to item makes slow or fast motion visible. The diagram freezes above eight repeating blade/spoke patterns per real second (eight turns for unpatterned models) to avoid misleading aliasing.'
+                  ? 'Angular velocity measures angle per second ($\\theta=\\omega t$). One turn is $2\\pi$ radians, so $f=\\omega/(2\\pi)$ and the period is $T=2\\pi/\\omega$. Fixtures stay fixed and observation-wheel cabins stay level. The independent phase dial counts turns clockwise. Planet views look from the south side of the orbital plane and show the tilt of each spin axis. Orbit diagrams use circular motion at mean speed from the same side of each orbital plane. Body sizes and orbital distances are framed independently. Clockwise is the display convention for machines with unspecified turning sense. When a model cannot load, reference photos stay fixed. Fit time to item makes slow or fast motion visible. The diagram freezes above eight repeating patterns per real second.'
                   : `${dim === 'sound-frequency' ? 'Sound frequency counts pressure cycles per second, not the movement of a pictured animal or instrument. The marker and sine wave are schematic timing guides, not a measured waveform, sound level, or wavelength. This visualization does not play sound.' : 'Frequency counts cycles per second. Explicit orbital examples revolve, rotation examples spin, and heartbeat or breathing examples pulse. Other examples use a schematic oscillator; its displacement and shape are illustrative, not measurements.'} The period is $T=1/f$ and the phase is $\\phi=2\\pi ft$. One complete orbit, pulse, or back-and-forth represents one cycle. Time controls change simulated time, not the recorded frequency. Above eight cycles per real second the diagram is static to avoid misleading aliasing.`
         );
 
@@ -339,13 +342,13 @@
                 `One ${kind === 'spin' || kind === 'orbit' ? 'turn' : 'cycle'}: ${number(state.period)} s`
             );
             ctx.label(item, x, 390);
-            text(
-                x,
-                470,
-                unresolved
-                    ? 'Too fast to resolve: static diagram'
-                    : `${number(state.visibleHz)} cycles / real s`
-            );
+            let playback = `${number(state.visibleHz)} cycles / real s`;
+            if (angular) {
+                const rate = ctx.clock.rate;
+                const pace = rate === 1 ? 'Real time' : rate < 1 ? 'Slow motion' : 'Sped up';
+                playback = `${pace} (${number(rate)}x), ${number(state.visibleHz)} turns / real s`;
+            }
+            text(x, 470, unresolved ? 'Too fast to resolve: static diagram' : playback);
             return state;
         }
 
