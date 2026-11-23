@@ -83,6 +83,14 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   `handoff/<id>/AGENTS_ENTRY.md` in here; when shared exports (sqlite, jsonl) conflict, take the
   base and rerun `rebuild_dimension` for each merged dimension; then `codex_pacer.mjs merged <id>`
   so the dimension can be queued again; it also removes the job's worktree (the branch stays).
+- Review workflow: `git worktree add -b codex/merge-<date> ../universe-scales-codex/_merge
+  design-polish`, then `scripts/codex_merge/merge.sh ../universe-scales-codex/_merge <ids...>`
+  (drafts, then audits, then model jobs). Where an audit and a model job both edited a Length item
+  the model job built, run `scripts/codex_merge/take_items.py <model-job> "Item"` in the worktree
+  so the value matches the geometry. Rebuild every touched dimension, `build_status.cjs`,
+  `bump_versions.py`, run the Checks and `model_lab.cjs audit`/`sheet` (Codex cannot run Chromium),
+  then fast-forward `design-polish`. `codex_pacer.mjs burst [hours] [jobs]` runs several jobs at
+  once regardless of pace, for a fresh 5-hour window.
 
 ## 2026-11-18 Volume display corrections (Codex)
 
