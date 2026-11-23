@@ -20,10 +20,18 @@ The mesh joins adjacent source cell centers and translates elevations by
 455.5 m so the nominal lake surface is at Y = 0. A local equidistant cylindrical
 projection centered at 107.94° E, 53.245° N uses a 6,378,137 m radius.
 All axes are in metres, with no vertical exaggeration. Colors encode terrain
-height and depth. The crop remains an open surface with no walls, bottom closure
-or lake surface mesh.
+height and depth.
 
-The gold line is a display guide at the published sounding coordinates. It
+The model is a cut-away block. Only the grid rows from the row nearest the
+sounding's latitude northward are kept, so the south (front) face is the
+basin's true-scale depth profile through the sounding. Earth-coloured walls
+drop from the terrain edges to a flat base 1.5 m below the deepest cell
+(−1,643.5 m), and a translucent sheet and water columns mark the nominal lake
+surface at Y = 0. The walls, base and water are display geometry; only the
+terrain surface carries ETOPO heights.
+
+The gold line is a display guide at the published sounding longitude, standing
+just in front of the cut face (within half a grid row of the sounding latitude). It
 extends 1,642 m down from the nominal surface, with constant screen-width
 styling. The nearest ETOPO cell is at −1,184 m elevation, or 1,639.5 m below the
 nominal surface. The crop's lowest cell is −1,188 m in the neighboring grid.
