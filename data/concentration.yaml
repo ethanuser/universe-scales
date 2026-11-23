@@ -38,17 +38,164 @@ frontend_group: materials
 frontend_group_label: Materials & Matter
 frontend_order: 490
 items:
-- id: obs:concentration:entity-neutral-water-protons
-  name: Neutral water proton concentration
-  value: 0.0001
-  description: Pure water at pH 7 has a hydrogen-ion concentration of 10^-7 mol/L.
+- id: obs:concentration:entity-atmospheric-sf6-concentration
+  name: Atmospheric sulfur hexafluoride
+  value: 4.82e-10
+  description: In NOAA’s global average for 2024, sulfur hexafluoride accounted for about twelve molecules in every trillion molecules of dry air. The gas is used as electrical insulation in some [high-voltage switchgear](https://www.epa.gov/eps-partnership/sulfur-hexafluoride-sf6-basics). It absorbs infrared radiation and can persist in the atmosphere for centuries or longer, so even this tiny concentration matters for how much heat Earth loses to space.
   description_format: markdown
-  summary_short: Pure water at pH 7 has a hydrogen-ion concentration of 10^-7 mol/L.
-  description_medium: Pure water at pH 7 has a hydrogen-ion concentration of 10^-7 mol/L.
+  summary_short: In 2024 only about 12 in a trillion dry-air molecules were sulfur hexafluoride.
+  description_medium: In NOAA’s global average for 2024, sulfur hexafluoride accounted for about twelve molecules in every trillion molecules of dry air. The gas is used as electrical insulation in some [high-voltage switchgear](https://www.epa.gov/eps-partnership/sulfur-hexafluoride-sf6-basics). It absorbs infrared radiation and can persist in the atmosphere for centuries or longer, so even this tiny concentration matters for how much heat Earth loses to space.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Atmospheric sulfur hexafluoride
+    ingest_source: dataset/raw/curated/concentration.json
+    source_trace:
+      conversion_note: c = xP/(RT), with dry-air mole fraction x, P = 101325 Pa and T = 298.15 K. Rounded for display.
+      method: derived
+      original_value_text: '4.82e-10'
+      source_basis: NOAA Global Monitoring Laboratory marine surface network, 2024 global annual mean dry-air mole fraction (Lan, Thoning and Dlugokencky).
+      source_unit: ppt
+      source_url: https://gml.noaa.gov/webdata/ccgg/trends/sf6/sf6_annmean_gl.txt
+      source_value_text: 11.80 pmol/mol (2024 global annual mean)
+  source: https://gml.noaa.gov/webdata/ccgg/trends/sf6/sf6_annmean_gl.txt
+  source_count: 2
+  sources:
+  - id: src:https-gml-noaa-gov-webdata-ccgg-trends-sf6-sf6-annmean-gl-txt
+    url: https://gml.noaa.gov/webdata/ccgg/trends/sf6/sf6_annmean_gl.txt
+    title: sf6 annmean gl.txt
+    publisher: gml.noaa.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-concentration-json
+    url: repo://dataset/raw/curated/concentration.json
+    title: dataset/raw/curated/concentration.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
+- id: obs:concentration:entity-north-pacific-dissolved-iron-concentration
+  name: Dissolved iron in the North Pacific
+  value: 1.0e-07
+  description: In the central North Pacific subtropical gyre, a research cruise measured only about a tenth of a nanomole of dissolved iron per liter along part of its surface route. Iron is a [micronutrient](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1304118/full) that phytoplankton need to grow. In the same survey, water close to the Hawaiian Islands reached concentrations several times higher than those measured out in the gyre.
+  description_format: markdown
+  summary_short: Surface water in the central North Pacific can contain about one tenth of a nanomole of dissolved iron per liter.
+  description_medium: In the central North Pacific subtropical gyre, a research cruise measured only about a tenth of a nanomole of dissolved iron per liter along part of its surface route. Iron is a [micronutrient](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1304118/full) that phytoplankton need to grow. In the same survey, water close to the Hawaiian Islands reached concentrations several times higher than those measured out in the gyre.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Dissolved iron in the North Pacific
+    ingest_source: dataset/raw/curated/concentration.json
+    source_trace:
+      conversion_note: Multiply nmol/L by 10^(-6) to obtain mol/m^3.
+      method: derived
+      original_value_text: 1e-07
+      source_basis: Brown et al. (2005), surface transect through the central North Pacific subtropical gyre during the 2002 IOC cruise.
+      source_unit: nmol/L
+      source_url: https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2004GC000893
+      source_value_text: about 0.1 nmol/L dissolved Fe
+  source: https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2004GC000893
+  source_count: 2
+  sources:
+  - id: src:https-agupubs-onlinelibrary-wiley-com-doi-10-1029-2004gc000893
+    url: https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2004GC000893
+    title: 2004GC000893
+    publisher: agupubs.onlinelibrary.wiley.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-concentration-json
+    url: repo://dataset/raw/curated/concentration.json
+    title: dataset/raw/curated/concentration.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
+- id: obs:concentration:entity-atmospheric-methane-concentration
+  name: Atmospheric methane
+  value: 7.89e-05
+  description: In NOAA’s 2024 global average, fewer than two molecules out of every million in dry air were methane. Wetlands, livestock and fossil fuel production all contribute to this small fraction. Methane absorbs infrared radiation, so changes at the [parts-per-billion](https://gml.noaa.gov/ccgg/trends_ch4/) level can alter how much heat Earth retains. Air contains over two hundred times as much carbon dioxide per liter.
+  description_format: markdown
+  summary_short: In 2024 about two molecules in every million in dry air were methane.
+  description_medium: In NOAA’s 2024 global average, fewer than two molecules out of every million in dry air were methane. Wetlands, livestock and fossil fuel production all contribute to this small fraction. Methane absorbs infrared radiation, so changes at the [parts-per-billion](https://gml.noaa.gov/ccgg/trends_ch4/) level can alter how much heat Earth retains. Air contains over two hundred times as much carbon dioxide per liter.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Atmospheric methane
+    ingest_source: dataset/raw/curated/concentration.json
+    source_trace:
+      conversion_note: c = xP/(RT), with dry-air mole fraction x, P = 101325 Pa and T = 298.15 K. Rounded for display.
+      method: derived
+      original_value_text: '7.89e-05'
+      source_basis: NOAA Global Monitoring Laboratory marine surface network, 2024 global annual mean dry-air mole fraction (Lan, Thoning and Dlugokencky).
+      source_unit: ppb
+      source_url: https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_annmean_gl.txt
+      source_value_text: 1929.47 nmol/mol (2024 global annual mean)
+  source: https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_annmean_gl.txt
+  source_count: 2
+  sources:
+  - id: src:https-gml-noaa-gov-webdata-ccgg-trends-ch4-ch4-annmean-gl-txt
+    url: https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_annmean_gl.txt
+    title: ch4 annmean gl.txt
+    publisher: gml.noaa.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-concentration-json
+    url: repo://dataset/raw/curated/concentration.json
+    title: dataset/raw/curated/concentration.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
+- id: obs:concentration:entity-neutral-water-protons
+  name: Neutral water proton concentration
+  value: 0.0001
+  description: Even a glass of pure water contains a tiny population of charged particles. Water molecules pass protons to one another, forming equal amounts of [hydronium](https://goldbook.iupac.org/terms/view/P04524) and hydroxide. Their balance makes the water neutral. At room temperature the hydronium concentration is about a tenth of a micromole per liter, roughly one twenty-fifth of the amount in ordinary rain.
+  description_format: markdown
+  summary_short: Pure water at 25 °C contains about a tenth of a micromole of hydrogen ions per liter.
+  description_medium: Even a glass of pure water contains a tiny population of charged particles. Water molecules pass protons to one another, forming equal amounts of [hydronium](https://goldbook.iupac.org/terms/view/P04524) and hydroxide. Their balance makes the water neutral. At room temperature the hydronium concentration is about a tenth of a micromole per liter, roughly one twenty-fifth of the amount in ordinary rain.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -56,22 +203,21 @@ items:
     canonical_name: Neutral water proton concentration
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      conversion_note: Converted mol/L to mol/m^3.
-      derivation_note: '[H+] = 10^-pH mol/L'
+      conversion_note: pH gives hydrogen-ion activity. In dilute water, estimate c in mol/m^3 as 1000 × 10^(-pH) by taking the activity coefficient and water density as approximately one (density in kg/L).
       method: derived
       original_value_text: '0.0001'
-      source_basis: Hydrogen-ion concentration implied by pH 7.
-      source_unit: pH
-      source_url: https://en.wikipedia.org/wiki/PH
-      source_value_text: pH 7
-  source: https://en.wikipedia.org/wiki/PH
+      source_basis: IAPWS R11-24 Table 2 gives pKw near 14 for liquid water at 25 °C. Neutral water has equal hydrogen- and hydroxide-ion activities, so its pH is close to 7 at this temperature.
+      source_unit: pKw
+      source_url: https://iapws.org/technical-guidance/release/Ionization
+      source_value_text: pKw 13.99 at 25 °C on the liquid saturation curve
+  source: https://iapws.org/technical-guidance/release/Ionization
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-ph
-    url: https://en.wikipedia.org/wiki/PH
-    title: PH
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-iapws-org-technical-guidance-release-ionization
+    url: https://iapws.org/technical-guidance/release/Ionization
+    title: Ionization
+    publisher: iapws.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -90,15 +236,15 @@ items:
   qualifiers: {}
 - id: obs:concentration:entity-rainwater-protons
   name: Rainwater proton concentration
-  value: 0.0025118864315095825
-  description: Natural rainwater is mildly acidic, with proton concentration above neutral water.
+  value: 0.0025
+  description: Rain becomes slightly acidic as falling droplets take up carbon dioxide. Some of that dissolved gas forms [carbonic acid](https://pubs.usgs.gov/gip/acidrain/2.html), which releases hydrogen ions. At the usual benchmark of pH 5.6, rain has about 25 times the hydrogen-ion concentration of neutral water at room temperature. Local air chemistry can move rain away from this benchmark in either direction.
   description_format: markdown
-  summary_short: Natural rainwater is mildly acidic, with proton concentration above neutral water.
-  description_medium: Natural rainwater is mildly acidic, with proton concentration above neutral water.
+  summary_short: Ordinary rain is mildly acidic because it takes up carbon dioxide from the air.
+  description_medium: Rain becomes slightly acidic as falling droplets take up carbon dioxide. Some of that dissolved gas forms [carbonic acid](https://pubs.usgs.gov/gip/acidrain/2.html), which releases hydrogen ions. At the usual benchmark of pH 5.6, rain has about 25 times the hydrogen-ion concentration of neutral water at room temperature. Local air chemistry can move rain away from this benchmark in either direction.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -106,22 +252,21 @@ items:
     canonical_name: Rainwater proton concentration
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      conversion_note: Converted mol/L to mol/m^3.
-      derivation_note: '[H+] = 10^-pH mol/L'
+      conversion_note: pH gives hydrogen-ion activity. In dilute water, estimate c in mol/m^3 as 1000 × 10^(-pH) by taking the activity coefficient and water density as approximately one (density in kg/L).
       method: derived
-      original_value_text: '0.0025118864315095825'
-      source_basis: Hydrogen-ion concentration implied by typical rainwater pH.
+      original_value_text: '0.0025'
+      source_basis: EPA benchmark for ordinary rain in the absence of acid pollution.
       source_unit: pH
-      source_url: https://en.wikipedia.org/wiki/Rain
-      source_value_text: pH 5.6
-  source: https://en.wikipedia.org/wiki/Rain
+      source_url: https://www.epa.gov/acidrain/what-acid-rain
+      source_value_text: pH about 5.6
+  source: https://www.epa.gov/acidrain/what-acid-rain
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-rain
-    url: https://en.wikipedia.org/wiki/Rain
-    title: Rain
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-epa-gov-acidrain-what-acid-rain
+    url: https://www.epa.gov/acidrain/what-acid-rain
+    title: what-acid-rain
+    publisher: www.epa.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -140,15 +285,15 @@ items:
   qualifiers: {}
 - id: obs:concentration:entity-atmospheric-co2-concentration
   name: Atmospheric carbon dioxide
-  value: 0.017
-  description: At current atmospheric levels, CO2 near sea level is only hundredths of a mole per cubic meter.
+  value: 0.0173
+  description: In NOAA’s 2024 global average, about 423 out of every million molecules of dry air were carbon dioxide. Carbon dioxide absorbs some of the infrared radiation Earth sends back toward space, giving this small fraction a role in the [greenhouse effect](https://science.nasa.gov/earth/climate-change/greenhouse-gases/the-atmosphere-getting-a-handle-on-carbon-dioxide/). At the same pressure and temperature, air contains about five hundred oxygen molecules for every carbon dioxide molecule.
   description_format: markdown
-  summary_short: At current atmospheric levels, CO2 near sea level is only hundredths of a mole per cubic meter.
-  description_medium: At current atmospheric levels, CO2 near sea level is only hundredths of a mole per cubic meter.
+  summary_short: NOAA’s 2024 global carbon dioxide average was about 423 molecules per million in dry air.
+  description_medium: In NOAA’s 2024 global average, about 423 out of every million molecules of dry air were carbon dioxide. Carbon dioxide absorbs some of the infrared radiation Earth sends back toward space, giving this small fraction a role in the [greenhouse effect](https://science.nasa.gov/earth/climate-change/greenhouse-gases/the-atmosphere-getting-a-handle-on-carbon-dioxide/). At the same pressure and temperature, air contains about five hundred oxygen molecules for every carbon dioxide molecule.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -156,22 +301,22 @@ items:
     canonical_name: Atmospheric carbon dioxide
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      conversion_note: Converted 420 ppm at roughly ideal-gas standard conditions to mol/m^3.
+      conversion_note: c = xP/(RT), with dry-air mole fraction x, P = 101325 Pa and T = 298.15 K. Rounded for display.
       method: derived
-      original_value_text: '0.017'
-      source_basis: Representative atmospheric CO2 mole fraction at standard conditions.
+      original_value_text: '0.0173'
+      source_basis: NOAA Global Monitoring Laboratory marine surface network, 2024 global annual mean dry-air mole fraction (Lan and Thoning).
       source_unit: ppm
-      source_url: https://en.wikipedia.org/wiki/Carbon_dioxide_in_Earth%27s_atmosphere
-      source_value_text: 420 ppm at 1 atm
-  source: https://en.wikipedia.org/wiki/Carbon_dioxide_in_Earth%27s_atmosphere
+      source_url: https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_gl.txt
+      source_value_text: 422.79 µmol/mol (2024 global annual mean)
+  source: https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_gl.txt
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-carbon-dioxide-in-earth-27s-atmosphere
-    url: https://en.wikipedia.org/wiki/Carbon_dioxide_in_Earth%27s_atmosphere
-    title: Carbon dioxide in Earth's atmosphere
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-gml-noaa-gov-webdata-ccgg-trends-co2-co2-annmean-gl-txt
+    url: https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_gl.txt
+    title: co2 annmean gl.txt
+    publisher: gml.noaa.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -190,14 +335,14 @@ items:
 - id: obs:concentration:entity-acidic-water-protons
   name: Acidic water proton concentration
   value: 0.1
-  description: At pH 4, the hydrogen-ion concentration is a thousand times higher than at neutral pH.
+  description: Water at pH 4 contains roughly a tenth of a millimole of hydrogen ions per liter. The [pH scale](https://www.usgs.gov/water-science-school/science/ph-and-water) is logarithmic, so the three steps from neutral water at room temperature correspond to a thousandfold increase. This example is a little more acidic than the [EPA’s typical acid rain range](https://www.epa.gov/acidrain/what-acid-rain) of pH 4.2 to 4.4.
   description_format: markdown
-  summary_short: At pH 4, the hydrogen-ion concentration is a thousand times higher than at neutral pH.
-  description_medium: At pH 4, the hydrogen-ion concentration is a thousand times higher than at neutral pH.
+  summary_short: Dilute water at pH 4 has about a thousand times the hydrogen ions of neutral water.
+  description_medium: Water at pH 4 contains roughly a tenth of a millimole of hydrogen ions per liter. The [pH scale](https://www.usgs.gov/water-science-school/science/ph-and-water) is logarithmic, so the three steps from neutral water at room temperature correspond to a thousandfold increase. This example is a little more acidic than the [EPA’s typical acid rain range](https://www.epa.gov/acidrain/what-acid-rain) of pH 4.2 to 4.4.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -205,22 +350,21 @@ items:
     canonical_name: Acidic water proton concentration
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      conversion_note: Converted mol/L to mol/m^3.
-      derivation_note: '[H+] = 10^-pH mol/L'
+      conversion_note: pH gives hydrogen-ion activity. In dilute water, estimate c in mol/m^3 as 1000 × 10^(-pH) by taking the activity coefficient and water density as approximately one (density in kg/L).
       method: derived
       original_value_text: '0.1'
-      source_basis: Hydrogen-ion concentration implied by pH 4.
+      source_basis: Defined dilute aqueous example. IUPAC defines pH through hydrogen-ion activity.
       source_unit: pH
-      source_url: https://en.wikipedia.org/wiki/PH
-      source_value_text: pH 4
-  source: https://en.wikipedia.org/wiki/PH
+      source_url: https://goldbook.iupac.org/terms/view/P04524
+      source_value_text: pH 4 (defined example)
+  source: https://goldbook.iupac.org/terms/view/P04524
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-ph
-    url: https://en.wikipedia.org/wiki/PH
-    title: PH
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-goldbook-iupac-org-terms-view-p04524
+    url: https://goldbook.iupac.org/terms/view/P04524
+    title: P04524
+    publisher: goldbook.iupac.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -239,15 +383,15 @@ items:
   qualifiers: {}
 - id: obs:concentration:entity-dissolved-oxygen-freshwater
   name: Dissolved oxygen in freshwater
-  value: 0.25
-  description: Oxygen dissolved in cool freshwater is only a fraction of a mole per cubic meter.
+  value: 0.258
+  description: A liter of freshwater in contact with air can hold about eight milligrams of dissolved oxygen at 25 °C. Colder water can hold more at [saturation](https://water.usgs.gov/water-resources/software/DOTABLES/). In a lake, algae can add oxygen by photosynthesis while microbes consume it as they break down organic matter. The concentration that fish encounter can therefore differ substantially from the air-equilibrated value.
   description_format: markdown
-  summary_short: Oxygen dissolved in cool freshwater is only a fraction of a mole per cubic meter.
-  description_medium: Oxygen dissolved in cool freshwater is only a fraction of a mole per cubic meter.
+  summary_short: Freshwater in equilibrium with air at 25 °C holds about 8.3 milligrams of oxygen per liter.
+  description_medium: A liter of freshwater in contact with air can hold about eight milligrams of dissolved oxygen at 25 °C. Colder water can hold more at [saturation](https://water.usgs.gov/water-resources/software/DOTABLES/). In a lake, algae can add oxygen by photosynthesis while microbes consume it as they break down organic matter. The concentration that fish encounter can therefore differ substantially from the air-equilibrated value.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -255,21 +399,21 @@ items:
     canonical_name: Dissolved oxygen in freshwater
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      conversion_note: Converted milligrams per liter of O2 to mol/m^3.
+      conversion_note: 8.263 g/m^3 divided by 31.998 g/mol for O2.
       method: derived
-      original_value_text: '0.25'
-      source_basis: Representative dissolved oxygen concentration.
+      original_value_text: '0.258'
+      source_basis: Benson and Krause (1984), Table 7, freshwater equilibrated with the atmosphere at 1 atm.
       source_unit: mg/L
-      source_url: https://en.wikipedia.org/wiki/Oxygen_saturation_(medicine)
-      source_value_text: 8 mg/L
-  source: https://en.wikipedia.org/wiki/Oxygen_saturation_(medicine)
+      source_url: https://aslopubs.onlinelibrary.wiley.com/doi/10.4319/lo.1984.29.3.0620
+      source_value_text: 8.263 mg/L at 25 °C
+  source: https://aslopubs.onlinelibrary.wiley.com/doi/10.4319/lo.1984.29.3.0620
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-oxygen-saturation-medicine
-    url: https://en.wikipedia.org/wiki/Oxygen_saturation_(medicine)
-    title: Oxygen saturation (medicine)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-aslopubs-onlinelibrary-wiley-com-doi-10-4319-lo-1984-29-3-0620
+    url: https://aslopubs.onlinelibrary.wiley.com/doi/10.4319/lo.1984.29.3.0620
+    title: lo.1984.29.3.0620
+    publisher: aslopubs.onlinelibrary.wiley.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -289,14 +433,14 @@ items:
 - id: obs:concentration:entity-atmospheric-argon-concentration
   name: Atmospheric argon
   value: 0.38
-  description: Argon is only a trace gas, but it still has a measurable molar concentration in air.
+  description: Argon makes up just under one percent of dry air, putting it third behind nitrogen and oxygen. Most atmospheric argon is argon-40, which builds up as radioactive potassium in rock decays. That makes this noble gas a product of processes inside Earth. At the same pressure and temperature, there are about 22 argon atoms in air for every carbon dioxide molecule.
   description_format: markdown
-  summary_short: Argon is only a trace gas, but it still has a measurable molar concentration in air.
-  description_medium: Argon is only a trace gas, but it still has a measurable molar concentration in air.
+  summary_short: Argon is the third most abundant gas in dry air and makes up just under one percent.
+  description_medium: Argon makes up just under one percent of dry air, putting it third behind nitrogen and oxygen. Most atmospheric argon is argon-40, which builds up as radioactive potassium in rock decays. That makes this noble gas a product of processes inside Earth. At the same pressure and temperature, there are about 22 argon atoms in air for every carbon dioxide molecule.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -304,22 +448,22 @@ items:
     canonical_name: Atmospheric argon
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      conversion_note: Converted percent concentration to mol/m^3.
+      conversion_note: c = xP/(RT), with dry-air mole fraction x, P = 101325 Pa and T = 298.15 K. Rounded for display.
       method: derived
       original_value_text: '0.38'
-      source_basis: Converted atmospheric argon fraction to mol/m^3 at 1 atm and room temperature.
-      source_unit: percent
-      source_url: https://en.wikipedia.org/wiki/Atmosphere_of_Earth
-      source_value_text: 0.93% Ar
-  source: https://en.wikipedia.org/wiki/Atmosphere_of_Earth
+      source_basis: NOAA JetStream dry atmospheric composition. Ideal-gas volume fraction equals mole fraction.
+      source_unit: '%'
+      source_url: https://www.noaa.gov/jetstream/atmosphere
+      source_value_text: 0.934% Ar by volume in dry air
+  source: https://www.noaa.gov/jetstream/atmosphere
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-atmosphere-of-earth
-    url: https://en.wikipedia.org/wiki/Atmosphere_of_Earth
-    title: Atmosphere of Earth
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-noaa-gov-jetstream-atmosphere
+    url: https://www.noaa.gov/jetstream/atmosphere
+    title: atmosphere
+    publisher: www.noaa.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -338,14 +482,14 @@ items:
 - id: obs:concentration:entity-blood-lactate-concentration
   name: Blood lactate
   value: 1.0
-  description: Resting blood lactate sits near the one-millimolar scale.
+  description: At rest, blood plasma contains about a millimole of lactate per liter. Muscle can release lactate faster than other tissues take it up during hard exercise, and blood levels can rise twentyfold or more. The [lactate shuttle](https://pmc.ncbi.nlm.nih.gov/articles/PMC2805372/) carries some of that carbon to other tissues, including the heart, where it can be used as fuel.
   description_format: markdown
-  summary_short: Resting blood lactate sits near the one-millimolar scale.
-  description_medium: Resting blood lactate sits near the one-millimolar scale.
+  summary_short: Resting blood plasma contains roughly one millimole of lactate per liter.
+  description_medium: At rest, blood plasma contains about a millimole of lactate per liter. Muscle can release lactate faster than other tissues take it up during hard exercise, and blood levels can rise twentyfold or more. The [lactate shuttle](https://pmc.ncbi.nlm.nih.gov/articles/PMC2805372/) carries some of that carbon to other tissues, including the heart, where it can be used as fuel.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -353,21 +497,21 @@ items:
     canonical_name: Blood lactate
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      conversion_note: Converted millimolar to mol/m^3.
+      conversion_note: 1 mmol/L = 1 mol/m^3.
       method: derived
       original_value_text: '1.0'
-      source_basis: Representative resting blood lactate concentration.
-      source_unit: mM
-      source_url: https://en.wikipedia.org/wiki/Lactic_acidosis
-      source_value_text: 1 mM
-  source: https://en.wikipedia.org/wiki/Lactic_acidosis
+      source_basis: Representative 1.0 mmol/L within Mayo Clinic Laboratories adult plasma L-lactate interval. The laboratory notes that resting lactate is usually below 1 mmol/L.
+      source_unit: mmol/L
+      source_url: https://www.mayocliniclabs.com/test-catalog/overview/601685
+      source_value_text: 0.5–2.0 mmol/L in adults
+  source: https://www.mayocliniclabs.com/test-catalog/overview/601685
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-lactic-acidosis
-    url: https://en.wikipedia.org/wiki/Lactic_acidosis
-    title: Lactic acidosis
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-mayocliniclabs-com-test-catalog-overview-601685
+    url: https://www.mayocliniclabs.com/test-catalog/overview/601685
+    title: '601685'
+    publisher: www.mayocliniclabs.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -387,14 +531,14 @@ items:
 - id: obs:concentration:entity-blood-calcium-concentration
   name: Blood calcium ions
   value: 1.2
-  description: Ionized calcium in blood plasma is a little above one millimolar.
+  description: A blood sample contains calcium in several forms. Roughly half is free [ionized calcium](https://medlineplus.gov/lab-tests/calcium-blood-test/), available for processes such as helping muscles contract, while much of the rest travels bound to proteins such as albumin. That is why the free-ion concentration is around one millimole per liter even though the total calcium measured in the same sample is roughly twice as high.
   description_format: markdown
-  summary_short: Ionized calcium in blood plasma is a little above one millimolar.
-  description_medium: Ionized calcium in blood plasma is a little above one millimolar.
+  summary_short: Free calcium ions account for roughly half the calcium circulating in blood serum.
+  description_medium: A blood sample contains calcium in several forms. Roughly half is free [ionized calcium](https://medlineplus.gov/lab-tests/calcium-blood-test/), available for processes such as helping muscles contract, while much of the rest travels bound to proteins such as albumin. That is why the free-ion concentration is around one millimole per liter even though the total calcium measured in the same sample is roughly twice as high.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -402,21 +546,21 @@ items:
     canonical_name: Blood calcium ions
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      conversion_note: Converted millimolar to mol/m^3.
+      conversion_note: Multiply mg/dL by 10 and divide by the molar mass of calcium (40.078 g/mol) to obtain mol/m^3.
       method: derived
       original_value_text: '1.2'
-      source_basis: Representative blood ionized-calcium concentration.
-      source_unit: mM
-      source_url: https://en.wikipedia.org/wiki/Blood_calcium_level
-      source_value_text: 1.2 mM
-  source: https://en.wikipedia.org/wiki/Blood_calcium_level
+      source_basis: Mayo Clinic Laboratories ionized serum calcium interval corresponds to approximately 1.14–1.35 mmol/L. The plotted point is representative.
+      source_unit: mg/dL
+      source_url: https://www.mayocliniclabs.com/test-catalog/overview/8378
+      source_value_text: 4.57–5.43 mg/dL (ages 24–97)
+  source: https://www.mayocliniclabs.com/test-catalog/overview/8378
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-blood-calcium-level
-    url: https://en.wikipedia.org/wiki/Blood_calcium_level
-    title: Blood calcium level
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-mayocliniclabs-com-test-catalog-overview-8378
+    url: https://www.mayocliniclabs.com/test-catalog/overview/8378
+    title: '8378'
+    publisher: www.mayocliniclabs.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -433,17 +577,67 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers: {}
-- id: obs:concentration:entity-blood-potassium-concentration
-  name: Blood potassium
-  value: 4.1
-  description: Blood potassium is tightly regulated in a narrow millimolar band.
+- id: obs:concentration:entity-intracellular-atp-concentration
+  name: Intracellular ATP
+  value: 4.0
+  description: ATP transfers energy to much of the machinery inside cells. A [fluorescent sensor](https://pubmed.ncbi.nlm.nih.gov/30858198/) put the concentration at about four millimoles per liter in living budding yeast. Individual cells kept their ATP levels fairly steady as they went through the cell cycle. The molecules themselves turn over quickly as the cell spends energy and replenishes its supply.
   description_format: markdown
-  summary_short: Blood potassium is tightly regulated in a narrow millimolar band.
-  description_medium: Blood potassium is tightly regulated in a narrow millimolar band.
+  summary_short: Living budding yeast cells maintain about four millimoles of ATP per liter.
+  description_medium: ATP transfers energy to much of the machinery inside cells. A [fluorescent sensor](https://pubmed.ncbi.nlm.nih.gov/30858198/) put the concentration at about four millimoles per liter in living budding yeast. Individual cells kept their ATP levels fairly steady as they went through the cell cycle. The molecules themselves turn over quickly as the cell spends energy and replenishes its supply.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Intracellular ATP
+    ingest_source: dataset/raw/curated/concentration.json
+    source_trace:
+      conversion_note: 1 mmol/L = 1 mol/m^3.
+      method: derived
+      original_value_text: '4.0'
+      source_basis: Takaine et al., fluorescence-based ATP measurements in wild-type budding yeast (Saccharomyces cerevisiae).
+      source_unit: mmol/L
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9018071/
+      source_value_text: Approximately 4 mmol/L in individual living yeast cells
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC9018071/
+  source_count: 2
+  sources:
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc9018071
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9018071/
+    title: PMC9018071
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-concentration-json
+    url: repo://dataset/raw/curated/concentration.json
+    title: dataset/raw/curated/concentration.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    sample: living wild-type budding yeast
+- id: obs:concentration:entity-blood-potassium-concentration
+  name: Blood potassium
+  value: 4.1
+  description: Blood serum holds about four millimoles of potassium per liter. Cells keep much more potassium inside than outside, in part through the [sodium–potassium pump](https://www.ncbi.nlm.nih.gov/books/NBK10857/). That difference helps establish the voltage across a cell’s membrane. A change of even a few millimoles per liter outside the cell can matter for the electrical activity of nerves and muscles.
+  description_format: markdown
+  summary_short: Serum potassium is much less concentrated than the potassium inside cells.
+  description_medium: Blood serum holds about four millimoles of potassium per liter. Cells keep much more potassium inside than outside, in part through the [sodium–potassium pump](https://www.ncbi.nlm.nih.gov/books/NBK10857/). That difference helps establish the voltage across a cell’s membrane. A change of even a few millimoles per liter outside the cell can matter for the electrical activity of nerves and muscles.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -451,21 +645,21 @@ items:
     canonical_name: Blood potassium
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      conversion_note: Converted millimolar to mol/m^3.
+      conversion_note: 1 mmol/L = 1 mol/m^3.
       method: derived
       original_value_text: '4.1'
-      source_basis: Representative blood potassium concentration.
-      source_unit: mM
-      source_url: https://en.wikipedia.org/wiki/Blood
-      source_value_text: 4.1 mM
-  source: https://en.wikipedia.org/wiki/Blood
+      source_basis: Representative 4.1 mmol/L within the Mayo Clinic Laboratories serum potassium interval for ages one year and up.
+      source_unit: mmol/L
+      source_url: https://www.mayocliniclabs.com/test-catalog/overview/113632
+      source_value_text: 3.6–5.2 mmol/L
+  source: https://www.mayocliniclabs.com/test-catalog/overview/113632
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-blood
-    url: https://en.wikipedia.org/wiki/Blood
-    title: Blood
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-mayocliniclabs-com-test-catalog-overview-113632
+    url: https://www.mayocliniclabs.com/test-catalog/overview/113632
+    title: '113632'
+    publisher: www.mayocliniclabs.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -485,14 +679,14 @@ items:
 - id: obs:concentration:entity-blood-urea-concentration
   name: Blood urea
   value: 5.0
-  description: Blood urea is another familiar small-molecule concentration in the millimolar range.
+  description: The liver packages nitrogen from the breakdown of amino acids into urea through the [urea cycle](https://www.ncbi.nlm.nih.gov/books/NBK1217/). Blood carries it to the kidneys at a concentration of a few millimoles per liter. Urea can be dozens of times more concentrated in urine than in blood because the kidneys reclaim much of the water during urine formation.
   description_format: markdown
-  summary_short: Blood urea is another familiar small-molecule concentration in the millimolar range.
-  description_medium: Blood urea is another familiar small-molecule concentration in the millimolar range.
+  summary_short: Blood carries urea from the liver to the kidneys for excretion.
+  description_medium: The liver packages nitrogen from the breakdown of amino acids into urea through the [urea cycle](https://www.ncbi.nlm.nih.gov/books/NBK1217/). Blood carries it to the kidneys at a concentration of a few millimoles per liter. Urea can be dozens of times more concentrated in urine than in blood because the kidneys reclaim much of the water during urine formation.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -500,70 +694,21 @@ items:
     canonical_name: Blood urea
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      conversion_note: Converted millimolar to mol/m^3.
+      conversion_note: 140 mg nitrogen/L divided by 28.014 mg nitrogen per mmol of urea, since each urea molecule contains two nitrogen atoms.
       method: derived
       original_value_text: '5.0'
-      source_basis: Representative blood urea concentration.
-      source_unit: mM
-      source_url: https://en.wikipedia.org/wiki/Blood_urea_nitrogen
-      source_value_text: 5 mM
-  source: https://en.wikipedia.org/wiki/Blood_urea_nitrogen
+      source_basis: Representative blood urea nitrogen of 14 mg/dL lies within both Mayo Clinic Laboratories adult serum intervals.
+      source_unit: mg/dL as N
+      source_url: https://www.mayocliniclabs.com/test-catalog/Overview/81793
+      source_value_text: Male adults 8–24 mg/dL and female adults 6–21 mg/dL, as urea nitrogen
+  source: https://www.mayocliniclabs.com/test-catalog/Overview/81793
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-blood-urea-nitrogen
-    url: https://en.wikipedia.org/wiki/Blood_urea_nitrogen
-    title: Blood urea nitrogen
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-concentration-json
-    url: repo://dataset/raw/curated/concentration.json
-    title: dataset/raw/curated/concentration.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
-- id: obs:concentration:entity-intracellular-atp-concentration
-  name: Intracellular ATP
-  value: 5.0
-  description: Cells maintain ATP in the low-millimolar range despite rapid turnover.
-  description_format: markdown
-  summary_short: Cells maintain ATP in the low-millimolar range despite rapid turnover.
-  description_medium: Cells maintain ATP in the low-millimolar range despite rapid turnover.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Intracellular ATP
-    ingest_source: dataset/raw/curated/concentration.json
-    source_trace:
-      conversion_note: Converted millimolar to mol/m^3.
-      method: derived
-      original_value_text: '5.0'
-      source_basis: Representative intracellular ATP concentration.
-      source_unit: mM
-      source_url: https://en.wikipedia.org/wiki/Adenosine_triphosphate
-      source_value_text: 5 mM
-  source: https://en.wikipedia.org/wiki/Adenosine_triphosphate
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-adenosine-triphosphate
-    url: https://en.wikipedia.org/wiki/Adenosine_triphosphate
-    title: Adenosine triphosphate
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-mayocliniclabs-com-test-catalog-overview-81793
+    url: https://www.mayocliniclabs.com/test-catalog/Overview/81793
+    title: '81793'
+    publisher: www.mayocliniclabs.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -583,14 +728,14 @@ items:
 - id: obs:concentration:scenario-concentration-blood-glucose
   name: Blood glucose
   value: 5.5
-  description: Blood glucose lives in the low-millimolar range.
+  description: Even after an overnight fast, blood plasma carries several millimoles of glucose per liter. The liver can release glucose from [glycogen](https://www.ncbi.nlm.nih.gov/books/NBK539802/), a stored form of sugar, as well as make new glucose. The supply helps bridge the hours between meals, including the long gap during sleep. The plotted example sits near the upper end of the usual fasting range.
   description_format: markdown
-  summary_short: Blood glucose lives in the low-millimolar range.
-  description_medium: Blood glucose lives in the low-millimolar range.
+  summary_short: Fasting plasma glucose is usually measured in single-digit millimoles per liter.
+  description_medium: Even after an overnight fast, blood plasma carries several millimoles of glucose per liter. The liver can release glucose from [glycogen](https://www.ncbi.nlm.nih.gov/books/NBK539802/), a stored form of sugar, as well as make new glucose. The supply helps bridge the hours between meals, including the long gap during sleep. The plotted example sits near the upper end of the usual fasting range.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -598,22 +743,22 @@ items:
     canonical_name: Blood glucose
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      derivation_note: mM to mol/m^3
+      conversion_note: 990 mg/L divided by the glucose molar mass of 180.156 mg/mmol gives 5.50 mmol/L.
       method: derived
       original_value_text: '5.5'
-      source_basis: Representative fasting blood glucose around 5.5 mM.
-      source_unit: mol/m^3
-      source_url: https://en.wikipedia.org/wiki/Blood_glucose
-      source_value_text: '5.5'
-  source: https://en.wikipedia.org/wiki/Blood_glucose
+      source_basis: This representative fasting plasma glucose is near the upper end of the NIDDK normal category, around 99 mg/dL.
+      source_unit: mg/dL
+      source_url: https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis
+      source_value_text: Normal fasting plasma glucose up to 99 mg/dL
+  source: https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-blood-glucose
-    url: https://en.wikipedia.org/wiki/Blood_glucose
-    title: Blood glucose
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-niddk-nih-gov-health-information-diabetes-overview-tests-diagnosis
+    url: https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis
+    title: tests-diagnosis
+    publisher: www.niddk.nih.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -633,14 +778,14 @@ items:
 - id: obs:concentration:entity-atmospheric-oxygen-concentration
   name: Atmospheric oxygen
   value: 8.6
-  description: Oxygen makes up about a fifth of Earth's atmosphere, which becomes a molar concentration at room conditions.
+  description: About one molecule in five in dry air is oxygen. The amount in a breath also depends on air pressure. At high altitude, a liter of air contains fewer molecules overall, so it supplies less oxygen even when the oxygen fraction stays nearly the same. This distinction between fraction and [partial pressure](https://www.ncbi.nlm.nih.gov/books/NBK232874/) is why the altitude of a measurement matters.
   description_format: markdown
-  summary_short: Oxygen makes up about a fifth of Earth's atmosphere, which becomes a molar concentration at room conditions.
-  description_medium: Oxygen makes up about a fifth of Earth's atmosphere, which becomes a molar concentration at room conditions.
+  summary_short: Just over one in five molecules in dry air is oxygen.
+  description_medium: About one molecule in five in dry air is oxygen. The amount in a breath also depends on air pressure. At high altitude, a liter of air contains fewer molecules overall, so it supplies less oxygen even when the oxygen fraction stays nearly the same. This distinction between fraction and [partial pressure](https://www.ncbi.nlm.nih.gov/books/NBK232874/) is why the altitude of a measurement matters.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -648,22 +793,22 @@ items:
     canonical_name: Atmospheric oxygen
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      conversion_note: Converted percent concentration to mol/m^3.
+      conversion_note: c = xP/(RT), with dry-air mole fraction x, P = 101325 Pa and T = 298.15 K. Rounded for display.
       method: derived
       original_value_text: '8.6'
-      source_basis: Converted atmospheric oxygen fraction to mol/m^3 at 1 atm and room temperature.
-      source_unit: percent
-      source_url: https://en.wikipedia.org/wiki/Atmosphere_of_Earth
-      source_value_text: 20.95% O2
-  source: https://en.wikipedia.org/wiki/Atmosphere_of_Earth
+      source_basis: NOAA JetStream dry atmospheric composition. Ideal-gas volume fraction equals mole fraction.
+      source_unit: '%'
+      source_url: https://www.noaa.gov/jetstream/atmosphere
+      source_value_text: 20.947% O2 by volume in dry air
+  source: https://www.noaa.gov/jetstream/atmosphere
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-atmosphere-of-earth
-    url: https://en.wikipedia.org/wiki/Atmosphere_of_Earth
-    title: Atmosphere of Earth
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-noaa-gov-jetstream-atmosphere
+    url: https://www.noaa.gov/jetstream/atmosphere
+    title: atmosphere
+    publisher: www.noaa.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -679,17 +824,67 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers: {}
-- id: obs:concentration:entity-blood-bicarbonate-concentration
-  name: Blood bicarbonate
-  value: 24.0
-  description: Bicarbonate is one of the main buffers in human blood.
+- id: obs:concentration:scenario-concentration-gastric-acid
+  name: Gastric acid
+  value: 20.0
+  description: In one group of healthy young adults the median fasting stomach pH was 1.7. That is acidic enough to activate [pepsin](https://www.ncbi.nlm.nih.gov/books/NBK537005/), an enzyme that starts breaking down proteins. The fasting pH corresponds to an estimated hydrogen-ion concentration hundreds of times higher than in the pH 4 water on this scale. A meal can temporarily raise stomach pH as the food dilutes and buffers the acid.
   description_format: markdown
-  summary_short: Bicarbonate is one of the main buffers in human blood.
-  description_medium: Bicarbonate is one of the main buffers in human blood.
+  summary_short: A fasting stomach can have a pH near 1.7, low enough to activate a protein-digesting enzyme.
+  description_medium: In one group of healthy young adults the median fasting stomach pH was 1.7. That is acidic enough to activate [pepsin](https://www.ncbi.nlm.nih.gov/books/NBK537005/), an enzyme that starts breaking down proteins. The fasting pH corresponds to an estimated hydrogen-ion concentration hundreds of times higher than in the pH 4 water on this scale. A meal can temporarily raise stomach pH as the food dilutes and buffers the acid.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Gastric acid
+    ingest_source: dataset/raw/curated/concentration.json
+    source_trace:
+      conversion_note: 1000 × 10^(-1.7) ≈ 20 mol/m^3 as a hydrogen-ion activity equivalent. Ionic strength is unspecified, so this is an approximate concentration proxy.
+      method: derived
+      original_value_text: '20.0'
+      source_basis: Dressman et al. measured the stomach contents of healthy young adults with ingestible pH capsules.
+      source_unit: pH
+      source_url: https://pubmed.ncbi.nlm.nih.gov/2395805/
+      source_value_text: Median fasting gastric pH 1.7
+  source: https://pubmed.ncbi.nlm.nih.gov/2395805/
+  source_count: 2
+  sources:
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-2395805
+    url: https://pubmed.ncbi.nlm.nih.gov/2395805/
+    title: '2395805'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-concentration-json
+    url: repo://dataset/raw/curated/concentration.json
+    title: dataset/raw/curated/concentration.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: hydrogen ion concentration
+- id: obs:concentration:entity-blood-bicarbonate-concentration
+  name: Blood bicarbonate
+  value: 24.0
+  description: Blood carries much of the carbon dioxide produced by tissues as bicarbonate. This form is also a [buffer](https://www.ncbi.nlm.nih.gov/books/NBK507807/) that helps limit swings in blood pH. In the lungs, bicarbonate can be turned back into carbon dioxide and breathed out. Even with this constant exchange between tissues and lungs, serum bicarbonate remains several times more concentrated than potassium.
+  description_format: markdown
+  summary_short: Bicarbonate helps buffer blood and carries much of its carbon dioxide.
+  description_medium: Blood carries much of the carbon dioxide produced by tissues as bicarbonate. This form is also a [buffer](https://www.ncbi.nlm.nih.gov/books/NBK507807/) that helps limit swings in blood pH. In the lungs, bicarbonate can be turned back into carbon dioxide and breathed out. Even with this constant exchange between tissues and lungs, serum bicarbonate remains several times more concentrated than potassium.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -697,21 +892,21 @@ items:
     canonical_name: Blood bicarbonate
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      conversion_note: Converted millimolar to mol/m^3.
+      conversion_note: 1 mmol/L = 1 mol/m^3.
       method: derived
       original_value_text: '24.0'
-      source_basis: Representative blood bicarbonate concentration.
-      source_unit: mM
-      source_url: https://en.wikipedia.org/wiki/Blood_gas
-      source_value_text: 24 mM
-  source: https://en.wikipedia.org/wiki/Blood_gas
+      source_basis: Representative 24 mmol/L within the Mayo Clinic Laboratories adult serum bicarbonate interval.
+      source_unit: mmol/L
+      source_url: https://www.mayocliniclabs.com/test-catalog/overview/113632
+      source_value_text: 22–29 mmol/L in adults
+  source: https://www.mayocliniclabs.com/test-catalog/overview/113632
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-blood-gas
-    url: https://en.wikipedia.org/wiki/Blood_gas
-    title: Blood gas
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-mayocliniclabs-com-test-catalog-overview-113632
+    url: https://www.mayocliniclabs.com/test-catalog/overview/113632
+    title: '113632'
+    publisher: www.mayocliniclabs.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -730,15 +925,15 @@ items:
   qualifiers: {}
 - id: obs:concentration:entity-seawater-sulfate-concentration
   name: Seawater sulfate ions
-  value: 28.0
-  description: Sulfate is one of the major ions in seawater.
+  value: 28.9
+  description: Sulfate is the second most abundant negative ion in seawater after chloride. A liter of ordinary ocean water contains about 29 millimoles of it, roughly one sulfate ion for every twenty chloride ions. In oxygen-poor marine sediments, some microbes use [sulfate reduction](https://pubs.usgs.gov/fs/fs109-03/fs109-03.html) to break down organic matter, producing sulfide that can give the mud a rotten-egg smell.
   description_format: markdown
-  summary_short: Sulfate is one of the major ions in seawater.
-  description_medium: Sulfate is one of the major ions in seawater.
+  summary_short: Standard seawater contains about 29 millimoles of sulfate per liter.
+  description_medium: Sulfate is the second most abundant negative ion in seawater after chloride. A liter of ordinary ocean water contains about 29 millimoles of it, roughly one sulfate ion for every twenty chloride ions. In oxygen-poor marine sediments, some microbes use [sulfate reduction](https://pubs.usgs.gov/fs/fs109-03/fs109-03.html) to break down organic matter, producing sulfide that can give the mud a rotten-egg smell.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -746,22 +941,22 @@ items:
     canonical_name: Seawater sulfate ions
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      conversion_note: Converted millimolar to mol/m^3.
+      conversion_note: 35.16504 × 0.0771319 × 1025 kg seawater/m^3 divided by 96.0626 g/mol for sulfate. Assumes near-surface seawater density around 1025 kg/m^3.
       method: derived
-      original_value_text: '28.0'
-      source_basis: Representative seawater sulfate concentration.
-      source_unit: mM
-      source_url: https://en.wikipedia.org/wiki/Sulfate
-      source_value_text: 28 mM
-  source: https://en.wikipedia.org/wiki/Sulfate
+      original_value_text: '28.9'
+      source_basis: TEOS-10 Reference Composition at Practical Salinity 35, Table D.3.
+      source_unit: g/kg and mass fraction
+      source_url: https://www.teos-10.org/pubs/TEOS-10_Manual.pdf
+      source_value_text: 35.16504 g salts/kg seawater, of which 0.0771319 by mass is sulfate
+  source: https://www.teos-10.org/pubs/TEOS-10_Manual.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-sulfate
-    url: https://en.wikipedia.org/wiki/Sulfate
-    title: Sulfate
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-teos-10-org-pubs-teos-10-manual-pdf
+    url: https://www.teos-10.org/pubs/TEOS-10_Manual.pdf
+    title: TEOS-10 Manual.pdf
+    publisher: www.teos-10.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -780,14 +975,14 @@ items:
 - id: obs:concentration:entity-atmospheric-nitrogen-concentration
   name: Atmospheric nitrogen
   value: 32.0
-  description: Nitrogen dominates the atmosphere, giving a large molar concentration at sea level.
+  description: Nitrogen gas makes up nearly four-fifths of dry air, with almost four molecules for every oxygen molecule. The two nitrogen atoms are tightly bonded, so most organisms cannot use this large supply directly. [Nitrogen fixation](https://www.sciencelearn.org.nz/resources/960-the-nitrogen-cycle) by certain soil and aquatic microbes makes some of it available in chemical forms that can enter plants and food webs.
   description_format: markdown
-  summary_short: Nitrogen dominates the atmosphere, giving a large molar concentration at sea level.
-  description_medium: Nitrogen dominates the atmosphere, giving a large molar concentration at sea level.
+  summary_short: Nitrogen accounts for about four-fifths of the molecules in dry air.
+  description_medium: Nitrogen gas makes up nearly four-fifths of dry air, with almost four molecules for every oxygen molecule. The two nitrogen atoms are tightly bonded, so most organisms cannot use this large supply directly. [Nitrogen fixation](https://www.sciencelearn.org.nz/resources/960-the-nitrogen-cycle) by certain soil and aquatic microbes makes some of it available in chemical forms that can enter plants and food webs.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -795,22 +990,22 @@ items:
     canonical_name: Atmospheric nitrogen
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      conversion_note: Converted percent concentration to mol/m^3.
+      conversion_note: c = xP/(RT), with dry-air mole fraction x, P = 101325 Pa and T = 298.15 K. Rounded for display.
       method: derived
       original_value_text: '32.0'
-      source_basis: Converted atmospheric nitrogen fraction to mol/m^3 at 1 atm and room temperature.
-      source_unit: percent
-      source_url: https://en.wikipedia.org/wiki/Atmosphere_of_Earth
-      source_value_text: 78.08% N2
-  source: https://en.wikipedia.org/wiki/Atmosphere_of_Earth
+      source_basis: NOAA JetStream dry atmospheric composition. Ideal-gas volume fraction equals mole fraction.
+      source_unit: '%'
+      source_url: https://www.noaa.gov/jetstream/atmosphere
+      source_value_text: 78.084% N2 by volume in dry air
+  source: https://www.noaa.gov/jetstream/atmosphere
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-atmosphere-of-earth
-    url: https://en.wikipedia.org/wiki/Atmosphere_of_Earth
-    title: Atmosphere of Earth
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-noaa-gov-jetstream-atmosphere
+    url: https://www.noaa.gov/jetstream/atmosphere
+    title: atmosphere
+    publisher: www.noaa.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -826,116 +1021,17 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers: {}
-- id: obs:concentration:scenario-concentration-lemon-juice
-  name: Lemon juice
-  value: 50.0
-  description: Lemon juice is a familiar weak-acid concentration benchmark.
-  description_format: markdown
-  summary_short: Lemon juice is a familiar weak-acid concentration benchmark.
-  description_medium: Lemon juice is a familiar weak-acid concentration benchmark.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Lemon juice
-    ingest_source: dataset/raw/curated/concentration.json
-    source_trace:
-      method: direct
-      original_value_text: '50.0'
-      source_basis: Representative citric-acid concentration in lemon juice.
-      source_unit: mol/m^3
-      source_url: https://en.wikipedia.org/wiki/Lemon_juice
-      source_value_text: '50'
-  source: https://en.wikipedia.org/wiki/Lemon_juice
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-lemon-juice
-    url: https://en.wikipedia.org/wiki/Lemon_juice
-    title: Lemon juice
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-concentration-json
-    url: repo://dataset/raw/curated/concentration.json
-    title: dataset/raw/curated/concentration.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: molar concentration
-- id: obs:concentration:scenario-concentration-gastric-acid
-  name: Gastric acid
-  value: 100.0
-  description: Stomach acid lives at a much stronger acid concentration than blood.
-  description_format: markdown
-  summary_short: Stomach acid lives at a much stronger acid concentration than blood.
-  description_medium: Stomach acid lives at a much stronger acid concentration than blood.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Gastric acid
-    ingest_source: dataset/raw/curated/concentration.json
-    source_trace:
-      derivation_note: pH-based molar concentration estimate
-      method: derived
-      original_value_text: '100.0'
-      source_basis: Representative hydrogen ion concentration for gastric acid.
-      source_unit: mol/m^3
-      source_url: https://en.wikipedia.org/wiki/Gastric_acid
-      source_value_text: '100'
-  source: https://en.wikipedia.org/wiki/Gastric_acid
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-gastric-acid
-    url: https://en.wikipedia.org/wiki/Gastric_acid
-    title: Gastric acid
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-concentration-json
-    url: repo://dataset/raw/curated/concentration.json
-    title: dataset/raw/curated/concentration.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers:
-    measurement: hydrogen ion concentration
 - id: obs:concentration:entity-blood-chloride-concentration
   name: Blood chloride
   value: 103.0
-  description: Blood chloride sits around the hundred-millimolar level.
+  description: Blood serum contains about a tenth of a mole of chloride per liter. Chloride is the most abundant negative ion there and balances much of the positive charge carried by sodium. It also swaps places with bicarbonate across red blood cell membranes. This [chloride shift](https://www.ncbi.nlm.nih.gov/books/NBK532988/) helps blood carry carbon dioxide from tissues to the lungs.
   description_format: markdown
-  summary_short: Blood chloride sits around the hundred-millimolar level.
-  description_medium: Blood chloride sits around the hundred-millimolar level.
+  summary_short: Chloride is the most abundant negatively charged ion in blood serum.
+  description_medium: Blood serum contains about a tenth of a mole of chloride per liter. Chloride is the most abundant negative ion there and balances much of the positive charge carried by sodium. It also swaps places with bicarbonate across red blood cell membranes. This [chloride shift](https://www.ncbi.nlm.nih.gov/books/NBK532988/) helps blood carry carbon dioxide from tissues to the lungs.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -943,21 +1039,21 @@ items:
     canonical_name: Blood chloride
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      conversion_note: Converted millimolar to mol/m^3.
+      conversion_note: 1 mmol/L = 1 mol/m^3.
       method: derived
       original_value_text: '103.0'
-      source_basis: Representative blood chloride concentration.
-      source_unit: mM
-      source_url: https://en.wikipedia.org/wiki/Chloride
-      source_value_text: 103 mM
-  source: https://en.wikipedia.org/wiki/Chloride
+      source_basis: Representative 103 mmol/L within the Mayo Clinic Laboratories adult serum chloride interval.
+      source_unit: mmol/L
+      source_url: https://www.mayocliniclabs.com/test-catalog/overview/113632
+      source_value_text: 98–107 mmol/L in adults
+  source: https://www.mayocliniclabs.com/test-catalog/overview/113632
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-chloride
-    url: https://en.wikipedia.org/wiki/Chloride
-    title: Chloride
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-mayocliniclabs-com-test-catalog-overview-113632
+    url: https://www.mayocliniclabs.com/test-catalog/overview/113632
+    title: '113632'
+    publisher: www.mayocliniclabs.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -977,14 +1073,14 @@ items:
 - id: obs:concentration:entity-blood-sodium-concentration
   name: Blood sodium
   value: 140.0
-  description: Blood sodium concentration is a classic physiology benchmark.
+  description: Sodium is the most abundant positive ion in blood serum, at about 140 millimoles per liter. It contributes much of the dissolved particle load that drives [osmosis](https://www.ncbi.nlm.nih.gov/books/NBK591820/). The amount of water in the bloodstream matters as much for this concentration as the amount of sodium. Thirst and the kidneys help keep the concentration within a narrow range.
   description_format: markdown
-  summary_short: Blood sodium concentration is a classic physiology benchmark.
-  description_medium: Blood sodium concentration is a classic physiology benchmark.
+  summary_short: Sodium is the dominant positively charged ion in blood serum.
+  description_medium: Sodium is the most abundant positive ion in blood serum, at about 140 millimoles per liter. It contributes much of the dissolved particle load that drives [osmosis](https://www.ncbi.nlm.nih.gov/books/NBK591820/). The amount of water in the bloodstream matters as much for this concentration as the amount of sodium. Thirst and the kidneys help keep the concentration within a narrow range.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -992,21 +1088,21 @@ items:
     canonical_name: Blood sodium
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      conversion_note: Converted millimolar to mol/m^3.
+      conversion_note: 1 mmol/L = 1 mol/m^3.
       method: derived
       original_value_text: '140.0'
-      source_basis: Representative blood sodium concentration.
-      source_unit: mM
-      source_url: https://en.wikipedia.org/wiki/Hyponatremia
-      source_value_text: 140 mM
-  source: https://en.wikipedia.org/wiki/Hyponatremia
+      source_basis: Representative midpoint of the Mayo Clinic Laboratories serum sodium interval for ages one year and up.
+      source_unit: mmol/L
+      source_url: https://www.mayocliniclabs.com/test-catalog/overview/113632
+      source_value_text: 135–145 mmol/L
+  source: https://www.mayocliniclabs.com/test-catalog/overview/113632
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-hyponatremia
-    url: https://en.wikipedia.org/wiki/Hyponatremia
-    title: Hyponatremia
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-mayocliniclabs-com-test-catalog-overview-113632
+    url: https://www.mayocliniclabs.com/test-catalog/overview/113632
+    title: '113632'
+    publisher: www.mayocliniclabs.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1025,15 +1121,15 @@ items:
   qualifiers: {}
 - id: obs:concentration:entity-milk-lactose-concentration
   name: Milk lactose
-  value: 150.0
-  description: Milk contains a substantial lactose concentration that shapes its sweetness.
+  value: 141.0
+  description: Cow’s milk contains nearly fifty grams of lactose per liter. Each lactose molecule links two simpler sugars, glucose and galactose, which the enzyme [lactase](https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/symptoms-causes) separates during digestion. On a molecule-for-molecule basis, lactose in milk and sodium chloride in normal saline are surprisingly close. Lactose is much heavier than sodium chloride, so the milk contains far more grams of its solute per liter.
   description_format: markdown
-  summary_short: Milk contains a substantial lactose concentration that shapes its sweetness.
-  description_medium: Milk contains a substantial lactose concentration that shapes its sweetness.
+  summary_short: Cow’s milk contains around 48 grams of lactose per liter.
+  description_medium: Cow’s milk contains nearly fifty grams of lactose per liter. Each lactose molecule links two simpler sugars, glucose and galactose, which the enzyme [lactase](https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/symptoms-causes) separates during digestion. On a molecule-for-molecule basis, lactose in milk and sodium chloride in normal saline are surprisingly close. Lactose is much heavier than sodium chloride, so the milk contains far more grams of its solute per liter.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1041,21 +1137,21 @@ items:
     canonical_name: Milk lactose
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      conversion_note: Converted millimolar to mol/m^3.
+      conversion_note: 0.0469 × 1030.8 kg/m^3 divided by the molar mass of anhydrous lactose, 0.34230 kg/mol.
       method: derived
-      original_value_text: '150.0'
-      source_basis: Representative lactose concentration in milk.
-      source_unit: mM
-      source_url: https://en.wikipedia.org/wiki/Milk
-      source_value_text: 150 mM
-  source: https://en.wikipedia.org/wiki/Milk
+      original_value_text: '141.0'
+      source_basis: Means from the Irish cow’s milk study by Parmar et al.
+      source_unit: '% by mass'
+      source_url: https://www.mdpi.com/2304-8158/9/8/1004
+      source_value_text: 4.69% lactose by mass and 1.0308 g/mL density
+  source: https://www.mdpi.com/2304-8158/9/8/1004
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-milk
-    url: https://en.wikipedia.org/wiki/Milk
-    title: Milk
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-mdpi-com-2304-8158-9-8-1004
+    url: https://www.mdpi.com/2304-8158/9/8/1004
+    title: '1004'
+    publisher: www.mdpi.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1075,14 +1171,14 @@ items:
 - id: obs:concentration:entity-normal-saline-nacl
   name: Saline sodium chloride
   value: 154.0
-  description: Normal saline contains 154 millimoles of sodium chloride per liter.
+  description: Normal saline contains nine grams of sodium chloride per liter. In water that salt separates into sodium and chloride ions, so one mole of salt contributes about two moles of dissolved particles. The plotted value counts sodium chloride formula units, the pairing used to state how much salt went into the solution. [Osmolarity](https://www.ncbi.nlm.nih.gov/books/NBK567764/) counts the dissolved particles instead.
   description_format: markdown
-  summary_short: Normal saline contains 154 millimoles of sodium chloride per liter.
-  description_medium: Normal saline contains 154 millimoles of sodium chloride per liter.
+  summary_short: Normal saline contains 154 millimoles of sodium chloride formula units per liter.
+  description_medium: Normal saline contains nine grams of sodium chloride per liter. In water that salt separates into sodium and chloride ions, so one mole of salt contributes about two moles of dissolved particles. The plotted value counts sodium chloride formula units, the pairing used to state how much salt went into the solution. [Osmolarity](https://www.ncbi.nlm.nih.gov/books/NBK567764/) counts the dissolved particles instead.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1090,22 +1186,22 @@ items:
     canonical_name: Saline sodium chloride
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      conversion_note: Converted millimolar to mol/m^3.
+      conversion_note: 9000 g/m^3 divided by 58.4428 g/mol for NaCl. One formula unit gives one Na+ and one Cl−.
       method: derived
       original_value_text: '154.0'
-      source_basis: Reported concentration of NaCl in normal saline.
-      source_unit: mM
-      source_url: https://en.wikipedia.org/wiki/Saline_(medicine)
-      source_value_text: 154 mM
-  source: https://en.wikipedia.org/wiki/Saline_(medicine)
+      source_basis: Hospira 0.9% Sodium Chloride Injection USP label, also reporting 154 mEq/L each for sodium and chloride.
+      source_unit: g/100 mL
+      source_url: https://www.accessdata.fda.gov/drugsatfda_docs/label/2016/019480s046lbl.pdf
+      source_value_text: 0.9 g NaCl per 100 mL
+  source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2016/019480s046lbl.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-saline-medicine
-    url: https://en.wikipedia.org/wiki/Saline_(medicine)
-    title: Saline (medicine)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-accessdata-fda-gov-drugsatfda-docs-label-2016-019480s046lbl-pdf
+    url: https://www.accessdata.fda.gov/drugsatfda_docs/label/2016/019480s046lbl.pdf
+    title: 019480s046lbl.pdf
+    publisher: www.accessdata.fda.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1124,14 +1220,14 @@ items:
 - id: obs:concentration:scenario-concentration-saline-solution
   name: Saline solution
   value: 154.0
-  description: Normal saline is a standard medical concentration reference.
+  description: A bag of normal saline contains sodium chloride dissolved in sterile water. At this concentration its effect on water movement across cell membranes is close to that of blood plasma, a property known as [isotonicity](https://www.ncbi.nlm.nih.gov/books/NBK591820/). Its sodium concentration is slightly above the representative blood serum value on this scale, and the chloride concentration is higher still.
   description_format: markdown
-  summary_short: Normal saline is a standard medical concentration reference.
-  description_medium: Normal saline is a standard medical concentration reference.
+  summary_short: A bag of 0.9% IV saline contains nine grams of salt per liter.
+  description_medium: A bag of normal saline contains sodium chloride dissolved in sterile water. At this concentration its effect on water movement across cell membranes is close to that of blood plasma, a property known as [isotonicity](https://www.ncbi.nlm.nih.gov/books/NBK591820/). Its sodium concentration is slightly above the representative blood serum value on this scale, and the chloride concentration is higher still.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1139,22 +1235,22 @@ items:
     canonical_name: Saline solution
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      derivation_note: 0.154 mol/L to mol/m^3
+      conversion_note: 9000 g/m^3 divided by 58.4428 g/mol for NaCl.
       method: derived
       original_value_text: '154.0'
-      source_basis: 0.154 mol/L saline converted to mol/m^3.
-      source_unit: mol/m^3
-      source_url: https://en.wikipedia.org/wiki/Saline
-      source_value_text: '154'
-  source: https://en.wikipedia.org/wiki/Saline
+      source_basis: Hospira 0.9% Sodium Chloride Injection USP label. Normal saline formulation, also represented by Saline sodium chloride.
+      source_unit: g/100 mL
+      source_url: https://www.accessdata.fda.gov/drugsatfda_docs/label/2016/019480s046lbl.pdf
+      source_value_text: 0.9 g NaCl per 100 mL
+  source: https://www.accessdata.fda.gov/drugsatfda_docs/label/2016/019480s046lbl.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-saline
-    url: https://en.wikipedia.org/wiki/Saline
-    title: Saline
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-accessdata-fda-gov-drugsatfda-docs-label-2016-019480s046lbl-pdf
+    url: https://www.accessdata.fda.gov/drugsatfda_docs/label/2016/019480s046lbl.pdf
+    title: 019480s046lbl.pdf
+    publisher: www.accessdata.fda.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1174,14 +1270,14 @@ items:
 - id: obs:concentration:entity-urine-urea-concentration
   name: Urine urea
   value: 250.0
-  description: Urea is highly concentrated in urine compared with blood plasma.
+  description: A liter of urine can contain about a quarter mole of urea, roughly fifty times the blood concentration shown on this scale. As the kidneys reclaim water, urea becomes concentrated in the liquid that remains. Water intake can shift the concentration substantially, so the amount per liter in a single sample reflects both urea excretion and [urine dilution](https://medlineplus.gov/ency/article/003608.htm).
   description_format: markdown
-  summary_short: Urea is highly concentrated in urine compared with blood plasma.
-  description_medium: Urea is highly concentrated in urine compared with blood plasma.
+  summary_short: Urea can be around fifty times more concentrated in urine than in blood.
+  description_medium: A liter of urine can contain about a quarter mole of urea, roughly fifty times the blood concentration shown on this scale. As the kidneys reclaim water, urea becomes concentrated in the liquid that remains. Water intake can shift the concentration substantially, so the amount per liter in a single sample reflects both urea excretion and [urine dilution](https://medlineplus.gov/ency/article/003608.htm).
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1189,22 +1285,171 @@ items:
     canonical_name: Urine urea
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      conversion_note: Converted millimolar to mol/m^3.
+      conversion_note: 1 mmol/L = 1 mol/m^3.
       method: derived
       original_value_text: '250.0'
-      source_basis: Representative urine urea concentration.
-      source_unit: mM
-      source_url: https://en.wikipedia.org/wiki/Urine
-      source_value_text: 250 mM
-  source: https://en.wikipedia.org/wiki/Urine
+      source_basis: Liu et al. report 256 mmol/L by proton NMR and cite a 245–267 mmol/L literature range. The retained 250 mmol/L is a representative round value within that range.
+      source_unit: mmol/L
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4758351/
+      source_value_text: 256 mmol/L in one bulk human urine sample
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC4758351/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-urine
-    url: https://en.wikipedia.org/wiki/Urine
-    title: Urine
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc4758351
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4758351/
+    title: PMC4758351
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-concentration-json
+    url: repo://dataset/raw/curated/concentration.json
+    title: dataset/raw/curated/concentration.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
+- id: obs:concentration:scenario-concentration-lemon-juice
+  name: Lemon juice
+  value: 250.0
+  description: Freshly squeezed lemons get much of their tartness from [citric acid](https://pubchem.ncbi.nlm.nih.gov/compound/Citric-Acid). In one analysis, the juice contained roughly a quarter mole of citric acid per liter. That counts the dissolved acid, including its dissociated forms. Only a fraction of the available protons is free at any one time, so the hydrogen-ion concentration implied by the pH is far lower.
+  description_format: markdown
+  summary_short: Fresh lemon juice contains about a quarter mole of citric acid per liter.
+  description_medium: Freshly squeezed lemons get much of their tartness from [citric acid](https://pubchem.ncbi.nlm.nih.gov/compound/Citric-Acid). In one analysis, the juice contained roughly a quarter mole of citric acid per liter. That counts the dissolved acid, including its dissociated forms. Only a fraction of the available protons is free at any one time, so the hydrogen-ion concentration implied by the pH is far lower.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Lemon juice
+    ingest_source: dataset/raw/curated/concentration.json
+    source_trace:
+      conversion_note: 48000 g/m^3 divided by 192.124 g/mol for anhydrous citric acid, rounded to 250 mol/m^3.
+      method: derived
+      original_value_text: '250.0'
+      source_basis: Penniston et al. measured citric acid by ion chromatography. Freshly squeezed lemon juice averaged 48.0 g/L.
+      source_unit: g/L
+      source_url: https://pubmed.ncbi.nlm.nih.gov/18290732/
+      source_value_text: 48.0 g/L citric acid in fresh lemon juice
+  source: https://pubmed.ncbi.nlm.nih.gov/18290732/
+  source_count: 2
+  sources:
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-18290732
+    url: https://pubmed.ncbi.nlm.nih.gov/18290732/
+    title: '18290732'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-concentration-json
+    url: repo://dataset/raw/curated/concentration.json
+    title: dataset/raw/curated/concentration.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: molar concentration
+- id: obs:concentration:scenario-concentration-seawater-nacl
+  name: Seawater sodium chloride
+  value: 481.0
+  description: A table-salt solution would need about half a mole of sodium chloride per liter to match the sodium in standard seawater. Seawater carries more chloride ions than sodium ions, because other positive ions such as magnesium also contribute to its charge balance. The sodium-matched amount is about three times the concentration of sodium chloride in normal saline.
+  description_format: markdown
+  summary_short: Matching the sodium in standard seawater takes about 0.48 moles of sodium chloride per liter.
+  description_medium: A table-salt solution would need about half a mole of sodium chloride per liter to match the sodium in standard seawater. Seawater carries more chloride ions than sodium ions, because other positive ions such as magnesium also contribute to its charge balance. The sodium-matched amount is about three times the concentration of sodium chloride in normal saline.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Seawater sodium chloride
+    ingest_source: dataset/raw/curated/concentration.json
+    source_trace:
+      conversion_note: 35.16504 × 0.3065958 × 1025 kg seawater/m^3 divided by 22.98977 g/mol for sodium. Each NaCl formula unit supplies one Na+.
+      method: derived
+      original_value_text: '481.0'
+      source_basis: TEOS-10 Reference Composition at Practical Salinity 35, Table D.3. Expresses the sodium content as moles of NaCl that supply the same sodium.
+      source_unit: g/kg and mass fraction
+      source_url: https://www.teos-10.org/pubs/TEOS-10_Manual.pdf
+      source_value_text: 35.16504 g salts/kg seawater, of which 0.3065958 by mass is sodium
+  source: https://www.teos-10.org/pubs/TEOS-10_Manual.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-teos-10-org-pubs-teos-10-manual-pdf
+    url: https://www.teos-10.org/pubs/TEOS-10_Manual.pdf
+    title: TEOS-10 Manual.pdf
+    publisher: www.teos-10.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-concentration-json
+    url: repo://dataset/raw/curated/concentration.json
+    title: dataset/raw/curated/concentration.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: molar concentration
+- id: obs:concentration:entity-seawater-salt-concentration
+  name: Seawater sodium chloride equivalent
+  value: 617.0
+  description: A liter of standard seawater contains about 36 grams of dissolved material. A table-salt solution with that same mass of salt per liter would contain about 0.62 moles of sodium chloride. The [salinity](https://oceanservice.noaa.gov/facts/ocean-salty.html) benchmark includes magnesium, sulfate and other dissolved constituents, so its salt equivalent is larger than the amount of table salt needed to match seawater’s sodium alone.
+  description_format: markdown
+  summary_short: Standard seawater’s total dissolved mass is equivalent to about 0.62 moles of table salt per liter.
+  description_medium: A liter of standard seawater contains about 36 grams of dissolved material. A table-salt solution with that same mass of salt per liter would contain about 0.62 moles of sodium chloride. The [salinity](https://oceanservice.noaa.gov/facts/ocean-salty.html) benchmark includes magnesium, sulfate and other dissolved constituents, so its salt equivalent is larger than the amount of table salt needed to match seawater’s sodium alone.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Seawater sodium chloride equivalent
+    ingest_source: dataset/raw/curated/concentration.json
+    source_trace:
+      conversion_note: 35.16504 × 1025 kg seawater/m^3 divided by 58.4428 g/mol for NaCl. Assumes near-surface seawater density around 1025 kg/m^3.
+      method: derived
+      original_value_text: '617.0'
+      source_basis: TEOS-10 Reference Salinity of standard seawater with Practical Salinity 35. This calculation assigns the entire dissolved mass the molar mass of NaCl.
+      source_unit: g/kg
+      source_url: https://www.teos-10.org/pubs/TEOS-10_Manual.pdf
+      source_value_text: 35.16504 g reference-composition dissolved material per kg seawater
+  source: https://www.teos-10.org/pubs/TEOS-10_Manual.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-teos-10-org-pubs-teos-10-manual-pdf
+    url: https://www.teos-10.org/pubs/TEOS-10_Manual.pdf
+    title: TEOS-10 Manual.pdf
+    publisher: www.teos-10.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1222,15 +1467,15 @@ items:
   qualifiers: {}
 - id: obs:concentration:scenario-concentration-household-bleach
   name: Household bleach
-  value: 500.0
-  description: Bleach is a useful everyday oxidizer benchmark.
+  value: 760.0
+  description: A bottle of 5.25% bleach contains about three-quarters of a mole of sodium hypochlorite per liter. In solution it supplies [hypochlorite ions](https://pubchem.ncbi.nlm.nih.gov/compound/Sodium-Hypochlorite), which can change the chemical groups that give some stains their color. The amount per liter depends on the formulation. The stronger 7.5% example on this scale contains about one and a half times as much.
   description_format: markdown
-  summary_short: Bleach is a useful everyday oxidizer benchmark.
-  description_medium: Bleach is a useful everyday oxidizer benchmark.
+  summary_short: A 5.25% household bleach formulation contains about three-quarters of a mole of sodium hypochlorite per liter.
+  description_medium: A bottle of 5.25% bleach contains about three-quarters of a mole of sodium hypochlorite per liter. In solution it supplies [hypochlorite ions](https://pubchem.ncbi.nlm.nih.gov/compound/Sodium-Hypochlorite), which can change the chemical groups that give some stains their color. The amount per liter depends on the formulation. The stronger 7.5% example on this scale contains about one and a half times as much.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1238,217 +1483,21 @@ items:
     canonical_name: Household bleach
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      method: direct
-      original_value_text: '500.0'
-      source_basis: Representative sodium hypochlorite concentration in household bleach.
-      source_unit: mol/m^3
-      source_url: https://en.wikipedia.org/wiki/Bleach
-      source_value_text: '500'
-  source: https://en.wikipedia.org/wiki/Bleach
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-bleach
-    url: https://en.wikipedia.org/wiki/Bleach
-    title: Bleach
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-concentration-json
-    url: repo://dataset/raw/curated/concentration.json
-    title: dataset/raw/curated/concentration.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: molar concentration
-- id: obs:concentration:entity-seawater-salt-concentration
-  name: Seawater sodium chloride equivalent
-  value: 600.0
-  description: Seawater salinity corresponds to a salt concentration on the order of hundreds of moles per cubic meter.
-  description_format: markdown
-  summary_short: Seawater salinity corresponds to a salt concentration on the order of hundreds of moles per cubic meter.
-  description_medium: Seawater salinity corresponds to a salt concentration on the order of hundreds of moles per cubic meter.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Seawater sodium chloride equivalent
-    ingest_source: dataset/raw/curated/concentration.json
-    source_trace:
-      conversion_note: Converted representative molarity to mol/m^3.
+      conversion_note: 0.0525 × 1080 kg/m^3 divided by 0.07444 kg/mol, rounded to two significant figures.
       method: derived
-      original_value_text: '600.0'
-      source_basis: Representative seawater salt-equivalent concentration.
-      source_unit: M
-      source_url: https://en.wikipedia.org/wiki/Salinity
-      source_value_text: about 0.6 M equivalent
-  source: https://en.wikipedia.org/wiki/Salinity
+      original_value_text: '760.0'
+      source_basis: HASA Bleach 5.25% safety data sheet No. 104, sections 3 and 9.
+      source_unit: '% by mass'
+      source_url: https://hasa.com/hubfs/Product%20Assets/Bleach%205.25/Hasa-Bleach-5.25-SDS-v0718.pdf?hsLang=en
+      source_value_text: 5.25% NaOCl by mass, density 1.08 g/mL at 20 °C
+  source: https://hasa.com/hubfs/Product%20Assets/Bleach%205.25/Hasa-Bleach-5.25-SDS-v0718.pdf?hsLang=en
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-salinity
-    url: https://en.wikipedia.org/wiki/Salinity
-    title: Salinity
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-concentration-json
-    url: repo://dataset/raw/curated/concentration.json
-    title: dataset/raw/curated/concentration.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
-- id: obs:concentration:scenario-concentration-seawater-nacl
-  name: Seawater sodium chloride
-  value: 600.0
-  description: Ocean salinity is a useful mid-range electrolyte benchmark.
-  description_format: markdown
-  summary_short: Ocean salinity is a useful mid-range electrolyte benchmark.
-  description_medium: Ocean salinity is a useful mid-range electrolyte benchmark.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Seawater sodium chloride
-    ingest_source: dataset/raw/curated/concentration.json
-    source_trace:
-      method: direct
-      original_value_text: '600.0'
-      source_basis: Representative seawater NaCl-equivalent concentration.
-      source_unit: mol/m^3
-      source_url: https://en.wikipedia.org/wiki/Seawater
-      source_value_text: '600'
-  source: https://en.wikipedia.org/wiki/Seawater
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-seawater
-    url: https://en.wikipedia.org/wiki/Seawater
-    title: Seawater
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-concentration-json
-    url: repo://dataset/raw/curated/concentration.json
-    title: dataset/raw/curated/concentration.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: molar concentration
-- id: obs:concentration:entity-bleach-hypochlorite-concentration
-  name: Household bleach sodium hypochlorite
-  value: 800.0
-  description: Common bleach is a strong but not concentrated-lab-scale solution.
-  description_format: markdown
-  summary_short: Common bleach is a strong but not concentrated-lab-scale solution.
-  description_medium: Common bleach is a strong but not concentrated-lab-scale solution.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Household bleach sodium hypochlorite
-    ingest_source: dataset/raw/curated/concentration.json
-    source_trace:
-      conversion_note: Converted molarity to mol/m^3.
-      method: derived
-      original_value_text: '800.0'
-      source_basis: Representative bleach concentration.
-      source_unit: M
-      source_url: https://en.wikipedia.org/wiki/Bleach
-      source_value_text: 0.8 M
-  source: https://en.wikipedia.org/wiki/Bleach
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-bleach
-    url: https://en.wikipedia.org/wiki/Bleach
-    title: Bleach
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-concentration-json
-    url: repo://dataset/raw/curated/concentration.json
-    title: dataset/raw/curated/concentration.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
-- id: obs:concentration:scenario-concentration-vinegar-acetic-acid
-  name: Vinegar acetic acid
-  value: 800.0
-  description: Household vinegar offers a strong everyday acid-concentration example.
-  description_format: markdown
-  summary_short: Household vinegar offers a strong everyday acid-concentration example.
-  description_medium: Household vinegar offers a strong everyday acid-concentration example.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Vinegar acetic acid
-    ingest_source: dataset/raw/curated/concentration.json
-    source_trace:
-      derivation_note: molarity estimate from 5% vinegar
-      method: derived
-      original_value_text: '800.0'
-      source_basis: Representative 5 percent acetic acid solution.
-      source_unit: mol/m^3
-      source_url: https://en.wikipedia.org/wiki/Vinegar
-      source_value_text: '800'
-  source: https://en.wikipedia.org/wiki/Vinegar
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-vinegar
-    url: https://en.wikipedia.org/wiki/Vinegar
-    title: Vinegar
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-hasa-com-hubfs-product-20assets-bleach-205-25-hasa-bleach-5-25-sds-v0718-pdf-hslang-en
+    url: https://hasa.com/hubfs/Product%20Assets/Bleach%205.25/Hasa-Bleach-5.25-SDS-v0718.pdf?hsLang=en
+    title: Hasa-Bleach-5.25-SDS-v0718.pdf
+    publisher: hasa.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1468,15 +1517,15 @@ items:
     measurement: molar concentration
 - id: obs:concentration:entity-vinegar-acetic-acid-concentration
   name: Table vinegar acetic acid
-  value: 870.0
-  description: Household vinegar is a sub-molar acetic-acid solution.
+  value: 833.0
+  description: White table vinegar gets its acidity from acetic acid, which bacteria make from alcohol during [acetic acid fermentation](https://content.ces.ncsu.edu/vinegar-making). One liter of the five percent kind carries about fifty grams of acetic acid, close to the mass of citric acid in a liter of lemon juice. There are more acid molecules per liter in the vinegar because each acetic acid molecule is lighter.
   description_format: markdown
-  summary_short: Household vinegar is a sub-molar acetic-acid solution.
-  description_medium: Household vinegar is a sub-molar acetic-acid solution.
+  summary_short: Distilled white table vinegar labeled 5% acidity contains about 0.83 moles of acetic acid per liter.
+  description_medium: White table vinegar gets its acidity from acetic acid, which bacteria make from alcohol during [acetic acid fermentation](https://content.ces.ncsu.edu/vinegar-making). One liter of the five percent kind carries about fifty grams of acetic acid, close to the mass of citric acid in a liter of lemon juice. There are more acid molecules per liter in the vinegar because each acetic acid molecule is lighter.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1484,21 +1533,21 @@ items:
     canonical_name: Table vinegar acetic acid
     ingest_source: dataset/raw/curated/concentration.json
     source_trace:
-      conversion_note: Approximated household vinegar as about 0.87 mol/L acetic acid and converted to mol/m^3.
+      conversion_note: 50000 g/m^3 divided by 60.052 g/mol for acetic acid.
       method: derived
-      original_value_text: '870.0'
-      source_basis: Representative household vinegar concentration.
-      source_unit: w/v approx
-      source_url: https://en.wikipedia.org/wiki/Vinegar
-      source_value_text: 5% acetic acid
-  source: https://en.wikipedia.org/wiki/Vinegar
+      original_value_text: '833.0'
+      source_basis: Heinz distilled white vinegar diluted to 5% acidity, corresponding to 5 g acetic acid per 100 mL.
+      source_unit: g acetic acid/100 mL
+      source_url: https://www.heinz.com/products/00013000008549-distilled-white-vinegar
+      source_value_text: 5% acidity (50 grains) on the Heinz distilled white vinegar label
+  source: https://www.heinz.com/products/00013000008549-distilled-white-vinegar
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-vinegar
-    url: https://en.wikipedia.org/wiki/Vinegar
-    title: Vinegar
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-heinz-com-products-00013000008549-distilled-white-vinegar
+    url: https://www.heinz.com/products/00013000008549-distilled-white-vinegar
+    title: 00013000008549-distilled-white-vinegar
+    publisher: www.heinz.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1515,6 +1564,56 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers: {}
+- id: obs:concentration:scenario-concentration-vinegar-acetic-acid
+  name: Vinegar acetic acid
+  value: 833.0
+  description: Apple cider flavored vinegar can contain just as much acetic acid as a bottle of plain white vinegar. Both of these examples are labeled five percent acidity, though the apple cider vinegar adds other flavors. The [acidity on the label](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cpg-sec-525825-vinegar-definitions-adulteration-vinegar-eels) measures how much acid is present. Its pH depends on how much of that acid releases hydrogen ions into the liquid.
+  description_format: markdown
+  summary_short: This apple cider flavored vinegar contains about 0.83 moles of acetic acid per liter.
+  description_medium: Apple cider flavored vinegar can contain just as much acetic acid as a bottle of plain white vinegar. Both of these examples are labeled five percent acidity, though the apple cider vinegar adds other flavors. The [acidity on the label](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cpg-sec-525825-vinegar-definitions-adulteration-vinegar-eels) measures how much acid is present. Its pH depends on how much of that acid releases hydrogen ions into the liquid.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Vinegar acetic acid
+    ingest_source: dataset/raw/curated/concentration.json
+    source_trace:
+      conversion_note: 50000 g/m^3 divided by 60.052 g/mol for acetic acid.
+      method: derived
+      original_value_text: '833.0'
+      source_basis: Heinz apple cider flavored distilled vinegar diluted to 5% acidity, corresponding to 5 g acetic acid per 100 mL.
+      source_unit: g acetic acid/100 mL
+      source_url: https://www.heinz.com/products/00013000007658-apple-cider-naturally-flavored-distilled-vinegar-with-5-acidity
+      source_value_text: 5% acidity on the Heinz apple cider flavored distilled vinegar label
+  source: https://www.heinz.com/products/00013000007658-apple-cider-naturally-flavored-distilled-vinegar-with-5-acidity
+  source_count: 2
+  sources:
+  - id: src:https-www-heinz-com-products-00013000007658-apple-cider-naturally-flavored-distilled-vinegar-with-5-acidity
+    url: https://www.heinz.com/products/00013000007658-apple-cider-naturally-flavored-distilled-vinegar-with-5-acidity
+    title: 00013000007658-apple-cider-naturally-flavored-distilled-vinegar-with-5-acidity
+    publisher: www.heinz.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-concentration-json
+    url: repo://dataset/raw/curated/concentration.json
+    title: dataset/raw/curated/concentration.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: molar concentration
 - id: obs:concentration:scenario-concentration-hydrogen-peroxide-solution
   name: Hydrogen peroxide solution
   value: 880.0
@@ -1565,6 +1664,104 @@ items:
   value_type: derived
   qualifiers:
     measurement: molar concentration
+- id: obs:concentration:entity-bleach-hypochlorite-concentration
+  name: Household bleach sodium hypochlorite
+  value: 1100.0
+  description: This 7.5% Clorox formulation contains just over one mole of sodium hypochlorite per liter. The bottle’s percentage is by mass, so the amount per liter also depends on the [density of the solution](https://www.thecloroxcompany.com/wp-content/uploads/2020/02/Clorox-Disinfecting-Bleach.pdf). The figure on the scale counts sodium hypochlorite at the labeled strength. It is about one and a half times the 5.25% bleach example.
+  description_format: markdown
+  summary_short: A 7.5% disinfecting bleach formulation contains just over one mole of sodium hypochlorite per liter.
+  description_medium: This 7.5% Clorox formulation contains just over one mole of sodium hypochlorite per liter. The bottle’s percentage is by mass, so the amount per liter also depends on the [density of the solution](https://www.thecloroxcompany.com/wp-content/uploads/2020/02/Clorox-Disinfecting-Bleach.pdf). The figure on the scale counts sodium hypochlorite at the labeled strength. It is about one and a half times the 5.25% bleach example.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Household bleach sodium hypochlorite
+    ingest_source: dataset/raw/curated/concentration.json
+    source_trace:
+      conversion_note: 0.075 × about 1100 kg/m^3 divided by 0.07444 kg/mol, rounded to two significant figures.
+      method: derived
+      original_value_text: '1100.0'
+      source_basis: Clorox disinfecting bleach EPA registration 5813-120 (2024 label). The Clorox Disinfecting Bleach safety data sheet gives specific gravity 1.1.
+      source_unit: '% by mass'
+      source_url: https://www3.epa.gov/pesticides/chem_search/ppls/005813-00120-20240708.pdf
+      source_value_text: 7.5% NaOCl by mass
+  source: https://www3.epa.gov/pesticides/chem_search/ppls/005813-00120-20240708.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www3-epa-gov-pesticides-chem-search-ppls-005813-00120-20240708-pdf
+    url: https://www3.epa.gov/pesticides/chem_search/ppls/005813-00120-20240708.pdf
+    title: 005813-00120-20240708.pdf
+    publisher: www3.epa.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-concentration-json
+    url: repo://dataset/raw/curated/concentration.json
+    title: dataset/raw/curated/concentration.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
+- id: obs:concentration:entity-maple-syrup-sucrose-concentration
+  name: Maple syrup sucrose
+  value: 2500.0
+  description: Maple sap starts out with only a few percent sugar. When much of the water is removed, the finished syrup can hold about two and a half moles of sucrose per liter. Producers use [degrees Brix](https://extension.umaine.edu/publications/7038e/) to judge how far they have concentrated the sap. The instrument responds to dissolved solids, most of which are sucrose in maple syrup.
+  description_format: markdown
+  summary_short: Maple syrup contains roughly two and a half moles of sucrose per liter.
+  description_medium: Maple sap starts out with only a few percent sugar. When much of the water is removed, the finished syrup can hold about two and a half moles of sucrose per liter. Producers use [degrees Brix](https://extension.umaine.edu/publications/7038e/) to judge how far they have concentrated the sap. The instrument responds to dissolved solids, most of which are sucrose in maple syrup.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Maple syrup sucrose
+    ingest_source: dataset/raw/curated/concentration.json
+    source_trace:
+      conversion_note: 0.6437 × about 1318 kg/m^3 divided by 0.34230 kg/mol for sucrose and rounded to two significant figures.
+      method: derived
+      original_value_text: '2500.0'
+      source_basis: Lagacé et al. Table 3, mean sucrose in the control and high-vacuum maple syrups tested. The National Park Service gives a representative density of 11.0 lb per US gallon at 60 °F.
+      source_unit: '% by mass'
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6556809/
+      source_value_text: 64.37% sucrose by mass
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC6556809/
+  source_count: 2
+  sources:
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc6556809
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6556809/
+    title: PMC6556809
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-concentration-json
+    url: repo://dataset/raw/curated/concentration.json
+    title: dataset/raw/curated/concentration.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
 - id: obs:concentration:entity-household-ammonia-concentration
   name: Household ammonia
   value: 4700.0
