@@ -8,6 +8,7 @@
 //   node scripts/codex_pacer.mjs next          show the job that would start next
 //   node scripts/codex_pacer.mjs merged <id>   release a merged job's claims so its area can be queued again
 //   node scripts/codex_pacer.mjs retry <id>    put a failed job back in the queue
+//   node scripts/codex_pacer.mjs burst [h] [n]  for h hours run n jobs at once regardless of pace
 //
 // Usage comes from the rate-limit snapshots Codex writes to ~/.codex/sessions/**/rollout-*.jsonl.
 // The weekly % is account-wide; this project's share is the weekly % times this project's
@@ -292,13 +293,23 @@ function start(state, job) {
     const cmd = `caffeinate -i ${q(config.codexBin)} ${args.map(q).join(' ')} < ${q(promptFile)} `
         + `>> ${q(path.join(jobDir, 'events.jsonl'))} 2>> ${q(path.join(jobDir, 'stderr.log'))}; code=$?; `
         + `if [ $code -eq 0 ]; then touch ${q(lastMessage)}; ${commit} 2>> ${q(path.join(jobDir, 'stderr.log'))} || code=90; fi; `
-        + `echo $code > ${q(exitFile)}`;
+        + `echo $code > ${q(exitFile)}; `
+        // Start the next job right away instead of waiting for the hourly tick.
+        + `${q(process.execPath)} ${q(path.join(REPO, 'scripts/codex_pacer.mjs'))} tick >> ${q(path.join(STATE_DIR, 'launchd.log'))} 2>&1`;
     const child = spawn('/bin/zsh', ['-c', cmd], { detached: true, stdio: 'ignore', cwd: dir });
     child.unref();
     Object.assign(record, { status: 'running', pid: child.pid, branch, dir, effort, startedAt: new Date().toISOString(), body: job.body });
     state.jobs[job.id] = record;
     for (const c of job.claims) state.claims[c] = job.id;
     log(`started ${job.id} (${job.kind}, ${effort}, attempt ${record.attempts}) pid ${child.pid}`);
+}
+
+function offline(id) {
+    const dir = path.join(STATE_DIR, 'logs', id);
+    const events = path.join(dir, 'events.jsonl'), stderr = path.join(dir, 'stderr.log');
+    const small = !fs.existsSync(events) || fs.statSync(events).size < 8000;
+    const text = fs.existsSync(stderr) ? fs.readFileSync(stderr, 'utf8').slice(-20000) : '';
+    return small && /Connection failed|error sending request|stream disconnected/i.test(text);
 }
 
 function reap(state) {
@@ -330,6 +341,12 @@ function reap(state) {
             job.status = 'review';
             log(`finished ${id}: ${commits} commit(s), ready for review`);
             notify(`${id} is ready for review`);
+        } else if (code !== 0 && offline(id)) {
+            // Codex could not reach the server (Mac offline): not the job's fault, so don't count it.
+            job.attempts -= 1;
+            job.status = 'retry';
+            state.backoffUntil = new Date(Date.now() + 30 * 60000).toISOString();
+            log(`${id} could not connect; retrying after ${new Date(state.backoffUntil).toLocaleTimeString()}`);
         } else if (job.attempts < config.maxAttempts) {
             job.status = 'retry';
             log(`${id} ${code === null ? 'was interrupted' : `exited ${code}`} with ${commits} commit(s); will retry`);
@@ -355,21 +372,36 @@ function describe(u, p, state) {
     ].join('\n');
 }
 
+// One tick at a time: jobs finishing together each start a tick.
+function withLock(fn) {
+    const lock = path.join(STATE_DIR, 'tick.lock');
+    try { fs.mkdirSync(lock); } catch {
+        if (Date.now() - fs.statSync(lock).mtimeMs < 10 * 60000) return;
+        fs.rmSync(lock, { recursive: true, force: true });
+        fs.mkdirSync(lock);
+    }
+    try { fn(); } finally { fs.rmSync(lock, { recursive: true, force: true }); }
+}
+
 function tick(dry) {
     const state = loadState();
     reap(state);
     const u = usage();
     if (!u) { log('no Codex usage snapshot found'); saveState(state); return; }
     const p = pace(u);
-    const maxRun = p.behind > config.surgeBehind ? config.maxConcurrent : 1;
+    // Burst (`burst <hours> [jobs]`): run several jobs regardless of pace to use a fresh 5-hour window.
+    const burst = state.burst && Date.now() < Date.parse(state.burst.until) ? state.burst : null;
+    const maxRun = burst ? burst.concurrent : p.behind > config.surgeBehind ? config.maxConcurrent : 1;
+    const fiveHourMax = burst ? config.burstFiveHourMax : config.fiveHourMax;
     for (;;) {
         const running = Object.values(state.jobs).filter(j => j.status === 'running').length;
         let reason = null;
         if (fs.existsSync(path.join(STATE_DIR, 'PAUSE'))) reason = 'paused (~/.codex-pacer/PAUSE exists)';
+        else if (state.backoffUntil && Date.now() < Date.parse(state.backoffUntil)) reason = 'backing off after a connection failure';
         else if (running >= maxRun) reason = `${running} job(s) running`;
         else if (u.weekly >= p.cap) reason = `weekly ${pct(u.weekly)} at cap ${p.cap}%`;
-        else if (u.fiveHour >= config.fiveHourMax) reason = `5-hour limit at ${pct(u.fiveHour)}`;
-        else if (p.behind <= 0 && !p.topUp) reason = `on pace (share ${pct(u.projectShare)} >= target ${pct(p.target)})`;
+        else if (u.fiveHour >= fiveHourMax) reason = `5-hour limit at ${pct(u.fiveHour)}`;
+        else if (p.behind <= 0 && !p.topUp && !burst) reason = `on pace (share ${pct(u.projectShare)} >= target ${pct(p.target)})`;
         if (reason) { log(`idle: ${reason}`); break; }
         const retry = Object.entries(state.jobs).find(([, j]) => j.status === 'retry');
         const job = retry ? { id: retry[0], kind: retry[1].kind, claims: retry[1].claims, effort: retry[1].effort, body: retry[1].body } : nextJob(state);
@@ -382,7 +414,13 @@ function tick(dry) {
 
 const [cmd = 'status', arg] = process.argv.slice(2);
 const state = loadState();
-if (cmd === 'tick') tick(process.argv.includes('--dry'));
+if (cmd === 'tick') withLock(() => tick(process.argv.includes('--dry')));
+else if (cmd === 'burst') {
+    const hours = Number(arg || 5), concurrent = Number(process.argv[4] || config.burstConcurrent);
+    state.burst = { until: new Date(Date.now() + hours * 3600000).toISOString(), concurrent };
+    saveState(state);
+    log(`burst: up to ${concurrent} jobs until ${new Date(state.burst.until).toLocaleString()}`);
+}
 else if (cmd === 'next') { const job = nextJob(state); console.log(job ? `${job.id} (${job.kind})\n\n${job.body}` : 'nothing to run'); }
 else if (cmd === 'merged' || cmd === 'drop') {
     const job = state.jobs[arg];
