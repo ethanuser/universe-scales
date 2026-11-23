@@ -13,6 +13,22 @@ The main remaining work, in the owner's words:
 
 See also `DESCRIPTION_STYLE_GUIDE.md`.
 
+## 2026-11-23 second Codex pacer round merged (Claude; 12 Codex jobs)
+
+- Drafted items 1,210 -> 1,468 of 2,400. Drafts: concentration, magnetic-field, visual-angle,
+  sound-frequency, viscosity, angular-velocity, salinity, sound-intensity. Details per job in
+  `handoff/<job-id>/`.
+- `audit-length-1121`: 83 Length plaques revised, 90 source links, six values, 11 image pairs,
+  Halley and Sedna orbit models rebuilt (the Sun label no longer bakes "Sun, marker"). It notes
+  Wikipedia is still the main measurement source for 87 Developed Length entries.
+- New model: Putative Giant Arc from Lopez et al. absorbers (`build_giant_arc_model.py`).
+- Codex declined, again, to model Paedophryne, Bumblebee Bat, Bee Hummingbird (MorphoSource
+  scans are noncommercial), Meganeura, Mammoth Cave and the Magellanic Stream. These and the
+  other declined items are in `skipModelItems` in `handoff/codex-queue/config.json` so the
+  generator stops reassigning them.
+- Torque's draft job failed three times on 2026-11-21 because the Mac was offline; the pacer now
+  backs off 30 minutes on connection failures without counting an attempt.
+
 ## 2026-11-20 first Codex pacer round merged (Claude; 23 Codex jobs)
 
 - Merged on `codex/merge-1120`. Each job's details: `handoff/<job-id>/REPORT.md` and
