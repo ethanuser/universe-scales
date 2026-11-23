@@ -59,6 +59,16 @@ class BiologicalModels(unittest.TestCase):
         self.assertGreater(radius.min(), 60)
         self.assertLess(radius.max(), 65)
 
+    def test_cone_calibration_spans_the_outer_segment(self):
+        scene = meshes('cone')
+        outer_segment = np.concatenate([
+            points for name, parts in scene.items()
+            if 'outer' in name.lower() for points in parts
+        ])
+        entry = json.loads((ROOT/'handoff/bio3d2/bio3d2-cone.entry.json').read_text())
+        self.assertAlmostEqual(outer_segment[:, 1].min(), 30)
+        self.assertAlmostEqual(np.ptp(outer_segment[:, 1]), entry['presentation']['reference_size'])
+
     def test_registry_handoff_and_source_license_pins(self):
         registry = json.loads((ROOT/'content/visualizations/models.json').read_text())['models']
         entries = [e for e in registry if e['id'].startswith('bio3d2-')]

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Offline, dimensioned explanatory cell diagrams; not microscopy reconstructions.
 
-One unit is a micrometre, except the bilayer (nanometres). Only the calibrated
-overall dimensions are quantitative. Internal positions, counts, colours and
-proportions are authored teaching geometry. See each model's source note.
+The reference spans are expressed in micrometres, except the bilayer
+(nanometres) and the cone outer segment (15 model units representing 35 µm).
+Internal positions, counts, colours and proportions are teaching geometry.
+See each model's source note for its calibrated dimension.
 """
 import argparse
 import json
@@ -29,8 +30,8 @@ SPECS = {
         'A short cutaway segment of a continuous capillary with a representative 7 µm outer diameter. The hollow lumen, endothelial wall, basal lamina and one endothelial nucleus are explanatory. Segment ends and viewing opening are authored cuts; segment length is not the catalog quantity. Wall/lamina thickness, nucleus size and cell seams are display proxies, not measurements from the cited TEM.'),
     'membrane': ('Cell Membrane', 4, 'https://pubmed.ncbi.nlm.nih.gov/29689220/',
         'A 4 nm-thick schematic phospholipid bilayer patch. Teal hydrophilic heads face water on both sides; paired gold hydrophobic tails face inward. The small lateral window is authored to keep the thickness legible at true scale. Regular spacing, molecular shape, lipid count and colours are schematic, not atomic coordinates or an MD snapshot. Proteins, sterols and glycans are omitted.'),
-    'cone': ('Human Cone Cell', 45, 'https://en.wikipedia.org/wiki/Cone_cell',
-        'A representative 45 µm retinal cone-cell diagram, with a tapered folded-membrane outer segment, connecting cilium, mitochondria-rich inner segment, nucleus and synaptic pedicel. The total length follows the catalog’s approximate convention; regional proportions vary across the retina. Internal lengths, visible fold count, mitochondria, colours and cutaway are authored explanatory geometry, not a human cell reconstruction.'),
+    'cone': ('Human Cone Cell', 15, 'https://ao.ukbonn.de/pdfs/Domdei%20et%20al._2023_OuterSegmentLength-ConeDesnity.pdf',
+        'The gold outer segment is scaled to the listed 35 µm. The remaining cell shows the connecting cilium, inner segment, nucleus and synaptic terminal for context. Their proportions, the taper and the visible membrane folds are illustrative.'),
 }
 
 
@@ -206,7 +207,9 @@ def entry(kind):
     name, ref, basis, note = SPECS[kind]
     pose = {'reference_size': ref, 'yaw': -15, 'pitch': 10, 'layout_width_factor': 1.3}
     if kind == 'platelet': pose.update(yaw=-20, pitch=22)
-    if kind == 'cone': pose.update(roll=-16, pitch=0, yaw=-10)
+    if kind == 'cone':
+        pose.update(roll=-16, pitch=0, yaw=-10, layout_width_factor=3,
+                    focus_scale_factor=3, display_extent_factor=3)
     if kind == 'capillary': pose.update(yaw=-18, pitch=12)
     if kind == 'membrane': pose.update(yaw=-22, pitch=12)
     return dict(id='bio3d2-'+kind, name=name, source=basis, basis_url=basis,
@@ -215,8 +218,9 @@ def entry(kind):
         license_files=['licenses/CC0-1.0.txt'], matches={'length': [name]}, geometry='mesh',
         representation='authored_illustration', volume_semantics='not_applicable', closed_volume_checked=False,
         presentation={**pose, 'display_label': name+' (diagram)'}, note=note,
-        processing={'script': 'scripts/build_bio3d2_cells.py', 'model_unit': 'nm' if kind == 'membrane' else 'um',
-            'calibrated_quantity': 'bilayer thickness' if kind == 'membrane' else 'mother-cell diameter' if kind == 'yeast' else 'outer vessel diameter' if kind == 'capillary' else 'total cell length' if kind == 'cone' else 'cell diameter',
+        processing={'script': 'scripts/build_bio3d2_cells.py',
+            'model_unit': {'membrane': 'nm', 'cone': 'unitless'}.get(kind, 'um'),
+            'calibrated_quantity': 'bilayer thickness' if kind == 'membrane' else 'mother-cell diameter' if kind == 'yeast' else 'outer vessel diameter' if kind == 'capillary' else 'outer-segment length' if kind == 'cone' else 'cell diameter',
             'provenance': f'content/visualizations/models/sources/bio3d2-{kind}.md'})
 
 

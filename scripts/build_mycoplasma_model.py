@@ -3,11 +3,9 @@
 
     ./venv/bin/python scripts/build_mycoplasma_model.py OUT.glb
 
-A wall-less, slightly flask-shaped cell (Mycoplasma genitalium cells are roughly 200-300 nm across;
-the tapered tip stands for the attachment organelle) shown as a translucent single membrane
-(~8 nm, no cell wall) over a cytoplasm holding ribosome glyphs (each 20 nm, the size of a
-bacterial 70S ribosome) and a coiled nucleoid. The arrangement and counts are illustrative,
-not a reconstruction of one cell.
+The catalog width follows Sato et al. (2012) for Mycoplasma mobile.
+A translucent membrane surrounds an illustrative arrangement of ribosomes
+and a coiled nucleoid. The longitudinal extent and tapered tip are schematic.
 """
 import argparse
 import json
