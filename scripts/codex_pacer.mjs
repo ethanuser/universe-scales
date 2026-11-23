@@ -310,7 +310,8 @@ function offline(id) {
     const events = path.join(dir, 'events.jsonl'), stderr = path.join(dir, 'stderr.log');
     const small = !fs.existsSync(events) || fs.statSync(events).size < 8000;
     const text = fs.existsSync(stderr) ? fs.readFileSync(stderr, 'utf8').slice(-20000) : '';
-    return small && /Connection failed|error sending request|stream disconnected/i.test(text);
+    return (small && /Connection failed|error sending request|stream disconnected/i.test(text))
+        || /usage limit|rate limit|429 Too Many|hit your limit/i.test(text);
 }
 
 function reap(state) {
@@ -343,7 +344,7 @@ function reap(state) {
             log(`finished ${id}: ${commits} commit(s), ready for review`);
             notify(`${id} is ready for review`);
         } else if (code !== 0 && offline(id)) {
-            // Codex could not reach the server (Mac offline): not the job's fault, so don't count it.
+            // Offline or out of usage: not the job's fault, so retry later without counting it.
             job.attempts -= 1;
             job.status = 'retry';
             state.backoffUntil = new Date(Date.now() + 30 * 60000).toISOString();
