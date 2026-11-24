@@ -136,8 +136,7 @@ def build():
                  volume_semantics='not_applicable', closed_volume_checked=False,
                  presentation=dict(reference_size=length, yaw=-35, pitch=17, layout_width_factor=1.02),
                  note=('Original exterior illustration of Ever Given. Hull envelope uses the Panama Maritime Authority’s 399.98 m length, '
-                       '58.80 m moulded beam and 32.90 m moulded depth; the explorer uniformly calibrates to the catalog’s 399.94 m length '
-                       '(a 0.01% difference), without independently stretching any axis. Accommodation and funnel locations are approximate readings '
+                       '58.80 m moulded beam and 32.90 m moulded depth. The 399.98 m model length matches the catalog. Accommodation and funnel locations are approximate readings '
                        'of the report’s general-arrangement drawing. Hull sections, keel/bow curves, superstructure dimensions, colors and machinery '
                        'are authored simplifications, not shipyard measurements. The partial above-deck load uses nominal 40 ft high-cube boxes; '
                        'its arrangement and colors are illustrative, not a container manifest or reconstruction of the 2021 grounding. '
