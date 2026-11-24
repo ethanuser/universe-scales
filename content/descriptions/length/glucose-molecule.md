@@ -1,8 +1,8 @@
 ---
 dimension: length
 item_name: Glucose Molecule
-summary_short: An approximate span of glucose; the 3D explorer shows one cyclic anomer.
+summary_short: The approximate molecular span of one cyclic form of glucose.
 content_status: curated
 ---
 
-Glucose is not one rigid shape. In water, its carbon chain usually closes into a six-membered ring, which puckers into a chair rather than lying flat. The 3D explorer chooses [alpha-D-glucopyranose](https://pubchem.ncbi.nlm.nih.gov/compound/79025), one specific anomer and conformer, so its visible hydroxyl groups have definite positions. The 1 nm marker is a round-number molecular span, not the distance between neighboring atoms; individual C–C and C–O bonds are much shorter.
+Glucose in water usually forms a six-membered ring. The ring puckers into a chair shape, and the attached groups take up space around it. In the alpha form shown here, the span is about one nanometer when the sizes of the atoms are included. Individual carbon bonds are only about one sixth as long, as [neutron diffraction](https://pubmed.ncbi.nlm.nih.gov/14245779/) measurements show.

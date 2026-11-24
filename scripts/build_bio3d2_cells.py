@@ -29,8 +29,8 @@ SPECS = {
         'A short cutaway segment of a continuous capillary with a representative 7 µm outer diameter. The hollow lumen, endothelial wall, basal lamina and one endothelial nucleus are explanatory. Segment ends and viewing opening are authored cuts; segment length is not the catalog quantity. Wall/lamina thickness, nucleus size and cell seams are display proxies, not measurements from the cited TEM.'),
     'membrane': ('Cell Membrane', 4, 'https://pubmed.ncbi.nlm.nih.gov/29689220/',
         'A 4 nm-thick schematic phospholipid bilayer patch. Teal hydrophilic heads face water on both sides; paired gold hydrophobic tails face inward. The small lateral window is authored to keep the thickness legible at true scale. Regular spacing, molecular shape, lipid count and colours are schematic, not atomic coordinates or an MD snapshot. Proteins, sterols and glycans are omitted.'),
-    'cone': ('Human Cone Cell', 45, 'https://en.wikipedia.org/wiki/Cone_cell',
-        'A representative 45 µm retinal cone-cell diagram, with a tapered folded-membrane outer segment, connecting cilium, mitochondria-rich inner segment, nucleus and synaptic pedicel. The total length follows the catalog’s approximate convention; regional proportions vary across the retina. Internal lengths, visible fold count, mitochondria, colours and cutaway are authored explanatory geometry, not a human cell reconstruction.'),
+    'cone': ('Human Cone Cell', 15, 'https://labs.mcdb.ucsb.edu/fisher/steven/pubs/Anderson%26Fisher-1979.pdf',
+        'The gold outer segment calibrates this diagram at 45 µm from base to tip. The inner segment, cell body and synaptic terminal extend beyond the measured region. Their proportions, visible membrane folds and cutaway are illustrative.'),
 }
 
 
@@ -205,18 +205,21 @@ def cell(kind):
 def entry(kind):
     name, ref, basis, note = SPECS[kind]
     pose = {'reference_size': ref, 'yaw': -15, 'pitch': 10, 'layout_width_factor': 1.3}
+    basis_label = 'Biological basis and representative dimension'
     if kind == 'platelet': pose.update(yaw=-20, pitch=22)
-    if kind == 'cone': pose.update(roll=-16, pitch=0, yaw=-10)
+    if kind == 'cone':
+        pose.update(roll=-16, pitch=0, yaw=-10, layout_width_factor=3.2, focus_scale_factor=3.2)
+        basis_label = 'Human foveal cone outer-segment measurements'
     if kind == 'capillary': pose.update(yaw=-18, pitch=12)
     if kind == 'membrane': pose.update(yaw=-22, pitch=12)
     return dict(id='bio3d2-'+kind, name=name, source=basis, basis_url=basis,
-        basis_label='Biological basis and representative dimension', author='Universe Scales contributors',
+        basis_label=basis_label, author='Universe Scales contributors',
         license='CC0-1.0', license_url='https://creativecommons.org/publicdomain/zero/1.0/',
         license_files=['licenses/CC0-1.0.txt'], matches={'length': [name]}, geometry='mesh',
         representation='authored_illustration', volume_semantics='not_applicable', closed_volume_checked=False,
-        presentation={**pose, 'display_label': name+' (diagram)'}, note=note,
+        presentation={**pose, 'display_label': name + (' (outer segment)' if kind == 'cone' else ' (diagram)')}, note=note,
         processing={'script': 'scripts/build_bio3d2_cells.py', 'model_unit': 'nm' if kind == 'membrane' else 'um',
-            'calibrated_quantity': 'bilayer thickness' if kind == 'membrane' else 'mother-cell diameter' if kind == 'yeast' else 'outer vessel diameter' if kind == 'capillary' else 'total cell length' if kind == 'cone' else 'cell diameter',
+            'calibrated_quantity': 'bilayer thickness' if kind == 'membrane' else 'mother-cell diameter' if kind == 'yeast' else 'outer vessel diameter' if kind == 'capillary' else 'foveal outer-segment length' if kind == 'cone' else 'cell diameter',
             'provenance': f'content/visualizations/models/sources/bio3d2-{kind}.md'})
 
 

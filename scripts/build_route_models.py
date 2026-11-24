@@ -56,13 +56,13 @@ CONFIG = {
                  "basis": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway",
                  "ruler": "9,289 km",
                  "color": (0.82, 0.12, 0.10, 1)},
-    "usgc": {"id": "contiguous-us-great-circle", "item": "Contiguous US Longest Distance", "total_km": 4509,
-             "center": (-97, 38), "bounds": (-126, 23.5, -66, 50), "zoom": 5, "vertical_gain": 25,
+    "usgc": {"id": "contiguous-us-great-circle", "item": "Contiguous US Longest Distance", "total_km": 4417.216,
+             "center": (-97, 38), "bounds": (-126, 23.5, -66, 50), "zoom": 5, "vertical_gain": 1,
              "natural_earth": True,
              "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
-             "basis": "https://en.wikipedia.org/wiki/Contiguous_United_States",
-             "basis_label": "Longest great-circle route inside the contiguous US",
-             "ruler": "4,509 km", "layout": 1.32,
+             "basis": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+             "basis_label": "Natural Earth outline and sampled great-circle endpoints",
+             "ruler": "About 4,417 km", "layout": 1.34,
              "color": (0.85, 0.15, 0.12, 1)},
 }
 
@@ -416,13 +416,11 @@ def build(kind, geojson, land, cache, output):
                      "1 km for display, with every section kept separate. The terrain beneath is Mapzen/USGS elevation "
                      "with 20 times vertical exaggeration. The straight red ruler shows the listed length, which is longer "
                      "than the map's span because the line curves; the trip takes about seven days and crosses eight time zones."),
-        "usgc": ("The longest straight path across the contiguous United States, drawn as a great circle, the "
-                 "shortest route over Earth's curved surface: from Florida's Atlantic coast near Stuart to Washington's "
-                 "Pacific coast near Taholah. Universe Scales computed it from Natural Earth's 1:10m outline of the "
-                 "country, testing boundary points about 1 km apart in both states for the longest great circle that "
-                 "never leaves land, and found 4,417 km. The red ruler shows the listed 4,509 km (Wikipedia, which does "
-                 "not name endpoints), 2% longer; a finer coastline, or allowing the route over coastal waters, gives a "
-                 "longer line. Terrain is Mapzen/USGS elevation with 25 times vertical exaggeration."),
+        "usgc": ("A great-circle route from Florida's Atlantic coast near Stuart to Washington's Pacific coast near "
+                 "Taholah. Universe Scales tested boundary points about 1 km apart in both states on Natural Earth's "
+                 "1:10m outline. The longest tested pair connected by a great circle entirely within the outline "
+                 "is about 4,417 km, also shown on the reference ruler. Different sampling and shoreline definitions "
+                 "can change the endpoints. Terrain uses Mapzen/USGS elevations at true vertical scale."),
         "wall": "Mapped Great Wall fragments and branches from OpenStreetMap appear on the same NASA Earth mesh and textures as the Earth Diameter item, with north up over China in the resting view. The orange line is widened to 100 km and raised 5 km for visibility, not wall thickness or height. This community mapping is incomplete and is not the official heritage inventory. The separate ruler shows the 2012 survey total of 21,196.18 km across walls and trenches from multiple eras, not a single continuous wall or the distance across China. Visible gaps are retained. Contains information from OpenStreetMap under ODbL; the derivative source geometry is supplied with the model. NASA media usage guidelines apply to the globe.",
     }
     note = notes[kind]

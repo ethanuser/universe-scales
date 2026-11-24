@@ -3249,11 +3249,11 @@
       "geometry": "mesh",
       "presentation": {
         "measure_axis": "x",
-        "reference_size": 82000,
+        "reference_size": 80000,
         "layout_width_factor": 0.9,
         "pitch": 38
       },
-      "note": "A terrain strip along the Panama Canal at true 1:1 horizontal scale (Atlantic and Colon at left, Pacific at right) from Mapzen/SRTM elevation, with Gatun Lake at its 26 m operating level, Miraflores Lake, the sea and the OpenStreetMap canal route drawn on it. Heights are exaggerated 8 times so the lake steps and hills are visible. The strip is about 73 km long in a straight line; the 82 km canal length is measured along its winding route, and river/lake depths are not modeled.",
+      "note": "A terrain strip along the Panama Canal at true 1:1 horizontal scale (Atlantic and Colon at left, Pacific at right) from Mapzen/SRTM elevation, with Gatun Lake at its 26 m operating level, Miraflores Lake, the sea and the OpenStreetMap canal route drawn on it. Heights are exaggerated 8 times so the lake steps and hills are visible. The strip is about 73 km long in a straight line; the catalog uses the Canal Authority\u2019s approximate 80 km route length, and river/lake depths are not modeled.",
       "processing": {
         "operations": [
           "Fetched Mapzen Terrarium z12 tiles (about 38 m/pixel) and sampled them onto a 2560 x 597 texture grid and a 250 m mesh, rotated so the Atlantic-to-Pacific chord lies along +X (scripts/build_panama_canal_block.py)",
@@ -4022,7 +4022,9 @@
       "mesh_count": 1,
       "triangle_count": 42474,
       "animations": 0,
-      "skins": 0
+      "skins": 0,
+      "basis_url": "https://pancanal.com/en/history-of-the-panama-canal/",
+      "basis_label": "Panama Canal Authority ocean-to-ocean route length"
     },
     {
       "geometry": "mesh",
@@ -10356,7 +10358,7 @@
         "pitch": 17,
         "layout_width_factor": 1.02
       },
-      "note": "Original exterior illustration of Ever Given. Hull envelope uses the Panama Maritime Authority\u2019s 399.98 m length, 58.80 m moulded beam and 32.90 m moulded depth; the explorer uniformly calibrates to the catalog\u2019s 399.94 m length (a 0.01% difference), without independently stretching any axis. Accommodation and funnel locations are approximate readings of the report\u2019s general-arrangement drawing. Hull sections, keel/bow curves, superstructure dimensions, colors and machinery are authored simplifications, not shipyard measurements. The partial above-deck load uses nominal 40 ft high-cube boxes; its arrangement and colors are illustrative, not a container manifest or reconstruction of the 2021 grounding. Propeller, rudder, holds, interior, water and canal are omitted. This is not a naval-architecture or stability model.",
+      "note": "Original exterior illustration of Ever Given. Hull envelope uses the Panama Maritime Authority\u2019s 399.98 m length, 58.80 m moulded beam and 32.90 m moulded depth. The 399.98 m model length matches the catalog. Accommodation and funnel locations are approximate readings of the report\u2019s general-arrangement drawing. Hull sections, keel/bow curves, superstructure dimensions, colors and machinery are authored simplifications, not shipyard measurements. The partial above-deck load uses nominal 40 ft high-cube boxes; its arrangement and colors are illustrative, not a container manifest or reconstruction of the 2021 grounding. Propeller, rudder, holds, interior, water and canal are omitted. This is not a naval-architecture or stability model.",
       "processing": {
         "script": "scripts/build_earth3d2_ship.py",
         "units": "metres",
@@ -10723,9 +10725,9 @@
     {
       "id": "bio3d2-cone",
       "name": "Human Cone Cell",
-      "source": "https://en.wikipedia.org/wiki/Cone_cell",
-      "basis_url": "https://en.wikipedia.org/wiki/Cone_cell",
-      "basis_label": "Biological basis and representative dimension",
+      "source": "https://labs.mcdb.ucsb.edu/fisher/steven/pubs/Anderson%26Fisher-1979.pdf",
+      "basis_url": "https://labs.mcdb.ucsb.edu/fisher/steven/pubs/Anderson%26Fisher-1979.pdf",
+      "basis_label": "Human foveal cone outer-segment measurements",
       "author": "Universe Scales contributors",
       "license": "CC0-1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -10742,18 +10744,19 @@
       "volume_semantics": "not_applicable",
       "closed_volume_checked": false,
       "presentation": {
-        "reference_size": 45,
+        "reference_size": 15,
         "yaw": -10,
         "pitch": 0,
-        "layout_width_factor": 1.3,
+        "layout_width_factor": 3.2,
         "roll": -16,
-        "display_label": "Human Cone Cell (diagram)"
+        "display_label": "Human Cone Cell (outer segment)",
+        "focus_scale_factor": 3.2
       },
-      "note": "A representative 45 \u00b5m retinal cone-cell diagram, with a tapered folded-membrane outer segment, connecting cilium, mitochondria-rich inner segment, nucleus and synaptic pedicel. The total length follows the catalog\u2019s approximate convention; regional proportions vary across the retina. Internal lengths, visible fold count, mitochondria, colours and cutaway are authored explanatory geometry, not a human cell reconstruction.",
+      "note": "The gold outer segment calibrates this diagram at 45 \u00b5m from base to tip. The inner segment, cell body and synaptic terminal extend beyond the measured region. Their proportions, visible membrane folds and cutaway are illustrative.",
       "processing": {
         "script": "scripts/build_bio3d2_cells.py",
         "model_unit": "um",
-        "calibrated_quantity": "total cell length",
+        "calibrated_quantity": "foveal outer-segment length",
         "provenance": "content/visualizations/models/sources/bio3d2-cone.md"
       },
       "src": "content/visualizations/models/bio3d2-cone.glb",
@@ -11177,7 +11180,7 @@
         "layout_width_factor": 1.3,
         "display_label": "Tardigrade (152 \u00b5m nano-CT specimen)"
       },
-      "note": "Native-micrometre nano-CT reconstruction of one fixed, dried Hypsibius exemplaris from Gross et al. (2019), via Tardigraph\u2019s organ meshes and CT-traced body surface. The published 152 \u00b5m body length excludes the fourth leg pair; those legs remain in the mesh. The dorsal/front shell quarter is removed to expose original whole-body organ segmentations, with false colours. The independently registered head scan is omitted; labels identified as probable by Tardigraph remain interpretive. Drying shrinkage and resolution limit fine detail; this is one small specimen, not a species-wide standard. Dataset integration must use the 152 \u00b5m specimen definition.",
+      "note": "Native-micrometre nano-CT reconstruction of one fixed, dried Hypsibius exemplaris from Gross et al. (2019), via Tardigraph\u2019s organ meshes and CT-traced body surface. The published 152 \u00b5m body length excludes the fourth leg pair; those legs remain in the mesh. The dorsal/front shell quarter is removed to expose original whole-body organ segmentations, with false colours. The independently registered head scan is omitted; labels identified as probable by Tardigraph remain interpretive. Drying shrinkage and resolution limit fine detail; this is one small specimen, not a species-wide standard. The displayed measurement matches this 152 \u00b5m specimen.",
       "processing": {
         "script": "scripts/build_bio3d2_tardigrade.py",
         "model_unit": "um",
@@ -17638,14 +17641,14 @@
       "geometry": "mesh",
       "volume_semantics": "not_applicable",
       "presentation": {
-        "reference_size": 1200,
+        "reference_size": 1250,
         "measure_axis": "y",
         "yaw": 90,
         "pitch": 12,
         "layout_width_factor": 2.1,
         "focus_scale_factor": 2.1
       },
-      "note": "Mount Thor in Auyuittuq National Park, Baffin Island, as real terrain: a 2.8 by 2.6 km window of CMPLab's Sketchfab model of the ALOS AW3D30 surface draped with satellite imagery, seen from the west, the side of its famous face. The listed 1,200 m is the west face's near-vertical drop. The model is at true scale with no vertical exaggeration, its scale recovered by matching its heights to public elevation tiles. A 30 m elevation grid cannot hold the face's slight overhang, so it reads as a very steep slope, and the imagery, shot from above, smears down the wall. CMPLab built it in QGIS with Qgis2threejs from the ALOS Global Digital Surface Model (AW3D30, JAXA) and satellite imagery from Esri's ArcGIS World Imagery.",
+      "note": "Mount Thor in Auyuittuq National Park, Baffin Island, as real terrain: a 2.8 by 2.6 km window of CMPLab's Sketchfab model of the ALOS AW3D30 surface draped with satellite imagery, seen from the west, the side of its famous face. The listed 1,250 m is the climbing expedition's approximate height for the west face. The model is at true scale with no vertical exaggeration, its scale recovered by matching its heights to public elevation tiles. A 30 m elevation grid cannot hold the face's slight overhang, so it reads as a very steep slope, and the imagery, shot from above, smears down the wall. CMPLab built it in QGIS with Qgis2threejs from the ALOS Global Digital Surface Model (AW3D30, JAXA) and satellite imagery from Esri's ArcGIS World Imagery.",
       "license_files": [
         "licenses/CC-BY-4.0.txt",
         "sources/sketchfab-terrain-mount-thor.md"
@@ -17751,8 +17754,8 @@
       "id": "contiguous-us-great-circle",
       "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
       "link_label": "Geographic model source",
-      "basis_url": "https://en.wikipedia.org/wiki/Contiguous_United_States",
-      "basis_label": "Longest great-circle route inside the contiguous US",
+      "basis_url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "basis_label": "Natural Earth outline and sampled great-circle endpoints",
       "author": "Natural Earth; Mapzen/USGS terrain; diagram by Universe Scales",
       "license": "Natural Earth: public domain; Mapzen/USGS attribution; authored diagram: CC-BY-4.0",
       "license_url": "https://www.naturalearthdata.com/about/terms-of-use/",
@@ -17770,12 +17773,12 @@
       "volume_semantics": "not a volume measurement",
       "closed_volume_checked": false,
       "presentation": {
-        "reference_size": 4509,
+        "reference_size": 4417.216,
         "pitch": 55,
-        "layout_width_factor": 1.32,
-        "focus_scale_factor": 1.32
+        "layout_width_factor": 1.34,
+        "focus_scale_factor": 1.34
       },
-      "note": "The longest straight path across the contiguous United States, drawn as a great circle, the shortest route over Earth's curved surface: from Florida's Atlantic coast near Stuart to Washington's Pacific coast near Taholah. Universe Scales computed it from Natural Earth's 1:10m outline of the country, testing boundary points about 1 km apart in both states for the longest great circle that never leaves land, and found 4,417 km. The red ruler shows the listed 4,509 km (Wikipedia, which does not name endpoints), 2% longer; a finer coastline, or allowing the route over coastal waters, gives a longer line. Terrain is Mapzen/USGS elevation with 25 times vertical exaggeration.",
+      "note": "A great-circle route from Florida's Atlantic coast near Stuart to Washington's Pacific coast near Taholah. Universe Scales tested boundary points about 1 km apart in both states on Natural Earth's 1:10m outline. The longest tested pair connected by a great circle entirely within the outline is about 4,417 km, also shown on the reference ruler. Different sampling and shoreline definitions can change the endpoints. Terrain uses Mapzen/USGS elevations at true vertical scale.",
       "processing": {
         "script": "scripts/build_route_models.py",
         "source_geometry": "sources/routes/contiguous-us-great-circle.geojson",
@@ -17788,10 +17791,10 @@
         "route_rescaled": false,
         "mapped_segment_sum_km": 4417.2158768204845,
         "mapped_path_count": 1,
-        "total_reference_km": 4509,
+        "total_reference_km": 4417.216,
         "source_segment_sum_km": 4417.2158768204845,
         "simplification_tolerance_deg": null,
-        "vertical_exaggeration": 25,
+        "vertical_exaggeration": 1,
         "terrain_tiles": [
           {
             "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/5/4/10.png",
@@ -17910,8 +17913,8 @@
       "src": "content/visualizations/models/contiguous-us-great-circle.glb",
       "format": "glb",
       "gltf_version": "2.0",
-      "bytes": 484684,
-      "sha256": "b6ab0aa84bd39b7b4308087778d307af0fa99730ca3f55aa491cd84eee03c9e5",
+      "bytes": 484752,
+      "sha256": "eb606a57a7678f63b94f42aaa2e7ab07543717daa5666a5ebb4e854fa241206c",
       "extensions_used": [
         "KHR_materials_unlit"
       ],

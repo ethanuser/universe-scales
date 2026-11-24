@@ -107,6 +107,22 @@ class RouteModelTests(unittest.TestCase):
             self.assertEqual(entry["external_resources"], [])
             self.assertTrue((root / "content/visualizations/models" / entry["processing"]["source_geometry"]).exists())
 
+    def test_contiguous_us_route_ruler_matches_the_pinned_path_and_catalog(self):
+        root = SCRIPTS.parent
+        model_folder = root / "content/visualizations/models"
+        config = routes.CONFIG["usgc"]
+        registry = json.loads((model_folder.parent / "models.json").read_text())["models"]
+        entry = next(model for model in registry if model["id"] == config["id"])
+        path = model_folder / entry["processing"]["source_geometry"]
+        (line,) = routes.lines_from_geojson(json.loads(path.read_text()))
+        catalog = json.loads((root / "exports/json/dimensions/length.json").read_text())
+        item = next(item for item in catalog["items"] if item["name"] == config["item"])
+
+        self.assertEqual(round(routes.geodesic_km(line) * 1000), item["value"])
+        self.assertEqual(entry["presentation"]["reference_size"] * 1000, item["value"])
+        self.assertEqual(config["vertical_gain"], 1)
+        self.assertEqual(entry["processing"]["vertical_exaggeration"], 1)
+
     def test_road_drapes_on_mesh_not_finer_buried_dem_samples(self):
         positions = np.array([[[0, 0, 0], [10, 0, 0]], [[0, 0, 10], [10, 10, 10]]], float)
         config = {"bounds": (0, 0, 1, 1)}
