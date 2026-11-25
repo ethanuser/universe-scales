@@ -1,11 +1,11 @@
 dimension: historical-time
 base_unit: years
-dimension_description: 'Historical time is stored here as years before the present, so that human memory, recorded history, deep prehistory, and cosmological time can live on one logarithmic axis. It overlaps with duration, but the emphasis is different: these entries are about how far back events sit from now, not how long a process lasted.'
+dimension_description: Historical time measures how far back events sit on one logarithmic axis, from yesterday to the age of the universe. Calendar-dated events are plotted relative to 2026 CE at year resolution. Everyday offsets use nominal intervals, with 365.25 days per Julian year. Deep-time markers use published ages, which can represent an estimate, a boundary, or the age of surviving evidence.
 related_resources:
-- name: Chronology
-  url: https://en.wikipedia.org/wiki/Chronology
-- name: Age of the universe
-  url: https://en.wikipedia.org/wiki/Age_of_the_universe
+- name: Calendars
+  url: https://aa.usno.navy.mil/faq/calendars
+- name: Geologic time scale
+  url: https://stratigraphy.org/chart/
 show_limitations: true
 units:
 - name: years
@@ -40,15 +40,15 @@ frontend_order: 1020
 items:
 - id: obs:historical-time:scenario-historical-time-yesterday
   name: Yesterday
-  value: 0.0027397260273972603
-  description: Yesterday is the smallest intuitive historical-time anchor.
+  value: 0.0027378507871321013
+  description: Yesterday marks one ordinary day back on the timeline. At the same local clock time yesterday, a typical interval includes one night and one daylight cycle. Where clocks change for [daylight saving time](https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst), the interval between matching clock times can be 23 or 25 hours. A standard 24-hour day gives the chart a fixed reference.
   description_format: markdown
-  summary_short: Yesterday is the smallest intuitive historical-time anchor.
-  description_medium: Yesterday is the smallest intuitive historical-time anchor.
+  summary_short: Yesterday marks one ordinary day back on the timeline.
+  description_medium: Yesterday marks one ordinary day back on the timeline. At the same local clock time yesterday, a typical interval includes one night and one daylight cycle. Where clocks change for [daylight saving time](https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst), the interval between matching clock times can be 23 or 25 hours. A standard 24-hour day gives the chart a fixed reference.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -56,22 +56,23 @@ items:
     canonical_name: Yesterday
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      derivation_note: 1 / 365
+      derivation_note: 1 d / 365.25 d per Julian year.
       method: derived
-      original_value_text: '0.0027397260273972603'
-      source_basis: One day before the present.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Yesterday
+      original_value_text: '0.0027378507871321013'
+      source_basis: Nominal elapsed offset of one 86,400-second day.
+      source_locator: BIPM SI Brochure, Table 8, non-SI units accepted for use with the SI
+      source_unit: d
+      source_url: https://www.bipm.org/en/publications/si-brochure
       source_value_text: 1 day
-  source: https://en.wikipedia.org/wiki/Yesterday
+  source: https://www.bipm.org/en/publications/si-brochure
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-yesterday
-    url: https://en.wikipedia.org/wiki/Yesterday
-    title: Yesterday
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-bipm-org-en-publications-si-brochure
+    url: https://www.bipm.org/en/publications/si-brochure
+    title: si-brochure
+    publisher: www.bipm.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -86,18 +87,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: nominal calendar offset
 - id: obs:historical-time:scenario-historical-time-last-week
   name: Last week
-  value: 0.019178082191780823
-  description: A week ago is still inside ordinary memory.
+  value: 0.019164955509924708
+  description: A week ago takes you back to the same weekday one cycle earlier. A Monday lesson or a Friday market can recur on this schedule through months of different lengths. In everyday speech, “last week” can mean any day in the previous calendar week. The marker uses seven days so that it has a single place on the axis.
   description_format: markdown
-  summary_short: A week ago is still inside ordinary memory.
-  description_medium: A week ago is still inside ordinary memory.
+  summary_short: A week ago takes you back to the same weekday one cycle earlier.
+  description_medium: A week ago takes you back to the same weekday one cycle earlier. A Monday lesson or a Friday market can recur on this schedule through months of different lengths. In everyday speech, “last week” can mean any day in the previous calendar week. The marker uses seven days so that it has a single place on the axis.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -105,21 +107,22 @@ items:
     canonical_name: Last week
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      derivation_note: 7 / 365
+      derivation_note: 7 d / 365.25 d per Julian year.
       method: derived
-      original_value_text: '0.019178082191780823'
-      source_basis: Seven days before the present.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Week
-      source_value_text: 7 days
-  source: https://en.wikipedia.org/wiki/Week
+      original_value_text: '0.019164955509924708'
+      source_basis: Nominal offset of one seven-day calendar week, interpreted as the same weekday one week earlier.
+      source_locator: ISO 8601-1:2019, calendar week definition
+      source_unit: d
+      source_url: https://www.iso.org/standard/70907.html
+      source_value_text: 1 calendar week (7 days)
+  source: https://www.iso.org/standard/70907.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-week
-    url: https://en.wikipedia.org/wiki/Week
-    title: Week
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-iso-org-standard-70907-html
+    url: https://www.iso.org/standard/70907.html
+    title: 70907.html
+    publisher: www.iso.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -135,18 +138,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: nominal calendar offset
 - id: obs:historical-time:scenario-historical-time-one-month-ago
   name: One month ago
-  value: 0.0821917808219178
-  description: A month ago is a useful human-scale history anchor.
+  value: 0.08213552361396304
+  description: Thirty days is a useful marker for one month back. Looking from the fifteenth of one month to the fifteenth of the preceding month can span anything from 28 to 31 days, depending on the month and whether it is a leap year. Four seven-day weeks cover a common-year February from its first day through its last.
   description_format: markdown
-  summary_short: A month ago is a useful human-scale history anchor.
-  description_medium: A month ago is a useful human-scale history anchor.
+  summary_short: Thirty days is a useful marker for one month back.
+  description_medium: Thirty days is a useful marker for one month back. Looking from the fifteenth of one month to the fifteenth of the preceding month can span anything from 28 to 31 days, depending on the month and whether it is a leap year. Four seven-day weeks cover a common-year February from its first day through its last.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -154,21 +158,22 @@ items:
     canonical_name: One month ago
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      derivation_note: 30 / 365
+      derivation_note: 30 d / 365.25 d per Julian year.
       method: derived
-      original_value_text: '0.0821917808219178'
-      source_basis: Thirty days before the present.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Month
-      source_value_text: 30 days
-  source: https://en.wikipedia.org/wiki/Month
+      original_value_text: '0.08213552361396304'
+      source_basis: One representative offset within the Gregorian calendar's 28- to 31-day month lengths.
+      source_locator: U.S. Naval Observatory, Introduction to Calendars, Gregorian calendar
+      source_unit: d
+      source_url: https://aa.usno.navy.mil/faq/calendars
+      source_value_text: 30 days (representative Gregorian month)
+  source: https://aa.usno.navy.mil/faq/calendars
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-month
-    url: https://en.wikipedia.org/wiki/Month
-    title: Month
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-aa-usno-navy-mil-faq-calendars
+    url: https://aa.usno.navy.mil/faq/calendars
+    title: calendars
+    publisher: aa.usno.navy.mil
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -184,18 +189,70 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
-- id: obs:historical-time:scenario-historical-time-covid-19-pandemic-start
-  name: COVID-19 pandemic start
-  value: 6.0
-  description: The pandemic is recent enough to feel current but old enough to measure in years.
+  qualifiers:
+    measurement: nominal calendar offset
+- id: obs:historical-time:scenario-historical-time-one-year-ago
+  name: One year ago
+  value: 1.0
+  description: One year back is roughly one cycle of the seasons. An annual event can return to the same calendar date after 365 or 366 days, landing on a different weekday each time. The [Gregorian calendar](https://aa.usno.navy.mil/faq/leap_years) adds leap days to keep those dates from steadily drifting through the seasons. That keeps a harvest festival in roughly the same part of the growing year.
   description_format: markdown
-  summary_short: The pandemic is recent enough to feel current but old enough to measure in years.
-  description_medium: The pandemic is recent enough to feel current but old enough to measure in years.
+  summary_short: One year back is roughly one cycle of the seasons.
+  description_medium: One year back is roughly one cycle of the seasons. An annual event can return to the same calendar date after 365 or 366 days, landing on a different weekday each time. The [Gregorian calendar](https://aa.usno.navy.mil/faq/leap_years) adds leap days to keep those dates from steadily drifting through the seasons. That keeps a harvest festival in roughly the same part of the growing year.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: One year ago
+    ingest_source: dataset/raw/curated/historical-time.json
+    source_trace:
+      derivation_note: 365.25 d / 365.25 d per Julian year.
+      method: derived
+      original_value_text: '1.0'
+      source_basis: Nominal one-year offset. The axis day conversion uses a fixed Julian year.
+      source_locator: U.S. Naval Observatory, Astronomical Almanac glossary, calendar year and Julian year entries
+      source_unit: d
+      source_url: https://aa.usno.navy.mil/faq/asa_glossary
+      source_value_text: 365.25 days (1 Julian year)
+  source: https://aa.usno.navy.mil/faq/asa_glossary
+  source_count: 2
+  sources:
+  - id: src:https-aa-usno-navy-mil-faq-asa-glossary
+    url: https://aa.usno.navy.mil/faq/asa_glossary
+    title: asa glossary
+    publisher: aa.usno.navy.mil
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-historical-time-json
+    url: repo://dataset/raw/curated/historical-time.json
+    title: dataset/raw/curated/historical-time.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: nominal calendar offset
+- id: obs:historical-time:scenario-historical-time-covid-19-pandemic-start
+  name: COVID-19 pandemic start
+  value: 6.0
+  description: On March 11, 2020, the World Health Organization characterized COVID-19 as a pandemic, less than three months after the [first reports from Wuhan](https://www.who.int/emergencies/diseases/novel-coronavirus-2019/events-as-they-happen). At that briefing, WHO reported cases in 114 countries. The number of reported cases outside China had increased thirteenfold in just two weeks, a measure of how quickly the outbreak was spreading across borders.
+  description_format: markdown
+  summary_short: On March 11, 2020, the World Health Organization characterized COVID-19 as a pandemic.
+  description_medium: On March 11, 2020, the World Health Organization characterized COVID-19 as a pandemic, less than three months after the [first reports from Wuhan](https://www.who.int/emergencies/diseases/novel-coronavirus-2019/events-as-they-happen). At that briefing, WHO reported cases in 114 countries. The number of reported cases outside China had increased thirteenfold in just two weeks, a measure of how quickly the outbreak was spreading across borders.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -203,21 +260,22 @@ items:
     canonical_name: COVID-19 pandemic start
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      derivation_note: 2026 - 2020
+      derivation_note: 2026 − 2020 = 6 years at calendar-year resolution.
       method: derived
       original_value_text: '6.0'
-      source_basis: Roughly six years before 2026.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/COVID-19_pandemic
-      source_value_text: '2020'
-  source: https://en.wikipedia.org/wiki/COVID-19_pandemic
+      source_basis: The date WHO publicly characterized COVID-19 as a pandemic.
+      source_locator: WHO Director-General's media briefing, 11 March 2020
+      source_unit: CE calendar date
+      source_url: https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---11-march-2020
+      source_value_text: 11 March 2020
+  source: https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---11-march-2020
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-covid-19-pandemic
-    url: https://en.wikipedia.org/wiki/COVID-19_pandemic
-    title: COVID-19 pandemic
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-who-int-news-room-speeches-item-who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19-11-march-2020
+    url: https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---11-march-2020
+    title: who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---11-march-2020
+    publisher: www.who.int
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -233,18 +291,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    reference_year: '2026'
 - id: obs:historical-time:scenario-historical-time-first-iphone-release
   name: First iPhone release
   value: 19.0
-  description: Consumer-tech history makes a useful near-past anchor.
+  description: The original iPhone went on sale in the United States on June 29, 2007, nearly six months after its unveiling. Its touchscreen put a phone, an iPod and a web browser behind the same piece of glass. Mobile software changed again the following year, when the [App Store](https://www.apple.com/newsroom/2018/07/app-store-turns-10/) opened with 500 apps.
   description_format: markdown
-  summary_short: Consumer-tech history makes a useful near-past anchor.
-  description_medium: Consumer-tech history makes a useful near-past anchor.
+  summary_short: The original iPhone went on sale in the United States on June 29, 2007.
+  description_medium: The original iPhone went on sale in the United States on June 29, 2007, nearly six months after its unveiling. Its touchscreen put a phone, an iPod and a web browser behind the same piece of glass. Mobile software changed again the following year, when the [App Store](https://www.apple.com/newsroom/2018/07/app-store-turns-10/) opened with 500 apps.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -252,21 +311,22 @@ items:
     canonical_name: First iPhone release
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      derivation_note: 2026 - 2007
+      derivation_note: 2026 − 2007 = 19 years at calendar-year resolution.
       method: derived
       original_value_text: '19.0'
-      source_basis: Roughly nineteen years before 2026.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/IPhone_(1st_generation)
-      source_value_text: '2007'
-  source: https://en.wikipedia.org/wiki/IPhone_(1st_generation)
+      source_basis: First U.S. retail availability, following Apple's January announcement.
+      source_locator: Apple Newsroom, June 28, 2007, release announcement
+      source_unit: CE calendar date
+      source_url: https://www.apple.com/newsroom/2007/06/28iPhone-Premieres-This-Friday-Night-at-Apple-Retail-Stores/
+      source_value_text: 29 June 2007
+  source: https://www.apple.com/newsroom/2007/06/28iPhone-Premieres-This-Friday-Night-at-Apple-Retail-Stores/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-iphone-1st-generation
-    url: https://en.wikipedia.org/wiki/IPhone_(1st_generation)
-    title: IPhone (1st generation)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-apple-com-newsroom-2007-06-28iphone-premieres-this-friday-night-at-apple-retail-stores
+    url: https://www.apple.com/newsroom/2007/06/28iPhone-Premieres-This-Friday-Night-at-Apple-Retail-Stores/
+    title: 28iPhone-Premieres-This-Friday-Night-at-Apple-Retail-Stores
+    publisher: www.apple.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -282,18 +342,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    reference_year: '2026'
 - id: obs:historical-time:scenario-historical-time-fall-of-the-berlin-wall
   name: Fall of the Berlin Wall
   value: 37.0
-  description: A pivotal late-20th-century event.
+  description: East Berliners began crossing the Wall freely on the night of November 9, 1989. A confusing announcement about travel rules brought crowds to the checkpoints, and guards at Bornholmer Straße opened their barrier before midnight. In a few hours, the border built in 1961 became passable in both directions. Germany reunited the following year.
   description_format: markdown
-  summary_short: A pivotal late-20th-century event.
-  description_medium: A pivotal late-20th-century event.
+  summary_short: East Berliners began crossing the Wall freely on the night of November 9, 1989.
+  description_medium: East Berliners began crossing the Wall freely on the night of November 9, 1989. A confusing announcement about travel rules brought crowds to the checkpoints, and guards at Bornholmer Straße opened their barrier before midnight. In a few hours, the border built in 1961 became passable in both directions. Germany reunited the following year.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -301,21 +362,22 @@ items:
     canonical_name: Fall of the Berlin Wall
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      derivation_note: 2026 - 1989
+      derivation_note: 2026 − 1989 = 37 years at calendar-year resolution.
       method: derived
       original_value_text: '37.0'
-      source_basis: Roughly thirty-seven years before 2026.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Berlin_Wall
-      source_value_text: '1989'
-  source: https://en.wikipedia.org/wiki/Berlin_Wall
+      source_basis: The first East Berlin crossing opened to crowds at Bornholmer Straße.
+      source_locator: Berlin State Monuments Office, history of the Bornholmer Straße crossing
+      source_unit: CE calendar date
+      source_url: https://www.berlin.de/landesdenkmalamt/denkmale/highlight-berliner-mauer/mauer-denkmale/bornholmer-strasse-649637.en.php
+      source_value_text: 9 November 1989
+  source: https://www.berlin.de/landesdenkmalamt/denkmale/highlight-berliner-mauer/mauer-denkmale/bornholmer-strasse-649637.en.php
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-berlin-wall
-    url: https://en.wikipedia.org/wiki/Berlin_Wall
-    title: Berlin Wall
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-berlin-de-landesdenkmalamt-denkmale-highlight-berliner-mauer-mauer-denkmale-bornholmer-strasse-649637-en-php
+    url: https://www.berlin.de/landesdenkmalamt/denkmale/highlight-berliner-mauer/mauer-denkmale/bornholmer-strasse-649637.en.php
+    title: bornholmer-strasse-649637.en.php
+    publisher: www.berlin.de
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -331,18 +393,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    reference_year: '2026'
 - id: obs:historical-time:scenario-historical-time-moon-landing
   name: Moon landing
   value: 57.0
-  description: Apollo 11 is a standard recent-history anchor.
+  description: Apollo 11 touched down in the Moon's Sea of Tranquility on July 20, 1969. Eight years had passed since President Kennedy [challenged the United States to land people on the Moon](https://www.nasa.gov/history/the-decision-to-go-to-the-moon/). Even after the landing, nearly six and a half hours passed before Neil Armstrong stepped onto the surface, just after midnight on July 21 in Coordinated Universal Time.
   description_format: markdown
-  summary_short: Apollo 11 is a standard recent-history anchor.
-  description_medium: Apollo 11 is a standard recent-history anchor.
+  summary_short: Apollo 11 touched down in the Moon's Sea of Tranquility on July 20, 1969.
+  description_medium: Apollo 11 touched down in the Moon's Sea of Tranquility on July 20, 1969. Eight years had passed since President Kennedy [challenged the United States to land people on the Moon](https://www.nasa.gov/history/the-decision-to-go-to-the-moon/). Even after the landing, nearly six and a half hours passed before Neil Armstrong stepped onto the surface, just after midnight on July 21 in Coordinated Universal Time.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -350,21 +413,22 @@ items:
     canonical_name: Moon landing
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      derivation_note: 2026 - 1969
+      derivation_note: 2026 − 1969 = 57 years at calendar-year resolution.
       method: derived
       original_value_text: '57.0'
-      source_basis: Roughly fifty-seven years before 2026.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Apollo_11
-      source_value_text: '1969'
-  source: https://en.wikipedia.org/wiki/Apollo_11
+      source_basis: Touchdown of Apollo 11's lunar module Eagle in the Sea of Tranquility.
+      source_locator: NASA Space Science Data Coordinated Archive, Apollo 11 mission chronology
+      source_unit: CE calendar date
+      source_url: https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo11info.html
+      source_value_text: 20 July 1969, 20:17 UTC
+  source: https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo11info.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-apollo-11
-    url: https://en.wikipedia.org/wiki/Apollo_11
-    title: Apollo 11
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-nssdc-gsfc-nasa-gov-planetary-lunar-apollo11info-html
+    url: https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo11info.html
+    title: apollo11info.html
+    publisher: NASA
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -380,18 +444,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    reference_year: '2026'
 - id: obs:historical-time:scenario-historical-time-start-of-world-war-ii
   name: Start of World War II
   value: 87.0
-  description: The war sits just outside living-memory range for most people.
+  description: Germany's invasion of Poland on September 1, 1939 marks the start of World War II in Europe. Britain and France declared war on Germany two days later. The origins of the war span more than one region. In East Asia, full-scale war between China and Japan had already begun in [1937](https://encyclopedia.ushmm.org/content/en/article/world-war-ii-key-dates).
   description_format: markdown
-  summary_short: The war sits just outside living-memory range for most people.
-  description_medium: The war sits just outside living-memory range for most people.
+  summary_short: Germany's invasion of Poland on September 1, 1939 marks the start of World War II in Europe.
+  description_medium: Germany's invasion of Poland on September 1, 1939 marks the start of World War II in Europe. Britain and France declared war on Germany two days later. The origins of the war span more than one region. In East Asia, full-scale war between China and Japan had already begun in [1937](https://encyclopedia.ushmm.org/content/en/article/world-war-ii-key-dates).
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -399,21 +464,22 @@ items:
     canonical_name: Start of World War II
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      derivation_note: 2026 - 1939
+      derivation_note: 2026 − 1939 = 87 years at calendar-year resolution.
       method: derived
       original_value_text: '87.0'
-      source_basis: Roughly eighty-seven years before 2026.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/World_War_II
-      source_value_text: '1939'
-  source: https://en.wikipedia.org/wiki/World_War_II
+      source_basis: Germany invaded Poland, the conventional start of World War II in Europe.
+      source_locator: United States Holocaust Memorial Museum, September 1 and September 3 timeline entries
+      source_unit: CE calendar date
+      source_url: https://encyclopedia.ushmm.org/content/en/article/1939-key-dates
+      source_value_text: 1 September 1939
+  source: https://encyclopedia.ushmm.org/content/en/article/1939-key-dates
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-world-war-ii
-    url: https://en.wikipedia.org/wiki/World_War_II
-    title: World War II
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-encyclopedia-ushmm-org-content-en-article-1939-key-dates
+    url: https://encyclopedia.ushmm.org/content/en/article/1939-key-dates
+    title: 1939-key-dates
+    publisher: encyclopedia.ushmm.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -429,18 +495,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    reference_year: '2026'
 - id: obs:historical-time:scenario-historical-time-us-declaration-of-independence
   name: US Declaration of Independence
   value: 250.0
-  description: A quarter-millennium civic-history anchor.
+  description: The Continental Congress adopted the Declaration of Independence on July 4, 1776. Fighting had already begun the previous year, and Congress had voted for independence two days earlier. The text set out the colonies' reasons for breaking with Britain. Most delegates signed the familiar parchment copy on August 2, almost a month after the date it bears.
   description_format: markdown
-  summary_short: A quarter-millennium civic-history anchor.
-  description_medium: A quarter-millennium civic-history anchor.
+  summary_short: The Continental Congress adopted the Declaration of Independence on July 4, 1776.
+  description_medium: The Continental Congress adopted the Declaration of Independence on July 4, 1776. Fighting had already begun the previous year, and Congress had voted for independence two days earlier. The text set out the colonies' reasons for breaking with Britain. Most delegates signed the familiar parchment copy on August 2, almost a month after the date it bears.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -448,21 +515,22 @@ items:
     canonical_name: US Declaration of Independence
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      derivation_note: 2026 - 1776
+      derivation_note: 2026 − 1776 = 250 years at calendar-year resolution.
       method: derived
       original_value_text: '250.0'
-      source_basis: Roughly two hundred fifty years before 2026.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence
-      source_value_text: '1776'
-  source: https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence
+      source_basis: The Second Continental Congress adopted the text of the Declaration.
+      source_locator: U.S. National Archives, introductory chronology and transcript
+      source_unit: CE calendar date
+      source_url: https://www.archives.gov/milestone-documents/declaration-of-independence
+      source_value_text: 4 July 1776
+  source: https://www.archives.gov/milestone-documents/declaration-of-independence
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-united-states-declaration-of-independence
-    url: https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence
-    title: United States Declaration of Independence
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-archives-gov-milestone-documents-declaration-of-independence
+    url: https://www.archives.gov/milestone-documents/declaration-of-independence
+    title: declaration-of-independence
+    publisher: www.archives.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -478,18 +546,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    reference_year: '2026'
 - id: obs:historical-time:scenario-historical-time-printing-press-in-europe
   name: Printing press in Europe
-  value: 586.0
-  description: Printing transformed information culture on a civilizational timescale.
+  value: 571.0
+  description: Gutenberg's Bible was probably completed in Mainz around 1455. Individual metal letters could be assembled into a page, inked for many impressions, then rearranged to make the next page. That reuse helped expand book production in Europe. In Korea, the surviving [Jikji](https://media.unesco.org/sites/default/files/webform/mow001/korea_buljo_jikj_simch_yo_jeol.pdf) was printed with movable metal type in 1377, nearly eighty years before the Gutenberg Bible.
   description_format: markdown
-  summary_short: Printing transformed information culture on a civilizational timescale.
-  description_medium: Printing transformed information culture on a civilizational timescale.
+  summary_short: Gutenberg's Bible was probably completed in Mainz around 1455.
+  description_medium: Gutenberg's Bible was probably completed in Mainz around 1455. Individual metal letters could be assembled into a page, inked for many impressions, then rearranged to make the next page. That reuse helped expand book production in Europe. In Korea, the surviving [Jikji](https://media.unesco.org/sites/default/files/webform/mow001/korea_buljo_jikj_simch_yo_jeol.pdf) was printed with movable metal type in 1377, nearly eighty years before the Gutenberg Bible.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -497,21 +566,22 @@ items:
     canonical_name: Printing press in Europe
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      derivation_note: 2026 - 1440
+      derivation_note: 2026 − 1455 = 571 years at calendar-year resolution.
       method: derived
-      original_value_text: '586.0'
-      source_basis: Roughly five hundred eighty-six years before 2026.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Printing_press
-      source_value_text: '1440'
-  source: https://en.wikipedia.org/wiki/Printing_press
+      original_value_text: '571.0'
+      source_basis: Probable completion of the Gutenberg Bible in Mainz, a surviving benchmark for European metal movable-type printing.
+      source_locator: Library of Congress, Gutenberg Bible exhibit and catalog caption
+      source_unit: CE calendar date
+      source_url: https://www.loc.gov/exhibits/bibles/the-gutenberg-bible.html
+      source_value_text: circa 1455 CE
+  source: https://www.loc.gov/exhibits/bibles/the-gutenberg-bible.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-printing-press
-    url: https://en.wikipedia.org/wiki/Printing_press
-    title: Printing press
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-loc-gov-exhibits-bibles-the-gutenberg-bible-html
+    url: https://www.loc.gov/exhibits/bibles/the-gutenberg-bible.html
+    title: the-gutenberg-bible.html
+    publisher: www.loc.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -527,18 +597,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    reference_year: '2026'
 - id: obs:historical-time:scenario-historical-time-magna-carta
   name: Magna Carta
   value: 811.0
-  description: Medieval legal history makes a good near-millennium anchor.
+  description: King John agreed to Magna Carta at Runnymede in June 1215, under pressure from rebel barons. The agreement was repudiated within months. Revised versions issued after John's death kept parts of it alive, including language about lawful judgment that later readers connected to [due process](https://www.parliament.uk/magnacarta/). The charter took on much of its legal influence long after 1215.
   description_format: markdown
-  summary_short: Medieval legal history makes a good near-millennium anchor.
-  description_medium: Medieval legal history makes a good near-millennium anchor.
+  summary_short: King John agreed to Magna Carta at Runnymede in June 1215.
+  description_medium: King John agreed to Magna Carta at Runnymede in June 1215, under pressure from rebel barons. The agreement was repudiated within months. Revised versions issued after John's death kept parts of it alive, including language about lawful judgment that later readers connected to [due process](https://www.parliament.uk/magnacarta/). The charter took on much of its legal influence long after 1215.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -546,21 +617,22 @@ items:
     canonical_name: Magna Carta
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      derivation_note: 2026 - 1215
+      derivation_note: 2026 − 1215 = 811 years at calendar-year resolution.
       method: derived
       original_value_text: '811.0'
-      source_basis: Roughly eight hundred eleven years before 2026.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Magna_Carta
-      source_value_text: '1215'
-  source: https://en.wikipedia.org/wiki/Magna_Carta
+      source_basis: Date of King John's agreement to the charter at Runnymede.
+      source_locator: The National Archives, Magna Carta collection entry
+      source_unit: CE calendar date
+      source_url: https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/medieval/magna-carta/
+      source_value_text: 15 June 1215
+  source: https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/medieval/magna-carta/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-magna-carta
-    url: https://en.wikipedia.org/wiki/Magna_Carta
-    title: Magna Carta
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-nationalarchives-gov-uk-explore-the-collection-explore-by-time-period-medieval-magna-carta
+    url: https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/medieval/magna-carta/
+    title: magna-carta
+    publisher: www.nationalarchives.gov.uk
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -576,18 +648,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    reference_year: '2026'
 - id: obs:historical-time:scenario-historical-time-norman-conquest-of-england
   name: Norman conquest of England
   value: 960.0
-  description: A familiar one-millennium-scale event.
+  description: William of Normandy defeated King Harold at Hastings on October 14, 1066, and was crowned on Christmas Day. The conquest reshaped who held land and power over the following decades. The [Domesday Book](https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/medieval/domesday-book/), a survey recording landholdings and their values, gives a picture of that transformation twenty years after the battle.
   description_format: markdown
-  summary_short: A familiar one-millennium-scale event.
-  description_medium: A familiar one-millennium-scale event.
+  summary_short: William of Normandy defeated King Harold at Hastings on October 14, 1066.
+  description_medium: William of Normandy defeated King Harold at Hastings on October 14, 1066, and was crowned on Christmas Day. The conquest reshaped who held land and power over the following decades. The [Domesday Book](https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/medieval/domesday-book/), a survey recording landholdings and their values, gives a picture of that transformation twenty years after the battle.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -595,21 +668,22 @@ items:
     canonical_name: Norman conquest of England
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      derivation_note: 2026 - 1066
+      derivation_note: 2026 − 1066 = 960 years at calendar-year resolution.
       method: derived
       original_value_text: '960.0'
-      source_basis: Roughly nine hundred sixty years before 2026.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Norman_Conquest
-      source_value_text: '1066'
-  source: https://en.wikipedia.org/wiki/Norman_Conquest
+      source_basis: The Battle of Hastings anchors the wider Norman conquest.
+      source_locator: English Heritage, 1066 and the Norman Conquest overview
+      source_unit: CE calendar date
+      source_url: https://www.english-heritage.org.uk/learn/histories/1066-and-the-norman-conquest/
+      source_value_text: 14 October 1066
+  source: https://www.english-heritage.org.uk/learn/histories/1066-and-the-norman-conquest/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-norman-conquest
-    url: https://en.wikipedia.org/wiki/Norman_Conquest
-    title: Norman Conquest
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-english-heritage-org-uk-learn-histories-1066-and-the-norman-conquest
+    url: https://www.english-heritage.org.uk/learn/histories/1066-and-the-norman-conquest/
+    title: 1066-and-the-norman-conquest
+    publisher: www.english-heritage.org.uk
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -625,18 +699,70 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
-- id: obs:historical-time:scenario-historical-time-bronze-age-collapse
-  name: Bronze Age collapse
-  value: 3200.0
-  description: An entire Mediterranean world-system fell apart on this timescale.
+  qualifiers:
+    reference_year: '2026'
+- id: obs:historical-time:scenario-historical-time-vesuvius-buries-pompeii
+  name: Vesuvius buries Pompeii
+  value: 1947.0
+  description: An eruption of Mount Vesuvius buried Pompeii and Herculaneum in 79 CE. The volcanic deposits preserved houses, wall paintings and everyday objects together, fixing a cross-section of Roman life to a single eruption. Excavations began in the eighteenth century, so nearly seventeen centuries passed between the burial and the first sustained work to uncover the towns.
   description_format: markdown
-  summary_short: An entire Mediterranean world-system fell apart on this timescale.
-  description_medium: An entire Mediterranean world-system fell apart on this timescale.
+  summary_short: An eruption of Mount Vesuvius buried Pompeii and Herculaneum in 79 CE.
+  description_medium: An eruption of Mount Vesuvius buried Pompeii and Herculaneum in 79 CE. The volcanic deposits preserved houses, wall paintings and everyday objects together, fixing a cross-section of Roman life to a single eruption. Excavations began in the eighteenth century, so nearly seventeen centuries passed between the burial and the first sustained work to uncover the towns.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Vesuvius buries Pompeii
+    ingest_source: dataset/raw/curated/historical-time.json
+    source_trace:
+      derivation_note: 2026 − 79 = 1947 years at calendar-year resolution.
+      method: derived
+      original_value_text: '1947.0'
+      source_basis: The eruption of Mount Vesuvius that buried Pompeii and Herculaneum. The chart uses the year.
+      source_locator: UNESCO World Heritage Centre, Archaeological Areas of Pompei, Herculaneum and Torre Annunziata
+      source_unit: CE calendar date
+      source_url: https://whc.unesco.org/en/list/829/
+      source_value_text: 79 CE
+  source: https://whc.unesco.org/en/list/829/
+  source_count: 2
+  sources:
+  - id: src:https-whc-unesco-org-en-list-829
+    url: https://whc.unesco.org/en/list/829/
+    title: '829'
+    publisher: whc.unesco.org
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-historical-time-json
+    url: repo://dataset/raw/curated/historical-time.json
+    title: dataset/raw/curated/historical-time.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    reference_year: '2026'
+- id: obs:historical-time:scenario-historical-time-bronze-age-collapse
+  name: Bronze Age collapse
+  value: 3200.0
+  description: Around 1200 BCE, palaces and trading cities across the eastern Mediterranean declined or fell. At the Syrian port of [Ugarit](https://82nd-and-fifth.metmuseum.org/toah/ht/03/wae.html), written records and a layer of destruction help pin the upheaval to the early twelfth century BCE. Nearby Gibala was also burned and later rebuilt. Those two cities give a sense of how varied the aftermath was across the region.
+  description_format: markdown
+  summary_short: Around 1200 BCE, palaces and trading cities across the eastern Mediterranean declined or fell.
+  description_medium: Around 1200 BCE, palaces and trading cities across the eastern Mediterranean declined or fell. At the Syrian port of [Ugarit](https://82nd-and-fifth.metmuseum.org/toah/ht/03/wae.html), written records and a layer of destruction help pin the upheaval to the early twelfth century BCE. Nearby Gibala was also burned and later rebuilt. Those two cities give a sense of how varied the aftermath was across the region.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -644,20 +770,22 @@ items:
     canonical_name: Bronze Age collapse
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      method: direct
+      derivation_note: 2026 + 1200 − 1 = 3,225 nominal years across the BCE/CE boundary (no year zero), rounded to the nearest century.
+      method: derived
       original_value_text: '3200.0'
-      source_basis: About 3.2 thousand years ago.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Late_Bronze_Age_collapse
-      source_value_text: 1200 BCE
-  source: https://en.wikipedia.org/wiki/Late_Bronze_Age_collapse
+      source_basis: Representative date for a staggered eastern Mediterranean transition. Ugarit's destruction is dated to 1194–1175 BCE in the source.
+      source_locator: Kaniewski et al. (2010), abstract and introduction
+      source_unit: BCE calendar date
+      source_url: https://leilan.yale.edu/sites/default/files/publications/article-specific/kaniewski_et_al_acc_east_med_2010_qr.pdf
+      source_value_text: around 1200 BCE
+  source: https://leilan.yale.edu/sites/default/files/publications/article-specific/kaniewski_et_al_acc_east_med_2010_qr.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-late-bronze-age-collapse
-    url: https://en.wikipedia.org/wiki/Late_Bronze_Age_collapse
-    title: Late Bronze Age collapse
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-leilan-yale-edu-sites-default-files-publications-article-specific-kaniewski-et-al-acc-east-med-2010-qr-pdf
+    url: https://leilan.yale.edu/sites/default/files/publications/article-specific/kaniewski_et_al_acc_east_med_2010_qr.pdf
+    title: kaniewski et al acc east med 2010 qr.pdf
+    publisher: leilan.yale.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -672,19 +800,20 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    reference_year: '2026'
 - id: obs:historical-time:scenario-historical-time-construction-of-the-great-pyramid
   name: Construction of the Great Pyramid
-  value: 4550.0
-  description: The pyramids bridge written history and archaeology.
+  value: 4575.0
+  description: Khufu's Great Pyramid was built at Giza around 2550 BCE. It was the first of the plateau's three great pyramids, followed by those of Khafre and Menkaure. The monuments belong to successive reigns of Egypt's Fourth Dynasty, part of the [Old Kingdom](https://www.metmuseum.org/essays/egypt-in-the-old-kingdom-ca-2649-2130-b-c), and stood for more than two millennia before the Roman destruction of Pompeii.
   description_format: markdown
-  summary_short: The pyramids bridge written history and archaeology.
-  description_medium: The pyramids bridge written history and archaeology.
+  summary_short: Khufu's Great Pyramid was built at Giza around 2550 BCE.
+  description_medium: Khufu's Great Pyramid was built at Giza around 2550 BCE. It was the first of the plateau's three great pyramids, followed by those of Khafre and Menkaure. The monuments belong to successive reigns of Egypt's Fourth Dynasty, part of the [Old Kingdom](https://www.metmuseum.org/essays/egypt-in-the-old-kingdom-ca-2649-2130-b-c), and stood for more than two millennia before the Roman destruction of Pompeii.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -692,20 +821,22 @@ items:
     canonical_name: Construction of the Great Pyramid
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      method: direct
-      original_value_text: '4550.0'
-      source_basis: About 4.55 thousand years before the present.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza
-      source_value_text: 2550 BCE
-  source: https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza
+      derivation_note: 2026 + 2550 − 1 = 4,575 nominal years across the BCE/CE boundary (no year zero).
+      method: derived
+      original_value_text: '4575.0'
+      source_basis: Approximate construction benchmark in Khufu's Fourth Dynasty reign.
+      source_locator: Harvard Digital Giza, Introduction to Giza, The Great Pyramid
+      source_unit: BCE calendar date
+      source_url: https://giza.fas.harvard.edu/gizaintro/
+      source_value_text: circa 2550 BCE
+  source: https://giza.fas.harvard.edu/gizaintro/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-great-pyramid-of-giza
-    url: https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza
-    title: Great Pyramid of Giza
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-giza-fas-harvard-edu-gizaintro
+    url: https://giza.fas.harvard.edu/gizaintro/
+    title: gizaintro
+    publisher: giza.fas.harvard.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -720,19 +851,71 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:historical-time:scenario-historical-time-gobekli-tepe
-  name: Gobekli Tepe
-  value: 11600.0
-  description: The site reaches back near the dawn of agriculture.
+  value_type: derived
+  qualifiers:
+    reference_year: '2026'
+- id: obs:historical-time:scenario-historical-time-early-writing-in-mesopotamia
+  name: Early writing in Mesopotamia
+  value: 5300.0
+  description: Some of the earliest Mesopotamian clay tablets date to roughly 3300 BCE. Their signs and numerals recorded goods and quantities, such as grain, for the institutions that handled them. Over the following centuries the signs developed into [cuneiform](https://www.metmuseum.org/essays/the-origins-of-writing), a script that could record the sounds and words of a language as well as an account.
   description_format: markdown
-  summary_short: The site reaches back near the dawn of agriculture.
-  description_medium: The site reaches back near the dawn of agriculture.
+  summary_short: Some of the earliest Mesopotamian clay tablets date to roughly 3300 BCE.
+  description_medium: Some of the earliest Mesopotamian clay tablets date to roughly 3300 BCE. Their signs and numerals recorded goods and quantities, such as grain, for the institutions that handled them. Over the following centuries the signs developed into [cuneiform](https://www.metmuseum.org/essays/the-origins-of-writing), a script that could record the sounds and words of a language as well as an account.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Early writing in Mesopotamia
+    ingest_source: dataset/raw/curated/historical-time.json
+    source_trace:
+      derivation_note: 2026 + 3300 − 1 = 5,325 nominal years across the BCE/CE boundary (no year zero), rounded to the nearest century.
+      method: derived
+      original_value_text: '5300.0'
+      source_basis: Approximate age of the earliest Mesopotamian clay tablets, as discussed in the Met's record for a later tablet.
+      source_locator: Metropolitan Museum of Art, collection record 327385, introductory chronology
+      source_unit: BCE calendar date
+      source_url: https://www.metmuseum.org/art/collection/search/327385
+      source_value_text: circa 3300 BCE
+  source: https://www.metmuseum.org/art/collection/search/327385
+  source_count: 2
+  sources:
+  - id: src:https-www-metmuseum-org-art-collection-search-327385
+    url: https://www.metmuseum.org/art/collection/search/327385
+    title: '327385'
+    publisher: www.metmuseum.org
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-historical-time-json
+    url: repo://dataset/raw/curated/historical-time.json
+    title: dataset/raw/curated/historical-time.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    reference_year: '2026'
+- id: obs:historical-time:scenario-historical-time-gobekli-tepe
+  name: Gobekli Tepe
+  value: 11600.0
+  description: Monumental stone enclosures at Göbekli Tepe began to rise around 9600 BCE in what is now southeastern Türkiye. Their tall T-shaped pillars carry reliefs of wild animals. The site belongs to the early [Neolithic](https://whc.unesco.org/en/list/1635/), when settled communities were taking shape alongside changes in how people obtained food. The earliest enclosures predate Khufu's pyramid by about seven thousand years.
+  description_format: markdown
+  summary_short: Monumental stone enclosures at Göbekli Tepe began to rise around 9600 BCE.
+  description_medium: Monumental stone enclosures at Göbekli Tepe began to rise around 9600 BCE in what is now southeastern Türkiye. Their tall T-shaped pillars carry reliefs of wild animals. The site belongs to the early [Neolithic](https://whc.unesco.org/en/list/1635/), when settled communities were taking shape alongside changes in how people obtained food. The earliest enclosures predate Khufu's pyramid by about seven thousand years.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -740,20 +923,22 @@ items:
     canonical_name: Gobekli Tepe
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      method: direct
+      derivation_note: 2026 + 9600 − 1 = 11,625 nominal years across the BCE/CE boundary (no year zero), rounded to the nearest century.
+      method: derived
       original_value_text: '11600.0'
-      source_basis: About 11.6 thousand years ago.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe
-      source_value_text: 9600 BCE
-  source: https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe
+      source_basis: The point marks the early end of UNESCO's construction range for the site's Neolithic monuments.
+      source_locator: UNESCO World Heritage Centre, description and Outstanding Universal Value
+      source_unit: BCE calendar date
+      source_url: https://whc.unesco.org/en/list/1572/
+      source_value_text: 9600–8200 BCE
+  source: https://whc.unesco.org/en/list/1572/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-g-c3-b6bekli-tepe
-    url: https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe
-    title: Göbekli Tepe
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-whc-unesco-org-en-list-1572
+    url: https://whc.unesco.org/en/list/1572/
+    title: '1572'
+    publisher: whc.unesco.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -768,19 +953,20 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    reference_year: '2026'
 - id: obs:historical-time:scenario-historical-time-agriculture-begins
   name: Agriculture begins
   value: 12000.0
-  description: Farming is recent on evolutionary timescales.
+  description: Farming began to take shape in southwest Asia around 12,000 years ago. In the Fertile Crescent, communities that had long gathered wild plants began tending cereals, and recognizable domestic crops and herds appeared over generations. [Domestication](https://pmc.ncbi.nlm.nih.gov/articles/PMC2575338/) proceeded at different speeds across the region. Different plants and animals entered farming systems independently in other parts of the world.
   description_format: markdown
-  summary_short: Farming is recent on evolutionary timescales.
-  description_medium: Farming is recent on evolutionary timescales.
+  summary_short: Farming began to take shape in southwest Asia around 12,000 years ago.
+  description_medium: Farming began to take shape in southwest Asia around 12,000 years ago. In the Fertile Crescent, communities that had long gathered wild plants began tending cereals, and recognizable domestic crops and herds appeared over generations. [Domestication](https://pmc.ncbi.nlm.nih.gov/articles/PMC2575338/) proceeded at different speeds across the region. Different plants and animals entered farming systems independently in other parts of the world.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -790,18 +976,19 @@ items:
     source_trace:
       method: direct
       original_value_text: '12000.0'
-      source_basis: Representative Neolithic-revolution benchmark.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Neolithic_Revolution
-      source_value_text: 12,000 years ago
-  source: https://en.wikipedia.org/wiki/Neolithic_Revolution
+      source_basis: Approximate early farming benchmark in southwest Asia. It refers to the emergence of agricultural habitats, a multi-millennial transition with earlier evidence of trial cultivation.
+      source_locator: Snir et al. (2015), abstract and introduction
+      source_unit: yr
+      source_url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0131422
+      source_value_text: about 12,000 years ago
+  source: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0131422
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-neolithic-revolution
-    url: https://en.wikipedia.org/wiki/Neolithic_Revolution
-    title: Neolithic Revolution
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-journals-plos-org-plosone-article-id-10-1371-journal-pone-0131422
+    url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0131422
+    title: article
+    publisher: journals.plos.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -817,18 +1004,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    measurement: regional transition benchmark
 - id: obs:historical-time:scenario-historical-time-end-of-last-glacial-maximum
   name: End of last glacial maximum
-  value: 20000.0
-  description: Climate history quickly outruns written history.
+  value: 19000.0
+  description: Around 19,000 years ago, the last interval of maximum global ice extent came to an end. Vast Northern Hemisphere ice sheets began to retreat, sending water back into the oceans. The retreat stretched over millennia, and the [Holocene](https://stratigraphy.org/ICSchart/ChronostratChart2026-06.pdf), the interval that contains the history of farming, began roughly seven thousand years after this benchmark.
   description_format: markdown
-  summary_short: Climate history quickly outruns written history.
-  description_medium: Climate history quickly outruns written history.
+  summary_short: Around 19,000 years ago, the last interval of maximum global ice extent came to an end.
+  description_medium: Around 19,000 years ago, the last interval of maximum global ice extent came to an end. Vast Northern Hemisphere ice sheets began to retreat, sending water back into the oceans. The retreat stretched over millennia, and the [Holocene](https://stratigraphy.org/ICSchart/ChronostratChart2026-06.pdf), the interval that contains the history of farming, began roughly seven thousand years after this benchmark.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -837,19 +1025,20 @@ items:
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
       method: direct
-      original_value_text: '20000.0'
-      source_basis: Representative late-ice-age climatic benchmark.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Last_Glacial_Maximum
-      source_value_text: 20,000 years ago
-  source: https://en.wikipedia.org/wiki/Last_Glacial_Maximum
+      original_value_text: '19000.0'
+      source_basis: Clark et al. date the onset of Northern Hemisphere deglaciation to about 19–20 thousand years ago and the end of the global maximum interval to 19 thousand years ago.
+      source_locator: Clark et al. (2009), abstract and global ice-sheet chronology
+      source_unit: yr
+      source_url: https://doi.org/10.1126/science.1172873
+      source_value_text: 19,000 years ago
+  source: https://doi.org/10.1126/science.1172873
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-last-glacial-maximum
-    url: https://en.wikipedia.org/wiki/Last_Glacial_Maximum
-    title: Last Glacial Maximum
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-doi-org-10-1126-science-1172873
+    url: https://doi.org/10.1126/science.1172873
+    title: science.1172873
+    publisher: doi.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -865,18 +1054,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    measurement: end of the global maximum interval
 - id: obs:historical-time:scenario-historical-time-oldest-cave-art
   name: Oldest cave art
-  value: 45000.0
-  description: Human symbolic culture reaches far back before cities or farming.
+  value: 67800.0
+  description: A hand stencil in an Indonesian cave was made at least 67,800 years ago. It survives on the wall of Liang Metanduno on Muna Island, among paintings from much later visits. The researchers dated [calcite that grew over the pigment](https://news.griffith.edu.au/2026/01/22/worlds-oldest-rock-art-holds-clues-to-early-human-migration-to-australia/). That mineral crust gives a minimum age because the hand was already there when the calcite formed.
   description_format: markdown
-  summary_short: Human symbolic culture reaches far back before cities or farming.
-  description_medium: Human symbolic culture reaches far back before cities or farming.
+  summary_short: A hand stencil in an Indonesian cave was made at least 67,800 years ago.
+  description_medium: A hand stencil in an Indonesian cave was made at least 67,800 years ago. It survives on the wall of Liang Metanduno on Muna Island, among paintings from much later visits. The researchers dated [calcite that grew over the pigment](https://news.griffith.edu.au/2026/01/22/worlds-oldest-rock-art-holds-clues-to-early-human-migration-to-australia/). That mineral crust gives a minimum age because the hand was already there when the calcite formed.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -884,20 +1074,22 @@ items:
     canonical_name: Oldest cave art
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      method: direct
-      original_value_text: '45000.0'
-      source_basis: Representative age for some of the oldest known figurative cave art.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Cave_painting
-      source_value_text: 45,000 years ago
-  source: https://en.wikipedia.org/wiki/Cave_painting
+      derivation_note: 71.6 − 3.8 = 67.8 kyr, the published minimum. Multiply by 1,000 for years.
+      method: derived
+      original_value_text: '67800.0'
+      source_basis: Minimum age of the Liang Metanduno hand stencil (sample LMET2). The overlying calcite dates to 71.6 ± 3.8 thousand years.
+      source_locator: Oktaviana et al. (2026), abstract and Figure 2
+      source_unit: kyr
+      source_url: https://pubmed.ncbi.nlm.nih.gov/41565802/
+      source_value_text: at least 67.8 thousand years ago
+  source: https://pubmed.ncbi.nlm.nih.gov/41565802/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-cave-painting
-    url: https://en.wikipedia.org/wiki/Cave_painting
-    title: Cave painting
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-41565802
+    url: https://pubmed.ncbi.nlm.nih.gov/41565802/
+    title: '41565802'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -912,19 +1104,20 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    measurement: minimum age of the dated stencil
 - id: obs:historical-time:scenario-historical-time-toba-eruption
   name: Toba eruption
   value: 74000.0
-  description: Geologic hazards push deep into prehistory.
+  description: About 74,000 years ago, a huge eruption at Toba spread ash from Sumatra across the Indian Ocean and into South Asia. The same ash layer turns up in sediments far apart, giving researchers a common time marker when they compare environmental records. Dating crystals in the ash by their [argon isotopes](https://pubs.usgs.gov/gip/geotime/radiometric.html) helps pin that marker to the timeline.
   description_format: markdown
-  summary_short: Geologic hazards push deep into prehistory.
-  description_medium: Geologic hazards push deep into prehistory.
+  summary_short: About 74,000 years ago, a huge eruption at Toba spread ash from Sumatra across the Indian Ocean and into South Asia.
+  description_medium: About 74,000 years ago, a huge eruption at Toba spread ash from Sumatra across the Indian Ocean and into South Asia. The same ash layer turns up in sediments far apart, giving researchers a common time marker when they compare environmental records. Dating crystals in the ash by their [argon isotopes](https://pubs.usgs.gov/gip/geotime/radiometric.html) helps pin that marker to the timeline.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -932,20 +1125,22 @@ items:
     canonical_name: Toba eruption
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      method: direct
+      conversion_note: Round 73.88 kyr to 74 kyr, then multiply by 1,000 yr/kyr.
+      method: converted
       original_value_text: '74000.0'
-      source_basis: Representative late-Pleistocene supereruption date.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Toba_catastrophe_theory
-      source_value_text: 74,000 years ago
-  source: https://en.wikipedia.org/wiki/Toba_catastrophe_theory
+      source_basis: Argon-isotope date for the Youngest Toba Tuff, rounded to 74 thousand years.
+      source_locator: Storey et al. (2012), abstract, astronomically calibrated age
+      source_unit: kyr
+      source_url: https://pubmed.ncbi.nlm.nih.gov/23112159/
+      source_value_text: 73.88 ± 0.32 thousand years ago
+  source: https://pubmed.ncbi.nlm.nih.gov/23112159/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-toba-catastrophe-theory
-    url: https://en.wikipedia.org/wiki/Toba_catastrophe_theory
-    title: Toba catastrophe theory
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-23112159
+    url: https://pubmed.ncbi.nlm.nih.gov/23112159/
+    title: '23112159'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -964,15 +1159,15 @@ items:
   qualifiers: {}
 - id: obs:historical-time:scenario-historical-time-emergence-of-homo-sapiens
   name: Emergence of Homo sapiens
-  value: 300000.0
-  description: Our own species is old in historical terms but young in geological ones.
+  value: 315000.0
+  description: Fossils from Jebel Irhoud in Morocco record an early stage of our species about 315,000 years ago. Their faces resemble ours more closely than their elongated braincases do. Researchers dated [heated flint tools](https://www.nature.com/articles/nature22335) from the fossil-bearing layer. The age gives a point by which part of the familiar human form had already evolved.
   description_format: markdown
-  summary_short: Our own species is old in historical terms but young in geological ones.
-  description_medium: Our own species is old in historical terms but young in geological ones.
+  summary_short: Fossils from Jebel Irhoud in Morocco record an early stage of our species about 315,000 years ago.
+  description_medium: Fossils from Jebel Irhoud in Morocco record an early stage of our species about 315,000 years ago. Their faces resemble ours more closely than their elongated braincases do. Researchers dated [heated flint tools](https://www.nature.com/articles/nature22335) from the fossil-bearing layer. The age gives a point by which part of the familiar human form had already evolved.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -980,20 +1175,22 @@ items:
     canonical_name: Emergence of Homo sapiens
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      method: direct
-      original_value_text: '300000.0'
-      source_basis: Representative age for anatomically modern humans.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Homo_sapiens
-      source_value_text: 300,000 years ago
-  source: https://en.wikipedia.org/wiki/Homo_sapiens
+      conversion_note: 315 kyr × 1,000 yr/kyr.
+      method: converted
+      original_value_text: '315000.0'
+      source_basis: Thermoluminescence age of heated flints associated with early Homo sapiens remains at Jebel Irhoud, Morocco.
+      source_locator: Hublin et al. (2017) and companion dating paper by Richter et al. (2017)
+      source_unit: kyr
+      source_url: https://pubmed.ncbi.nlm.nih.gov/28593953/
+      source_value_text: 315 ± 34 thousand years ago
+  source: https://pubmed.ncbi.nlm.nih.gov/28593953/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-homo-sapiens
-    url: https://en.wikipedia.org/wiki/Homo_sapiens
-    title: Homo sapiens
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-28593953
+    url: https://pubmed.ncbi.nlm.nih.gov/28593953/
+    title: '28593953'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1009,18 +1206,70 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
-- id: obs:historical-time:scenario-historical-time-genus-homo-emergence
-  name: Genus Homo emergence
-  value: 2800000.0
-  description: Human lineage history spans millions, not merely thousands, of years.
+  qualifiers:
+    measurement: age of early fossil evidence
+- id: obs:historical-time:scenario-historical-time-fire-at-wonderwerk-cave
+  name: Fire at Wonderwerk Cave
+  value: 1000000.0
+  description: Ash and burned bone record fire inside South Africa's Wonderwerk Cave about a million years ago. The traces occur deep inside the cave, in the same layers as [Acheulean stone tools](https://humanorigins.si.edu/evidence/behavior/stone-tools/early-stone-age-tools). Microscopic examination of the sediment helped establish that the material burned there. It survived from a time hundreds of thousands of years before our species appears in the fossil record.
   description_format: markdown
-  summary_short: Human lineage history spans millions, not merely thousands, of years.
-  description_medium: Human lineage history spans millions, not merely thousands, of years.
+  summary_short: Ash and burned bone record fire inside South Africa's Wonderwerk Cave about a million years ago.
+  description_medium: Ash and burned bone record fire inside South Africa's Wonderwerk Cave about a million years ago. The traces occur deep inside the cave, in the same layers as [Acheulean stone tools](https://humanorigins.si.edu/evidence/behavior/stone-tools/early-stone-age-tools). Microscopic examination of the sediment helped establish that the material burned there. It survived from a time hundreds of thousands of years before our species appears in the fossil record.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Fire at Wonderwerk Cave
+    ingest_source: dataset/raw/curated/historical-time.json
+    source_trace:
+      conversion_note: 1 Myr × 1,000,000 yr/Myr.
+      method: converted
+      original_value_text: '1000000.0'
+      source_basis: Age of cave sediments containing plant ash and burned bones from an early archaeological layer.
+      source_locator: Berna et al. (2012), abstract and Supporting Information
+      source_unit: Myr
+      source_url: https://doi.org/10.1073/pnas.1117620109
+      source_value_text: approximately 1 million years ago
+  source: https://doi.org/10.1073/pnas.1117620109
+  source_count: 2
+  sources:
+  - id: src:https-doi-org-10-1073-pnas-1117620109
+    url: https://doi.org/10.1073/pnas.1117620109
+    title: pnas.1117620109
+    publisher: doi.org
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-historical-time-json
+    url: repo://dataset/raw/curated/historical-time.json
+    title: dataset/raw/curated/historical-time.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: age of archaeological layer
+- id: obs:historical-time:scenario-historical-time-genus-homo-emergence
+  name: Genus Homo emergence
+  value: 2800000.0
+  description: A jaw from Ethiopia places early members of the human genus about 2.8 million years back. The jaw and teeth from Ledi-Geraru combine features of earlier [australopiths](https://humanorigins.si.edu/evidence/human-fossils/species/australopithecus-afarensis) with traits seen in later members of Homo. The fossil shows that the genus was already present roughly two and a half million years before the earliest fossils assigned to our own species.
+  description_format: markdown
+  summary_short: A jaw from Ethiopia places early members of the human genus about 2.8 million years back.
+  description_medium: A jaw from Ethiopia places early members of the human genus about 2.8 million years back. The jaw and teeth from Ledi-Geraru combine features of earlier [australopiths](https://humanorigins.si.edu/evidence/human-fossils/species/australopithecus-afarensis) with traits seen in later members of Homo. The fossil shows that the genus was already present roughly two and a half million years before the earliest fossils assigned to our own species.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1028,20 +1277,73 @@ items:
     canonical_name: Genus Homo emergence
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      method: direct
+      conversion_note: Use 2.80 Myr, the older end of the interval, and multiply by 1,000,000 yr/Myr.
+      method: converted
       original_value_text: '2800000.0'
-      source_basis: Representative early-Homo timescale.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Homo
-      source_value_text: 2.8 million years ago
-  source: https://en.wikipedia.org/wiki/Homo
+      source_basis: Older rounded end of the dated interval for LD 350-1 at Ledi-Geraru, Ethiopia.
+      source_locator: Villmoare et al. (2015), abstract and description of LD 350-1
+      source_unit: Myr
+      source_url: https://pubmed.ncbi.nlm.nih.gov/25739410/
+      source_value_text: 2.80–2.75 million years ago
+  source: https://pubmed.ncbi.nlm.nih.gov/25739410/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-homo
-    url: https://en.wikipedia.org/wiki/Homo
-    title: Homo
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-25739410
+    url: https://pubmed.ncbi.nlm.nih.gov/25739410/
+    title: '25739410'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-historical-time-json
+    url: repo://dataset/raw/curated/historical-time.json
+    title: dataset/raw/curated/historical-time.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: representative age of early fossil evidence
+- id: obs:historical-time:scenario-historical-time-messinian-salinity-crisis-begins
+  name: Messinian salinity crisis begins
+  value: 5960000.0
+  description: Thick salt deposits began to form in the Mediterranean nearly six million years ago. Restricted exchange with the Atlantic let evaporation concentrate seawater until minerals accumulated on the basin floor. Those buried layers record an episode lasting hundreds of thousands of years, ending around 5.33 million years ago as the Mediterranean reconnected with the Atlantic.
+  description_format: markdown
+  summary_short: Thick salt deposits began to form in the Mediterranean nearly six million years ago.
+  description_medium: Thick salt deposits began to form in the Mediterranean nearly six million years ago. Restricted exchange with the Atlantic let evaporation concentrate seawater until minerals accumulated on the basin floor. Those buried layers record an episode lasting hundreds of thousands of years, ending around 5.33 million years ago as the Mediterranean reconnected with the Atlantic.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Messinian salinity crisis begins
+    ingest_source: dataset/raw/curated/historical-time.json
+    source_trace:
+      conversion_note: 5.96 Myr × 1,000,000 yr/Myr.
+      method: converted
+      original_value_text: '5960000.0'
+      source_basis: Published onset of Mediterranean evaporite deposition as dated by Krijgsman et al.
+      source_locator: Krijgsman et al. (1999), abstract and chronology of the onset
+      source_unit: Myr
+      source_url: https://doi.org/10.1038/23231
+      source_value_text: 5.96 ± 0.02 million years ago
+  source: https://doi.org/10.1038/23231
+  source_count: 2
+  sources:
+  - id: src:https-doi-org-10-1038-23231
+    url: https://doi.org/10.1038/23231
+    title: '23231'
+    publisher: doi.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1058,17 +1360,68 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers: {}
-- id: obs:historical-time:scenario-historical-time-k-pg-extinction
-  name: K-Pg extinction
-  value: 66000000.0
-  description: The end of the non-avian dinosaurs is a familiar deep-time anchor.
+- id: obs:historical-time:scenario-historical-time-antarctic-ice-sheet-expansion
+  name: Antarctic ice sheet expansion
+  value: 34000000.0
+  description: Antarctica acquired a large ice sheet about 34 million years ago, around the transition from the Eocene to the Oligocene. Chemical signals in tiny fossil shells from ocean-floor sediments show that ice growth and related changes in the deep ocean came in steps. This shift in Earth's climate took place more than thirty million years before the genus Homo appears in the fossil record.
   description_format: markdown
-  summary_short: The end of the non-avian dinosaurs is a familiar deep-time anchor.
-  description_medium: The end of the non-avian dinosaurs is a familiar deep-time anchor.
+  summary_short: Antarctica acquired a large ice sheet about 34 million years ago.
+  description_medium: Antarctica acquired a large ice sheet about 34 million years ago, around the transition from the Eocene to the Oligocene. Chemical signals in tiny fossil shells from ocean-floor sediments show that ice growth and related changes in the deep ocean came in steps. This shift in Earth's climate took place more than thirty million years before the genus Homo appears in the fossil record.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Antarctic ice sheet expansion
+    ingest_source: dataset/raw/curated/historical-time.json
+    source_trace:
+      conversion_note: 34 Myr × 1,000,000 yr/Myr.
+      method: converted
+      original_value_text: '34000000.0'
+      source_basis: Rounded age for major Antarctic ice-sheet growth near the Eocene–Oligocene transition.
+      source_locator: Coxall et al. (2005), abstract and opening discussion
+      source_unit: Myr
+      source_url: https://pubmed.ncbi.nlm.nih.gov/15635407/
+      source_value_text: about 34 million years ago
+  source: https://pubmed.ncbi.nlm.nih.gov/15635407/
+  source_count: 2
+  sources:
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-15635407
+    url: https://pubmed.ncbi.nlm.nih.gov/15635407/
+    title: '15635407'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-historical-time-json
+    url: repo://dataset/raw/curated/historical-time.json
+    title: dataset/raw/curated/historical-time.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: major ice-sheet expansion benchmark
+- id: obs:historical-time:scenario-historical-time-k-pg-extinction
+  name: K-Pg extinction
+  value: 66000000.0
+  description: A mass extinction ended the Cretaceous about 66 million years ago. The [Chicxulub impact](https://doi.org/10.1126/science.1177265) left a crater beneath what is now Mexico's Yucatán Peninsula. Dating the impact and the extinction boundary places them within a few tens of thousands of years of one another. Non-bird dinosaurs disappeared at the boundary, while the lineage that includes modern birds survived.
+  description_format: markdown
+  summary_short: A mass extinction ended the Cretaceous about 66 million years ago.
+  description_medium: A mass extinction ended the Cretaceous about 66 million years ago. The [Chicxulub impact](https://doi.org/10.1126/science.1177265) left a crater beneath what is now Mexico's Yucatán Peninsula. Dating the impact and the extinction boundary places them within a few tens of thousands of years of one another. Non-bird dinosaurs disappeared at the boundary, while the lineage that includes modern birds survived.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1076,20 +1429,22 @@ items:
     canonical_name: K-Pg extinction
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      method: direct
+      conversion_note: 66 Myr × 1,000,000 yr/Myr.
+      method: converted
       original_value_text: '66000000.0'
-      source_basis: Representative impact-extinction benchmark.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event
-      source_value_text: 66 million years ago
-  source: https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event
+      source_basis: Rounded age of the Cretaceous–Paleogene boundary and the nearly synchronous Chicxulub impact.
+      source_locator: Renne et al. (2013), abstract and age comparison
+      source_unit: Myr
+      source_url: https://pubmed.ncbi.nlm.nih.gov/23393261/
+      source_value_text: approximately 66 million years ago
+  source: https://pubmed.ncbi.nlm.nih.gov/23393261/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-cretaceous-e2-80-93paleogene-extinction-event
-    url: https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event
-    title: Cretaceous–Paleogene extinction event
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-23393261
+    url: https://pubmed.ncbi.nlm.nih.gov/23393261/
+    title: '23393261'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1108,15 +1463,15 @@ items:
   qualifiers: {}
 - id: obs:historical-time:scenario-historical-time-first-dinosaurs
   name: First dinosaurs
-  value: 230000000.0
-  description: Dinosaurs belong to a dramatically deeper past than mammals or humans.
+  value: 233000000.0
+  description: Early dinosaurs such as Saturnalia lived in what is now Brazil about 233 million years ago. Dated [zircon crystals](https://pubs.usgs.gov/gip/geotime/radiometric.html) set an upper limit on the age of one early dinosaur-bearing rock layer. Dinosaurs were already sharing their environments with other reptiles more than 160 million years before the impact at the end of the Cretaceous.
   description_format: markdown
-  summary_short: Dinosaurs belong to a dramatically deeper past than mammals or humans.
-  description_medium: Dinosaurs belong to a dramatically deeper past than mammals or humans.
+  summary_short: Early dinosaurs such as Saturnalia lived in what is now Brazil about 233 million years ago.
+  description_medium: Early dinosaurs such as Saturnalia lived in what is now Brazil about 233 million years ago. Dated [zircon crystals](https://pubs.usgs.gov/gip/geotime/radiometric.html) set an upper limit on the age of one early dinosaur-bearing rock layer. Dinosaurs were already sharing their environments with other reptiles more than 160 million years before the impact at the end of the Cretaceous.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1124,20 +1479,22 @@ items:
     canonical_name: First dinosaurs
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      method: direct
-      original_value_text: '230000000.0'
-      source_basis: Representative early-dinosaur date.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Dinosaur
-      source_value_text: 230 million years ago
-  source: https://en.wikipedia.org/wiki/Dinosaur
+      conversion_note: Round 233.23 Myr to 233 Myr, then multiply by 1,000,000 yr/Myr.
+      method: converted
+      original_value_text: '233000000.0'
+      source_basis: Rounded maximum age constraint from detrital zircon at an early dinosaur-bearing site in the Santa Maria Formation, southern Brazil.
+      source_locator: Langer, Ramezani and Da Rosa (2018), abstract, Santa Maria Formation site
+      source_unit: Myr
+      source_url: https://bv.fapesp.br/pt/publicacao/150065/u-pb-age-constraints-on-dinosaur-rise-from-south-brazil
+      source_value_text: 233.23 ± 0.73 million years ago
+  source: https://bv.fapesp.br/pt/publicacao/150065/u-pb-age-constraints-on-dinosaur-rise-from-south-brazil
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-dinosaur
-    url: https://en.wikipedia.org/wiki/Dinosaur
-    title: Dinosaur
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-bv-fapesp-br-pt-publicacao-150065-u-pb-age-constraints-on-dinosaur-rise-from-south-brazil
+    url: https://bv.fapesp.br/pt/publicacao/150065/u-pb-age-constraints-on-dinosaur-rise-from-south-brazil
+    title: u-pb-age-constraints-on-dinosaur-rise-from-south-brazil
+    publisher: bv.fapesp.br
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1153,18 +1510,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    measurement: rounded upper age constraint for an early fossil site
 - id: obs:historical-time:scenario-historical-time-cambrian-explosion
   name: Cambrian explosion
-  value: 541000000.0
-  description: Complex animal diversification sits half a billion years back.
+  value: 538800000.0
+  description: The Cambrian began about 539 million years ago, near a major diversification of animal life. Fossils from the interval document many new kinds of shells, limbs and burrows. Exceptional deposits such as [Chengjiang](https://www.nature.com/articles/s41467-022-29246-z) in China also preserve soft-bodied animals. The diversification spans millions of years around and after the boundary that anchors it on the chart.
   description_format: markdown
-  summary_short: Complex animal diversification sits half a billion years back.
-  description_medium: Complex animal diversification sits half a billion years back.
+  summary_short: The Cambrian began about 539 million years ago, near a major diversification of animal life.
+  description_medium: The Cambrian began about 539 million years ago, near a major diversification of animal life. Fossils from the interval document many new kinds of shells, limbs and burrows. Exceptional deposits such as [Chengjiang](https://www.nature.com/articles/s41467-022-29246-z) in China also preserve soft-bodied animals. The diversification spans millions of years around and after the boundary that anchors it on the chart.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1172,20 +1530,22 @@ items:
     canonical_name: Cambrian explosion
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      method: direct
-      original_value_text: '541000000.0'
-      source_basis: Representative Cambrian benchmark.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Cambrian_explosion
-      source_value_text: 541 million years ago
-  source: https://en.wikipedia.org/wiki/Cambrian_explosion
+      conversion_note: 538.8 Myr × 1,000,000 yr/Myr.
+      method: converted
+      original_value_text: '538800000.0'
+      source_basis: The formal base of the Cambrian is used as a reference point for the broader diversification of early animals.
+      source_locator: International Commission on Stratigraphy, International Chronostratigraphic Chart, 2026/06
+      source_unit: Myr
+      source_url: https://stratigraphy.org/ICSchart/ChronostratChart2026-06.pdf
+      source_value_text: 538.8 ± 0.6 million years ago
+  source: https://stratigraphy.org/ICSchart/ChronostratChart2026-06.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-cambrian-explosion
-    url: https://en.wikipedia.org/wiki/Cambrian_explosion
-    title: Cambrian explosion
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-stratigraphy-org-icschart-chronostratchart2026-06-pdf
+    url: https://stratigraphy.org/ICSchart/ChronostratChart2026-06.pdf
+    title: ChronostratChart2026-06.pdf
+    publisher: stratigraphy.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1201,18 +1561,121 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
-- id: obs:historical-time:scenario-historical-time-first-life-on-earth
-  name: First life on Earth
-  value: 3500000000.0
-  description: Life reaches far deeper into time than most geology students first expect.
+  qualifiers:
+    measurement: formal base of the Cambrian
+- id: obs:historical-time:scenario-historical-time-sturtian-snowball-earth
+  name: Sturtian Snowball Earth
+  value: 716500000.0
+  description: Glaciers reached near the equator some 716.5 million years ago. In northwestern Canada, volcanic ash between glacial deposits fixes an age for the ice, while [ancient magnetism](https://pmc.ncbi.nlm.nih.gov/articles/PMC5677351/) places the region at a low latitude. This is evidence for a Snowball Earth episode, roughly 180 million years before the beginning of the Cambrian.
   description_format: markdown
-  summary_short: Life reaches far deeper into time than most geology students first expect.
-  description_medium: Life reaches far deeper into time than most geology students first expect.
+  summary_short: Glaciers reached near the equator some 716.5 million years ago.
+  description_medium: Glaciers reached near the equator some 716.5 million years ago. In northwestern Canada, volcanic ash between glacial deposits fixes an age for the ice, while [ancient magnetism](https://pmc.ncbi.nlm.nih.gov/articles/PMC5677351/) places the region at a low latitude. This is evidence for a Snowball Earth episode, roughly 180 million years before the beginning of the Cambrian.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Sturtian Snowball Earth
+    ingest_source: dataset/raw/curated/historical-time.json
+    source_trace:
+      conversion_note: 716.5 Myr × 1,000,000 yr/Myr.
+      method: converted
+      original_value_text: '716500000.0'
+      source_basis: Age of a volcanic ash layer within glacial deposits, near the onset of Sturtian glaciation.
+      source_locator: Macdonald et al. (2010), abstract and dated glacial deposits
+      source_unit: Myr
+      source_url: https://pubmed.ncbi.nlm.nih.gov/20203045/
+      source_value_text: 716.5 million years ago
+  source: https://pubmed.ncbi.nlm.nih.gov/20203045/
+  source_count: 2
+  sources:
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-20203045
+    url: https://pubmed.ncbi.nlm.nih.gov/20203045/
+    title: '20203045'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-historical-time-json
+    url: repo://dataset/raw/curated/historical-time.json
+    title: dataset/raw/curated/historical-time.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: early Sturtian glacial deposit age
+- id: obs:historical-time:scenario-historical-time-great-oxidation-event
+  name: Great Oxidation Event
+  value: 2400000000.0
+  description: Oxygen began to accumulate in Earth's atmosphere roughly 2.4 billion years ago. In ancient rocks, a distinctive pattern in [sulfur isotopes](https://www.nature.com/articles/nature02260) fades as the chemistry of the air changes. The pattern traces the transition to an oxygen-bearing atmosphere more than a billion years after the microbial evidence preserved in Australia's Dresser Formation.
+  description_format: markdown
+  summary_short: Oxygen began to accumulate in Earth's atmosphere roughly 2.4 billion years ago.
+  description_medium: Oxygen began to accumulate in Earth's atmosphere roughly 2.4 billion years ago. In ancient rocks, a distinctive pattern in [sulfur isotopes](https://www.nature.com/articles/nature02260) fades as the chemistry of the air changes. The pattern traces the transition to an oxygen-bearing atmosphere more than a billion years after the microbial evidence preserved in Australia's Dresser Formation.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Great Oxidation Event
+    ingest_source: dataset/raw/curated/historical-time.json
+    source_trace:
+      conversion_note: Use about 2.4 Gyr at one-decimal resolution as the onset benchmark (2.4 × 1,000,000,000 yr).
+      method: converted
+      original_value_text: '2400000000.0'
+      source_basis: Rounded onset benchmark for the first major rise of atmospheric oxygen. Records show fluctuations during the transition.
+      source_locator: Gumsley et al. (2017), discussion, updated onset constraints
+      source_unit: Gyr
+      source_url: https://doi.org/10.1073/pnas.1608824114
+      source_value_text: onset between about 2.460 and 2.426 billion years ago
+  source: https://doi.org/10.1073/pnas.1608824114
+  source_count: 2
+  sources:
+  - id: src:https-doi-org-10-1073-pnas-1608824114
+    url: https://doi.org/10.1073/pnas.1608824114
+    title: pnas.1608824114
+    publisher: doi.org
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-historical-time-json
+    url: repo://dataset/raw/curated/historical-time.json
+    title: dataset/raw/curated/historical-time.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: rounded onset benchmark
+- id: obs:historical-time:scenario-historical-time-first-life-on-earth
+  name: First life on Earth
+  value: 3480000000.0
+  description: Australian rocks preserve evidence of microbial life 3.48 billion years ago. In the Dresser Formation, structures called [stromatolites](https://www.nhm.ac.uk/discover/news/2022/november/oldest-evidence-life-earth-could-help-discover-ancient-life-mars.html) record layers built up around microbial communities. They show that life was already established about a billion years after Earth's formation. Some older rocks have been proposed as evidence of life, with the interpretation still debated.
+  description_format: markdown
+  summary_short: Australian rocks preserve evidence of microbial life 3.48 billion years ago.
+  description_medium: Australian rocks preserve evidence of microbial life 3.48 billion years ago. In the Dresser Formation, structures called [stromatolites](https://www.nhm.ac.uk/discover/news/2022/november/oldest-evidence-life-earth-could-help-discover-ancient-life-mars.html) record layers built up around microbial communities. They show that life was already established about a billion years after Earth's formation. Some older rocks have been proposed as evidence of life, with the interpretation still debated.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1220,20 +1683,22 @@ items:
     canonical_name: First life on Earth
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      method: direct
-      original_value_text: '3500000000.0'
-      source_basis: Representative earliest-life benchmark.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Earliest_known_life_forms
-      source_value_text: 3.5 billion years ago
-  source: https://en.wikipedia.org/wiki/Earliest_known_life_forms
+      conversion_note: 3.48 Gyr × 1,000,000,000 yr/Gyr.
+      method: converted
+      original_value_text: '3480000000.0'
+      source_basis: Age of Western Australia's Dresser Formation, a benchmark for early geological evidence of life.
+      source_locator: Djokic et al. (2017), introduction and Results
+      source_unit: Gyr
+      source_url: https://www.nature.com/articles/ncomms15263
+      source_value_text: 3.48 billion years ago
+  source: https://www.nature.com/articles/ncomms15263
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-earliest-known-life-forms
-    url: https://en.wikipedia.org/wiki/Earliest_known_life_forms
-    title: Earliest known life forms
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-nature-com-articles-ncomms15263
+    url: https://www.nature.com/articles/ncomms15263
+    title: ncomms15263
+    publisher: www.nature.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1249,18 +1714,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    measurement: age of early geological evidence
 - id: obs:historical-time:scenario-historical-time-formation-of-earth
   name: Formation of Earth
   value: 4540000000.0
-  description: Planetary history runs on multi-billion-year scales.
+  description: Earth took shape about 4.54 billion years ago as material in the young solar system came together. Most of Earth's earliest rocks have since been altered or recycled. Meteorites preserve material from the same era, and [radiometric dating](https://pubs.usgs.gov/gip/geotime/radiometric.html) lets scientists compare their lead isotope ratios with Earth's to estimate when the planet began to form.
   description_format: markdown
-  summary_short: Planetary history runs on multi-billion-year scales.
-  description_medium: Planetary history runs on multi-billion-year scales.
+  summary_short: Earth took shape about 4.54 billion years ago as material in the young solar system came together.
+  description_medium: Earth took shape about 4.54 billion years ago as material in the young solar system came together. Most of Earth's earliest rocks have since been altered or recycled. Meteorites preserve material from the same era, and [radiometric dating](https://pubs.usgs.gov/gip/geotime/radiometric.html) lets scientists compare their lead isotope ratios with Earth's to estimate when the planet began to form.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1268,21 +1734,23 @@ items:
     canonical_name: Formation of Earth
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      method: direct
+      conversion_note: 4.54 Gyr × 1,000,000,000 yr/Gyr.
+      method: converted
       original_value_text: '4540000000.0'
-      source_basis: Current best estimate for the age of Earth.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Age_of_Earth
+      source_basis: USGS estimate based on lead-isotope systematics of terrestrial material and meteorites.
+      source_locator: U.S. Geological Survey, Geologic Time, Age of the Earth
+      source_unit: Gyr
+      source_url: https://pubs.usgs.gov/gip/geotime/age.html
       source_value_text: 4.54 billion years ago
-  source: https://en.wikipedia.org/wiki/Age_of_Earth
+  source: https://pubs.usgs.gov/gip/geotime/age.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-age-of-earth
-    url: https://en.wikipedia.org/wiki/Age_of_Earth
-    title: Age of Earth
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-pubs-usgs-gov-gip-geotime-age-html
+    url: https://pubs.usgs.gov/gip/geotime/age.html
+    title: age.html
+    publisher: pubs.usgs.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1301,14 +1769,14 @@ items:
 - id: obs:historical-time:scenario-historical-time-age-of-the-universe
   name: Age of the universe
   value: 13800000000.0
-  description: The ultimate upper anchor for backward-looking time.
+  description: The hot early universe was about 13.8 billion years ago in the standard cosmological model. The Planck satellite mapped small variations in the [cosmic microwave background](https://science.nasa.gov/resource/planck/), light released when the universe was only about 380,000 years old. Those variations constrain a model of how fast space has expanded over time, which in turn gives the age.
   description_format: markdown
-  summary_short: The ultimate upper anchor for backward-looking time.
-  description_medium: The ultimate upper anchor for backward-looking time.
+  summary_short: The hot early universe was about 13.8 billion years ago in the standard cosmological model.
+  description_medium: The hot early universe was about 13.8 billion years ago in the standard cosmological model. The Planck satellite mapped small variations in the [cosmic microwave background](https://science.nasa.gov/resource/planck/), light released when the universe was only about 380,000 years old. Those variations constrain a model of how fast space has expanded over time, which in turn gives the age.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1316,20 +1784,22 @@ items:
     canonical_name: Age of the universe
     ingest_source: dataset/raw/curated/historical-time.json
     source_trace:
-      method: direct
+      derivation_note: Use the model-inferred 13.797 Gyr, rounded to 13.8 Gyr (13.8 × 1,000,000,000 yr).
+      method: derived
       original_value_text: '13800000000.0'
-      source_basis: Current cosmological age estimate.
-      source_unit: years ago
-      source_url: https://en.wikipedia.org/wiki/Age_of_the_universe
-      source_value_text: 13.8 billion years ago
-  source: https://en.wikipedia.org/wiki/Age_of_the_universe
+      source_basis: Planck 2018 TT, TE, EE + lowE + lensing estimate in the base flat ΛCDM cosmology, rounded to 13.8 billion years.
+      source_locator: Planck Collaboration (2020), VI. Cosmological parameters, Table 2, Age row
+      source_unit: Gyr
+      source_url: https://doi.org/10.1051/0004-6361/201833910
+      source_value_text: 13.797 ± 0.023 billion years
+  source: https://doi.org/10.1051/0004-6361/201833910
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-age-of-the-universe
-    url: https://en.wikipedia.org/wiki/Age_of_the_universe
-    title: Age of the universe
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-doi-org-10-1051-0004-6361-201833910
+    url: https://doi.org/10.1051/0004-6361/201833910
+    title: '201833910'
+    publisher: doi.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1344,5 +1814,6 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    measurement: model-inferred cosmic age
