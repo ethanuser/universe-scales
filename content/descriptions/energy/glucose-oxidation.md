@@ -4,4 +4,4 @@ item_name: Glucose Oxidation
 content_status: curated
 ---
 
-Fully oxidizing a molecule of glucose releases energy on the scale of a few dozen electronvolts. Burning glucose in a calorimeter converts its chemical energy to heat as it forms carbon dioxide and water. Our cells reach the same products through a series of controlled reactions, capturing some of the energy in ATP before the rest is dispersed as heat.
+Burning crystalline glucose in oxygen produces carbon dioxide and water and releases about 29 electronvolts as heat per molecule. Our cells reach the same end products during [cellular respiration](https://openstax.org/books/biology-2e/pages/7-introduction), through a series of reactions that transfer some of glucose’s chemical energy to ATP. The per-molecule figure here comes from combustion calorimetry.

@@ -4,4 +4,4 @@ item_name: Bus Stop Recovery
 content_status: curated
 ---
 
-A loaded 20-tonne city bus traveling at 50 kilometers per hour has close to two megajoules of forward motion to shed at the next stop. With regenerative braking, the motor runs as a generator and returns some of that energy to the battery. The stored amount is lower because of losses and limits on how quickly the battery can accept power.
+A 20-tonne bus traveling at 50 kilometers per hour has nearly two megajoules of [kinetic energy](https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy) to shed at the next stop. In a bus with regenerative braking, the motor acts as a generator and sends some of that energy to the battery. Friction and electrical losses leave the bus with less energy to use when it pulls away.

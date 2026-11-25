@@ -4,4 +4,4 @@ item_name: Hydrogen Ionization
 content_status: curated
 ---
 
-It takes 13.6 electronvolts to free the electron from an isolated hydrogen atom in its lowest energy state. A single [ultraviolet photon](https://science.nasa.gov/ems/01_intro/) can do this if it carries at least that much energy, at wavelengths of about 91 nanometers or shorter. The threshold explains why clouds of neutral hydrogen can absorb the most energetic ultraviolet light from nearby stars.
+An isolated hydrogen atom in its lowest energy state needs 13.6 electronvolts to lose its electron. A single photon can do this if it has a wavelength of about 91 nanometers or shorter. This threshold is called the [Lyman limit](https://academic.oup.com/mnras/article/482/2/1456/5129152). It helps explain why neutral hydrogen clouds absorb extreme ultraviolet light from nearby stars.

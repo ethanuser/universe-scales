@@ -4,4 +4,4 @@ item_name: Photon (Visible)
 content_status: curated
 ---
 
-A single photon of green light at 550 nanometers carries a few electronvolts of energy. A [photon](https://science.nasa.gov/ems/01_intro/) at the red end of the visible spectrum carries less because its wavelength is longer. That difference is small in joules, but on the scale of atoms it can determine whether a material absorbs or transmits a particular color.
+One photon of 550-nanometer green light carries about 2.25 electronvolts. Individual photons of red light carry less energy because their wavelengths are longer. At the scale of atoms and molecules, that difference can decide whether a material absorbs a color. A photon can be absorbed when its energy matches an allowed change in the material’s [energy levels](https://www.nist.gov/pml/atomic-spectra-database).
