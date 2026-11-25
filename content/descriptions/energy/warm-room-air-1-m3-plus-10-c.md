@@ -4,4 +4,4 @@ item_name: Warm Room Air (1 m3, plus 10 C)
 content_status: curated
 ---
 
-Warming a cubic meter of room air by ten degrees takes only about 12 kilojoules if the air is free to expand at the same pressure. Air is light, so this is far less than it takes to warm even a mug of water. Heating a real room also warms its surfaces and replaces heat that escapes through walls and ventilation.
+One cubic meter of dry room air takes about 12 kilojoules to warm by ten degrees as it expands at constant pressure. The same heat would warm a mug of water by only about 12 degrees, even though the mug holds far less volume. Heating a real room also means warming its surfaces and replacing heat lost through walls and ventilation.

@@ -4,4 +4,4 @@ item_name: Jet Flight (per passenger)
 content_status: curated
 ---
 
-On a 4,000-kilometer domestic flight, one passenger’s share of the fuel comes to roughly five gigajoules at the 2019 U.S. fleet average. Each traveler’s share depends on how many passengers fly, the aircraft, and the route. The energy includes keeping the aircraft in the air and overcoming drag over the whole flight.
+The fuel assigned to one passenger on a 4,000-kilometer flight represents about 5.4 gigajoules at the 2019 U.S. domestic fleet average. That is the chemical energy in roughly 120 kilograms of jet fuel. A particular passenger’s share varies with the aircraft, route, and number of travelers splitting the trip’s fuel use.
