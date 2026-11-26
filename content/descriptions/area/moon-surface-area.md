@@ -4,4 +4,4 @@ item_name: Moon surface area
 content_status: curated
 ---
 
-The Moon's entire surface is only a bit larger than Africa's. That comparison makes the lunar world feel less like a distant dot and more like a place with continental-scale landscapes.
+The whole Moon has about one thirteenth the surface area of Earth. The comparison includes the far side, even though the Moon's [synchronous rotation](https://science.nasa.gov/moon/what-is-the-moon/) keeps roughly the same face turned toward us. The dark near-side patches are plains of ancient lava, not water. Unfolding the globe into an equal-area map lets them be compared directly with the brighter highlands.

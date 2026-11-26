@@ -50,3 +50,11 @@ test('only the canonical bathtub is selectable and mapped to a model', () => {
     assert.equal(matching('Bathtub').length, 1);
     assert.equal(matching('Bathtub volume').length, 0);
 });
+
+test('golf ball volume is shown at the minimum regulation exterior diameter', async () => {
+    const diameter = 1.68 * 0.0254;
+    const extent = await displayedExtent('Golf ball volume');
+    for (const axis of ['x', 'y', 'z']) within(extent[axis], diameter, 0.00001);
+    const item = items.find(item => item.name === 'Golf ball volume');
+    within(item.value, Math.PI * diameter ** 3 / 6, 0.00000001);
+});

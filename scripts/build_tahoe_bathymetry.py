@@ -51,19 +51,19 @@ def read_depths(path):
     return np.where(valid, LAKE_LEVEL - bed, 0)
 
 
-def make_shell(depths, spacing):
+def make_shell(depths, spacing, *, block=BLOCK):
     """Clip the block-averaged grid at 50% wet coverage, then cap at water level."""
     rows, cols = depths.shape
-    pad = tuple((0, -n % BLOCK) for n in depths.shape)
-    reduced_shape = ((rows + BLOCK - 1) // BLOCK, BLOCK, (cols + BLOCK - 1) // BLOCK, BLOCK)
+    pad = tuple((0, -n % block) for n in depths.shape)
+    reduced_shape = ((rows + block - 1) // block, block, (cols + block - 1) // block, block)
     count = np.pad(depths > 0, pad).reshape(reduced_shape).sum(axis=(1, 3))
     total = np.pad(depths, pad).reshape(reduced_shape).sum(axis=(1, 3))
     depth = np.pad(total / np.maximum(count, 1), 1)
-    wet = (np.pad(count, 1) / BLOCK**2).ravel()
+    wet = (np.pad(count, 1) / block**2).ravel()
     # Grid rows are north to south; +Z points south in the emitted model.
     rr, cc = np.indices(depth.shape)
-    nodes = np.stack(((cc - (depth.shape[1] - 1) / 2) * BLOCK * spacing, depth,
-                      (rr - (depth.shape[0] - 1) / 2) * BLOCK * spacing), axis=-1).reshape(-1, 3)
+    nodes = np.stack(((cc - (depth.shape[1] - 1) / 2) * block * spacing, depth,
+                      (rr - (depth.shape[0] - 1) / 2) * block * spacing), axis=-1).reshape(-1, 3)
     points, faces, vertices = [], [], {}
 
     def vertex(a, b=None):
