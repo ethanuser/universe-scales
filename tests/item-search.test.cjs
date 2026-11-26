@@ -58,6 +58,17 @@ test('sweet bell pepper exports as a sourced zero and has a picker band', () => 
     assert.deepEqual(band(bell.value, 'scoville'), { key: 'zero', label: 'No heat', range: '0 SHU' });
 });
 
+test('the shoe size and IQ model exports as a sourced, zero correlation', () => {
+    const { items } = require('../exports/json/dimensions/correlation.json');
+    const { band } = require('../js/item-search.js');
+    const { itemLevel } = require('../js/item-status.js');
+    const model = items.find(item => item.id === 'obs:correlation:scenario-correlation-shoe-size-and-iq');
+    assert.equal(model.value, 0);
+    assert.equal(model.value_type, 'derived');
+    assert.equal(itemLevel(model), 1);
+    assert.deepEqual(band(model.value, 'correlation'), { key: 'zero', label: 'No linear correlation', range: '|r| = 0' });
+});
+
 test('powers of ten render with superscript digits, and one for ten to the zero', () => {
     const { power } = require('../js/item-search.js');
     assert.equal(power(-35), '10⁻³⁵');

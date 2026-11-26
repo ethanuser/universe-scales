@@ -1974,7 +1974,7 @@ class UniversalScales {
     }
 
     getAllItems() {
-        const allowsZero = this.currentDimension === 'scoville';
+        const allowsZero = this.currentDimension === 'correlation' || this.currentDimension === 'scoville';
         const allItems = [];
         const customItems = this.customItems[this.currentDimension] || [];
 
