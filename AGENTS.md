@@ -13,6 +13,23 @@ The main remaining work, in the owner's words:
 
 See also `DESCRIPTION_STYLE_GUIDE.md`.
 
+## 2026-11-26 Area and Volume plaques; two Volume models (Codex)
+
+- Revised 13 Area and 14 Volume plaques. Area is 47/47 drafted and Volume is 56/57. Ten primary
+  source links replaced Wikipedia. All catalog IDs, names, values and counts are unchanged. NYC
+  keeps its rounded 2010 Census land area, not the slightly smaller 2020 figure.
+- Golf ball uses Innerscene's CC0 42.67 mm model, with dimples in the normal map. It shows the
+  catalog's smooth minimum-diameter envelope, not a measured displacement.
+- The Mediterranean uses a 1.05 MB closed ETOPO1 water mesh in Equal Earth, no depth exaggeration.
+  Seed a connected basin from the NOAA depth samples after gating the outlets, rather than clipping
+  the seabed with generalized named polygons. Raw mesh 3.8271 million km3, uniformly reduced by
+  1.05% in length to match the separate 3.708 million km3 benchmark. No Marine Regions geometry.
+- Added originals and thumbnails for both models and the USGS Toutle River photograph. St. Helens
+  and Everest remain photo-only; neither a view of modern terrain nor the Length block measures
+  the Volume observation. Dinkinesh is still photo-only pending compatible shape-data terms.
+- Browser lab checked Markdown-backed entries, both GLBs, their rotations, and the ruler at desktop
+  and phone widths. See `handoff/area-volume-1126/REPORT.md` for source and verification details.
+
 ## 2026-11-23 third Codex round merged (Claude; 3 Codex jobs) and terrain blocks
 
 - Drafts for torque (watch and toothbrush values use patent figures), probability (two gap

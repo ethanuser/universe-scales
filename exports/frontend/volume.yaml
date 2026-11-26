@@ -785,16 +785,16 @@ items:
       derivation_note: pi*(diameter_in*0.0254)^3/6
       method: derived
       original_value_text: '4.068e-05'
-      source_locator: The R&A and USGA Equipment Rules, Part 4, 3. Size
-      source_url: https://www.usga.org/content/dam/usga/pdf/Equipment/Equipment%20Rules%20Final.pdf
+      source_locator: The R&A and USGA Equipment Rules, Part 4.3, Size
+      source_url: https://www.randa.org/roe/the-rules-of-equipment/part-4-conformance-of-balls
       source_value_text: Minimum allowed diameter 1.680 inches (42.67 mm)
-  source: https://www.usga.org/content/dam/usga/pdf/Equipment/Equipment%20Rules%20Final.pdf
+  source: https://www.randa.org/roe/the-rules-of-equipment/part-4-conformance-of-balls
   source_count: 2
   sources:
-  - id: src:https-www-usga-org-content-dam-usga-pdf-equipment-equipment-20rules-20final-pdf
-    url: https://www.usga.org/content/dam/usga/pdf/Equipment/Equipment%20Rules%20Final.pdf
-    title: Equipment Rules Final.pdf
-    publisher: www.usga.org
+  - id: src:https-www-randa-org-roe-the-rules-of-equipment-part-4-conformance-of-balls
+    url: https://www.randa.org/roe/the-rules-of-equipment/part-4-conformance-of-balls
+    title: part-4-conformance-of-balls
+    publisher: www.randa.org
     license_text: null
     source_class: secondary_reference
     source_type: web_page
@@ -1695,14 +1695,14 @@ items:
 - id: obs:volume:scenario-olympic-swimming-pool
   name: Olympic swimming pool
   value: 2500.0
-  description: Volume of an Olympic-size swimming pool.
+  description: Across a 50-by-25-meter competition pool, a single centimeter of depth means another 12,500 liters of water. The example here uses a uniform two-meter depth, enough for 2.5 million liters, or about 63 of the backyard pools on this scale. The length and width describe a long-course layout; the assumed depth is not a universal Olympic venue specification.
   description_format: markdown
   summary_short: Volume of an Olympic-size swimming pool.
-  description_medium: Volume of an Olympic-size swimming pool.
+  description_medium: Across a 50-by-25-meter competition pool, a single centimeter of depth means another 12,500 liters of water. The example here uses a uniform two-meter depth, enough for 2.5 million liters, or about 63 of the backyard pools on this scale. The length and width describe a long-course layout; the assumed depth is not a universal Olympic venue specification.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1710,17 +1710,19 @@ items:
     canonical_name: Olympic swimming pool
     ingest_source: dataset/raw/curated/volume.json
     source_trace:
-      method: direct
+      derivation_note: 50 m * 25 m * 2 m
+      method: derived
       original_value_text: '2500.0'
-      source_url: https://en.wikipedia.org/wiki/Olympic-size_swimming_pool
-  source: https://en.wikipedia.org/wiki/Olympic-size_swimming_pool
+      source_basis: World Aquatics provides long-course plan dimensions; the assumed depth is for this example, not a competition requirement.
+      source_url: https://www.worldaquatics.com/rules/competition-regulations
+  source: https://www.worldaquatics.com/rules/competition-regulations
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-olympic-size-swimming-pool
-    url: https://en.wikipedia.org/wiki/Olympic-size_swimming_pool
-    title: Olympic-size swimming pool
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-worldaquatics-com-rules-competition-regulations
+    url: https://www.worldaquatics.com/rules/competition-regulations
+    title: competition-regulations
+    publisher: www.worldaquatics.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1735,20 +1737,22 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measurement: water volume
+    assumed_water_depth_m: '2'
+    derivation: 50 m * 25 m * 2 m
+    measurement: water volume in a long-course pool example
 - id: obs:volume:scenario-oil-tanker-volume
   name: Oil tanker cargo volume
   value: 100000.0
-  description: Representative cargo volume of a large oil tanker.
+  description: A tanker carrying 100,000 cubic meters of oil would hold around 630,000 U.S. barrels, or the water volume of 40 of the long-course pools on this scale. That cargo is split among tanks, not poured into the whole hull. Ship classes are often given in [deadweight tons](https://www.eia.gov/international/content/analysis/special_topics/SHIP_Act/SHIP-Act.pdf), a mass limit that also accounts for things besides cargo. It cannot be turned into a universal oil volume without knowing the liquid and the ship.
   description_format: markdown
   summary_short: Representative cargo volume of a large oil tanker.
-  description_medium: Representative cargo volume of a large oil tanker.
+  description_medium: A tanker carrying 100,000 cubic meters of oil would hold around 630,000 U.S. barrels, or the water volume of 40 of the long-course pools on this scale. That cargo is split among tanks, not poured into the whole hull. Ship classes are often given in [deadweight tons](https://www.eia.gov/international/content/analysis/special_topics/SHIP_Act/SHIP-Act.pdf), a mass limit that also accounts for things besides cargo. It cannot be turned into a universal oil volume without knowing the liquid and the ship.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1758,15 +1762,16 @@ items:
     source_trace:
       method: derived
       original_value_text: '100000.0'
-      source_url: https://en.wikipedia.org/wiki/Oil_tanker
-  source: https://en.wikipedia.org/wiki/Oil_tanker
+      source_basis: EIA tanker classes and approximate cargo capacities provide context for the representative 100,000 m^3 scenario, not a measurement of the model vessel.
+      source_url: https://www.eia.gov/todayinenergy/detail.php?id=17991
+  source: https://www.eia.gov/todayinenergy/detail.php?id=17991
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-oil-tanker
-    url: https://en.wikipedia.org/wiki/Oil_tanker
-    title: Oil tanker
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-eia-gov-todayinenergy-detail-php-id-17991
+    url: https://www.eia.gov/todayinenergy/detail.php?id=17991
+    title: detail.php
+    publisher: www.eia.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1787,14 +1792,14 @@ items:
 - id: obs:volume:entity-great-pyramid-of-giza
   name: Great Pyramid of Giza volume
   value: 2600000.0
-  description: Geometric volume of the Great Pyramid of Giza.
+  description: Early surveys reconstructed the straight slopes of Khufu's pyramid from surviving pieces of its smooth limestone casing. The result is a square base about 230 meters wide and an original peak about 147 meters high. A pyramid fills only one third of a box with the same base and height. That gives about 2.6 million cubic meters for the original outer shape, not a quarry tally with the internal passages subtracted.
   description_format: markdown
-  summary_short: Geometric volume of the Great Pyramid of Giza.
-  description_medium: Geometric volume of the Great Pyramid of Giza.
+  summary_short: Original outer-envelope volume of the Great Pyramid of Giza, rounded from surveyed dimensions.
+  description_medium: Early surveys reconstructed the straight slopes of Khufu's pyramid from surviving pieces of its smooth limestone casing. The result is a square base about 230 meters wide and an original peak about 147 meters high. A pyramid fills only one third of a box with the same base and height. That gives about 2.6 million cubic meters for the original outer shape, not a quarry tally with the internal passages subtracted.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1802,17 +1807,19 @@ items:
     canonical_name: Great Pyramid of Giza volume
     ingest_source: dataset/raw/curated/volume.json
     source_trace:
-      method: direct
+      derivation_note: base_side_m^2 * height_m / 3, rounded
+      method: derived
       original_value_text: '2600000.0'
-      source_url: https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza
-  source: https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza
+      source_locator: Petrie (1883), The Pyramids and Temples of Gizeh, chapter VII; mean base side 9,068.8 in and inferred original height 5,776 in
+      source_url: https://petrieproject.com/book/the-pyramids-and-temples-of-gizeh
+  source: https://petrieproject.com/book/the-pyramids-and-temples-of-gizeh
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-great-pyramid-of-giza
-    url: https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza
-    title: Great Pyramid of Giza
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-petrieproject-com-book-the-pyramids-and-temples-of-gizeh
+    url: https://petrieproject.com/book/the-pyramids-and-temples-of-gizeh
+    title: the-pyramids-and-temples-of-gizeh
+    publisher: petrieproject.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1827,9 +1834,12 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measurement: geometric volume
+    base_side_m: '230.33'
+    derivation: base_side_m^2 * height_m / 3, rounded
+    height_m: '146.7'
+    measurement: original casing envelope
 - id: obs:volume:event-mount-st-helens-1980-debris-avalanche
   name: Mount St. Helens debris avalanche volume
   value: 2500000000.0
@@ -2076,10 +2086,10 @@ items:
 - id: obs:volume:entity-pluto
   name: Pluto volume
   value: 7.02857e+18
-  description: Pluto's volume is about 0.65% of Earth's. This is Pluto alone, excluding its companion Charon, and is calculated from JPL's equivalent-volume mean radius.
+  description: 'Pluto is almost two thirds as wide as Earth''s Moon, but it occupies less than a third of the Moon''s volume. The difference is the cube law: shrinking every direction by the same factor makes enclosed space drop much faster than width. The count here stops at Pluto''s own globe; [Charon](https://science.nasa.gov/dwarf-planets/pluto/moons/charon/), about half as wide as Pluto, is not included.'
   description_format: markdown
   summary_short: Pluto's volume is about 0.65% of Earth's, excluding its companion Charon.
-  description_medium: Pluto's volume is about 0.65% of Earth's. This is Pluto alone, excluding its companion Charon, and is calculated from JPL's equivalent-volume mean radius.
+  description_medium: 'Pluto is almost two thirds as wide as Earth''s Moon, but it occupies less than a third of the Moon''s volume. The difference is the cube law: shrinking every direction by the same factor makes enclosed space drop much faster than width. The count here stops at Pluto''s own globe; [Charon](https://science.nasa.gov/dwarf-planets/pluto/moons/charon/), about half as wide as Pluto, is not included.'
   description_long: null
   hook: null
   caveats: null
@@ -2154,7 +2164,7 @@ items:
     title: moonfact.html
     publisher: NASA
     license_text: null
-    source_class: secondary_reference
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -2224,10 +2234,10 @@ items:
 - id: obs:volume:entity-mars
   name: Mars volume
   value: 1.63116e+20
-  description: Mars has about 15% of Earth's volume. Olympus Mons and Valles Marineris dominate local landscapes, but the planetary volume is based on JPL's equivalent-volume mean radius.
+  description: 'Even with enormous volcanoes and canyons, Mars has room inside for only about 15% of Earth''s volume. The planets are not close in size: Mars is just over half as wide, and that difference acts in all three directions. [Olympus Mons](https://science.nasa.gov/mars/facts/) is spectacular on a surface map, but the mountains and basins barely move this globe-wide comparison.'
   description_format: markdown
   summary_short: Mars's volume is about 15% of Earth's, despite its immense volcanoes and canyon system.
-  description_medium: Mars has about 15% of Earth's volume. Olympus Mons and Valles Marineris dominate local landscapes, but the planetary volume is based on JPL's equivalent-volume mean radius.
+  description_medium: 'Even with enormous volcanoes and canyons, Mars has room inside for only about 15% of Earth''s volume. The planets are not close in size: Mars is just over half as wide, and that difference acts in all three directions. [Olympus Mons](https://science.nasa.gov/mars/facts/) is spectacular on a surface map, but the mountains and basins barely move this globe-wide comparison.'
   description_long: null
   hook: null
   caveats: null
@@ -2273,10 +2283,10 @@ items:
 - id: obs:volume:entity-venus
   name: Venus volume
   value: 9.28415e+20
-  description: 'Venus has about 86% of Earth''s volume. Its cloud tops are not the boundary used here: the calculation uses JPL''s equivalent-volume mean radius for the planet.'
+  description: Venus is only about 5% smaller than Earth across, yet its volume is about 14% smaller. A modest difference in radius shows up three times in the volume of a globe. The benchmark uses the mean radius of the solid planet. It leaves out the thick atmosphere above it, including the clouds through which [Magellan](https://science.nasa.gov/mission/magellan/) had to use radar to see the terrain.
   description_format: markdown
   summary_short: Venus's volume is about 86% of Earth's, based on its JPL equivalent-volume radius.
-  description_medium: 'Venus has about 86% of Earth''s volume. Its cloud tops are not the boundary used here: the calculation uses JPL''s equivalent-volume mean radius for the planet.'
+  description_medium: Venus is only about 5% smaller than Earth across, yet its volume is about 14% smaller. A modest difference in radius shows up three times in the volume of a globe. The benchmark uses the mean radius of the solid planet. It leaves out the thick atmosphere above it, including the clouds through which [Magellan](https://science.nasa.gov/mission/magellan/) had to use radar to see the terrain.
   description_long: null
   hook: null
   caveats: null
@@ -2370,10 +2380,10 @@ items:
 - id: obs:volume:entity-neptune
   name: Neptune volume
   value: 6.25257e+22
-  description: Neptune has about 58 times Earth's volume, slightly less than Uranus. The value uses JPL's equivalent-volume mean radius and does not require a sharply defined solid surface beneath the atmosphere.
+  description: 'Neptune is the more massive of the two ice giants, even though less space fits inside its conventional radius. It has about 58 Earth volumes to Uranus''s 63, so its average density is higher. There is no rocky shoreline at Neptune''s apparent edge: its [atmosphere](https://science.nasa.gov/neptune/neptune-facts/) gives way gradually to denser material underneath. The catalog uses JPL''s mean radius rather than a moving cloud pattern.'
   description_format: markdown
   summary_short: Neptune's volume is about 58 times Earth's, slightly less than Uranus's volume.
-  description_medium: Neptune has about 58 times Earth's volume, slightly less than Uranus. The value uses JPL's equivalent-volume mean radius and does not require a sharply defined solid surface beneath the atmosphere.
+  description_medium: 'Neptune is the more massive of the two ice giants, even though less space fits inside its conventional radius. It has about 58 Earth volumes to Uranus''s 63, so its average density is higher. There is no rocky shoreline at Neptune''s apparent edge: its [atmosphere](https://science.nasa.gov/neptune/neptune-facts/) gives way gradually to denser material underneath. The catalog uses JPL''s mean radius rather than a moving cloud pattern.'
   description_long: null
   hook: null
   caveats: null
@@ -2419,10 +2429,10 @@ items:
 - id: obs:volume:entity-uranus
   name: Uranus volume
   value: 6.83344e+22
-  description: Uranus has about 63 times Earth's volume. The comparison uses JPL's equivalent-volume mean radius; the visible cloud patterns are not treated as a solid surface.
+  description: Uranus is just under four Earths across, enough to hold about 63 Earth volumes. The pale cloud tops show only the outside of an [ice giant](https://science.nasa.gov/uranus/facts/), whose name describes its composition rather than a frozen surface a spacecraft could land on. The volume is for the planet alone, using its mean radius; rings and moons are not packed into the number.
   description_format: markdown
   summary_short: Uranus's volume is about 63 times Earth's; its rings are not included.
-  description_medium: Uranus has about 63 times Earth's volume. The comparison uses JPL's equivalent-volume mean radius; the visible cloud patterns are not treated as a solid surface.
+  description_medium: Uranus is just under four Earths across, enough to hold about 63 Earth volumes. The pale cloud tops show only the outside of an [ice giant](https://science.nasa.gov/uranus/facts/), whose name describes its composition rather than a frozen surface a spacecraft could land on. The volume is for the planet alone, using its mean radius; rings and moons are not packed into the number.
   description_long: null
   hook: null
   caveats: null
@@ -2671,14 +2681,14 @@ items:
 - id: obs:volume:scenario-oort-cloud
   name: Oort Cloud volume
   value: 1.4023772100196599e+49
-  description: Volume enclosed by a hypothetical 100,000-au outer radius, matching the 200,000-au diameter in Length; this includes the inner cavity and is not the volume of the icy bodies.
+  description: The [Oort Cloud](https://science.nasa.gov/solar-system/oort-cloud/facts/) is inferred from comets that fall toward the Sun from many directions. It is thought to be an enormous, sparse reservoir, not a fog that fills space. The sphere here reaches to a possible outer radius of 100,000 astronomical units. Its volume includes the largely empty inner region and says nothing about how much ice the comets actually contain.
   description_format: markdown
   summary_short: Volume enclosed by a hypothetical 100,000-au outer radius, matching the 200,000-au diameter in Length; this includes the inner cavity and is not the volume of the icy bodies.
-  description_medium: Volume enclosed by a hypothetical 100,000-au outer radius, matching the 200,000-au diameter in Length; this includes the inner cavity and is not the volume of the icy bodies.
+  description_medium: The [Oort Cloud](https://science.nasa.gov/solar-system/oort-cloud/facts/) is inferred from comets that fall toward the Sun from many directions. It is thought to be an enormous, sparse reservoir, not a fog that fills space. The sphere here reaches to a possible outer radius of 100,000 astronomical units. Its volume includes the largely empty inner region and says nothing about how much ice the comets actually contain.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2724,14 +2734,14 @@ items:
 - id: obs:volume:entity-orion-nebula
   name: Orion Nebula volume
   value: 6.129236193960194e+51
-  description: Spherical envelope volume using the same representative 24-light-year span as Orion Nebula in Length; the real nebula is irregular.
+  description: The bright Orion Nebula is a nearby nursery of stars. Ultraviolet light from young, hot stars makes surrounding gas glow, but the glow fades into more diffuse material rather than ending at a neat edge. A 24-light-year sphere is a way to compare the space involved. It is neither a census of the gas nor a claim that the bright cavity is spherical.
   description_format: markdown
   summary_short: Spherical envelope volume using the same representative 24-light-year span as Orion Nebula in Length; the real nebula is irregular.
-  description_medium: Spherical envelope volume using the same representative 24-light-year span as Orion Nebula in Length; the real nebula is irregular.
+  description_medium: The bright Orion Nebula is a nearby nursery of stars. Ultraviolet light from young, hot stars makes surrounding gas glow, but the glow fades into more diffuse material rather than ending at a neat edge. A 24-light-year sphere is a way to compare the space involved. It is neither a census of the gas nor a claim that the bright cavity is spherical.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2776,14 +2786,14 @@ items:
 - id: obs:volume:entity-milky-way
   name: Milky Way disk volume
   value: 6.65064691184917e+60
-  description: Cylindrical disk volume implied by the same 100,000-light-year diameter used in Length and a representative 1,000-light-year thickness.
+  description: Seen edge-on, the Milky Way's stellar disk is more like a thin seam than a round cloud. This benchmark imagines a cylinder 100,000 light-years across and 1,000 light-years thick. It leaves out the diffuse halo and does not give the central bulge its own thickness. Real stellar density thins gradually toward the edges, so the number describes a region of space, not a precisely bounded object.
   description_format: markdown
   summary_short: Cylindrical disk volume implied by the same 100,000-light-year diameter used in Length and a representative 1,000-light-year thickness.
-  description_medium: Cylindrical disk volume implied by the same 100,000-light-year diameter used in Length and a representative 1,000-light-year thickness.
+  description_medium: Seen edge-on, the Milky Way's stellar disk is more like a thin seam than a round cloud. This benchmark imagines a cylinder 100,000 light-years across and 1,000 light-years thick. It leaves out the diffuse halo and does not give the central bulge its own thickness. Real stellar density thins gradually toward the edges, so the number describes a region of space, not a precisely bounded object.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2829,14 +2839,14 @@ items:
 - id: obs:volume:entity-local-group
   name: Local Group volume
   value: 4.433764607899446e+68
-  description: Volume of a sphere with the same representative 10-million-light-year diameter used for the Local Group in Length.
+  description: The Milky Way and Andromeda dominate a family that also includes Triangulum and many smaller galaxies. Their stars fill very little of the space between them. The volume on this scale is the space inside a sphere 10 million light-years across, based on the group's representative span. The group has no spherical wall, and this number is not the volume of its galaxies added together.
   description_format: markdown
   summary_short: Volume of a sphere with the same representative 10-million-light-year diameter used for the Local Group in Length.
-  description_medium: Volume of a sphere with the same representative 10-million-light-year diameter used for the Local Group in Length.
+  description_medium: The Milky Way and Andromeda dominate a family that also includes Triangulum and many smaller galaxies. Their stars fill very little of the space between them. The volume on this scale is the space inside a sphere 10 million light-years across, based on the group's representative span. The group has no spherical wall, and this number is not the volume of its galaxies added together.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2881,14 +2891,14 @@ items:
 - id: obs:volume:entity-virgo-supercluster
   name: Virgo Supercluster volume
   value: 4.432737680827075e+71
-  description: Volume of a spherical envelope with the same roughly 100-million-light-year diameter used in Length, not a measured boundary of the flattened supercluster.
+  description: The historical Virgo Supercluster is a flattened gathering of nearby groups and clusters, including our Local Group. It is much larger than the Virgo Cluster at its center. To compare orders of magnitude, this figure wraps the supercluster's roughly 100-million-light-year span in a sphere. That envelope includes much more empty space than a thin sheet of the same width would, so it is not a measured occupied volume.
   description_format: markdown
   summary_short: Volume of a spherical envelope with the same roughly 100-million-light-year diameter used in Length, not a measured boundary of the flattened supercluster.
-  description_medium: Volume of a spherical envelope with the same roughly 100-million-light-year diameter used in Length, not a measured boundary of the flattened supercluster.
+  description_medium: The historical Virgo Supercluster is a flattened gathering of nearby groups and clusters, including our Local Group. It is much larger than the Virgo Cluster at its center. To compare orders of magnitude, this figure wraps the supercluster's roughly 100-million-light-year span in a sphere. That envelope includes much more empty space than a thin sheet of the same width would, so it is not a measured occupied volume.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2932,14 +2942,14 @@ items:
 - id: obs:volume:entity-universe
   name: Observable universe volume
   value: 3.57e+80
-  description: Volume of the observable universe treated as a sphere.
+  description: The farthest light we can receive today did not travel through static space. As the universe expanded, the distance to the regions that emitted it grew, placing the [particle horizon](https://arxiv.org/abs/astro-ph/0310808) about 46 billion light-years away in today's distance units. The sphere is centered on us because it represents what can reach us, not because Earth sits at the center of the universe.
   description_format: markdown
   summary_short: Volume of the observable universe treated as a sphere.
-  description_medium: Volume of the observable universe treated as a sphere.
+  description_medium: The farthest light we can receive today did not travel through static space. As the universe expanded, the distance to the regions that emitted it grew, placing the [particle horizon](https://arxiv.org/abs/astro-ph/0310808) about 46 billion light-years away in today's distance units. The sphere is centered on us because it represents what can reach us, not because Earth sits at the center of the universe.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2950,15 +2960,16 @@ items:
       derivation_note: (4/3)*pi*r^3
       method: derived
       original_value_text: '3.57e+80'
-      source_url: https://en.wikipedia.org/wiki/Universe
-  source: https://en.wikipedia.org/wiki/Universe
+      source_basis: Particle-horizon interpretation from Davis and Lineweaver (2004); the catalog uses a rounded present-day comoving radius of about 46.5 billion light-years.
+      source_url: https://arxiv.org/abs/astro-ph/0310808
+  source: https://arxiv.org/abs/astro-ph/0310808
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-universe
-    url: https://en.wikipedia.org/wiki/Universe
-    title: Universe
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-arxiv-org-abs-astro-ph-0310808
+    url: https://arxiv.org/abs/astro-ph/0310808
+    title: 0310808
+    publisher: arxiv.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2976,4 +2987,5 @@ items:
   value_type: derived
   qualifiers:
     derivation: (4/3)*pi*r^3
-    measurement: spherical volume
+    measurement: spherical particle-horizon volume in a spatially flat cosmology
+    radius_light_years: '46500000000.0'
