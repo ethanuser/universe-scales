@@ -15,8 +15,8 @@
     "selected_secondary_count": 11,
     "selected_shortfall_to_required_min": 1,
     "source_class_distribution": {
-      "official_dataset": 6,
-      "secondary_reference": 17
+      "official_dataset": 7,
+      "secondary_reference": 16
     },
     "target_selected_count": 23
   },
@@ -384,44 +384,50 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Geodesy pushes positioning into the sub-ppm range.",
+      "content_status": "curated",
+      "description": "A survey receiver's horizontal error specification can have two parts: a fixed term and one that grows as the receivers get farther apart. For the Trimble R12i in its high-precision static mode, those terms add to 5 millimeters over a 20-kilometer baseline. That is a root-mean-square specification under the stated conditions, not a maximum error or a claim about navigation with a phone.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Geodesy pushes positioning into the sub-ppm range.",
+      "description_medium": "A survey receiver's horizontal error specification can have two parts: a fixed term and one that grows as the receivers get farther apart. For the Trimble R12i in its high-precision static mode, those terms add to 5 millimeters over a 20-kilometer baseline. That is a root-mean-square specification under the stated conditions, not a maximum error or a claim about navigation with a phone.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Survey-grade GNSS baseline",
         "ingest_source": "dataset/raw/curated/precision.json",
         "source_trace": {
-          "derivation_note": "0.01 / 100000",
+          "derivation_note": "20 km x 0.1 ppm = 2 mm; (3 + 2) mm / 20000000 mm = 2.5e-7.",
           "method": "derived",
-          "original_value_text": "1e-07",
-          "source_basis": "Centimeter geodesy over 100 km is 10^-7 relative uncertainty.",
-          "source_unit": "fractional uncertainty",
-          "source_url": "https://en.wikipedia.org/wiki/Real-time_kinematic_positioning",
-          "source_value_text": "1 cm on 100 km"
+          "original_value_text": "2.5e-07",
+          "source_basis": "The manufacturer's horizontal static RMS specification has a constant and a per-distance term. The example uses a stipulated 20 km baseline in this mode.",
+          "source_locator": "Trimble R12i GNSS Receiver datasheet, positioning performance, High-Precision Static",
+          "source_unit": "mm and ppm",
+          "source_url": "https://trakkitgps.com/wp-content/uploads/2023/09/Trimble_R12i_Datasheet-English-USL.pdf",
+          "source_value_text": "3 mm + 0.1 ppm horizontal RMS"
         }
       },
       "hook": null,
       "id": "obs:precision:scenario-precision-survey-grade-gnss-baseline",
       "name": "Survey-grade GNSS baseline",
-      "qualifiers": {},
+      "qualifiers": {
+        "baseline_m": "20000",
+        "metric": "Horizontal RMS specification, not vertical accuracy or a guaranteed maximum",
+        "mode": "High-Precision Static",
+        "receiver": "Trimble R12i"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Real-time_kinematic_positioning",
+      "source": "https://trakkitgps.com/wp-content/uploads/2023/09/Trimble_R12i_Datasheet-English-USL.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-real-time-kinematic-positioning",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-trakkitgps-com-wp-content-uploads-2023-09-trimble-r12i-datasheet-english-usl-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "trakkitgps.com",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Real-time kinematic positioning",
-          "url": "https://en.wikipedia.org/wiki/Real-time_kinematic_positioning"
+          "title": "Trimble R12i Datasheet-English-USL.pdf",
+          "url": "https://trakkitgps.com/wp-content/uploads/2023/09/Trimble_R12i_Datasheet-English-USL.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-precision-json",
@@ -435,8 +441,8 @@
           "url": "repo://dataset/raw/curated/precision.json"
         }
       ],
-      "summary_short": "Geodesy pushes positioning into the sub-ppm range.",
-      "value": 1e-07,
+      "summary_short": "Relative horizontal RMS specification over a stipulated 20 km static survey baseline using the Trimble R12i.",
+      "value": 2.5e-07,
       "value_type": "derived",
       "wikidata_qid": null
     },

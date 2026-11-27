@@ -29,3 +29,6 @@ were added.
 Rebuilt each affected dimension separately and regenerated the status. Passed 304 Node
 tests, 189 Python tests (one existing skip), the dataset verifier without its full
 deterministic rebuild, status/version checks and the whitespace check.
+
+The final Precision follow-up adds the named GNSS baseline example, bringing the
+catalog to **1,989/2,390**. See the [Precision value ledger](../draft-1126c-precision/REPORT.md#follow-up).

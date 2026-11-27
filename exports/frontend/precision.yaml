@@ -334,15 +334,15 @@ items:
   qualifiers: {}
 - id: obs:precision:scenario-precision-survey-grade-gnss-baseline
   name: Survey-grade GNSS baseline
-  value: 1.0e-07
-  description: Geodesy pushes positioning into the sub-ppm range.
+  value: 2.5e-07
+  description: 'A survey receiver''s horizontal error specification can have two parts: a fixed term and one that grows as the receivers get farther apart. For the Trimble R12i in its high-precision static mode, those terms add to 5 millimeters over a 20-kilometer baseline. That is a root-mean-square specification under the stated conditions, not a maximum error or a claim about navigation with a phone.'
   description_format: markdown
-  summary_short: Geodesy pushes positioning into the sub-ppm range.
-  description_medium: Geodesy pushes positioning into the sub-ppm range.
+  summary_short: Relative horizontal RMS specification over a stipulated 20 km static survey baseline using the Trimble R12i.
+  description_medium: 'A survey receiver''s horizontal error specification can have two parts: a fixed term and one that grows as the receivers get farther apart. For the Trimble R12i in its high-precision static mode, those terms add to 5 millimeters over a 20-kilometer baseline. That is a root-mean-square specification under the stated conditions, not a maximum error or a claim about navigation with a phone.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -350,22 +350,23 @@ items:
     canonical_name: Survey-grade GNSS baseline
     ingest_source: dataset/raw/curated/precision.json
     source_trace:
-      derivation_note: 0.01 / 100000
+      derivation_note: 20 km x 0.1 ppm = 2 mm; (3 + 2) mm / 20000000 mm = 2.5e-7.
       method: derived
-      original_value_text: 1e-07
-      source_basis: Centimeter geodesy over 100 km is 10^-7 relative uncertainty.
-      source_unit: fractional uncertainty
-      source_url: https://en.wikipedia.org/wiki/Real-time_kinematic_positioning
-      source_value_text: 1 cm on 100 km
-  source: https://en.wikipedia.org/wiki/Real-time_kinematic_positioning
+      original_value_text: '2.5e-07'
+      source_basis: The manufacturer's horizontal static RMS specification has a constant and a per-distance term. The example uses a stipulated 20 km baseline in this mode.
+      source_locator: Trimble R12i GNSS Receiver datasheet, positioning performance, High-Precision Static
+      source_unit: mm and ppm
+      source_url: https://trakkitgps.com/wp-content/uploads/2023/09/Trimble_R12i_Datasheet-English-USL.pdf
+      source_value_text: 3 mm + 0.1 ppm horizontal RMS
+  source: https://trakkitgps.com/wp-content/uploads/2023/09/Trimble_R12i_Datasheet-English-USL.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-real-time-kinematic-positioning
-    url: https://en.wikipedia.org/wiki/Real-time_kinematic_positioning
-    title: Real-time kinematic positioning
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-trakkitgps-com-wp-content-uploads-2023-09-trimble-r12i-datasheet-english-usl-pdf
+    url: https://trakkitgps.com/wp-content/uploads/2023/09/Trimble_R12i_Datasheet-English-USL.pdf
+    title: Trimble R12i Datasheet-English-USL.pdf
+    publisher: trakkitgps.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -380,7 +381,11 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    baseline_m: '20000'
+    metric: Horizontal RMS specification, not vertical accuracy or a guaranteed maximum
+    mode: High-Precision Static
+    receiver: Trimble R12i
 - id: obs:precision:scenario-precision-quartz-wristwatch-monthly-rate
   name: Quartz wristwatch monthly rate
   value: 5.787037037037037e-06
