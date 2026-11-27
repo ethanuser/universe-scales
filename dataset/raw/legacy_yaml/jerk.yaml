@@ -37,11 +37,9 @@ items:
     over snap. The low jerk reflects a soft ramp in acceleration that keeps the motion
     smooth and predictable.
 - name: Passenger elevator start
-  value: 1.0
-  source: https://en.wikipedia.org/wiki/Elevator
-  description: Passenger elevators are tuned to avoid a harsh lurch at the beginning
-    of motion. Low jerk makes the ride feel smooth and reduces the sensation of being
-    thrown backward.
+  value: 0.8
+  source: https://elevate-desktop.freshdesk.com/support/solutions/articles/203000003186-speed-acceleration-and-jerk
+  description: Example jerk input for a 1 m/s passenger elevator speed profile.
 - description: Humans adjust pace during walking with modest jerk as we push off and
     land each step. Comfortable sidewalks and shoes keep these transients low. Gait
     labs smooth rehabilitative robots by limiting jerk rather than acceleration peaks.
@@ -82,12 +80,10 @@ items:
   name: Elevator
   source: https://en.wikipedia.org/wiki/Elevator
   value: 10
-- name: Robot arm pick-and-place
-  value: 10.0
-  source: https://en.wikipedia.org/wiki/Industrial_robot
-  description: Industrial robot arms often use jerk-limited trajectories to keep parts
-    from shaking or slipping. The jerk is high enough for speed but still shaped for
-    repeatability.
+- name: Robot arm translation jerk limit
+  value: 4500.0
+  source: https://frankarobotics.github.io/docs/robot_specifications.html
+  description: Franka Research 3 commanded translational jerk limit, not a measured trajectory.
 - description: Industrial robot arms moving between pick and place positions follow
     S curve profiles to cap jerk and avoid vibration. Payload and arm stiffness determine
     how tight the jerk bounds can be. Lower jerk extends tool life and improves placement
@@ -96,10 +92,9 @@ items:
   source: https://en.wikipedia.org/wiki/Motion_profile
   value: 20
 - name: Passenger train station departure
-  value: 20.0
-  source: https://en.wikipedia.org/wiki/Train
-  description: A commuter train can accelerate decisively while still keeping jerk
-    within a tolerable range for passengers. The start feels brisk but not explosive.
+  value: 0.5
+  source: https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/794108/HS2-HS2-RR-SPE-000-000007_P11_TTS_Main_Body__External_.pdf
+  description: HS2 normal longitudinal jerk limit, which covers ordinary acceleration.
 - description: The space shuttle launch stack ramped thrust over seconds to manage
     structural loads, yet liftoff still involved substantial jerk as constraints released.
     Control systems shape this profile to avoid pogo oscillations. Viewers sense the

@@ -1710,15 +1710,15 @@ items:
     temperature: 1100 K
 - id: obs:surface-tension:entity-liquid-sodium-surface-tension
   name: Liquid sodium
-  value: 0.196
-  description: A representative reactive liquid-metal benchmark.
+  value: 0.201
+  description: Liquid sodium near its melting point pulls its surface tight with almost three times the tension of room-temperature water. That still puts it at the low end of the liquid-metal examples here. It is a useful reminder that two liquids can share the same tendency to form round droplets without having anything like the same chemistry. The point describes clean liquid sodium, not a reacted surface.
   description_format: markdown
   summary_short: A representative reactive liquid-metal benchmark.
-  description_medium: A representative reactive liquid-metal benchmark.
+  description_medium: Liquid sodium near its melting point pulls its surface tight with almost three times the tension of room-temperature water. That still puts it at the low end of the liquid-metal examples here. It is a useful reminder that two liquids can share the same tendency to form round droplets without having anything like the same chemistry. The point describes clean liquid sodium, not a reacted surface.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1726,20 +1726,21 @@ items:
     canonical_name: Liquid sodium
     ingest_source: dataset/raw/curated/surface-tension.json
     source_trace:
-      method: direct
-      original_value_text: '0.196'
-      source_basis: Representative surface tension.
+      derivation_note: sigma = 0.2405 * (1 - T / 2509.46)^1.123 N/m, with T = 371 K.
+      method: derived
+      original_value_text: '0.201'
+      source_basis: Fink and Leibowitz, Argonne ANL/RE-95/2 recommended liquid sodium surface-tension correlation, evaluated near the melting point.
       source_unit: N/m
-      source_url: https://en.wikipedia.org/wiki/Sodium
-      source_value_text: 0.196 N/m
-  source: https://en.wikipedia.org/wiki/Sodium
+      source_url: https://doi.org/10.2172/94649
+      source_value_text: about 0.201 N/m at 371 K
+  source: https://doi.org/10.2172/94649
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-sodium
-    url: https://en.wikipedia.org/wiki/Sodium
-    title: Sodium
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-doi-org-10-2172-94649
+    url: https://doi.org/10.2172/94649
+    title: '94649'
+    publisher: doi.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1754,19 +1755,21 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    measurement: liquid-vapor surface tension
+    temperature_K: '371'
 - id: obs:surface-tension:entity-molten-glass-surface-tension
   name: Molten glass
   value: 0.3
-  description: Molten glass still clings together strongly enough to form droplets and fibers.
+  description: When optical glass is drawn into a hair-thin fiber, surface tension pulls the softened glass into a smooth curve. The same pull can narrow tiny holes that engineers meant to keep open inside the fiber. At about 0.30 newtons per meter, this point is for hot fused silica. Glasses with different ingredients can behave differently in the same process.
   description_format: markdown
   summary_short: Molten glass still clings together strongly enough to form droplets and fibers.
-  description_medium: Molten glass still clings together strongly enough to form droplets and fibers.
+  description_medium: When optical glass is drawn into a hair-thin fiber, surface tension pulls the softened glass into a smooth curve. The same pull can narrow tiny holes that engineers meant to keep open inside the fiber. At about 0.30 newtons per meter, this point is for hot fused silica. Glasses with different ingredients can behave differently in the same process.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1776,18 +1779,19 @@ items:
     source_trace:
       method: direct
       original_value_text: '0.3'
-      source_basis: Representative surface tension for molten glass.
+      source_basis: Measured molten fused silica in a study of heated optical fibers; a composition-specific result.
+      source_locator: Table 2.4, fused silica row
       source_unit: N/m
-      source_url: https://en.wikipedia.org/wiki/Glass
-      source_value_text: 0.30 N/m
-  source: https://en.wikipedia.org/wiki/Glass
+      source_url: https://digital.library.adelaide.edu.au/server/api/core/bitstreams/f24df053-538c-4c17-a545-d6bb3b015c1a/content
+      source_value_text: 0.300 N/m at 2400-2600 C
+  source: https://digital.library.adelaide.edu.au/server/api/core/bitstreams/f24df053-538c-4c17-a545-d6bb3b015c1a/content
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-glass
-    url: https://en.wikipedia.org/wiki/Glass
-    title: Glass
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-digital-library-adelaide-edu-au-server-api-core-bitstreams-f24df053-538c-4c17-a545-d6bb3b015c1a-content
+    url: https://digital.library.adelaide.edu.au/server/api/core/bitstreams/f24df053-538c-4c17-a545-d6bb3b015c1a/content
+    title: content
+    publisher: digital.library.adelaide.edu.au
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1803,18 +1807,21 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    material: fused silica optical fiber
+    measurement: surface tension
+    temperature_range_C: 2400-2600
 - id: obs:surface-tension:entity-molten-lead-surface-tension
   name: Molten lead
-  value: 0.44
-  description: Molten lead has a heavy, cohesive surface compared with water-like fluids.
+  value: 0.468
+  description: 'Lead may be heavier than tin for the same volume, but a fresh surface of molten lead takes less energy to enlarge than one of molten tin. The comparison separates density from surface tension. A drop''s profile reflects both: gravity flattens a large, heavy drop while surface tension keeps a tiny one rounded. This reference is for pure lead just as it melts.'
   description_format: markdown
   summary_short: Molten lead has a heavy, cohesive surface compared with water-like fluids.
-  description_medium: Molten lead has a heavy, cohesive surface compared with water-like fluids.
+  description_medium: 'Lead may be heavier than tin for the same volume, but a fresh surface of molten lead takes less energy to enlarge than one of molten tin. The comparison separates density from surface tension. A drop''s profile reflects both: gravity flattens a large, heavy drop while surface tension keeps a tiny one rounded. This reference is for pure lead just as it melts.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1822,20 +1829,22 @@ items:
     canonical_name: Molten lead
     ingest_source: dataset/raw/curated/surface-tension.json
     source_trace:
-      method: direct
-      original_value_text: '0.44'
-      source_basis: Representative surface tension for molten lead.
-      source_unit: N/m
-      source_url: https://en.wikipedia.org/wiki/Lead
-      source_value_text: 0.44 N/m
-  source: https://en.wikipedia.org/wiki/Lead
+      conversion_note: Divide mN/m by 1,000.
+      method: converted
+      original_value_text: '0.468'
+      source_basis: 'Thermophysical Properties, Table 7: pure liquid lead evaluated at its melting point. Recommended reference value, not a measurement of a specific commercial alloy.'
+      source_locator: Table 7, surface tension for pure liquid metals
+      source_unit: mN/m
+      source_url: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
+      source_value_text: 468 mN/m
+  source: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-lead
-    url: https://en.wikipedia.org/wiki/Lead
-    title: Lead
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-materialsdata-nist-gov-bitstream-handle-11115-166-thermophysical-20properties-pdf
+    url: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
+    title: Thermophysical Properties.pdf
+    publisher: materialsdata.nist.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1851,18 +1860,20 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    condition: pure lead at its melting point
+    measurement: surface tension
 - id: obs:surface-tension:entity-mercury-surface-tension
   name: Mercury
   value: 0.485
-  description: Mercury's very high surface tension is why it forms beads so readily.
+  description: Mercury forms bright beads instead of wetting clean glass the way water often does. Creating extra mercury surface takes much more energy than creating the same area of water surface. The shape also depends on how strongly the two materials attract at their contact line, so a rounded bead is not a direct measurement of surface tension. This reference is for mercury near room temperature.
   description_format: markdown
   summary_short: Mercury's very high surface tension is why it forms beads so readily.
-  description_medium: Mercury's very high surface tension is why it forms beads so readily.
+  description_medium: Mercury forms bright beads instead of wetting clean glass the way water often does. Creating extra mercury surface takes much more energy than creating the same area of water surface. The shape also depends on how strongly the two materials attract at their contact line, so a rounded bead is not a direct measurement of surface tension. This reference is for mercury near room temperature.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1870,20 +1881,21 @@ items:
     canonical_name: Mercury
     ingest_source: dataset/raw/curated/surface-tension.json
     source_trace:
-      method: direct
+      conversion_note: 1 dyn/cm = 0.001 N/m.
+      method: converted
       original_value_text: '0.485'
-      source_basis: Representative surface tension.
-      source_unit: N/m
-      source_url: https://en.wikipedia.org/wiki/Mercury_(element)
-      source_value_text: 0.485 N/m
-  source: https://en.wikipedia.org/wiki/Mercury_(element)
+      source_basis: National Research Council Canada review of liquid-metal measurements. Values near 485 dyn/cm at 25 C in Table 1.
+      source_unit: dyn/cm
+      source_url: https://publications.gc.ca/collections/collection_2017/rncan-nrcan/M38-8/M38-8-84-eng.pdf
+      source_value_text: about 485 dyn/cm at 25 C
+  source: https://publications.gc.ca/collections/collection_2017/rncan-nrcan/M38-8/M38-8-84-eng.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-mercury-element
-    url: https://en.wikipedia.org/wiki/Mercury_(element)
-    title: Mercury (element)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-publications-gc-ca-collections-collection-2017-rncan-nrcan-m38-8-m38-8-84-eng-pdf
+    url: https://publications.gc.ca/collections/collection_2017/rncan-nrcan/M38-8/M38-8-84-eng.pdf
+    title: M38-8-84-eng.pdf
+    publisher: publications.gc.ca
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1899,18 +1911,20 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    measurement: liquid-mercury surface tension
+    temperature_C: '25'
 - id: obs:surface-tension:entity-molten-tin-surface-tension
   name: Molten tin
-  value: 0.56
-  description: Molten metals have much higher surface tension than common liquids.
+  value: 0.544
+  description: A surface of pure molten tin takes roughly seven times as much energy to enlarge as the same area of room-temperature water. Tin-rich solder can nevertheless spread readily on a suitable clean metal. Spreading replaces one set of interfaces with another, and the balance depends on both materials. This point compares the free surface of pure tin, not the wetting behavior of a solder alloy.
   description_format: markdown
   summary_short: Molten metals have much higher surface tension than common liquids.
-  description_medium: Molten metals have much higher surface tension than common liquids.
+  description_medium: A surface of pure molten tin takes roughly seven times as much energy to enlarge as the same area of room-temperature water. Tin-rich solder can nevertheless spread readily on a suitable clean metal. Spreading replaces one set of interfaces with another, and the balance depends on both materials. This point compares the free surface of pure tin, not the wetting behavior of a solder alloy.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1918,20 +1932,22 @@ items:
     canonical_name: Molten tin
     ingest_source: dataset/raw/curated/surface-tension.json
     source_trace:
-      method: direct
-      original_value_text: '0.56'
-      source_basis: Representative molten-metal surface tension.
-      source_unit: N/m
-      source_url: https://en.wikipedia.org/wiki/Tin
-      source_value_text: 0.56 N/m
-  source: https://en.wikipedia.org/wiki/Tin
+      conversion_note: Divide mN/m by 1,000.
+      method: converted
+      original_value_text: '0.544'
+      source_basis: 'Thermophysical Properties, Table 7: pure liquid tin evaluated at its melting point. Recommended reference value, not a measurement of a specific commercial alloy.'
+      source_locator: Table 7, surface tension for pure liquid metals
+      source_unit: mN/m
+      source_url: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
+      source_value_text: 544 mN/m
+  source: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-tin
-    url: https://en.wikipedia.org/wiki/Tin
-    title: Tin
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-materialsdata-nist-gov-bitstream-handle-11115-166-thermophysical-20properties-pdf
+    url: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
+    title: Thermophysical Properties.pdf
+    publisher: materialsdata.nist.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1947,18 +1963,20 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    condition: pure tin at its melting point
+    measurement: surface tension
 - id: obs:surface-tension:entity-gallium-surface-tension
   name: Liquid gallium
-  value: 0.718
-  description: A high-surface-tension liquid metal benchmark.
+  value: 0.7246
+  description: Pure gallium melts just above ordinary room temperature, but its liquid surface tension is about ten times that of water. In air, a thin oxide can make a gallium drop hold a shape that a clean droplet would not. The benchmark comes from high-purity drops in nitrogen, so it is a comparison with the liquid surface rather than the behavior of a visible oxide skin.
   description_format: markdown
   summary_short: A high-surface-tension liquid metal benchmark.
-  description_medium: A high-surface-tension liquid metal benchmark.
+  description_medium: Pure gallium melts just above ordinary room temperature, but its liquid surface tension is about ten times that of water. In air, a thin oxide can make a gallium drop hold a shape that a clean droplet would not. The benchmark comes from high-purity drops in nitrogen, so it is a comparison with the liquid surface rather than the behavior of a visible oxide skin.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1966,20 +1984,21 @@ items:
     canonical_name: Liquid gallium
     ingest_source: dataset/raw/curated/surface-tension.json
     source_trace:
-      method: direct
-      original_value_text: '0.718'
-      source_basis: Representative surface tension.
-      source_unit: N/m
-      source_url: https://en.wikipedia.org/wiki/Gallium
-      source_value_text: 0.718 N/m
-  source: https://en.wikipedia.org/wiki/Gallium
+      conversion_note: 1 dyn/cm = 0.001 N/m.
+      method: converted
+      original_value_text: '0.7246'
+      source_basis: Abbaschian measured pendant drops of high-purity gallium in nitrogen; mean at 30 C.
+      source_unit: dyn/cm
+      source_url: https://doi.org/10.1016/0022-5088(75)90077-6
+      source_value_text: 724.6 dyn/cm at 30 C
+  source: https://doi.org/10.1016/0022-5088(75)90077-6
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-gallium
-    url: https://en.wikipedia.org/wiki/Gallium
-    title: Gallium
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-doi-org-10-1016-0022-5088-75-90077-6
+    url: https://doi.org/10.1016/0022-5088(75)90077-6
+    title: 0022-5088(75)90077-6
+    publisher: doi.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1995,18 +2014,21 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    atmosphere: nitrogen
+    measurement: pendant-drop surface tension
+    temperature_C: '30'
 - id: obs:surface-tension:entity-liquid-zinc-surface-tension
   name: Liquid zinc
-  value: 0.75
-  description: Molten zinc is far more cohesive at the surface than ordinary room-temperature liquids.
+  value: 0.782
+  description: When steel is withdrawn from a zinc bath during galvanizing, the liquid coat does not simply freeze where it first lands. Its flow and tendency to pull into smooth surfaces help shape the coating. Pure molten zinc has a surface tension a little higher than liquid gallium near their respective melting temperatures. Industrial baths may contain other metals, so their values can differ.
   description_format: markdown
   summary_short: Molten zinc is far more cohesive at the surface than ordinary room-temperature liquids.
-  description_medium: Molten zinc is far more cohesive at the surface than ordinary room-temperature liquids.
+  description_medium: When steel is withdrawn from a zinc bath during galvanizing, the liquid coat does not simply freeze where it first lands. Its flow and tendency to pull into smooth surfaces help shape the coating. Pure molten zinc has a surface tension a little higher than liquid gallium near their respective melting temperatures. Industrial baths may contain other metals, so their values can differ.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2014,20 +2036,22 @@ items:
     canonical_name: Liquid zinc
     ingest_source: dataset/raw/curated/surface-tension.json
     source_trace:
-      method: direct
-      original_value_text: '0.75'
-      source_basis: Representative surface tension for liquid zinc.
-      source_unit: N/m
-      source_url: https://en.wikipedia.org/wiki/Zinc
-      source_value_text: 0.75 N/m
-  source: https://en.wikipedia.org/wiki/Zinc
+      conversion_note: Divide mN/m by 1,000.
+      method: converted
+      original_value_text: '0.782'
+      source_basis: 'Thermophysical Properties, Table 7: pure liquid zinc evaluated at its melting point. Recommended reference value, not a measurement of a specific commercial alloy.'
+      source_locator: Table 7, surface tension for pure liquid metals
+      source_unit: mN/m
+      source_url: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
+      source_value_text: 782 mN/m
+  source: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-zinc
-    url: https://en.wikipedia.org/wiki/Zinc
-    title: Zinc
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-materialsdata-nist-gov-bitstream-handle-11115-166-thermophysical-20properties-pdf
+    url: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
+    title: Thermophysical Properties.pdf
+    publisher: materialsdata.nist.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2043,66 +2067,20 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
-- id: obs:surface-tension:entity-molten-aluminum-surface-tension
-  name: Molten aluminum
-  value: 0.9
-  description: Molten aluminum has a strong surface tension typical of hot liquid metals.
-  description_format: markdown
-  summary_short: Molten aluminum has a strong surface tension typical of hot liquid metals.
-  description_medium: Molten aluminum has a strong surface tension typical of hot liquid metals.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Molten aluminum
-    ingest_source: dataset/raw/curated/surface-tension.json
-    source_trace:
-      method: direct
-      original_value_text: '0.9'
-      source_basis: Representative surface tension for molten aluminum.
-      source_unit: N/m
-      source_url: https://en.wikipedia.org/wiki/Aluminium
-      source_value_text: 0.90 N/m
-  source: https://en.wikipedia.org/wiki/Aluminium
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-aluminium
-    url: https://en.wikipedia.org/wiki/Aluminium
-    title: Aluminium
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-surface-tension-json
-    url: repo://dataset/raw/curated/surface-tension.json
-    title: dataset/raw/curated/surface-tension.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  qualifiers:
+    condition: pure zinc at its melting point
+    measurement: surface tension
 - id: obs:surface-tension:entity-molten-silver-surface-tension
   name: Molten silver
-  value: 0.9
-  description: Molten metals occupy a dramatically higher surface-tension regime than ordinary liquids.
+  value: 0.903
+  description: 'A clean surface of liquid silver resists stretching about as much as one of liquid aluminum at their respective melting points. The similarity is surprising if you judge by weight: silver packs far more mass into the same space. The quantity here is energy per new surface area, not mass per volume. Tarnish, dissolved impurities and alloying can change the behavior of actual samples.'
   description_format: markdown
   summary_short: Molten metals occupy a dramatically higher surface-tension regime than ordinary liquids.
-  description_medium: Molten metals occupy a dramatically higher surface-tension regime than ordinary liquids.
+  description_medium: 'A clean surface of liquid silver resists stretching about as much as one of liquid aluminum at their respective melting points. The similarity is surprising if you judge by weight: silver packs far more mass into the same space. The quantity here is energy per new surface area, not mass per volume. Tarnish, dissolved impurities and alloying can change the behavior of actual samples.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2110,20 +2088,22 @@ items:
     canonical_name: Molten silver
     ingest_source: dataset/raw/curated/surface-tension.json
     source_trace:
-      method: direct
-      original_value_text: '0.9'
-      source_basis: Representative surface tension of molten silver.
-      source_unit: N/m
-      source_url: https://en.wikipedia.org/wiki/Silver
-      source_value_text: 0.9 N/m
-  source: https://en.wikipedia.org/wiki/Silver
+      conversion_note: Divide mN/m by 1,000.
+      method: converted
+      original_value_text: '0.903'
+      source_basis: 'Thermophysical Properties, Table 7: pure liquid silver evaluated at its melting point. Recommended reference value, not a measurement of a specific commercial alloy.'
+      source_locator: Table 7, surface tension for pure liquid metals
+      source_unit: mN/m
+      source_url: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
+      source_value_text: 903 mN/m
+  source: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-silver
-    url: https://en.wikipedia.org/wiki/Silver
-    title: Silver
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-materialsdata-nist-gov-bitstream-handle-11115-166-thermophysical-20properties-pdf
+    url: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
+    title: Thermophysical Properties.pdf
+    publisher: materialsdata.nist.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2139,18 +2119,72 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
-- id: obs:surface-tension:scenario-surface-tension-molten-copper
-  name: Molten copper
-  value: 1.3
-  description: Molten metals reach very high surface tension values.
+  qualifiers:
+    condition: pure silver at its melting point
+    measurement: surface tension
+- id: obs:surface-tension:entity-molten-aluminum-surface-tension
+  name: Molten aluminum
+  value: 0.914
+  description: Liquid aluminum develops a thin solid oxide wherever fresh metal meets air. That film can distort a drop, so a measurement that assumes an entirely free liquid surface can give the wrong answer. The reference here is for the pure liquid at its melting point. At that condition, its surface tension is close to silver's, even though aluminum is much less dense.
   description_format: markdown
-  summary_short: Molten metals reach very high surface tension values.
-  description_medium: Molten metals reach very high surface tension values.
+  summary_short: Molten aluminum has a strong surface tension typical of hot liquid metals.
+  description_medium: Liquid aluminum develops a thin solid oxide wherever fresh metal meets air. That film can distort a drop, so a measurement that assumes an entirely free liquid surface can give the wrong answer. The reference here is for the pure liquid at its melting point. At that condition, its surface tension is close to silver's, even though aluminum is much less dense.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Molten aluminum
+    ingest_source: dataset/raw/curated/surface-tension.json
+    source_trace:
+      conversion_note: Divide mN/m by 1,000.
+      method: converted
+      original_value_text: '0.914'
+      source_basis: 'Thermophysical Properties, Table 7: pure liquid aluminum evaluated at its melting point. Recommended reference value, not a measurement of a specific commercial alloy.'
+      source_locator: Table 7, surface tension for pure liquid metals
+      source_unit: mN/m
+      source_url: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
+      source_value_text: 914 mN/m
+  source: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
+  source_count: 2
+  sources:
+  - id: src:https-materialsdata-nist-gov-bitstream-handle-11115-166-thermophysical-20properties-pdf
+    url: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
+    title: Thermophysical Properties.pdf
+    publisher: materialsdata.nist.gov
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-surface-tension-json
+    url: repo://dataset/raw/curated/surface-tension.json
+    title: dataset/raw/curated/surface-tension.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    condition: pure aluminum at its melting point
+    measurement: surface tension
+- id: obs:surface-tension:scenario-surface-tension-molten-copper
+  name: Molten copper
+  value: 1.285
+  description: Near its melting point, copper takes more energy to create a new liquid surface than silver does. This matters in a small casting or weld pool, where even a slight change in temperature across the surface can make the tension stronger at one edge than the other. The imbalance can pull the liquid sideways. The point uses pure copper, not a copper alloy.
+  description_format: markdown
+  summary_short: Molten metals reach very high surface tension values.
+  description_medium: Near its melting point, copper takes more energy to create a new liquid surface than silver does. This matters in a small casting or weld pool, where even a slight change in temperature across the surface can make the tension stronger at one edge than the other. The imbalance can pull the liquid sideways. The point uses pure copper, not a copper alloy.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2158,20 +2192,22 @@ items:
     canonical_name: Molten copper
     ingest_source: dataset/raw/curated/surface-tension.json
     source_trace:
-      method: direct
-      original_value_text: '1.3'
-      source_basis: Representative surface tension of molten copper.
-      source_unit: N/m
-      source_url: https://en.wikipedia.org/wiki/Copper
-      source_value_text: '1.3'
-  source: https://en.wikipedia.org/wiki/Copper
+      conversion_note: Divide mN/m by 1,000.
+      method: converted
+      original_value_text: '1.285'
+      source_basis: 'Thermophysical Properties, Table 7: pure liquid copper evaluated at its melting point. Recommended reference value, not a measurement of a specific commercial alloy.'
+      source_locator: Table 7, surface tension for pure liquid metals
+      source_unit: mN/m
+      source_url: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
+      source_value_text: 1285 mN/m
+  source: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-copper
-    url: https://en.wikipedia.org/wiki/Copper
-    title: Copper
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-materialsdata-nist-gov-bitstream-handle-11115-166-thermophysical-20properties-pdf
+    url: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
+    title: Thermophysical Properties.pdf
+    publisher: materialsdata.nist.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2188,18 +2224,19 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
+    condition: pure copper at its melting point
     measurement: surface tension
 - id: obs:surface-tension:scenario-surface-tension-molten-iron
   name: Molten iron
-  value: 1.9
-  description: Molten iron sits near the top of the liquid-metal range.
+  value: 1.872
+  description: A fresh surface of pure molten iron has roughly twenty-five times the surface tension of room-temperature water. The figure helps explain why a tiny droplet tends to round itself even as it cools. Real steel is not pure iron, and small amounts of surface-active elements such as sulfur can change the forces at a weld pool's surface. This point is the pure-iron reference for that comparison.
   description_format: markdown
   summary_short: Molten iron sits near the top of the liquid-metal range.
-  description_medium: Molten iron sits near the top of the liquid-metal range.
+  description_medium: A fresh surface of pure molten iron has roughly twenty-five times the surface tension of room-temperature water. The figure helps explain why a tiny droplet tends to round itself even as it cools. Real steel is not pure iron, and small amounts of surface-active elements such as sulfur can change the forces at a weld pool's surface. This point is the pure-iron reference for that comparison.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2207,20 +2244,22 @@ items:
     canonical_name: Molten iron
     ingest_source: dataset/raw/curated/surface-tension.json
     source_trace:
-      method: direct
-      original_value_text: '1.9'
-      source_basis: Representative surface tension of molten iron.
-      source_unit: N/m
-      source_url: https://en.wikipedia.org/wiki/Iron
-      source_value_text: '1.9'
-  source: https://en.wikipedia.org/wiki/Iron
+      conversion_note: Divide mN/m by 1,000.
+      method: converted
+      original_value_text: '1.872'
+      source_basis: 'Thermophysical Properties, Table 7: pure liquid iron evaluated at its melting point. Recommended reference value, not a measurement of a specific commercial alloy.'
+      source_locator: Table 7, surface tension for pure liquid metals
+      source_unit: mN/m
+      source_url: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
+      source_value_text: 1872 mN/m
+  source: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-iron
-    url: https://en.wikipedia.org/wiki/Iron
-    title: Iron
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-materialsdata-nist-gov-bitstream-handle-11115-166-thermophysical-20properties-pdf
+    url: https://materialsdata.nist.gov/bitstream/handle/11115/166/Thermophysical%20Properties.pdf
+    title: Thermophysical Properties.pdf
+    publisher: materialsdata.nist.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2237,4 +2276,5 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
+    condition: pure iron at its melting point
     measurement: surface tension

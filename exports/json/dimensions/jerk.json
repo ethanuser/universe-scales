@@ -4,9 +4,11 @@
     "bin_count": 24,
     "candidate_count": 33,
     "candidate_shortfall_to_preferred_target": 17,
+    "duplicate_candidate_count": 0,
     "empty_bin_count": 11,
     "preferred_max_items": 80,
     "preferred_target_items": 50,
+    "raw_candidate_count": 33,
     "required_min_items": 24,
     "selected_count": 33,
     "selected_primary_count": 13,
@@ -350,6 +352,64 @@
     },
     {
       "caveats": null,
+      "content_status": "curated",
+      "description": "When a train pulls out of a station, a standing passenger feels how abruptly the pull builds as well as how strong it gets. The HS2 train specification caps that rate of change at 0.5 meters per second cubed in normal longitudinal operation. The figure is a design ceiling that covers ordinary acceleration, not a recording of a particular departure or a limit for emergency operation.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "When a train pulls out of a station, a standing passenger feels how abruptly the pull builds as well as how strong it gets. The HS2 train specification caps that rate of change at 0.5 meters per second cubed in normal longitudinal operation. The figure is a design ceiling that covers ordinary acceleration, not a recording of a particular departure or a limit for emergency operation.",
+      "display_status": "display",
+      "facts": {
+        "ingest_source": "dataset/raw/legacy_yaml/jerk.yaml",
+        "legacy_item_name": "Passenger train station departure",
+        "source_trace": {
+          "method": "derived",
+          "original_value_text": "0.5",
+          "source_basis": "HS2 longitudinal jerk limit in normal operation, not a measurement of a departure.",
+          "source_locator": "HS2 Train Technical Specification Rev P11, TTS-409 and TTS-410",
+          "source_unit": "m/s^3",
+          "source_url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/794108/HS2-HS2-RR-SPE-000-000007_P11_TTS_Main_Body__External_.pdf",
+          "source_value_text": "0.5 m/s^3 (normal design limit)"
+        }
+      },
+      "hook": null,
+      "id": "obs:jerk:scenario-jerk-passenger-train-station-departure",
+      "name": "Passenger train station departure",
+      "qualifiers": {},
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/794108/HS2-HS2-RR-SPE-000-000007_P11_TTS_Main_Body__External_.pdf",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-assets-publishing-service-gov-uk-government-uploads-system-uploads-attachment-data-file-794108-hs2-hs2-rr-spe-000-000007-p11-tts-main-body-external-pdf",
+          "license_text": null,
+          "note": null,
+          "publisher": "assets.publishing.service.gov.uk",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "HS2-HS2-RR-SPE-000-000007 P11 TTS Main Body  External .pdf",
+          "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/794108/HS2-HS2-RR-SPE-000-000007_P11_TTS_Main_Body__External_.pdf"
+        },
+        {
+          "id": "src:repo-dataset-raw-legacy-yaml-jerk-yaml",
+          "license_text": "MIT",
+          "note": "dataset/raw/legacy_yaml/jerk.yaml",
+          "publisher": "universe-scales repo",
+          "role": "legacy_seed",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/legacy_yaml/jerk.yaml",
+          "url": "repo://dataset/raw/legacy_yaml/jerk.yaml"
+        }
+      ],
+      "summary_short": "HS2 normal longitudinal jerk limit, which covers ordinary acceleration.",
+      "value": 0.5,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
       "content_status": "seeded",
       "description": "A wheelchair start can be very gentle when the rider wants comfort over snap. The low jerk reflects a soft ramp in acceleration that keeps the motion smooth and predictable.",
       "description_format": "markdown",
@@ -404,19 +464,23 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Passenger elevators are tuned to avoid a harsh lurch at the beginning of motion. Low jerk makes the ride feel smooth and reduces the sensation of being thrown backward.",
+      "content_status": "curated",
+      "description": "In the Elevate lift-design software's high-performance automatic profile, a lift rated at 1.00 m/s is assigned 0.8 m/s\u00b3 of jerk alongside 0.4 m/s\u00b2 acceleration. These are motion-controller design settings, not a measurement from every passenger elevator. Jerk determines how quickly the car builds and releases acceleration at the start and end of a trip, making it a distinct comfort control from the acceleration peak itself.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Passenger elevators are tuned to avoid a harsh lurch at the beginning of motion. Low jerk makes the ride feel smooth and reduces the sensation of being thrown backward.",
+      "description_medium": "In the Elevate lift-design software's high-performance automatic profile, a lift rated at 1.00 m/s is assigned 0.8 m/s\u00b3 of jerk alongside 0.4 m/s\u00b2 acceleration. These are motion-controller design settings, not a measurement from every passenger elevator. Jerk determines how quickly the car builds and releases acceleration at the start and end of a trip, making it a distinct comfort control from the acceleration peak itself.",
       "display_status": "display",
       "facts": {
         "ingest_source": "dataset/raw/legacy_yaml/jerk.yaml",
         "legacy_item_name": "Passenger elevator start",
         "source_trace": {
           "method": "derived",
-          "original_value_text": "1.0",
-          "source_url": "https://en.wikipedia.org/wiki/Elevator"
+          "original_value_text": "0.8",
+          "source_basis": "Elevate software's example high-performance motion-profile setting, not a measured ride.",
+          "source_locator": "Speed, acceleration and jerk, example speed profiles table, 1.00 m/s row",
+          "source_unit": "m/s^3",
+          "source_url": "https://elevate-desktop.freshdesk.com/support/solutions/articles/203000003186-speed-acceleration-and-jerk",
+          "source_value_text": "0.8 m/s^3 for the 1.00 m/s profile"
         }
       },
       "hook": null,
@@ -425,19 +489,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Elevator",
+      "source": "https://elevate-desktop.freshdesk.com/support/solutions/articles/203000003186-speed-acceleration-and-jerk",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-elevator",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-elevate-desktop-freshdesk-com-support-solutions-articles-203000003186-speed-acceleration-and-jerk",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "elevate-desktop.freshdesk.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Elevator",
-          "url": "https://en.wikipedia.org/wiki/Elevator"
+          "title": "203000003186-speed-acceleration-and-jerk",
+          "url": "https://elevate-desktop.freshdesk.com/support/solutions/articles/203000003186-speed-acceleration-and-jerk"
         },
         {
           "id": "src:repo-dataset-raw-legacy-yaml-jerk-yaml",
@@ -451,8 +515,8 @@
           "url": "repo://dataset/raw/legacy_yaml/jerk.yaml"
         }
       ],
-      "summary_short": "Passenger elevators are tuned to avoid a harsh lurch at the beginning of motion.",
-      "value": 1.0,
+      "summary_short": "Example jerk input for a 1 m/s passenger elevator speed profile.",
+      "value": 0.8,
       "value_type": "derived",
       "wikidata_qid": null
     },
@@ -885,114 +949,6 @@
       ],
       "summary_short": "Elevator controllers are tuned for low jerk during start and stop to prevent drinks from sloshing.",
       "value": 10.0,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Industrial robot arms often use jerk-limited trajectories to keep parts from shaking or slipping. The jerk is high enough for speed but still shaped for repeatability.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Industrial robot arms often use jerk-limited trajectories to keep parts from shaking or slipping. The jerk is high enough for speed but still shaped for repeatability.",
-      "display_status": "display",
-      "facts": {
-        "ingest_source": "dataset/raw/legacy_yaml/jerk.yaml",
-        "legacy_item_name": "Robot arm pick-and-place",
-        "source_trace": {
-          "method": "derived",
-          "original_value_text": "10.0",
-          "source_url": "https://en.wikipedia.org/wiki/Industrial_robot"
-        }
-      },
-      "hook": null,
-      "id": "obs:jerk:scenario-jerk-robot-arm-pick-and-place",
-      "name": "Robot arm pick-and-place",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Industrial_robot",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-industrial-robot",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Industrial robot",
-          "url": "https://en.wikipedia.org/wiki/Industrial_robot"
-        },
-        {
-          "id": "src:repo-dataset-raw-legacy-yaml-jerk-yaml",
-          "license_text": "MIT",
-          "note": "dataset/raw/legacy_yaml/jerk.yaml",
-          "publisher": "universe-scales repo",
-          "role": "legacy_seed",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/legacy_yaml/jerk.yaml",
-          "url": "repo://dataset/raw/legacy_yaml/jerk.yaml"
-        }
-      ],
-      "summary_short": "Industrial robot arms often use jerk-limited trajectories to keep parts from shaking or slipping.",
-      "value": 10.0,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "A commuter train can accelerate decisively while still keeping jerk within a tolerable range for passengers. The start feels brisk but not explosive.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "A commuter train can accelerate decisively while still keeping jerk within a tolerable range for passengers. The start feels brisk but not explosive.",
-      "display_status": "display",
-      "facts": {
-        "ingest_source": "dataset/raw/legacy_yaml/jerk.yaml",
-        "legacy_item_name": "Passenger train station departure",
-        "source_trace": {
-          "method": "derived",
-          "original_value_text": "20.0",
-          "source_url": "https://en.wikipedia.org/wiki/Train"
-        }
-      },
-      "hook": null,
-      "id": "obs:jerk:scenario-jerk-passenger-train-station-departure",
-      "name": "Passenger train station departure",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Train",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-train",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Train",
-          "url": "https://en.wikipedia.org/wiki/Train"
-        },
-        {
-          "id": "src:repo-dataset-raw-legacy-yaml-jerk-yaml",
-          "license_text": "MIT",
-          "note": "dataset/raw/legacy_yaml/jerk.yaml",
-          "publisher": "universe-scales repo",
-          "role": "legacy_seed",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/legacy_yaml/jerk.yaml",
-          "url": "repo://dataset/raw/legacy_yaml/jerk.yaml"
-        }
-      ],
-      "summary_short": "A commuter train can accelerate decisively while still keeping jerk within a tolerable range for passengers.",
-      "value": 20.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
@@ -1641,6 +1597,64 @@
       ],
       "summary_short": "A car wheel hitting a pothole creates a very abrupt suspension-driven jerk pulse.",
       "value": 500.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Franka's Research 3 robot specifies a maximum commanded Cartesian translation jerk of 4,500 m/s\u00b3 at the end effector. This is a controller limit for linear motion through space, not a typical pick-and-place trace; the robot lists separate bounds for rotation and each joint. A motion generator can be asked to move quickly, but its trajectory must stay within the interface's allowed envelope or the controller may alter or abort it.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Franka's Research 3 robot specifies a maximum commanded Cartesian translation jerk of 4,500 m/s\u00b3 at the end effector. This is a controller limit for linear motion through space, not a typical pick-and-place trace; the robot lists separate bounds for rotation and each joint. A motion generator can be asked to move quickly, but its trajectory must stay within the interface's allowed envelope or the controller may alter or abort it.",
+      "display_status": "display",
+      "facts": {
+        "ingest_source": "dataset/raw/legacy_yaml/jerk.yaml",
+        "legacy_item_name": "Robot arm translation jerk limit",
+        "source_trace": {
+          "method": "derived",
+          "original_value_text": "4500.0",
+          "source_basis": "Franka Research 3 control interface: maximum Cartesian translational jerk, not a typical pick-and-place trace.",
+          "source_locator": "Limits for Franka Research 3, Cartesian-space limits table",
+          "source_unit": "m/s^3",
+          "source_url": "https://frankarobotics.github.io/docs/robot_specifications.html",
+          "source_value_text": "4500 m/s^3"
+        }
+      },
+      "hook": null,
+      "id": "obs:jerk:scenario-jerk-robot-arm-pick-and-place",
+      "name": "Robot arm translation jerk limit",
+      "qualifiers": {},
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://frankarobotics.github.io/docs/robot_specifications.html",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-frankarobotics-github-io-docs-robot-specifications-html",
+          "license_text": null,
+          "note": null,
+          "publisher": "frankarobotics.github.io",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "robot specifications.html",
+          "url": "https://frankarobotics.github.io/docs/robot_specifications.html"
+        },
+        {
+          "id": "src:repo-dataset-raw-legacy-yaml-jerk-yaml",
+          "license_text": "MIT",
+          "note": "dataset/raw/legacy_yaml/jerk.yaml",
+          "publisher": "universe-scales repo",
+          "role": "legacy_seed",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/legacy_yaml/jerk.yaml",
+          "url": "repo://dataset/raw/legacy_yaml/jerk.yaml"
+        }
+      ],
+      "summary_short": "Franka Research 3 commanded translational jerk limit, not a measured trajectory.",
+      "value": 4500.0,
       "value_type": "derived",
       "wikidata_qid": null
     },

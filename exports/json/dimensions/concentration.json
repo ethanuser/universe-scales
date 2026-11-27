@@ -2,23 +2,23 @@
   "base_unit": "moles_per_cubic_meter",
   "coverage_report": {
     "bin_count": 24,
-    "candidate_count": 41,
-    "candidate_shortfall_to_preferred_target": 9,
-    "duplicate_candidate_count": 3,
+    "candidate_count": 40,
+    "candidate_shortfall_to_preferred_target": 10,
+    "duplicate_candidate_count": 1,
     "empty_bin_count": 9,
     "preferred_max_items": 80,
     "preferred_target_items": 50,
-    "raw_candidate_count": 44,
+    "raw_candidate_count": 41,
     "required_min_items": 24,
-    "selected_count": 41,
+    "selected_count": 40,
     "selected_primary_count": 15,
-    "selected_secondary_count": 26,
+    "selected_secondary_count": 25,
     "selected_shortfall_to_required_min": 0,
     "source_class_distribution": {
       "official_dataset": 13,
-      "secondary_reference": 28
+      "secondary_reference": 27
     },
-    "target_selected_count": 41
+    "target_selected_count": 40
   },
   "description_format": "markdown",
   "dimension": "concentration",
@@ -1901,46 +1901,47 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A 3 percent hydrogen peroxide solution is another useful household chemistry benchmark.",
+      "content_status": "curated",
+      "description": "The 3 percent on this hydrogen peroxide label means 30 milligrams of peroxide in each milliliter of solution. On a molecular scale that is just under one mole per liter, with water making up most of the bottle. A percent by mass would express a different ratio. The explicit milligrams per milliliter on this label is what makes the conversion unambiguous.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A 3 percent hydrogen peroxide solution is another useful household chemistry benchmark.",
+      "description_medium": "The 3 percent on this hydrogen peroxide label means 30 milligrams of peroxide in each milliliter of solution. On a molecular scale that is just under one mole per liter, with water making up most of the bottle. A percent by mass would express a different ratio. The explicit milligrams per milliliter on this label is what makes the conversion unambiguous.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Hydrogen peroxide solution",
         "ingest_source": "dataset/raw/curated/concentration.json",
         "source_trace": {
-          "derivation_note": "w/w concentration to mol/m^3",
+          "derivation_note": "30 g/L / 34.01 g/mol, rounded",
           "method": "derived",
-          "original_value_text": "880.0",
-          "source_basis": "Representative 3 percent hydrogen peroxide solution converted to molarity.",
-          "source_unit": "mol/m^3",
-          "source_url": "https://en.wikipedia.org/wiki/Hydrogen_peroxide",
-          "source_value_text": "880"
+          "original_value_text": "880",
+          "source_basis": "Product label in DailyMed; convert using hydrogen peroxide molar mass of about 34.01 g/mol.",
+          "source_unit": "mg/mL",
+          "source_url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=3fce67c9-14e9-4e26-bb7f-9375a7f84a8a",
+          "source_value_text": "30 mg in 1 mL"
         }
       },
       "hook": null,
       "id": "obs:concentration:scenario-concentration-hydrogen-peroxide-solution",
       "name": "Hydrogen peroxide solution",
       "qualifiers": {
-        "measurement": "molar concentration"
+        "measurement": "amount per volume of final liquid",
+        "scope": "labeled 3% topical hydrogen peroxide, not an industrial concentrate"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Hydrogen_peroxide",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=3fce67c9-14e9-4e26-bb7f-9375a7f84a8a",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-hydrogen-peroxide",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-dailymed-nlm-nih-gov-dailymed-fda-fdadrugxsl-cfm-setid-3fce67c9-14e9-4e26-bb7f-9375a7f84a8a",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "dailymed.nlm.nih.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Hydrogen peroxide",
-          "url": "https://en.wikipedia.org/wiki/Hydrogen_peroxide"
+          "title": "fdaDrugXsl.cfm",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=3fce67c9-14e9-4e26-bb7f-9375a7f84a8a"
         },
         {
           "id": "src:repo-dataset-raw-curated-concentration-json",
@@ -2077,44 +2078,48 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Household ammonia is several molar.",
+      "content_status": "curated",
+      "description": "A bottle of household-strength ammonia is mostly water, with ammonia molecules dissolved among the water molecules. Use a five-percent-by-mass example and the liquid contains about 2.9 moles of ammonia per liter. Some of it reacts with water to form ammonium ions. The catalog counts the ammonia put into the solution, not just what remains as free ammonia molecules, and brands need not use the same strength.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Household ammonia is several molar.",
+      "description_medium": "A bottle of household-strength ammonia is mostly water, with ammonia molecules dissolved among the water molecules. Use a five-percent-by-mass example and the liquid contains about 2.9 moles of ammonia per liter. Some of it reacts with water to form ammonium ions. The catalog counts the ammonia put into the solution, not just what remains as free ammonia molecules, and brands need not use the same strength.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Household ammonia",
         "ingest_source": "dataset/raw/curated/concentration.json",
         "source_trace": {
           "conversion_note": "Converted mol/L to mol/m^3.",
+          "derivation_note": "0.05 * 980 g/L / 17.03 g/mol, approximate",
           "method": "derived",
-          "original_value_text": "4700.0",
-          "source_basis": "Representative ammonia concentration in household ammonium hydroxide solution.",
-          "source_unit": "M",
-          "source_url": "https://en.wikipedia.org/wiki/Ammonia_solution",
-          "source_value_text": "4.7 M"
+          "original_value_text": "2900",
+          "source_basis": "Southern Ionics data for a 5% aqueous ammonia example, used as a household-strength comparison.",
+          "source_unit": "mass percent and specific gravity",
+          "source_url": "https://southernionics.com/wp-content/uploads/2025/05/SDS-234-Aqua-Ammonia-5-19.pdf",
+          "source_value_text": "5% ammonia by mass; specific gravity 0.98 at 15.5 C"
         }
       },
       "hook": null,
       "id": "obs:concentration:entity-household-ammonia-concentration",
       "name": "Household ammonia",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "amount per volume of final liquid",
+        "scope": "formal ammonia concentration for a 5% reference solution"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Ammonia_solution",
+      "source": "https://southernionics.com/wp-content/uploads/2025/05/SDS-234-Aqua-Ammonia-5-19.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-ammonia-solution",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-southernionics-com-wp-content-uploads-2025-05-sds-234-aqua-ammonia-5-19-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "southernionics.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Ammonia solution",
-          "url": "https://en.wikipedia.org/wiki/Ammonia_solution"
+          "title": "SDS-234-Aqua-Ammonia-5-19.pdf",
+          "url": "https://southernionics.com/wp-content/uploads/2025/05/SDS-234-Aqua-Ammonia-5-19.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-concentration-json",
@@ -2129,109 +2134,54 @@
         }
       ],
       "summary_short": "Household ammonia is several molar.",
-      "value": 4700.0,
+      "value": 2900.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Saturated salt brine sits much higher than seawater.",
+      "content_status": "curated",
+      "description": "Once room-temperature brine reaches saturation, extra table salt can sit as crystals instead of raising the dissolved concentration. A liter of the liquid can already hold about 5.4 moles of salt, counted as sodium chloride formula units even though many of the ions are separated in water. The value depends on temperature and on how concentrated the final solution is, not just how much salt went into the vessel.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Saturated salt brine sits much higher than seawater.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Saturated brine",
-        "ingest_source": "dataset/raw/curated/concentration.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "6000.0",
-          "source_basis": "Representative sodium chloride concentration in saturated brine.",
-          "source_unit": "mol/m^3",
-          "source_url": "https://en.wikipedia.org/wiki/Brine",
-          "source_value_text": "6000"
-        }
-      },
-      "hook": null,
-      "id": "obs:concentration:scenario-concentration-saturated-brine",
-      "name": "Saturated brine",
-      "qualifiers": {
-        "measurement": "molar concentration"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Brine",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-brine",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Brine",
-          "url": "https://en.wikipedia.org/wiki/Brine"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-concentration-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/concentration.json",
-          "url": "repo://dataset/raw/curated/concentration.json"
-        }
-      ],
-      "summary_short": "Saturated salt brine sits much higher than seawater.",
-      "value": 6000.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Near-saturated brine reaches several moles per liter of sodium chloride.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Near-saturated brine reaches several moles per liter of sodium chloride.",
+      "description_medium": "Once room-temperature brine reaches saturation, extra table salt can sit as crystals instead of raising the dissolved concentration. A liter of the liquid can already hold about 5.4 moles of salt, counted as sodium chloride formula units even though many of the ions are separated in water. The value depends on temperature and on how concentrated the final solution is, not just how much salt went into the vessel.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Saturated brine sodium chloride",
         "ingest_source": "dataset/raw/curated/concentration.json",
         "source_trace": {
           "conversion_note": "Converted molarity to mol/m^3.",
+          "derivation_note": "0.2648 * 1197.8 g/L / 58.44 g/mol",
           "method": "derived",
-          "original_value_text": "6200.0",
-          "source_basis": "Representative saturated sodium chloride brine concentration.",
-          "source_unit": "M",
-          "source_url": "https://en.wikipedia.org/wiki/Brine",
-          "source_value_text": "6.2 M"
+          "original_value_text": "5430",
+          "source_basis": "Electrolyte Data Center's table of density of saturated sodium chloride solutions, using the 25 C row.",
+          "source_unit": "mass percent and g/cm^3",
+          "source_url": "https://www.govinfo.gov/content/pkg/GOVPUB-C13-8335c9e361de3668cce082518ffdf1e7/pdf/GOVPUB-C13-8335c9e361de3668cce082518ffdf1e7.pdf",
+          "source_value_text": "26.48% NaCl by mass and 1.1978 g/cm^3 at 25 C"
         }
       },
       "hook": null,
       "id": "obs:concentration:entity-saturated-brine-nacl",
       "name": "Saturated brine sodium chloride",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "amount per volume of final liquid",
+        "scope": "saturated aqueous NaCl at 25 C, measured per liter of solution"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Brine",
+      "source": "https://www.govinfo.gov/content/pkg/GOVPUB-C13-8335c9e361de3668cce082518ffdf1e7/pdf/GOVPUB-C13-8335c9e361de3668cce082518ffdf1e7.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-brine",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-govinfo-gov-content-pkg-govpub-c13-8335c9e361de3668cce082518ffdf1e7-pdf-govpub-c13-8335c9e361de3668cce082518ffdf1e7-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.govinfo.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Brine",
-          "url": "https://en.wikipedia.org/wiki/Brine"
+          "title": "GOVPUB-C13-8335c9e361de3668cce082518ffdf1e7.pdf",
+          "url": "https://www.govinfo.gov/content/pkg/GOVPUB-C13-8335c9e361de3668cce082518ffdf1e7/pdf/GOVPUB-C13-8335c9e361de3668cce082518ffdf1e7.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-concentration-json",
@@ -2246,50 +2196,53 @@
         }
       ],
       "summary_short": "Near-saturated brine reaches several moles per liter of sodium chloride.",
-      "value": 6200.0,
+      "value": 5430.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Pure acetone contains over ten thousand moles of molecules per cubic meter.",
+      "content_status": "curated",
+      "description": "A liter of pure acetone holds about fourteen moles of acetone molecules. A liter of pure water holds about four times as many moles, even though both liquids contain essentially one kind of molecule. Acetone molecules are heavier, and the liquid itself is less dense, so fewer fit into the same volume. This is the amount in the neat liquid, not in a water mixture.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Pure acetone contains over ten thousand moles of molecules per cubic meter.",
+      "description_medium": "A liter of pure acetone holds about fourteen moles of acetone molecules. A liter of pure water holds about four times as many moles, even though both liquids contain essentially one kind of molecule. Acetone molecules are heavier, and the liquid itself is less dense, so fewer fit into the same volume. This is the amount in the neat liquid, not in a water mixture.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Pure acetone molecules",
         "ingest_source": "dataset/raw/curated/concentration.json",
         "source_trace": {
-          "derivation_note": "c = density / molar mass",
+          "derivation_note": "791 g/L / 58.08 g/mol, rounded",
           "method": "derived",
-          "original_value_text": "13498.62258953168",
-          "source_basis": "Molecular concentration in pure liquid acetone.",
-          "source_unit": "liquid",
-          "source_url": "https://en.wikipedia.org/wiki/Acetone",
-          "source_value_text": "pure liquid"
+          "original_value_text": "13600",
+          "source_basis": "Shell's technical data sheet for acetone; use the density at 20 C and molar mass.",
+          "source_unit": "g/mL and g/mol",
+          "source_url": "https://www.shell.com/business-customers/chemicals/our-products/solvents-chemical/ketones/_jcr_content/root/main/section_531678815/text_2120181351.multi.stream/1647484775482/cdfff7e4117ea781815c451facb36d0f453d0aec/acetone-u8903.pdf",
+          "source_value_text": "0.791 g/mL at 20 C; 58.08 g/mol"
         }
       },
       "hook": null,
       "id": "obs:concentration:entity-pure-acetone-concentration",
       "name": "Pure acetone molecules",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "amount per volume of final liquid",
+        "scope": "molar density of neat liquid acetone at 20 C"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Acetone",
+      "source": "https://www.shell.com/business-customers/chemicals/our-products/solvents-chemical/ketones/_jcr_content/root/main/section_531678815/text_2120181351.multi.stream/1647484775482/cdfff7e4117ea781815c451facb36d0f453d0aec/acetone-u8903.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-acetone",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-shell-com-business-customers-chemicals-our-products-solvents-chemical-ketones-jcr-content-root-main-section-531678815-text-2120181351-multi-stream-1647484775482-cdfff7e4117ea781815c451facb36d0f453d0aec-acetone-u8903-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.shell.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Acetone",
-          "url": "https://en.wikipedia.org/wiki/Acetone"
+          "title": "acetone-u8903.pdf",
+          "url": "https://www.shell.com/business-customers/chemicals/our-products/solvents-chemical/ketones/_jcr_content/root/main/section_531678815/text_2120181351.multi.stream/1647484775482/cdfff7e4117ea781815c451facb36d0f453d0aec/acetone-u8903.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-concentration-json",
@@ -2304,50 +2257,54 @@
         }
       ],
       "summary_short": "Pure acetone contains over ten thousand moles of molecules per cubic meter.",
-      "value": 13498.62258953168,
+      "value": 13600.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Concentrated sulfuric acid is tens of moles per liter.",
+      "content_status": "curated",
+      "description": "Commercial concentrated sulfuric acid still contains some water. At the 98 percent end of one reagent specification, a liter holds about eighteen moles of sulfuric acid. That is not simply the percentage with different units: a liter of this solution weighs much more than a liter of water. The point counts the acid formula amount, not the concentrations of its individual ions.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Concentrated sulfuric acid is tens of moles per liter.",
+      "description_medium": "Commercial concentrated sulfuric acid still contains some water. At the 98 percent end of one reagent specification, a liter holds about eighteen moles of sulfuric acid. That is not simply the percentage with different units: a liter of this solution weighs much more than a liter of water. The point counts the acid formula amount, not the concentrations of its individual ions.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Concentrated sulfuric acid",
         "ingest_source": "dataset/raw/curated/concentration.json",
         "source_trace": {
           "conversion_note": "Converted molarity to mol/m^3.",
+          "derivation_note": "0.98 * 1840 g/L / 98.08 g/mol, approximate",
           "method": "derived",
-          "original_value_text": "18000.0",
-          "source_basis": "Representative concentrated sulfuric acid molarity.",
-          "source_unit": "M",
-          "source_url": "https://en.wikipedia.org/wiki/Sulfuric_acid",
-          "source_value_text": "18 M"
+          "original_value_text": "18400",
+          "source_basis": "Supplier's reagent specification lists 95-98% acid and density near 1.840 g/mL. Use the 98% benchmark.",
+          "source_unit": "mass percent and g/mL",
+          "source_url": "https://www.sigmaaldrich.com/TP/en/product/sigald/258105",
+          "source_value_text": "98 wt% and nominal 1.840 g/mL at 25 C"
         }
       },
       "hook": null,
       "id": "obs:concentration:entity-concentrated-sulfuric-acid",
       "name": "Concentrated sulfuric acid",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "amount per volume of final liquid",
+        "scope": "formal acid concentration, nominal 98% reagent benchmark"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Sulfuric_acid",
+      "source": "https://www.sigmaaldrich.com/TP/en/product/sigald/258105",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-sulfuric-acid",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-sigmaaldrich-com-tp-en-product-sigald-258105",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.sigmaaldrich.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Sulfuric acid",
-          "url": "https://en.wikipedia.org/wiki/Sulfuric_acid"
+          "title": "258105",
+          "url": "https://www.sigmaaldrich.com/TP/en/product/sigald/258105"
         },
         {
           "id": "src:repo-dataset-raw-curated-concentration-json",
@@ -2362,52 +2319,53 @@
         }
       ],
       "summary_short": "Concentrated sulfuric acid is tens of moles per liter.",
-      "value": 18000.0,
+      "value": 18400.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Liquid water itself is a dense molecular benchmark on the concentration axis.",
+      "content_status": "curated",
+      "description": "A liter of pure water at room temperature contains about fifty-five moles of water molecules. The number is much larger than the concentration of most solutes because the molecules counted are the liquid itself. That makes water a useful comparison for the top of the scale. Its molar density changes slightly with temperature as a liter comes to hold a slightly different mass.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Liquid water itself is a dense molecular benchmark on the concentration axis.",
+      "description_medium": "A liter of pure water at room temperature contains about fifty-five moles of water molecules. The number is much larger than the concentration of most solutes because the molecules counted are the liquid itself. That makes water a useful comparison for the top of the scale. Its molar density changes slightly with temperature as a liter comes to hold a slightly different mass.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Pure water",
         "ingest_source": "dataset/raw/curated/concentration.json",
         "source_trace": {
-          "derivation_note": "55.5 mol/L to mol/m^3",
+          "derivation_note": "998.2067 g/L / 18.0153 g/mol, rounded",
           "method": "derived",
-          "original_value_text": "55500.0",
-          "source_basis": "Approximate molar concentration of pure water.",
-          "source_unit": "mol/m^3",
-          "source_url": "https://en.wikipedia.org/wiki/Water",
-          "source_value_text": "55500"
+          "original_value_text": "55400",
+          "source_basis": "Tanaka et al. water density at 20 C near atmospheric pressure; NIST Chemistry WebBook molar mass of 18.0153 g/mol.",
+          "source_unit": "kg/m^3 and g/mol",
+          "source_url": "https://doi.org/10.1088/0026-1394/38/4/3",
+          "source_value_text": "998.2067 kg/m^3 at 20 C; 18.0153 g/mol"
         }
       },
       "hook": null,
       "id": "obs:concentration:scenario-concentration-pure-water",
       "name": "Pure water",
       "qualifiers": {
-        "measurement": "molecular number concentration"
+        "measurement": "amount per volume of final liquid",
+        "scope": "molar density of liquid water at 20 C"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Water",
+      "source": "https://doi.org/10.1088/0026-1394/38/4/3",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-water",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-doi-org-10-1088-0026-1394-38-4-3",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "doi.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Water",
-          "url": "https://en.wikipedia.org/wiki/Water"
+          "title": "3",
+          "url": "https://doi.org/10.1088/0026-1394/38/4/3"
         },
         {
           "id": "src:repo-dataset-raw-curated-concentration-json",
@@ -2422,7 +2380,7 @@
         }
       ],
       "summary_short": "Liquid water itself is a dense molecular benchmark on the concentration axis.",
-      "value": 55500.0,
+      "value": 55400.0,
       "value_type": "derived",
       "wikidata_qid": null
     }

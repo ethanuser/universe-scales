@@ -2,23 +2,23 @@
   "base_unit": "kilogram_square_meters",
   "coverage_report": {
     "bin_count": 24,
-    "candidate_count": 44,
-    "candidate_shortfall_to_preferred_target": 6,
+    "candidate_count": 42,
+    "candidate_shortfall_to_preferred_target": 8,
     "duplicate_candidate_count": 0,
     "empty_bin_count": 9,
     "preferred_max_items": 80,
     "preferred_target_items": 50,
-    "raw_candidate_count": 44,
+    "raw_candidate_count": 42,
     "required_min_items": 24,
-    "selected_count": 44,
+    "selected_count": 42,
     "selected_primary_count": 15,
-    "selected_secondary_count": 29,
+    "selected_secondary_count": 27,
     "selected_shortfall_to_required_min": 0,
     "source_class_distribution": {
-      "official_dataset": 2,
-      "secondary_reference": 42
+      "official_dataset": 5,
+      "secondary_reference": 37
     },
-    "target_selected_count": 44
+    "target_selected_count": 42
   },
   "description_format": "markdown",
   "dimension": "moment-of-inertia",
@@ -1928,6 +1928,68 @@
     {
       "caveats": null,
       "content_status": "curated",
+      "description": "A helicopter blade's outer end contributes disproportionately to the rotor's resistance to a change in speed. Move the same bit of mass twice as far from the shaft and it contributes four times as much inertia. For the BO105, a model of the four long, slender blades puts their combined spin inertia at about 930 kg m^2. That's a blade-only estimate; it leaves out the rotor hub.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "A helicopter blade's outer end contributes disproportionately to the rotor's resistance to a change in speed. Move the same bit of mass twice as far from the shaft and it contributes four times as much inertia. For the BO105, a model of the four long, slender blades puts their combined spin inertia at about 930 kg m^2. That's a blade-only estimate; it leaves out the rotor hub.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Helicopter rotor",
+        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
+        "source_trace": {
+          "method": "derived",
+          "original_value_text": "926.8",
+          "source_basis": "Approximate each blade as a slender radial mass distribution: its inertia about either axis through the hub perpendicular to the span is approximately the same. Four times 231.7 kg*m^2 gives 926.8 kg*m^2.",
+          "source_locator": "Modelling and dynamic analysis of a synchropter, comparison table, BO105 column",
+          "source_unit": "kg*m^2",
+          "source_url": "https://repository.tudelft.nl/record/uuid:d8eace18-6207-4775-bb38-18013d6390d3",
+          "source_value_text": "Four blades; 231.7 kg*m^2 flap inertia per blade; zero hinge offset in the model"
+        }
+      },
+      "hook": null,
+      "id": "obs:moment-of-inertia:entity-helicopter-rotor-moi",
+      "name": "Helicopter rotor",
+      "qualifiers": {
+        "aircraft": "Messerschmitt-Bolkow-Blohm BO105",
+        "axis": "Main rotor shaft; four blades only, idealized in a flat plane",
+        "caveat": "Approximation from flap inertia, not a measured assembly inertia; neglects the hub and blade chord."
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://repository.tudelft.nl/record/uuid:d8eace18-6207-4775-bb38-18013d6390d3",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-repository-tudelft-nl-record-uuid-d8eace18-6207-4775-bb38-18013d6390d3",
+          "license_text": null,
+          "note": null,
+          "publisher": "repository.tudelft.nl",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "uuid:d8eace18-6207-4775-bb38-18013d6390d3",
+          "url": "https://repository.tudelft.nl/record/uuid:d8eace18-6207-4775-bb38-18013d6390d3"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/moment-of-inertia.json",
+          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
+        }
+      ],
+      "summary_short": "Estimated spin inertia of the four BO105 main rotor blades, excluding the hub.",
+      "value": 926.8,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
       "description": "A car turning left or right changes its heading about a vertical axis, a motion called [yaw](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/aircraft-rotations/). The tested Honda Accord takes more torque to turn about that axis than to roll about its length. Heavy components at the front and rear sit far from the yaw axis and contribute strongly to its inertia.",
       "description_format": "markdown",
       "description_long": null,
@@ -1982,63 +2044,6 @@
       ],
       "summary_short": "Measured yaw inertia of a 1991 Honda Accord LX with one occupant.",
       "value": 2618.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "A helicopter rotor stores substantial rotational inertia.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "A helicopter rotor stores substantial rotational inertia.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Helicopter rotor",
-        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "30000.0",
-          "source_basis": "Representative helicopter rotor moment of inertia.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Helicopter_rotor",
-          "source_value_text": "3e4 kg*m^2"
-        }
-      },
-      "hook": null,
-      "id": "obs:moment-of-inertia:entity-helicopter-rotor-moi",
-      "name": "Helicopter rotor",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Helicopter_rotor",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-helicopter-rotor",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Helicopter rotor",
-          "url": "https://en.wikipedia.org/wiki/Helicopter_rotor"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/moment-of-inertia.json",
-          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
-        }
-      ],
-      "summary_short": "A helicopter rotor stores substantial rotational inertia.",
-      "value": 30000.0,
       "value_type": "measured",
       "wikidata_qid": null
     },
@@ -2105,43 +2110,47 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The ISS has an enormous rotational inertia compared with vehicles on Earth.",
+      "content_status": "curated",
+      "description": "Weightlessness does not make the station easy to turn. Its truss and solar arrays spread mass far from its center, so the resistance to starting or stopping a turn depends on which axis you pick. In one NASA simulation, the station has about 164 million kg m^2 of inertia about the model's z axis, versus 91 million about its y axis. Those are figures for one modeled configuration, not a running measurement as spacecraft come and go.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The ISS has an enormous rotational inertia compared with vehicles on Earth.",
+      "description_medium": "Weightlessness does not make the station easy to turn. Its truss and solar arrays spread mass far from its center, so the resistance to starting or stopping a turn depends on which axis you pick. In one NASA simulation, the station has about 164 million kg m^2 of inertia about the model's z axis, versus 91 million about its y axis. Those are figures for one modeled configuration, not a running measurement as spacecraft come and go.",
       "display_status": "display",
       "facts": {
         "canonical_name": "International Space Station",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "400000000.0",
-          "source_basis": "Order-of-magnitude ISS inertia about a principal axis.",
+          "method": "derived",
+          "original_value_text": "164000000.0",
+          "source_basis": "NASA Engineering and Safety Center's published z-axis inertia about the center of gravity for the orbital simulation benchmark.",
+          "source_locator": "Body and Vehicle Models, International Space Station, Mass Properties table, Izz",
           "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
-          "source_value_text": "4e8 kg*m^2"
+          "source_url": "https://nescacademy.nasa.gov/flightsim/2015/bodies#international-space-station",
+          "source_value_text": "Izz = 164,000,000 kg*m^2; mass = 400,000 kg"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:entity-iss-moi",
       "name": "International Space Station",
-      "qualifiers": {},
+      "qualifiers": {
+        "axis": "Model z axis through the center of gravity; not necessarily a principal axis",
+        "configuration": "400,000 kg NASA check-case model, not the station's live mass properties"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/International_Space_Station",
+      "source": "https://nescacademy.nasa.gov/flightsim/2015/bodies#international-space-station",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-international-space-station",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-nescacademy-nasa-gov-flightsim-2015-bodies-international-space-station",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "NASA",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "International Space Station",
-          "url": "https://en.wikipedia.org/wiki/International_Space_Station"
+          "title": "bodies",
+          "url": "https://nescacademy.nasa.gov/flightsim/2015/bodies#international-space-station"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -2155,9 +2164,9 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "The ISS has an enormous rotational inertia compared with vehicles on Earth.",
-      "value": 400000000.0,
-      "value_type": "measured",
+      "summary_short": "Rotation about the z axis in NASA's 400-tonne station model.",
+      "value": 164000000.0,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
@@ -2285,102 +2294,48 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Planetary bodies have enormous moments of inertia even before you reach stars.",
+      "content_status": "curated",
+      "description": "The Moon's spin-axis inertia reflects how its mass is arranged beneath the familiar cratered surface. GRAIL gravity data combined with lunar laser ranging resolve its three principal moments; the polar one is the largest and is only slightly below the value for a uniform sphere. The published high-precision result describes the solid Moon, with the fluid outer core excluded, a small but explicit distinction in what is being counted.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Planetary bodies have enormous moments of inertia even before you reach stars.",
+      "description_medium": "The Moon's spin-axis inertia reflects how its mass is arranged beneath the familiar cratered surface. GRAIL gravity data combined with lunar laser ranging resolve its three principal moments; the polar one is the largest and is only slightly below the value for a uniform sphere. The published high-precision result describes the solid Moon, with the fluid outer core excluded, a small but explicit distinction in what is being counted.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Moon about its spin axis",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
+          "derivation_note": "C_s/(M R_mean^2) = 0.392863 \u00d7 (1738/1737.151)^2 = 0.393247. I = factor \u00d7 M \u00d7 R_mean^2 = 8.71785e34 kg*m^2, rounded to 8.7e34. The paper's solid moment excludes its fluid outer core, whose moment is less than 0.1% of C.",
+          "method": "derived",
           "original_value_text": "8.7e+34",
-          "source_basis": "Order-of-magnitude lunar moment of inertia.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Moment_of_inertia_factor",
-          "source_value_text": "8.7e34 kg*m^2"
+          "source_basis": "Solid-Moon polar principal moment from GRAIL degree-2 gravity and lunar laser ranging physical librations. C_s excludes the fluid outer core; the factor is renormalized from the gravity reference radius to the mean radius.",
+          "source_locator": "Williams et al. (2014), Table 4 and lines discussing C_s/MR^2 after Table 4; Sections 3 and 5",
+          "source_unit": "dimensionless factor; kg; km",
+          "source_url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2013je004559",
+          "source_value_text": "C_s/(M R^2) = 0.392863 at R = 1738 km; M = 7.34630e22 kg; mean radius = 1737.151 km"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:entity-moon-moi",
       "name": "Moon about its spin axis",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Moment_of_inertia_factor",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-moment-of-inertia-factor",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Moment of inertia factor",
-          "url": "https://en.wikipedia.org/wiki/Moment_of_inertia_factor"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/moment-of-inertia.json",
-          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
-        }
-      ],
-      "summary_short": "Planetary bodies have enormous moments of inertia even before you reach stars.",
-      "value": 8.7e+34,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Earth\u2019s spin inertia is a planetary-scale reference point on this axis.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Earth\u2019s spin inertia is a planetary-scale reference point on this axis.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Earth",
-        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "8e+37",
-          "source_basis": "Approximate Earth axial moment of inertia using the standard planetary factor.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Earth",
-          "source_value_text": "8e+37"
-        }
-      },
-      "hook": null,
-      "id": "obs:moment-of-inertia:entity-moment-of-inertia-earth",
-      "name": "Earth",
       "qualifiers": {
-        "measurement": "about rotation axis"
+        "measurement": "Solid-Moon moment about the spin (polar) axis",
+        "model_scope": "Crust, mantle and solid inner core; fluid outer core excluded"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Earth",
+      "source": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2013je004559",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-earth",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-agupubs-onlinelibrary-wiley-com-doi-full-10-1002-2013je004559",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "agupubs.onlinelibrary.wiley.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Earth",
-          "url": "https://en.wikipedia.org/wiki/Earth"
+          "title": "2013je004559",
+          "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2013je004559"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -2394,50 +2349,55 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "Earth\u2019s spin inertia is a planetary-scale reference point on this axis.",
-      "value": 8e+37,
-      "value_type": "measured",
+      "summary_short": "The Moon's spin-axis moment of inertia is set by how its mass is distributed from crust to core.",
+      "value": 8.7e+34,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The Earth is a useful large-scale rotational-inertia benchmark.",
+      "content_status": "curated",
+      "description": "Earth's polar moment is its resistance to a change in spin about the rotation axis. Its normalized factor is about 0.331, below the 0.4 value for a uniform sphere because the planet's denser interior concentrates mass inward. The factor uses a stated Earth model radius, so this figure belongs specifically to the polar axis and cannot be reused for an arbitrary axis through the planet.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The Earth is a useful large-scale rotational-inertia benchmark.",
+      "description_medium": "Earth's polar moment is its resistance to a change in spin about the rotation axis. Its normalized factor is about 0.331, below the 0.4 value for a uniform sphere because the planet's denser interior concentrates mass inward. The factor uses a stated Earth model radius, so this figure belongs specifically to the polar axis and cannot be reused for an arbitrary axis through the planet.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Earth about its spin axis",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
+          "derivation_note": "C = 0.3308 \u00d7 5.9722e24 kg \u00d7 (6378e3 m)^2 = 8.0365e37 kg*m^2, rounded to 8.04e37.",
+          "method": "derived",
           "original_value_text": "8.04e+37",
-          "source_basis": "Reported Earth moment of inertia.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Moment_of_inertia_factor",
-          "source_value_text": "8.04e37 kg*m^2"
+          "source_basis": "NASA Goddard Earth Fact Sheet mass, model radius and moment-of-inertia factor; its note defines the model radius as 6378 km. The resulting polar moment rounds to the catalog value.",
+          "source_locator": "Bulk parameters, Mass and Moment of inertia rows; Earth model radius note",
+          "source_unit": "kg; km; dimensionless factor",
+          "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "source_value_text": "M = 5.9722e24 kg; R_e = 6378 km; C/(M R_e^2) = 0.3308"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:entity-earth-moi",
       "name": "Earth about its spin axis",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "Polar moment about Earth's rotation axis",
+        "radius": "NASA Earth model radius, 6378 km"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Moment_of_inertia_factor",
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-moment-of-inertia-factor",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-nssdc-gsfc-nasa-gov-planetary-factsheet-earthfact-html",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "NASA",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Moment of inertia factor",
-          "url": "https://en.wikipedia.org/wiki/Moment_of_inertia_factor"
+          "title": "earthfact.html",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -2451,50 +2411,55 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "The Earth is a useful large-scale rotational-inertia benchmark.",
+      "summary_short": "Earth's polar moment measures resistance to a change in spin about its rotation axis.",
       "value": 8.04e+37,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Compact stars can have Earth-like rotational inertia despite vastly smaller radii because of their huge density.",
+      "content_status": "curated",
+      "description": "This estimate belongs to pulsar A in the double-neutron-star system PSR J0737-3039, not to a generic neutron star. Relativistic stellar models give about 1.29 \u00d7 10^38 kg m\u00b2 for its 1.338-solar-mass body under one specified nuclear equation of state. Other plausible descriptions of matter at nuclear density shift the result, so the value is a model prediction, not a measured moment of inertia.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Compact stars can have Earth-like rotational inertia despite vastly smaller radii because of their huge density.",
+      "description_medium": "This estimate belongs to pulsar A in the double-neutron-star system PSR J0737-3039, not to a generic neutron star. Relativistic stellar models give about 1.29 \u00d7 10^38 kg m\u00b2 for its 1.338-solar-mass body under one specified nuclear equation of state. Other plausible descriptions of matter at nuclear density shift the result, so the value is a model prediction, not a measured moment of inertia.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Neutron star",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "1e+38",
-          "source_basis": "Representative neutron-star moment of inertia.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Neutron_star",
-          "source_value_text": "1e38 kg*m^2"
+          "derivation_note": "1 g*cm^2 = 1e-7 kg*m^2, so 1.29e45 g*cm^2 = 1.29e38 kg*m^2; the paper gives a 90% credible interval of +0.26/-0.15 \u00d7 10^45 g*cm^2 for this EOS model.",
+          "method": "derived",
+          "original_value_text": "1.29e+38",
+          "source_basis": "The paper's DD2+CSS equation-of-state model prediction for pulsar A in PSR J0737-3039; not a measured moment of inertia.",
+          "source_locator": "Table 1, This work (DD2+CSS); Section 4.1 fixes M = 1.338 solar masses",
+          "source_unit": "g*cm^2",
+          "source_url": "https://arxiv.org/abs/2107.07979",
+          "source_value_text": "1.29 (+0.26/-0.15)e45 g*cm^2 (DD2+CSS model; 1.338 solar masses)"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:entity-neutron-star-moi",
       "name": "Neutron star",
-      "qualifiers": {},
+      "qualifiers": {
+        "identity": "PSR J0737-3039A; not a generic neutron star and not a direct measurement",
+        "measurement": "Modeled moment about the pulsar spin axis"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Neutron_star",
+      "source": "https://arxiv.org/abs/2107.07979",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-neutron-star",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-arxiv-org-abs-2107-07979",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "arxiv.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Neutron star",
-          "url": "https://en.wikipedia.org/wiki/Neutron_star"
+          "title": "2107.07979",
+          "url": "https://arxiv.org/abs/2107.07979"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -2508,29 +2473,31 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "Compact stars can have Earth-like rotational inertia despite vastly smaller radii because of their huge density.",
-      "value": 1e+38,
-      "value_type": "measured",
+      "summary_short": "This estimate is for pulsar A in the double-neutron-star system PSR J0737-3039, not for a generic neutron star.",
+      "value": 1.29e+38,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Jupiter sits far above terrestrial objects because of its size and mass.",
+      "content_status": "curated",
+      "description": "Jupiter's polar inertia is inferred from interior models constrained by the gravity field measured by Juno. The best-fit normalized factor is 0.26393 using Jupiter's equatorial radius; the resulting moment is about 2.56 \u00d7 10^42 kg m\u00b2. This is not a direct measurement of a solid body's inertia: the answer depends on how models represent the rapidly rotating planet's fluid interior and deep density profile.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Jupiter sits far above terrestrial objects because of its size and mass.",
+      "description_medium": "Jupiter's polar inertia is inferred from interior models constrained by the gravity field measured by Juno. The best-fit normalized factor is 0.26393 using Jupiter's equatorial radius; the resulting moment is about 2.56 \u00d7 10^42 kg m\u00b2. This is not a direct measurement of a solid body's inertia: the answer depends on how models represent the rapidly rotating planet's fluid interior and deep density profile.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Jupiter",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "2.5e+42",
-          "source_basis": "Approximate Jovian axial moment of inertia from mass and radius.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Jupiter",
-          "source_value_text": "2.5e+42"
+          "derivation_note": "C = 0.26393 \u00d7 1.89813e27 kg \u00d7 (71492e3 m)^2 = 2.56053e42 kg*m^2, rounded to 2.56e42.",
+          "method": "derived",
+          "original_value_text": "2.56e+42",
+          "source_basis": "Militzer and Hubbard's five-layer physical interior models fit Juno gravity moments; NASA's Jupiter Fact Sheet supplies mass and equatorial radius for scaling.",
+          "source_locator": "Militzer & Hubbard (2023), abstract and model results; NASA Jupiter Fact Sheet, Mass and Equatorial radius rows",
+          "source_unit": "dimensionless factor; kg; km",
+          "source_url": "https://doi.org/10.3847/PSJ/acd2cd",
+          "source_value_text": "C/(M R_e^2) = 0.26393 \u00b1 0.00001; M = 1.89813e27 kg; R_e = 71492 km"
         }
       },
       "hook": null,
@@ -2541,19 +2508,19 @@
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Jupiter",
+      "source": "https://doi.org/10.3847/PSJ/acd2cd",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-jupiter",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-doi-org-10-3847-psj-acd2cd",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "doi.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Jupiter",
-          "url": "https://en.wikipedia.org/wiki/Jupiter"
+          "title": "acd2cd",
+          "url": "https://doi.org/10.3847/PSJ/acd2cd"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -2567,109 +2534,55 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "Jupiter sits far above terrestrial objects because of its size and mass.",
-      "value": 2.5e+42,
-      "value_type": "measured",
+      "summary_short": "Jupiter's polar moment is inferred from models of its deep interior, constrained by the gravity field measured by Juno.",
+      "value": 2.56e+42,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The Sun\u2019s rotational inertia is a useful stellar-scale anchor.",
+      "content_status": "curated",
+      "description": "The Sun's spin-axis inertia is small for its mass because most of that mass lies far inside its visible radius. NASA's normalized factor of about 0.070 gives roughly 6.74 \u00d7 10^46 kg m\u00b2, hundreds of millions of times Earth's value. It is a solar-structure estimate, not a simple rigid-body measurement: the Sun rotates differentially, with surface rate varying by latitude.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The Sun\u2019s rotational inertia is a useful stellar-scale anchor.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Sun",
-        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "6.9e+46",
-          "source_basis": "Approximate solar axial moment of inertia from mass, radius, and standard structure factor.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Sun",
-          "source_value_text": "6.9e+46"
-        }
-      },
-      "hook": null,
-      "id": "obs:moment-of-inertia:entity-moment-of-inertia-sun",
-      "name": "Sun",
-      "qualifiers": {
-        "measurement": "about rotation axis"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Sun",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-sun",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Sun",
-          "url": "https://en.wikipedia.org/wiki/Sun"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/moment-of-inertia.json",
-          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
-        }
-      ],
-      "summary_short": "The Sun\u2019s rotational inertia is a useful stellar-scale anchor.",
-      "value": 6.9e+46,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "The Sun's rotational inertia dwarfs any planetary example.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "The Sun's rotational inertia dwarfs any planetary example.",
+      "description_medium": "The Sun's spin-axis inertia is small for its mass because most of that mass lies far inside its visible radius. NASA's normalized factor of about 0.070 gives roughly 6.74 \u00d7 10^46 kg m\u00b2, hundreds of millions of times Earth's value. It is a solar-structure estimate, not a simple rigid-body measurement: the Sun rotates differentially, with surface rate varying by latitude.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Sun about its spin axis",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "6.9e+46",
-          "source_basis": "Order-of-magnitude solar moment of inertia.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Moment_of_inertia_factor",
-          "source_value_text": "6.9e46 kg*m^2"
+          "derivation_note": "I = 0.070 \u00d7 1.9884e30 kg \u00d7 (695700e3 m)^2 = 6.73668e46 kg*m^2, rounded to 6.74e46.",
+          "method": "derived",
+          "original_value_text": "6.74e+46",
+          "source_basis": "NASA Goddard Sun Fact Sheet's normalized moment factor and bulk mass and volumetric mean radius; factor is a model value for the Sun's spin-axis inertia.",
+          "source_locator": "Bulk parameters, Mass, Volumetric mean radius and Moment of inertia rows",
+          "source_unit": "kg; km; dimensionless factor",
+          "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+          "source_value_text": "M = 1.9884e30 kg; R = 695700 km; I/(M R^2) = 0.070"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:entity-sun-moi",
       "name": "Sun about its spin axis",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "Modeled whole-Sun moment about its rotation axis",
+        "rotation": "Differential rotation; normalized factor summarizes a solar structure model"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Moment_of_inertia_factor",
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-moment-of-inertia-factor",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-nssdc-gsfc-nasa-gov-planetary-factsheet-sunfact-html",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "NASA",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Moment of inertia factor",
-          "url": "https://en.wikipedia.org/wiki/Moment_of_inertia_factor"
+          "title": "sunfact.html",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -2683,9 +2596,9 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "The Sun's rotational inertia dwarfs any planetary example.",
-      "value": 6.9e+46,
-      "value_type": "measured",
+      "summary_short": "The Sun's spin-axis moment depends on its strongly concentrated mass and is much smaller than a uniform sphere of the same mass and radius would have.",
+      "value": 6.74e+46,
+      "value_type": "derived",
       "wikidata_qid": null
     }
   ],

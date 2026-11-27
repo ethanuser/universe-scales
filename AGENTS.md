@@ -13,6 +13,18 @@ The main remaining work, in the owner's words:
 
 See also `DESCRIPTION_STYLE_GUIDE.md`.
 
+## 2026-11-26 follow-up scientific description pass across 19 dimensions (Codex)
+
+- Coverage rose from 1,759/2,409 to 1,893/2,406 displayed drafts; 33 of 63 dimensions
+  now have no displayed stubs. These are not owner reviews. See `handoff/draft-1126b/REPORT.md`
+  for the dimension ledger, scoped rebuilds and unresolved plaques.
+- Corrected Flow Rate gauge locations, molten-metal reference temperatures, white-dwarf and
+  neutron-star density proxies, genome reference storage, Jerk specification limits and
+  spin-down-derived stellar fields. Kept the existing IDs and hid five displayed duplicates;
+  two previously unselected Information records now appear without displacing existing entries.
+- Reused three appropriate image pairs under revised names; do not reuse Sirius B or generic
+  magnetar art as photos of different catalog stars. No 3D models changed.
+
 ## 2026-11-26 scientific description pass across eight dimensions (Codex)
 
 - Catalog drafts rose from 1,591/2,406 to 1,759/2,409. Every displayed item in Counts, Frequency,

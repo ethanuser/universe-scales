@@ -57,3 +57,61 @@ test('carbon dioxide conductivity uses the 300 K column', () => {
     assert.equal(carbonDioxide.value, sig(16.8 / 1000, 3));
     assert.match(carbonDioxide.facts.source_trace.source_basis, /300 K and 100 kPa/);
 });
+
+test('nuclear reference storage counts one reference copy for a haploid set', () => {
+    const haploid = item('information', 'entity-human-haploid-genome-information');
+    const diploid = item('information', 'entity-human-diploid-genome-information');
+    assert.equal(haploid.value, 3054815472 * 2 / 8);
+    assert.equal(diploid.value, 2 * haploid.value);
+});
+
+test('new reference-span benchmarks do not displace the maize and lungfish comparisons', () => {
+    assert.equal(item('information', 'entity-wheat-genome-information').value, 14.5e9 / 4);
+    assert.equal(item('information', 'entity-axolotl-genome-information').value, 32.4e9 / 4);
+    item('information', 'entity-maize-genome-information');
+    const lungfish = item('information', 'entity-lungfish-genome-information');
+    assert.equal(lungfish.name, 'Australian lungfish genome');
+});
+
+test('pure brine molarity and lake salinity use final solution volume or mass respectively', () => {
+    const brine = item('concentration', 'entity-saturated-brine-nacl');
+    const lake = item('salinity', 'entity-lake-assal-salinity');
+    assert.equal(brine.value, sig(0.2648 * 1197.8 / 58.44 * 1000, 3));
+    assert.equal(lake.value, sig(0.350 / 1.25, 2));
+});
+
+test('source-defined motion limits retain their legacy observations rather than making duplicates', () => {
+    const elevator = item('jerk', 'scenario-jerk-passenger-elevator-start');
+    const train = item('jerk', 'scenario-jerk-passenger-train-station-departure');
+    const robot = item('jerk', 'scenario-jerk-robot-arm-pick-and-place');
+    assert.deepEqual([elevator.value, train.value, robot.value], [0.8, 0.5, 4500]);
+    assert.ok([elevator, train, robot].every(entry => entry.value_type === 'derived'));
+    assert.equal(require('../exports/json/dimensions/jerk.json').items
+        .filter(entry => /robot-arm-pick-and-place/.test(entry.id)).length, 1);
+});
+
+test('Flow Rate exports one Amazon basin discharge at the existing ID', () => {
+    const { items } = require('../exports/json/dimensions/flow-rate.json');
+    assert.deepEqual(items.filter(entry => entry.name === 'Amazon River').map(entry => entry.id),
+        ['obs:flow-rate:entity-flow-rate-amazon-river']);
+});
+
+test('water warming uses tabulated liquid entropy at the two stated temperatures', () => {
+    const kettle = item('entropy', 'scenario-entropy-warm-kettle-water-10c');
+    assert.equal(kettle.value, sig((0.43673 - 0.29646) * 1000, 5));
+});
+
+test('Scoville displays one Moruga Scorpion using the field-trial mean, not the hottest plant', () => {
+    const { items } = require('../exports/json/dimensions/scoville.json');
+    const moruga = item('scoville', 'entity-trinidad-moruga-scorpion-scoville');
+    assert.equal(moruga.value, 1207764);
+    assert.deepEqual(items.filter(entry => entry.name.includes('Trinidad Moruga Scorpion')), [moruga]);
+});
+
+test('rotor and station inertia report the defined mass sets and axes', () => {
+    const rotor = item('moment-of-inertia', 'entity-helicopter-rotor-moi');
+    const station = item('moment-of-inertia', 'entity-iss-moi');
+    assert.equal(rotor.value, 4 * 231.7);
+    assert.equal(station.value, 1.64e8);
+    assert.match(station.qualifiers.axis, /Model z axis/);
+});

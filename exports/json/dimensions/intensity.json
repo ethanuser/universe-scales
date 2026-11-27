@@ -4,16 +4,19 @@
     "bin_count": 12,
     "candidate_count": 14,
     "candidate_shortfall_to_preferred_target": 10,
+    "duplicate_candidate_count": 0,
     "empty_bin_count": 4,
     "preferred_max_items": 40,
     "preferred_target_items": 24,
+    "raw_candidate_count": 14,
     "required_min_items": 12,
     "selected_count": 14,
     "selected_primary_count": 8,
     "selected_secondary_count": 6,
     "selected_shortfall_to_required_min": 0,
     "source_class_distribution": {
-      "secondary_reference": 14
+      "official_dataset": 2,
+      "secondary_reference": 12
     },
     "target_selected_count": 14
   },
@@ -26,21 +29,22 @@
   "items": [
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Full moonlight delivers only about a milliwatt per square meter, which is why night scenes still feel dim even when the Moon seems bright.",
+      "content_status": "curated",
+      "description": "Moonlight is sunlight reflected by the lunar surface, then filtered by Earth's atmosphere before it reaches the ground. A NASA engineering study puts full-Moon illumination at roughly a millionth of direct sunlight and estimates substantial atmospheric loss in two clear-sky ground tests. That leaves about a milliwatt per square metre in this rounded example: enough to see a landscape after dark, but roughly a million times below the Sun's reference flux.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Full moonlight delivers only about a milliwatt per square meter, which is why night scenes still feel dim even when the Moon seems bright.",
+      "description_medium": "Moonlight is sunlight reflected by the lunar surface, then filtered by Earth's atmosphere before it reaches the ground. A NASA engineering study puts full-Moon illumination at roughly a millionth of direct sunlight and estimates substantial atmospheric loss in two clear-sky ground tests. That leaves about a milliwatt per square metre in this rounded example: enough to see a landscape after dark, but roughly a million times below the Sun's reference flux.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Full moon at Earth's surface",
         "ingest_source": "dataset/raw/curated/intensity.json",
         "source_trace": {
-          "method": "direct",
+          "derivation_note": "NASA estimated full-Moon illumination at order 10^-6 of 1371 W/m^2 = 1.371 mW/m^2 before atmosphere; applying its 34%-61% integrated clear-sky losses gives approximately 0.54-0.90 mW/m^2. Rounded representative catalog value: 0.001 W/m^2.",
+          "method": "derived",
           "original_value_text": "0.001",
-          "source_basis": "Representative full-moon irradiance at Earth's surface.",
+          "source_basis": "NASA/TM-2005-213988 describes full-moon irradiance as on the order of 10^-6 solar irradiances and estimates 34% and 61% integrated atmospheric losses for two clear-sky ground tests at effective air masses 1.34 and 2.40. Using the document's 1371 W/m^2 solar reference gives about 0.54-0.90 mW/m^2 at the ground; retain 0.001 W/m^2 as a rounded representative value, not a universal lunar irradiance.",
           "source_unit": "W/m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Moonlight",
+          "source_url": "https://ntrs.nasa.gov/api/citations/20050239010/downloads/20050239010.pdf",
           "source_value_text": "about 1 mW/m^2"
         }
       },
@@ -50,19 +54,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Moonlight",
+      "source": "https://ntrs.nasa.gov/api/citations/20050239010/downloads/20050239010.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-moonlight",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-ntrs-nasa-gov-api-citations-20050239010-downloads-20050239010-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "NASA",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Moonlight",
-          "url": "https://en.wikipedia.org/wiki/Moonlight"
+          "title": "20050239010.pdf",
+          "url": "https://ntrs.nasa.gov/api/citations/20050239010/downloads/20050239010.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-intensity-json",
@@ -76,30 +80,30 @@
           "url": "repo://dataset/raw/curated/intensity.json"
         }
       ],
-      "summary_short": "Full moonlight delivers only about a milliwatt per square meter, which is why night scenes still feel dim even when the Moon seems bright.",
+      "summary_short": "Clear-sky full moonlight at ground level is around a milliwatt per square metre, far below daylight.",
       "value": 0.001,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Even out near Pluto, sunlight still carries nearly a watt per square meter.",
+      "content_status": "curated",
+      "description": "At Pluto's orbital semimajor axis, the Sun supplies about 0.87 watts per square metre, less than one-thousandth of the nominal flux at Earth. The drop follows the [inverse-square law](https://en.wikipedia.org/wiki/Inverse-square_law): spread the same sunlight across a sphere whose radius is nearly 40 times larger, and each square metre receives about 1/1,560 as much. Pluto's orbit is notably elongated, so its actual sunlight varies around this semimajor-axis benchmark over its long year.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Even out near Pluto, sunlight still carries nearly a watt per square meter.",
+      "description_medium": "At Pluto's orbital semimajor axis, the Sun supplies about 0.87 watts per square metre, less than one-thousandth of the nominal flux at Earth. The drop follows the [inverse-square law](https://en.wikipedia.org/wiki/Inverse-square_law): spread the same sunlight across a sphere whose radius is nearly 40 times larger, and each square metre receives about 1/1,560 as much. Pluto's orbit is notably elongated, so its actual sunlight varies around this semimajor-axis benchmark over its long year.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Sunlight at Pluto orbit",
         "ingest_source": "dataset/raw/curated/intensity.json",
         "source_trace": {
-          "derivation_note": "I = 1361 / 39.5^2",
+          "derivation_note": "I = 1361 / (39.48168677)^2 = 0.8731055077 W/m^2. Previous displayed-value basis used rounded 39.5 au and gave 0.87 W/m^2; updated to the stated J2000 semimajor axis. IAU source: https://www.iau.org/static/resolutions/IAU2015_English.pdf",
           "method": "derived",
-          "original_value_text": "0.87",
-          "source_basis": "Derived from the inverse-square falloff of the solar constant.",
+          "original_value_text": "0.8731055076807612",
+          "source_basis": "Derived from the IAU nominal total solar irradiance of exactly 1361 W/m^2 at 1 au and NASA's J2000 mean orbital element for Pluto, a = 39.48168677 au. This is the inverse-square irradiance at the semimajor axis, not a time-average over Pluto's eccentric orbit; the actual flux varies substantially along the orbit.",
           "source_unit": "W/m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Solar_constant",
-          "source_value_text": "1361 W/m^2 at 1 AU and Pluto at 39.5 AU"
+          "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html",
+          "source_value_text": "1361 W/m^2 nominal at 1 au; Pluto semimajor axis 39.48168677 au"
         }
       },
       "hook": null,
@@ -108,19 +112,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Solar_constant",
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-solar-constant",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-nssdc-gsfc-nasa-gov-planetary-factsheet-plutofact-html",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "NASA",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Solar constant",
-          "url": "https://en.wikipedia.org/wiki/Solar_constant"
+          "title": "plutofact.html",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
         },
         {
           "id": "src:repo-dataset-raw-curated-intensity-json",
@@ -134,50 +138,51 @@
           "url": "repo://dataset/raw/curated/intensity.json"
         }
       ],
-      "summary_short": "Even out near Pluto, sunlight still carries nearly a watt per square meter.",
-      "value": 0.87,
+      "summary_short": "At Pluto's mean orbital scale, sunlight is under one watt per square metre.",
+      "value": 0.8731055076807612,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Direct midday sun on the ground is about a kilowatt per square meter, which is why roofs, skin, and solar panels all feel it immediately.",
+      "content_status": "curated",
+      "description": "This kilowatt-per-square-metre benchmark is a laboratory reference, not a measurement of sunlight at any particular noon. ASTM G173 specifies a fixed AM1.5 spectrum for sunlight after passage through a standard atmosphere; its global spectrum combines direct and diffuse light on a sun-facing surface tilted 37 degrees and integrates to 1000.4 watts per square metre. The standard lets solar technologies be compared under repeatable conditions, unlike outdoor readings that change with clouds, elevation, and Sun angle.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Direct midday sun on the ground is about a kilowatt per square meter, which is why roofs, skin, and solar panels all feel it immediately.",
+      "description_medium": "This kilowatt-per-square-metre benchmark is a laboratory reference, not a measurement of sunlight at any particular noon. ASTM G173 specifies a fixed AM1.5 spectrum for sunlight after passage through a standard atmosphere; its global spectrum combines direct and diffuse light on a sun-facing surface tilted 37 degrees and integrates to 1000.4 watts per square metre. The standard lets solar technologies be compared under repeatable conditions, unlike outdoor readings that change with clouds, elevation, and Sun angle.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Noon sunlight at Earth's surface",
+        "canonical_name": "ASTM G173 AM1.5 global reference irradiance",
         "ingest_source": "dataset/raw/curated/intensity.json",
         "source_trace": {
-          "method": "direct",
+          "derivation_note": "Catalog benchmark rounds ASTM G173 integrated global reference of 1000.4 W/m^2 to 1000 W/m^2.",
+          "method": "derived",
           "original_value_text": "1000.0",
-          "source_basis": "Representative clear-sky noon solar irradiance at Earth's surface.",
+          "source_basis": "ASTM G173's AM1.5 hemispherical global reference spectrum has total integrated irradiance 1000.4 W/m^2 on a 37-degree sun-facing tilted surface. The catalog rounds this fixed standard spectrum to 1000 W/m^2. It is not direct-normal irradiance (900.1 W/m^2), nor a claim about arbitrary local noon or ground weather.",
           "source_unit": "W/m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Solar_irradiance",
-          "source_value_text": "about 1000 W/m^2"
+          "source_url": "https://www.astm.org/g0173-03r12.html",
+          "source_value_text": "ASTM G173 hemispherical global spectrum: 1000.4 W/m^2"
         }
       },
       "hook": null,
       "id": "obs:intensity:scenario-intensity-noon-sunlight-earth-surface",
-      "name": "Noon sunlight at Earth's surface",
+      "name": "ASTM G173 AM1.5 global reference irradiance",
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Solar_irradiance",
+      "source": "https://www.astm.org/g0173-03r12.html",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-solar-irradiance",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-astm-org-g0173-03r12-html",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.astm.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Solar irradiance",
-          "url": "https://en.wikipedia.org/wiki/Solar_irradiance"
+          "title": "g0173-03r12.html",
+          "url": "https://www.astm.org/g0173-03r12.html"
         },
         {
           "id": "src:repo-dataset-raw-curated-intensity-json",
@@ -191,28 +196,29 @@
           "url": "repo://dataset/raw/curated/intensity.json"
         }
       ],
-      "summary_short": "Direct midday sun on the ground is about a kilowatt per square meter, which is why roofs, skin, and solar panels all feel it immediately.",
+      "summary_short": "ASTM's fixed AM1.5 global reference spectrum integrates to about one kilowatt per square metre.",
       "value": 1000.0,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Just outside Earth's atmosphere, the Sun delivers about 1361 watts per square meter on a surface facing it directly.",
+      "content_status": "curated",
+      "description": "The IAU's nominal total solar irradiance is exactly 1361 watts per square metre at one astronomical unit, measured on a surface facing the Sun just above the atmosphere. \u201cSolar constant\u201d is a historical name: the real Sun varies slightly, and Earth's changing orbital distance shifts the received flux through the year. Satellite instruments such as NASA's [TSIS-1](https://science.nasa.gov/mission/tsis-1/) monitor that variability; the exact nominal number is a stable reference, not a claim of unchanging sunlight.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Just outside Earth's atmosphere, the Sun delivers about 1361 watts per square meter on a surface facing it directly.",
+      "description_medium": "The IAU's nominal total solar irradiance is exactly 1361 watts per square metre at one astronomical unit, measured on a surface facing the Sun just above the atmosphere. \u201cSolar constant\u201d is a historical name: the real Sun varies slightly, and Earth's changing orbital distance shifts the received flux through the year. Satellite instruments such as NASA's [TSIS-1](https://science.nasa.gov/mission/tsis-1/) monitor that variability; the exact nominal number is a stable reference, not a claim of unchanging sunlight.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Solar constant at Earth orbit",
         "ingest_source": "dataset/raw/curated/intensity.json",
         "source_trace": {
-          "method": "direct",
+          "derivation_note": "Use IAU 2015 Resolution B3's exact nominal reference value 1361 W/m^2 at 1 au; distinguish this defined nominal constant from time-varying TSIS-1 observations.",
+          "method": "derived",
           "original_value_text": "1361.0",
-          "source_basis": "Solar constant near 1 AU.",
+          "source_basis": "IAU 2015 Resolution B3 adopts the nominal total solar irradiance S_sun^N = 1361 W/m^2 exactly as a conversion constant. It is a fixed nominal reference informed by measured solar irradiance, not an assertion that the Sun's instantaneous total irradiance is exactly constant; TSIS-1 continues to measure its small temporal variation (https://science.nasa.gov/mission/tsis-1/).",
           "source_unit": "W/m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Solar_constant",
+          "source_url": "https://www.iau.org/static/resolutions/IAU2015_English.pdf",
           "source_value_text": "1361 W/m^2"
         }
       },
@@ -222,19 +228,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Solar_constant",
+      "source": "https://www.iau.org/static/resolutions/IAU2015_English.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-solar-constant",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-iau-org-static-resolutions-iau2015-english-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.iau.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Solar constant",
-          "url": "https://en.wikipedia.org/wiki/Solar_constant"
+          "title": "IAU2015 English.pdf",
+          "url": "https://www.iau.org/static/resolutions/IAU2015_English.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-intensity-json",
@@ -248,30 +254,30 @@
           "url": "repo://dataset/raw/curated/intensity.json"
         }
       ],
-      "summary_short": "Just outside Earth's atmosphere, the Sun delivers about 1361 watts per square meter on a surface facing it directly.",
+      "summary_short": "The IAU defines 1361 watts per square metre as the nominal total solar irradiance at one astronomical unit.",
       "value": 1361.0,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "At Mercury's orbit the Sun is roughly seven times harsher than at Earth, pushing toward ten kilowatts per square meter.",
+      "content_status": "curated",
+      "description": "At Mercury's orbital semimajor axis, sunlight is about 9.1 kilowatts per square metre, roughly 6.7 times the nominal flux at Earth. The increase is geometric: solar energy spreads over a smaller sphere closer to the Sun. Mercury's orbit is eccentric, so the flux rises further near perihelion and falls near aphelion; this value is the inverse-square benchmark at the semimajor axis, not a maximum or a year-long average.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "At Mercury's orbit the Sun is roughly seven times harsher than at Earth, pushing toward ten kilowatts per square meter.",
+      "description_medium": "At Mercury's orbital semimajor axis, sunlight is about 9.1 kilowatts per square metre, roughly 6.7 times the nominal flux at Earth. The increase is geometric: solar energy spreads over a smaller sphere closer to the Sun. Mercury's orbit is eccentric, so the flux rises further near perihelion and falls near aphelion; this value is the inverse-square benchmark at the semimajor axis, not a maximum or a year-long average.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Sunlight at Mercury orbit",
         "ingest_source": "dataset/raw/curated/intensity.json",
         "source_trace": {
-          "derivation_note": "I = 1361 / 0.387098^2",
+          "derivation_note": "I = 1361 / (0.38709927)^2 = 9082.66760085 W/m^2. Previous 9083.8 used 0.387098 au; updated to JPL's stated J2000 element. IAU source: https://www.iau.org/static/resolutions/IAU2015_English.pdf",
           "method": "derived",
-          "original_value_text": "9083.8",
-          "source_basis": "Derived from the inverse-square scaling of the solar constant.",
+          "original_value_text": "9082.667600845942",
+          "source_basis": "Derived from the IAU nominal total solar irradiance of exactly 1361 W/m^2 at 1 au and JPL's J2000 Keplerian semimajor axis for Mercury, a = 0.38709927 au. This is the inverse-square value at the semimajor axis; Mercury's eccentric orbit produces a larger flux range over a year.",
           "source_unit": "W/m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Solar_constant",
-          "source_value_text": "1361 W/m^2 at 1 AU and Mercury at 0.387098 AU"
+          "source_url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html",
+          "source_value_text": "1361 W/m^2 nominal at 1 au; Mercury semimajor axis 0.38709927 au"
         }
       },
       "hook": null,
@@ -280,19 +286,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Solar_constant",
+      "source": "https://ssd.jpl.nasa.gov/planets/approx_pos.html",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-solar-constant",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-ssd-jpl-nasa-gov-planets-approx-pos-html",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "NASA",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Solar constant",
-          "url": "https://en.wikipedia.org/wiki/Solar_constant"
+          "title": "approx pos.html",
+          "url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html"
         },
         {
           "id": "src:repo-dataset-raw-curated-intensity-json",
@@ -306,8 +312,8 @@
           "url": "repo://dataset/raw/curated/intensity.json"
         }
       ],
-      "summary_short": "At Mercury's orbit the Sun is roughly seven times harsher than at Earth, pushing toward ten kilowatts per square meter.",
-      "value": 9083.8,
+      "summary_short": "At Mercury's semimajor axis, sunlight is about 6.7 times the nominal flux at Earth's orbit.",
+      "value": 9082.667600845942,
       "value_type": "derived",
       "wikidata_qid": null
     },
@@ -371,23 +377,23 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "At the Sun's visible surface, every square meter radiates tens of megawatts outward.",
+      "content_status": "curated",
+      "description": "The Sun's nominal effective temperature, 5772 kelvin, corresponds to an outward radiative flux of about 63 megawatts per square metre. This follows the [Stefan-Boltzmann law](https://physics.nist.gov/cgi-bin/cuu/Value?eqsigma%7Csearch_for=Stefan-Boltzmann+constant), whose fourth-power dependence makes a hot stellar surface radiate intensely. It is an effective blackbody flux averaged over the Sun's radiating surface, not the local brightness of a sunspot or a direct measurement of the structured photospheric layers.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "At the Sun's visible surface, every square meter radiates tens of megawatts outward.",
+      "description_medium": "The Sun's nominal effective temperature, 5772 kelvin, corresponds to an outward radiative flux of about 63 megawatts per square metre. This follows the [Stefan-Boltzmann law](https://physics.nist.gov/cgi-bin/cuu/Value?eqsigma%7Csearch_for=Stefan-Boltzmann+constant), whose fourth-power dependence makes a hot stellar surface radiate intensely. It is an effective blackbody flux averaged over the Sun's radiating surface, not the local brightness of a sunspot or a direct measurement of the structured photospheric layers.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Solar photosphere surface flux",
         "ingest_source": "dataset/raw/curated/intensity.json",
         "source_trace": {
-          "derivation_note": "F = \\sigma T^4",
+          "derivation_note": "F = sigma T^4 = (5.670374419e-8 W m^-2 K^-4)(5772 K)^4 = 6.2938592468e7 W/m^2. Corrected from 6.33e7 W/m^2, which did not follow from the stated 5772 K; the 5772 K nominal value and its interpretation are in IAU Resolution B3, and sigma is exact in CODATA 2022. CODATA: https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf",
           "method": "derived",
-          "original_value_text": "63300000.0",
-          "source_basis": "Derived from the Stefan-Boltzmann law for the Sun's effective surface temperature.",
+          "original_value_text": "62938592.46828887",
+          "source_basis": "Derived effective radiative flux for a blackbody at the IAU nominal solar effective temperature T_sun^N = 5772 K using the exact CODATA 2022 Stefan-Boltzmann constant. This is an effective surface flux, not a local measurement of the photosphere's temperature or emergent spectrum.",
           "source_unit": "W/m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Sun",
-          "source_value_text": "effective temperature 5772 K"
+          "source_url": "https://www.iau.org/static/resolutions/IAU2015_English.pdf",
+          "source_value_text": "IAU nominal effective temperature 5772 K; CODATA Stefan-Boltzmann constant"
         }
       },
       "hook": null,
@@ -396,19 +402,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Sun",
+      "source": "https://www.iau.org/static/resolutions/IAU2015_English.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-sun",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-iau-org-static-resolutions-iau2015-english-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.iau.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Sun",
-          "url": "https://en.wikipedia.org/wiki/Sun"
+          "title": "IAU2015 English.pdf",
+          "url": "https://www.iau.org/static/resolutions/IAU2015_English.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-intensity-json",
@@ -422,8 +428,8 @@
           "url": "repo://dataset/raw/curated/intensity.json"
         }
       ],
-      "summary_short": "At the Sun's visible surface, every square meter radiates tens of megawatts outward.",
-      "value": 63300000.0,
+      "summary_short": "A blackbody at the IAU nominal solar effective temperature emits about 63 megawatts per square metre.",
+      "value": 62938592.46828887,
       "value_type": "derived",
       "wikidata_qid": null
     },
@@ -777,23 +783,23 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Planck intensity is the natural power-flux scale built from c, G, and hbar, and it sits far beyond any known physical source.",
+      "content_status": "curated",
+      "description": "This is a characteristic power-per-area scale assembled from the constants of gravity and quantum physics, not an irradiance produced by a known object. Here \u201carea\u201d means the square of the reduced [Planck length](https://physics.nist.gov/cgi-bin/cuu/Value?plkl%7Csearch_for=Planck+length), giving about 1.4 \u00d7 10^122 watts per square metre. If one instead spreads the same Planck power over a sphere of that radius, the area includes a factor of 4\u03c0 and the resulting surface flux is smaller by that factor. The convention matters because no unique Planck-intensity definition is standard.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Planck intensity is the natural power-flux scale built from c, G, and hbar, and it sits far beyond any known physical source.",
+      "description_medium": "This is a characteristic power-per-area scale assembled from the constants of gravity and quantum physics, not an irradiance produced by a known object. Here \u201carea\u201d means the square of the reduced [Planck length](https://physics.nist.gov/cgi-bin/cuu/Value?plkl%7Csearch_for=Planck+length), giving about 1.4 \u00d7 10^122 watts per square metre. If one instead spreads the same Planck power over a sphere of that radius, the area includes a factor of 4\u03c0 and the resulting surface flux is smaller by that factor. The convention matters because no unique Planck-intensity definition is standard.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Planck intensity",
         "ingest_source": "dataset/raw/curated/intensity.json",
         "source_trace": {
-          "derivation_note": "I_P = c^8 / (\\hbar G^2)",
+          "derivation_note": "I_P = P_P/l_P^2 = c^8/(hbar G^2) = 1.3889225062e122 W/m^2. If instead dividing Planck power by spherical area 4 pi l_P^2, the result is 1.1052694121e121 W/m^2, exactly 1/(4 pi) as large. CODATA 2022 Planck length uses the reduced convention l_P = sqrt(hbar G/c^3), not sqrt(h G/c^3).",
           "method": "derived",
           "original_value_text": "1.3889225061773014e+122",
-          "source_basis": "Natural Planck-unit intensity scale.",
+          "source_basis": "Derived as Planck power divided by the square of the reduced Planck length: P_P/l_P^2 = (c^5/G)/(hbar G/c^3) = c^8/(hbar G^2). CODATA 2022 defines l_P using hbar (not h) and gives exact c and hbar plus G = 6.67430(15)e-11 SI; G's relative standard uncertainty is 2.2e-5. This convention is a characteristic scale, not a measured flux or a unique spherical surface-flux definition.",
           "source_unit": "W/m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Planck_units",
-          "source_value_text": "derived from c, G, and hbar"
+          "source_url": "https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf",
+          "source_value_text": "c^8/(hbar G^2), with reduced Planck length l_P = sqrt(hbar G/c^3)"
         }
       },
       "hook": null,
@@ -802,19 +808,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Planck_units",
+      "source": "https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-planck-units",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-physics-nist-gov-cuu-pdf-revmodphys-97-025002-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "physics.nist.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Planck units",
-          "url": "https://en.wikipedia.org/wiki/Planck_units"
+          "title": "RevModPhys.97.025002.pdf",
+          "url": "https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-intensity-json",
@@ -828,7 +834,7 @@
           "url": "repo://dataset/raw/curated/intensity.json"
         }
       ],
-      "summary_short": "Planck intensity is the natural power-flux scale built from c, G, and hbar, and it sits far beyond any known physical source.",
+      "summary_short": "This Planck power flux uses the reduced Planck length as its area convention; a spherical-area convention differs by 4\u03c0.",
       "value": 1.3889225061773014e+122,
       "value_type": "derived",
       "wikidata_qid": null
