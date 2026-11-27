@@ -4,4 +4,4 @@ item_name: Sun surface area
 content_status: curated
 ---
 
-The Sun's visible surface is vast enough to hold roughly twelve thousand Earths' worth of area. This is the radiant skin from which sunlight escapes, so stellar physics often looks less like studying a point and more like studying weather on a sphere.
+Imagine unfolding the Sun's visible photosphere into one flat map without changing its area. A sphere at the [IAU's nominal solar radius](https://www.iau.org/static/resolutions/IAU2015_English.pdf) would cover about 6.09 quintillion square metres. This is the area of the whole sphere, not the smaller circle we see from Earth. The nominal radius provides a common reference for comparing stars even though the Sun has no hard outer edge.

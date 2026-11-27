@@ -3,22 +3,23 @@
     "canonical_name": "Inverse age of the universe",
     "category": "cosmology",
     "dimension": "frequency",
-    "display_eligible": true,
+    "display_eligible": false,
     "qualifiers": {
       "measurement": "inverse of elapsed time",
-      "derivation": "frequency = 1 / period"
+      "derivation": "reciprocal of elapsed time; no repeating event"
     },
     "source_url": "https://doi.org/10.1051/0004-6361/201833910",
     "subject_key": "scenario:frequency:inverse-age-of-universe",
     "subject_type": "scenario",
-    "summary": "The reciprocal of the time elapsed since the Big Bang.",
+    "summary": "Mathematical reciprocal of the universe's estimated age; no repeating event is being counted, so this remains raw data rather than a displayed frequency.",
     "value_base": 2.297e-18,
     "value_type": "derived",
     "source_value_text": "13.797 ± 0.023 billion years",
     "source_unit": "years",
-    "source_basis": "Reciprocal of the Planck estimate of cosmic age in the baseline cosmological model.",
+    "source_basis": "Planck estimates the universe's age in the baseline cosmological model. Its reciprocal is an inverse duration, not the rate of a recurring physical event.",
     "conversion_note": "Use a Julian year of 365.25 days and 86,400 seconds per day, then take the reciprocal.",
-    "source_locator": "Table 2, Age/Gyr, TT,TE,EE+lowE+lensing column"
+    "source_locator": "Table 2, Age/Gyr, TT,TE,EE+lowE+lensing column",
+    "source_class": "official_dataset"
   },
   {
     "canonical_name": "Galactic year",
@@ -50,15 +51,18 @@
       "measurement": "return frequency",
       "derivation": "frequency = 1 / period"
     },
-    "source_url": "https://en.wikipedia.org/wiki/Halley%27s_Comet",
+    "source_url": "https://science.nasa.gov/solar-system/comets/1p-halley/",
     "subject_key": "entity:halleys-comet",
     "subject_type": "entity",
-    "summary": "Frequency corresponding to Halley's Comet returning roughly once every 75 years.",
-    "value_base": 4.205e-10,
+    "summary": "Reciprocal of NASA's average 76-year orbital period for 1P/Halley, a comet that returns to the inner Solar System.",
+    "value_base": 4.1695e-10,
     "value_type": "derived",
-    "source_value_text": "75.3 years",
+    "source_value_text": "about 76 Earth years per orbit",
     "source_unit": "years",
-    "source_basis": "Frequency computed from the comet's orbital period."
+    "source_basis": "NASA describes 1P/Halley's orbital period as averaging 76 Earth years. The plotted rate is one completed orbit per 76 Julian years.",
+    "conversion_note": "One orbit / (76 × 31,557,600 seconds per Julian year) = 4.1695 × 10^-10 Hz.",
+    "source_class": "official_dataset",
+    "source_locator": "1P/Halley, orbital period"
   },
   {
     "canonical_name": "Solar cycle",
@@ -709,20 +713,21 @@
     "canonical_name": "FM radio station",
     "category": "fields",
     "dimension": "frequency",
-    "display_eligible": true,
+    "display_eligible": false,
     "qualifiers": {
       "measurement": "carrier frequency"
     },
-    "source_url": "https://en.wikipedia.org/wiki/FM_broadcasting",
+    "source_url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-C/part-73/subpart-B/section-73.201",
     "subject_key": "scenario:frequency:fm-radio",
     "subject_type": "scenario",
-    "summary": "A representative FM broadcast frequency near the middle of the band.",
+    "summary": "88 MHz is the lower edge of the U.S. FM broadcast band, not an identified station carrier; retained as raw context but not displayed as a broadcast frequency.",
     "value_base": 88000000.0,
     "value_type": "measured",
     "source_value_text": "88 MHz",
     "source_unit": "MHz",
-    "source_basis": "Representative FM broadcast frequency.",
-    "conversion_note": "Converted from megahertz to hertz."
+    "source_basis": "47 CFR §73.201 defines the U.S. FM broadcast band as 88 to 108 MHz. The 88 MHz band edge is not an actual station channel center or observed transmitter carrier.",
+    "source_class": "official_dataset",
+    "source_locator": "47 CFR §73.201, FM broadcast band"
   },
   {
     "canonical_name": "GPS L1 carrier",
@@ -756,12 +761,13 @@
     "source_url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core_v7.0/out/en/low-energy-controller/linklayer-ll--specification.html",
     "subject_key": "scenario:frequency:bluetooth",
     "subject_type": "scenario",
-    "summary": "A representative Bluetooth carrier frequency in the 2.4-gigahertz ISM band.",
+    "summary": "Bluetooth Low Energy advertising channel 37 has a defined center frequency of 2,402 MHz.",
     "value_base": 2402000000,
     "value_type": "measured",
     "source_value_text": "2.402 GHz",
     "source_unit": "GHz",
-    "source_basis": "Representative Bluetooth channel frequency.",
+    "source_basis": "Bluetooth Core Specification v7.0 identifies Low Energy primary advertising channel 37 at a 2,402 MHz center frequency. This point names one defined channel, not the whole 2.4 GHz band.",
+    "source_class": "official_dataset",
     "conversion_note": "Converted from gigahertz to hertz.",
     "source_locator": "Bluetooth Core, Vol. 6 Part B, Table 1.3, primary advertising channel 37"
   },
@@ -776,32 +782,34 @@
     "source_url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-18/subpart-C/section-18.301",
     "subject_key": "entity:microwave-oven",
     "subject_type": "entity",
-    "summary": "The common microwave-oven operating frequency used to excite water molecules.",
+    "summary": "The 2,450 MHz center of an allocated ISM band used by domestic microwave ovens; a nominal band reference, not a direct oscillator measurement.",
     "value_base": 2450000000,
     "value_type": "measured",
     "source_value_text": "2.45 GHz",
     "source_unit": "GHz",
-    "source_basis": "2.45 GHz is a designated industrial, scientific and medical center frequency; it is a nominal household oven benchmark.",
-    "conversion_note": "Converted from gigahertz to hertz."
+    "source_basis": "U.S. regulation lists 2,450 MHz as an ISM center frequency with a ±50 MHz allowance and explicitly names domestic microwave ovens as ISM equipment. This is a nominal allocated center, not a measured frequency for every oven.",
+    "source_class": "official_dataset",
+    "source_locator": "47 CFR §18.301, ISM frequencies"
   },
   {
     "canonical_name": "Wi-Fi 5 gigahertz band",
     "category": "fields",
     "dimension": "frequency",
-    "display_eligible": true,
+    "display_eligible": false,
     "qualifiers": {
       "measurement": "nominal band label, not an exact channel"
     },
     "source_url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-E/section-15.407",
     "subject_key": "scenario:frequency:wifi-5ghz",
     "subject_type": "scenario",
-    "summary": "Nominal band label; actual Wi-Fi channel centers depend on region and channel.",
+    "summary": "The 5 GHz Wi-Fi label covers multiple regulatory sub-bands and channel centers, not one carrier frequency; retained as raw data but not plotted as a single frequency.",
     "value_base": 5000000000,
     "value_type": "derived",
     "source_value_text": "5 GHz",
     "source_unit": "GHz",
-    "source_basis": "The U.S. U-NII rules specify sub-bands above 5 GHz; 5 GHz is the band name, not an allowed exact channel.",
-    "conversion_note": "Converted from gigahertz to hertz."
+    "source_basis": "U.S. rules in 47 CFR §15.407 define multiple U-NII frequency ranges. The shorthand “5 GHz” is a family/band label and does not identify one channel center or oscillator.",
+    "source_class": "official_dataset",
+    "source_locator": "47 CFR §15.407, U-NII bands"
   },
   {
     "canonical_name": "Cesium-133 clock transition",
@@ -868,16 +876,17 @@
     "qualifiers": {
       "measurement": "millimeter-wave carrier frequency"
     },
-    "source_url": "https://en.wikipedia.org/wiki/60_GHz_frequency",
+    "source_url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2022RS007519",
     "subject_key": "scenario:frequency:60ghz-link",
     "subject_type": "scenario",
-    "summary": "A representative millimeter-wave link in the 60-gigahertz band.",
-    "value_base": 60000000000.0,
+    "summary": "The 60.48 GHz center frequency of channel 2 in a measured IEEE 802.11ad millimeter-wave link.",
+    "value_base": 60480000000.0,
     "value_type": "measured",
-    "source_value_text": "60 GHz",
+    "source_value_text": "60.48 GHz, IEEE 802.11ad channel 2",
     "source_unit": "GHz",
-    "source_basis": "Representative 60-gigahertz link frequency.",
-    "conversion_note": "Converted from gigahertz to hertz."
+    "source_basis": "The published outdoor-link study reports operation at 60.48 GHz, the center frequency of IEEE 802.11ad channel 2; the channel spans 2.16 GHz. This is a named channel center, not a generic 60 GHz band cutoff.",
+    "source_class": "official_dataset",
+    "source_locator": "Operating frequency and IEEE 802.11ad channel 2"
   },
   {
     "canonical_name": "Terahertz radiation",
@@ -946,15 +955,18 @@
       "measurement": "optical frequency",
       "derivation": "frequency = c / wavelength"
     },
-    "source_url": "https://science.nasa.gov/earth/earth-observatory/remote-sensing/",
+    "source_url": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/e/Electromagnetic_Math.pdf",
     "subject_key": "entity:red-light",
     "subject_type": "entity",
-    "summary": "Optical frequency corresponding to red light near 650 nanometers.",
-    "value_base": 462000000000000,
+    "summary": "Frequency calculated from NASA's approximate 650 nm red-light example: 461 THz in vacuum.",
+    "value_base": 461000000000000,
     "value_type": "derived",
     "source_value_text": "650 nm wavelength",
     "source_unit": "nanometers",
-    "source_basis": "Frequency computed from wavelength using c / lambda."
+    "source_basis": "NASA's spectrum guide gives approximately 650 nm as an orange/red example. Using the exact vacuum speed of light, f = c/λ = 299,792,458 m/s ÷ 650 × 10^-9 m = 461.2 THz; the catalog rounds to three significant figures.",
+    "conversion_note": "f = c/λ; c = 299,792,458 m/s exactly by SI definition.",
+    "source_class": "official_dataset",
+    "source_locator": "The Electromagnetic Spectrum: The Big Picture, visible-spectrum wavelength examples"
   },
   {
     "canonical_name": "Green light",
@@ -965,7 +977,7 @@
       "measurement": "optical frequency",
       "derivation": "frequency = c / wavelength"
     },
-    "source_url": "https://science.nasa.gov/earth/earth-observatory/remote-sensing/",
+    "source_url": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/e/Electromagnetic_Math.pdf",
     "subject_key": "entity:green-light",
     "subject_type": "entity",
     "summary": "Optical frequency corresponding to green light near 550 nanometers.",
@@ -973,7 +985,10 @@
     "value_type": "derived",
     "source_value_text": "550 nm wavelength",
     "source_unit": "nanometers",
-    "source_basis": "Frequency computed from wavelength using c / lambda."
+    "source_basis": "NASA's spectrum guide gives approximately 550 nm as a green/yellow-green example. Using the exact vacuum speed of light, f = c/λ = 299,792,458 m/s ÷ 550 × 10^-9 m = 545.1 THz; the catalog rounds to three significant figures.",
+    "conversion_note": "f = c/λ; c = 299,792,458 m/s exactly by SI definition.",
+    "source_class": "official_dataset",
+    "source_locator": "The Electromagnetic Spectrum: The Big Picture, visible-spectrum wavelength examples"
   },
   {
     "canonical_name": "Blue light",
@@ -984,15 +999,18 @@
       "measurement": "optical frequency",
       "derivation": "frequency = c / wavelength"
     },
-    "source_url": "https://science.nasa.gov/earth/earth-observatory/remote-sensing/",
+    "source_url": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/e/Electromagnetic_Math.pdf",
     "subject_key": "entity:blue-light",
     "subject_type": "entity",
     "summary": "Optical frequency corresponding to blue light near 450 nanometers.",
-    "value_base": 667000000000000,
+    "value_base": 666000000000000,
     "value_type": "derived",
     "source_value_text": "450 nm wavelength",
     "source_unit": "nanometers",
-    "source_basis": "Frequency computed from wavelength using c / lambda."
+    "source_basis": "NASA's spectrum guide gives approximately 450 nm as a blue-light example. Using the exact vacuum speed of light, f = c/λ = 299,792,458 m/s ÷ 450 × 10^-9 m = 666.2 THz; the catalog rounds to three significant figures.",
+    "conversion_note": "f = c/λ; c = 299,792,458 m/s exactly by SI definition.",
+    "source_class": "official_dataset",
+    "source_locator": "The Electromagnetic Spectrum: The Big Picture, visible-spectrum wavelength examples"
   },
   {
     "canonical_name": "Ultraviolet radiation",

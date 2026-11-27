@@ -4,4 +4,4 @@ item_name: "Bluetooth channel"
 content_status: curated
 ---
 
-A Bluetooth Low Energy device can announce itself on channel 37, whose center is 2402 MHz. That is just one of 40 closely spaced radio channels in the specification. The broadcast is a short burst of data carried by a much faster oscillation. Two gigahertz in this setting is radio pitch, not the number of advertisements a device sends or the number of bits they contain.
+Bluetooth Low Energy's primary advertising channel 37 is centered at 2,402 MHz. That is one defined channel among 40 closely spaced channels, not a frequency shared by every Bluetooth transmission. The packets are short bursts carried by a much faster radio oscillation: this number describes the carrier, not how often a device advertises or how many bits it sends.

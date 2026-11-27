@@ -10,10 +10,11 @@ items:
   name: Foam
   source: https://en.wikipedia.org/wiki/Foam
   value: 1e5
-- description: Softwoods are anisotropic; along the grain the modulus is moderate, across the grain it is an order lower. Moisture acts like a plasticizer that reduces stiffness. Builders season wood to stabilize this property. The value is longitudinal for dried spruce.
+- description: >-
+    Softwood is not equally stiff in every direction: Sitka spruce's modulus along the grain is about 10.8 GPa at 12% moisture, measured in static bending. Across the grain it is far lower, so one "wood" number can mislead. This handbook value is for clear, straight-grained specimens, not every board or species.
   name: Wood (Soft)
-  source: https://en.wikipedia.org/wiki/Wood
-  value: 1e9
+  source: https://www.fpl.fs.usda.gov/documnts/fplgtr/fpl_gtr299.pdf
+  value: 1.08e10
 - description: Cartilage combines a collagen network with pressurized water to form a poroelastic material with low instantaneous modulus. Under sustained load the modulus rises as fluid drains. Healthy joints depend on this time dependence for shock absorption. The value is an initial small strain tangent.
   name: Cartilage
   source: https://en.wikipedia.org/wiki/Cartilage
@@ -26,34 +27,41 @@ items:
   name: Tendon
   source: https://en.wikipedia.org/wiki/Tendon
   value: 1e9
-- description: Aluminum alloys share a modulus near seventy gigapascals regardless of strength grade because stiffness depends on bonding, not microstructure alone. This constancy simplifies deflection calculations. Temperature reduces modulus slightly. The value is for a typical wrought alloy.
+- description: >-
+    Here aluminum means wrought 6061-T6/T651 sheet, coil, or plate: Kaiser lists an elastic modulus of 68.3 GPa. Temper strongly changes yield strength but not the initial elastic slope by the same proportion, so strength and stiffness must not be confused. The supplier lists a typical modulus without separating tension from compression or specifying a test temperature.
   name: Aluminum
-  source: https://en.wikipedia.org/wiki/Aluminium
-  value: 7e10
-- description: Steels cluster near two hundred gigapascals in modulus across many alloys and tempers. Heat treatment alters yield and toughness but not this slope much. That is why beams deflect similarly before yield regardless of grade. The value is the canonical handbook number.
+  source: https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1015/Kaiser_Aluminum_6061_Sheet_Coil_and_Plate.pdf
+  value: 6.83e10
+- description: >-
+    Steel here is AISI 304 (UNS S30400): its Young's modulus in tension is 193 GPa at 20 °C. The modulus falls to 179 GPa by 500 °C, while the precise response still depends on grade and temperature. This is the elastic slope, not the stress at which the steel yields or breaks.
   name: Steel
-  source: https://en.wikipedia.org/wiki/Steel
-  value: 2e11
-- description: Titanium alloys are roughly half as stiff as steel at similar densities, giving good specific stiffness. Designers exploit this for weight sensitive parts that must flex without yielding. Temperature and phase mix set exact values. The number is for Ti 6Al 4V.
+  source: https://www.imoa.info/download_files/stainless-steel/Austenitics.pdf
+  value: 1.93e11
+- description: >-
+    Carpenter's datasheet lists an elastic modulus of 15.2 million psi, about 105 GPa, for Ti-6Al-4V. That places this common alpha-beta alloy between aluminum and stainless steel in stiffness for the same shape. The sheet does not identify a tensile-versus-compressive test or a test temperature for this modulus, so it is a nominal alloy-property value, not a complete stress-strain curve.
   name: Titanium
-  source: https://en.wikipedia.org/wiki/Titanium
-  value: 1.1e11
-- description: Concrete’s modulus depends on aggregate and curing; it is not a pure material constant. Codes use empirical formulas tied to compressive strength. Long term creep lowers effective stiffness in service. The value is a short term tangent for a structural mix.
+  source: https://www.carpentertechnology.com/hubfs/7407324/Material%20Saftey%20Data%20Sheets/Ti%206Al-4V.pdf
+  value: 1.05e11
+- description: >-
+    A 28-day cylinder test on Miles Sand & Gravel's Special 4000D concrete measured a static compression modulus of about 36.1 GPa under ASTM C469. The same report separately gives the mix's compressive strength; strength is not a substitute for modulus. Concrete stiffness depends on its aggregate, curing, moisture, age, and the test method, so this is one tested mix rather than a universal concrete constant.
   name: Concrete
-  source: https://en.wikipedia.org/wiki/Concrete
-  value: 3e10
-- description: Glass is relatively stiff with a modulus similar to some metals despite brittleness. Defects control strength but not this initial slope. Temperature near the glass transition softens it dramatically. The value is for soda lime glass at room temperature.
+  source: https://www.wsdot.wa.gov/research/reports/fullreports/845.1.pdf
+  value: 3.61e10
+- description: >-
+    Soda-lime silicate glass has a reported Young's modulus of 71.5 GPa and density of 2.49 g/cm³ in Corning's comparison of commercial glasses. Its elastic stiffness is close to aluminum's, even though glass is brittle: modulus describes the reversible slope, not how much strain it survives before cracking. The source treats this as a typical material property, not a temperature-specific batch test.
   name: Glass
-  source: https://en.wikipedia.org/wiki/Glass
-  value: 7e10
-- description: Engineering ceramics achieve very high modulus due to strong ionic and covalent bonds. Their stiffness remains high even at heat where metals soften. Designers trade brittleness against this stiffness for cutting tools. The value is for alumina.
+  source: https://www.corning.com/media/worldwide/cdt/documents/TIP_306.pdf
+  value: 7.15e10
+- description: >-
+    A nominal 99.5% alumina ceramic from CoorsTek is listed at 370 GPa elastic modulus at 20 °C, with a density of 3.90 g/cm³. Higher-purity alumina grades in the same table reach different values, so "ceramic" is not one stiffness. This manufacturer table gives a material modulus, not a tensile strength or a claim that the brittle ceramic can tolerate large deformation.
   name: Ceramic
-  source: https://en.wikipedia.org/wiki/Ceramic
-  value: 3e11
-- description: Unidirectional carbon fiber composites have an effective modulus near two hundred gigapascals along the fiber direction, while transverse is far lower. Rule of mixtures gives a first estimate based on fiber volume. Layup choices tailor stiffness to load paths. The number is for a high modulus fiber epoxy lamina.
+  source: https://www2.coorstek.com/en/materials/alumina/
+  value: 3.7e11
+- description: >-
+    Toray's T700S carbon filaments have a tensile modulus of 230 GPa along the fiber axis and a density of 1.80 g/cm³. This is the fiber itself, not a carbon-fiber/epoxy laminate: a composite's axial modulus depends on fiber fraction and layup, and its transverse modulus is much lower. The datasheet identifies its tensile test method, keeping this value distinct from tensile strength.
   name: Carbon Fiber
-  source: https://en.wikipedia.org/wiki/Carbon_fiber
-  value: 2e11
+  source: https://www.toraycma.com/wp-content/uploads/T700S-Data-Sheet-4.22.2025.pdf
+  value: 2.3e11
 - description: Diamond is among the stiffest known solids because of its dense sp3 network. Small strains store huge elastic energy before fracture. Microelectromechanical resonators exploit this for high frequency stability. The value is a polycrystalline average.
   name: Diamond
   source: https://en.wikipedia.org/wiki/Diamond
@@ -81,15 +89,15 @@ items:
   source: https://en.wikipedia.org/wiki/Cork_(material)
   value: 2e7
 - description: >-
-    Polyethylene is flexible because its elastic modulus is only a few hundred megapascals, several hundred times lower than common metals. That makes it ideal for bottles, cutting boards, and films that need to bend without cracking. Crystallinity shifts the stiffness a bit but not the basic scale. The value is representative for HDPE.
+    This polyethylene point is Mitsubishi Chemical Advanced Materials' Proteus HDPE: the product sheet reports a tensile modulus of 1.38 GPa by ASTM D638 and density 0.960 g/cm³. That is far below a metal's modulus, which is why a same-thickness plastic panel flexes much more under load. The product value is grade-specific; it is not a universal modulus for every polyethylene or a strength limit.
   name: Polyethylene
-  source: https://en.wikipedia.org/wiki/Polyethylene
-  value: 2e8
+  source: https://www.polymershapes.com/wp-content/uploads/2020/04/Polymershapes_MitsubishiChemicalAdvancedMaterials_DataSheet-Proteus-HDPE.pdf
+  value: 1.38e9
 - description: >-
-    ABS plastic is noticeably stiffer than polyethylene but still far softer than metals, which is why product housings feel solid while retaining some impact tolerance. Engineers like this middle ground for consumer goods and machine covers. The modulus depends on temperature and whether the part is molded or printed. The value is a common handbook figure.
+    Terluran GP-35 is an unfilled ABS grade with a tensile modulus of 2.3 GPa under ISO 527. It sits above the cited HDPE grade but far below steel, which helps explain why a molded housing can feel rigid without behaving like a metal part. The product sheet lists tensile modulus separately from yield stress and impact strength; those describe different points or modes of response.
   name: ABS Plastic
-  source: https://en.wikipedia.org/wiki/Acrylonitrile_butadiene_styrene
-  value: 2e9
+  source: https://eshop.ineos-styrolution.com/Product/Terluran_TERLURAN-GP-35_SKU300600120829.html?SKU=300600120829&SelectedRegion=Region_Asia
+  value: 2.3e9
 - description: >-
     PLA prints feel rigid because their elastic modulus reaches a few gigapascals, substantially above many household plastics. That helps small printed parts keep shape, though it does not guarantee toughness. Temperature softening remains the main weakness. The number is a representative modulus for solid PLA.
   name: PLA Plastic
@@ -156,10 +164,10 @@ items:
   source: https://en.wikipedia.org/wiki/Silicon_carbide
   value: 4.5e11
 - description: >-
-    Nylon sits in the low-gigapascal range, stiff enough for gears, fasteners, and bushings yet compliant enough to damp shock and noise. Moisture softens it because water acts as a plasticizer in the polymer network. That is why dry and conditioned values can differ noticeably in datasheets. The value is a representative small-strain modulus for nylon 6.
+    Ensinger lists a 3.3 GPa tensile modulus for machined TECAMID 6 (nylon 6) under DIN EN ISO 527-2. The manual says these standard-climate values are generated directly after machining and warns that polyamide properties change strongly with moisture. This is an as-machined, standard-climate reference, not a universal modulus for wet or differently conditioned nylon parts.
   name: Nylon
-  source: https://en.wikipedia.org/wiki/Nylon
-  value: 2.5e9
+  source: https://www.ensingerplastics.com/en-us/-/media/ensinger/files/document-teaser-files/brochures/shapes/engineering-plastics-manual-english.ashx
+  value: 3.3e9
 - description: >-
     Hardwoods like oak are stiffer than many softwoods because of their denser microstructure and higher latewood fraction. Furniture makers and structural engineers both feel this directly in how little a board flexes under load. Grain direction still dominates the number, so this is an along-grain figure. The value is a representative modulus for oak.
   name: Oak
