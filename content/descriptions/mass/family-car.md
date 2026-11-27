@@ -4,4 +4,4 @@ item_name: Family car
 content_status: curated
 ---
 
-This family sedan, a 2024 Toyota Camry LE, has a [curb mass](https://www.law.cornell.edu/cfr/text/49/571.3) of about one and a half metric tons. That is the car ready to drive, with its standard equipment, fuel and other fluids aboard. Add four adults at the human benchmark on this scale and their mass alone is nearly a fifth of the car's.
+This 2024 Toyota Camry LE's manufacturer-listed curb weight converts to about 1,501 kg. [Curb weight](https://www.law.cornell.edu/cfr/text/49/571.3) describes the vehicle with standard equipment and operating fluids, rather than an empty body shell or a fully loaded car; Toyota's figure is for the front-wheel-drive LE, not the optional AWD version. Four people at the catalog's 70 kg human benchmark would add another 280 kg, before luggage or other cargo.

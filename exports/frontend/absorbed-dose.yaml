@@ -1,6 +1,6 @@
 dimension: absorbed-dose
 base_unit: gray
-dimension_description: Absorbed dose measures how much ionizing-radiation energy is deposited per kilogram. It spans dental X-rays, CT scans, cancer therapy, acute radiation syndrome, and industrial sterilization. Body part, fractionation, and exposure type matter enough here that the qualifiers should stay visible.
+dimension_description: Absorbed dose measures ionizing-radiation energy deposited per kilogram of a specified material or tissue. These points can refer to air, a particular organ, a treatment target or food. A local dose in gray is not the same as an effective dose in sievert, and these comparisons do not rank individual health risk.
 related_resources:
 - name: Absorbed dose
   url: https://en.wikipedia.org/wiki/Absorbed_dose
@@ -38,15 +38,15 @@ frontend_order: 950
 items:
 - id: obs:absorbed-dose:scenario-absorbed-dose-airport-backscatter-scan
   name: Airport backscatter scan
-  value: 1.0e-07
-  description: Security imaging sits at the extreme low end of absorbed dose.
+  value: 4.04e-08
+  description: This historical U.S. airport scanner made an image from X-rays scattered back toward its detectors. An independent study estimated that one two-sided scan deposited about 40 nanograys in the reference adult's skin. That is a local absorbed dose, not the study's whole-body effective dose, and it does not apply to the millimeter-wave scanners used for a similar purpose.
   description_format: markdown
-  summary_short: Security imaging sits at the extreme low end of absorbed dose.
-  description_medium: Security imaging sits at the extreme low end of absorbed dose.
+  summary_short: Modeled skin dose from one two-sided pass through a historical X-ray backscatter scanner.
+  description_medium: This historical U.S. airport scanner made an image from X-rays scattered back toward its detectors. An independent study estimated that one two-sided scan deposited about 40 nanograys in the reference adult's skin. That is a local absorbed dose, not the study's whole-body effective dose, and it does not apply to the millimeter-wave scanners used for a similar purpose.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -54,22 +54,24 @@ items:
     canonical_name: Airport backscatter scan
     ingest_source: dataset/raw/curated/absorbed-dose.json
     source_trace:
+      conversion_note: 40.4 nGy x 1e-9 Gy/nGy = 4.04e-8 Gy.
       derivation_note: 0.1e-6 Gy
       method: derived
-      original_value_text: 1e-07
-      source_basis: Backscatter-style scans are in the sub-microgray range.
-      source_unit: Gy
-      source_url: https://en.wikipedia.org/wiki/Backscatter_X-ray
-      source_value_text: 0.1 uGy
-  source: https://en.wikipedia.org/wiki/Backscatter_X-ray
+      original_value_text: '4.04e-08'
+      source_basis: AAPM Task Group 217 measured the Rapiscan scanner's radiation output, then estimated the absorbed skin dose for its reference adult model.
+      source_locator: AAPM Report 217, executive summary, Rapiscan Secure 1000 SP
+      source_unit: nGy
+      source_url: https://www.aapm.org/pubs/reports/rpt_217.pdf
+      source_value_text: 40.4 nGy skin absorbed dose
+  source: https://www.aapm.org/pubs/reports/rpt_217.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-backscatter-x-ray
-    url: https://en.wikipedia.org/wiki/Backscatter_X-ray
-    title: Backscatter X-ray
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-aapm-org-pubs-reports-rpt-217-pdf
+    url: https://www.aapm.org/pubs/reports/rpt_217.pdf
+    title: rpt 217.pdf
+    publisher: www.aapm.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -84,67 +86,20 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
-- id: obs:absorbed-dose:scenario-absorbed-dose-dental-x-ray
-  name: Dental X-ray
-  value: 5.0e-06
-  description: One of the smallest routine medical absorbed-dose examples.
-  description_format: markdown
-  summary_short: One of the smallest routine medical absorbed-dose examples.
-  description_medium: One of the smallest routine medical absorbed-dose examples.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Dental X-ray
-    ingest_source: dataset/raw/curated/absorbed-dose.json
-    source_trace:
-      derivation_note: 5e-6 Gy
-      method: derived
-      original_value_text: 5e-06
-      source_basis: Typical absorbed dose to the mouth is a few microgray.
-      source_unit: Gy
-      source_url: https://en.wikipedia.org/wiki/Dental_radiography
-      source_value_text: 5 uGy
-  source: https://en.wikipedia.org/wiki/Dental_radiography
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-dental-radiography
-    url: https://en.wikipedia.org/wiki/Dental_radiography
-    title: Dental radiography
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-absorbed-dose-json
-    url: repo://dataset/raw/curated/absorbed-dose.json
-    title: dataset/raw/curated/absorbed-dose.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
+  qualifiers:
+    quantity: Absorbed dose to skin, not effective dose or air kerma
+    scope: One historical two-sided backscatter X-ray scan; modeled reference adult skin dose
 - id: obs:absorbed-dose:scenario-absorbed-dose-chest-x-ray
   name: Chest X-ray
-  value: 0.0001
-  description: A plain radiograph is still far below CT or therapy.
+  value: 4.6e-05
+  description: A conventional front-view chest radiograph is often made with the beam passing from back to front. A UK reference model estimated that the lungs absorbed about 46 micrograys in that single view. Other organs received different amounts, and a side view is a separate exposure. This number belongs to the lungs in the model, not to the whole patient.
   description_format: markdown
-  summary_short: A plain radiograph is still far below CT or therapy.
-  description_medium: A plain radiograph is still far below CT or therapy.
+  summary_short: Lung dose estimated for a single posteroanterior chest radiograph in a UK reference model.
+  description_medium: A conventional front-view chest radiograph is often made with the beam passing from back to front. A UK reference model estimated that the lungs absorbed about 46 micrograys in that single view. Other organs received different amounts, and a side view is a separate exposure. This number belongs to the lungs in the model, not to the whole patient.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -152,22 +107,24 @@ items:
     canonical_name: Chest X-ray
     ingest_source: dataset/raw/curated/absorbed-dose.json
     source_trace:
+      conversion_note: 0.046 mGy x 1e-3 Gy/mGy = 4.6e-5 Gy.
       derivation_note: 0.1e-3 Gy
       method: derived
-      original_value_text: '0.0001'
-      source_basis: A chest radiograph is on the order of a tenth of a milligray.
-      source_unit: Gy
-      source_url: https://en.wikipedia.org/wiki/Chest_radiograph
-      source_value_text: 0.1 mGy
-  source: https://en.wikipedia.org/wiki/Chest_radiograph
+      original_value_text: '4.6e-05'
+      source_basis: The UK Health Protection Agency estimated 0.046 mGy to the lungs in its representative chest PA radiograph, using survey exposures and reference dosimetry.
+      source_locator: HPA-CRCE-028, Table 4, Chest PA, Lungs
+      source_unit: mGy
+      source_url: https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/340147/HPA-CRCE-028_for_website.pdf
+      source_value_text: 0.046 mGy estimated absorbed lung dose
+  source: https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/340147/HPA-CRCE-028_for_website.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-chest-radiograph
-    url: https://en.wikipedia.org/wiki/Chest_radiograph
-    title: Chest radiograph
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-gov-uk-government-uploads-system-uploads-attachment-data-file-340147-hpa-crce-028-for-website-pdf
+    url: https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/340147/HPA-CRCE-028_for_website.pdf
+    title: HPA-CRCE-028 for website.pdf
+    publisher: www.gov.uk
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -182,18 +139,125 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
-- id: obs:absorbed-dose:scenario-absorbed-dose-mammogram
-  name: Mammogram
-  value: 0.0004
-  description: A small but nontrivial screening dose.
+  qualifiers:
+    projection: Back to front; excludes a lateral view
+    scope: Lungs, one chest PA projection; representative UK reference estimate
+- id: obs:absorbed-dose:scenario-absorbed-dose-dental-x-ray
+  name: Dental X-ray
+  value: 0.000164
+  description: A bitewing radiograph places the detector inside the mouth, close to the teeth being imaged. Using a model head with radiation detectors, one study measured 164 micrograys in the oral mucosa across four bitewing images. The dose differed across nearby tissues, so giving a single number for the whole mouth would hide which tissue the measurement describes.
   description_format: markdown
-  summary_short: A small but nontrivial screening dose.
-  description_medium: A small but nontrivial screening dose.
+  summary_short: Oral-mucosa absorbed dose in a dental-phantom study of four bitewing images.
+  description_medium: A bitewing radiograph places the detector inside the mouth, close to the teeth being imaged. Using a model head with radiation detectors, one study measured 164 micrograys in the oral mucosa across four bitewing images. The dose differed across nearby tissues, so giving a single number for the whole mouth would hide which tissue the measurement describes.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Dental X-ray
+    ingest_source: dataset/raw/curated/absorbed-dose.json
+    source_trace:
+      conversion_note: 164 microGy x 1e-6 Gy/microGy = 1.64e-4 Gy.
+      derivation_note: 5e-6 Gy
+      method: derived
+      original_value_text: '0.000164'
+      source_basis: The study's detectors reported 164 microgray to the oral mucosa in a four-image bitewing examination on a head and neck phantom.
+      source_locator: Organ doses from digital intra-oral and panoramic radiography, bitewing examination results
+      source_unit: microGy
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5124795/?report=reader
+      source_value_text: 164 microGy to the oral mucosa
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC5124795/?report=reader
+  source_count: 2
+  sources:
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc5124795-report-reader
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5124795/?report=reader
+    title: PMC5124795
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-absorbed-dose-json
+    url: repo://dataset/raw/curated/absorbed-dose.json
+    title: dataset/raw/curated/absorbed-dose.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    quantity: Absorbed organ dose; not an individual or whole-body estimate
+    scope: Oral mucosa, four bitewing projections in the study's phantom
+- id: obs:absorbed-dose:scenario-absorbed-dose-natural-background-in-one-year
+  name: A year of outdoor terrestrial gamma in air
+  value: 0.00043
+  description: Radioactive material occurs naturally in soil and rock, and some of its gamma rays deposit energy in the air above it. The UN scientific committee's global reference rate adds up to about 0.43 milligray in outdoor air over a year. That is one component of background radiation, measured in air, not the dose a person receives in a year.
+  description_format: markdown
+  summary_short: Global-reference outdoor terrestrial gamma absorbed dose in air integrated over a stipulated year.
+  description_medium: Radioactive material occurs naturally in soil and rock, and some of its gamma rays deposit energy in the air above it. The UN scientific committee's global reference rate adds up to about 0.43 milligray in outdoor air over a year. That is one component of background radiation, measured in air, not the dose a person receives in a year.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: A year of outdoor terrestrial gamma in air
+    ingest_source: dataset/raw/curated/absorbed-dose.json
+    source_trace:
+      derivation_note: 49e-9 Gy/h x 8760 h = 4.2924e-4 Gy; rounded to 4.3e-4 Gy.
+      method: derived
+      original_value_text: '0.00043'
+      source_basis: UNSCEAR estimated a global population-weighted outdoor terrestrial gamma dose rate in air of 49 nGy/h, with roughly 10% uncertainty. Apply it to air at that rate for a 365-day year, not to a person's body.
+      source_locator: UNSCEAR 2024 Annex B, paragraph 227
+      source_unit: nGy/h
+      source_url: https://www.unscear.org/unscear/uploads/documents/publications/UNSCEAR_2024_Annex-B.pdf
+      source_value_text: 49 nGy/h absorbed dose rate in outdoor air
+  source: https://www.unscear.org/unscear/uploads/documents/publications/UNSCEAR_2024_Annex-B.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-unscear-org-unscear-uploads-documents-publications-unscear-2024-annex-b-pdf
+    url: https://www.unscear.org/unscear/uploads/documents/publications/UNSCEAR_2024_Annex-B.pdf
+    title: UNSCEAR 2024 Annex-B.pdf
+    publisher: www.unscear.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-absorbed-dose-json
+    url: repo://dataset/raw/curated/absorbed-dose.json
+    title: dataset/raw/curated/absorbed-dose.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    excludes: Cosmic radiation, radon, other components and personal activity patterns
+    scope: Air, outdoor terrestrial gamma component only; assumes constant rate for 8760 hours
+- id: obs:absorbed-dose:scenario-absorbed-dose-mammogram
+  name: Mammogram
+  value: 0.00303
+  description: Mammography dose is often reported as a mean over the breast's glandular tissue rather than over the entire body. A UK screening-program survey put the average at about 3 milligrays for a two-view examination using direct digital equipment. Summing the two views on the same breast makes this a different benchmark from a single image, and other equipment in the survey gave different averages.
+  description_format: markdown
+  summary_short: Average mean glandular dose for a two-view direct-digital mammography examination in a UK survey.
+  description_medium: Mammography dose is often reported as a mean over the breast's glandular tissue rather than over the entire body. A UK screening-program survey put the average at about 3 milligrays for a two-view examination using direct digital equipment. Summing the two views on the same breast makes this a different benchmark from a single image, and other equipment in the survey gave different averages.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -201,22 +265,24 @@ items:
     canonical_name: Mammogram
     ingest_source: dataset/raw/curated/absorbed-dose.json
     source_trace:
+      conversion_note: 3.03 mGy x 1e-3 Gy/mGy = 3.03e-3 Gy.
       derivation_note: 0.4e-3 Gy
       method: derived
-      original_value_text: '0.0004'
-      source_basis: Typical mammography dose is a few tenths of a milligray.
-      source_unit: Gy
-      source_url: https://en.wikipedia.org/wiki/Mammography
-      source_value_text: 0.4 mGy
-  source: https://en.wikipedia.org/wiki/Mammography
+      original_value_text: '0.00303'
+      source_basis: The UK screening-program study reported 3.03 mGy mean glandular dose for its two-view direct digital radiography group.
+      source_locator: Radiation doses received in the UK breast screening programme 2010-2012, two-view examination by imaging system
+      source_unit: mGy
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4985221/
+      source_value_text: 3.03 mGy for the direct-digital two-view group
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC4985221/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-mammography
-    url: https://en.wikipedia.org/wiki/Mammography
-    title: Mammography
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc4985221
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4985221/
+    title: PMC4985221
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -231,116 +297,20 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
-- id: obs:absorbed-dose:scenario-absorbed-dose-head-ct-scan
-  name: Head CT scan
-  value: 0.002
-  description: CT quickly moves beyond ordinary X-rays.
-  description_format: markdown
-  summary_short: CT quickly moves beyond ordinary X-rays.
-  description_medium: CT quickly moves beyond ordinary X-rays.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Head CT scan
-    ingest_source: dataset/raw/curated/absorbed-dose.json
-    source_trace:
-      derivation_note: 2e-3 Gy
-      method: derived
-      original_value_text: '0.002'
-      source_basis: A head CT is often a few milligray.
-      source_unit: Gy
-      source_url: https://en.wikipedia.org/wiki/Computed_tomography
-      source_value_text: 2 mGy
-  source: https://en.wikipedia.org/wiki/Computed_tomography
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-computed-tomography
-    url: https://en.wikipedia.org/wiki/Computed_tomography
-    title: Computed tomography
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-absorbed-dose-json
-    url: repo://dataset/raw/curated/absorbed-dose.json
-    title: dataset/raw/curated/absorbed-dose.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
-- id: obs:absorbed-dose:scenario-absorbed-dose-natural-background-in-one-year
-  name: Natural background in one year
-  value: 0.003
-  description: Background radiation makes a useful low-dose yearly anchor.
-  description_format: markdown
-  summary_short: Background radiation makes a useful low-dose yearly anchor.
-  description_medium: Background radiation makes a useful low-dose yearly anchor.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Natural background in one year
-    ingest_source: dataset/raw/curated/absorbed-dose.json
-    source_trace:
-      derivation_note: 3e-3 Gy
-      method: derived
-      original_value_text: '0.003'
-      source_basis: A rough absorbed-dose analogue for annual natural background exposure.
-      source_unit: Gy
-      source_url: https://en.wikipedia.org/wiki/Background_radiation
-      source_value_text: 3 mGy
-  source: https://en.wikipedia.org/wiki/Background_radiation
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-background-radiation
-    url: https://en.wikipedia.org/wiki/Background_radiation
-    title: Background radiation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-absorbed-dose-json
-    url: repo://dataset/raw/curated/absorbed-dose.json
-    title: dataset/raw/curated/absorbed-dose.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
+  qualifiers:
+    quantity: Estimated mean glandular dose, not a regulatory threshold
+    scope: Breast glandular tissue, two-view direct digital radiography; UK survey 2010-2012
 - id: obs:absorbed-dose:scenario-absorbed-dose-abdominal-ct-scan
   name: Abdominal CT scan
-  value: 0.01
-  description: A stronger CT study enters the centigray neighborhood.
+  value: 0.01201
+  description: In one CT dosimetry study, detectors in six donated bodies recorded an average of about 12 milligrays in the liver during an abdominal scan. The same study measured different doses in the kidneys and colon; even organs inside the scan do not absorb identical amounts. The number refers only to the liver in this experiment.
   description_format: markdown
-  summary_short: A stronger CT study enters the centigray neighborhood.
-  description_medium: A stronger CT study enters the centigray neighborhood.
+  summary_short: Mean directly measured liver dose during the abdominal exam of a six-cadaver CT study.
+  description_medium: In one CT dosimetry study, detectors in six donated bodies recorded an average of about 12 milligrays in the liver during an abdominal scan. The same study measured different doses in the kidneys and colon; even organs inside the scan do not absorb identical amounts. The number refers only to the liver in this experiment.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -348,22 +318,24 @@ items:
     canonical_name: Abdominal CT scan
     ingest_source: dataset/raw/curated/absorbed-dose.json
     source_trace:
+      conversion_note: 12.01 mGy x 1e-3 Gy/mGy = 0.01201 Gy.
       derivation_note: 10e-3 Gy
       method: derived
-      original_value_text: '0.01'
-      source_basis: Abdominal CT often reaches around ten milligray.
-      source_unit: Gy
-      source_url: https://en.wikipedia.org/wiki/Computed_tomography
-      source_value_text: 10 mGy
-  source: https://en.wikipedia.org/wiki/Computed_tomography
+      original_value_text: '0.01201'
+      source_basis: The study reports a mean liver dose of 12.01 mGy during its abdominal scan. Other organs in the same examination had distinct absorbed doses.
+      source_locator: Direct measurement of radiation exposure dose to individual organs during diagnostic computed tomography examination, Table 2, Liver, Abdominal scan
+      source_unit: mGy
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7940429/
+      source_value_text: 12.01 +/- 2.02 mGy (reported mean and SD)
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7940429/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-computed-tomography
-    url: https://en.wikipedia.org/wiki/Computed_tomography
-    title: Computed tomography
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc7940429
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7940429/
+    title: PMC7940429
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -377,42 +349,46 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
-- id: obs:absorbed-dose:scenario-absorbed-dose-long-fluoroscopy-guided-procedure
-  name: Long fluoroscopy-guided procedure
-  value: 0.05
-  description: Procedural medicine can accumulate noticeable dose.
+  value_type: measured
+  qualifiers:
+    quantity: Direct organ dose; neither a whole-body dose nor the scanner index
+    scope: Liver, six cadavers under one study's abdominal CT examination
+- id: obs:absorbed-dose:scenario-absorbed-dose-head-ct-scan
+  name: Head CT scan
+  value: 0.03118
+  description: A CT scanner collects views from many directions, so the organs inside the scanned region absorb more energy than most tissues far outside it. One dosimetry study directly measured about 31 milligrays on average in the cerebrum, using six donated bodies. This is an organ measurement from one study, not the dose index printed on a scanner or a prediction for a particular person.
   description_format: markdown
-  summary_short: Procedural medicine can accumulate noticeable dose.
-  description_medium: Procedural medicine can accumulate noticeable dose.
+  summary_short: Mean directly measured cerebrum dose in one head CT cadaver study.
+  description_medium: A CT scanner collects views from many directions, so the organs inside the scanned region absorb more energy than most tissues far outside it. One dosimetry study directly measured about 31 milligrays on average in the cerebrum, using six donated bodies. This is an organ measurement from one study, not the dose index printed on a scanner or a prediction for a particular person.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Long fluoroscopy-guided procedure
+    canonical_name: Head CT scan
     ingest_source: dataset/raw/curated/absorbed-dose.json
     source_trace:
-      derivation_note: 50e-3 Gy
+      conversion_note: 31.18 mGy x 1e-3 Gy/mGy = 0.03118 Gy.
+      derivation_note: 2e-3 Gy
       method: derived
-      original_value_text: '0.05'
-      source_basis: Interventional imaging can deliver tens of milligray.
-      source_unit: Gy
-      source_url: https://en.wikipedia.org/wiki/Fluoroscopy
-      source_value_text: 50 mGy
-  source: https://en.wikipedia.org/wiki/Fluoroscopy
+      original_value_text: '0.03118'
+      source_basis: The study measured a mean cerebrum dose of 31.18 mGy across six cadavers during its head-scan comparison.
+      source_locator: Direct measurement of radiation exposure dose to individual organs during diagnostic computed tomography examination, Table 2, Cerebrum, Head scan
+      source_unit: mGy
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7940429/
+      source_value_text: 31.18 +/- 2.18 mGy (reported mean and SD)
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7940429/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-fluoroscopy
-    url: https://en.wikipedia.org/wiki/Fluoroscopy
-    title: Fluoroscopy
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc7940429
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7940429/
+    title: PMC7940429
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -426,19 +402,21 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
+  value_type: measured
+  qualifiers:
+    quantity: Direct organ-dose measurement in study, not scanner CTDI or patient-specific estimate
+    scope: Cerebrum, six cadavers under one study's head CT examination
 - id: obs:absorbed-dose:scenario-absorbed-dose-chernobyl-cleanup-worker-exposure
   name: Chernobyl cleanup worker exposure
-  value: 0.1
-  description: Historical accident exposures anchor the intermediate range.
+  value: 0.092
+  description: Many cleanup workers at Chornobyl lacked complete personal dose records. Researchers reconstructed the energy deposited in bone marrow from the workers' documented or recalled activities and the historical radiation surveys. The resulting mean for 1,000 people in one study was 92 milligrays, with wide differences between individuals. It is not an average for everyone who worked at the site.
   description_format: markdown
-  summary_short: Historical accident exposures anchor the intermediate range.
-  description_medium: Historical accident exposures anchor the intermediate range.
+  summary_short: Reconstructed mean bone-marrow dose in one Chornobyl cleanup-worker case-control study.
+  description_medium: Many cleanup workers at Chornobyl lacked complete personal dose records. Researchers reconstructed the energy deposited in bone marrow from the workers' documented or recalled activities and the historical radiation surveys. The resulting mean for 1,000 people in one study was 92 milligrays, with wide differences between individuals. It is not an average for everyone who worked at the site.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -446,21 +424,23 @@ items:
     canonical_name: Chernobyl cleanup worker exposure
     ingest_source: dataset/raw/curated/absorbed-dose.json
     source_trace:
-      method: direct
-      original_value_text: '0.1'
-      source_basis: Representative worker exposures were often tenths of a gray or less.
-      source_unit: Gy
-      source_url: https://en.wikipedia.org/wiki/Chernobyl_disaster
-      source_value_text: 0.1 Gy
-  source: https://en.wikipedia.org/wiki/Chernobyl_disaster
+      conversion_note: 92 mGy x 1e-3 Gy/mGy = 0.092 Gy.
+      method: derived
+      original_value_text: '0.092'
+      source_basis: The investigators estimated external absorbed bone-marrow doses from work histories for 1,000 subjects of a Ukrainian-American study; the arithmetic mean was 92 mGy.
+      source_locator: Dosimetry Support of the Ukrainian-American Case-Control Study, abstract and Results
+      source_unit: mGy
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4557628/
+      source_value_text: 92 mGy arithmetic mean of 1,000 reconstructed estimates
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC4557628/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-chernobyl-disaster
-    url: https://en.wikipedia.org/wiki/Chernobyl_disaster
-    title: Chernobyl disaster
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc4557628
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4557628/
+    title: PMC4557628
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -474,56 +454,10 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:absorbed-dose:scenario-absorbed-dose-food-irradiation-low-end
-  name: Food irradiation low end
-  value: 0.1
-  description: Industrial irradiation overlaps with medical intermediate doses.
-  description_format: markdown
-  summary_short: Industrial irradiation overlaps with medical intermediate doses.
-  description_medium: Industrial irradiation overlaps with medical intermediate doses.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Food irradiation low end
-    ingest_source: dataset/raw/curated/absorbed-dose.json
-    source_trace:
-      method: direct
-      original_value_text: '0.1'
-      source_basis: Low-end food irradiation doses begin around tenths of a gray.
-      source_unit: Gy
-      source_url: https://en.wikipedia.org/wiki/Food_irradiation
-      source_value_text: 0.1 Gy
-  source: https://en.wikipedia.org/wiki/Food_irradiation
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-food-irradiation
-    url: https://en.wikipedia.org/wiki/Food_irradiation
-    title: Food irradiation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-absorbed-dose-json
-    url: repo://dataset/raw/curated/absorbed-dose.json
-    title: dataset/raw/curated/absorbed-dose.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    quantity: Reconstructed study mean, not a measurement for every cleanup worker
+    scope: Bone marrow, selected cleanup-worker study subjects, external exposure during 1986-1990 missions
 - id: obs:absorbed-dose:scenario-absorbed-dose-acute-radiation-syndrome-threshold
   name: Acute radiation syndrome threshold
   value: 1.0
@@ -572,39 +506,42 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers: {}
-- id: obs:absorbed-dose:scenario-absorbed-dose-radiotherapy-fraction
-  name: Radiotherapy fraction
-  value: 2.0
-  description: Radiotherapy deliberately lives in the gray range.
+- id: obs:absorbed-dose:scenario-absorbed-dose-long-fluoroscopy-guided-procedure
+  name: Coronary angioplasty peak skin dose
+  value: 1.14
+  description: When an intervention uses X-ray guidance, the energy deposited can concentrate in a patch of skin. A study that mapped the dose with radiosensitive film found a mean peak of 1.14 gray across 50 coronary angioplasty cases. That is an average of the most-exposed skin locations, not an average across the whole body or a number for every procedure.
   description_format: markdown
-  summary_short: Radiotherapy deliberately lives in the gray range.
-  description_medium: Radiotherapy deliberately lives in the gray range.
+  summary_short: Mean peak skin dose measured for one cohort of coronary angioplasty procedures.
+  description_medium: When an intervention uses X-ray guidance, the energy deposited can concentrate in a patch of skin. A study that mapped the dose with radiosensitive film found a mean peak of 1.14 gray across 50 coronary angioplasty cases. That is an average of the most-exposed skin locations, not an average across the whole body or a number for every procedure.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Radiotherapy fraction
+    canonical_name: Coronary angioplasty peak skin dose
     ingest_source: dataset/raw/curated/absorbed-dose.json
     source_trace:
-      method: direct
-      original_value_text: '2.0'
-      source_basis: A common fractionated cancer treatment dose is about two gray.
-      source_unit: Gy
-      source_url: https://en.wikipedia.org/wiki/Radiation_therapy
-      source_value_text: 2 Gy
-  source: https://en.wikipedia.org/wiki/Radiation_therapy
+      conversion_note: 1140 mGy x 1e-3 Gy/mGy = 1.14 Gy.
+      derivation_note: 50e-3 Gy
+      method: derived
+      original_value_text: '1.14'
+      source_basis: The study measured peak skin dose with radiochromic film during 50 percutaneous transluminal coronary angioplasty procedures, reporting a mean of 1140 mGy.
+      source_locator: Patient dosimetry during interventional cardiac procedures in a dedicated catheterization laboratory, abstract, PTCA
+      source_unit: mGy
+      source_url: https://doi.org/10.1093/rpd/ncw286
+      source_value_text: 1140 mGy mean peak skin dose, 50 PTCA cases
+  source: https://doi.org/10.1093/rpd/ncw286
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-radiation-therapy
-    url: https://en.wikipedia.org/wiki/Radiation_therapy
-    title: Radiation therapy
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-doi-org-10-1093-rpd-ncw286
+    url: https://doi.org/10.1093/rpd/ncw286
+    title: ncw286
+    publisher: doi.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -619,7 +556,61 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    quantity: Local dose map maximum; not effective dose or reference air kerma
+    scope: Peak skin dose, mean for one study's coronary angioplasty cases
+- id: obs:absorbed-dose:scenario-absorbed-dose-radiotherapy-fraction
+  name: Radiotherapy fraction
+  value: 2.0
+  description: Dividing radiotherapy into separate sessions changes how tissue experiences the dose. In the historical START-B trial, the conventional comparison group was prescribed 2 gray to the treatment target in each session. This point shows one of those sessions, not the full course or an average over the patient's body. It is a record of the study's comparison, not guidance for treatment.
+  description_format: markdown
+  summary_short: Prescribed target dose in one fraction of the historical START-B control schedule.
+  description_medium: Dividing radiotherapy into separate sessions changes how tissue experiences the dose. In the historical START-B trial, the conventional comparison group was prescribed 2 gray to the treatment target in each session. This point shows one of those sessions, not the full course or an average over the patient's body. It is a record of the study's comparison, not guidance for treatment.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Radiotherapy fraction
+    ingest_source: dataset/raw/curated/absorbed-dose.json
+    source_trace:
+      derivation_note: 50 Gy prescribed target total / 25 equal fractions = 2 Gy per fraction.
+      method: derived
+      original_value_text: '2'
+      source_basis: The START-B trial used a conventional comparator whose 50 Gy prescribed target dose was divided into 25 equal fractions.
+      source_locator: UK Standardisation of Breast Radiotherapy Trial B, Methods, historical comparator
+      source_unit: Gy
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2277488/
+      source_value_text: 2.0 Gy per fraction (historical control)
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC2277488/
+  source_count: 2
+  sources:
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc2277488
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2277488/
+    title: PMC2277488
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-absorbed-dose-json
+    url: repo://dataset/raw/curated/absorbed-dose.json
+    title: dataset/raw/curated/absorbed-dose.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    quantity: Prescribed target dose, not a whole-body measurement or treatment recommendation
+    scope: One prescribed target fraction in the historical START-B breast radiotherapy comparison
 - id: obs:absorbed-dose:scenario-absorbed-dose-whole-body-ld50-without-treatment
   name: Whole-body LD50 without treatment
   value: 4.0
@@ -860,40 +851,41 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers: {}
-- id: obs:absorbed-dose:scenario-absorbed-dose-food-irradiation-sterilization
-  name: Food irradiation sterilization
-  value: 10000.0
-  description: Industrial sterilization lives orders of magnitude above medicine.
+- id: obs:absorbed-dose:scenario-absorbed-dose-food-irradiation-low-end
+  name: Fresh-food irradiation ceiling (U.S.)
+  value: 1000.0
+  description: For fresh foods, one reason to use irradiation is to slow biological changes such as sprouting or ripening. The U.S. rule for the growth and maturation category sets a ceiling of 1 kilogray absorbed by the food. As with every point on this scale, the gray counts energy per kilogram, but the material is food and the number is a regulatory ceiling, not a typical treatment dose.
   description_format: markdown
-  summary_short: Industrial sterilization lives orders of magnitude above medicine.
-  description_medium: Industrial sterilization lives orders of magnitude above medicine.
+  summary_short: U.S.
+  description_medium: For fresh foods, one reason to use irradiation is to slow biological changes such as sprouting or ripening. The U.S. rule for the growth and maturation category sets a ceiling of 1 kilogray absorbed by the food. As with every point on this scale, the gray counts energy per kilogram, but the material is food and the number is a regulatory ceiling, not a typical treatment dose.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Food irradiation sterilization
+    canonical_name: Fresh-food irradiation ceiling (U.S.)
     ingest_source: dataset/raw/curated/absorbed-dose.json
     source_trace:
-      derivation_note: 10 x 10^3 Gy
+      conversion_note: 1 kGy = 1000 Gy.
       method: derived
-      original_value_text: '10000.0'
-      source_basis: High-end sterilization can reach tens of kilogray.
-      source_unit: Gy
-      source_url: https://en.wikipedia.org/wiki/Food_irradiation
-      source_value_text: 10 kGy
-  source: https://en.wikipedia.org/wiki/Food_irradiation
+      original_value_text: '1000'
+      source_basis: 21 CFR 179.26(b), table use 2, states a maximum absorbed dose of 1 kilogray for growth and maturation inhibition of fresh foods.
+      source_locator: 21 CFR 179.26(b), permitted use 2
+      source_unit: kGy
+      source_url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-179/subpart-B/section-179.26
+      source_value_text: Not to exceed 1 kGy
+  source: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-179/subpart-B/section-179.26
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-food-irradiation
-    url: https://en.wikipedia.org/wiki/Food_irradiation
-    title: Food irradiation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-ecfr-gov-current-title-21-chapter-i-subchapter-b-part-179-subpart-b-section-179-26
+    url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-179/subpart-B/section-179.26
+    title: section-179.26
+    publisher: www.ecfr.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -908,4 +900,59 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    quantity: Regulatory ceiling; not a measured dose or processing recommendation
+    scope: U.S. fresh-food growth or maturation inhibition category
+- id: obs:absorbed-dose:scenario-absorbed-dose-food-irradiation-sterilization
+  name: Dried-spice irradiation ceiling (U.S.)
+  value: 30000.0
+  description: The rule for specified dried herbs and spices has a much higher absorbed-dose ceiling than the general rule for delaying maturation of fresh foods. The difference reflects distinct products and purposes, not two competing estimates of the same quantity. The 30-kilogray figure applies to a defined dried flavoring-ingredient category; it is not a universal sterilization level.
+  description_format: markdown
+  summary_short: U.S.
+  description_medium: The rule for specified dried herbs and spices has a much higher absorbed-dose ceiling than the general rule for delaying maturation of fresh foods. The difference reflects distinct products and purposes, not two competing estimates of the same quantity. The 30-kilogray figure applies to a defined dried flavoring-ingredient category; it is not a universal sterilization level.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Dried-spice irradiation ceiling (U.S.)
+    ingest_source: dataset/raw/curated/absorbed-dose.json
+    source_trace:
+      conversion_note: 30 kGy = 30000 Gy.
+      derivation_note: 10 x 10^3 Gy
+      method: derived
+      original_value_text: '30000'
+      source_basis: 21 CFR 179.26(b), table use 4, states a maximum absorbed dose of 30 kilogray for the defined dried flavoring-ingredient category.
+      source_locator: 21 CFR 179.26(b), permitted use 4
+      source_unit: kGy
+      source_url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-179/subpart-B/section-179.26
+      source_value_text: Not to exceed 30 kGy
+  source: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-179/subpart-B/section-179.26
+  source_count: 2
+  sources:
+  - id: src:https-www-ecfr-gov-current-title-21-chapter-i-subchapter-b-part-179-subpart-b-section-179-26
+    url: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-179/subpart-B/section-179.26
+    title: section-179.26
+    publisher: www.ecfr.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-absorbed-dose-json
+    url: repo://dataset/raw/curated/absorbed-dose.json
+    title: dataset/raw/curated/absorbed-dose.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    quantity: Regulatory ceiling, not a universal sterilization threshold or processing recommendation
+    scope: Specified dry or dehydrated culinary herbs, seeds and spices used as flavoring ingredients

@@ -4,4 +4,4 @@ item_name: Blue whale
 content_status: curated
 ---
 
-A large Antarctic blue whale can reach about 150 metric tons, the mass of about a hundred family sedans. It builds that bulk by eating immense numbers of tiny crustaceans called krill. A feeding whale takes a mouthful of krill and seawater, then pushes the water out through fringed plates called [baleen](https://www.fisheries.noaa.gov/species/blue-whale) that hang from its upper jaw.
+The catalog's 175-tonne blue-whale figure is a whole-animal body-mass benchmark reported in a comparative body-size study, not a direct weighing of the largest whale. Such a value should not be confused with a dry-tissue mass or a carcass-only measurement. At this scale the whale is roughly twice the Boeing 747's rated takeoff mass, although that aircraft figure is a gross engineering limit rather than a typical flight mass. The estimate is best read as an order-of-magnitude biological comparison.

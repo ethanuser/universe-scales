@@ -4,4 +4,4 @@ item_name: House mouse
 content_status: curated
 ---
 
-A house mouse of 20 grams has about as much mass as a thousand grains of rice. The Australian Museum gives a range of roughly 10 to 25 grams for the species. At the upper end, a mouse can have more than twice the mass of one near the lower end, even though both would fit comfortably in a person's palm.
+A house mouse's mass depends on population, sex, age, and condition. This entry uses the 18.8 g mean measured for four commensal mice sampled in Qatar, not a species-wide average; the paper reports a ±2.2 g spread for that tiny sample. At roughly 19 g, one mouse has the mass of about 800 uncooked rice grains. The cohort and small sample matter more here than the extra decimal places.

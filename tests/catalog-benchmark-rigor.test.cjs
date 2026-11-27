@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
-const { existsSync } = require('node:fs');
+const { createHash } = require('node:crypto');
+const { existsSync, readFileSync } = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
 
@@ -99,6 +100,90 @@ test('Flow Rate exports one Amazon basin discharge at the existing ID', () => {
 test('water warming uses tabulated liquid entropy at the two stated temperatures', () => {
     const kettle = item('entropy', 'scenario-entropy-warm-kettle-water-10c');
     assert.equal(kettle.value, sig((0.43673 - 0.29646) * 1000, 5));
+});
+
+test('radiographic and background values report dose in the named absorber', () => {
+    const chest = item('absorbed-dose', 'scenario-absorbed-dose-chest-x-ray');
+    const outdoor = item('absorbed-dose', 'scenario-absorbed-dose-natural-background-in-one-year');
+    const abdomen = item('absorbed-dose', 'scenario-absorbed-dose-abdominal-ct-scan');
+    assert.equal(chest.value, 46e-6);
+    assert.match(chest.qualifiers.scope, /Lungs/);
+    assert.equal(outdoor.value, sig(49e-9 * 8760, 2));
+    assert.match(outdoor.qualifiers.scope, /^Air/);
+    assert.equal(abdomen.value, 12.01e-3);
+    assert.match(JSON.stringify(abdomen.qualifiers), /liver/i);
+});
+
+test('entropy reports signed changes in the notes and avoids a duplicate salt sample', () => {
+    const salt = item('entropy', 'scenario-entropy-dissolve-1mol-of-sodium-chloride');
+    const perMole = item('entropy', 'entity-mole-protein-folding-entropy');
+    const perMolecule = item('entropy', 'entity-single-protein-folding-entropy');
+    assert.equal(salt.value, sig((3853 + 9041) / 298.15, 4));
+    assert.ok(+perMole.qualifiers.signed_change_j_per_k < 0);
+    assert.equal(perMolecule.value, sig(perMole.value / 6.02214076e23, 3));
+    assert.ok(!require('../exports/json/dimensions/entropy.json').items
+        .some(entry => entry.id === 'obs:entropy:scenario-entropy-dissolve-table-salt'));
+});
+
+test('Artemis I sound entry matches the historical measurement and credited asset', () => {
+    const artemis = item('sound-intensity', 'entity-rocket-launch-pad-intensity');
+    const assets = require('../content/visualizations/assets.json');
+    const clip = assets.audio[artemis.name];
+    assert.equal(artemis.name, 'Artemis I launch at 1.48 km');
+    assert.equal(artemis.value, sig(1e-12 * 10 ** (136.1 / 10), 3));
+    assert.equal(Number(artemis.qualifiers.receiver_distance_m), 1480);
+    assert.match(clip.title, /NASA broadcast audio.*not the study/);
+    const audio = readFileSync(path.join(__dirname, '..', clip.src));
+    assert.equal(createHash('sha256').update(audio).digest('hex'), clip.sha256);
+    const file = 'sound_intensity_artemis_i_launch_at_148_km.jpg';
+    assert.ok(existsSync(path.join(__dirname, '../images', file)));
+    assert.ok(existsSync(path.join(__dirname, '../images/thumbs', file)));
+});
+
+test('radiant power distinguishes incidence, emission, and receiving geometry', () => {
+    const microwave = item('intensity', 'entity-cosmic-microwave-background-irradiance');
+    const whiteDwarf = item('intensity', 'entity-sirius-b-surface-radiation');
+    const outgoing = item('intensity', 'entity-earth-outgoing-thermal-radiation');
+    const sigma = 5.670374419e-8;
+    assert.equal(microwave.value, sig(sigma * 2.72548 ** 4, 4));
+    assert.match(microwave.qualifiers.measurement, /one-sided incident/);
+    assert.equal(whiteDwarf.value, sig(sigma * 25193 ** 4, 3));
+    assert.match(whiteDwarf.qualifiers.measurement, /emitted flux/);
+    assert.equal(outgoing.value, 240.2);
+});
+
+test('scale bias and uncertainty use reference load and certified mass fraction', () => {
+    for (const id of ['analog-bathroom-scale', 'digital-bathroom-scale-on-a-70-kg-person']) {
+        const scale = item('precision', 'scenario-precision-' + id);
+        const { reference_load_kg, mean_reading_kg } = scale.qualifiers;
+        assert.equal(Number(reference_load_kg), 25);
+        assert.equal(scale.value, sig((reference_load_kg - mean_reading_kg) / reference_load_kg, 2));
+    }
+    const lead = item('precision', 'scenario-precision-parts-per-billion-laboratory-chemical-assay');
+    assert.equal(lead.value, sig(0.081 / 18.303, 3));
+    assert.equal(Number(lead.qualifiers.coverage_factor), 2);
+    const overlay = item('precision', 'scenario-precision-semiconductor-overlay-accuracy');
+    const timing = item('precision', 'scenario-precision-stopwatch-timing-a-100-m-sprint');
+    assert.equal(overlay.value, sig(1.1e-9 / 0.033, 3));
+    assert.equal(timing.value, sig((5.16 - 4.85) / 5.16, 2));
+});
+
+test('pressure distinguishes gauge readings and modeled central absolute pressure', () => {
+    const pool = item('pressure', 'scenario-pressure-swimming-pool');
+    const venus = item('pressure', 'scenario-pressure-venus-surface');
+    const solar = item('pressure', 'scenario-pressure-sun-s-core');
+    assert.equal(pool.value, sig(998.2 * 9.80665 * 2, 4));
+    assert.match(pool.qualifiers.pressure_kind, /relative to the surface/);
+    assert.equal(venus.value, sig(89.5 * 101325, 3));
+    assert.match(venus.qualifiers.pressure_kind, /^absolute/);
+    assert.equal(solar.value, sig(2.3492475e17 / 10, 4));
+    assert.match(solar.qualifiers.pressure_kind, /centre/);
+});
+
+test('utility uses stated model coefficients for one-year population weights', () => {
+    const row = item('utility', 'scenario-utility-england-eq5d5l-23245-one-year');
+    assert.equal(row.value, sig(1 - (0.058 + 0.080 + 0.050 + 0.276 + 0.289), 3));
+    assert.match(row.description, /one year/i);
 });
 
 test('Scoville displays one Moruga Scorpion using the field-trial mean, not the hottest plant', () => {

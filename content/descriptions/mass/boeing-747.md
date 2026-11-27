@@ -4,4 +4,4 @@ item_name: Boeing 747
 content_status: curated
 ---
 
-A fully loaded passenger 747-400 can be rated for nearly 397 metric tons at takeoff, about the mass of two and a half large blue whales. The rating covers the aircraft, people, cargo and fuel together. Boeing specifies a lower maximum landing mass for this configuration, so a long flight can begin carrying fuel that will be burned before the plane returns to the ground.
+Boeing lists a maximum design takeoff weight of 396,894 kg for a passenger 747-400 with PW-4056 engines. This is a gross aircraft limit: the airplane, crew, passengers, cargo, and fuel all contribute, so it is neither empty mass nor the actual mass of every departure. Fuel burn can make the aircraft substantially lighter by landing. The rated takeoff mass is a little over twice the catalog's model-based blue-whale benchmark.

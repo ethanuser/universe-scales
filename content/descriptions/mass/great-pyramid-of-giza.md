@@ -4,4 +4,4 @@ item_name: Great Pyramid of Giza
 content_status: curated
 ---
 
-Khufu's Great Pyramid contains several million metric tons of material, about five hundred times the mass of the Eiffel Tower. Most of that material is local limestone. Where the outer stones have fallen away, the [exposed masonry](https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/lehner_aeragrams/lehner_aeragram5_2_2002.pdf) shows how rubble and mortar fill spaces between irregular blocks, a reminder that even this massive structure is a mixture of stone and gaps.
+The Great Pyramid's roughly 5.2-million-tonne mass is an estimate for its reconstructed original envelope, not a direct weighing. The calculation uses an estimated volume near 2.6 million cubic metres and an effective bulk density of about 2,000 kg/m³ inferred from gravity measurements; that density averages stone and internal voids rather than treating the monument as solid limestone. Lost outer casing, chambers, and reconstruction choices limit the precision. Even so, the estimate is about 500 Eiffel Towers.

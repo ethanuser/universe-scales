@@ -15,8 +15,8 @@
     "selected_secondary_count": 11,
     "selected_shortfall_to_required_min": 1,
     "source_class_distribution": {
-      "official_dataset": 7,
-      "secondary_reference": 16
+      "official_dataset": 17,
+      "secondary_reference": 6
     },
     "target_selected_count": 23
   },
@@ -149,45 +149,48 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Navigation timing is far more precise than most people realize.",
+      "content_status": "curated",
+      "description": "GPS Block IIF satellites carry atomic clocks whose behavior is monitored as part of the navigation system. A long-term analysis reported fractional frequency stability of 6 \u00d7 10\u207b\u00b9\u2075 for the onboard rubidium clocks at a 24-hour averaging time. Stability describes how frequency fluctuations behave over that averaging interval; it is not absolute frequency accuracy, the satellite's time error, or the position accuracy delivered to a receiver. The averaging time and clock population are essential to interpreting the number.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Navigation timing is far more precise than most people realize.",
+      "description_medium": "GPS Block IIF satellites carry atomic clocks whose behavior is monitored as part of the navigation system. A long-term analysis reported fractional frequency stability of 6 \u00d7 10\u207b\u00b9\u2075 for the onboard rubidium clocks at a 24-hour averaging time. Stability describes how frequency fluctuations behave over that averaging interval; it is not absolute frequency accuracy, the satellite's time error, or the position accuracy delivered to a receiver. The averaging time and clock population are essential to interpreting the number.",
       "display_status": "display",
       "facts": {
         "canonical_name": "GPS satellite clock",
         "ingest_source": "dataset/raw/curated/precision.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "1e-14",
-          "source_basis": "Spaceborne atomic clocks operate in the 10^-14 regime or better.",
-          "source_unit": "fractional uncertainty",
-          "source_url": "https://en.wikipedia.org/wiki/GPS_signals",
-          "source_value_text": "1e-14"
+          "derivation_note": "Updated from an unsourced generic 1e-14 clock-scale claim to the study's reported 6.0e-15 24-hour stability value; no conversion applied.",
+          "method": "derived",
+          "original_value_text": "6e-15",
+          "source_basis": "Wang et al. analyzed long-term GPS Block IIF onboard clock data and reported rubidium-clock fractional frequency stability of 6.0 \u00d7 10^-15 at a 24-hour averaging time. This is an aggregate stability statistic for the analyzed clocks, not a universal GPS timing error or guaranteed accuracy of a satellite clock.",
+          "source_locator": "Wang et al., Analysis of the Long-term Performance of GPS Block IIF Satellite Atomic Clocks, abstract, 24-hour frequency stability",
+          "source_unit": "fractional frequency stability",
+          "source_url": "https://www.pmo.cas.cn/xscbw/twxb/xbll/2003_2018/2017_58/2017_58_3/201706/P020170612557958213062.pdf",
+          "source_value_text": "6.0 \u00d7 10^-15 at averaging time \u03c4 = 86,400 s (24 h)"
         }
       },
       "hook": null,
       "id": "obs:precision:scenario-precision-gps-satellite-clock",
       "name": "GPS satellite clock",
       "qualifiers": {
-        "measurement": "fractional uncertainty"
+        "condition": "GPS Block IIF satellite onboard rubidium clocks; averaging time \u03c4 = 86,400 s",
+        "measurement": "fractional frequency stability (Allan deviation), not clock accuracy or time error"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/GPS_signals",
+      "source": "https://www.pmo.cas.cn/xscbw/twxb/xbll/2003_2018/2017_58/2017_58_3/201706/P020170612557958213062.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-gps-signals",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-pmo-cas-cn-xscbw-twxb-xbll-2003-2018-2017-58-2017-58-3-201706-p020170612557958213062-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.pmo.cas.cn",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "GPS signals",
-          "url": "https://en.wikipedia.org/wiki/GPS_signals"
+          "title": "P020170612557958213062.pdf",
+          "url": "https://www.pmo.cas.cn/xscbw/twxb/xbll/2003_2018/2017_58/2017_58_3/201706/P020170612557958213062.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-precision-json",
@@ -201,8 +204,8 @@
           "url": "repo://dataset/raw/curated/precision.json"
         }
       ],
-      "summary_short": "Navigation timing is far more precise than most people realize.",
-      "value": 1e-14,
+      "summary_short": "Measured 24-hour fractional frequency stability of GPS Block IIF onboard rubidium clocks.",
+      "value": 6e-15,
       "value_type": "measured",
       "wikidata_qid": null
     },
@@ -267,103 +270,49 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Analytical chemistry often works in the ppb regime.",
+      "content_status": "curated",
+      "description": "Chip layers patterned on different machines still have to line up. ASML lists a 1.1-nanometre matched-machine overlay specification for its NXE:3600D. Compare that with the 33-millimetre long side of its largest exposure field and the ratio is just over three parts in one hundred million. The ratio illustrates the scale of alignment: it is not a transistor size or a measure of how many chips pass inspection. [Overlay specification](https://www.sec.gov/Archives/edgar/data/937966/000093796625000009/asml-20241231.htm) and [field dimensions](https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe-3600d).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Analytical chemistry often works in the ppb regime.",
+      "description_medium": "Chip layers patterned on different machines still have to line up. ASML lists a 1.1-nanometre matched-machine overlay specification for its NXE:3600D. Compare that with the 33-millimetre long side of its largest exposure field and the ratio is just over three parts in one hundred million. The ratio illustrates the scale of alignment: it is not a transistor size or a measure of how many chips pass inspection. [Overlay specification](https://www.sec.gov/Archives/edgar/data/937966/000093796625000009/asml-20241231.htm) and [field dimensions](https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe-3600d).",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Parts-per-billion laboratory chemical assay",
+        "canonical_name": "EUV lithography overlay across one field",
         "ingest_source": "dataset/raw/curated/precision.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "1e-09",
-          "source_basis": "Parts-per-billion is a standard analytical chemistry benchmark.",
-          "source_unit": "fractional uncertainty",
-          "source_url": "https://en.wikipedia.org/wiki/Parts-per_notation",
-          "source_value_text": "1 ppb"
-        }
-      },
-      "hook": null,
-      "id": "obs:precision:scenario-precision-parts-per-billion-laboratory-chemical-assay",
-      "name": "Parts-per-billion laboratory chemical assay",
-      "qualifiers": {
-        "measurement": "fractional uncertainty"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Parts-per_notation",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-parts-per-notation",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Parts-per notation",
-          "url": "https://en.wikipedia.org/wiki/Parts-per_notation"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-precision-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/precision.json",
-          "url": "repo://dataset/raw/curated/precision.json"
-        }
-      ],
-      "summary_short": "Analytical chemistry often works in the ppb regime.",
-      "value": 1e-09,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Chip fabrication lives deep in the precision tail.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Chip fabrication lives deep in the precision tail.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Semiconductor overlay accuracy",
-        "ingest_source": "dataset/raw/curated/precision.json",
-        "source_trace": {
-          "derivation_note": "1e-9 / 1e-2",
+          "derivation_note": "1.1e-9 m / 0.033 m \u2248 3.33e-8.",
           "method": "derived",
-          "original_value_text": "1e-07",
-          "source_basis": "A nanometer across a centimeter-scale wafer map is 10^-7 relative uncertainty.",
-          "source_unit": "fractional uncertainty",
-          "source_url": "https://en.wikipedia.org/wiki/Photolithography",
-          "source_value_text": "1 nm on 10 mm"
+          "original_value_text": "3.33e-08",
+          "source_basis": "ASML's 2024 annual report gives 1.1 nm matched-machine overlay for the NXE:3600D as a comparison with the newer tool. Its product specification gives maximum field dimensions 26 mm by 33 mm. The ratio is a catalog scale comparison, not a reported overlay percentage or process yield.",
+          "source_locator": "ASML 2024 Annual Report, TWINSCAN NXE:3800E comparison with NXE:3600D; NXE:3600D product specification",
+          "source_unit": "fractional overlay relative to field length",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/937966/000093796625000009/asml-20241231.htm",
+          "source_value_text": "1.1 nm matched-machine overlay; 33 mm field length"
         }
       },
       "hook": null,
       "id": "obs:precision:scenario-precision-semiconductor-overlay-accuracy",
-      "name": "Semiconductor overlay accuracy",
-      "qualifiers": {},
+      "name": "EUV lithography overlay across one field",
+      "qualifiers": {
+        "field_long_side_mm": "33",
+        "measurement": "matched-machine overlay specification normalized to long side of maximum exposure field",
+        "overlay_nm": "1.1"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Photolithography",
+      "source": "https://www.sec.gov/Archives/edgar/data/937966/000093796625000009/asml-20241231.htm",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-photolithography",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-sec-gov-archives-edgar-data-937966-000093796625000009-asml-20241231-htm",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.sec.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Photolithography",
-          "url": "https://en.wikipedia.org/wiki/Photolithography"
+          "title": "asml-20241231.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/937966/000093796625000009/asml-20241231.htm"
         },
         {
           "id": "src:repo-dataset-raw-curated-precision-json",
@@ -377,8 +326,8 @@
           "url": "repo://dataset/raw/curated/precision.json"
         }
       ],
-      "summary_short": "Chip fabrication lives deep in the precision tail.",
-      "value": 1e-07,
+      "summary_short": "ASML's 1.1 nm matched-machine overlay specification for the NXE:3600D compared with the long side of its maximum exposure field.",
+      "value": 3.33e-08,
       "value_type": "derived",
       "wikidata_qid": null
     },
@@ -443,6 +392,70 @@
       ],
       "summary_short": "Relative horizontal RMS specification over a stipulated 20 km static survey baseline using the Trimble R12i.",
       "value": 2.5e-07,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "A gauge block has two polished faces at a known distance apart. In a published NIST calibration budget, an optical [interferometer](https://www.nist.gov/pml/owm/si-units-length) could assign a length to a 100-millimetre customer block with an expanded uncertainty of about 90 nanometres, or 0.9 parts per million. That figure describes how well the length was established by the stated calibration method, not how closely the factory made the block to its nominal size. [Calibration uncertainty budget](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=820840).",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "A gauge block has two polished faces at a known distance apart. In a published NIST calibration budget, an optical [interferometer](https://www.nist.gov/pml/owm/si-units-length) could assign a length to a 100-millimetre customer block with an expanded uncertainty of about 90 nanometres, or 0.9 parts per million. That figure describes how well the length was established by the stated calibration method, not how closely the factory made the block to its nominal size. [Calibration uncertainty budget](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=820840).",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Optical calibration of a 100 mm gauge block",
+        "ingest_source": "dataset/raw/curated/precision.json",
+        "source_trace": {
+          "derivation_note": "U = 0.05 \u00b5m + (0.4e-6 \u00d7 100 mm) = 0.09 \u00b5m; U/L = 9e-7.",
+          "method": "derived",
+          "original_value_text": "9e-07",
+          "source_basis": "Published NIST budget for customer gauge blocks measured by interferometry with three wrings, evaluated at a 100 mm reference length. This describes calibration uncertainty, not the manufacturing tolerance of a block.",
+          "source_locator": "Doiron and Stoup (1997), Uncertainty and Dimensional Calibrations, subsection 4.8 and Table 4",
+          "source_unit": "fractional expanded uncertainty",
+          "source_url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=820840",
+          "source_value_text": "U = 0.05 \u00b5m + 0.4 \u00d7 10^-6 L, k = 2; L = 100 mm"
+        }
+      },
+      "hook": null,
+      "id": "obs:precision:scenario-precision-machine-shop-milled-part",
+      "name": "Optical calibration of a 100 mm gauge block",
+      "qualifiers": {
+        "coverage_factor": "2",
+        "gauge_length_mm": "100",
+        "measurement": "published relative expanded calibration uncertainty",
+        "uncertainty_nm": "90"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=820840",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-tsapps-nist-gov-publication-get-pdf-cfm-pub-id-820840",
+          "license_text": null,
+          "note": null,
+          "publisher": "tsapps.nist.gov",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "get pdf.cfm",
+          "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=820840"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-precision-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/precision.json",
+          "url": "repo://dataset/raw/curated/precision.json"
+        }
+      ],
+      "summary_short": "A published NIST interferometric calibration budget gives 90 nanometres of expanded uncertainty for a 100 mm customer gauge block.",
+      "value": 9e-07,
       "value_type": "derived",
       "wikidata_qid": null
     },
@@ -627,64 +640,6 @@
       ],
       "summary_short": "Satellite navigation can be coarse locally but impressive over long baselines.",
       "value": 3e-05,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Routine machining moves into the hundred-ppm regime.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Routine machining moves into the hundred-ppm regime.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Machine-shop milled part",
-        "ingest_source": "dataset/raw/curated/precision.json",
-        "source_trace": {
-          "derivation_note": "10e-6 / 0.1",
-          "method": "derived",
-          "original_value_text": "0.0001",
-          "source_basis": "Ten micrometers on a 100 mm part is 10^-4 relative uncertainty.",
-          "source_unit": "fractional uncertainty",
-          "source_url": "https://en.wikipedia.org/wiki/Machining",
-          "source_value_text": "10 um on 100 mm"
-        }
-      },
-      "hook": null,
-      "id": "obs:precision:scenario-precision-machine-shop-milled-part",
-      "name": "Machine-shop milled part",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Machining",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-machining",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Machining",
-          "url": "https://en.wikipedia.org/wiki/Machining"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-precision-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/precision.json",
-          "url": "repo://dataset/raw/curated/precision.json"
-        }
-      ],
-      "summary_short": "Routine machining moves into the hundred-ppm regime.",
-      "value": 0.0001,
       "value_type": "derived",
       "wikidata_qid": null
     },
@@ -876,44 +831,48 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Sports timing gives a nice intuitive millesimal-scale example.",
+      "content_status": "curated",
+      "description": "A commercial Class III scale with a one-gram verification interval is allowed half a gram of error at a 500-gram test load during acceptance testing. That puts the tolerance at 0.1% of the load for this specific example. The verification interval is part of the scale's metrological specification; this is not a test of a home kitchen scale or an estimate of the scatter across repeated weighings. [NIST Handbook 44, section 2.20, Table 6](https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-20260102.pdf).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Sports timing gives a nice intuitive millesimal-scale example.",
+      "description_medium": "A commercial Class III scale with a one-gram verification interval is allowed half a gram of error at a 500-gram test load during acceptance testing. That puts the tolerance at 0.1% of the load for this specific example. The verification interval is part of the scale's metrological specification; this is not a test of a home kitchen scale or an estimate of the scatter across repeated weighings. [NIST Handbook 44, section 2.20, Table 6](https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-20260102.pdf).",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Stopwatch timing a 100 m sprint",
+        "canonical_name": "Commercial scale tolerance at 500 g",
         "ingest_source": "dataset/raw/curated/precision.json",
         "source_trace": {
-          "derivation_note": "0.01 / 10",
+          "derivation_note": "0.5 g / 500 g = 0.001. The 1 g verification interval is an explicit example assumption; the tolerance is not display resolution or repeatability.",
           "method": "derived",
           "original_value_text": "0.001",
-          "source_basis": "Hundredth-second timing on a 10 second event is 10^-3 relative uncertainty.",
-          "source_unit": "fractional uncertainty",
-          "source_url": "https://en.wikipedia.org/wiki/Stopwatch",
-          "source_value_text": "0.01 s on 10 s"
+          "source_basis": "NIST Handbook 44 (2026), Table 6, gives a Class III acceptance tolerance of \u00b10.5 verification scale interval for test loads from 0 to 500 e. At a stipulated 1 g verification interval and a 500 g test load (500 e), that limit is \u00b10.5 g; this is a commercial scale acceptance tolerance, not a kitchen-scale test result.",
+          "source_locator": "NIST Handbook 44 (2026), Section 2.20, T.N.3.1\u20133.2 and Table 6, Class III, 0 to 500 e",
+          "source_unit": "fractional acceptance tolerance",
+          "source_url": "https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-20260102.pdf",
+          "source_value_text": "NIST Handbook 44 Class III acceptance tolerance: \u00b10.5 e at 500 e; stipulated e = 1 g"
         }
       },
       "hook": null,
-      "id": "obs:precision:scenario-precision-stopwatch-timing-a-100-m-sprint",
-      "name": "Stopwatch timing a 100 m sprint",
-      "qualifiers": {},
+      "id": "obs:precision:scenario-precision-kitchen-scale-measuring-500-g-of-flour",
+      "name": "Commercial scale tolerance at 500 g",
+      "qualifiers": {
+        "condition": "Class III nonautomatic commercial scale; test load 500 g = 500 e; stipulated verification interval e = 1 g",
+        "measurement": "relative acceptance tolerance"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Stopwatch",
+      "source": "https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-20260102.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-stopwatch",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-nist-gov-system-files-documents-2026-01-02-2026-hb-44-full-document-20260102-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.nist.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Stopwatch",
-          "url": "https://en.wikipedia.org/wiki/Stopwatch"
+          "title": "2026-HB-44-Full Document-20260102.pdf",
+          "url": "https://www.nist.gov/system/files/documents/2026/01/02/2026-HB-44-Full_Document-20260102.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-precision-json",
@@ -927,168 +886,183 @@
           "url": "repo://dataset/raw/curated/precision.json"
         }
       ],
-      "summary_short": "Sports timing gives a nice intuitive millesimal-scale example.",
+      "summary_short": "A Class III commercial scale's acceptance tolerance at a specified 500 g test load.",
       "value": 0.001,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Digital scales make sub-percent precision routine at home.",
+      "content_status": "curated",
+      "description": "A bottle of NIST reference water gives analytical labs something to measure against. For this material, NIST certifies 18.303 micrograms of lead per kilogram, with an expanded uncertainty of 0.081 micrograms per kilogram. That is about 0.443% of the certified figure. The concentration itself is only about 18 parts per billion by mass, but that much smaller fraction is not the uncertainty. [Certificate, Table 1](https://tsapps.nist.gov/srmext/certificates/1643F.pdf).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Digital scales make sub-percent precision routine at home.",
+      "description_medium": "A bottle of NIST reference water gives analytical labs something to measure against. For this material, NIST certifies 18.303 micrograms of lead per kilogram, with an expanded uncertainty of 0.081 micrograms per kilogram. That is about 0.443% of the certified figure. The concentration itself is only about 18 parts per billion by mass, but that much smaller fraction is not the uncertainty. [Certificate, Table 1](https://tsapps.nist.gov/srmext/certificates/1643F.pdf).",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Digital bathroom scale on a 70 kg person",
+        "canonical_name": "Certified trace lead in water",
         "ingest_source": "dataset/raw/curated/precision.json",
         "source_trace": {
-          "derivation_note": "0.1 / 70",
+          "derivation_note": "0.081 / 18.303 = 0.0044255\u2026, rounded to 0.00443.",
           "method": "derived",
-          "original_value_text": "0.0014",
-          "source_basis": "A 0.1 kg resolution on a 70 kg measurement gives 1.4e-3 relative uncertainty.",
-          "source_unit": "fractional uncertainty",
-          "source_url": "https://en.wikipedia.org/wiki/Weighing_scale",
-          "source_value_text": "0.1 kg on 70 kg"
+          "original_value_text": "0.00443",
+          "source_basis": "NIST SRM 1643f Table 1 gives the certified lead mass fraction and expanded uncertainty on a mass-per-mass basis (coverage factor k = 2.0). The fraction is uncertainty divided by the certified result, not the concentration itself or a limit of detection.",
+          "source_locator": "NIST SRM 1643f Certificate of Analysis, Table 1, Lead, Mass Fraction column",
+          "source_unit": "fractional expanded uncertainty",
+          "source_url": "https://tsapps.nist.gov/srmext/certificates/1643F.pdf",
+          "source_value_text": "18.303 \u00b1 0.081 \u00b5g/kg, k = 2.0"
+        }
+      },
+      "hook": null,
+      "id": "obs:precision:scenario-precision-parts-per-billion-laboratory-chemical-assay",
+      "name": "Certified trace lead in water",
+      "qualifiers": {
+        "coverage_factor": "2",
+        "expanded_uncertainty_ug_per_kg": "0.081",
+        "lead_mass_fraction_ug_per_kg": "18.303",
+        "measurement": "relative expanded uncertainty"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://tsapps.nist.gov/srmext/certificates/1643F.pdf",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-tsapps-nist-gov-srmext-certificates-1643f-pdf",
+          "license_text": null,
+          "note": null,
+          "publisher": "tsapps.nist.gov",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "1643F.pdf",
+          "url": "https://tsapps.nist.gov/srmext/certificates/1643F.pdf"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-precision-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/precision.json",
+          "url": "repo://dataset/raw/curated/precision.json"
+        }
+      ],
+      "summary_short": "NIST certifies the lead mass fraction in SRM 1643f with an expanded uncertainty of about 0.443%.",
+      "value": 0.00443,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Forecast verification compares predictions with later observations over a named sample; it does not assign a universal uncertainty to every forecast. In a historical study of 590 Oklahoma City daily-high forecasts, the National Weather Service office's 12\u201324-hour forecasts had a mean absolute error of 2.80 \u00b0F (about 1.56 K). The plotted fraction divides that error by an explicitly chosen absolute reference temperature of 293.15 K. That normalization is a scale convention, not the usual way meteorologists report forecast skill, and the study is not a current forecast score.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Forecast verification compares predictions with later observations over a named sample; it does not assign a universal uncertainty to every forecast. In a historical study of 590 Oklahoma City daily-high forecasts, the National Weather Service office's 12\u201324-hour forecasts had a mean absolute error of 2.80 \u00b0F (about 1.56 K). The plotted fraction divides that error by an explicitly chosen absolute reference temperature of 293.15 K. That normalization is a scale convention, not the usual way meteorologists report forecast skill, and the study is not a current forecast score.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Weather forecast daily high temperature",
+        "ingest_source": "dataset/raw/curated/precision.json",
+        "source_trace": {
+          "derivation_note": "2.80 \u00b0F \u00d7 5/9 = 1.5556 K; 1.5556 K / 293.15 K = 0.005306. The Kelvin denominator is an explicit reference absolute temperature, not a Celsius value or a claim about forecast skill.",
+          "method": "derived",
+          "original_value_text": "0.005306",
+          "source_basis": "Historical verification of NWS Norman Forecast Office high-temperature forecasts for Oklahoma City reported a 2.80 \u00b0F mean absolute error over 590 forecasts. The catalog fraction normalizes that absolute-temperature error to a stated 293.15 K reference; it is not a conventional percentage forecast-error metric.",
+          "source_locator": "Brooks and Doswell, Norman Temperature Verification Tables, Table 1; NWSFO MAE and 12\u201324 h forecasts",
+          "source_unit": "fractional absolute error relative to reference temperature",
+          "source_url": "https://www.nssl.noaa.gov/users/brooks/public_html/ntv/tables.html",
+          "source_value_text": "NWS Norman daily-high forecast MAE: 2.80 \u00b0F (1.556 K); normalized to 293.15 K"
+        }
+      },
+      "hook": null,
+      "id": "obs:precision:scenario-precision-weather-forecast-daily-high-temperature",
+      "name": "Weather forecast daily high temperature",
+      "qualifiers": {
+        "condition": "NWS Norman Forecast Office; Oklahoma City daily highs; 590 cases from 1993\u20131994; valid 12\u201324 h; reference temperature 293.15 K",
+        "measurement": "historical mean absolute forecast error normalized to a stated absolute-temperature reference"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.nssl.noaa.gov/users/brooks/public_html/ntv/tables.html",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-nssl-noaa-gov-users-brooks-public-html-ntv-tables-html",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.nssl.noaa.gov",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "tables.html",
+          "url": "https://www.nssl.noaa.gov/users/brooks/public_html/ntv/tables.html"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-precision-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/precision.json",
+          "url": "repo://dataset/raw/curated/precision.json"
+        }
+      ],
+      "summary_short": "Daily weather forecasts are good but far from metrology-grade.",
+      "value": 0.005306,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "A certified 25-kilogram load read 24.8 kilograms on average across 42 digital bathroom scales in a 2013 study. The 0.2-kilogram shortfall amounts to 0.8% of the reference load. This is the gap between the group's mean reading and the known load, not the smallest increment on the scale or the average error of individual readings. [Study, Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC3890563/).",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "A certified 25-kilogram load read 24.8 kilograms on average across 42 digital bathroom scales in a 2013 study. The 0.2-kilogram shortfall amounts to 0.8% of the reference load. This is the gap between the group's mean reading and the known load, not the smallest increment on the scale or the average error of individual readings. [Study, Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC3890563/).",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Digital bathroom scale at 25 kg",
+        "ingest_source": "dataset/raw/curated/precision.json",
+        "source_trace": {
+          "derivation_note": "(25 kg - 24.8 kg) / 25 kg = 0.008.",
+          "method": "derived",
+          "original_value_text": "0.008",
+          "source_basis": "Yorkin et al. used certified loads on home bathroom scales. At 25 kg, Table 1 reports a mean of 24.8 kg for 42 digital scales. The difference of the mean from the certified load is not a mean absolute error, repeatability, or certificate for an individual scale.",
+          "source_locator": "Yorkin et al. (2013), Table 1, 25 kg calibration load",
+          "source_unit": "fractional error of sample mean",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3890563/",
+          "source_value_text": "24.8 kg mean on a 25 kg load (n = 42)"
         }
       },
       "hook": null,
       "id": "obs:precision:scenario-precision-digital-bathroom-scale-on-a-70-kg-person",
-      "name": "Digital bathroom scale on a 70 kg person",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Weighing_scale",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-weighing-scale",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Weighing scale",
-          "url": "https://en.wikipedia.org/wiki/Weighing_scale"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-precision-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/precision.json",
-          "url": "repo://dataset/raw/curated/precision.json"
-        }
-      ],
-      "summary_short": "Digital scales make sub-percent precision routine at home.",
-      "value": 0.0014,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Recipe-scale precision is a good everyday millesimal benchmark.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Recipe-scale precision is a good everyday millesimal benchmark.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Kitchen scale measuring 500 g of flour",
-        "ingest_source": "dataset/raw/curated/precision.json",
-        "source_trace": {
-          "derivation_note": "1 / 500",
-          "method": "derived",
-          "original_value_text": "0.002",
-          "source_basis": "A 1 g step on a 500 g quantity gives 2e-3 relative uncertainty.",
-          "source_unit": "fractional uncertainty",
-          "source_url": "https://en.wikipedia.org/wiki/Weighing_scale",
-          "source_value_text": "1 g on 500 g"
-        }
-      },
-      "hook": null,
-      "id": "obs:precision:scenario-precision-kitchen-scale-measuring-500-g-of-flour",
-      "name": "Kitchen scale measuring 500 g of flour",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Weighing_scale",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-weighing-scale",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Weighing scale",
-          "url": "https://en.wikipedia.org/wiki/Weighing_scale"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-precision-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/precision.json",
-          "url": "repo://dataset/raw/curated/precision.json"
-        }
-      ],
-      "summary_short": "Recipe-scale precision is a good everyday millesimal benchmark.",
-      "value": 0.002,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "A mechanical scale is noticeably coarse but still useful.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "A mechanical scale is noticeably coarse but still useful.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Analog bathroom scale",
-        "ingest_source": "dataset/raw/curated/precision.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.01",
-          "source_basis": "About 1 kg uncertainty on a 100 kg full-scale reading is around one percent.",
-          "source_unit": "fractional uncertainty",
-          "source_url": "https://en.wikipedia.org/wiki/Weighing_scale",
-          "source_value_text": "1%"
-        }
-      },
-      "hook": null,
-      "id": "obs:precision:scenario-precision-analog-bathroom-scale",
-      "name": "Analog bathroom scale",
+      "name": "Digital bathroom scale at 25 kg",
       "qualifiers": {
-        "measurement": "fractional uncertainty"
+        "mean_reading_kg": "24.8",
+        "measurement": "absolute relative bias of group mean",
+        "reference_load_kg": "25",
+        "sample_scales": "42"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Weighing_scale",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3890563/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-weighing-scale",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-pmc-ncbi-nlm-nih-gov-articles-pmc3890563",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "pmc.ncbi.nlm.nih.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Weighing scale",
-          "url": "https://en.wikipedia.org/wiki/Weighing_scale"
+          "title": "PMC3890563",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3890563/"
         },
         {
           "id": "src:repo-dataset-raw-curated-precision-json",
@@ -1102,68 +1076,9 @@
           "url": "repo://dataset/raw/curated/precision.json"
         }
       ],
-      "summary_short": "A mechanical scale is noticeably coarse but still useful.",
-      "value": 0.01,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Driving instrumentation is useful but relatively coarse.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Driving instrumentation is useful but relatively coarse.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Car speedometer at highway speed",
-        "ingest_source": "dataset/raw/curated/precision.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.02",
-          "source_basis": "Vehicle speed readings are not high-precision instruments.",
-          "source_unit": "fractional uncertainty",
-          "source_url": "https://en.wikipedia.org/wiki/Speedometer",
-          "source_value_text": "2%"
-        }
-      },
-      "hook": null,
-      "id": "obs:precision:scenario-precision-car-speedometer-at-highway-speed",
-      "name": "Car speedometer at highway speed",
-      "qualifiers": {
-        "measurement": "fractional uncertainty"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Speedometer",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-speedometer",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Speedometer",
-          "url": "https://en.wikipedia.org/wiki/Speedometer"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-precision-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/precision.json",
-          "url": "repo://dataset/raw/curated/precision.json"
-        }
-      ],
-      "summary_short": "Driving instrumentation is useful but relatively coarse.",
-      "value": 0.02,
-      "value_type": "measured",
+      "summary_short": "A 25 kg certified load read 24.8 kg on average across 42 sampled digital bathroom scales.",
+      "value": 0.008,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
@@ -1227,45 +1142,50 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Daily weather forecasts are good but far from metrology-grade.",
+      "content_status": "curated",
+      "description": "A certified 25-kilogram load read 24.0 kilograms on average across 18 analog bathroom scales in a 2013 study. The 1.0-kilogram shortfall amounts to 4% of the reference load. This is the gap between the group's mean reading and the known load, not the smallest increment on the scale or the average error of individual readings. [Study, Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC3890563/).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Daily weather forecasts are good but far from metrology-grade.",
+      "description_medium": "A certified 25-kilogram load read 24.0 kilograms on average across 18 analog bathroom scales in a 2013 study. The 1.0-kilogram shortfall amounts to 4% of the reference load. This is the gap between the group's mean reading and the known load, not the smallest increment on the scale or the average error of individual readings. [Study, Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC3890563/).",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Weather forecast daily high temperature",
+        "canonical_name": "Analog bathroom scale at 25 kg",
         "ingest_source": "dataset/raw/curated/precision.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.03",
-          "source_basis": "A few degrees on a few-hundred-kelvin baseline is a few percent.",
-          "source_unit": "fractional uncertainty",
-          "source_url": "https://en.wikipedia.org/wiki/Weather_forecasting",
-          "source_value_text": "3%"
+          "derivation_note": "(25 kg - 24.0 kg) / 25 kg = 0.04.",
+          "method": "derived",
+          "original_value_text": "0.04",
+          "source_basis": "Yorkin et al. used certified loads on home bathroom scales. At 25 kg, Table 1 reports a mean of 24.0 kg for 18 analog scales. The difference of the mean from the certified load is not a mean absolute error, repeatability, or certificate for an individual scale.",
+          "source_locator": "Yorkin et al. (2013), Table 1, 25 kg calibration load",
+          "source_unit": "fractional error of sample mean",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3890563/",
+          "source_value_text": "24.0 kg mean on a 25 kg load (n = 18)"
         }
       },
       "hook": null,
-      "id": "obs:precision:scenario-precision-weather-forecast-daily-high-temperature",
-      "name": "Weather forecast daily high temperature",
+      "id": "obs:precision:scenario-precision-analog-bathroom-scale",
+      "name": "Analog bathroom scale at 25 kg",
       "qualifiers": {
-        "measurement": "fractional uncertainty"
+        "mean_reading_kg": "24",
+        "measurement": "absolute relative bias of group mean",
+        "reference_load_kg": "25",
+        "sample_scales": "18"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Weather_forecasting",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3890563/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-weather-forecasting",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-pmc-ncbi-nlm-nih-gov-articles-pmc3890563",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "pmc.ncbi.nlm.nih.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Weather forecasting",
-          "url": "https://en.wikipedia.org/wiki/Weather_forecasting"
+          "title": "PMC3890563",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3890563/"
         },
         {
           "id": "src:repo-dataset-raw-curated-precision-json",
@@ -1279,8 +1199,72 @@
           "url": "repo://dataset/raw/curated/precision.json"
         }
       ],
-      "summary_short": "Daily weather forecasts are good but far from metrology-grade.",
-      "value": 0.03,
+      "summary_short": "A 25 kg certified load read 24.0 kg on average across 18 sampled analog bathroom scales.",
+      "value": 0.04,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Seven experienced timers with stopwatches recorded the same 40-yard sprints as an electronic system. Across 59 college football players, hand-timed runs averaged 4.85 seconds, compared with 5.16 seconds electronically. The hand times were about 6% shorter; the smallest number on the watch was not the limiting factor. This is a bias found in one setup, not a correction to apply to any hand-timed race. [Mayhew et al.](https://pubmed.ncbi.nlm.nih.gov/20072055/).",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Seven experienced timers with stopwatches recorded the same 40-yard sprints as an electronic system. Across 59 college football players, hand-timed runs averaged 4.85 seconds, compared with 5.16 seconds electronically. The hand times were about 6% shorter; the smallest number on the watch was not the limiting factor. This is a bias found in one setup, not a correction to apply to any hand-timed race. [Mayhew et al.](https://pubmed.ncbi.nlm.nih.gov/20072055/).",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Hand timing a 40-yard sprint",
+        "ingest_source": "dataset/raw/curated/precision.json",
+        "source_trace": {
+          "derivation_note": "6.0% = 0.060. The rounded mean readings agree: 0.31/5.16 is about 0.060.",
+          "method": "derived",
+          "original_value_text": "0.06",
+          "source_basis": "Mayhew et al. timed 59 NCAA Division II players over 40 yards with electronic timing and seven experienced hand timers. Use the reported mean relative bias magnitude, not the display increment or timing spread.",
+          "source_locator": "Mayhew et al., Comparison between hand and electronic timing of 40-yd dash performance in college football players, Abstract",
+          "source_unit": "fractional relative timing difference",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/20072055/",
+          "source_value_text": "4.85 s hand-timed versus 5.16 s electronic; 6.0 \u00b1 1.3% difference"
+        }
+      },
+      "hook": null,
+      "id": "obs:precision:scenario-precision-stopwatch-timing-a-100-m-sprint",
+      "name": "Hand timing a 40-yard sprint",
+      "qualifiers": {
+        "courses_yards": "40",
+        "hand_timers": "7",
+        "measurement": "mean relative timing bias magnitude",
+        "sample_athletes": "59"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/20072055/",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-pubmed-ncbi-nlm-nih-gov-20072055",
+          "license_text": null,
+          "note": null,
+          "publisher": "pubmed.ncbi.nlm.nih.gov",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "20072055",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20072055/"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-precision-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/precision.json",
+          "url": "repo://dataset/raw/curated/precision.json"
+        }
+      ],
+      "summary_short": "In one college football sample, hand times were about 6% shorter than electronic times for the same 40-yard runs.",
+      "value": 0.06,
       "value_type": "measured",
       "wikidata_qid": null
     },
@@ -1341,6 +1325,68 @@
       ],
       "summary_short": "A 30 cm miss on a 3 m room width is 10% relative error.",
       "value": 0.1,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "UN Regulation No. 39 sets a type-approval envelope for category M and N vehicle speedometers: the indicated speed must not be below true speed, and the permitted overread is at most 10% of true speed plus 4 km/h at specified test points. At 100 km/h, that ceiling is 14 km/h, or 14% of true speed. This is a regulatory test limit, not a measurement of a particular car, a statement about every jurisdiction, or legal advice. Tire and test conditions are part of the procedure.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "UN Regulation No. 39 sets a type-approval envelope for category M and N vehicle speedometers: the indicated speed must not be below true speed, and the permitted overread is at most 10% of true speed plus 4 km/h at specified test points. At 100 km/h, that ceiling is 14 km/h, or 14% of true speed. This is a regulatory test limit, not a measurement of a particular car, a statement about every jurisdiction, or legal advice. Tire and test conditions are part of the procedure.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Car speedometer at highway speed",
+        "ingest_source": "dataset/raw/curated/precision.json",
+        "source_trace": {
+          "derivation_note": "(0.1 \u00d7 100 km/h + 4 km/h) / 100 km/h = 0.14. The test-speed schedule includes 100 km/h for a vehicle with a 125 km/h maximum design speed (80% Vmax).",
+          "method": "derived",
+          "original_value_text": "0.14",
+          "source_basis": "UN Regulation No. 39 paragraph 5.4 sets 0 \u2264 indicated speed \u2212 true speed \u2264 0.1 \u00d7 true speed + 4 km/h for categories M and N at specified test speeds. At a stipulated 100 km/h test speed, the permitted maximum overread is 14 km/h. This is a type-approval envelope, not a measured car or legal advice.",
+          "source_locator": "UN Regulation No. 39 (EU 2025/1902), paragraphs 5.3.1\u20135.3.6 and 5.4; category M/N speedometer test",
+          "source_unit": "fractional indicated-speed overread",
+          "source_url": "https://eur-lex.europa.eu/eli/reg/2025/1902/oj",
+          "source_value_text": "UN Regulation No. 39: at 100 km/h true speed, indicated speed may be up to 114 km/h for categories M and N"
+        }
+      },
+      "hook": null,
+      "id": "obs:precision:scenario-precision-car-speedometer-at-highway-speed",
+      "name": "Car speedometer at highway speed",
+      "qualifiers": {
+        "condition": "UN Regulation No. 39 category M/N type approval; 100 km/h true speed, selected as 80% of a stipulated 125 km/h maximum design speed; prescribed test conditions",
+        "measurement": "maximum permitted positive indication error normalized to true speed"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://eur-lex.europa.eu/eli/reg/2025/1902/oj",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-eur-lex-europa-eu-eli-reg-2025-1902-oj",
+          "license_text": null,
+          "note": null,
+          "publisher": "eur-lex.europa.eu",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "oj",
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/1902/oj"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-precision-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/precision.json",
+          "url": "repo://dataset/raw/curated/precision.json"
+        }
+      ],
+      "summary_short": "The passenger-vehicle type-approval overread envelope evaluated at 100 km/h true speed.",
+      "value": 0.14,
       "value_type": "derived",
       "wikidata_qid": null
     },
