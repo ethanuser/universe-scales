@@ -223,6 +223,18 @@ test('visual angle uses the angular side of one NIRCam module, not area', () => 
         .some(entry => entry.name === 'Car windshield from driver seat'));
 });
 
+test('area uses the chosen reference footprint, not an incidental silhouette', () => {
+    const proton = item('area', 'entity-proton');
+    const hydrogen = item('area', 'entity-hydrogen-atom');
+    const field = item('area', 'scenario-football-field');
+    const manhattan = item('area', 'entity-manhattan');
+    assert.equal(proton.value, sig(Math.PI * (8.4075e-16) ** 2, 2));
+    assert.match(proton.qualifiers.measurement, /not a cross section for scattering/);
+    assert.equal(hydrogen.value, sig(Math.PI * (5.29177210544e-11) ** 2, 2));
+    assert.equal(field.value, Math.round(360 * 160 * 0.3048 ** 2));
+    assert.equal(manhattan.value, sig(22.66 * 1609.344 ** 2, 3));
+});
+
 test('counts keeps the cube orientation convention and the catalogue threshold', () => {
     const { items } = require('../exports/json/dimensions/counts.json');
     assert.ok(items.some(entry => entry.value === 5040 * 3 ** 6 && /2×2|2x2/.test(entry.name)));

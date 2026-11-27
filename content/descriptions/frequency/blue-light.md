@@ -4,4 +4,4 @@ item_name: "Blue light"
 content_status: curated
 ---
 
-At about 450 nanometers, the peaks of a blue light wave are closer together than those of the red and green examples. At the speed of light, that means about 667 trillion cycles in one second. Each blue photon also carries more energy than a red photon. That distinction is about a single photon, not how bright one particular lamp looks.
+NASA's visible-spectrum guide gives about 450 nanometers as a blue-light example. With the exact vacuum speed of light, that wavelength corresponds to roughly 666 trillion oscillations per second, more than the red and green examples because its waves are shorter. Each photon also carries more energy than a red photon; that is an energy-per-photon comparison, not a statement about how bright a lamp looks.

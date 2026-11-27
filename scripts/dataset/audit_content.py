@@ -9,6 +9,7 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -105,30 +106,98 @@ def audit_record(record: dict[str, Any]) -> list[str]:
     return issues
 
 
+SOURCE_TRIAGE_BUCKETS = (
+    "no_web_source",
+    "wikipedia_only",
+    "incomplete_trace",
+    "documented_trace",
+)
+
+
+def web_host(url: Any) -> str | None:
+    try:
+        parsed = urlsplit(str(url or ""))
+        return parsed.hostname if parsed.scheme in {"http", "https"} else None
+    except ValueError:
+        return None
+
+
+def source_triage(record: dict[str, Any]) -> str:
+    trace = (record.get("facts") or {}).get("source_trace") or {}
+    trace_host = web_host(trace.get("source_url"))
+    hosts = [
+        host
+        for source in record.get("sources") or []
+        if (host := web_host(source.get("url")))
+    ]
+    if trace_host:
+        hosts.append(trace_host)
+    if not hosts:
+        return "no_web_source"
+    if all(host == "wikipedia.org" or host.endswith(".wikipedia.org") for host in hosts):
+        return "wikipedia_only"
+    if (
+        trace_host
+        and trace_host != "wikipedia.org"
+        and not trace_host.endswith(".wikipedia.org")
+        and str(trace.get("source_basis") or "").strip()
+        and str(trace.get("source_locator") or "").strip()
+    ):
+        return "documented_trace"
+    return "incomplete_trace"
+
+
+def report_source_triage(records: list[dict[str, Any]], show: int) -> None:
+    dimensions: dict[str, Counter[str]] = defaultdict(Counter)
+    totals: Counter[str] = Counter()
+    flagged: list[tuple[str, str, str]] = []
+    for record in records:
+        dimension = str(record.get("dimension_slug") or "")
+        bucket = source_triage(record)
+        totals[bucket] += 1
+        dimensions[dimension][bucket] += 1
+        if bucket != "documented_trace":
+            flagged.append((bucket, dimension, str(record.get("label") or record.get("id") or "")))
+
+    print(f"Audited observations: {len(records)}")
+    print("Source triage is a metadata check, not a review of the linked evidence.")
+    print("Total: " + ", ".join(f"{bucket}={totals[bucket]}" for bucket in SOURCE_TRIAGE_BUCKETS))
+    print("Dimension\t" + "\t".join(SOURCE_TRIAGE_BUCKETS))
+    for dimension in sorted(dimensions):
+        print(dimension + "\t" + "\t".join(str(dimensions[dimension][key]) for key in SOURCE_TRIAGE_BUCKETS))
+    if show > 0 and flagged:
+        print("\nExamples needing a closer look:")
+        flagged.sort(key=lambda row: (SOURCE_TRIAGE_BUCKETS.index(row[0]), row[1], row[2]))
+        for bucket, dimension, label in flagged[:show]:
+            print(f"- {dimension}/{label}: {bucket}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Audit generated item descriptions.")
     parser.add_argument("--observations", default=str(DEFAULT_OBSERVATIONS), help="Path to observations.jsonl.")
     parser.add_argument("--dimension", action="append", default=[], help="Dimension slug to audit. Repeatable.")
     parser.add_argument("--all", action="store_true", help="Audit all observations, not just selected display observations.")
     parser.add_argument("--show", type=int, default=40, help="Number of issue records to print.")
+    parser.add_argument("--source-triage", action="store_true", help="Report source links, basis, and locator metadata instead of prose issues.")
     args = parser.parse_args()
 
     observations_path = Path(args.observations)
     dimensions = {slug.strip() for slug in args.dimension if slug.strip()}
-    records = iter_jsonl(observations_path)
+    records = [
+        record for record in iter_jsonl(observations_path)
+        if (args.all or record.get("selected_for_display"))
+        and (not dimensions or record.get("dimension_slug") in dimensions)
+    ]
+    if args.source_triage:
+        report_source_triage(records, args.show)
+        return 0
 
     issue_counts: Counter[str] = Counter()
     dimension_counts: dict[str, Counter[str]] = defaultdict(Counter)
     issue_rows: list[tuple[str, str, list[str], int]] = []
-    audited_count = 0
 
     for record in records:
-        if not args.all and not record.get("selected_for_display"):
-            continue
         dimension = str(record.get("dimension_slug") or "")
-        if dimensions and dimension not in dimensions:
-            continue
-        audited_count += 1
         issues = audit_record(record)
         if not issues:
             continue
@@ -138,7 +207,7 @@ def main() -> int:
         text = str(record.get("description_medium") or record.get("summary") or "")
         issue_rows.append((dimension, str(record.get("label") or ""), issues, word_count(text)))
 
-    print(f"Audited observations: {audited_count}")
+    print(f"Audited observations: {len(records)}")
     print(f"Observations with issues: {len(issue_rows)}")
     if issue_counts:
         print("\nIssues:")

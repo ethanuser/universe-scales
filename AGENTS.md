@@ -29,6 +29,9 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   Added nine historical prevalence plaques, two atlas-backed cell counts, a circular-orbit
   jerk reference and the NIRCam field angle; audited 18 Acceleration, 11 Counts and ten
   Speed entries. See `handoff/draft-1127b/REPORT.md`.
+- Third checkpoint: 12 Area, eight Brightness, nine Force, seven retained Frequency and
+  eleven Young's Modulus examples were revised. `audit_content.py --source-triage`
+  reports source metadata gaps without changing editorial status. See `handoff/draft-1127c/REPORT.md`.
 
 ## 2026-11-26 third scientific description pass (Codex)
 
