@@ -25,6 +25,10 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
 - Artemis I has a separately credited NASA launch photo and broadcast audio alongside a named
   acoustic station's measured pressure; the audio is not the station recording. The source
   pass also adds verified image pairs for egg-white lysozyme and four Intensity anchors.
+- Second checkpoint: 2,048/2,347 displayed drafts and 45/63 dimensions without stubs.
+  Added nine historical prevalence plaques, two atlas-backed cell counts, a circular-orbit
+  jerk reference and the NIRCam field angle; audited 18 Acceleration, 11 Counts and ten
+  Speed entries. See `handoff/draft-1127b/REPORT.md`.
 
 ## 2026-11-26 third scientific description pass (Codex)
 

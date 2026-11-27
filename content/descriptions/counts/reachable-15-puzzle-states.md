@@ -4,4 +4,4 @@ item_name: Reachable 15-puzzle states
 content_status: curated
 ---
 
-A sliding 15-puzzle has more than ten trillion arrangements you can reach from the solved board. Swap just two tiles by lifting them out and you have crossed into the other half of the arrangements, where no sequence of slides will solve it. Every legal slide preserves a rule called [parity](https://research.google/pubs/a-modern-treatment-of-the-15-puzzle/) that keeps the two halves apart.
+A sliding 15-puzzle has 16! ways to arrange its fifteen numbered tiles and blank, but legal moves reach only half of them: 16!/2 = 10,461,394,944,000. Sliding preserves a parity invariant, so swapping just two tiles by lifting them out moves the board into the other, unreachable class. These are distinct board configurations from one fixed solvable start, not the number of move sequences that can lead to them.

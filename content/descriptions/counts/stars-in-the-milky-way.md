@@ -4,4 +4,4 @@ item_name: Stars in the Milky Way
 content_status: curated
 ---
 
-The Milky Way contains on the order of a hundred billion stars, including the Sun. Earth sits inside its dusty disk, where dust hides parts of the galaxy and many small stars are too faint to see at great distances. The [Gaia mission](https://www.esa.int/Science_Exploration/Space_Science/Gaia) mapped nearly two billion sources and still sampled only a small share of the galaxy's stars.
+The Milky Way is estimated to contain roughly 100 billion stars, including the Sun, but the total is inferred rather than counted one by one. We live inside its dusty disk, so distant and faint stars are difficult to inventory; even [Gaia](https://www.esa.int/articles/about-us/directorates/science/how-many-stars-are-there-in-the-universe), which has observed about two billion targets in the galaxy, samples only a fraction. Treat this as an order-of-magnitude population estimate, not a precise census.

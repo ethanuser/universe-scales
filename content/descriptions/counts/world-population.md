@@ -4,4 +4,4 @@ item_name: World population
 content_status: curated
 ---
 
-The United Nations put world population at about 8.23 billion people for mid-2025. Its [population projections](https://population.un.org/wpp/) start with census counts and use births, deaths, and migration to estimate how populations change between censuses and after the most recent counts. At this point on the scale, even one percent of humanity represents more than eighty million people.
+The United Nations' medium-variant projection estimates 8,231,613,000 people worldwide at mid-2025. It is not a headcount performed on one day: the [World Population Prospects](https://population.un.org/wpp/) series reconciles national censuses and registration data, then estimates births, deaths, and migration between observations. At this scale, one percent of humanity is about 82 million people, larger than the population of many countries.
