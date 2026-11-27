@@ -1594,65 +1594,17 @@ items:
   qualifiers:
     condition: undiluted Dead Sea brine, summer 2002 composition
     measurement: total dissolved salts per mass of brine
-- id: obs:salinity:entity-lake-assal-salinity
-  name: Lake Assal
-  value: 0.34
-  description: Lake Assal is one of the saltiest bodies of water on Earth.
-  description_format: markdown
-  summary_short: Lake Assal is one of the saltiest bodies of water on Earth.
-  description_medium: Lake Assal is one of the saltiest bodies of water on Earth.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Lake Assal
-    ingest_source: dataset/raw/curated/salinity.json
-    source_trace:
-      method: direct
-      original_value_text: '0.34'
-      source_basis: Representative salinity fraction for Lake Assal.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Lake_Assal
-      source_value_text: 0.34 fraction
-  source: https://en.wikipedia.org/wiki/Lake_Assal
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-lake-assal
-    url: https://en.wikipedia.org/wiki/Lake_Assal
-    title: Lake Assal
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-salinity-json
-    url: repo://dataset/raw/curated/salinity.json
-    title: dataset/raw/curated/salinity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
 - id: obs:salinity:entity-evaporated-brine-salinity
   name: Highly evaporated brine
-  value: 0.35
-  description: Brine pushed near saturation climbs above ordinary seawater by an order of magnitude.
+  value: 0.28
+  description: A railroad causeway divides Utah's Great Salt Lake, and most fresh river water enters on the south side. In 2020, the northern arm reached about 27 to 29 percent salinity while the southern arm was much less salty. Use 28 percent as a snapshot of the concentrated northern brine. The lake has no outlet to carry salts away, and the concentrations change as water levels rise or fall.
   description_format: markdown
   summary_short: Brine pushed near saturation climbs above ordinary seawater by an order of magnitude.
-  description_medium: Brine pushed near saturation climbs above ordinary seawater by an order of magnitude.
+  description_medium: A railroad causeway divides Utah's Great Salt Lake, and most fresh river water enters on the south side. In 2020, the northern arm reached about 27 to 29 percent salinity while the southern arm was much less salty. Use 28 percent as a snapshot of the concentrated northern brine. The lake has no outlet to carry salts away, and the concentrations change as water levels rise or fall.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1660,20 +1612,21 @@ items:
     canonical_name: Highly evaporated brine
     ingest_source: dataset/raw/curated/salinity.json
     source_trace:
-      method: direct
-      original_value_text: '0.35'
-      source_basis: Representative highly evaporated brine salinity fraction.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Brine
-      source_value_text: 0.35 fraction
-  source: https://en.wikipedia.org/wiki/Brine
+      derivation_note: Midpoint of 27-29%, divided by 100
+      method: derived
+      original_value_text: '0.28'
+      source_basis: Utah Geological Survey 2020 north-arm range; midpoint selected. USGS WSP 2332 reports Great Salt Lake salinity as percent by weight.
+      source_unit: percent by mass
+      source_url: https://geology.utah.gov/popular/great-salt-lake/commonly-asked-questions/
+      source_value_text: 27-29% salinity (north arm, 2020)
+  source: https://geology.utah.gov/popular/great-salt-lake/commonly-asked-questions/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-brine
-    url: https://en.wikipedia.org/wiki/Brine
-    title: Brine
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-geology-utah-gov-popular-great-salt-lake-commonly-asked-questions
+    url: https://geology.utah.gov/popular/great-salt-lake/commonly-asked-questions/
+    title: commonly-asked-questions
+    publisher: geology.utah.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1688,8 +1641,61 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    measurement: north-arm dissolved salt mass fraction
+    site: Great Salt Lake north arm
+    year: '2020'
+- id: obs:salinity:entity-lake-assal-salinity
+  name: Lake Assal
+  value: 0.28
+  description: In Djibouti's Lake Assal, intense evaporation leaves salt behind in a basin with no surface outlet. A heavily concentrated liter of the lake's brine can contain about 350 grams of dissolved salts. That liter weighs more than a kilogram, so the salt accounts for roughly 28 percent of its mass, not 35 percent. Other parts of the lake need not be equally salty.
+  description_format: markdown
+  summary_short: Lake Assal is one of the saltiest bodies of water on Earth.
+  description_medium: In Djibouti's Lake Assal, intense evaporation leaves salt behind in a basin with no surface outlet. A heavily concentrated liter of the lake's brine can contain about 350 grams of dissolved salts. That liter weighs more than a kilogram, so the salt accounts for roughly 28 percent of its mass, not 35 percent. Other parts of the lake need not be equally salty.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Lake Assal
+    ingest_source: dataset/raw/curated/salinity.json
+    source_trace:
+      derivation_note: 0.350 kg solute per liter / 1.25 kg solution per liter; approximate mass-fraction benchmark
+      method: derived
+      original_value_text: '0.28'
+      source_basis: 'Asal hydrogeology paper, Table 1 model inputs near the high-salinity end: about 350 g/L and maximum brine density 1.25 g/cm^3.'
+      source_unit: g/L and kg/L
+      source_url: https://doi.org/10.1007/s10040-013-0972-5
+      source_value_text: 350 g/L dissolved salts; brine density approximately 1.25 kg/L
+  source: https://doi.org/10.1007/s10040-013-0972-5
+  source_count: 2
+  sources:
+  - id: src:https-doi-org-10-1007-s10040-013-0972-5
+    url: https://doi.org/10.1007/s10040-013-0972-5
+    title: s10040-013-0972-5
+    publisher: doi.org
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-salinity-json
+    url: repo://dataset/raw/curated/salinity.json
+    title: dataset/raw/curated/salinity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: approximate dissolved-solids mass fraction in dense Asal brine
 - id: obs:salinity:entity-don-juan-pond-salinity
   name: Don Juan Pond
   value: 0.4

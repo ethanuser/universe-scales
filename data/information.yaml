@@ -49,7 +49,7 @@ units:
   conversion_factor: 1.0e-24
   description: Yottabytes are useful for extreme civilization-scale or physical-information comparisons.
 required_min_items: 24
-preferred_target_items: 54
+preferred_target_items: 56
 preferred_max_items: 80
 selection_bin_count: 24
 description_format: markdown
@@ -342,7 +342,7 @@ items:
     title: final
     publisher: csrc.nist.gov
     license_text: null
-    source_class: official_dataset
+    source_class: secondary_reference
     source_type: web_page
     role: external_source
     note: null
@@ -442,7 +442,7 @@ items:
     title: final
     publisher: csrc.nist.gov
     license_text: null
-    source_class: official_dataset
+    source_class: secondary_reference
     source_type: web_page
     role: external_source
     note: null
@@ -1665,14 +1665,14 @@ items:
 - id: obs:information:scenario-information-one-second-raw-1080p30
   name: One second of raw 1080p30 video
   value: 186624000.0
-  description: One second of uncompressed 1080p video at 30 frames per second is already in the hundreds of megabytes.
+  description: 'At 1,920 by 1,080 pixels and 30 frames each second, a 24-bit RGB image stream contains 186.6 million bytes per second. That is the pixel data alone: no compression, audio, blanking intervals, or file headers are counted. A camera''s compressed recording can be dramatically smaller because neighboring pixels and frames repeat information; this figure is a deliberately plain, raw baseline, not a typical video file size.'
   description_format: markdown
-  summary_short: One second of uncompressed 1080p video at 30 frames per second is already in the hundreds of megabytes.
-  description_medium: One second of uncompressed 1080p video at 30 frames per second is already in the hundreds of megabytes.
+  summary_short: A second of 24-bit 1080p30 RGB pixels is 186.6 MB before compression.
+  description_medium: 'At 1,920 by 1,080 pixels and 30 frames each second, a 24-bit RGB image stream contains 186.6 million bytes per second. That is the pixel data alone: no compression, audio, blanking intervals, or file headers are counted. A camera''s compressed recording can be dramatically smaller because neighboring pixels and frames repeat information; this figure is a deliberately plain, raw baseline, not a typical video file size.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1683,19 +1683,19 @@ items:
       derivation_note: bytes = width x height x 3 color bytes x frame_rate
       method: derived
       original_value_text: '186624000.0'
-      source_basis: Computed for one second of 24-bit RGB video at 1920 by 1080 and 30 frames per second.
+      source_basis: Derived scenario using the 1,920 x 1,080 HDTV raster in ITU-R BT.709, 30 progressive frames per second, and an explicitly assumed 24-bit RGB pixel (no compression, blanking, audio, or container overhead).
       source_unit: bytes
-      source_url: https://en.wikipedia.org/wiki/1080p
+      source_url: https://www.itu.int/rec/R-REC-BT.709/en
       source_value_text: 1920 x 1080 x 3 x 30
-  source: https://en.wikipedia.org/wiki/1080p
+  source: https://www.itu.int/rec/R-REC-BT.709/en
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-1080p
-    url: https://en.wikipedia.org/wiki/1080p
-    title: 1080p
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-itu-int-rec-r-rec-bt-709-en
+    url: https://www.itu.int/rec/R-REC-BT.709/en
+    title: en
+    publisher: www.itu.int
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1714,14 +1714,14 @@ items:
 - id: obs:information:entity-maize-genome-information
   name: Maize genome
   value: 575000000.0
-  description: The maize genome sits in the several-hundred-megabyte range in a two-bit sequence encoding.
+  description: The B73 maize reference assembly spans about 2.3 billion base pairs, the ordered DNA letters used to represent this inbred line. At two bits per base, a theoretical packed sequence is about 575 million bytes, but real assembly files also carry headers, coordinates, annotations, and often ambiguity codes. The estimate therefore describes the information scale of the bases, not the download size of a genome file.
   description_format: markdown
-  summary_short: The maize genome sits in the several-hundred-megabyte range in a two-bit sequence encoding.
-  description_medium: The maize genome sits in the several-hundred-megabyte range in a two-bit sequence encoding.
+  summary_short: The B73 maize reference assembly spans about 2.3 billion base pairs.
+  description_medium: The B73 maize reference assembly spans about 2.3 billion base pairs, the ordered DNA letters used to represent this inbred line. At two bits per base, a theoretical packed sequence is about 575 million bytes, but real assembly files also carry headers, coordinates, annotations, and often ambiguity codes. The estimate therefore describes the information scale of the bases, not the download size of a genome file.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1733,18 +1733,18 @@ items:
       derivation_note: bytes = base_pairs x 2 / 8
       method: derived
       original_value_text: '575000000.0'
-      source_basis: Reported maize genome size.
+      source_basis: The B73 maize reference project reports a 2.3-gigabase draft genome assembly; this is an assembly-length proxy, not the amount of information in a compressed or annotated genome file.
       source_unit: base pairs
-      source_url: https://en.wikipedia.org/wiki/Maize
+      source_url: https://pubmed.ncbi.nlm.nih.gov/19965430/
       source_value_text: 2.3 billion
-  source: https://en.wikipedia.org/wiki/Maize
+  source: https://pubmed.ncbi.nlm.nih.gov/19965430/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-maize
-    url: https://en.wikipedia.org/wiki/Maize
-    title: Maize
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-19965430
+    url: https://pubmed.ncbi.nlm.nih.gov/19965430/
+    title: '19965430'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1764,14 +1764,14 @@ items:
 - id: obs:information:scenario-information-one-hour-cd-audio
   name: One hour of CD audio
   value: 635040000.0
-  description: One hour of uncompressed CD audio is roughly the size of a small disc image.
+  description: 'CD audio stores two channels of 16-bit samples, taking 44,100 samples per second in each channel. At that fixed rate, one hour is 635 million bytes before disc-level error correction or other packaging. The stream does not shrink when the music is quiet: unlike a variable-rate compressed file, this [pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) representation allocates the same number of bits to every second, whether the passage is a whisper or a full orchestra.'
   description_format: markdown
-  summary_short: One hour of uncompressed CD audio is roughly the size of a small disc image.
-  description_medium: One hour of uncompressed CD audio is roughly the size of a small disc image.
+  summary_short: One hour of uncompressed CD-format stereo audio is about 635 MB.
+  description_medium: 'CD audio stores two channels of 16-bit samples, taking 44,100 samples per second in each channel. At that fixed rate, one hour is 635 million bytes before disc-level error correction or other packaging. The stream does not shrink when the music is quiet: unlike a variable-rate compressed file, this [pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) representation allocates the same number of bits to every second, whether the passage is a whisper or a full orchestra.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1783,19 +1783,19 @@ items:
       derivation_note: bytes = sample_rate x bit_depth x channels x duration / 8
       method: derived
       original_value_text: '635040000.0'
-      source_basis: Compact Disc Digital Audio uses 44.1 kHz stereo at 16 bits per sample.
+      source_basis: 'Derived scenario from Compact Disc Digital Audio parameters: 44.1 kHz, two channels, 16 bits per sample, for exactly 3,600 seconds. This is uncompressed audio payload only.'
       source_unit: PCM
-      source_url: https://en.wikipedia.org/wiki/Compact_Disc_Digital_Audio
+      source_url: https://www.philips.com/c-dam/corporate/research/technologies/cd/The-Emergence-of-the-Compact-Disc_v2.pdf
       source_value_text: 44,100 samples/s x 16 bits x 2 channels for 3600 s
-  source: https://en.wikipedia.org/wiki/Compact_Disc_Digital_Audio
+  source: https://www.philips.com/c-dam/corporate/research/technologies/cd/The-Emergence-of-the-Compact-Disc_v2.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-compact-disc-digital-audio
-    url: https://en.wikipedia.org/wiki/Compact_Disc_Digital_Audio
-    title: Compact Disc Digital Audio
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-philips-com-c-dam-corporate-research-technologies-cd-the-emergence-of-the-compact-disc-v2-pdf
+    url: https://www.philips.com/c-dam/corporate/research/technologies/cd/The-Emergence-of-the-Compact-Disc_v2.pdf
+    title: The-Emergence-of-the-Compact-Disc v2.pdf
+    publisher: www.philips.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1814,14 +1814,14 @@ items:
 - id: obs:information:entity-mouse-genome-information
   name: Mouse genome
   value: 675000000.0
-  description: The mouse genome is in the same broad information range as the human genome.
+  description: The GRCm39 reference assembly for the laboratory mouse strain C57BL/6J spans roughly 2.7 billion base pairs across its chromosomes. A two-bit encoding would represent those called bases in about 675 million bytes, far less than the files used by researchers, which preserve assembly structure and metadata. It is close to the human haploid sequence on this scale, though neither reference is a complete inventory of variation across its species.
   description_format: markdown
-  summary_short: The mouse genome is in the same broad information range as the human genome.
-  description_medium: The mouse genome is in the same broad information range as the human genome.
+  summary_short: The GRCm39 mouse reference assembly is roughly 2.7 billion base pairs.
+  description_medium: The GRCm39 reference assembly for the laboratory mouse strain C57BL/6J spans roughly 2.7 billion base pairs across its chromosomes. A two-bit encoding would represent those called bases in about 675 million bytes, far less than the files used by researchers, which preserve assembly structure and metadata. It is close to the human haploid sequence on this scale, though neither reference is a complete inventory of variation across its species.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1833,18 +1833,18 @@ items:
       derivation_note: bytes = base_pairs x 2 / 8
       method: derived
       original_value_text: '675000000.0'
-      source_basis: Reported mouse genome size.
+      source_basis: Approximate haploid span of the GRCm39 mouse reference assembly (C57BL/6J); chromosome totals include placed scaffolds and estimated gaps. This is assembly length, not a FASTA file's byte size.
       source_unit: base pairs
-      source_url: https://en.wikipedia.org/wiki/Mouse_genome
+      source_url: https://www.ncbi.nlm.nih.gov/grc/mouse/data
       source_value_text: 2.7 billion
-  source: https://en.wikipedia.org/wiki/Mouse_genome
+  source: https://www.ncbi.nlm.nih.gov/grc/mouse/data
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-mouse-genome
-    url: https://en.wikipedia.org/wiki/Mouse_genome
-    title: Mouse genome
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-ncbi-nlm-nih-gov-grc-mouse-data
+    url: https://www.ncbi.nlm.nih.gov/grc/mouse/data
+    title: data
+    publisher: www.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1864,14 +1864,14 @@ items:
 - id: obs:information:entity-cd-rom
   name: CD-ROM
   value: 700000000.0
-  description: A CD-ROM stores hundreds of megabytes, enough for software that once filled entire shelves of floppies.
+  description: 'A common 700 MB CD-ROM holds data in a pressed, read-only optical track; the standard also recognizes 640 MB media. The decimal label means 700 million bytes, while a computer reporting binary units shows about 668 MiB before filesystem overhead. Its capacity made software distribution on one shiny disc practical, but the nominal capacity is not all available to files: formatting and disc structure consume space.'
   description_format: markdown
-  summary_short: A CD-ROM stores hundreds of megabytes, enough for software that once filled entire shelves of floppies.
-  description_medium: A CD-ROM stores hundreds of megabytes, enough for software that once filled entire shelves of floppies.
+  summary_short: A common CD-ROM is nominally rated at 700 million bytes.
+  description_medium: 'A common 700 MB CD-ROM holds data in a pressed, read-only optical track; the standard also recognizes 640 MB media. The decimal label means 700 million bytes, while a computer reporting binary units shows about 668 MiB before filesystem overhead. Its capacity made software distribution on one shiny disc practical, but the nominal capacity is not all available to files: formatting and disc structure consume space.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1882,18 +1882,18 @@ items:
       conversion_note: Converted megabytes to bytes.
       method: converted
       original_value_text: '700000000.0'
-      source_basis: Reported common CD-ROM capacity.
+      source_basis: ECMA-421's typical-capacity table gives CD-ROM media as 640 MB / 700 MB; this entry uses the higher, common nominal 700-million-byte capacity, not usable filesystem payload on every disc.
       source_unit: MB
-      source_url: https://en.wikipedia.org/wiki/CD-ROM
+      source_url: https://www.ecma-international.org/wp-content/uploads/ECMA-421_1st_edition_december_2022.pdf
       source_value_text: '700'
-  source: https://en.wikipedia.org/wiki/CD-ROM
+  source: https://www.ecma-international.org/wp-content/uploads/ECMA-421_1st_edition_december_2022.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-cd-rom
-    url: https://en.wikipedia.org/wiki/CD-ROM
-    title: CD-ROM
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-ecma-international-org-wp-content-uploads-ecma-421-1st-edition-december-2022-pdf
+    url: https://www.ecma-international.org/wp-content/uploads/ECMA-421_1st_edition_december_2022.pdf
+    title: ECMA-421 1st edition december 2022.pdf
+    publisher: www.ecma-international.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1912,15 +1912,15 @@ items:
   qualifiers: {}
 - id: obs:information:entity-human-haploid-genome-information
   name: Human haploid genome
-  value: 800000000.0
-  description: One human haploid genome is under a gigabyte in a compact four-letter sequence encoding.
+  value: 763703868.0
+  description: One nuclear chromosome set in the T2T-CHM13 human reference contains about 3.05 billion base pairs. In an idealized encoding with two bits per base, the text of that sequence alone would occupy about 764 million bytes. This reference has an X chromosome and no Y chromosome. It is one model of human genome size, not a count for every person, and it leaves out annotations and file overhead.
   description_format: markdown
-  summary_short: One human haploid genome is under a gigabyte in a compact four-letter sequence encoding.
-  description_medium: One human haploid genome is under a gigabyte in a compact four-letter sequence encoding.
+  summary_short: One T2T-CHM13 nuclear chromosome set contains about 3.05 billion base pairs.
+  description_medium: One nuclear chromosome set in the T2T-CHM13 human reference contains about 3.05 billion base pairs. In an idealized encoding with two bits per base, the text of that sequence alone would occupy about 764 million bytes. This reference has an X chromosome and no Y chromosome. It is one model of human genome size, not a count for every person, and it leaves out annotations and file overhead.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1928,22 +1928,22 @@ items:
     canonical_name: Human haploid genome
     ingest_source: dataset/raw/curated/information.json
     source_trace:
-      conversion_note: Used 2 bits per base pair and converted bits to bytes.
+      conversion_note: Two bits per base and eight bits per byte.
       derivation_note: bytes = base_pairs x 2 / 8
       method: derived
-      original_value_text: '800000000.0'
-      source_basis: Reported haploid human genome size.
+      original_value_text: '763703868'
+      source_basis: Nurk et al. report 3,054,815,472 bp of nuclear DNA in the 22 autosomes and X of T2T-CHM13. Mitochondrial DNA is excluded.
       source_unit: base pairs
-      source_url: https://en.wikipedia.org/wiki/Human_genome
-      source_value_text: 3.2 billion
-  source: https://en.wikipedia.org/wiki/Human_genome
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9186530/
+      source_value_text: 3,054,815,472 bp
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC9186530/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-human-genome
-    url: https://en.wikipedia.org/wiki/Human_genome
-    title: Human genome
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc9186530
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9186530/
+    title: PMC9186530
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1959,18 +1959,20 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: theoretical compact encoding of one nuclear reference set
+    reference: T2T-CHM13
 - id: obs:information:scenario-information-one-second-raw-4k60
   name: One second of raw 4K60 video
   value: 1492992000.0
-  description: One uncompressed second of 4K video at 60 frames per second is already around one and a half gigabytes.
+  description: 'A 3,840 by 2,160 raster contains over eight million pixels per frame. At 60 frames per second and 24 bits of RGB color per pixel, one second totals about 1.49 billion bytes before compression. This is a deliberately simple pixel-payload calculation, not a camera bitrate: real video systems may use [chroma subsampling](https://en.wikipedia.org/wiki/Chroma_subsampling), higher bit depth, blanking, compression, and audio, all of which change the stored or transmitted amount.'
   description_format: markdown
-  summary_short: One uncompressed second of 4K video at 60 frames per second is already around one and a half gigabytes.
-  description_medium: One uncompressed second of 4K video at 60 frames per second is already around one and a half gigabytes.
+  summary_short: One second of 24-bit 4K60 RGB pixels is about 1.49 GB before compression.
+  description_medium: 'A 3,840 by 2,160 raster contains over eight million pixels per frame. At 60 frames per second and 24 bits of RGB color per pixel, one second totals about 1.49 billion bytes before compression. This is a deliberately simple pixel-payload calculation, not a camera bitrate: real video systems may use [chroma subsampling](https://en.wikipedia.org/wiki/Chroma_subsampling), higher bit depth, blanking, compression, and audio, all of which change the stored or transmitted amount.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1981,18 +1983,18 @@ items:
       derivation_note: bytes = width x height x 3 color bytes x frame_rate
       method: derived
       original_value_text: '1492992000.0'
-      source_basis: Computed for one second of 24-bit RGB video at 3840 by 2160 and 60 frames per second.
+      source_basis: Derived scenario using the 3,840 x 2,160 UHD raster, 60 progressive frames per second, and an explicitly assumed 24-bit RGB pixel (no compression, blanking, audio, or container overhead).
       source_unit: bytes
-      source_url: https://en.wikipedia.org/wiki/4K_resolution
+      source_url: https://www.itu.int/rec/R-REC-BT.2020/en
       source_value_text: 3840 x 2160 x 3 x 60
-  source: https://en.wikipedia.org/wiki/4K_resolution
+  source: https://www.itu.int/rec/R-REC-BT.2020/en
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-4k-resolution
-    url: https://en.wikipedia.org/wiki/4K_resolution
-    title: 4K resolution
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-itu-int-rec-r-rec-bt-2020-en
+    url: https://www.itu.int/rec/R-REC-BT.2020/en
+    title: en
+    publisher: www.itu.int
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2011,15 +2013,15 @@ items:
   qualifiers: {}
 - id: obs:information:entity-human-diploid-genome-information
   name: Human diploid genome
-  value: 1600000000.0
-  description: A diploid human genome is about twice the size of a haploid genome, or around 1.6 gigabytes in a compact sequence encoding.
+  value: 1527407736.0
+  description: Most human cells with a nucleus contain two sets of chromosomes. Using twice the length of the T2T-CHM13 reference as a comparison, a compact representation needs about 1.53 billion bytes. The two sets in a real person are not identical copies, and their combined length can differ from this illustration. The estimate counts nuclear sequence only, not the rest of a genome file or all the DNA in a body.
   description_format: markdown
-  summary_short: A diploid human genome is about twice the size of a haploid genome, or around 1.6 gigabytes in a compact sequence encoding.
-  description_medium: A diploid human genome is about twice the size of a haploid genome, or around 1.6 gigabytes in a compact sequence encoding.
+  summary_short: Two reference-length nuclear chromosome sets total about 6.11 billion base pairs.
+  description_medium: Most human cells with a nucleus contain two sets of chromosomes. Using twice the length of the T2T-CHM13 reference as a comparison, a compact representation needs about 1.53 billion bytes. The two sets in a real person are not identical copies, and their combined length can differ from this illustration. The estimate counts nuclear sequence only, not the rest of a genome file or all the DNA in a body.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2027,22 +2029,22 @@ items:
     canonical_name: Human diploid genome
     ingest_source: dataset/raw/curated/information.json
     source_trace:
-      conversion_note: Used 2 bits per base pair and converted bits to bytes.
+      conversion_note: Two sets at two bits per base; eight bits per byte.
       derivation_note: bytes = base_pairs x 2 / 8
       method: derived
-      original_value_text: '1600000000.0'
-      source_basis: Approximate diploid human genome size taken as twice the haploid count.
+      original_value_text: '1527407736'
+      source_basis: Scenario doubles the nuclear T2T-CHM13 X-bearing reference span in Nurk et al. This is not an assembled person's diploid genome.
       source_unit: base pairs
-      source_url: https://en.wikipedia.org/wiki/Human_genome
-      source_value_text: 6.4 billion
-  source: https://en.wikipedia.org/wiki/Human_genome
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9186530/
+      source_value_text: 2 x 3,054,815,472 bp
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC9186530/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-human-genome
-    url: https://en.wikipedia.org/wiki/Human_genome
-    title: Human genome
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc9186530
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9186530/
+    title: PMC9186530
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2058,18 +2060,73 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
-- id: obs:information:entity-dvd
-  name: DVD
-  value: 4700000000.0
-  description: A single-layer DVD stores a few gigabytes, enough for a feature-length movie or software release.
+  qualifiers:
+    measurement: theoretical compact diploid nuclear encoding proxy
+    reference: twice the T2T-CHM13 nuclear reference span
+- id: obs:information:entity-wheat-genome-information
+  name: Bread wheat genome
+  value: 3625000000.0
+  description: Bread wheat carries three ancestral sets of chromosomes. Its Chinese Spring reference therefore includes related versions of many stretches of DNA, not just one copy of each ancestral stretch. The first reference assembly spanned 14.5 billion positions, nearly five times the single human reference on this scale. Allowing two bits for each position would take about 3.6 GB, before adding the information needed to mark gaps or identify where each chromosome starts.
   description_format: markdown
-  summary_short: A single-layer DVD stores a few gigabytes, enough for a feature-length movie or software release.
-  description_medium: A single-layer DVD stores a few gigabytes, enough for a feature-length movie or software release.
+  summary_short: Bare two-bit storage for the 14.5-billion-position Chinese Spring wheat reference span.
+  description_medium: Bread wheat carries three ancestral sets of chromosomes. Its Chinese Spring reference therefore includes related versions of many stretches of DNA, not just one copy of each ancestral stretch. The first reference assembly spanned 14.5 billion positions, nearly five times the single human reference on this scale. Allowing two bits for each position would take about 3.6 GB, before adding the information needed to mark gaps or identify where each chromosome starts.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Bread wheat genome
+    ingest_source: dataset/raw/curated/information.json
+    source_trace:
+      conversion_note: Divide the reference span by four for an idealized two-bit-per-position storage comparison.
+      derivation_note: 14.5e9 x 2 / 8 = 3.625e9 bytes
+      method: derived
+      original_value_text: '3625000000'
+      source_basis: Published IWGSC RefSeq v1.0 assembly span for bread wheat cultivar Chinese Spring.
+      source_locator: Alaux et al. (2018), An exhaustive data repository, IWGSC RefSeq v1.0
+      source_unit: assembly span in base pairs
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6097284/
+      source_value_text: 14.5 billion positions
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC6097284/
+  source_count: 2
+  sources:
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc6097284
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6097284/
+    title: PMC6097284
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-information-json
+    url: repo://dataset/raw/curated/information.json
+    title: dataset/raw/curated/information.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    assumption: Treat every position, including any gaps, as one unambiguous base and omit all metadata.
+    scope: One reference span including all three subgenomes; not a measured file size or a diploid cellular total.
+- id: obs:information:entity-dvd
+  name: DVD
+  value: 4700000000.0
+  description: 'A single-layer DVD-ROM is rated at 4.7 billion bytes, a decimal capacity often displayed by computers as about 4.38 GiB. The difference is a unit convention, not missing data: a gigabyte is 10^9 bytes, while a gibibyte is 2^30. The physical disc''s error correction and filesystem also reduce space available for files, so the printed capacity should not be read as usable payload.'
+  description_format: markdown
+  summary_short: A single-layer DVD-ROM is nominally rated at 4.7 billion bytes.
+  description_medium: 'A single-layer DVD-ROM is rated at 4.7 billion bytes, a decimal capacity often displayed by computers as about 4.38 GiB. The difference is a unit convention, not missing data: a gigabyte is 10^9 bytes, while a gibibyte is 2^30. The physical disc''s error correction and filesystem also reduce space available for files, so the printed capacity should not be read as usable payload.'
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2080,18 +2137,18 @@ items:
       conversion_note: Converted gigabytes to bytes.
       method: converted
       original_value_text: '4700000000.0'
-      source_basis: Reported single-layer DVD capacity.
+      source_basis: ECMA-TR/112-3 lists 4.7 Gbytes for single-layer DVD-ROM. The nominal decimal capacity is 4.7 billion bytes (about 4.38 GiB); usable file payload can be lower.
       source_unit: GB
-      source_url: https://en.wikipedia.org/wiki/DVD
+      source_url: https://www.ecma-international.org/wp-content/uploads/ECMA_TR-112-3_1st_edition_december_2023.pdf
       source_value_text: '4.7'
-  source: https://en.wikipedia.org/wiki/DVD
+  source: https://www.ecma-international.org/wp-content/uploads/ECMA_TR-112-3_1st_edition_december_2023.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-dvd
-    url: https://en.wikipedia.org/wiki/DVD
-    title: DVD
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-ecma-international-org-wp-content-uploads-ecma-tr-112-3-1st-edition-december-2023-pdf
+    url: https://www.ecma-international.org/wp-content/uploads/ECMA_TR-112-3_1st_edition_december_2023.pdf
+    title: ECMA TR-112-3 1st edition december 2023.pdf
+    publisher: www.ecma-international.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2108,40 +2165,93 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers: {}
-- id: obs:information:entity-lungfish-genome-information
-  name: Lungfish genome
-  value: 10750000000.0
-  description: The lungfish genome is larger still, climbing into double-digit gigabytes in a compact encoding.
+- id: obs:information:entity-axolotl-genome-information
+  name: Axolotl genome
+  value: 8100000000.0
+  description: This salamander's reference spans more than ten times as much DNA as the human reference, but that does not mean it needs ten times as many genes. Much of the extra length comes from repeated sequences, including copies left by mobile DNA. At two bits per position the 2018 assembly's span corresponds to 8.1 GB. That comparison counts the space taken by gaps as if their bases were known; it does not describe the published file's size.
   description_format: markdown
-  summary_short: The lungfish genome is larger still, climbing into double-digit gigabytes in a compact encoding.
-  description_medium: The lungfish genome is larger still, climbing into double-digit gigabytes in a compact encoding.
+  summary_short: Bare two-bit storage for the 32.4-billion-position 2018 axolotl reference span.
+  description_medium: This salamander's reference spans more than ten times as much DNA as the human reference, but that does not mean it needs ten times as many genes. Much of the extra length comes from repeated sequences, including copies left by mobile DNA. At two bits per position the 2018 assembly's span corresponds to 8.1 GB. That comparison counts the space taken by gaps as if their bases were known; it does not describe the published file's size.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Lungfish genome
+    canonical_name: Axolotl genome
+    ingest_source: dataset/raw/curated/information.json
+    source_trace:
+      conversion_note: Divide the reference span by four for an idealized two-bit-per-position storage comparison.
+      derivation_note: 32.4e9 x 2 / 8 = 8.10e9 bytes
+      method: derived
+      original_value_text: '8100000000'
+      source_basis: Published 2018 axolotl assembly span, including scaffold gaps.
+      source_locator: Nowoshilow et al. (2018), Table 1, Axolotl, Assembly size
+      source_unit: assembly span in base pairs
+      source_url: https://www.nature.com/articles/nature25458
+      source_value_text: 32.4 billion positions; 28.4 billion in contigs
+  source: https://www.nature.com/articles/nature25458
+  source_count: 2
+  sources:
+  - id: src:https-www-nature-com-articles-nature25458
+    url: https://www.nature.com/articles/nature25458
+    title: nature25458
+    publisher: www.nature.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-information-json
+    url: repo://dataset/raw/curated/information.json
+    title: dataset/raw/curated/information.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    assumption: Treat every position, including any gaps, as one unambiguous base and omit all metadata.
+    scope: Assembly span, not the number of resolved bases or the size of an assembly file.
+- id: obs:information:entity-lungfish-genome-information
+  name: Australian lungfish genome
+  value: 10750000000.0
+  description: 'The Australian lungfish has an exceptionally large genome: cytological chromosome DNA-content measurements imply about 43 billion base pairs in one haploid set. Researchers'' chromosome-level assembly is about 40 gigabases, close but not identical to that estimate because assembly length depends on what sequence can be resolved. The catalog''s 10.75-billion-byte figure is a theoretical two-bit encoding of the measured DNA content, not the size of the assembled genome files.'
+  description_format: markdown
+  summary_short: Australian lungfish DNA content is estimated at about 43 billion base pairs per haploid set.
+  description_medium: 'The Australian lungfish has an exceptionally large genome: cytological chromosome DNA-content measurements imply about 43 billion base pairs in one haploid set. Researchers'' chromosome-level assembly is about 40 gigabases, close but not identical to that estimate because assembly length depends on what sequence can be resolved. The catalog''s 10.75-billion-byte figure is a theoretical two-bit encoding of the measured DNA content, not the size of the assembled genome files.'
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Australian lungfish genome
     ingest_source: dataset/raw/curated/information.json
     source_trace:
       conversion_note: Used 2 bits per base pair and converted bits to bytes.
       derivation_note: bytes = base_pairs x 2 / 8
       method: derived
       original_value_text: '10750000000.0'
-      source_basis: Reported lungfish genome size.
+      source_basis: The Australian lungfish paper reports an approximately 43-Gb haploid genome-size estimate based on cytological DNA content; its chromosome-level assembly is about 40 Gb. This entry uses the cytometric genome-size estimate, not assembly length.
       source_unit: base pairs
-      source_url: https://en.wikipedia.org/wiki/Lungfish
+      source_url: https://www.nature.com/articles/s41586-021-03198-8
       source_value_text: 43 billion
-  source: https://en.wikipedia.org/wiki/Lungfish
+  source: https://www.nature.com/articles/s41586-021-03198-8
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-lungfish
-    url: https://en.wikipedia.org/wiki/Lungfish
-    title: Lungfish
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-nature-com-articles-s41586-021-03198-8
+    url: https://www.nature.com/articles/s41586-021-03198-8
+    title: s41586-021-03198-8
+    publisher: www.nature.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2161,14 +2271,14 @@ items:
 - id: obs:information:entity-blu-ray-disc-information
   name: Blu-ray Disc
   value: 25000000000.0
-  description: A single-layer Blu-ray Disc stores 25 gigabytes, comfortably above DVD scale.
+  description: A single-layer Blu-ray disc holds a nominal 25 billion bytes, more than five times a 4.7-billion-byte single-layer DVD. Its shorter-wavelength blue-violet laser reads smaller recorded features than DVD's red laser, helping fit more data on a disc of similar diameter. The rating is decimal capacity; formatting and error-correction structures mean it is not an exact measure of user files that can be written.
   description_format: markdown
-  summary_short: A single-layer Blu-ray Disc stores 25 gigabytes, comfortably above DVD scale.
-  description_medium: A single-layer Blu-ray Disc stores 25 gigabytes, comfortably above DVD scale.
+  summary_short: A single-layer Blu-ray disc is rated at 25 billion bytes.
+  description_medium: A single-layer Blu-ray disc holds a nominal 25 billion bytes, more than five times a 4.7-billion-byte single-layer DVD. Its shorter-wavelength blue-violet laser reads smaller recorded features than DVD's red laser, helping fit more data on a disc of similar diameter. The rating is decimal capacity; formatting and error-correction structures mean it is not an exact measure of user files that can be written.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2179,18 +2289,18 @@ items:
       conversion_note: Converted gigabytes to bytes.
       method: converted
       original_value_text: '25000000000.0'
-      source_basis: Reported single-layer Blu-ray capacity.
+      source_basis: ECMA-421 lists 25 Gbytes for single-layer BD-ROM and recordable Blu-ray media; capacity is nominal decimal bytes, not GiB or guaranteed file payload.
       source_unit: GB
-      source_url: https://en.wikipedia.org/wiki/Blu-ray
+      source_url: https://www.ecma-international.org/wp-content/uploads/ECMA-421_1st_edition_december_2022.pdf
       source_value_text: '25'
-  source: https://en.wikipedia.org/wiki/Blu-ray
+  source: https://www.ecma-international.org/wp-content/uploads/ECMA-421_1st_edition_december_2022.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-blu-ray
-    url: https://en.wikipedia.org/wiki/Blu-ray
-    title: Blu-ray
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-ecma-international-org-wp-content-uploads-ecma-421-1st-edition-december-2022-pdf
+    url: https://www.ecma-international.org/wp-content/uploads/ECMA-421_1st_edition_december_2022.pdf
+    title: ECMA-421 1st edition december 2022.pdf
+    publisher: www.ecma-international.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2210,14 +2320,14 @@ items:
 - id: obs:information:scenario-information-gpt-3-generated-text-day-proxy
   name: All GPT-3 generated text in one day (plain-text proxy)
   value: 27000000000.0
-  description: OpenAI said GPT-3-powered applications were generating billions of words each day, which corresponds to only tens of gigabytes as plain text.
+  description: 'OpenAI reported that applications powered by GPT-3 were generating more than 4.5 billion words per day. Applying the catalog''s assumption of six bytes per word, including spaces and punctuation, gives a plain-text proxy of 27 billion bytes. It is not a measurement of model output storage or network traffic: word lengths vary, and tokenization, formatting, compression, and non-text outputs are outside this deliberately scoped estimate.'
   description_format: markdown
-  summary_short: OpenAI said GPT-3-powered applications were generating billions of words each day, which corresponds to only tens of gigabytes as plain text.
-  description_medium: OpenAI said GPT-3-powered applications were generating billions of words each day, which corresponds to only tens of gigabytes as plain text.
+  summary_short: A stated text-size assumption turns 4.5 billion daily words into a 27 GB proxy.
+  description_medium: 'OpenAI reported that applications powered by GPT-3 were generating more than 4.5 billion words per day. Applying the catalog''s assumption of six bytes per word, including spaces and punctuation, gives a plain-text proxy of 27 billion bytes. It is not a measurement of model output storage or network traffic: word lengths vary, and tokenization, formatting, compression, and non-text outputs are outside this deliberately scoped estimate.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2228,7 +2338,7 @@ items:
       derivation_note: bytes = words_per_day x assumed_plain_text_bytes_per_word
       method: derived
       original_value_text: '27000000000.0'
-      source_basis: Derived from OpenAI's report that GPT-3 applications were generating more than 4.5 billion words per day.
+      source_basis: Scenario derived from OpenAI's report of more than 4.5 billion words generated per day by GPT-3-powered applications, multiplied by the stated assumption of 6 bytes per word including separators. This is a plain-text proxy, not measured stored or transmitted data.
       source_unit: bytes
       source_url: https://openai.com/index/gpt-3-apps/
       source_value_text: 4.5 billion words/day x 6 bytes/word
@@ -2261,14 +2371,14 @@ items:
 - id: obs:information:entity-paris-japonica-genome-information
   name: Paris japonica genome
   value: 37250000000.0
-  description: Paris japonica has one of the largest known genomes, tens of gigabytes even in a compact encoding.
+  description: The Japanese woodland plant Paris japonica has about 149 billion base pairs' worth of DNA in a haploid nucleus, estimated by measuring DNA fluorescence with [flow cytometry](https://en.wikipedia.org/wiki/Flow_cytometry). That is roughly 46 times the approximately 3.2-billion-base human haploid genome. The value is a cytometric DNA-content estimate rather than a sequenced assembly; at two bits per base, its theoretical packed sequence is about 37.25 billion bytes, before any file overhead.
   description_format: markdown
-  summary_short: Paris japonica has one of the largest known genomes, tens of gigabytes even in a compact encoding.
-  description_medium: Paris japonica has one of the largest known genomes, tens of gigabytes even in a compact encoding.
+  summary_short: Flow cytometry estimates this plant's haploid DNA content at about 149 billion base pairs.
+  description_medium: The Japanese woodland plant Paris japonica has about 149 billion base pairs' worth of DNA in a haploid nucleus, estimated by measuring DNA fluorescence with [flow cytometry](https://en.wikipedia.org/wiki/Flow_cytometry). That is roughly 46 times the approximately 3.2-billion-base human haploid genome. The value is a cytometric DNA-content estimate rather than a sequenced assembly; at two bits per base, its theoretical packed sequence is about 37.25 billion bytes, before any file overhead.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2280,18 +2390,18 @@ items:
       derivation_note: bytes = base_pairs x 2 / 8
       method: derived
       original_value_text: '37250000000.0'
-      source_basis: Reported Paris japonica genome size.
+      source_basis: Pellicer et al. measured a 1C value of 152.23 pg in Paris japonica by flow cytometry, equivalent to about 149 gigabase pairs. This is a cytometric haploid DNA-content estimate, not a sequenced assembly length.
       source_unit: base pairs
-      source_url: https://en.wikipedia.org/wiki/Paris_japonica
+      source_url: https://doi.org/10.1111/j.1095-8339.2010.01072.x
       source_value_text: 149 billion
-  source: https://en.wikipedia.org/wiki/Paris_japonica
+  source: https://doi.org/10.1111/j.1095-8339.2010.01072.x
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-paris-japonica
-    url: https://en.wikipedia.org/wiki/Paris_japonica
-    title: Paris japonica
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-doi-org-10-1111-j-1095-8339-2010-01072-x
+    url: https://doi.org/10.1111/j.1095-8339.2010.01072.x
+    title: j.1095-8339.2010.01072.x
+    publisher: doi.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2311,14 +2421,14 @@ items:
 - id: obs:information:entity-dual-layer-blu-ray-disc
   name: Dual-layer Blu-ray Disc
   value: 50000000000.0
-  description: A dual-layer Blu-ray Disc doubles the capacity to 50 gigabytes.
+  description: A dual-layer Blu-ray disc is rated at 50 billion bytes, twice the nominal capacity of a single-layer Blu-ray. The two recording layers are read optically through the disc, letting a familiar 12-centimeter format hold substantially more without doubling its diameter. As with other media labels, this is decimal capacity, not a promise of 50 billion bytes free for files after formatting and recording structures.
   description_format: markdown
-  summary_short: A dual-layer Blu-ray Disc doubles the capacity to 50 gigabytes.
-  description_medium: A dual-layer Blu-ray Disc doubles the capacity to 50 gigabytes.
+  summary_short: Two-layer Blu-ray media are nominally rated at 50 billion bytes.
+  description_medium: A dual-layer Blu-ray disc is rated at 50 billion bytes, twice the nominal capacity of a single-layer Blu-ray. The two recording layers are read optically through the disc, letting a familiar 12-centimeter format hold substantially more without doubling its diameter. As with other media labels, this is decimal capacity, not a promise of 50 billion bytes free for files after formatting and recording structures.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2329,18 +2439,18 @@ items:
       conversion_note: Converted gigabytes to bytes.
       method: converted
       original_value_text: '50000000000.0'
-      source_basis: Reported dual-layer Blu-ray capacity.
+      source_basis: ECMA-421 lists 50 Gbytes for dual-layer BD-ROM and recordable Blu-ray media; capacity is nominal decimal bytes, not GiB or guaranteed file payload.
       source_unit: GB
-      source_url: https://en.wikipedia.org/wiki/Blu-ray
+      source_url: https://www.ecma-international.org/wp-content/uploads/ECMA-421_1st_edition_december_2022.pdf
       source_value_text: '50'
-  source: https://en.wikipedia.org/wiki/Blu-ray
+  source: https://www.ecma-international.org/wp-content/uploads/ECMA-421_1st_edition_december_2022.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-blu-ray
-    url: https://en.wikipedia.org/wiki/Blu-ray
-    title: Blu-ray
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-ecma-international-org-wp-content-uploads-ecma-421-1st-edition-december-2022-pdf
+    url: https://www.ecma-international.org/wp-content/uploads/ECMA-421_1st_edition_december_2022.pdf
+    title: ECMA-421 1st edition december 2022.pdf
+    publisher: www.ecma-international.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2360,14 +2470,14 @@ items:
 - id: obs:information:entity-uhd-blu-ray-disc
   name: UHD Blu-ray Disc
   value: 100000000000.0
-  description: Triple-layer Ultra HD Blu-ray media reaches 100 gigabytes.
+  description: Triple-layer Ultra HD Blu-ray media reach a nominal 100 billion bytes, about four times a single-layer Blu-ray. The additional layers let the disc carry high-resolution video and associated sound without implying that every movie uses all available capacity. This is a decimal media rating; the catalog records the disc's nominal information capacity, not the compressed size of a particular film or free space after filesystem overhead.
   description_format: markdown
-  summary_short: Triple-layer Ultra HD Blu-ray media reaches 100 gigabytes.
-  description_medium: Triple-layer Ultra HD Blu-ray media reaches 100 gigabytes.
+  summary_short: Triple-layer Ultra HD Blu-ray media hold a nominal 100 billion bytes.
+  description_medium: Triple-layer Ultra HD Blu-ray media reach a nominal 100 billion bytes, about four times a single-layer Blu-ray. The additional layers let the disc carry high-resolution video and associated sound without implying that every movie uses all available capacity. This is a decimal media rating; the catalog records the disc's nominal information capacity, not the compressed size of a particular film or free space after filesystem overhead.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2377,19 +2487,19 @@ items:
     source_trace:
       conversion_note: Converted gigabytes to bytes.
       method: converted
-      original_value_text: '100000000000.0'
-      source_basis: Reported UHD Blu-ray triple-layer capacity.
+      original_value_text: '100000000000'
+      source_basis: The Blu-ray Disc Association's specification announcement gives a nominal triple-layer capacity of 100 GB, or 100 billion bytes, not guaranteed usable payload.
       source_unit: GB
-      source_url: https://en.wikipedia.org/wiki/Ultra_HD_Blu-ray
+      source_url: https://us.blu-raydisc.com/wp-content/uploads/sites/2/2019/09/20150513-BDA-Completes-UHD-BD-Spec1.pdf
       source_value_text: '100'
-  source: https://en.wikipedia.org/wiki/Ultra_HD_Blu-ray
+  source: https://us.blu-raydisc.com/wp-content/uploads/sites/2/2019/09/20150513-BDA-Completes-UHD-BD-Spec1.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-ultra-hd-blu-ray
-    url: https://en.wikipedia.org/wiki/Ultra_HD_Blu-ray
-    title: Ultra HD Blu-ray
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-us-blu-raydisc-com-wp-content-uploads-sites-2-2019-09-20150513-bda-completes-uhd-bd-spec1-pdf
+    url: https://us.blu-raydisc.com/wp-content/uploads/sites/2/2019/09/20150513-BDA-Completes-UHD-BD-Spec1.pdf
+    title: 20150513-BDA-Completes-UHD-BD-Spec1.pdf
+    publisher: us.blu-raydisc.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2409,14 +2519,14 @@ items:
 - id: obs:information:entity-1tb-microsdxc-card
   name: 1 TB microSDXC card
   value: 1000000000000.0
-  description: A one-terabyte microSD card compresses enormous storage into something smaller than a fingernail.
+  description: A 1 TB microSDXC card packages a trillion nominal bytes on a chip smaller than a fingernail. The capacity uses decimal terabytes; devices that display binary units show roughly 931 GiB before formatting and reserved space. This is a product-class example, not a guaranteed free-space figure, and the card's tiny size says nothing about transfer speed or endurance, which depend on separate specifications.
   description_format: markdown
-  summary_short: A one-terabyte microSD card compresses enormous storage into something smaller than a fingernail.
-  description_medium: A one-terabyte microSD card compresses enormous storage into something smaller than a fingernail.
+  summary_short: A commercial 1 TB microSDXC card is rated at one trillion bytes.
+  description_medium: A 1 TB microSDXC card packages a trillion nominal bytes on a chip smaller than a fingernail. The capacity uses decimal terabytes; devices that display binary units show roughly 931 GiB before formatting and reserved space. This is a product-class example, not a guaranteed free-space figure, and the card's tiny size says nothing about transfer speed or endurance, which depend on separate specifications.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2427,18 +2537,18 @@ items:
       conversion_note: Converted terabytes to bytes.
       method: converted
       original_value_text: '1000000000000.0'
-      source_basis: Representative one-terabyte microSDXC capacity.
+      source_basis: Samsung's EVO Plus microSDXC product lineup includes a 1 TB card. The catalog uses the nominal decimal capacity (10^12 bytes), not a promise of exactly that much free space after formatting.
       source_unit: TB
-      source_url: https://en.wikipedia.org/wiki/SD_card
+      source_url: https://download.semiconductor.samsung.com/resources/data-sheet/2024_Samsung_Data_sheet_microSD_Card_EVO_Plus_v2.1_10139817901742.pdf
       source_value_text: '1'
-  source: https://en.wikipedia.org/wiki/SD_card
+  source: https://download.semiconductor.samsung.com/resources/data-sheet/2024_Samsung_Data_sheet_microSD_Card_EVO_Plus_v2.1_10139817901742.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-sd-card
-    url: https://en.wikipedia.org/wiki/SD_card
-    title: SD card
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-download-semiconductor-samsung-com-resources-data-sheet-2024-samsung-data-sheet-microsd-card-evo-plus-v2-1-10139817901742-pdf
+    url: https://download.semiconductor.samsung.com/resources/data-sheet/2024_Samsung_Data_sheet_microSD_Card_EVO_Plus_v2.1_10139817901742.pdf
+    title: 2024 Samsung Data sheet microSD Card EVO Plus v2.1 10139817901742.pdf
+    publisher: download.semiconductor.samsung.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2458,14 +2568,14 @@ items:
 - id: obs:information:entity-lto-9-tape
   name: LTO-9 tape
   value: 18000000000000.0
-  description: One modern LTO-9 tape stores eighteen terabytes uncompressed.
+  description: An LTO-9 cartridge stores 18 TB of native data on magnetic tape, a medium designed for large archives and backup libraries rather than instant random access. Vendors also advertise up to 45 TB assuming 2.5-to-1 data compression, but that depends on the contents and is not the native capacity shown here. Decimal terabytes are used, so the figure is 18 trillion bytes before filesystem overhead.
   description_format: markdown
-  summary_short: One modern LTO-9 tape stores eighteen terabytes uncompressed.
-  description_medium: One modern LTO-9 tape stores eighteen terabytes uncompressed.
+  summary_short: An LTO-9 cartridge stores 18 TB natively, without compression.
+  description_medium: An LTO-9 cartridge stores 18 TB of native data on magnetic tape, a medium designed for large archives and backup libraries rather than instant random access. Vendors also advertise up to 45 TB assuming 2.5-to-1 data compression, but that depends on the contents and is not the native capacity shown here. Decimal terabytes are used, so the figure is 18 trillion bytes before filesystem overhead.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2476,18 +2586,18 @@ items:
       conversion_note: Converted terabytes to bytes.
       method: converted
       original_value_text: '18000000000000.0'
-      source_basis: Reported LTO-9 native tape capacity.
+      source_basis: HPE specifies 18 TB native capacity for LTO-9; the separately advertised 45 TB assumes 2.5:1 data compression and is not counted here. Decimal TB is used.
       source_unit: TB
-      source_url: https://en.wikipedia.org/wiki/Linear_Tape-Open
+      source_url: https://www.hpe.com/us/en/collaterals/collateral.c04123270.html
       source_value_text: '18'
-  source: https://en.wikipedia.org/wiki/Linear_Tape-Open
+  source: https://www.hpe.com/us/en/collaterals/collateral.c04123270.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-linear-tape-open
-    url: https://en.wikipedia.org/wiki/Linear_Tape-Open
-    title: Linear Tape-Open
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-hpe-com-us-en-collaterals-collateral-c04123270-html
+    url: https://www.hpe.com/us/en/collaterals/collateral.c04123270.html
+    title: collateral.c04123270.html
+    publisher: www.hpe.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2607,14 +2717,14 @@ items:
 - id: obs:information:scenario-information-youtube-uploads-one-year-proxy
   name: One year of YouTube uploads (compressed-video proxy)
   value: 2.9565e+17
-  description: At YouTube's reported upload rate, one year of new uploads is already a few tenths of an exabyte even under a modest compression assumption.
+  description: YouTube says more than 500 hours of video are uploaded each minute. If that rate continued for a 365-day year, and every hour averaged 2.5 megabits per second, the encoded stream would total about 296 petabytes in decimal units. The bitrate is a scenario assumption, not a YouTube measurement; actual uploads vary in resolution, encoding, duplication, retention, and processing, so this is neither stored-data accounting nor a lower bound.
   description_format: markdown
-  summary_short: At YouTube's reported upload rate, one year of new uploads is already a few tenths of an exabyte even under a modest compression assumption.
-  description_medium: At YouTube's reported upload rate, one year of new uploads is already a few tenths of an exabyte even under a modest compression assumption.
+  summary_short: At 500 upload-hours per minute and an assumed 2.5 Mbit/s, a year's stream totals about 296 PB.
+  description_medium: YouTube says more than 500 hours of video are uploaded each minute. If that rate continued for a 365-day year, and every hour averaged 2.5 megabits per second, the encoded stream would total about 296 petabytes in decimal units. The bitrate is a scenario assumption, not a YouTube measurement; actual uploads vary in resolution, encoding, duplication, retention, and processing, so this is neither stored-data accounting nor a lower bound.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2625,7 +2735,7 @@ items:
       derivation_note: bytes = upload_hours_per_minute x minutes_per_year x seconds_per_hour x bitrate / 8
       method: derived
       original_value_text: '2.9565e+17'
-      source_basis: Derived from YouTube's reported upload rate of more than 500 hours of video every minute.
+      source_basis: Scenario derived from YouTube's report of more than 500 upload-hours per minute, using 365 days and the explicitly assumed constant average encoded bitrate of 2.5 Mbit/s. This estimates compressed-video bytes, not YouTube's actual stored files or network traffic.
       source_unit: bytes
       source_url: https://blog.youtube/news-and-events/youtube-turns-20/
       source_value_text: 500 hours/minute x 365 days/year x 2.5 Mbit/s
@@ -2658,14 +2768,14 @@ items:
 - id: obs:information:scenario-information-youtube-tv-watchday-proxy
   name: One day of YouTube viewing on TVs (compressed-video proxy)
   value: 3.6e+18
-  description: YouTube says viewers now watch over a billion hours a day on TVs, which corresponds to several exabytes of delivered video even at a modest streaming bitrate.
+  description: 'YouTube reported that viewers watch over one billion hours a day on televisions. At a constant assumed delivery rate of 8 megabits per second, that viewing corresponds to 3.6 exabytes of decimal video transfer in a day. This is a bitrate-based scenario, not measured network traffic: streams adapt to screens and connections, and the estimate covers TV viewing only, not every device or unique video stored.'
   description_format: markdown
-  summary_short: YouTube says viewers now watch over a billion hours a day on TVs, which corresponds to several exabytes of delivered video even at a modest streaming bitrate.
-  description_medium: YouTube says viewers now watch over a billion hours a day on TVs, which corresponds to several exabytes of delivered video even at a modest streaming bitrate.
+  summary_short: A billion TV viewing-hours at an assumed 8 Mbit/s implies 3.6 EB of video transfer.
+  description_medium: 'YouTube reported that viewers watch over one billion hours a day on televisions. At a constant assumed delivery rate of 8 megabits per second, that viewing corresponds to 3.6 exabytes of decimal video transfer in a day. This is a bitrate-based scenario, not measured network traffic: streams adapt to screens and connections, and the estimate covers TV viewing only, not every device or unique video stored.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2676,7 +2786,7 @@ items:
       derivation_note: bytes = watched_hours_per_day x seconds_per_hour x bitrate / 8
       method: derived
       original_value_text: '3.6e+18'
-      source_basis: Derived from YouTube's report that over one billion hours are watched on TVs daily.
+      source_basis: Scenario derived from YouTube's report of over one billion viewing-hours per day on TVs, using the explicitly assumed constant delivered bitrate of 8 Mbit/s. This estimates transfer volume, not unique stored video or total viewing across devices.
       source_unit: bytes
       source_url: https://blog.youtube/inside-youtube/our-big-bets-for-2025/
       source_value_text: 1 billion hours/day x 8 Mbit/s
@@ -2708,15 +2818,15 @@ items:
     measurement: streamed video transfer proxy
 - id: obs:information:scenario-information-all-human-dna-on-earth-proxy
   name: All human DNA on Earth (compact sequence proxy)
-  value: 1.312e+19
-  description: Multiplying a compact human diploid genome by everyone alive today pushes total human genetic sequence information into the exabyte-to-zettabyte gap.
+  value: 1.25e+19
+  description: Suppose you kept one compact digital copy of a nuclear genome for each of the roughly 8.2 billion people alive in 2024. Treat each copy as about 1.53 billion bytes and the total would be roughly twelve and a half exabytes. This is a thought experiment about storage. It does not count the DNA in every cell, and it keeps separate copies rather than compressing sequences people share.
   description_format: markdown
-  summary_short: Multiplying a compact human diploid genome by everyone alive today pushes total human genetic sequence information into the exabyte-to-zettabyte gap.
-  description_medium: Multiplying a compact human diploid genome by everyone alive today pushes total human genetic sequence information into the exabyte-to-zettabyte gap.
+  summary_short: One compact nuclear genome copy per person in 2024 is a hypothetical 12.5 exabytes.
+  description_medium: Suppose you kept one compact digital copy of a nuclear genome for each of the roughly 8.2 billion people alive in 2024. Treat each copy as about 1.53 billion bytes and the total would be roughly twelve and a half exabytes. This is a thought experiment about storage. It does not count the DNA in every cell, and it keeps separate copies rather than compressing sequences people share.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2726,18 +2836,18 @@ items:
     source_trace:
       derivation_note: bytes = population x compact_diploid_genome_bytes
       method: derived
-      original_value_text: '1.312e+19'
-      source_basis: Derived from an 8.2 billion world population and the compact-information estimate for one human diploid genome already used elsewhere in this dataset.
-      source_unit: bytes
-      source_url: https://www.un.org/en/global-issues/population
-      source_value_text: 8.2 billion people x 1.6 GB/diploid genome
-  source: https://www.un.org/en/global-issues/population
+      original_value_text: '12500000000000000000'
+      source_basis: UN World Population Prospects 2024 reports about 8.2 billion people in 2024. Use the T2T-CHM13-based diploid proxy of 1,527,407,736 bytes per person.
+      source_unit: people and bytes per person
+      source_url: https://population.un.org/wpp/assets/Files/WPP2024_Key-Messages.pdf
+      source_value_text: 8.2 billion people x approximately 1.527 GB per compact nuclear genome
+  source: https://population.un.org/wpp/assets/Files/WPP2024_Key-Messages.pdf
   source_count: 2
   sources:
-  - id: src:https-www-un-org-en-global-issues-population
-    url: https://www.un.org/en/global-issues/population
-    title: population
-    publisher: www.un.org
+  - id: src:https-population-un-org-wpp-assets-files-wpp2024-key-messages-pdf
+    url: https://population.un.org/wpp/assets/Files/WPP2024_Key-Messages.pdf
+    title: WPP2024 Key-Messages.pdf
+    publisher: population.un.org
     license_text: null
     source_class: official_dataset
     source_type: web_page
@@ -2755,5 +2865,5 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    assumption: 1.6 gigabytes per diploid genome
-    measurement: compact sequence-information proxy
+    assumption: one unchanged diploid reference-length copy per person, no cross-person compression
+    measurement: hypothetical compact nuclear sequence storage

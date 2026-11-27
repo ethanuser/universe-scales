@@ -1689,15 +1689,15 @@ items:
   qualifiers: {}
 - id: obs:visual-angle:scenario-visual-angle-credit-card-30cm
   name: Credit card at 30 cm
-  value: 0.2792526803190927
-  description: A credit card at arm's length is small but still easy to identify by shape.
+  value: 0.28342076592351
+  description: A card at 30 centimeters takes up about sixteen degrees across its long side, enough of the view to cover several fingertips held at the same distance. Tilting the card would make it look narrower. This comparison keeps the card square to your view and uses the standardized 85.60 millimeter width shared by ID-1 cards and the TD1 travel document in the source.
   description_format: markdown
   summary_short: A credit card at arm's length is small but still easy to identify by shape.
-  description_medium: A credit card at arm's length is small but still easy to identify by shape.
+  description_medium: A card at 30 centimeters takes up about sixteen degrees across its long side, enough of the view to cover several fingertips held at the same distance. Tilting the card would make it look narrower. This comparison keeps the card square to your view and uses the standardized 85.60 millimeter width shared by ID-1 cards and the TD1 travel document in the source.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1705,21 +1705,22 @@ items:
     canonical_name: Credit card at 30 cm
     ingest_source: dataset/raw/curated/visual-angle.json
     source_trace:
-      conversion_note: Converted degrees to radians.
+      conversion_note: Calculated in radians.
+      derivation_note: theta = 2 atan(0.08560 / (2 * 0.30))
       method: derived
-      original_value_text: '0.2792526803190927'
-      source_basis: Representative credit-card apparent size at 30 cm.
-      source_unit: deg
-      source_url: https://en.wikipedia.org/wiki/Credit_card
-      source_value_text: 16 deg
-  source: https://en.wikipedia.org/wiki/Credit_card
+      original_value_text: '0.28342076592351'
+      source_basis: ICAO Doc 9303 Part 5 gives a nominal TD1 card width of 85.60 mm, matching ID-1. Viewing distance is the stated scenario.
+      source_unit: see source figure
+      source_url: https://www.icao.int/sites/default/files/publications/DocSeries/9303_p5_cons_en.pdf
+      source_value_text: 85.60 mm standard width; 300 mm viewing distance
+  source: https://www.icao.int/sites/default/files/publications/DocSeries/9303_p5_cons_en.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-credit-card
-    url: https://en.wikipedia.org/wiki/Credit_card
-    title: Credit card
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-icao-int-sites-default-files-publications-docseries-9303-p5-cons-en-pdf
+    url: https://www.icao.int/sites/default/files/publications/DocSeries/9303_p5_cons_en.pdf
+    title: 9303 p5 cons en.pdf
+    publisher: www.icao.int
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1735,18 +1736,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: long-side width, centered and face-on
 - id: obs:visual-angle:entity-orion-width-visual-angle
   name: Orion constellation width
-  value: 0.3141592653589793
-  description: Orion stretches across a large patch of the winter sky.
+  value: 0.32473522032598
+  description: Draw a line from rusty-red Betelgeuse to blue-white Rigel on a clear night. It spans almost nineteen degrees, a little under forty full-Moon diameters. Those two stars trace a diagonal across the familiar figure of Orion, not the full outline of the official constellation. Like a width across a photograph, their separation here describes an angle in your view, not a distance between the stars.
   description_format: markdown
   summary_short: Orion stretches across a large patch of the winter sky.
-  description_medium: Orion stretches across a large patch of the winter sky.
+  description_medium: Draw a line from rusty-red Betelgeuse to blue-white Rigel on a clear night. It spans almost nineteen degrees, a little under forty full-Moon diameters. Those two stars trace a diagonal across the familiar figure of Orion, not the full outline of the official constellation. Like a width across a photograph, their separation here describes an angle in your view, not a distance between the stars.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1754,21 +1756,22 @@ items:
     canonical_name: Orion constellation width
     ingest_source: dataset/raw/curated/visual-angle.json
     source_trace:
-      conversion_note: Converted degrees to radians.
+      conversion_note: Calculated in radians.
+      derivation_note: cos(theta) = sin(dec1)*sin(dec2) + cos(dec1)*cos(dec2)*cos(ra1-ra2)
       method: derived
-      original_value_text: '0.3141592653589793'
-      source_basis: Representative angular width of Orion.
-      source_unit: deg
-      source_url: https://en.wikipedia.org/wiki/Orion_(constellation)
-      source_value_text: 18 deg
-  source: https://en.wikipedia.org/wiki/Orion_(constellation)
+      original_value_text: '0.32473522032598'
+      source_basis: Angular separation of Betelgeuse and Rigel calculated from the two catalog positions in the Spanish Virtual Observatory SASDABA table.
+      source_unit: see source figure
+      source_url: https://sdc.cab.inta-csic.es/sasdaba/jsp/result.jsp?date_end=2020-05-31&date_ini=2018-01-29&fecha=1&obj_id=&origen=search.jsp&submit=Send
+      source_value_text: Betelgeuse (88.79294, +7.40706 deg); Rigel (78.63447, -8.20164 deg)
+  source: https://sdc.cab.inta-csic.es/sasdaba/jsp/result.jsp?date_end=2020-05-31&date_ini=2018-01-29&fecha=1&obj_id=&origen=search.jsp&submit=Send
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-orion-constellation
-    url: https://en.wikipedia.org/wiki/Orion_(constellation)
-    title: Orion (constellation)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-sdc-cab-inta-csic-es-sasdaba-jsp-result-jsp-date-end-2020-05-31-date-ini-2018-01-29-fecha-1-obj-id-origen-search-jsp-submit-send
+    url: https://sdc.cab.inta-csic.es/sasdaba/jsp/result.jsp?date_end=2020-05-31&date_ini=2018-01-29&fecha=1&obj_id=&origen=search.jsp&submit=Send
+    title: result.jsp
+    publisher: sdc.cab.inta-csic.es
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1784,18 +1787,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: great-circle angle from Betelgeuse to Rigel, not the official constellation boundary
 - id: obs:visual-angle:scenario-visual-angle-book-page-reading
   name: Book page at reading distance
-  value: 0.3490658503988659
-  description: A page in a book spans a comfortable reading angle at close distance.
+  value: 0.3488010674131654
+  description: An A5 page held square to your gaze at 42 centimeters spans about twenty degrees from left edge to right edge. That whole page is much wider than the small central patch where you see fine detail best. Your eyes move in jumps across a line to bring the next words into that patch. The page size is standardized; the viewing distance is an example, not a rule for reading.
   description_format: markdown
   summary_short: A page in a book spans a comfortable reading angle at close distance.
-  description_medium: A page in a book spans a comfortable reading angle at close distance.
+  description_medium: An A5 page held square to your gaze at 42 centimeters spans about twenty degrees from left edge to right edge. That whole page is much wider than the small central patch where you see fine detail best. Your eyes move in jumps across a line to bring the next words into that patch. The page size is standardized; the viewing distance is an example, not a rule for reading.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1803,21 +1807,22 @@ items:
     canonical_name: Book page at reading distance
     ingest_source: dataset/raw/curated/visual-angle.json
     source_trace:
-      conversion_note: Converted degrees to radians.
+      conversion_note: Calculated in radians.
+      derivation_note: theta = 2 atan(0.148 / (2 * 0.42))
       method: derived
-      original_value_text: '0.3490658503988659'
-      source_basis: Representative book-page apparent size while reading.
-      source_unit: deg
-      source_url: https://en.wikipedia.org/wiki/Book
-      source_value_text: 20 deg
-  source: https://en.wikipedia.org/wiki/Book
+      original_value_text: '0.3488010674131654'
+      source_basis: ISO 216 A5 short side, 148 mm; 42 cm is the viewing distance chosen for the example.
+      source_unit: see source figure
+      source_url: https://www.iso.org/standard/36631.html
+      source_value_text: 148 mm width (ISO A5); 420 mm illustrative distance
+  source: https://www.iso.org/standard/36631.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-book
-    url: https://en.wikipedia.org/wiki/Book
-    title: Book
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-iso-org-standard-36631-html
+    url: https://www.iso.org/standard/36631.html
+    title: 36631.html
+    publisher: www.iso.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1833,18 +1838,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: width of an A5 page held face-on
 - id: obs:visual-angle:scenario-doorway-at-2m
   name: Doorway at 2 m
-  value: 0.5
-  description: A doorway seen from a couple of meters away spans a substantial fraction of a radian.
+  value: 0.40199743009433603
+  description: Look straight through an accessible doorway from two meters back and an 815 millimeter opening spans about twenty-three degrees. The width is the clear passage with the hinged door open, not the width of the door slab. Stepping closer would enlarge its apparent width without changing what can pass through. The benchmark uses the minimum clear width in the referenced U.S. accessibility standard.
   description_format: markdown
   summary_short: A doorway seen from a couple of meters away spans a substantial fraction of a radian.
-  description_medium: A doorway seen from a couple of meters away spans a substantial fraction of a radian.
+  description_medium: Look straight through an accessible doorway from two meters back and an 815 millimeter opening spans about twenty-three degrees. The width is the clear passage with the hinged door open, not the width of the door slab. Stepping closer would enlarge its apparent width without changing what can pass through. The benchmark uses the minimum clear width in the referenced U.S. accessibility standard.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1852,21 +1858,22 @@ items:
     canonical_name: Doorway at 2 m
     ingest_source: dataset/raw/curated/visual-angle.json
     source_trace:
-      derivation_note: theta ~ size / distance for moderate angles
+      conversion_note: Calculated in radians.
+      derivation_note: theta = 2 atan(0.815 / (2 * 2))
       method: derived
-      original_value_text: '0.5'
-      source_basis: Representative apparent width from doorway size and distance.
-      source_unit: rad
-      source_url: https://en.wikipedia.org/wiki/Door
-      source_value_text: '0.5'
-  source: https://en.wikipedia.org/wiki/Door
+      original_value_text: '0.40199743009433603'
+      source_basis: U.S. Access Board ADA Standards section 404.2.3, published metric clear width used for a face-on illustrative viewing geometry.
+      source_unit: see source figure
+      source_url: https://www.access-board.gov/guidelines-and-standards/buildings-and-sites/about-the-ada-standards/ada-standards/#404-2-3-clear-width
+      source_value_text: 815 mm published metric minimum clear width; 2 m distance
+  source: https://www.access-board.gov/guidelines-and-standards/buildings-and-sites/about-the-ada-standards/ada-standards/#404-2-3-clear-width
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-door
-    url: https://en.wikipedia.org/wiki/Door
-    title: Door
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-access-board-gov-guidelines-and-standards-buildings-and-sites-about-the-ada-standards-ada-standards-404-2-3-clear-width
+    url: https://www.access-board.gov/guidelines-and-standards/buildings-and-sites/about-the-ada-standards/ada-standards/#404-2-3-clear-width
+    title: ada-standards
+    publisher: www.access-board.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1882,7 +1889,8 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: clear-width angle from a point centered on the opening
 - id: obs:visual-angle:scenario-windshield-visual-angle
   name: Car windshield from driver seat
   value: 1.0
@@ -1933,15 +1941,15 @@ items:
   qualifiers: {}
 - id: obs:visual-angle:entity-vr-headset-fov
   name: VR headset field of view
-  value: 1.9
-  description: Wide VR headsets approach two radians of apparent horizontal span.
+  value: 1.9198621771937625
+  description: Meta specifies 110 degrees of horizontal field of view for the Quest 3. That is the width of the virtual scene the optics can show, not the angle at which each eye sees its own display by itself. A headset still leaves part of normal peripheral vision outside the image, and the visible edge can shift with how the headset sits against the face.
   description_format: markdown
   summary_short: Wide VR headsets approach two radians of apparent horizontal span.
-  description_medium: Wide VR headsets approach two radians of apparent horizontal span.
+  description_medium: Meta specifies 110 degrees of horizontal field of view for the Quest 3. That is the width of the virtual scene the optics can show, not the angle at which each eye sees its own display by itself. A headset still leaves part of normal peripheral vision outside the image, and the visible edge can shift with how the headset sits against the face.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1951,19 +1959,19 @@ items:
     source_trace:
       conversion_note: Converted degrees to radians.
       method: derived
-      original_value_text: '1.9'
-      source_basis: Representative VR headset field of view.
+      original_value_text: '1.9198621771937625'
+      source_basis: Meta Quest 3 manufacturer horizontal FOV specification.
       source_unit: deg
-      source_url: https://en.wikipedia.org/wiki/Virtual_reality_headset
-      source_value_text: 110 deg
-  source: https://en.wikipedia.org/wiki/Virtual_reality_headset
+      source_url: https://developers.meta.com/vr/essentials/compare-devices/
+      source_value_text: 110 deg horizontal
+  source: https://developers.meta.com/vr/essentials/compare-devices/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-virtual-reality-headset
-    url: https://en.wikipedia.org/wiki/Virtual_reality_headset
-    title: Virtual reality headset
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-developers-meta-com-vr-essentials-compare-devices
+    url: https://developers.meta.com/vr/essentials/compare-devices/
+    title: compare-devices
+    publisher: developers.meta.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1979,18 +1987,20 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: horizontal field of view
+    model: Meta Quest 3
 - id: obs:visual-angle:entity-human-horizontal-visual-field
   name: Human horizontal visual field
-  value: 3.1
-  description: Human peripheral vision spans a little over three radians horizontally.
+  value: 3.141592653589793
+  description: Look straight ahead without moving your eyes. Together the eyes can detect things across roughly a half-circle, though the far edges do not resolve fine detail the way the center does. The region visible to both eyes at once is narrower than the total field. The plotted 180 degrees is the low end of a clinical reference range, not a universal boundary or a measure of eye movements.
   description_format: markdown
   summary_short: Human peripheral vision spans a little over three radians horizontally.
-  description_medium: Human peripheral vision spans a little over three radians horizontally.
+  description_medium: Look straight ahead without moving your eyes. Together the eyes can detect things across roughly a half-circle, though the far edges do not resolve fine detail the way the center does. The region visible to both eyes at once is narrower than the total field. The plotted 180 degrees is the low end of a clinical reference range, not a universal boundary or a measure of eye movements.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2000,19 +2010,19 @@ items:
     source_trace:
       conversion_note: Converted degrees to radians.
       method: derived
-      original_value_text: '3.1'
-      source_basis: Representative human horizontal field of view.
+      original_value_text: '3.141592653589793'
+      source_basis: National Academies review gives roughly 180-200 degrees for the total binocular horizontal field. Lower end used as a reference point.
       source_unit: deg
-      source_url: https://en.wikipedia.org/wiki/Field_of_view
-      source_value_text: 180 deg
-  source: https://en.wikipedia.org/wiki/Field_of_view
+      source_url: https://www.ncbi.nlm.nih.gov/books/NBK207559/
+      source_value_text: approximately 180-200 deg; use lower end
+  source: https://www.ncbi.nlm.nih.gov/books/NBK207559/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-field-of-view
-    url: https://en.wikipedia.org/wiki/Field_of_view
-    title: Field of view
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-ncbi-nlm-nih-gov-books-nbk207559
+    url: https://www.ncbi.nlm.nih.gov/books/NBK207559/
+    title: NBK207559
+    publisher: www.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2028,4 +2038,5 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: lower benchmark for binocular horizontal extent at fixed gaze

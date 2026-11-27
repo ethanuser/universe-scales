@@ -40,17 +40,18 @@
     "category": "human-scale",
     "dimension": "precision",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Estimation",
+    "source_url": "https://www.nist.gov/itl/sed/topic-areas/measurement-uncertainty",
     "subject_key": "scenario:precision:eyeballing-a-crowd-size",
     "subject_type": "scenario",
-    "summary": "Human estimation gets noisy quickly without counting aids.",
+    "summary": "A stipulated 20% miss illustrates relative error in a crowd count.",
     "value_base": 0.2,
-    "value_type": "measured",
+    "value_type": "derived",
     "source_value_text": "20%",
     "source_unit": "fractional uncertainty",
-    "source_basis": "Unaided crowd estimates are often only accurate to tens of percent.",
+    "source_basis": "Illustrative scenario, not an empirical crowd-estimation result: assume a crowd-count estimate differs from the true count by 20% of the true count. The displayed fraction is the stipulated absolute relative error.",
+    "derivation_note": "Assumed absolute error / true count = 0.20",
     "qualifiers": {
-      "measurement": "fractional uncertainty"
+      "measurement": "assumed absolute relative error; illustrative scenario, not empirical uncertainty"
     }
   },
   {
@@ -58,17 +59,18 @@
     "category": "human-scale",
     "dimension": "precision",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Estimation",
+    "source_url": "https://www.nist.gov/itl/sed/topic-areas/measurement-uncertainty",
     "subject_key": "scenario:precision:eyeballing-the-width-of-a-room",
     "subject_type": "scenario",
-    "summary": "Room-size judgments are a natural everyday precision example.",
+    "summary": "A 30 cm miss on a 3 m room width is 10% relative error.",
     "value_base": 0.1,
-    "value_type": "measured",
+    "value_type": "derived",
     "source_value_text": "10%",
     "source_unit": "fractional uncertainty",
-    "source_basis": "Unaided room-scale distance estimates are often off by around a tenth.",
+    "source_basis": "Illustrative scenario, not an empirical claim about visual estimation: take a 3.0 m room width and stipulate an estimate 0.30 m too large. The relative error is 0.30 m / 3.0 m = 0.10.",
+    "derivation_note": "Assumed |estimate - true width| = 0.30 m; true width = 3.0 m; ratio = 0.10",
     "qualifiers": {
-      "measurement": "fractional uncertainty"
+      "measurement": "assumed absolute relative error; illustrative scenario, not empirical uncertainty"
     }
   },
   {
@@ -228,16 +230,19 @@
     "category": "timekeeping",
     "dimension": "precision",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Quartz_clock",
+    "source_url": "https://tf.nist.gov/general/pdf/2276.pdf",
     "subject_key": "scenario:precision:quartz-wristwatch-monthly-rate",
     "subject_type": "scenario",
-    "summary": "Quartz timekeeping lives in the tens-of-parts-per-million band.",
-    "value_base": 2e-05,
+    "summary": "A cited quartz-watch specification corresponds to about six parts per million per month.",
+    "value_base": 5.787037037037037e-06,
     "value_type": "derived",
-    "source_value_text": "1 minute per month",
+    "source_value_text": "up to 15 seconds per month (manufacturer specification cited by NIST)",
     "source_unit": "fractional uncertainty",
-    "source_basis": "About 60 seconds drift over ~2.6 million seconds is around 2e-5.",
-    "derivation_note": "60 / (30 x 24 x 3600)"
+    "source_basis": "NIST's quartz-watch article cites one manufacturer's stated accuracy of +/-15 seconds per month. This catalog value is that rate magnitude divided by a 30-day month; it is a manufacturer specification, not a universal quartz-watch performance or a one-month random uncertainty.",
+    "derivation_note": "15 s / (30 x 24 x 3600 s) = 5.787e-6; old catalog benchmark: 60 s/month = 2.315e-5; changed to match the cited manufacturer specification.",
+    "qualifiers": {
+      "measurement": "magnitude of monthly fractional frequency-rate error from a stated watch specification"
+    }
   },
   {
     "canonical_name": "Machine-shop milled part",
@@ -358,7 +363,7 @@
     "category": "timekeeping",
     "dimension": "precision",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Rubidium_standard",
+    "source_url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/time-frequency-z/time-and-frequency-z-re-ru",
     "subject_key": "scenario:precision:rubidium-frequency-standard",
     "subject_type": "scenario",
     "summary": "Atomic frequency standards quickly jump many orders of magnitude past everyday clocks.",
@@ -366,9 +371,9 @@
     "value_type": "measured",
     "source_value_text": "1e-11",
     "source_unit": "fractional uncertainty",
-    "source_basis": "Rubidium standards provide long-term frequency stability around this scale.",
+    "source_basis": "NIST reports typical fractional frequency stability of 1 x 10^-11 at an averaging time of 1 s for rubidium oscillators. This is Allan deviation/stability at the stated timebase, not absolute frequency accuracy or a general measurement uncertainty.",
     "qualifiers": {
-      "measurement": "fractional uncertainty"
+      "measurement": "fractional frequency stability (Allan deviation), averaging time tau = 1 s"
     }
   },
   {
@@ -394,15 +399,16 @@
     "category": "timekeeping",
     "dimension": "precision",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Cesium_standard",
+    "source_url": "https://www.nist.gov/news-events/news/1999/12/nist-f1-cesium-fountain-clock",
     "subject_key": "scenario:precision:cesium-fountain-clock",
     "subject_type": "scenario",
     "summary": "Modern clock metrology pushes into the quadrillionth level.",
-    "value_base": 1e-15,
+    "value_base": 1.7e-15,
     "value_type": "measured",
-    "source_value_text": "1e-15",
+    "source_value_text": "1.7 parts in 10^15 (NIST-F1 reported uncertainty)",
     "source_unit": "fractional uncertainty",
-    "source_basis": "Primary time standards are often quoted around 10^-15 or better.",
+    "source_basis": "NIST reported the NIST-F1 cesium fountain's frequency uncertainty as 1.7 x 10^-15 when it began operation in 1999. This is a specific historical primary-standard result, not a generic specification for every cesium fountain.",
+    "derivation_note": "Corrected from 1.0e-15 to NIST's reported NIST-F1 uncertainty of 1.7e-15; source and clock named explicitly.",
     "qualifiers": {
       "measurement": "fractional uncertainty"
     }

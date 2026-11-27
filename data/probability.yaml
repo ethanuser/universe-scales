@@ -1656,14 +1656,14 @@ items:
 - id: obs:probability:scenario-probability-at-least-one-head-in-two-fair-flips
   name: At least one head in two fair flips
   value: 0.75
-  description: Two fair flips already make heads more likely than not.
+  description: 'Flip two fair, independent coins and the only way to miss a head completely is for both flips to be tails. That happens one quarter of the time, so the other three quarters of the outcomes contain at least one head. The word at least matters: two heads qualify too. If you asked for exactly one head, the answer would instead be one half.'
   description_format: markdown
   summary_short: Two fair flips already make heads more likely than not.
-  description_medium: Two fair flips already make heads more likely than not.
+  description_medium: 'Flip two fair, independent coins and the only way to miss a head completely is for both flips to be tails. That happens one quarter of the time, so the other three quarters of the outcomes contain at least one head. The word at least matters: two heads qualify too. If you asked for exactly one head, the answer would instead be one half.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1671,21 +1671,21 @@ items:
     canonical_name: At least one head in two fair flips
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
-      derivation_note: p = 1 - (1/2)^2
+      derivation_note: P(at least one head) = 1 - (1/2)^2 = 3/4
       method: derived
       original_value_text: '0.75'
-      source_basis: Only the double-tail outcome fails.
+      source_basis: Four equally likely ordered outcomes for two independent fair flips. Three have one or more heads.
       source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Coin_flipping
-      source_value_text: 3/4
-  source: https://en.wikipedia.org/wiki/Coin_flipping
+      source_url: https://openstax.org/books/introductory-statistics/pages/3-2-independent-and-mutually-exclusive-events
+      source_value_text: 3 of 4 equally likely outcomes
+  source: https://openstax.org/books/introductory-statistics/pages/3-2-independent-and-mutually-exclusive-events
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-coin-flipping
-    url: https://en.wikipedia.org/wiki/Coin_flipping
-    title: Coin flipping
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-openstax-org-books-introductory-statistics-pages-3-2-independent-and-mutually-exclusive-events
+    url: https://openstax.org/books/introductory-statistics/pages/3-2-independent-and-mutually-exclusive-events
+    title: 3-2-independent-and-mutually-exclusive-events
+    publisher: openstax.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1701,4 +1701,5 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: probability under two independent fair flips
