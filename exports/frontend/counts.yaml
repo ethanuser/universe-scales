@@ -1563,14 +1563,14 @@ items:
 - id: obs:counts:scenario-counts-atoms-12g-carbon-12
   name: Atoms in 12 grams of carbon-12
   value: 6.02214076e+23
-  description: By definition, 12 grams of carbon-12 contains one mole of atoms.
+  description: 'For decades, a mole was defined by the number of atoms in 12 grams of carbon-12. In 2019 the definition flipped: the number of entities in a mole became exact, and the molar mass of carbon-12 became a measured quantity. The difference is too small to notice on this scale, but it matters in metrology: you no longer need a particular material to say how many things a mole contains.'
   description_format: markdown
-  summary_short: By definition, 12 grams of carbon-12 contains one mole of atoms.
-  description_medium: By definition, 12 grams of carbon-12 contains one mole of atoms.
+  summary_short: Twelve grams of pure carbon-12 is approximately one mole under today's SI.
+  description_medium: 'For decades, a mole was defined by the number of atoms in 12 grams of carbon-12. In 2019 the definition flipped: the number of entities in a mole became exact, and the molar mass of carbon-12 became a measured quantity. The difference is too small to notice on this scale, but it matters in metrology: you no longer need a particular material to say how many things a mole contains.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1578,21 +1578,21 @@ items:
     canonical_name: Atoms in 12 grams of carbon-12
     ingest_source: dataset/raw/curated/counts.json
     source_trace:
-      derivation_note: count = N_A = 6.02214076 × 10^23
+      derivation_note: count = mass / molar mass * Avogadro constant, using 12 g/mol at this precision
       method: derived
       original_value_text: '6.02214076e+23'
-      source_basis: One mole equals Avogadro's number of entities.
+      source_basis: The fixed Avogadro constant defines the mole. The current carbon-12 molar mass is approximately 12 g/mol.
       source_unit: atoms
-      source_url: https://en.wikipedia.org/wiki/Avogadro_constant
+      source_url: https://www.bipm.org/en/-/resolution-cgpm-26-1
       source_value_text: N_A
-  source: https://en.wikipedia.org/wiki/Avogadro_constant
+  source: https://www.bipm.org/en/-/resolution-cgpm-26-1
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-avogadro-constant
-    url: https://en.wikipedia.org/wiki/Avogadro_constant
-    title: Avogadro constant
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-bipm-org-en-resolution-cgpm-26-1
+    url: https://www.bipm.org/en/-/resolution-cgpm-26-1
+    title: resolution-cgpm-26-1
+    publisher: www.bipm.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1612,14 +1612,14 @@ items:
 - id: obs:counts:scenario-counts-molecules-liter-water
   name: Molecules in one liter of water
   value: 3.34279609309431e+25
-  description: A liter of water contains on the order of ten septillion molecules.
+  description: 'A liter is easy to pour; its molecules are another matter. At ordinary temperatures the water weighs about a kilogram, or about 55.5 moles. Each mole contains the same number of molecules as there are atoms in about 12 grams of pure carbon-12. The result is approximate because a liter measures space, not mass: warmer water is generally less dense at everyday temperatures.'
   description_format: markdown
   summary_short: A liter of water contains on the order of ten septillion molecules.
-  description_medium: A liter of water contains on the order of ten septillion molecules.
+  description_medium: 'A liter is easy to pour; its molecules are another matter. At ordinary temperatures the water weighs about a kilogram, or about 55.5 moles. Each mole contains the same number of molecules as there are atoms in about 12 grams of pure carbon-12. The result is approximate because a liter measures space, not mass: warmer water is generally less dense at everyday temperatures.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1657,18 +1657,21 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    assumed_density_kg_per_l: '1'
+    molar_mass_g_per_mol: '18.01528'
+    volume_l: '1'
 - id: obs:counts:scenario-counts-uuidv4-values
   name: UUIDv4 values
   value: 5.31691198313966e+36
-  description: UUIDv4 has 122 random bits, giving a huge but standardized identifier space.
+  description: A UUID looks like a 128-bit label, but six bits announce the format rather than distinguishing one random label from another. Version 4 has 122 bits available for random choice. That is enough for systems to mint identifiers independently without a central registry. The count describes the space they draw from, not a guarantee that two generators could never produce the same label.
   description_format: markdown
   summary_short: UUIDv4 has 122 random bits, giving a huge but standardized identifier space.
-  description_medium: UUIDv4 has 122 random bits, giving a huge but standardized identifier space.
+  description_medium: A UUID looks like a 128-bit label, but six bits announce the format rather than distinguishing one random label from another. Version 4 has 122 bits available for random choice. That is enough for systems to mint identifiers independently without a central registry. The count describes the space they draw from, not a guarantee that two generators could never produce the same label.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1681,16 +1684,16 @@ items:
       original_value_text: '5.31691198313966e+36'
       source_basis: UUID version 4 carries 122 random bits after fixed version and variant fields.
       source_unit: identifiers
-      source_url: https://en.wikipedia.org/wiki/Universally_unique_identifier
+      source_url: https://www.rfc-editor.org/rfc/rfc9562.html#section-5.4
       source_value_text: 2^122
-  source: https://en.wikipedia.org/wiki/Universally_unique_identifier
+  source: https://www.rfc-editor.org/rfc/rfc9562.html#section-5.4
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-universally-unique-identifier
-    url: https://en.wikipedia.org/wiki/Universally_unique_identifier
-    title: Universally unique identifier
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-rfc-editor-org-rfc-rfc9562-html-section-5-4
+    url: https://www.rfc-editor.org/rfc/rfc9562.html#section-5.4
+    title: rfc9562.html
+    publisher: www.rfc-editor.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1710,14 +1713,14 @@ items:
 - id: obs:counts:scenario-counts-ipv6-addresses
   name: IPv6 addresses
   value: 3.40282366920938e+38
-  description: IPv6 expands the internet address space to about 3.4 x 10^38 possibilities.
+  description: 'IPv6 uses four times as many address bits as IPv4. The number of patterns grows much faster: every one of the extra 96 bits doubles the old space. Not every pattern identifies a device on the public internet. Some are reserved, some describe groups rather than individual interfaces, and many are allocated in blocks rather than one address at a time.'
   description_format: markdown
   summary_short: IPv6 expands the internet address space to about 3.4 x 10^38 possibilities.
-  description_medium: IPv6 expands the internet address space to about 3.4 x 10^38 possibilities.
+  description_medium: 'IPv6 uses four times as many address bits as IPv4. The number of patterns grows much faster: every one of the extra 96 bits doubles the old space. Not every pattern identifies a device on the public internet. Some are reserved, some describe groups rather than individual interfaces, and many are allocated in blocks rather than one address at a time.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1728,18 +1731,18 @@ items:
       derivation_note: count = 2^128
       method: derived
       original_value_text: '3.40282366920938e+38'
-      source_basis: IPv6 addresses are 128 bits long.
+      source_basis: Counts 128-bit patterns, including reserved and special-purpose addresses.
       source_unit: addresses
-      source_url: https://en.wikipedia.org/wiki/IPv6
+      source_url: https://www.rfc-editor.org/rfc/rfc4291.html#section-2
       source_value_text: 2^128
-  source: https://en.wikipedia.org/wiki/IPv6
+  source: https://www.rfc-editor.org/rfc/rfc4291.html#section-2
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-ipv6
-    url: https://en.wikipedia.org/wiki/IPv6
-    title: IPv6
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-rfc-editor-org-rfc-rfc4291-html-section-2
+    url: https://www.rfc-editor.org/rfc/rfc4291.html#section-2
+    title: rfc4291.html
+    publisher: www.rfc-editor.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1759,14 +1762,14 @@ items:
 - id: obs:counts:entity-earth-atmosphere-molecules-count
   name: Molecules in Earth's atmosphere
   value: 1.1e+44
-  description: Earth's atmosphere contains on the order of 10^44 molecules.
+  description: 'Earth''s air looks like a skin from space, but surface pressure lets us infer its weight. Convert that mass using the average molar mass of air and the particle count lands near one followed by 44 zeros. The estimate includes argon atoms alongside the nitrogen and oxygen molecules. It is not exact: water vapor changes both the air''s mass and the mixture of particles.'
   description_format: markdown
   summary_short: Earth's atmosphere contains on the order of 10^44 molecules.
-  description_medium: Earth's atmosphere contains on the order of 10^44 molecules.
+  description_medium: 'Earth''s air looks like a skin from space, but surface pressure lets us infer its weight. Convert that mass using the average molar mass of air and the particle count lands near one followed by 44 zeros. The estimate includes argon atoms alongside the nitrogen and oxygen molecules. It is not exact: water vapor changes both the air''s mass and the mixture of particles.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1777,18 +1780,19 @@ items:
       derivation_note: count ≈ M_atm / M_air × N_A
       method: derived
       original_value_text: '1.1e+44'
-      source_basis: Estimated from total atmospheric mass, mean molar mass of air, and Avogadro's constant.
+      source_basis: Estimate by dividing the measured atmospheric mass by dry-air molar mass, then multiplying by the Avogadro constant.
+      source_locator: Trenberth & Smith (2005), global mean atmospheric mass
       source_unit: molecules
-      source_url: https://en.wikipedia.org/wiki/Atmosphere_of_Earth
-      source_value_text: mass_atmosphere / molar_mass_air × N_A
-  source: https://en.wikipedia.org/wiki/Atmosphere_of_Earth
+      source_url: https://staff.cgd.ucar.edu/trenbert/trenberth.papers/massERA40JC.pdf
+      source_value_text: 5.1480e18 kg atmosphere; approximate mean molar mass 28.96 g/mol
+  source: https://staff.cgd.ucar.edu/trenbert/trenberth.papers/massERA40JC.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-atmosphere-of-earth
-    url: https://en.wikipedia.org/wiki/Atmosphere_of_Earth
-    title: Atmosphere of Earth
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-staff-cgd-ucar-edu-trenbert-trenberth-papers-massera40jc-pdf
+    url: https://staff.cgd.ucar.edu/trenbert/trenberth.papers/massERA40JC.pdf
+    title: massERA40JC.pdf
+    publisher: staff.cgd.ucar.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1808,14 +1812,14 @@ items:
 - id: obs:counts:scenario-counts-sha-1-digests
   name: Possible SHA-1 digests
   value: 1.4615016373309e+48
-  description: SHA-1's 160-bit output space contains about 10^48 possible digests.
+  description: 'A SHA-1 fingerprint has the same length for a short note and a large file. Different files can share a fingerprint, and the number of possible labels does not say how hard it is to cause a match. SHA-1 is the historical example: despite its huge 160-bit label space, NIST has announced its [retirement for cryptographic protection](https://csrc.nist.gov/news/2022/nist-transitioning-away-from-sha-1-for-all-apps).'
   description_format: markdown
   summary_short: SHA-1's 160-bit output space contains about 10^48 possible digests.
-  description_medium: SHA-1's 160-bit output space contains about 10^48 possible digests.
+  description_medium: 'A SHA-1 fingerprint has the same length for a short note and a large file. Different files can share a fingerprint, and the number of possible labels does not say how hard it is to cause a match. SHA-1 is the historical example: despite its huge 160-bit label space, NIST has announced its [retirement for cryptographic protection](https://csrc.nist.gov/news/2022/nist-transitioning-away-from-sha-1-for-all-apps).'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1826,18 +1830,19 @@ items:
       derivation_note: count = 2^160
       method: derived
       original_value_text: '1.4615016373309e+48'
-      source_basis: SHA-1 produces 160-bit hash outputs.
+      source_basis: FIPS 180-4 specifies a 160-bit digest. Count all strings of that width, not the cost of finding a collision.
+      source_locator: Figure 1, digest size
       source_unit: digests
-      source_url: https://en.wikipedia.org/wiki/SHA-1
+      source_url: https://csrc.nist.gov/pubs/fips/180-4/upd1/final
       source_value_text: 2^160
-  source: https://en.wikipedia.org/wiki/SHA-1
+  source: https://csrc.nist.gov/pubs/fips/180-4/upd1/final
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-sha-1
-    url: https://en.wikipedia.org/wiki/SHA-1
-    title: SHA-1
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-csrc-nist-gov-pubs-fips-180-4-upd1-final
+    url: https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+    title: final
+    publisher: csrc.nist.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1857,14 +1862,14 @@ items:
 - id: obs:counts:entity-earth-atoms-count
   name: Atoms in Earth
   value: 1.0e+50
-  description: Earth contains about 10^50 atoms, making planetary matter feel less abstract.
+  description: Oxygen is more abundant than iron by atom count in bulk Earth, even though iron contributes slightly more mass. An iron atom is over three times as heavy as an oxygen atom. Estimate the count by treating the elements separately in a model of the planet's composition. Dividing the mass of the planet by the mass of a proton would count nucleons instead, which are much more numerous.
   description_format: markdown
   summary_short: Earth contains about 10^50 atoms, making planetary matter feel less abstract.
-  description_medium: Earth contains about 10^50 atoms, making planetary matter feel less abstract.
+  description_medium: Oxygen is more abundant than iron by atom count in bulk Earth, even though iron contributes slightly more mass. An iron atom is over three times as heavy as an oxygen atom. Estimate the count by treating the elements separately in a model of the planet's composition. Dividing the mass of the planet by the mass of a proton would count nucleons instead, which are much more numerous.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1874,18 +1879,19 @@ items:
     source_trace:
       method: derived
       original_value_text: 1e+50
-      source_basis: Order-of-magnitude atom count from Earth mass and average nucleon mass.
+      source_basis: Estimate from Earth mass and each major element's mass fraction divided by its molar mass, times the Avogadro constant.
+      source_locator: McDonough (2003), Table 5, bulk Earth mass and atomic proportions
       source_unit: atoms
-      source_url: https://en.wikipedia.org/wiki/Earth
+      source_url: https://www.geol.umd.edu/~rudnick/PDF/McDonough_TOG_2003.pdf
       source_value_text: ~10^50
-  source: https://en.wikipedia.org/wiki/Earth
+  source: https://www.geol.umd.edu/~rudnick/PDF/McDonough_TOG_2003.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-earth
-    url: https://en.wikipedia.org/wiki/Earth
-    title: Earth
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-geol-umd-edu-rudnick-pdf-mcdonough-tog-2003-pdf
+    url: https://www.geol.umd.edu/~rudnick/PDF/McDonough_TOG_2003.pdf
+    title: McDonough TOG 2003.pdf
+    publisher: www.geol.umd.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1905,14 +1911,14 @@ items:
 - id: obs:counts:entity-sun-nucleons-count
   name: Nucleons in the Sun
   value: 1.19e+57
-  description: The Sun contains about 10^57 nucleons, a useful stellar particle-count anchor.
+  description: The Sun is largely plasma, so a count of neutral atoms would miss much of what is there. Count the protons and neutrons instead, whether free or bound into nuclei. Fusing hydrogen into helium changes how they are packaged and releases some mass as energy, but four nucleons go in and four remain. Dividing the Sun's mass by a typical nucleon mass gives the scale.
   description_format: markdown
   summary_short: The Sun contains about 10^57 nucleons, a useful stellar particle-count anchor.
-  description_medium: The Sun contains about 10^57 nucleons, a useful stellar particle-count anchor.
+  description_medium: The Sun is largely plasma, so a count of neutral atoms would miss much of what is there. Count the protons and neutrons instead, whether free or bound into nuclei. Fusing hydrogen into helium changes how they are packaged and releases some mass as energy, but four nucleons go in and four remain. Dividing the Sun's mass by a typical nucleon mass gives the scale.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1924,17 +1930,18 @@ items:
       method: derived
       original_value_text: '1.19e+57'
       source_basis: Estimated by dividing solar mass by proton mass.
+      source_locator: Sun/Earth Comparison, mass
       source_unit: nucleons
-      source_url: https://en.wikipedia.org/wiki/Sun
-      source_value_text: M_sun / m_p
-  source: https://en.wikipedia.org/wiki/Sun
+      source_url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html
+      source_value_text: 1.9884e30 kg divided by proton mass
+  source: https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-sun
-    url: https://en.wikipedia.org/wiki/Sun
-    title: Sun
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-nssdc-gsfc-nasa-gov-planetary-factsheet-sunfact-html
+    url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html
+    title: sunfact.html
+    publisher: NASA
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1954,14 +1961,14 @@ items:
 - id: obs:counts:scenario-counts-aes-192-key-space
   name: AES-192 key space
   value: 6.27710173538668e+57
-  description: AES-192 has a standardized 192-bit key space used in modern cryptography.
+  description: An extra bit doubles the number of possible keys. AES-192 adds just eight bytes to an AES-128 key, but those bytes multiply the space by two raised to the 64th power. This count assumes that the entire binary key format is available. It does not describe how a particular system obtains a key or how many different passwords its users actually choose.
   description_format: markdown
   summary_short: AES-192 has a standardized 192-bit key space used in modern cryptography.
-  description_medium: AES-192 has a standardized 192-bit key space used in modern cryptography.
+  description_medium: An extra bit doubles the number of possible keys. AES-192 adds just eight bytes to an AES-128 key, but those bytes multiply the space by two raised to the 64th power. This count assumes that the entire binary key format is available. It does not describe how a particular system obtains a key or how many different passwords its users actually choose.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1974,16 +1981,16 @@ items:
       original_value_text: '6.27710173538668e+57'
       source_basis: AES-192 uses 192-bit keys.
       source_unit: keys
-      source_url: https://en.wikipedia.org/wiki/Advanced_Encryption_Standard
+      source_url: https://csrc.nist.gov/pubs/fips/197/final
       source_value_text: 2^192
-  source: https://en.wikipedia.org/wiki/Advanced_Encryption_Standard
+  source: https://csrc.nist.gov/pubs/fips/197/final
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-advanced-encryption-standard
-    url: https://en.wikipedia.org/wiki/Advanced_Encryption_Standard
-    title: Advanced Encryption Standard
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-csrc-nist-gov-pubs-fips-197-final
+    url: https://csrc.nist.gov/pubs/fips/197/final
+    title: final
+    publisher: csrc.nist.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2003,14 +2010,14 @@ items:
 - id: obs:counts:scenario-counts-deck-orderings
   name: Orderings of a 52-card deck
   value: 8.06581751709439e+67
-  description: A shuffled deck has so many possible orders that almost every real shuffle has likely never occurred before.
+  description: The first position in a deck has 52 candidates; the last has only the card that remains. Multiplying the successive choices gives 52 factorial for distinct cards with no jokers. The result is not a description of a casual shuffle. A single riffle leaves the relative order within each half intact, so the possibilities a shuffle reaches depend on how it is made.
   description_format: markdown
-  summary_short: A shuffled deck has so many possible orders that almost every real shuffle has likely never occurred before.
-  description_medium: A shuffled deck has so many possible orders that almost every real shuffle has likely never occurred before.
+  summary_short: Number of linear orders of 52 distinct cards, without jokers.
+  description_medium: The first position in a deck has 52 candidates; the last has only the card that remains. Multiplying the successive choices gives 52 factorial for distinct cards with no jokers. The result is not a description of a casual shuffle. A single riffle leaves the relative order within each half intact, so the possibilities a shuffle reaches depend on how it is made.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2022,17 +2029,18 @@ items:
       method: derived
       original_value_text: '8.06581751709439e+67'
       source_basis: A deck ordering is a permutation of 52 distinct cards.
+      source_locator: Bayer & Diaconis (1992), analysis of permutations of the standard deck
       source_unit: orderings
-      source_url: https://en.wikipedia.org/wiki/Standard_52-card_deck
+      source_url: https://www.stat.berkeley.edu/users/aldous/157/Papers/bayer_diaconis.pdf
       source_value_text: 52!
-  source: https://en.wikipedia.org/wiki/Standard_52-card_deck
+  source: https://www.stat.berkeley.edu/users/aldous/157/Papers/bayer_diaconis.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-standard-52-card-deck
-    url: https://en.wikipedia.org/wiki/Standard_52-card_deck
-    title: Standard 52-card deck
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-stat-berkeley-edu-users-aldous-157-papers-bayer-diaconis-pdf
+    url: https://www.stat.berkeley.edu/users/aldous/157/Papers/bayer_diaconis.pdf
+    title: bayer diaconis.pdf
+    publisher: www.stat.berkeley.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2052,14 +2060,14 @@ items:
 - id: obs:counts:entity-milky-way-baryons-count
   name: Baryons in the Milky Way
   value: 1.0e+68
-  description: Converting the Milky Way's baryonic mass into nucleons gives a count around 10^68.
+  description: 'Count the protons and neutrons in the Milky Way and most of the answer comes from stars, with a contribution from gas. Astronomers infer the mass of those components, then use a typical nucleon mass to estimate the count. The galaxy''s full gravitational mass would give the wrong answer: much of that mass is assigned to its dark matter halo, not to stars or gas.'
   description_format: markdown
   summary_short: Converting the Milky Way's baryonic mass into nucleons gives a count around 10^68.
-  description_medium: Converting the Milky Way's baryonic mass into nucleons gives a count around 10^68.
+  description_medium: 'Count the protons and neutrons in the Milky Way and most of the answer comes from stars, with a contribution from gas. Astronomers infer the mass of those components, then use a typical nucleon mass to estimate the count. The galaxy''s full gravitational mass would give the wrong answer: much of that mass is assigned to its dark matter halo, not to stars or gas.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2069,18 +2077,19 @@ items:
     source_trace:
       method: derived
       original_value_text: 1e+68
-      source_basis: Order-of-magnitude conversion from Milky Way baryonic mass to nucleon count.
+      source_basis: The model has about 5.4e10 solar masses in stars, plus cold gas. Convert to nucleons and round to a decade; not a census of the extended gas halo.
+      source_locator: McMillan (2017), main model stellar mass and gas discs
       source_unit: baryons
-      source_url: https://en.wikipedia.org/wiki/Milky_Way
+      source_url: https://doi.org/10.1093/mnras/stw2759
       source_value_text: ~10^68
-  source: https://en.wikipedia.org/wiki/Milky_Way
+  source: https://doi.org/10.1093/mnras/stw2759
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-milky-way
-    url: https://en.wikipedia.org/wiki/Milky_Way
-    title: Milky Way
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-doi-org-10-1093-mnras-stw2759
+    url: https://doi.org/10.1093/mnras/stw2759
+    title: stw2759
+    publisher: doi.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2100,14 +2109,14 @@ items:
 - id: obs:counts:scenario-counts-sha-256-digests
   name: Possible SHA-256 digests
   value: 1.15792089237316e+77
-  description: A 256-bit hash output space contains about 10^77 possible digests.
+  description: 'SHA-256 maps a short note and a huge file into the same length of fingerprint: 256 bits. There are more than enough possible files to use every label many times over. That is why the digest is a fingerprint rather than a compressed copy: it can help check whether a particular input has changed, but it cannot store enough information to recover arbitrary inputs.'
   description_format: markdown
   summary_short: A 256-bit hash output space contains about 10^77 possible digests.
-  description_medium: A 256-bit hash output space contains about 10^77 possible digests.
+  description_medium: 'SHA-256 maps a short note and a huge file into the same length of fingerprint: 256 bits. There are more than enough possible files to use every label many times over. That is why the digest is a fingerprint rather than a compressed copy: it can help check whether a particular input has changed, but it cannot store enough information to recover arbitrary inputs.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2118,18 +2127,19 @@ items:
       derivation_note: count = 2^256
       method: derived
       original_value_text: '1.15792089237316e+77'
-      source_basis: SHA-256 produces 256-bit outputs.
+      source_basis: FIPS 180-4 specifies a 256-bit digest. Count every string of that width; not an estimate of attack cost.
+      source_locator: Figure 1, digest size
       source_unit: digests
-      source_url: https://en.wikipedia.org/wiki/SHA-2
+      source_url: https://csrc.nist.gov/pubs/fips/180-4/upd1/final
       source_value_text: 2^256
-  source: https://en.wikipedia.org/wiki/SHA-2
+  source: https://csrc.nist.gov/pubs/fips/180-4/upd1/final
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-sha-2
-    url: https://en.wikipedia.org/wiki/SHA-2
-    title: SHA-2
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-csrc-nist-gov-pubs-fips-180-4-upd1-final
+    url: https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+    title: final
+    publisher: csrc.nist.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2147,37 +2157,39 @@ items:
   value_type: derived
   qualifiers: {}
 - id: obs:counts:entity-observable-universe-atoms-count
-  name: Atoms in the observable universe
-  value: 1.0e+80
-  description: A classic rough estimate puts the observable universe near 10^80 atoms.
+  name: Baryons in the observable universe
+  value: 9.0e+79
+  description: 'There are roughly ten to the eightieth protons and neutrons in the universe we can observe. They are not all assembled into neutral atoms: stars and much of the gas between galaxies are ionized. The count comes from the average density of ordinary matter, multiplied by the space inside today''s [particle horizon](https://arxiv.org/abs/astro-ph/0310808). It does not include dark matter.'
   description_format: markdown
-  summary_short: A classic rough estimate puts the observable universe near 10^80 atoms.
-  description_medium: A classic rough estimate puts the observable universe near 10^80 atoms.
+  summary_short: Roughly 9e79 ordinary-matter nucleons inside the present particle horizon.
+  description_medium: 'There are roughly ten to the eightieth protons and neutrons in the universe we can observe. They are not all assembled into neutral atoms: stars and much of the gas between galaxies are ionized. The count comes from the average density of ordinary matter, multiplied by the space inside today''s [particle horizon](https://arxiv.org/abs/astro-ph/0310808). It does not include dark matter.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Atoms in the observable universe
+    canonical_name: Baryons in the observable universe
     ingest_source: dataset/raw/curated/counts.json
     source_trace:
-      method: direct
-      original_value_text: 1e+80
-      source_basis: A standard order-of-magnitude estimate for atoms in the observable universe is about 10^80.
-      source_unit: atoms
-      source_url: https://en.wikipedia.org/wiki/Observable_universe
-      source_value_text: 10^80
-  source: https://en.wikipedia.org/wiki/Observable_universe
+      derivation_note: N = (Omega_b h^2) * (3 H100^2 / 8 pi G) * V / m_p, with H100 = 100 km/s/Mpc
+      method: derived
+      original_value_text: 9e+79
+      source_basis: Multiply the physical baryon density of 4.2e-28 kg/m^3 by 3.57e80 m^3 and divide by a typical nucleon mass.
+      source_locator: Planck 2018 Results VI, Table 2, physical baryon density
+      source_unit: baryons
+      source_url: https://doi.org/10.1051/0004-6361/201833910
+      source_value_text: Omega_b h^2 = 0.02237
+  source: https://doi.org/10.1051/0004-6361/201833910
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-observable-universe
-    url: https://en.wikipedia.org/wiki/Observable_universe
-    title: Observable universe
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-doi-org-10-1051-0004-6361-201833910
+    url: https://doi.org/10.1051/0004-6361/201833910
+    title: '201833910'
+    publisher: doi.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2192,40 +2204,42 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers: {}
 - id: obs:counts:entity-observable-universe-total-particles-count
-  name: Total particles in the observable universe
-  value: 1.0e+90
-  description: Including photons, neutrinos, and baryons gives a rough total near 10^90 particles.
+  name: Relic photons and neutrinos in the observable universe
+  value: 2.67e+89
+  description: Even far from a star, a cubic centimeter contains about 411 photons from the cosmic microwave background. Standard cosmology predicts another 336 [relic neutrinos and antineutrinos](https://arxiv.org/abs/astro-ph/0603494) in the same space. Both populations date from the hot early universe. Summed over today's observable volume, they outnumber ordinary-matter baryons billions to one. This is not a count of every particle species.
   description_format: markdown
-  summary_short: Including photons, neutrinos, and baryons gives a rough total near 10^90 particles.
-  description_medium: Including photons, neutrinos, and baryons gives a rough total near 10^90 particles.
+  summary_short: Estimated CMB photons and relic neutrinos and antineutrinos inside today's particle horizon.
+  description_medium: Even far from a star, a cubic centimeter contains about 411 photons from the cosmic microwave background. Standard cosmology predicts another 336 [relic neutrinos and antineutrinos](https://arxiv.org/abs/astro-ph/0603494) in the same space. Both populations date from the hot early universe. Summed over today's observable volume, they outnumber ordinary-matter baryons billions to one. This is not a count of every particle species.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Total particles in the observable universe
+    canonical_name: Relic photons and neutrinos in the observable universe
     ingest_source: dataset/raw/curated/counts.json
     source_trace:
-      method: direct
-      original_value_text: 1e+90
-      source_basis: Order-of-magnitude aggregate from standard cosmological particle-population estimates.
-      source_unit: particles
-      source_url: https://en.wikipedia.org/wiki/Observable_universe
-      source_value_text: ~10^90
-  source: https://en.wikipedia.org/wiki/Observable_universe
+      derivation_note: N = V * (1 + 9/11) * 2 zeta(3) / pi^2 * (k_B T / (hbar c))^3
+      method: derived
+      original_value_text: '2.67e+89'
+      source_basis: Use the blackbody photon density at 2.72548 K and the standard 9/11 relic neutrino-plus-antineutrino to photon ratio for three species. Multiply by 3.57e80 m^3.
+      source_locator: Fixsen (2009), CMB temperature 2.72548 K; combine with standard neutrino ratio
+      source_unit: photons plus neutrinos and antineutrinos
+      source_url: https://doi.org/10.1088/0004-637X/707/2/916
+      source_value_text: About 411 photons plus 336 relic neutrinos and antineutrinos per cm^3
+  source: https://doi.org/10.1088/0004-637X/707/2/916
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-observable-universe
-    url: https://en.wikipedia.org/wiki/Observable_universe
-    title: Observable universe
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-doi-org-10-1088-0004-637x-707-2-916
+    url: https://doi.org/10.1088/0004-637X/707/2/916
+    title: '916'
+    publisher: doi.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2240,19 +2254,21 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    horizon_volume_m3: '3.57e+80'
+    neutrino_basis_url: https://arxiv.org/abs/astro-ph/0603494
 - id: obs:counts:scenario-counts-sha-384-digests
   name: Possible SHA-384 digests
   value: 3.94020061963945e+115
-  description: SHA-384 expands digest space to roughly 10^115 possibilities.
+  description: SHA-384 produces a fingerprint of 48 bytes. It uses the same family of operations as SHA-512, but starts with different constants; simply cutting characters off a SHA-512 fingerprint does not produce SHA-384. There are two choices for each of the 384 bits of its output. That counts the labels the format can hold, not the amount of the original message a digest retains.
   description_format: markdown
   summary_short: SHA-384 expands digest space to roughly 10^115 possibilities.
-  description_medium: SHA-384 expands digest space to roughly 10^115 possibilities.
+  description_medium: SHA-384 produces a fingerprint of 48 bytes. It uses the same family of operations as SHA-512, but starts with different constants; simply cutting characters off a SHA-512 fingerprint does not produce SHA-384. There are two choices for each of the 384 bits of its output. That counts the labels the format can hold, not the amount of the original message a digest retains.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2263,18 +2279,19 @@ items:
       derivation_note: count = 2^384
       method: derived
       original_value_text: '3.94020061963945e+115'
-      source_basis: SHA-384 produces 384-bit outputs.
+      source_basis: FIPS 180-4 specifies a 384-bit digest. Count every string of that width; not an estimate of attack cost.
+      source_locator: Figure 1, digest size
       source_unit: digests
-      source_url: https://en.wikipedia.org/wiki/SHA-2
+      source_url: https://csrc.nist.gov/pubs/fips/180-4/upd1/final
       source_value_text: 2^384
-  source: https://en.wikipedia.org/wiki/SHA-2
+  source: https://csrc.nist.gov/pubs/fips/180-4/upd1/final
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-sha-2
-    url: https://en.wikipedia.org/wiki/SHA-2
-    title: SHA-2
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-csrc-nist-gov-pubs-fips-180-4-upd1-final
+    url: https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+    title: final
+    publisher: csrc.nist.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2294,14 +2311,14 @@ items:
 - id: obs:counts:scenario-counts-planck-volumes-earth
   name: Planck volumes in Earth
   value: 2.57e+125
-  description: Earth's volume corresponds to about 10^125 Planck-volume cells.
+  description: Cube the [Planck length](https://physics.nist.gov/cgi-bin/cuu/Value?plkl) and Earth's volume comes out around two and a half times ten to the 125th in those units. The operation is like quoting the size of a room in cubic centimeters, only with a much smaller unit. Cubing that length makes the conversion enormous. It is not evidence that the planet or the space it occupies is tiled by little boxes.
   description_format: markdown
-  summary_short: Earth's volume corresponds to about 10^125 Planck-volume cells.
-  description_medium: Earth's volume corresponds to about 10^125 Planck-volume cells.
+  summary_short: Earth volume divided by the cube of the Planck length.
+  description_medium: Cube the [Planck length](https://physics.nist.gov/cgi-bin/cuu/Value?plkl) and Earth's volume comes out around two and a half times ten to the 125th in those units. The operation is like quoting the size of a room in cubic centimeters, only with a much smaller unit. Cubing that length makes the conversion enormous. It is not evidence that the planet or the space it occupies is tiled by little boxes.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2312,18 +2329,18 @@ items:
       derivation_note: count = V / l_P^3
       method: derived
       original_value_text: '2.57e+125'
-      source_basis: Derived from Earth's volume and Planck length.
+      source_basis: Use Earth's approximately 1.0832e21 m^3 volume and the CODATA Planck length.
       source_unit: Planck volumes
-      source_url: https://en.wikipedia.org/wiki/Earth
+      source_url: https://science.nasa.gov/moon/by-the-numbers/
       source_value_text: V_earth / l_P^3
-  source: https://en.wikipedia.org/wiki/Earth
+  source: https://science.nasa.gov/moon/by-the-numbers/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-earth
-    url: https://en.wikipedia.org/wiki/Earth
-    title: Earth
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-science-nasa-gov-moon-by-the-numbers
+    url: https://science.nasa.gov/moon/by-the-numbers/
+    title: by-the-numbers
+    publisher: NASA
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2339,18 +2356,20 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Dimensionless volume ratio, not physical cells
+    planck_length_source_url: https://physics.nist.gov/cgi-bin/cuu/Value?plkl
 - id: obs:counts:scenario-counts-planck-volumes-sun
   name: Planck volumes in the Sun
   value: 3.34e+131
-  description: The Sun's volume corresponds to about 10^131 Planck-volume cells.
+  description: 'Writing the Sun''s volume in Planck units makes the number almost unrecognizably large. Yet the Sun is still about 1.3 million Earth volumes: the new unit cancels when we calculate the ratio. This number divides the solar volume by the cube of the Planck length. It makes the contrast in scales visible without assuming that space inside the Sun comes in discrete cubes.'
   description_format: markdown
-  summary_short: The Sun's volume corresponds to about 10^131 Planck-volume cells.
-  description_medium: The Sun's volume corresponds to about 10^131 Planck-volume cells.
+  summary_short: Solar volume divided by the cube of the Planck length.
+  description_medium: 'Writing the Sun''s volume in Planck units makes the number almost unrecognizably large. Yet the Sun is still about 1.3 million Earth volumes: the new unit cancels when we calculate the ratio. This number divides the solar volume by the cube of the Planck length. It makes the contrast in scales visible without assuming that space inside the Sun comes in discrete cubes.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2361,18 +2380,18 @@ items:
       derivation_note: count = V / l_P^3
       method: derived
       original_value_text: '3.34e+131'
-      source_basis: Derived from solar volume and Planck length.
+      source_basis: Use the solar volume of about 1.412e27 m^3 and the CODATA Planck length.
       source_unit: Planck volumes
-      source_url: https://en.wikipedia.org/wiki/Sun
+      source_url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html
       source_value_text: V_sun / l_P^3
-  source: https://en.wikipedia.org/wiki/Sun
+  source: https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-sun
-    url: https://en.wikipedia.org/wiki/Sun
-    title: Sun
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-nssdc-gsfc-nasa-gov-planetary-factsheet-sunfact-html
+    url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html
+    title: sunfact.html
+    publisher: NASA
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2388,18 +2407,20 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Dimensionless volume ratio, not physical cells
+    planck_length_source_url: https://physics.nist.gov/cgi-bin/cuu/Value?plkl
 - id: obs:counts:scenario-counts-sha-512-digests
   name: Possible SHA-512 digests
   value: 1.34078079299426e+154
-  description: A 512-bit hash output space is already around 10^154 possibilities.
+  description: 'The SHA-512 fingerprint fills 64 bytes. Its label space is the square of SHA-256''s: every possible value of one 256-bit half can pair with every possible value of the other. That comparison is about format size, not file size. Files can be much longer than the digest, so a fixed-length fingerprint cannot give every possible file its own label.'
   description_format: markdown
   summary_short: A 512-bit hash output space is already around 10^154 possibilities.
-  description_medium: A 512-bit hash output space is already around 10^154 possibilities.
+  description_medium: 'The SHA-512 fingerprint fills 64 bytes. Its label space is the square of SHA-256''s: every possible value of one 256-bit half can pair with every possible value of the other. That comparison is about format size, not file size. Files can be much longer than the digest, so a fixed-length fingerprint cannot give every possible file its own label.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2410,18 +2431,19 @@ items:
       derivation_note: count = 2^512
       method: derived
       original_value_text: '1.34078079299426e+154'
-      source_basis: SHA-512 produces 512-bit outputs.
+      source_basis: FIPS 180-4 specifies a 512-bit digest. Count every string of that width; not an estimate of attack cost.
+      source_locator: Figure 1, digest size
       source_unit: digests
-      source_url: https://en.wikipedia.org/wiki/SHA-2
+      source_url: https://csrc.nist.gov/pubs/fips/180-4/upd1/final
       source_value_text: 2^512
-  source: https://en.wikipedia.org/wiki/SHA-2
+  source: https://csrc.nist.gov/pubs/fips/180-4/upd1/final
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-sha-2
-    url: https://en.wikipedia.org/wiki/SHA-2
-    title: SHA-2
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-csrc-nist-gov-pubs-fips-180-4-upd1-final
+    url: https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+    title: final
+    publisher: csrc.nist.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2441,14 +2463,14 @@ items:
 - id: obs:counts:scenario-counts-nist-p-521-private-keys
   name: NIST P-521 private keys
   value: 6.86479766013061e+156
-  description: The P-521 elliptic-curve private-key space is on the order of 2^521, near 10^157.
+  description: A P-521 private key is an integer in an interval, not an arbitrary file 521 bits long. Repeatedly adding the curve's starting point cycles back after a specified number of steps, and that cycle sets the size of the interval. Zero is not a private key. The scale counts permitted private numbers, not signatures or the amount of work required to recover a key.
   description_format: markdown
   summary_short: The P-521 elliptic-curve private-key space is on the order of 2^521, near 10^157.
-  description_medium: The P-521 elliptic-curve private-key space is on the order of 2^521, near 10^157.
+  description_medium: A P-521 private key is an integer in an interval, not an arbitrary file 521 bits long. Repeatedly adding the curve's starting point cycles back after a specified number of steps, and that cycle sets the size of the interval. Zero is not a private key. The scale counts permitted private numbers, not signatures or the amount of work required to recover a key.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2456,21 +2478,22 @@ items:
     canonical_name: NIST P-521 private keys
     ingest_source: dataset/raw/curated/counts.json
     source_trace:
-      derivation_note: count ≈ 2^521
+      derivation_note: count = n - 1
       method: derived
       original_value_text: '6.86479766013061e+156'
-      source_basis: P-521 uses roughly a 521-bit private scalar range.
+      source_basis: Private scalars range from 1 through n-1.
+      source_locator: P-521 curve parameters, order n of the base point
       source_unit: keys
-      source_url: https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm
-      source_value_text: 2^521
-  source: https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm
+      source_url: https://csrc.nist.gov/pubs/sp/800/186/final
+      source_value_text: n - 1, approximately 2^521
+  source: https://csrc.nist.gov/pubs/sp/800/186/final
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-elliptic-curve-digital-signature-algorithm
-    url: https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm
-    title: Elliptic Curve Digital Signature Algorithm
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-csrc-nist-gov-pubs-sp-800-186-final
+    url: https://csrc.nist.gov/pubs/sp/800/186/final
+    title: final
+    publisher: csrc.nist.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2490,14 +2513,14 @@ items:
 - id: obs:counts:scenario-counts-legal-go-positions
   name: Legal Go positions
   value: 2.08e+170
-  description: The game of Go explodes into an estimated 2.08 x 10^170 legal positions.
+  description: 'On a 19-by-19 Go board, each point can be empty or hold one black or white stone. Most of those colorings are not legal positions: a group of stones needs a neighboring empty point, called a liberty, to remain on the board. An exact enumeration counts positions satisfying that condition. It does not distinguish the many sequences of play that can lead to the same board.'
   description_format: markdown
-  summary_short: The game of Go explodes into an estimated 2.08 x 10^170 legal positions.
-  description_medium: The game of Go explodes into an estimated 2.08 x 10^170 legal positions.
+  summary_short: Rounded result of the exact enumeration of legal 19 x 19 board positions, not game histories.
+  description_medium: 'On a 19-by-19 Go board, each point can be empty or hold one black or white stone. Most of those colorings are not legal positions: a group of stones needs a neighboring empty point, called a liberty, to remain on the board. An exact enumeration counts positions satisfying that condition. It does not distinguish the many sequences of play that can lead to the same board.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2505,20 +2528,21 @@ items:
     canonical_name: Legal Go positions
     ingest_source: dataset/raw/curated/counts.json
     source_trace:
-      method: direct
+      method: derived
       original_value_text: '2.08e+170'
-      source_basis: A commonly cited estimate puts the number of legal Go positions at about 2.08 x 10^170.
+      source_basis: Exact enumeration of legal 19 x 19 board colorings, rounded for display. Does not count histories.
+      source_locator: Tromp, Counting Legal Positions in Go, table n=19
       source_unit: positions
-      source_url: https://en.wikipedia.org/wiki/Go_and_mathematics
-      source_value_text: 2.08 x 10^170
-  source: https://en.wikipedia.org/wiki/Go_and_mathematics
+      source_url: https://tromp.github.io/go/legal.html
+      source_value_text: approximately 2.08168199381979985e170 legal positions
+  source: https://tromp.github.io/go/legal.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-go-and-mathematics
-    url: https://en.wikipedia.org/wiki/Go_and_mathematics
-    title: Go and mathematics
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-tromp-github-io-go-legal-html
+    url: https://tromp.github.io/go/legal.html
+    title: legal.html
+    publisher: tromp.github.io
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2533,5 +2557,5 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers: {}
