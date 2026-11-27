@@ -218,7 +218,7 @@ items:
     title: '1010.3790'
     publisher: arxiv.org
     license_text: null
-    source_class: secondary_reference
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -469,7 +469,7 @@ items:
     title: marsfact.html
     publisher: NASA
     license_text: null
-    source_class: official_dataset
+    source_class: secondary_reference
     source_type: web_page
     role: external_source
     note: null
@@ -887,6 +887,60 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers: {}
+- id: obs:visual-angle:entity-jwst-nircam-module-field-of-view
+  name: JWST NIRCam single-module field of view
+  value: 0.0006399540590645876
+  description: One module of the James Webb Space Telescope's [Near Infrared Camera](https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-observing-modes/nircam-imaging) sees a square about 2.2 arcminutes on a side, less than a tenth the Moon's apparent diameter. The angle is the width of the nominal field, not the camera's resolution. NIRCam has two such modules with a gap between them, so one exposure does not fill the entire rectangle spanning both modules.
+  description_format: markdown
+  summary_short: One side of a nominal 2.2-by-2.2-arcminute JWST NIRCam module field.
+  description_medium: One module of the James Webb Space Telescope's [Near Infrared Camera](https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-observing-modes/nircam-imaging) sees a square about 2.2 arcminutes on a side, less than a tenth the Moon's apparent diameter. The angle is the width of the nominal field, not the camera's resolution. NIRCam has two such modules with a gap between them, so one exposure does not fill the entire rectangle spanning both modules.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: JWST NIRCam single-module field of view
+    ingest_source: dataset/raw/curated/visual-angle.json
+    source_trace:
+      derivation_note: 2.2 arcmin × π/(180 × 60) rad/arcmin.
+      method: derived
+      original_value_text: '0.0006399540590645876'
+      source_basis: JWST user documentation describes two NIRCam modules. This observation gives the linear angle across one nominal square module, excluding the central gap and not treating area as an angle.
+      source_locator: JWST User Documentation, NIRCam Imaging, module layout and Figure 1
+      source_unit: arcmin
+      source_url: https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-observing-modes/nircam-imaging
+      source_value_text: 2.2 arcminutes on one side of a nominal 2.2′ × 2.2′ module
+  source: https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-observing-modes/nircam-imaging
+  source_count: 2
+  sources:
+  - id: src:https-jwst-docs-stsci-edu-jwst-near-infrared-camera-nircam-observing-modes-nircam-imaging
+    url: https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-observing-modes/nircam-imaging
+    title: nircam-imaging
+    publisher: jwst-docs.stsci.edu
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-visual-angle-json
+    url: repo://dataset/raw/curated/visual-angle.json
+    title: dataset/raw/curated/visual-angle.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    intermodule_gap_arcsec_approx: '44'
+    measurement: single-module side angle; not total covered area
+    module_side_arcmin: '2.2'
+    modules: '2'
 - id: obs:visual-angle:scenario-visual-angle-human-at-1km
   name: Human at 1 km
   value: 0.001799999514000236
@@ -1121,7 +1175,7 @@ items:
     title: moonfact.html
     publisher: NASA
     license_text: null
-    source_class: official_dataset
+    source_class: secondary_reference
     source_type: web_page
     role: external_source
     note: null
@@ -1891,54 +1945,6 @@ items:
   value_type: derived
   qualifiers:
     measurement: clear-width angle from a point centered on the opening
-- id: obs:visual-angle:scenario-windshield-visual-angle
-  name: Car windshield from driver seat
-  value: 1.0
-  description: A windshield can occupy about a radian of the driver's field of view.
-  description_format: markdown
-  summary_short: A windshield can occupy about a radian of the driver's field of view.
-  description_medium: A windshield can occupy about a radian of the driver's field of view.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Car windshield from driver seat
-    ingest_source: dataset/raw/curated/visual-angle.json
-    source_trace:
-      method: direct
-      original_value_text: '1.0'
-      source_basis: Representative apparent width from driver position.
-      source_unit: rad
-      source_url: https://en.wikipedia.org/wiki/Windshield
-      source_value_text: '1'
-  source: https://en.wikipedia.org/wiki/Windshield
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-windshield
-    url: https://en.wikipedia.org/wiki/Windshield
-    title: Windshield
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-visual-angle-json
-    url: repo://dataset/raw/curated/visual-angle.json
-    title: dataset/raw/curated/visual-angle.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
 - id: obs:visual-angle:entity-vr-headset-fov
   name: VR headset field of view
   value: 1.9198621771937625

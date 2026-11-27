@@ -186,6 +186,51 @@ test('utility uses stated model coefficients for one-year population weights', (
     assert.match(row.description, /one year/i);
 });
 
+test('disease rarity keeps named population and birth denominators separate', () => {
+    const cf = item('disease-rarity', 'scenario-disease-rarity-cystic-fibrosis');
+    const huntington = item('disease-rarity', 'scenario-disease-rarity-huntington-disease');
+    const type1 = item('disease-rarity', 'scenario-disease-rarity-type-1-diabetes');
+    const type2 = item('disease-rarity', 'scenario-disease-rarity-type-2-diabetes');
+    assert.equal(cf.value, (345 + 28) / 2573293);
+    assert.match(cf.qualifiers.measure, /birth prevalence/);
+    assert.equal(huntington.value, 12.3 / 1e5);
+    assert.match(huntington.qualifiers.measure, /diagnosed point prevalence/);
+    assert.deepEqual([type1.value, type2.value], [0.0055, 0.086]);
+    assert.equal(type1.qualifiers.population, type2.qualifiers.population);
+    assert.equal(type1.qualifiers.reference_period, type2.qualifiers.reference_period);
+});
+
+test('Earth orbital acceleration and jerk use the same circular heliocentric reference', () => {
+    const mu = 1.3271244e20;
+    const au = 149597870700;
+    const a = mu / au ** 2;
+    const accel = item('acceleration', 'scenario-acceleration-earth-s-orbit-centripetal-around-sun');
+    const j = item('jerk', 'scenario-jerk-earth-s-orbital-jerk-at-one-astronomical-unit');
+    assert.equal(accel.value, sig(a, 4));
+    assert.equal(j.value, sig(a * Math.sqrt(mu / au ** 3), 4));
+    const g = item('acceleration', 'scenario-acceleration-earth-surface-gravity-1-g');
+    assert.equal(g.value, 9.80665);
+    const planck = item('acceleration', 'scenario-acceleration-planck-acceleration-theoretical-maximum');
+    assert.equal(planck.name, 'Planck Acceleration');
+    assert.match(planck.facts.source_trace.source_basis, /not .* upper bound/);
+});
+
+test('visual angle uses the angular side of one NIRCam module, not area', () => {
+    const module = item('visual-angle', 'entity-jwst-nircam-module-field-of-view');
+    assert.equal(module.value, 2.2 * Math.PI / (60 * 180));
+    assert.match(module.qualifiers.measurement, /single-module side angle/);
+    assert.ok(!require('../exports/json/dimensions/visual-angle.json').items
+        .some(entry => entry.name === 'Car windshield from driver seat'));
+});
+
+test('counts keeps the cube orientation convention and the catalogue threshold', () => {
+    const { items } = require('../exports/json/dimensions/counts.json');
+    assert.ok(items.some(entry => entry.value === 5040 * 3 ** 6 && /2×2|2x2/.test(entry.name)));
+    const starCut = item('counts', 'scenario-counts-naked-eye-stars');
+    assert.equal(starCut.value, 5080);
+    assert.match(starCut.name, /Bright Star Catalogue/);
+});
+
 test('Scoville displays one Moruga Scorpion using the field-trial mean, not the hottest plant', () => {
     const { items } = require('../exports/json/dimensions/scoville.json');
     const moruga = item('scoville', 'entity-trinidad-moruga-scorpion-scoville');

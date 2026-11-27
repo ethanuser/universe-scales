@@ -4,4 +4,4 @@ item_name: YouTube videos uploaded
 content_status: curated
 ---
 
-By its twentieth anniversary in April 2025, YouTube reported that people had uploaded more than 20 billion videos, including Shorts and video podcasts. The lifetime tally covers uploads that viewers may no longer find on the platform. The service began with a nineteen-second video. In that same announcement, YouTube said it averaged more than 20 million uploads a day.
+In April 2025 YouTube said more than 20 billion videos had been uploaded to the platform over its first 20 years, including music, Shorts, and podcasts. The displayed 20 billion is a lower threshold because the company reported “over” that number, not an exact count. It measures cumulative upload events, not the number of distinct videos still public today: removals, re-uploads, and changing platform categories make those different quantities.

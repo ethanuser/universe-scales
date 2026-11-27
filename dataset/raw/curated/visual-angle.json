@@ -405,16 +405,16 @@
     "canonical_name": "Car windshield from driver seat",
     "category": "transport",
     "dimension": "visual-angle",
-    "display_eligible": true,
+    "display_eligible": false,
     "source_url": "https://en.wikipedia.org/wiki/Windshield",
     "subject_key": "scenario:windshield-visual-angle",
     "subject_type": "scenario",
     "summary": "A windshield can occupy about a radian of the driver's field of view.",
-    "value_base": 1.0,
+    "value_base": 1,
     "value_type": "measured",
     "source_value_text": "1",
     "source_unit": "rad",
-    "source_basis": "Representative apparent width from driver position."
+    "source_basis": "Legacy estimate with no named vehicle, calibrated driver eye point, or horizontal/vertical aperture; retained raw rather than displayed as a comparable visual angle."
   },
   {
     "canonical_name": "VR headset field of view",
@@ -698,5 +698,29 @@
     "source_basis": "NASA tabulated mean apparent diameter from Earth at opposition.",
     "source_locator": "Neptune Observational Parameters, Mean values at opposition from Earth",
     "conversion_note": "1 arcsec = π/648000 rad."
+  },
+  {
+    "canonical_name": "JWST NIRCam single-module field of view",
+    "category": "astronomy",
+    "dimension": "visual-angle",
+    "display_eligible": true,
+    "source_url": "https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-observing-modes/nircam-imaging",
+    "source_class": "official_dataset",
+    "subject_key": "entity:jwst-nircam-module-field-of-view",
+    "subject_type": "entity",
+    "summary": "One side of a nominal 2.2-by-2.2-arcminute JWST NIRCam module field.",
+    "value_base": 0.0006399540590645876,
+    "value_type": "derived",
+    "source_value_text": "2.2 arcminutes on one side of a nominal 2.2′ × 2.2′ module",
+    "source_unit": "arcmin",
+    "source_basis": "JWST user documentation describes two NIRCam modules. This observation gives the linear angle across one nominal square module, excluding the central gap and not treating area as an angle.",
+    "source_locator": "JWST User Documentation, NIRCam Imaging, module layout and Figure 1",
+    "derivation_note": "2.2 arcmin × π/(180 × 60) rad/arcmin.",
+    "qualifiers": {
+      "measurement": "single-module side angle; not total covered area",
+      "module_side_arcmin": 2.2,
+      "modules": 2,
+      "intermodule_gap_arcsec_approx": 44
+    }
   }
 ]

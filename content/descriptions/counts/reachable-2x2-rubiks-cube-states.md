@@ -4,4 +4,4 @@ item_name: Reachable 2x2 Rubik's Cube states
 content_status: curated
 ---
 
-The pocket cube has only eight moving pieces, all corners, yet its turns can produce more than three million arrangements. Turning the whole cube in your hands leaves the same arrangement viewed from another side. Legal face turns also tie the corners' twists together, which is why twisting just one corner in place produces a scramble you cannot solve by turning the faces.
+The pocket cube has eight corner pieces, but its legal turns reach 3,674,160 distinct color arrangements when rotating the whole cube does not create a new state. Fixing the cube's overall orientation leaves 7! ways to order the corners and 3^6 independent twists: the last corner's twist is forced by the others. This counts reachable configurations, not move sequences; the much larger unrestricted product would include impossible twist combinations and repeat the same view in 24 orientations.

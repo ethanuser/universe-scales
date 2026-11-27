@@ -4,4 +4,4 @@ item_name: Words in the King James Bible
 content_status: curated
 ---
 
-The 66 books in this digital King James Bible contain nearly 790,000 words of running text. That total counts every occurrence, so each repeated name or phrase adds to it. Counts can differ between editions and even between readers of the same text, depending on how they handle headings, hyphenated words, and material printed alongside the verses.
+This archived March 2011 Project Gutenberg edition contains 789,628 word tokens across the 66 books, from Genesis through Revelation. It counts recurring words each time they appear but omits headings, verse numbers, and publisher front matter; apostrophes and hyphens stay inside a token. The figure is therefore a count of one digital text under one stated rule, not a timeless property of every King James edition.
