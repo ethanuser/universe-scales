@@ -164,16 +164,22 @@
     "category": "engineering",
     "dimension": "precision",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Multimeter",
+    "source_url": "https://media.fluke.com/20f0604b-a7ca-41a7-92f9-b1060066a29e_original%20file.pdf",
     "subject_key": "scenario:precision:digital-multimeter-on-a-5-v-usb-rail",
     "subject_type": "scenario",
     "summary": "Basic electronics measurement quickly reaches the 10^-3 regime.",
-    "value_base": 0.002,
+    "value_base": 0.0007,
     "value_type": "derived",
-    "source_value_text": "0.01 V on 5 V",
+    "source_value_text": "Fluke 87V: ±(0.05% of reading + 1 count); 6.000 V range; 1 mV count at 5.000 V",
     "source_unit": "fractional uncertainty",
-    "source_basis": "Centivolt resolution on a 5 V signal is about two parts per thousand.",
-    "derivation_note": "0.01 / 5"
+    "source_basis": "Specified DC-voltage accuracy limit for the named Fluke 87V at a representative 5.000 V reading.",
+    "source_class": "official_dataset",
+    "source_locator": "80 Series V datasheet, Specifications table, DC Volts row; 6.000 V range",
+    "derivation_note": "(0.0005 × 5.000 V + 0.001 V) / 5.000 V = 7e-4. Includes one display count; it is a manufacturer accuracy limit, not the display resolution alone.",
+    "qualifiers": {
+      "measurement": "manufacturer-stated maximum error relative to reading, including one display count",
+      "condition": "Fluke 87V on 6.000 V range, 5.000 V DC input; nominal conditions"
+    }
   },
   {
     "canonical_name": "Stopwatch timing a 100 m sprint",
@@ -196,16 +202,22 @@
     "category": "engineering",
     "dimension": "precision",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Tape_measure",
+    "source_url": "https://www.nist.gov/how-do-you-measure-it/how-do-you-ensure-tape-measure-accurate",
     "subject_key": "scenario:precision:tape-measure-on-a-2-m-board",
     "subject_type": "scenario",
     "summary": "Hand tools can already beat the 10^-3 regime comfortably.",
-    "value_base": 0.0005,
+    "value_base": 0.000434,
     "value_type": "derived",
-    "source_value_text": "1 mm on 2 m",
+    "source_value_text": "±0.79 mm on 1.82 m (6 ft)",
     "source_unit": "fractional uncertainty",
-    "source_basis": "A millimeter on two meters is five parts in ten thousand.",
-    "derivation_note": "0.001 / 2"
+    "source_basis": "NIST Handbook 44 tolerance for a 1.82 m tape used in commercial transactions, expressed relative to that length.",
+    "source_class": "official_dataset",
+    "source_locator": "How Do You Ensure That a Tape Measure Is Accurate?, short answer",
+    "derivation_note": "0.79 mm / 1820 mm = 4.34e-4. This is a specified maximum permissible error, not measurement repeatability.",
+    "qualifiers": {
+      "measurement": "relative maximum permissible error",
+      "condition": "1.82 m (6 ft) tape used for buying and selling goods; specified tolerance"
+    }
   },
   {
     "canonical_name": "Car speedometer at highway speed",
@@ -265,48 +277,66 @@
     "category": "engineering",
     "dimension": "precision",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Micrometer_(device)",
+    "source_url": "https://pim.mitutoyo.com/products/small-tool-instruments-and-data-management/micrometers/digimatic-micrometers/coolant-proof-micrometer/",
     "subject_key": "scenario:precision:micrometer-screw-gauge-on-a-10-mm-shaft",
     "subject_type": "scenario",
     "summary": "Dimensional metrology gets surprisingly sharp with simple tools.",
-    "value_base": 1e-05,
+    "value_base": 0.0001,
     "value_type": "derived",
-    "source_value_text": "0.1 um on 10 mm",
+    "source_value_text": "Mitutoyo 293-230-32: accuracy ±1 µm, 0–25 mm range; representative 10 mm shaft",
     "source_unit": "fractional uncertainty",
-    "source_basis": "Sub-micrometer resolution over a centimeter gives 10^-5 relative uncertainty.",
-    "derivation_note": "1e-7 / 1e-2"
+    "source_basis": "Manufacturer-stated ±1 µm accuracy limit divided by the representative 10 mm shaft reading.",
+    "source_class": "official_dataset",
+    "source_locator": "Series 293 product list, model 293-230-32, Accuracy and Range columns",
+    "derivation_note": "1 µm / 10 mm = 1e-4. The manufacturer separately lists 1 µm display resolution; this value uses its accuracy specification, not resolution.",
+    "qualifiers": {
+      "measurement": "manufacturer-stated relative accuracy limit",
+      "condition": "Mitutoyo 293-230-32; 10 mm reading within 0–25 mm range"
+    }
   },
   {
     "canonical_name": "Surveyor total-station distance measurement",
     "category": "engineering",
     "dimension": "precision",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Total_station",
+    "source_url": "https://leica-geosystems.com/-/media/files/leicageosystems/products/datasheets/leica_viva_ts16_ds.pdf?hash=3B00A9D1BFEC59E5CEAEF07AE2BD5EC3&sc_lang=en-us",
     "subject_key": "scenario:precision:surveyor-total-station-distance-measurement",
     "subject_type": "scenario",
     "summary": "Surveying is a good bridge between everyday and metrology precision.",
-    "value_base": 1e-05,
+    "value_base": 1.15e-05,
     "value_type": "derived",
-    "source_value_text": "1 mm on 100 m",
+    "source_value_text": "Leica TS16 single prism: ±(1 mm + 1.5 ppm); representative 100 m distance",
     "source_unit": "fractional uncertainty",
-    "source_basis": "A millimeter over 100 meters is one part in 100,000.",
-    "derivation_note": "0.001 / 100"
+    "source_basis": "Leica TS16 single-prism distance specification evaluated at a representative 100 m sight length.",
+    "source_class": "official_dataset",
+    "source_locator": "Leica Viva TS16 datasheet, Distance Measurement, Single (prism)",
+    "derivation_note": "(1 mm + 1.5 ppm × 100 m) / 100 m = 1.15e-5. This is a manufacturer accuracy limit, not repeatability.",
+    "qualifiers": {
+      "measurement": "manufacturer-stated relative distance-accuracy limit",
+      "condition": "Leica TS16 single-prism measurement at 100 m; stated limit ±(1 mm + 1.5 ppm)"
+    }
   },
   {
     "canonical_name": "Civilian GPS on a 100 km trip",
     "category": "navigation",
     "dimension": "precision",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Global_Positioning_System",
+    "source_url": "https://water.usgs.gov/usgs/osw/gps/index.html",
     "subject_key": "scenario:precision:civilian-gps-on-a-100-km-trip",
     "subject_type": "scenario",
     "summary": "Satellite navigation can be coarse locally but impressive over long baselines.",
-    "value_base": 5e-05,
+    "value_base": 3e-05,
     "value_type": "derived",
-    "source_value_text": "5 m on 100 km",
+    "source_value_text": "approximately 3 m horizontal accuracy with WAAS on commercial handheld GPS",
     "source_unit": "fractional uncertainty",
-    "source_basis": "A few meters over a 100 km route is roughly 5e-5 relative uncertainty.",
-    "derivation_note": "5 / 100000"
+    "source_basis": "USGS approximate horizontal-position accuracy for a commercial handheld GPS receiving WAAS, normalized to the named 100 km comparison length.",
+    "source_class": "official_dataset",
+    "source_locator": "Global Positioning System, Commercial Grade, Uncertainty",
+    "derivation_note": "3 m / 100,000 m = 3e-5. The denominator is a scale comparison only; the source does not claim that route-endpoint error follows this ratio.",
+    "qualifiers": {
+      "measurement": "approximate horizontal position error normalized to comparison length",
+      "condition": "Commercial handheld GPS with WAAS; 100 km is a scale-comparison denominator, not a claimed route-error distribution"
+    }
   },
   {
     "canonical_name": "Survey-grade GNSS baseline",
@@ -418,7 +448,7 @@
     "category": "physics",
     "dimension": "precision",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/LIGO",
+    "source_url": "https://ligo.org/science-summaries/s6cbcrangedoc/",
     "subject_key": "scenario:precision:ligo-strain-sensitivity",
     "subject_type": "scenario",
     "summary": "Gravitational-wave detectors are a spectacular far-tail precision anchor.",
@@ -426,9 +456,11 @@
     "value_type": "measured",
     "source_value_text": "1e-21",
     "source_unit": "fractional uncertainty",
-    "source_basis": "LIGO detects relative spacetime strains around one part in 10^21.",
+    "source_basis": "LIGO Scientific Collaboration describes 10^-21 strain as detector sensitivity, corresponding to an extremely small relative mirror displacement; this is not a measurement error or accuracy claim.",
+    "source_class": "official_dataset",
+    "source_locator": "Sensitivity of LIGO and Virgo gravitational wave detectors to compact binary inspirals",
     "qualifiers": {
-      "measurement": "fractional uncertainty"
+      "measurement": "representative detectable strain sensitivity, not error or accuracy"
     }
   }
 ]

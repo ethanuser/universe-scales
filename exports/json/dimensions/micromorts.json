@@ -4,16 +4,19 @@
     "bin_count": 24,
     "candidate_count": 16,
     "candidate_shortfall_to_preferred_target": 34,
-    "empty_bin_count": 14,
+    "duplicate_candidate_count": 0,
+    "empty_bin_count": 12,
     "preferred_max_items": 80,
     "preferred_target_items": 50,
+    "raw_candidate_count": 16,
     "required_min_items": 24,
     "selected_count": 16,
-    "selected_primary_count": 10,
-    "selected_secondary_count": 6,
-    "selected_shortfall_to_required_min": 0,
+    "selected_primary_count": 12,
+    "selected_secondary_count": 4,
+    "selected_shortfall_to_required_min": 8,
     "source_class_distribution": {
-      "secondary_reference": 16
+      "official_dataset": 10,
+      "secondary_reference": 6
     },
     "target_selected_count": 16
   },
@@ -26,45 +29,49 @@
   "items": [
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Modern air travel sits below the one-micromort line for a trip.",
+      "content_status": "curated",
+      "description": "Air safety can be counted per boarding rather than per mile. For commercial flying worldwide in 2018 to 2022, researchers estimated roughly one accident death per 13.7 million passenger boardings. A connecting itinerary has more than one boarding, and the worldwide figure describes a historical mix of routes and operators, not one person's odds on a specific flight.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Modern air travel sits below the one-micromort line for a trip.",
+      "description_medium": "Air safety can be counted per boarding rather than per mile. For commercial flying worldwide in 2018 to 2022, researchers estimated roughly one accident death per 13.7 million passenger boardings. A connecting itinerary has more than one boarding, and the worldwide figure describes a historical mix of routes and operators, not one person's odds on a specific flight.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Commercial airline trip across the US",
+        "canonical_name": "Commercial airline boarding (global average)",
         "ingest_source": "dataset/raw/curated/micromorts.json",
         "source_trace": {
+          "derivation_note": "One million divided by 13.7 million is about 0.073 deaths per million boardings.",
           "method": "derived",
-          "original_value_text": "0.1",
-          "source_basis": "Representative commercial-flight fatality risk per trip is far below one micromort.",
-          "source_unit": "uMort",
-          "source_url": "https://en.wikipedia.org/wiki/Aviation_safety",
-          "source_value_text": "0.1 uMort"
+          "original_value_text": "0.073",
+          "source_basis": "Population-level observation rescaled to a million exposures. The result describes the published group and denominator, not an individual forecast.",
+          "source_locator": "Barnett and Reig Torra (2024), global 2018-22 accident risk estimate",
+          "source_unit": "million commercial passenger boardings",
+          "source_url": "https://doi.org/10.1016/j.jairtraman.2024.102641",
+          "source_value_text": "1 death per 13.7 million passenger boardings"
         }
       },
       "hook": null,
       "id": "obs:micromorts:scenario-micromorts-commercial-airline-trip-across-the-us",
-      "name": "Commercial airline trip across the US",
+      "name": "Commercial airline boarding (global average)",
       "qualifiers": {
-        "assumption": "single trip"
+        "endpoint": "Fatal accident, per passenger boarding",
+        "period": "2018-2022",
+        "region": "Global"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Aviation_safety",
+      "source": "https://doi.org/10.1016/j.jairtraman.2024.102641",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-aviation-safety",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-doi-org-10-1016-j-jairtraman-2024-102641",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "doi.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Aviation safety",
-          "url": "https://en.wikipedia.org/wiki/Aviation_safety"
+          "title": "j.jairtraman.2024.102641",
+          "url": "https://doi.org/10.1016/j.jairtraman.2024.102641"
         },
         {
           "id": "src:repo-dataset-raw-curated-micromorts-json",
@@ -78,8 +85,73 @@
           "url": "repo://dataset/raw/curated/micromorts.json"
         }
       ],
-      "summary_short": "Modern air travel sits below the one-micromort line for a trip.",
-      "value": 0.1,
+      "summary_short": "Globally estimated commercial aviation accident fatalities per passenger boarding, 2018-2022.",
+      "value": 0.073,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "British transport statistics reported about one car-occupant death per billion passenger-kilometers in 2024. Scale that rate to a hundred-mile journey and it comes to about 0.16 micromorts. Passenger distance counts each person in a vehicle, rather than counting the car only once; this is a national average, not a forecast for a particular route.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "British transport statistics reported about one car-occupant death per billion passenger-kilometers in 2024. Scale that rate to a hundred-mile journey and it comes to about 0.16 micromorts. Passenger distance counts each person in a vehicle, rather than counting the car only once; this is a national average, not a forecast for a particular route.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "100 miles by car",
+        "ingest_source": "dataset/raw/curated/micromorts.json",
+        "source_trace": {
+          "derivation_note": "1.0174508179970083 * 160.9344 km / 1000 gives fatalities per million passenger journeys of that length.",
+          "method": "derived",
+          "original_value_text": "0.164",
+          "source_basis": "Population-level observation rescaled to a million exposures. The result describes the published group and denominator, not an individual forecast.",
+          "source_locator": "DfT RAS0203, Casualty_rates, Killed, 2024",
+          "source_unit": "fatalities per billion passenger-kilometers",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6937f3b0e447374889cd8f3d/ras0203.ods",
+          "source_value_text": "1.0174508179970083 reported fatalities per billion passenger-kilometers"
+        }
+      },
+      "hook": null,
+      "id": "obs:micromorts:scenario-micromorts-100-miles-by-car",
+      "name": "100 miles by car",
+      "qualifiers": {
+        "data_year": "2024",
+        "exposure": "One passenger over 100 miles; national distance-rate benchmark",
+        "mode": "Car occupant, including driver",
+        "region": "Great Britain",
+        "source_rate_per_billion_passenger_km": "1.0174508179970083"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://assets.publishing.service.gov.uk/media/6937f3b0e447374889cd8f3d/ras0203.ods",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-assets-publishing-service-gov-uk-media-6937f3b0e447374889cd8f3d-ras0203-ods",
+          "license_text": null,
+          "note": null,
+          "publisher": "assets.publishing.service.gov.uk",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "ras0203.ods",
+          "url": "https://assets.publishing.service.gov.uk/media/6937f3b0e447374889cd8f3d/ras0203.ods"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-micromorts-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/micromorts.json",
+          "url": "repo://dataset/raw/curated/micromorts.json"
+        }
+      ],
+      "summary_short": "Great Britain's 2024 car-occupant fatality rate scaled to a 100-mile journey.",
+      "value": 0.164,
       "value_type": "derived",
       "wikidata_qid": null
     },
@@ -145,65 +217,6 @@
     {
       "caveats": null,
       "content_status": "seeded",
-      "description": "Cycling lives in the sub-to-low-micromort band for a typical ride.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Cycling lives in the sub-to-low-micromort band for a typical ride.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Bicycle commute",
-        "ingest_source": "dataset/raw/curated/micromorts.json",
-        "source_trace": {
-          "method": "derived",
-          "original_value_text": "0.5",
-          "source_basis": "Cycling is usually riskier than flying but lower than motorcycling.",
-          "source_unit": "uMort",
-          "source_url": "https://en.wikipedia.org/wiki/Bicycle_safety",
-          "source_value_text": "0.5 uMort"
-        }
-      },
-      "hook": null,
-      "id": "obs:micromorts:scenario-micromorts-bicycle-commute",
-      "name": "Bicycle commute",
-      "qualifiers": {
-        "assumption": "one commute"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Bicycle_safety",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-bicycle-safety",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Bicycle safety",
-          "url": "https://en.wikipedia.org/wiki/Bicycle_safety"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-micromorts-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/micromorts.json",
-          "url": "repo://dataset/raw/curated/micromorts.json"
-        }
-      ],
-      "summary_short": "Cycling lives in the sub-to-low-micromort band for a typical ride.",
-      "value": 0.5,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
       "description": "Tiny repeated risks accumulate substantially over time.",
       "description_format": "markdown",
       "description_long": null,
@@ -262,222 +275,50 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Car travel gives a useful everyday-risk benchmark.",
+      "content_status": "curated",
+      "description": "Across U.S. full and half marathons in this registry, the reported rate was about two cardiac deaths per million participants from 2010 to 2023. Cardiac arrest was more common than cardiac death because many runners who experienced an arrest survived. The point counts cardiac deaths only, and combines the two distances rather than describing a full marathon alone.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Car travel gives a useful everyday-risk benchmark.",
+      "description_medium": "Across U.S. full and half marathons in this registry, the reported rate was about two cardiac deaths per million participants from 2010 to 2023. Cardiac arrest was more common than cardiac death because many runners who experienced an arrest survived. The point counts cardiac deaths only, and combines the two distances rather than describing a full marathon alone.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "100 miles by car",
+        "canonical_name": "Cardiac death during a marathon or half marathon",
         "ingest_source": "dataset/raw/curated/micromorts.json",
         "source_trace": {
+          "derivation_note": "0.20 per 100,000 = 2.0 per million.",
           "method": "derived",
-          "original_value_text": "1.0",
-          "source_basis": "A commonly cited rough rule of thumb is about one micromort per 100 or 230 miles depending on country and era.",
-          "source_unit": "uMort",
-          "source_url": "https://en.wikipedia.org/wiki/Micromort",
-          "source_value_text": "1 uMort"
-        }
-      },
-      "hook": null,
-      "id": "obs:micromorts:scenario-micromorts-100-miles-by-car",
-      "name": "100 miles by car",
-      "qualifiers": {
-        "assumption": "order-of-magnitude travel estimate"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Micromort",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-micromort",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Micromort",
-          "url": "https://en.wikipedia.org/wiki/Micromort"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-micromorts-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/micromorts.json",
-          "url": "repo://dataset/raw/curated/micromorts.json"
-        }
-      ],
-      "summary_short": "Car travel gives a useful everyday-risk benchmark.",
-      "value": 1.0,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Motorcycles jump several micromorts per trip.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Motorcycles jump several micromorts per trip.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Motorcycle commute",
-        "ingest_source": "dataset/raw/curated/micromorts.json",
-        "source_trace": {
-          "method": "derived",
-          "original_value_text": "5.0",
-          "source_basis": "Motorcycling carries materially higher fatality risk than car travel.",
-          "source_unit": "uMort",
-          "source_url": "https://en.wikipedia.org/wiki/Motorcycle_safety",
-          "source_value_text": "5 uMort"
-        }
-      },
-      "hook": null,
-      "id": "obs:micromorts:scenario-micromorts-motorcycle-commute",
-      "name": "Motorcycle commute",
-      "qualifiers": {
-        "assumption": "one commute"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Motorcycle_safety",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-motorcycle-safety",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Motorcycle safety",
-          "url": "https://en.wikipedia.org/wiki/Motorcycle_safety"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-micromorts-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/micromorts.json",
-          "url": "repo://dataset/raw/curated/micromorts.json"
-        }
-      ],
-      "summary_short": "Motorcycles jump several micromorts per trip.",
-      "value": 5.0,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Scuba is a classic moderate-risk leisure benchmark.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Scuba is a classic moderate-risk leisure benchmark.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Scuba dive",
-        "ingest_source": "dataset/raw/curated/micromorts.json",
-        "source_trace": {
-          "method": "derived",
-          "original_value_text": "5.0",
-          "source_basis": "A representative recreational-dive fatality risk.",
-          "source_unit": "uMort",
-          "source_url": "https://en.wikipedia.org/wiki/Scuba_diving_safety",
-          "source_value_text": "5 uMort"
-        }
-      },
-      "hook": null,
-      "id": "obs:micromorts:scenario-micromorts-scuba-dive",
-      "name": "Scuba dive",
-      "qualifiers": {
-        "assumption": "one dive"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Scuba_diving_safety",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-scuba-diving-safety",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Scuba diving safety",
-          "url": "https://en.wikipedia.org/wiki/Scuba_diving_safety"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-micromorts-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/micromorts.json",
-          "url": "repo://dataset/raw/curated/micromorts.json"
-        }
-      ],
-      "summary_short": "Scuba is a classic moderate-risk leisure benchmark.",
-      "value": 5.0,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Endurance sports can be surprisingly low risk despite their intensity.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Endurance sports can be surprisingly low risk despite their intensity.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Running a marathon",
-        "ingest_source": "dataset/raw/curated/micromorts.json",
-        "source_trace": {
-          "method": "derived",
-          "original_value_text": "7.0",
-          "source_basis": "Marathon mortality is low but measurable.",
-          "source_unit": "uMort",
-          "source_url": "https://en.wikipedia.org/wiki/Marathon",
-          "source_value_text": "7 uMort"
+          "original_value_text": "2",
+          "source_basis": "Population-level observation rescaled to a million exposures. The result describes the published group and denominator, not an individual forecast.",
+          "source_locator": "Kim et al. (2025), RACER follow-up Results",
+          "source_unit": "cardiac deaths per 100000 participants",
+          "source_url": "https://doi.org/10.1001/jama.2025.3026",
+          "source_value_text": "0.20 cardiac deaths per 100,000 participants"
         }
       },
       "hook": null,
       "id": "obs:micromorts:scenario-micromorts-running-a-marathon",
-      "name": "Running a marathon",
+      "name": "Cardiac death during a marathon or half marathon",
       "qualifiers": {
-        "assumption": "per event"
+        "endpoint": "Cardiac death only",
+        "period": "2010-2023",
+        "region": "United States",
+        "scope": "Marathons and half marathons combined; denominator estimated from race finish counts"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Marathon",
+      "source": "https://doi.org/10.1001/jama.2025.3026",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-marathon",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-doi-org-10-1001-jama-2025-3026",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "doi.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Marathon",
-          "url": "https://en.wikipedia.org/wiki/Marathon"
+          "title": "jama.2025.3026",
+          "url": "https://doi.org/10.1001/jama.2025.3026"
         },
         {
           "id": "src:repo-dataset-raw-curated-micromorts-json",
@@ -491,52 +332,121 @@
           "url": "repo://dataset/raw/curated/micromorts.json"
         }
       ],
-      "summary_short": "Endurance sports can be surprisingly low risk despite their intensity.",
-      "value": 7.0,
+      "summary_short": "Cardiac deaths per participant in U.S.",
+      "value": 2.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Parachuting is a memorable midscale risk example.",
+      "content_status": "curated",
+      "description": "The 2024 British figures put pedal-cycle fatalities at about 14.5 per billion kilometers ridden. Scaling by a hundred miles makes it possible to compare the same distance across travel modes, even though bicycle trips are usually much shorter. The figures reflect the roads and trips people actually took; they do not compare otherwise identical journeys.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Parachuting is a memorable midscale risk example.",
+      "description_medium": "The 2024 British figures put pedal-cycle fatalities at about 14.5 per billion kilometers ridden. Scaling by a hundred miles makes it possible to compare the same distance across travel modes, even though bicycle trips are usually much shorter. The figures reflect the roads and trips people actually took; they do not compare otherwise identical journeys.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "100 miles by bicycle",
+        "ingest_source": "dataset/raw/curated/micromorts.json",
+        "source_trace": {
+          "derivation_note": "14.456981664315938 * 160.9344 km / 1000 gives fatalities per million passenger journeys of that length.",
+          "method": "derived",
+          "original_value_text": "2.33",
+          "source_basis": "Population-level observation rescaled to a million exposures. The result describes the published group and denominator, not an individual forecast.",
+          "source_locator": "DfT RAS0203, Casualty_rates, Killed, 2024",
+          "source_unit": "fatalities per billion passenger-kilometers",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6937f3b0e447374889cd8f3d/ras0203.ods",
+          "source_value_text": "14.456981664315938 reported fatalities per billion passenger-kilometers"
+        }
+      },
+      "hook": null,
+      "id": "obs:micromorts:scenario-micromorts-bicycle-commute",
+      "name": "100 miles by bicycle",
+      "qualifiers": {
+        "data_year": "2024",
+        "exposure": "One passenger over 100 miles; national distance-rate benchmark",
+        "mode": "Pedal cyclist",
+        "region": "Great Britain",
+        "source_rate_per_billion_passenger_km": "14.456981664315938"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://assets.publishing.service.gov.uk/media/6937f3b0e447374889cd8f3d/ras0203.ods",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-assets-publishing-service-gov-uk-media-6937f3b0e447374889cd8f3d-ras0203-ods",
+          "license_text": null,
+          "note": null,
+          "publisher": "assets.publishing.service.gov.uk",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "ras0203.ods",
+          "url": "https://assets.publishing.service.gov.uk/media/6937f3b0e447374889cd8f3d/ras0203.ods"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-micromorts-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/micromorts.json",
+          "url": "repo://dataset/raw/curated/micromorts.json"
+        }
+      ],
+      "summary_short": "Great Britain's 2024 pedal-cycle fatality rate scaled to a 100-mile distance.",
+      "value": 2.33,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "The U.S. Parachute Association counted 16 civilian skydiving fatalities in 2025 and estimated about 3.47 million jumps, or 4.6 deaths per million jumps. The denominator comes from a survey, and different types of jumps are pooled. A small number of incidents can noticeably change the rate from one year to the next.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "The U.S. Parachute Association counted 16 civilian skydiving fatalities in 2025 and estimated about 3.47 million jumps, or 4.6 deaths per million jumps. The denominator comes from a survey, and different types of jumps are pooled. A small number of incidents can noticeably change the rate from one year to the next.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Skydiving jump",
         "ingest_source": "dataset/raw/curated/micromorts.json",
         "source_trace": {
+          "derivation_note": "16 / 3.47 million * 1 million, rounded to 4.6.",
           "method": "derived",
-          "original_value_text": "8.0",
-          "source_basis": "Skydiving is often quoted around several micromorts per jump.",
-          "source_unit": "uMort",
-          "source_url": "https://en.wikipedia.org/wiki/Skydiving",
-          "source_value_text": "8 uMort"
+          "original_value_text": "4.6",
+          "source_basis": "Population-level observation rescaled to a million exposures. The result describes the published group and denominator, not an individual forecast.",
+          "source_locator": "USPA Skydiving Statistics, 2025 row",
+          "source_unit": "fatalities; jumps",
+          "source_url": "https://www.uspa.org/discover/faqs/safety",
+          "source_value_text": "16 fatal outcomes and an estimated 3.47 million jumps"
         }
       },
       "hook": null,
       "id": "obs:micromorts:scenario-micromorts-skydiving-jump",
       "name": "Skydiving jump",
       "qualifiers": {
-        "assumption": "one jump"
+        "data_year": "2025",
+        "region": "United States",
+        "scope": "Civilian skydiving, all jump types in USPA's annual index"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Skydiving",
+      "source": "https://www.uspa.org/discover/faqs/safety",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-skydiving",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-uspa-org-discover-faqs-safety",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.uspa.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Skydiving",
-          "url": "https://en.wikipedia.org/wiki/Skydiving"
+          "title": "safety",
+          "url": "https://www.uspa.org/discover/faqs/safety"
         },
         {
           "id": "src:repo-dataset-raw-curated-micromorts-json",
@@ -550,8 +460,70 @@
           "url": "repo://dataset/raw/curated/micromorts.json"
         }
       ],
-      "summary_short": "Parachuting is a memorable midscale risk example.",
-      "value": 8.0,
+      "summary_short": "U.S.",
+      "value": 4.6,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Counting dives is harder than counting fatal incidents. To estimate about five fatalities per million dives by Australian residents, researchers combined a fatality register with survey estimates of the number of dives. They reported different figures for other study groups, so this result describes that population and how its exposure was counted.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Counting dives is harder than counting fatal incidents. To estimate about five fatalities per million dives by Australian residents, researchers combined a fatality register with survey estimates of the number of dives. They reported different figures for other study groups, so this result describes that population and how its exposure was counted.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Scuba dive",
+        "ingest_source": "dataset/raw/curated/micromorts.json",
+        "source_trace": {
+          "derivation_note": "0.48 per 100000 = 4.8 per million dives.",
+          "method": "derived",
+          "original_value_text": "4.8",
+          "source_basis": "Population-level observation rescaled to a million exposures. The result describes the published group and denominator, not an individual forecast.",
+          "source_locator": "Lippmann et al. (2016), Australian resident estimate",
+          "source_unit": "deaths per 100000 dives",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/27966203/",
+          "source_value_text": "0.48 deaths per 100,000 dives (95% interval 0.37 to 0.59)"
+        }
+      },
+      "hook": null,
+      "id": "obs:micromorts:scenario-micromorts-scuba-dive",
+      "name": "Scuba dive",
+      "qualifiers": {
+        "scope": "Australian residents; exposure estimated from 2001-2010 participation surveys",
+        "uncertainty": "Reported interval 3.7-5.9 deaths per million dives"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/27966203/",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-pubmed-ncbi-nlm-nih-gov-27966203",
+          "license_text": null,
+          "note": null,
+          "publisher": "pubmed.ncbi.nlm.nih.gov",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "27966203",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27966203/"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-micromorts-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/micromorts.json",
+          "url": "repo://dataset/raw/curated/micromorts.json"
+        }
+      ],
+      "summary_short": "Fatalities per recreational dive, estimated for Australian residents.",
+      "value": 4.8,
       "value_type": "derived",
       "wikidata_qid": null
     },
@@ -675,6 +647,71 @@
     },
     {
       "caveats": null,
+      "content_status": "curated",
+      "description": "British transport data put motorcycle occupant fatalities at about 66 per billion passenger-kilometers in 2024. That comes to about eleven deaths per million hundred-mile exposures at the same average rate. The number is based on actual crash reports and estimated distance, not a prediction for a rider, a road, or a particular kind of journey.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "British transport data put motorcycle occupant fatalities at about 66 per billion passenger-kilometers in 2024. That comes to about eleven deaths per million hundred-mile exposures at the same average rate. The number is based on actual crash reports and estimated distance, not a prediction for a rider, a road, or a particular kind of journey.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "100 miles by motorcycle",
+        "ingest_source": "dataset/raw/curated/micromorts.json",
+        "source_trace": {
+          "derivation_note": "66.29075906818589 * 160.9344 km / 1000 gives fatalities per million passenger journeys of that length.",
+          "method": "derived",
+          "original_value_text": "10.7",
+          "source_basis": "Population-level observation rescaled to a million exposures. The result describes the published group and denominator, not an individual forecast.",
+          "source_locator": "DfT RAS0203, Casualty_rates, Killed, 2024",
+          "source_unit": "fatalities per billion passenger-kilometers",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6937f3b0e447374889cd8f3d/ras0203.ods",
+          "source_value_text": "66.29075906818589 reported fatalities per billion passenger-kilometers"
+        }
+      },
+      "hook": null,
+      "id": "obs:micromorts:scenario-micromorts-motorcycle-commute",
+      "name": "100 miles by motorcycle",
+      "qualifiers": {
+        "data_year": "2024",
+        "exposure": "One passenger over 100 miles; national distance-rate benchmark",
+        "mode": "Motorcycle driver or passenger",
+        "region": "Great Britain",
+        "source_rate_per_billion_passenger_km": "66.29075906818589"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://assets.publishing.service.gov.uk/media/6937f3b0e447374889cd8f3d/ras0203.ods",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-assets-publishing-service-gov-uk-media-6937f3b0e447374889cd8f3d-ras0203-ods",
+          "license_text": null,
+          "note": null,
+          "publisher": "assets.publishing.service.gov.uk",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "ras0203.ods",
+          "url": "https://assets.publishing.service.gov.uk/media/6937f3b0e447374889cd8f3d/ras0203.ods"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-micromorts-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/micromorts.json",
+          "url": "repo://dataset/raw/curated/micromorts.json"
+        }
+      ],
+      "summary_short": "Great Britain's 2024 motorcycle occupant fatality rate scaled to a 100-mile distance.",
+      "value": 10.7,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
       "content_status": "seeded",
       "description": "Specialized technical diving belongs well above ordinary scuba.",
       "description_format": "markdown",
@@ -734,45 +771,49 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Childbirth is one of the clearest high-stakes everyday medical risks.",
+      "content_status": "curated",
+      "description": "The U.S. maternal mortality ratio was 179 deaths per million live births in 2024. It includes deaths due to maternal causes during pregnancy or within 42 days of its end, not just deaths during delivery. Because the denominator is live births rather than all pregnancies, the ratio is a public health benchmark, not an individual pregnancy's probability.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Childbirth is one of the clearest high-stakes everyday medical risks.",
+      "description_medium": "The U.S. maternal mortality ratio was 179 deaths per million live births in 2024. It includes deaths due to maternal causes during pregnancy or within 42 days of its end, not just deaths during delivery. Because the denominator is live births rather than all pregnancies, the ratio is a public health benchmark, not an individual pregnancy's probability.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Giving birth in a high-income country",
+        "canonical_name": "U.S. maternal mortality per live birth",
         "ingest_source": "dataset/raw/curated/micromorts.json",
         "source_trace": {
+          "derivation_note": "17.9 x 10 = 179 maternal deaths per million live births.",
           "method": "derived",
-          "original_value_text": "170.0",
-          "source_basis": "Maternal mortality per birth in rich countries is low in percent terms but large in micromorts.",
-          "source_unit": "uMort",
-          "source_url": "https://en.wikipedia.org/wiki/Maternal_mortality",
-          "source_value_text": "170 uMort"
+          "original_value_text": "179",
+          "source_basis": "Population-level observation rescaled to a million exposures. The result describes the published group and denominator, not an individual forecast.",
+          "source_locator": "NCHS Health E-Stat 113, 2024 total",
+          "source_unit": "maternal deaths per 100000 live births",
+          "source_url": "https://www.cdc.gov/nchs/data/hestat/hestat113.htm",
+          "source_value_text": "17.9 maternal deaths per 100,000 live births"
         }
       },
       "hook": null,
       "id": "obs:micromorts:scenario-micromorts-giving-birth-in-a-high-income-country",
-      "name": "Giving birth in a high-income country",
+      "name": "U.S. maternal mortality per live birth",
       "qualifiers": {
-        "assumption": "per birth"
+        "data_year": "2024",
+        "region": "United States",
+        "scope": "Maternal causes during pregnancy or within 42 days; divided by live births, not by number of pregnant people"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Maternal_mortality",
+      "source": "https://www.cdc.gov/nchs/data/hestat/hestat113.htm",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-maternal-mortality",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-cdc-gov-nchs-data-hestat-hestat113-htm",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.cdc.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Maternal mortality",
-          "url": "https://en.wikipedia.org/wiki/Maternal_mortality"
+          "title": "hestat113.htm",
+          "url": "https://www.cdc.gov/nchs/data/hestat/hestat113.htm"
         },
         {
           "id": "src:repo-dataset-raw-curated-micromorts-json",
@@ -786,52 +827,56 @@
           "url": "repo://dataset/raw/curated/micromorts.json"
         }
       ],
-      "summary_short": "Childbirth is one of the clearest high-stakes everyday medical risks.",
-      "value": 170.0,
+      "summary_short": "2024 U.S.",
+      "value": 179.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "An extreme-sport high-risk anchor.",
+      "content_status": "curated",
+      "description": "A study of recorded BASE jumps at one Norwegian site found nine fatal outcomes in 20,850 jumps from 1995 to 2005. That works out to about 430 deaths per million jumps at the study's rate. The number is a historical site-level comparison; it does not describe every location or the chance for a particular jump.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "An extreme-sport high-risk anchor.",
+      "description_medium": "A study of recorded BASE jumps at one Norwegian site found nine fatal outcomes in 20,850 jumps from 1995 to 2005. That works out to about 430 deaths per million jumps at the study's rate. The number is a historical site-level comparison; it does not describe every location or the chance for a particular jump.",
       "display_status": "display",
       "facts": {
         "canonical_name": "BASE jump",
         "ingest_source": "dataset/raw/curated/micromorts.json",
         "source_trace": {
+          "derivation_note": "9 / 20850 x 1e6 = about 432 per million jumps, rounded to two significant figures.",
           "method": "derived",
-          "original_value_text": "430.0",
-          "source_basis": "BASE jumping is often cited as dramatically riskier than ordinary skydiving.",
-          "source_unit": "uMort",
-          "source_url": "https://en.wikipedia.org/wiki/BASE_jumping",
-          "source_value_text": "430 uMort"
+          "original_value_text": "430",
+          "source_basis": "Population-level observation rescaled to a million exposures. The result describes the published group and denominator, not an individual forecast.",
+          "source_locator": "Soreide et al. (2007), Kjerag cohort, Results",
+          "source_unit": "fatalities; jumps",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/17495709/",
+          "source_value_text": "9 fatal outcomes in 20,850 recorded jumps"
         }
       },
       "hook": null,
       "id": "obs:micromorts:scenario-micromorts-base-jump",
       "name": "BASE jump",
       "qualifiers": {
-        "assumption": "one jump"
+        "period": "1995-2005",
+        "region": "Kjerag massif, Norway",
+        "scope": "Recorded jumps at this site; not a general BASE-jumping rate"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/BASE_jumping",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/17495709/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-base-jumping",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-pubmed-ncbi-nlm-nih-gov-17495709",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "pubmed.ncbi.nlm.nih.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "BASE jumping",
-          "url": "https://en.wikipedia.org/wiki/BASE_jumping"
+          "title": "17495709",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17495709/"
         },
         {
           "id": "src:repo-dataset-raw-curated-micromorts-json",
@@ -845,7 +890,7 @@
           "url": "repo://dataset/raw/curated/micromorts.json"
         }
       ],
-      "summary_short": "An extreme-sport high-risk anchor.",
+      "summary_short": "Historical fatal-event rate for BASE jumps in one Norwegian dataset.",
       "value": 430.0,
       "value_type": "derived",
       "wikidata_qid": null
@@ -911,45 +956,48 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "High-altitude mountaineering belongs in the enormous-risk tail.",
+      "content_status": "curated",
+      "description": "The boundary matters: this figure is for recorded mountaineers who went above Everest base camp, not people who trekked there. The study found a mortality rate of about 0.7% for 2007 to 2024, roughly half the rate in its earlier historical period. The denominator includes climbs that did not end at the summit.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "High-altitude mountaineering belongs in the enormous-risk tail.",
+      "description_medium": "The boundary matters: this figure is for recorded mountaineers who went above Everest base camp, not people who trekked there. The study found a mortality rate of about 0.7% for 2007 to 2024, roughly half the rate in its earlier historical period. The denominator includes climbs that did not end at the summit.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Everest summit attempt from base camp",
         "ingest_source": "dataset/raw/curated/micromorts.json",
         "source_trace": {
+          "derivation_note": "0.007 x 1e6 = 7,000 per million exposures.",
           "method": "derived",
-          "original_value_text": "37000.0",
-          "source_basis": "Summit attempts have historically carried percent-level fatality risk.",
-          "source_unit": "uMort",
-          "source_url": "https://en.wikipedia.org/wiki/Mount_Everest",
-          "source_value_text": "37,000 uMort"
+          "original_value_text": "7000",
+          "source_basis": "Population-level observation rescaled to a million exposures. The result describes the published group and denominator, not an individual forecast.",
+          "source_locator": "Dodge et al., Updates to mortality on Mount Everest: 1921-2024, abstract and Key points",
+          "source_unit": "percent",
+          "source_url": "https://doi.org/10.1113/JP290840",
+          "source_value_text": "0.7% overall mortality above base camp in 2007-2024"
         }
       },
       "hook": null,
       "id": "obs:micromorts:scenario-micromorts-everest-summit-attempt-from-base-camp",
       "name": "Everest summit attempt from base camp",
       "qualifiers": {
-        "assumption": "one summit attempt"
+        "period": "2007-2024",
+        "scope": "Recorded mountaineers going above Everest base camp; not trekking to base camp or only successful summiters"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Mount_Everest",
+      "source": "https://doi.org/10.1113/JP290840",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-mount-everest",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-doi-org-10-1113-jp290840",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "doi.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Mount Everest",
-          "url": "https://en.wikipedia.org/wiki/Mount_Everest"
+          "title": "JP290840",
+          "url": "https://doi.org/10.1113/JP290840"
         },
         {
           "id": "src:repo-dataset-raw-curated-micromorts-json",
@@ -963,8 +1011,8 @@
           "url": "repo://dataset/raw/curated/micromorts.json"
         }
       ],
-      "summary_short": "High-altitude mountaineering belongs in the enormous-risk tail.",
-      "value": 37000.0,
+      "summary_short": "Mortality above Everest base camp in the Himalayan Database, 2007-2024.",
+      "value": 7000.0,
       "value_type": "derived",
       "wikidata_qid": null
     }
