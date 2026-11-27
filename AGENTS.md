@@ -13,6 +13,20 @@ The main remaining work, in the owner's words:
 
 See also `DESCRIPTION_STYLE_GUIDE.md`.
 
+## 2026-11-26 scientific description pass across eight dimensions (Codex)
+
+- Catalog drafts rose from 1,591/2,406 to 1,759/2,409. Every displayed item in Counts, Frequency,
+  Hardness, Information Rate, Mass, Strain, Temperature and Thermal Conductivity has a draft.
+  These are not owner reviews. Hardness still mixes test methods and has unsupported values;
+  the dimension now warns against using it as a quantitative material ranking.
+- Corrected the cosmic baryon and relic-particle counts, the present-horizon matter mass and
+  Andromeda/Milky Way estimates, the ALICE effective-temperature proxy, and PCIe 6.0 x16
+  one-direction flit capacity. Authoring sources remain separate from generated exports.
+- Mass and Information Rate retain their old displays plus newly sourced observations. Seven
+  unsupported Strain examples and duplicate generic Aerogel are hidden, not deleted. Reused
+  existing original/thumbnail pairs for four planets and the two renamed Counts items. No GLBs
+  changed. See `handoff/bulk-1126/REPORT.md` for the value and coverage ledger.
+
 ## 2026-11-26 Area and Volume plaques; two Volume models (Codex)
 
 - Revised 13 Area and 14 Volume plaques. Area is 47/47 drafted and Volume is 56/57. Ten primary

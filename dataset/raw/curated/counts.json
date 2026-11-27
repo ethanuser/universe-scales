@@ -792,16 +792,16 @@
     "category": "chemistry",
     "dimension": "counts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Avogadro_constant",
+    "source_url": "https://www.bipm.org/en/-/resolution-cgpm-26-1",
     "subject_key": "scenario:counts:atoms-12g-carbon-12",
     "subject_type": "scenario",
-    "summary": "By definition, 12 grams of carbon-12 contains one mole of atoms.",
+    "summary": "Twelve grams of pure carbon-12 is approximately one mole under today's SI.",
     "value_base": 6.02214076e+23,
     "value_type": "derived",
     "source_value_text": "N_A",
     "source_unit": "atoms",
-    "source_basis": "One mole equals Avogadro's number of entities.",
-    "derivation_note": "count = N_A = 6.02214076 × 10^23"
+    "source_basis": "The fixed Avogadro constant defines the mole. The current carbon-12 molar mass is approximately 12 g/mol.",
+    "derivation_note": "count = mass / molar mass * Avogadro constant, using 12 g/mol at this precision"
   },
   {
     "canonical_name": "Human body cells across all living humans",
@@ -841,7 +841,12 @@
     "source_value_text": "1000 g / 18.01528 g/mol x N_A",
     "source_unit": "molecules",
     "source_basis": "Derived from one liter of water at about one kilogram mass, water's molar mass, and Avogadro's constant.",
-    "derivation_note": "count = mass / molar_mass x Avogadro_constant"
+    "derivation_note": "count = mass / molar_mass x Avogadro_constant",
+    "qualifiers": {
+      "volume_l": 1,
+      "assumed_density_kg_per_l": 1,
+      "molar_mass_g_per_mol": 18.01528
+    }
   },
   {
     "canonical_name": "Atoms in a human body",
@@ -879,7 +884,7 @@
     "category": "computing",
     "dimension": "counts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Universally_unique_identifier",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9562.html#section-5.4",
     "subject_key": "scenario:counts:uuidv4-values",
     "subject_type": "scenario",
     "summary": "UUIDv4 has 122 random bits, giving a huge but standardized identifier space.",
@@ -895,7 +900,7 @@
     "category": "telecommunications",
     "dimension": "counts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/IPv6",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc4291.html#section-2",
     "subject_key": "scenario:counts:ipv6-addresses",
     "subject_type": "scenario",
     "summary": "IPv6 expands the internet address space to about 3.4 x 10^38 possibilities.",
@@ -903,7 +908,7 @@
     "value_type": "derived",
     "source_value_text": "2^128",
     "source_unit": "addresses",
-    "source_basis": "IPv6 addresses are 128 bits long.",
+    "source_basis": "Counts 128-bit patterns, including reserved and special-purpose addresses.",
     "derivation_note": "count = 2^128"
   },
   {
@@ -911,16 +916,17 @@
     "category": "astronomy",
     "dimension": "counts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+    "source_url": "https://staff.cgd.ucar.edu/trenbert/trenberth.papers/massERA40JC.pdf",
     "subject_key": "entity:earth-atmosphere-molecules-count",
     "subject_type": "entity",
     "summary": "Earth's atmosphere contains on the order of 10^44 molecules.",
     "value_base": 1.1e+44,
     "value_type": "derived",
-    "source_value_text": "mass_atmosphere / molar_mass_air × N_A",
+    "source_value_text": "5.1480e18 kg atmosphere; approximate mean molar mass 28.96 g/mol",
     "source_unit": "molecules",
-    "source_basis": "Estimated from total atmospheric mass, mean molar mass of air, and Avogadro's constant.",
-    "derivation_note": "count ≈ M_atm / M_air × N_A"
+    "source_basis": "Estimate by dividing the measured atmospheric mass by dry-air molar mass, then multiplying by the Avogadro constant.",
+    "derivation_note": "count ≈ M_atm / M_air × N_A",
+    "source_locator": "Trenberth & Smith (2005), global mean atmospheric mass"
   },
   {
     "canonical_name": "Legal chess positions",
@@ -942,7 +948,7 @@
     "category": "computing",
     "dimension": "counts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/SHA-1",
+    "source_url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
     "subject_key": "scenario:counts:sha-1-digests",
     "subject_type": "scenario",
     "summary": "SHA-1's 160-bit output space contains about 10^48 possible digests.",
@@ -950,8 +956,9 @@
     "value_type": "derived",
     "source_value_text": "2^160",
     "source_unit": "digests",
-    "source_basis": "SHA-1 produces 160-bit hash outputs.",
-    "derivation_note": "count = 2^160"
+    "source_basis": "FIPS 180-4 specifies a 160-bit digest. Count all strings of that width, not the cost of finding a collision.",
+    "derivation_note": "count = 2^160",
+    "source_locator": "Figure 1, digest size"
   },
   {
     "canonical_name": "Possible 80-base DNA sequences",
@@ -974,7 +981,7 @@
     "category": "astronomy",
     "dimension": "counts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Earth",
+    "source_url": "https://www.geol.umd.edu/~rudnick/PDF/McDonough_TOG_2003.pdf",
     "subject_key": "entity:earth-atoms-count",
     "subject_type": "entity",
     "summary": "Earth contains about 10^50 atoms, making planetary matter feel less abstract.",
@@ -982,7 +989,8 @@
     "value_type": "derived",
     "source_value_text": "~10^50",
     "source_unit": "atoms",
-    "source_basis": "Order-of-magnitude atom count from Earth mass and average nucleon mass."
+    "source_basis": "Estimate from Earth mass and each major element's mass fraction divided by its molar mass, times the Avogadro constant.",
+    "source_locator": "McDonough (2003), Table 5, bulk Earth mass and atomic proportions"
   },
   {
     "canonical_name": "Possible 90-base DNA sequences",
@@ -1020,23 +1028,24 @@
     "category": "astronomy",
     "dimension": "counts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Sun",
+    "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
     "subject_key": "entity:sun-nucleons-count",
     "subject_type": "entity",
     "summary": "The Sun contains about 10^57 nucleons, a useful stellar particle-count anchor.",
     "value_base": 1.19e+57,
     "value_type": "derived",
-    "source_value_text": "M_sun / m_p",
+    "source_value_text": "1.9884e30 kg divided by proton mass",
     "source_unit": "nucleons",
     "source_basis": "Estimated by dividing solar mass by proton mass.",
-    "derivation_note": "count ≈ M_☉ / m_p"
+    "derivation_note": "count ≈ M_☉ / m_p",
+    "source_locator": "Sun/Earth Comparison, mass"
   },
   {
     "canonical_name": "AES-192 key space",
     "category": "computing",
     "dimension": "counts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Advanced_Encryption_Standard",
+    "source_url": "https://csrc.nist.gov/pubs/fips/197/final",
     "subject_key": "scenario:counts:aes-192-key-space",
     "subject_type": "scenario",
     "summary": "AES-192 has a standardized 192-bit key space used in modern cryptography.",
@@ -1068,23 +1077,24 @@
     "category": "computing",
     "dimension": "counts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Standard_52-card_deck",
+    "source_url": "https://www.stat.berkeley.edu/users/aldous/157/Papers/bayer_diaconis.pdf",
     "subject_key": "scenario:counts:deck-orderings",
     "subject_type": "scenario",
-    "summary": "A shuffled deck has so many possible orders that almost every real shuffle has likely never occurred before.",
+    "summary": "Number of linear orders of 52 distinct cards, without jokers.",
     "value_base": 8.06581751709439e+67,
     "value_type": "derived",
     "source_value_text": "52!",
     "source_unit": "orderings",
     "source_basis": "A deck ordering is a permutation of 52 distinct cards.",
-    "derivation_note": "count = 52!"
+    "derivation_note": "count = 52!",
+    "source_locator": "Bayer & Diaconis (1992), analysis of permutations of the standard deck"
   },
   {
     "canonical_name": "Baryons in the Milky Way",
     "category": "astronomy",
     "dimension": "counts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Milky_Way",
+    "source_url": "https://doi.org/10.1093/mnras/stw2759",
     "subject_key": "entity:milky-way-baryons-count",
     "subject_type": "entity",
     "summary": "Converting the Milky Way's baryonic mass into nucleons gives a count around 10^68.",
@@ -1092,7 +1102,8 @@
     "value_type": "derived",
     "source_value_text": "~10^68",
     "source_unit": "baryons",
-    "source_basis": "Order-of-magnitude conversion from Milky Way baryonic mass to nucleon count."
+    "source_basis": "The model has about 5.4e10 solar masses in stars, plus cold gas. Convert to nucleons and round to a decade; not a census of the extended gas halo.",
+    "source_locator": "McMillan (2017), main model stellar mass and gas discs"
   },
   {
     "canonical_name": "Possible 120-base DNA sequences",
@@ -1115,7 +1126,7 @@
     "category": "computing",
     "dimension": "counts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/SHA-2",
+    "source_url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
     "subject_key": "scenario:counts:sha-256-digests",
     "subject_type": "scenario",
     "summary": "A 256-bit hash output space contains about 10^77 possible digests.",
@@ -1123,8 +1134,9 @@
     "value_type": "derived",
     "source_value_text": "2^256",
     "source_unit": "digests",
-    "source_basis": "SHA-256 produces 256-bit outputs.",
-    "derivation_note": "count = 2^256"
+    "source_basis": "FIPS 180-4 specifies a 256-bit digest. Count every string of that width; not an estimate of attack cost.",
+    "derivation_note": "count = 2^256",
+    "source_locator": "Figure 1, digest size"
   },
   {
     "canonical_name": "Ed25519 private keys",
@@ -1143,19 +1155,24 @@
     "derivation_note": "count ≈ 2^252"
   },
   {
-    "canonical_name": "Atoms in the observable universe",
+    "canonical_name": "Baryons in the observable universe",
     "category": "astronomy",
     "dimension": "counts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Observable_universe",
+    "source_url": "https://doi.org/10.1051/0004-6361/201833910",
     "subject_key": "entity:observable-universe-atoms-count",
     "subject_type": "entity",
-    "summary": "A classic rough estimate puts the observable universe near 10^80 atoms.",
-    "value_base": 1e+80,
-    "value_type": "measured",
-    "source_value_text": "10^80",
-    "source_unit": "atoms",
-    "source_basis": "A standard order-of-magnitude estimate for atoms in the observable universe is about 10^80."
+    "summary": "Roughly 9e79 ordinary-matter nucleons inside the present particle horizon.",
+    "value_base": 9e+79,
+    "value_type": "derived",
+    "source_value_text": "Omega_b h^2 = 0.02237",
+    "source_unit": "baryons",
+    "source_basis": "Multiply the physical baryon density of 4.2e-28 kg/m^3 by 3.57e80 m^3 and divide by a typical nucleon mass.",
+    "aliases": [
+      "Atoms in the observable universe"
+    ],
+    "source_locator": "Planck 2018 Results VI, Table 2, physical baryon density",
+    "derivation_note": "N = (Omega_b h^2) * (3 H100^2 / 8 pi G) * V / m_p, with H100 = 100 km/s/Mpc"
   },
   {
     "canonical_name": "CMB photons in the observable universe",
@@ -1173,19 +1190,28 @@
     "source_basis": "Common cosmology order-of-magnitude estimate for total CMB photons."
   },
   {
-    "canonical_name": "Total particles in the observable universe",
+    "canonical_name": "Relic photons and neutrinos in the observable universe",
     "category": "astronomy",
     "dimension": "counts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Observable_universe",
+    "source_url": "https://doi.org/10.1088/0004-637X/707/2/916",
     "subject_key": "entity:observable-universe-total-particles-count",
     "subject_type": "entity",
-    "summary": "Including photons, neutrinos, and baryons gives a rough total near 10^90 particles.",
-    "value_base": 1e+90,
-    "value_type": "measured",
-    "source_value_text": "~10^90",
-    "source_unit": "particles",
-    "source_basis": "Order-of-magnitude aggregate from standard cosmological particle-population estimates."
+    "summary": "Estimated CMB photons and relic neutrinos and antineutrinos inside today's particle horizon.",
+    "value_base": 2.67e+89,
+    "value_type": "derived",
+    "source_value_text": "About 411 photons plus 336 relic neutrinos and antineutrinos per cm^3",
+    "source_unit": "photons plus neutrinos and antineutrinos",
+    "source_basis": "Use the blackbody photon density at 2.72548 K and the standard 9/11 relic neutrino-plus-antineutrino to photon ratio for three species. Multiply by 3.57e80 m^3.",
+    "aliases": [
+      "Total particles in the observable universe"
+    ],
+    "source_locator": "Fixsen (2009), CMB temperature 2.72548 K; combine with standard neutrino ratio",
+    "derivation_note": "N = V * (1 + 9/11) * 2 zeta(3) / pi^2 * (k_B T / (hbar c))^3",
+    "qualifiers": {
+      "neutrino_basis_url": "https://arxiv.org/abs/astro-ph/0603494",
+      "horizon_volume_m3": 3.57e+80
+    }
   },
   {
     "canonical_name": "Possible 80-amino-acid proteins",
@@ -1239,7 +1265,7 @@
     "category": "computing",
     "dimension": "counts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/SHA-2",
+    "source_url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
     "subject_key": "scenario:counts:sha-384-digests",
     "subject_type": "scenario",
     "summary": "SHA-384 expands digest space to roughly 10^115 possibilities.",
@@ -1247,8 +1273,9 @@
     "value_type": "derived",
     "source_value_text": "2^384",
     "source_unit": "digests",
-    "source_basis": "SHA-384 produces 384-bit outputs.",
-    "derivation_note": "count = 2^384"
+    "source_basis": "FIPS 180-4 specifies a 384-bit digest. Count every string of that width; not an estimate of attack cost.",
+    "derivation_note": "count = 2^384",
+    "source_locator": "Figure 1, digest size"
   },
   {
     "canonical_name": "Planck areas on the observable-universe boundary",
@@ -1271,32 +1298,40 @@
     "category": "astronomy",
     "dimension": "counts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Earth",
+    "source_url": "https://science.nasa.gov/moon/by-the-numbers/",
     "subject_key": "scenario:counts:planck-volumes-earth",
     "subject_type": "scenario",
-    "summary": "Earth's volume corresponds to about 10^125 Planck-volume cells.",
+    "summary": "Earth volume divided by the cube of the Planck length.",
     "value_base": 2.57e+125,
     "value_type": "derived",
     "source_value_text": "V_earth / l_P^3",
     "source_unit": "Planck volumes",
-    "source_basis": "Derived from Earth's volume and Planck length.",
-    "derivation_note": "count = V / l_P^3"
+    "source_basis": "Use Earth's approximately 1.0832e21 m^3 volume and the CODATA Planck length.",
+    "derivation_note": "count = V / l_P^3",
+    "qualifiers": {
+      "measurement": "Dimensionless volume ratio, not physical cells",
+      "planck_length_source_url": "https://physics.nist.gov/cgi-bin/cuu/Value?plkl"
+    }
   },
   {
     "canonical_name": "Planck volumes in the Sun",
     "category": "astronomy",
     "dimension": "counts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Sun",
+    "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
     "subject_key": "scenario:counts:planck-volumes-sun",
     "subject_type": "scenario",
-    "summary": "The Sun's volume corresponds to about 10^131 Planck-volume cells.",
+    "summary": "Solar volume divided by the cube of the Planck length.",
     "value_base": 3.34e+131,
     "value_type": "derived",
     "source_value_text": "V_sun / l_P^3",
     "source_unit": "Planck volumes",
-    "source_basis": "Derived from solar volume and Planck length.",
-    "derivation_note": "count = V / l_P^3"
+    "source_basis": "Use the solar volume of about 1.412e27 m^3 and the CODATA Planck length.",
+    "derivation_note": "count = V / l_P^3",
+    "qualifiers": {
+      "measurement": "Dimensionless volume ratio, not physical cells",
+      "planck_length_source_url": "https://physics.nist.gov/cgi-bin/cuu/Value?plkl"
+    }
   },
   {
     "canonical_name": "Possible 100-amino-acid proteins",
@@ -1335,7 +1370,7 @@
     "category": "computing",
     "dimension": "counts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/SHA-2",
+    "source_url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
     "subject_key": "scenario:counts:sha-512-digests",
     "subject_type": "scenario",
     "summary": "A 512-bit hash output space is already around 10^154 possibilities.",
@@ -1343,24 +1378,26 @@
     "value_type": "derived",
     "source_value_text": "2^512",
     "source_unit": "digests",
-    "source_basis": "SHA-512 produces 512-bit outputs.",
-    "derivation_note": "count = 2^512"
+    "source_basis": "FIPS 180-4 specifies a 512-bit digest. Count every string of that width; not an estimate of attack cost.",
+    "derivation_note": "count = 2^512",
+    "source_locator": "Figure 1, digest size"
   },
   {
     "canonical_name": "NIST P-521 private keys",
     "category": "computing",
     "dimension": "counts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/186/final",
     "subject_key": "scenario:counts:nist-p-521-private-keys",
     "subject_type": "scenario",
     "summary": "The P-521 elliptic-curve private-key space is on the order of 2^521, near 10^157.",
     "value_base": 6.86479766013061e+156,
     "value_type": "derived",
-    "source_value_text": "2^521",
+    "source_value_text": "n - 1, approximately 2^521",
     "source_unit": "keys",
-    "source_basis": "P-521 uses roughly a 521-bit private scalar range.",
-    "derivation_note": "count ≈ 2^521"
+    "source_basis": "Private scalars range from 1 through n-1.",
+    "derivation_note": "count = n - 1",
+    "source_locator": "P-521 curve parameters, order n of the base point"
   },
   {
     "canonical_name": "Possible 120-amino-acid proteins",
@@ -1399,14 +1436,15 @@
     "category": "computing",
     "dimension": "counts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Go_and_mathematics",
+    "source_url": "https://tromp.github.io/go/legal.html",
     "subject_key": "scenario:counts:legal-go-positions",
     "subject_type": "scenario",
-    "summary": "The game of Go explodes into an estimated 2.08 x 10^170 legal positions.",
+    "summary": "Rounded result of the exact enumeration of legal 19 x 19 board positions, not game histories.",
     "value_base": 2.08e+170,
-    "value_type": "measured",
-    "source_value_text": "2.08 x 10^170",
+    "value_type": "derived",
+    "source_value_text": "approximately 2.08168199381979985e170 legal positions",
     "source_unit": "positions",
-    "source_basis": "A commonly cited estimate puts the number of legal Go positions at about 2.08 x 10^170."
+    "source_basis": "Exact enumeration of legal 19 x 19 board colorings, rounded for display. Does not count histories.",
+    "source_locator": "Tromp, Counting Legal Positions in Go, table n=19"
   }
 ]
