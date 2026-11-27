@@ -115,3 +115,41 @@ test('rotor and station inertia report the defined mass sets and axes', () => {
     assert.equal(station.value, 1.64e8);
     assert.match(station.qualifiers.axis, /Model z axis/);
 });
+
+test('physiological density uses one 2023 definition and preserves duplicated countries\' old IDs', () => {
+    const dimension = 'physiological-density';
+    const { items } = require('../exports/json/dimensions/physiological-density.json');
+    assert.equal(items.length, 20);
+    assert.equal(new Set(items.map(entry => entry.name)).size, 20);
+    for (const entry of items) {
+        const { data_year, population_people, arable_land_hectares } = entry.qualifiers;
+        assert.equal(Number(data_year), 2023);
+        assert.equal(entry.value, Math.round(100 * population_people / arable_land_hectares));
+    }
+    assert.equal(item(dimension, 'entity-physiological-density-rwanda:2').value, 1245);
+    assert.equal(item(dimension, 'entity-physiological-density-japan:2').value, 3079);
+});
+
+test('micromort road comparisons share a passenger distance and use the kilometer rate', () => {
+    const dimension = 'micromorts';
+    for (const id of ['100-miles-by-car', 'bicycle-commute', 'motorcycle-commute']) {
+        const row = item(dimension, 'scenario-micromorts-' + id);
+        assert.equal(row.value, sig(row.qualifiers.source_rate_per_billion_passenger_km * 160.9344 / 1000, 3));
+    }
+});
+
+test('brain cell count includes the separately displayed neuronal population', () => {
+    const dimension = 'cell-count';
+    const brain = item(dimension, 'entity-cell-count-the-human-brain');
+    const neurons = item(dimension, 'scenario-cell-count-human-brain-neurons');
+    assert.equal(brain.value, 171e9);
+    assert.equal(neurons.value, 86e9);
+    assert.equal(brain.value_type, 'derived');
+});
+
+test('specified and measured jerk examples preserve the three existing observation IDs', () => {
+    const ids = ['city-bus-braking', 'wheelchair-start', 'roller-coaster-transition'];
+    const entries = ids.map(id => item('jerk', 'scenario-jerk-' + id));
+    assert.deepEqual(entries.map(entry => entry.value), [1, 0.181, 69]);
+    assert.ok(entries.every(entry => entry.value_type === 'derived'));
+});

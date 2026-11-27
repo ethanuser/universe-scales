@@ -13,6 +13,18 @@ The main remaining work, in the owner's words:
 
 See also `DESCRIPTION_STYLE_GUIDE.md`.
 
+## 2026-11-26 third scientific description pass (Codex)
+
+- Displayed drafts: 1,893/2,406 -> 1,988/2,390. Attention, Friction Coefficient,
+  Physiological Density and Torque now have no displayed stubs. No owner reviews.
+  `handoff/draft-1126c/REPORT.md` links the value ledgers, sources and remaining issues.
+- All Physiological Density examples use the official 2023 World Bank API numerator and
+  arable hectares; five old duplicate rows remain off display to preserve existing IDs.
+  Micromorts uses historical cohort rates with named exposure denominators.
+- Attention hides 14 former reach-times-runtime or unbounded scenarios, retaining all
+  raw records. New measured watch-time anchors and named capacity ceilings do not claim
+  focus. No models changed.
+
 ## 2026-11-26 follow-up scientific description pass across 19 dimensions (Codex)
 
 - Coverage rose from 1,759/2,409 to 1,893/2,406 displayed drafts; 33 of 63 dimensions
