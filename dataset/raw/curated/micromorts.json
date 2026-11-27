@@ -66,18 +66,18 @@
     "canonical_name": "Long car commute",
     "category": "travel",
     "dimension": "micromorts",
-    "display_eligible": true,
+    "display_eligible": false,
     "source_url": "https://en.wikipedia.org/wiki/Traffic_collision",
     "subject_key": "scenario:micromorts:long-car-commute",
     "subject_type": "scenario",
-    "summary": "Commuting accumulates risk slowly but non-negligibly.",
+    "summary": "Unsupported legacy placeholder: no commute distance or duration is defined, and no measured exposure denominator supports the retained 0.3 value. Do not read it as a published acute micromort.",
     "value_base": 0.3,
     "value_type": "derived",
     "source_value_text": "0.3 uMort",
     "source_unit": "uMort",
-    "source_basis": "A single long commute is a fraction of a car-travel micromort benchmark.",
+    "source_basis": "Legacy illustrative value retained without an empirical source. A population distance-rate cannot specify this scenario until its commute distance or duration is defined.",
     "qualifiers": {
-      "assumption": "one commute"
+      "assumption": "unsupported legacy placeholder; exposure length undefined"
     }
   },
   {
@@ -176,22 +176,29 @@
     "derivation_note": "16 / 3.47 million * 1 million, rounded to 4.6."
   },
   {
-    "canonical_name": "General anesthesia for elective surgery",
+    "canonical_name": "Anesthesia-attributed death per anesthetic (Southeastern U.S. cohort)",
     "category": "health",
     "dimension": "micromorts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/General_anaesthesia",
+    "source_url": "https://doi.org/10.1213/ANE.0000000000003483",
     "subject_key": "scenario:micromorts:general-anesthesia-for-elective-surgery",
     "subject_type": "scenario",
-    "summary": "Anesthesia is a well-known medical low-double-digit micromort event.",
-    "value_base": 10.0,
+    "summary": "A prospective quality-assurance cohort examined 785,467 anesthesia procedures in the southeastern United States from 2011 to 2016. Reviewers judged four deaths solely attributable to anesthesia, equivalent to about 5.09 micromorts per procedure in this cohort.",
+    "value_base": 5.09,
     "value_type": "derived",
-    "source_value_text": "10 uMort",
+    "source_value_text": "4 anesthesia-attributed deaths / 785,467 procedures; 0.509 per 100,000 (95% CI 0.198-1.31)",
     "source_unit": "uMort",
-    "source_basis": "Modern anesthesia risk is low but not zero.",
+    "source_basis": "Pollard et al. examined 785,467 procedures in a prospective QA database (2011-2016; 20 facilities in two southeastern U.S. states). Three anesthesiologists judged four perioperative deaths solely attributable to anesthesia: 0.509 per 100,000 procedures (95% CI 0.198-1.31). Converted to 5.09 deaths per million procedures. This is a cohort rate, not an individualized estimate.",
     "qualifiers": {
-      "assumption": "healthy elective patient"
-    }
+      "region": "Southeastern United States; 20 facilities in two states",
+      "period": "2011-2016",
+      "exposure": "785,467 anesthesia procedures",
+      "endpoint": "Perioperative death judged solely attributable to anesthesia",
+      "uncertainty": "0.198-1.31 deaths per 100,000 procedures"
+    },
+    "source_class": "official_dataset",
+    "source_locator": "Pollard et al. (2018), Results",
+    "derivation_note": "4 / 785467 * 1,000,000 = 5.0925 micromorts per procedure, rounded to 5.09."
   },
   {
     "canonical_name": "U.S. maternal mortality per live birth",
@@ -310,39 +317,46 @@
     "derivation_note": "0.007 x 1e6 = 7,000 per million exposures."
   },
   {
-    "canonical_name": "A major surgery",
+    "canonical_name": "Major general surgery, 30-day cohort",
     "category": "health",
     "dimension": "micromorts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Surgery",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6663503/",
     "subject_key": "scenario:micromorts:a-major-surgery",
     "subject_type": "scenario",
-    "summary": "Surgery is a standard hundreds-scale medical risk benchmark.",
-    "value_base": 500.0,
+    "summary": "In the international VISION prospective cohort, 240 of 7,950 patients undergoing major general surgery died within 30 days (3.0%), equivalent to about 30,000 micromorts per operation in that cohort. This is all-cause follow-up mortality, not a count of deaths caused by surgery.",
+    "value_base": 30189.0,
     "value_type": "derived",
-    "source_value_text": "500 uMort",
+    "source_value_text": "240 deaths / 7,950 patients within 30 days (3.0%)",
     "source_unit": "uMort",
-    "source_basis": "Major surgery often carries a mortality risk of hundreds of micromorts.",
+    "source_basis": "VISION prospective cohort: 240 of 7,950 patients undergoing major general surgery died within 30 days (3.019% calculated from counts; reported as 3.0%, 95% CI 2.7-3.4). This is the study population's all-cause mortality over postoperative follow-up, not mortality causally attributed to the operation. Converted from the measured numerator and denominator.",
     "qualifiers": {
-      "assumption": "single major procedure"
-    }
+      "region": "28 centers in 14 countries",
+      "exposure": "7,950 patients undergoing major general surgery",
+      "period": "30 days after operation",
+      "endpoint": "All-cause mortality during follow-up; not procedure-attributable mortality",
+      "uncertainty": "3.0%; 95% CI 2.7-3.4%"
+    },
+    "source_class": "official_dataset",
+    "source_locator": "VISION cohort, 30-day mortality by surgical category",
+    "derivation_note": "240 / 7950 * 1,000,000 = 30,188.68 micromorts, rounded to 30,189. The paper reports the cohort rate rounded to 3.0%."
   },
   {
     "canonical_name": "One pack of cigarettes",
     "category": "health",
     "dimension": "micromorts",
-    "display_eligible": true,
+    "display_eligible": false,
     "source_url": "https://en.wikipedia.org/wiki/Tobacco_smoking",
     "subject_key": "scenario:micromorts:one-pack-of-cigarettes",
     "subject_type": "scenario",
-    "summary": "Tiny repeated risks accumulate substantially over time.",
+    "summary": "Unsupported legacy placeholder: the retained 0.5 value comes from translating chronic smoking/lifetime risk into a per-pack number, not from an acute measured death rate per pack. It is not a valid acute micromort.",
     "value_base": 0.5,
     "value_type": "derived",
     "source_value_text": "0.5 uMort equivalent",
     "source_unit": "uMort",
-    "source_basis": "Mortality risk from smoking is sometimes translated into very small per-pack increments.",
+    "source_basis": "Legacy illustrative value retained without an acute exposure-rate source. Chronic smoking and life-expectancy estimates are not converted into per-pack micromorts here.",
     "qualifiers": {
-      "assumption": "order-of-magnitude risk translation"
+      "assumption": "unsupported chronic-risk conversion; not an acute per-pack rate"
     }
   },
   {
@@ -373,36 +387,38 @@
     "canonical_name": "Scenic helicopter ride",
     "category": "travel",
     "dimension": "micromorts",
-    "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Helicopter",
+    "display_eligible": false,
+    "source_url": "https://www.casa.gov.au/operations-safety-and-travel/safety-management-systems/sector-safety-risk-profiles/small-helicopter-sector-safety-risk-profile/sector-safety-performance-small-helicopter",
     "subject_key": "scenario:micromorts:scenic-helicopter-ride",
     "subject_type": "scenario",
-    "summary": "Aviation risk depends strongly on the flight type.",
-    "value_base": 9.0,
+    "summary": "Unsupported legacy placeholder: published Australian data report fatal-accident rates per flight-hour for sightseeing operations, not deaths per passenger ride. The retained 9 micromorts has no ride-duration or passenger-death denominator and is not validated.",
+    "value_base": 9,
     "value_type": "derived",
     "source_value_text": "9 uMort",
     "source_unit": "uMort",
-    "source_basis": "Small-aircraft and helicopter operations are riskier than large commercial jets.",
+    "source_basis": "Legacy 9-micromort value is unsupported. CASA/BITRE/ATSB publish sightseeing-aviation fatal-accident rates per flight-hour, but an accident rate is not a passenger death rate per ride; no conversion was made.",
     "qualifiers": {
-      "assumption": "per flight"
-    }
+      "assumption": "unsupported legacy placeholder; ride duration and passenger mortality denominator unavailable"
+    },
+    "source_class": "official_dataset",
+    "source_locator": "CASA small helicopter sector safety performance, 2014-2021 rate denominator and sightseeing category"
   },
   {
     "canonical_name": "Deep cave dive",
     "category": "sports",
     "dimension": "micromorts",
-    "display_eligible": true,
+    "display_eligible": false,
     "source_url": "https://en.wikipedia.org/wiki/Cave_diving",
     "subject_key": "scenario:micromorts:deep-cave-dive",
     "subject_type": "scenario",
-    "summary": "Specialized technical diving belongs well above ordinary scuba.",
-    "value_base": 100.0,
+    "summary": "Unsupported legacy placeholder: the retained 100 micromorts per dive is not supported by a complete measured exposure denominator. Historical fatal-incident series and estimated dive counts cannot establish a reliable rate for an individual cave dive.",
+    "value_base": 100,
     "value_type": "derived",
     "source_value_text": "100 uMort",
     "source_unit": "uMort",
-    "source_basis": "Extreme environments raise already nontrivial diving risk sharply.",
+    "source_basis": "Legacy illustrative value retained without a complete measured count of cave dives. Published historical incident-rate estimates rely on incomplete or estimated exposure counts and are not substituted as measured acute micromorts.",
     "qualifiers": {
-      "assumption": "per dive"
+      "assumption": "unsupported legacy placeholder; no complete measured dive denominator"
     }
   }
 ]

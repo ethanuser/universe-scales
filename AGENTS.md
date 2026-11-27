@@ -13,6 +13,19 @@ The main remaining work, in the owner's words:
 
 See also `DESCRIPTION_STYLE_GUIDE.md`.
 
+## 2026-11-27 scientific source pass (Codex)
+
+- First checkpoint: 1,989/2,390 -> 2,036/2,345 displayed drafts; 44 of 63 dimensions
+  have no displayed stubs. This is not owner review. Weak or redundant legacy benchmarks
+  taken off-display remain in the authoring data. See `handoff/draft-1127a/REPORT.md`.
+- Absorbed Dose names the absorbing tissue or medium; Entropy distinguishes a signed system
+  change from the chart's magnitude; Intensity uses received or emitted flux with a named
+  surface; Pressure names the vacuum, ambient, or model reference. Precision separates
+  bias, tolerance, stability, sensitivity, and expanded uncertainty.
+- Artemis I has a separately credited NASA launch photo and broadcast audio alongside a named
+  acoustic station's measured pressure; the audio is not the station recording. The source
+  pass also adds verified image pairs for egg-white lysozyme and four Intensity anchors.
+
 ## 2026-11-26 third scientific description pass (Codex)
 
 - Displayed drafts: 1,893/2,406 -> 1,988/2,390. Attention, Friction Coefficient,

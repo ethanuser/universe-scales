@@ -2,24 +2,26 @@
   "base_unit": "pascals",
   "coverage_report": {
     "bin_count": 24,
-    "candidate_count": 35,
-    "candidate_shortfall_to_preferred_target": 15,
-    "empty_bin_count": 14,
+    "candidate_count": 34,
+    "candidate_shortfall_to_preferred_target": 16,
+    "duplicate_candidate_count": 0,
+    "empty_bin_count": 15,
     "preferred_max_items": 80,
     "preferred_target_items": 50,
+    "raw_candidate_count": 34,
     "required_min_items": 24,
-    "selected_count": 35,
-    "selected_primary_count": 10,
+    "selected_count": 34,
+    "selected_primary_count": 9,
     "selected_secondary_count": 25,
     "selected_shortfall_to_required_min": 0,
     "source_class_distribution": {
-      "secondary_reference": 35
+      "secondary_reference": 34
     },
-    "target_selected_count": 35
+    "target_selected_count": 34
   },
   "description_format": "markdown",
   "dimension": "pressure",
-  "dimension_description": "Pressure is force per unit area, the intensity with which a surface is pressed. It explains why a stiletto heel dents wood while a snowshoe floats, even with the same weight. In fluids, pressure transmits uniformly and drives flow from high to low according to gradients. Every value below names a setting and condition so the number connects to daily life or specific experiments.",
+  "dimension_description": "Pressure is force per unit area. Absolute readings are measured relative to a vacuum; gauge readings give the difference from a reference, usually surrounding air or the water surface. Both use pascals. Read each example's reference before comparing pressures.",
   "frontend_group": "materials",
   "frontend_group_label": "Materials & Matter",
   "frontend_order": 410,
@@ -80,40 +82,47 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Ultra high vacuum chambers in surface physics reach pressures near this value after long pumping and bakeout. Molecules arrive so rarely that clean crystal faces can be studied for minutes before contamination. Leak checking becomes an art at these numbers. The figure represents a good day on a research instrument.",
+      "content_status": "curated",
+      "description": "The Large Hadron Collider's beam pipes are kept nearly empty so that circulating particles seldom hit a gas molecule. CERN gives a typical residual pressure on the order of 10\u207b\u00b9\u00b9 to 10\u207b\u00b9\u2070 millibar. The chart shows the upper end, 10 nanopascals, as an absolute pressure. The accelerator has separate vacuum systems for insulating its cold equipment; this figure is for the pipes that carry the beams. [CERN vacuum system](https://home.web.cern.ch/science/engineering/vacuum-empty-interstellar-space).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Ultra high vacuum chambers in surface physics reach pressures near this value after long pumping and bakeout. Molecules arrive so rarely that clean crystal faces can be studied for minutes before contamination. Leak checking becomes an art at these numbers. The figure represents a good day on a research instrument.",
+      "description_medium": "The Large Hadron Collider's beam pipes are kept nearly empty so that circulating particles seldom hit a gas molecule. CERN gives a typical residual pressure on the order of 10\u207b\u00b9\u00b9 to 10\u207b\u00b9\u2070 millibar. The chart shows the upper end, 10 nanopascals, as an absolute pressure. The accelerator has separate vacuum systems for insulating its cold equipment; this figure is for the pipes that carry the beams. [CERN vacuum system](https://home.web.cern.ch/science/engineering/vacuum-empty-interstellar-space).",
       "display_status": "display",
       "facts": {
         "ingest_source": "dataset/raw/legacy_yaml/pressure.yaml",
         "legacy_item_name": "Laboratory Vacuum",
         "source_trace": {
+          "derivation_note": "10^-10 mbar \u00d7 100 Pa/mbar = 10^-8 Pa.",
           "method": "derived",
-          "original_value_text": "1e-6",
-          "source_url": "https://en.wikipedia.org/wiki/Vacuum"
+          "original_value_text": "1e-8",
+          "source_basis": "Upper edge of the order-of-magnitude pressure range in CERN's description of the LHC beam pipes, from 10^-11 to 10^-10 mbar.",
+          "source_locator": "CERN, A vacuum as empty as interstellar space, beam-pipe pressure",
+          "source_unit": "mbar",
+          "source_url": "https://home.web.cern.ch/science/engineering/vacuum-empty-interstellar-space",
+          "source_value_text": "10^-10 to 10^-11 mbar"
         }
       },
       "hook": null,
       "id": "obs:pressure:scenario-pressure-laboratory-vacuum",
       "name": "Laboratory Vacuum",
-      "qualifiers": {},
+      "qualifiers": {
+        "pressure_kind": "absolute residual gas pressure"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Vacuum",
+      "source": "https://home.web.cern.ch/science/engineering/vacuum-empty-interstellar-space",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-vacuum",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-home-web-cern-ch-science-engineering-vacuum-empty-interstellar-space",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "home.web.cern.ch",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Vacuum",
-          "url": "https://en.wikipedia.org/wiki/Vacuum"
+          "title": "vacuum-empty-interstellar-space",
+          "url": "https://home.web.cern.ch/science/engineering/vacuum-empty-interstellar-space"
         },
         {
           "id": "src:repo-dataset-raw-legacy-yaml-pressure-yaml",
@@ -128,7 +137,7 @@
         }
       ],
       "summary_short": "Ultra high vacuum chambers in surface physics reach pressures near this value after long pumping and bakeout.",
-      "value": 1e-06,
+      "value": 1e-08,
       "value_type": "derived",
       "wikidata_qid": null
     },
@@ -188,40 +197,46 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "On the Martian surface the thin atmosphere presses at only a few hundred pascals, less than one percent of Earth sea level. Water boils at body temperature under such conditions without a suit. Weather there is driven by dust, not by dense air. The number is for a typical day at the equator.",
+      "content_status": "curated",
+      "description": "When Curiosity arrived in Gale Crater, its weather station measured a minimum daily mean pressure of about 740 pascals. Gale sits in a depression, and Mars's seasonal pressure cycle makes a single global \u201csurface pressure\u201d misleading. As carbon dioxide freezes out at a winter pole and returns to the atmosphere, it changes how much gas is available to press on the ground across the planet. [Curiosity's first 100 sols](https://doi.org/10.1002/2013JE004576).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "On the Martian surface the thin atmosphere presses at only a few hundred pascals, less than one percent of Earth sea level. Water boils at body temperature under such conditions without a suit. Weather there is driven by dust, not by dense air. The number is for a typical day at the equator.",
+      "description_medium": "When Curiosity arrived in Gale Crater, its weather station measured a minimum daily mean pressure of about 740 pascals. Gale sits in a depression, and Mars's seasonal pressure cycle makes a single global \u201csurface pressure\u201d misleading. As carbon dioxide freezes out at a winter pole and returns to the atmosphere, it changes how much gas is available to press on the ground across the planet. [Curiosity's first 100 sols](https://doi.org/10.1002/2013JE004576).",
       "display_status": "display",
       "facts": {
         "ingest_source": "dataset/raw/legacy_yaml/pressure.yaml",
         "legacy_item_name": "Mars Surface",
         "source_trace": {
-          "method": "derived",
-          "original_value_text": "600",
-          "source_url": "https://en.wikipedia.org/wiki/Atmosphere_of_Mars"
+          "method": "legacy_seed",
+          "original_value_text": "740",
+          "source_basis": "The Curiosity rover's environmental station reports about 740 Pa as the minimum daily mean at the landing season in Gale Crater; not a planetary mean.",
+          "source_locator": "REMS overview, first 100 sols, seasonal pressure cycle at the landing site",
+          "source_unit": "Pa",
+          "source_url": "https://doi.org/10.1002/2013JE004576",
+          "source_value_text": "740 Pa minimum daily mean"
         }
       },
       "hook": null,
       "id": "obs:pressure:scenario-pressure-mars-surface",
       "name": "Mars Surface",
-      "qualifiers": {},
+      "qualifiers": {
+        "pressure_kind": "absolute daily-mean air pressure"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Atmosphere_of_Mars",
+      "source": "https://doi.org/10.1002/2013JE004576",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-atmosphere-of-mars",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-doi-org-10-1002-2013je004576",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "doi.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Atmosphere of Mars",
-          "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Mars"
+          "title": "2013JE004576",
+          "url": "https://doi.org/10.1002/2013JE004576"
         },
         {
           "id": "src:repo-dataset-raw-legacy-yaml-pressure-yaml",
@@ -236,62 +251,8 @@
         }
       ],
       "summary_short": "On the Martian surface the thin atmosphere presses at only a few hundred pascals, less than one percent of Earth sea level.",
-      "value": 600.0,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "A household vacuum cleaner creates suction by lowering pressure below room air at the nozzle. The resulting pressure difference over a modest area is what actually lifts dust and grit. Motor noise tends to obscure how small the pressure number really is compared with industrial systems. The value is a representative static suction.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "A household vacuum cleaner creates suction by lowering pressure below room air at the nozzle. The resulting pressure difference over a modest area is what actually lifts dust and grit. Motor noise tends to obscure how small the pressure number really is compared with industrial systems. The value is a representative static suction.",
-      "display_status": "display",
-      "facts": {
-        "ingest_source": "dataset/raw/legacy_yaml/pressure.yaml",
-        "legacy_item_name": "Vacuum Cleaner Suction",
-        "source_trace": {
-          "method": "derived",
-          "original_value_text": "15000",
-          "source_url": "https://en.wikipedia.org/wiki/Vacuum_cleaner"
-        }
-      },
-      "hook": null,
-      "id": "obs:pressure:scenario-pressure-vacuum-cleaner-suction",
-      "name": "Vacuum Cleaner Suction",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Vacuum_cleaner",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-vacuum-cleaner",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Vacuum cleaner",
-          "url": "https://en.wikipedia.org/wiki/Vacuum_cleaner"
-        },
-        {
-          "id": "src:repo-dataset-raw-legacy-yaml-pressure-yaml",
-          "license_text": "MIT",
-          "note": "dataset/raw/legacy_yaml/pressure.yaml",
-          "publisher": "universe-scales repo",
-          "role": "legacy_seed",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/legacy_yaml/pressure.yaml",
-          "url": "repo://dataset/raw/legacy_yaml/pressure.yaml"
-        }
-      ],
-      "summary_short": "A household vacuum cleaner creates suction by lowering pressure below room air at the nozzle.",
-      "value": 15000.0,
-      "value_type": "derived",
+      "value": 740.0,
+      "value_type": "measured",
       "wikidata_qid": null
     },
     {
@@ -350,40 +311,47 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The water above you in a swimming pool adds pressure linearly with depth, so a few meters already feels on your ears. Lungs equalize by pushing air into sinuses, a skill every diver learns. Lifeguards know headaches often come from poor equalization rather than chlorine. The number is for a depth of two meters.",
+      "content_status": "curated",
+      "description": "Two metres down in a freshwater pool near 20 \u00b0C, the water above you adds about 19.6 kilopascals. That is roughly one-fifth of a standard atmosphere on top of whatever the air is already exerting on the surface. The comparison is for a stationary column of water and describes a pressure difference, not the total pressure at the bottom. [NIST water property table](https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab3.pdf).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The water above you in a swimming pool adds pressure linearly with depth, so a few meters already feels on your ears. Lungs equalize by pushing air into sinuses, a skill every diver learns. Lifeguards know headaches often come from poor equalization rather than chlorine. The number is for a depth of two meters.",
+      "description_medium": "Two metres down in a freshwater pool near 20 \u00b0C, the water above you adds about 19.6 kilopascals. That is roughly one-fifth of a standard atmosphere on top of whatever the air is already exerting on the surface. The comparison is for a stationary column of water and describes a pressure difference, not the total pressure at the bottom. [NIST water property table](https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab3.pdf).",
       "display_status": "display",
       "facts": {
         "ingest_source": "dataset/raw/legacy_yaml/pressure.yaml",
         "legacy_item_name": "Swimming Pool",
         "source_trace": {
+          "derivation_note": "998.2 kg/m^3 \u00d7 9.80665 m/s^2 \u00d7 2 m = 19,578 Pa, rounded to 19,580 Pa.",
           "method": "derived",
-          "original_value_text": "20000",
-          "source_url": "https://en.wikipedia.org/wiki/Swimming_pool"
+          "original_value_text": "19580",
+          "source_basis": "Reference case: pressure added by a two-metre column of fresh water near 20 \u00b0C, using NIST's IAPWS water density table and standard gravity.",
+          "source_locator": "NISTIR 5078, Table 3, 20 \u00b0C near 0.1 MPa",
+          "source_unit": "kg/m^3",
+          "source_url": "https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab3.pdf",
+          "source_value_text": "\u03c1 \u2248 998.2 kg/m^3; h = 2 m"
         }
       },
       "hook": null,
       "id": "obs:pressure:scenario-pressure-swimming-pool",
       "name": "Swimming Pool",
-      "qualifiers": {},
+      "qualifiers": {
+        "pressure_kind": "positive pressure difference relative to the surface"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Swimming_pool",
+      "source": "https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab3.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-swimming-pool",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-nist-gov-system-files-documents-srd-nistir5078-tab3-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.nist.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Swimming pool",
-          "url": "https://en.wikipedia.org/wiki/Swimming_pool"
+          "title": "NISTIR5078-Tab3.pdf",
+          "url": "https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab3.pdf"
         },
         {
           "id": "src:repo-dataset-raw-legacy-yaml-pressure-yaml",
@@ -398,46 +366,114 @@
         }
       ],
       "summary_short": "The water above you in a swimming pool adds pressure linearly with depth, so a few meters already feels on your ears.",
-      "value": 20000.0,
+      "value": 19580.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "At the summit of Mount Everest the atmosphere pushes at only about a third of sea-level pressure. That thin air is why climbers need acclimatization and often supplemental oxygen. Water boils at a lower temperature there as well, changing cooking and physiology together. The number is a representative summit pressure.",
+      "content_status": "curated",
+      "description": "K\u00e4rcher rates this wet-and-dry vacuum at up to 28 kilopascals of suction. That is a pressure difference below the surrounding air, not the amount of air the machine moves. A tightly sealed inlet can show high suction with almost no flow; a nozzle moving freely over a floor operates elsewhere on the pressure\u2013flow curve. [WD 6 P S V-30/8/22/T technical data](https://www.kaercher.com/uk/home-garden/wet-and-dry-vacuum-cleaners/wd-6-p-s-v-30-8-22-t-16283780.html).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "At the summit of Mount Everest the atmosphere pushes at only about a third of sea-level pressure. That thin air is why climbers need acclimatization and often supplemental oxygen. Water boils at a lower temperature there as well, changing cooking and physiology together. The number is a representative summit pressure.",
+      "description_medium": "K\u00e4rcher rates this wet-and-dry vacuum at up to 28 kilopascals of suction. That is a pressure difference below the surrounding air, not the amount of air the machine moves. A tightly sealed inlet can show high suction with almost no flow; a nozzle moving freely over a floor operates elsewhere on the pressure\u2013flow curve. [WD 6 P S V-30/8/22/T technical data](https://www.kaercher.com/uk/home-garden/wet-and-dry-vacuum-cleaners/wd-6-p-s-v-30-8-22-t-16283780.html).",
+      "display_status": "display",
+      "facts": {
+        "ingest_source": "dataset/raw/legacy_yaml/pressure.yaml",
+        "legacy_item_name": "Vacuum Cleaner Suction",
+        "source_trace": {
+          "derivation_note": "280 mbar \u00d7 100 Pa/mbar = 28,000 Pa.",
+          "method": "derived",
+          "original_value_text": "28000",
+          "source_basis": "Manufacturer's maximum vacuum rating for K\u00e4rcher WD 6 P S V-30/8/22/T, not airflow, motor power or the pressure during ordinary cleaning.",
+          "source_locator": "K\u00e4rcher product 1.628-378.0, Technical data, Vacuum (mbar)",
+          "source_unit": "mbar",
+          "source_url": "https://www.kaercher.com/uk/home-garden/wet-and-dry-vacuum-cleaners/wd-6-p-s-v-30-8-22-t-16283780.html",
+          "source_value_text": "Maximum vacuum: 280 mbar"
+        }
+      },
+      "hook": null,
+      "id": "obs:pressure:scenario-pressure-vacuum-cleaner-suction",
+      "name": "Vacuum Cleaner Suction",
+      "qualifiers": {
+        "pressure_kind": "maximum pressure depression relative to ambient"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.kaercher.com/uk/home-garden/wet-and-dry-vacuum-cleaners/wd-6-p-s-v-30-8-22-t-16283780.html",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-kaercher-com-uk-home-garden-wet-and-dry-vacuum-cleaners-wd-6-p-s-v-30-8-22-t-16283780-html",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.kaercher.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "wd-6-p-s-v-30-8-22-t-16283780.html",
+          "url": "https://www.kaercher.com/uk/home-garden/wet-and-dry-vacuum-cleaners/wd-6-p-s-v-30-8-22-t-16283780.html"
+        },
+        {
+          "id": "src:repo-dataset-raw-legacy-yaml-pressure-yaml",
+          "license_text": "MIT",
+          "note": "dataset/raw/legacy_yaml/pressure.yaml",
+          "publisher": "universe-scales repo",
+          "role": "legacy_seed",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/legacy_yaml/pressure.yaml",
+          "url": "repo://dataset/raw/legacy_yaml/pressure.yaml"
+        }
+      ],
+      "summary_short": "A household vacuum cleaner creates suction by lowering pressure below room air at the nozzle.",
+      "value": 28000.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "The first direct barometer reading on Everest's summit was about 337 hectopascals on 24 October 1981, just one-third of Earth's standard sea-level pressure. The oxygen fraction of dry air is still nearly the same as at sea level, but there are fewer air molecules in each breath. The reading belongs to that day; actual summit pressure shifts with the seasons and the weather. [Expedition measurement and analysis](https://doi.org/10.1152/jappl.1999.86.3.1062).",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "The first direct barometer reading on Everest's summit was about 337 hectopascals on 24 October 1981, just one-third of Earth's standard sea-level pressure. The oxygen fraction of dry air is still nearly the same as at sea level, but there are fewer air molecules in each breath. The reading belongs to that day; actual summit pressure shifts with the seasons and the weather. [Expedition measurement and analysis](https://doi.org/10.1152/jappl.1999.86.3.1062).",
       "display_status": "display",
       "facts": {
         "ingest_source": "dataset/raw/legacy_yaml/pressure.yaml",
         "legacy_item_name": "Mount Everest Summit Air",
         "source_trace": {
+          "derivation_note": "253 \u00d7 (101,325/760) Pa \u2248 33,731 Pa, rounded to 33,700 Pa.",
           "method": "derived",
-          "original_value_text": "3.3e4",
-          "source_url": "https://en.wikipedia.org/wiki/Mount_Everest"
+          "original_value_text": "33700",
+          "source_basis": "Barometer reading on the summit on 24 October 1981, reported in the follow-up expedition analysis as the first in-situ summit measurement.",
+          "source_locator": "West (1999), Barometric pressures on Mt. Everest, summit measurement",
+          "source_unit": "Torr",
+          "source_url": "https://doi.org/10.1152/jappl.1999.86.3.1062",
+          "source_value_text": "253 Torr, about 337 hPa"
         }
       },
       "hook": null,
       "id": "obs:pressure:scenario-pressure-mount-everest-summit-air",
       "name": "Mount Everest Summit Air",
-      "qualifiers": {},
+      "qualifiers": {
+        "pressure_kind": "absolute air pressure on a specific date"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Mount_Everest",
+      "source": "https://doi.org/10.1152/jappl.1999.86.3.1062",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-mount-everest",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-doi-org-10-1152-jappl-1999-86-3-1062",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "doi.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Mount Everest",
-          "url": "https://en.wikipedia.org/wiki/Mount_Everest"
+          "title": "jappl.1999.86.3.1062",
+          "url": "https://doi.org/10.1152/jappl.1999.86.3.1062"
         },
         {
           "id": "src:repo-dataset-raw-legacy-yaml-pressure-yaml",
@@ -452,46 +488,53 @@
         }
       ],
       "summary_short": "At the summit of Mount Everest the atmosphere pushes at only about a third of sea-level pressure.",
-      "value": 33000.0,
-      "value_type": "derived",
+      "value": 33700.0,
+      "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Airplane cabins are pressurized to an equivalent altitude of two to three kilometers, which is lower than sea level but comfortable for most passengers. The compromise reduces structural stress and weight while keeping oxygen levels acceptable. Sensitive travelers feel mild headache or fatigue at these numbers. The value is a typical cruise cabin pressure.",
+      "content_status": "curated",
+      "description": "\u201cCabin altitude\u201d means the altitude at which a standard atmosphere would have the pressure inside the cabin. At 8,000 feet, that works out to about 75.3 kilopascals. The figure illustrates a normal-operation benchmark in the [U.S. transport-airplane certification rule](https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-25/subpart-D/subject-group-ECFRc61d71ee0787390/section-25.841); it is not an average across flights. The cabin can have much more air pressure than the atmosphere outside at cruise. [Reference atmosphere](https://ntrs.nasa.gov/citations/19770009539).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Airplane cabins are pressurized to an equivalent altitude of two to three kilometers, which is lower than sea level but comfortable for most passengers. The compromise reduces structural stress and weight while keeping oxygen levels acceptable. Sensitive travelers feel mild headache or fatigue at these numbers. The value is a typical cruise cabin pressure.",
+      "description_medium": "\u201cCabin altitude\u201d means the altitude at which a standard atmosphere would have the pressure inside the cabin. At 8,000 feet, that works out to about 75.3 kilopascals. The figure illustrates a normal-operation benchmark in the [U.S. transport-airplane certification rule](https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-25/subpart-D/subject-group-ECFRc61d71ee0787390/section-25.841); it is not an average across flights. The cabin can have much more air pressure than the atmosphere outside at cruise. [Reference atmosphere](https://ntrs.nasa.gov/citations/19770009539).",
       "display_status": "display",
       "facts": {
         "ingest_source": "dataset/raw/legacy_yaml/pressure.yaml",
         "legacy_item_name": "Airplane Cabin",
         "source_trace": {
+          "derivation_note": "2,438.4 m geopotential; p = 101325(1 - 0.0065h/288.15)^(g/(R L)), about 75,262 Pa.",
           "method": "derived",
-          "original_value_text": "7.5e4",
-          "source_url": "https://en.wikipedia.org/wiki/Cabin_pressurization"
+          "original_value_text": "75260",
+          "source_basis": "Baseline U.S. transport-category certification provision under normal operation, with paragraph (c) exceptions; converted using the standard atmosphere, not a typical or measured flight.",
+          "source_locator": "14 CFR \u00a7 25.841(a); U.S. Standard Atmosphere 1976, troposphere lapse-rate model",
+          "source_unit": "ft",
+          "source_url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-25/subpart-D/subject-group-ECFRc61d71ee0787390/section-25.841",
+          "source_value_text": "8,000 ft reference cabin pressure altitude"
         }
       },
       "hook": null,
       "id": "obs:pressure:scenario-pressure-airplane-cabin",
       "name": "Airplane Cabin",
-      "qualifiers": {},
+      "qualifiers": {
+        "pressure_kind": "absolute pressure at the specified reference altitude"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Cabin_pressurization",
+      "source": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-25/subpart-D/subject-group-ECFRc61d71ee0787390/section-25.841",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-cabin-pressurization",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-ecfr-gov-current-title-14-chapter-i-subchapter-c-part-25-subpart-d-subject-group-ecfrc61d71ee0787390-section-25-841",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.ecfr.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Cabin pressurization",
-          "url": "https://en.wikipedia.org/wiki/Cabin_pressurization"
+          "title": "section-25.841",
+          "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-25/subpart-D/subject-group-ECFRc61d71ee0787390/section-25.841"
         },
         {
           "id": "src:repo-dataset-raw-legacy-yaml-pressure-yaml",
@@ -506,17 +549,78 @@
         }
       ],
       "summary_short": "Airplane cabins are pressurized to an equivalent altitude of two to three kilometers, which is lower than sea level but comfortable for most passengers.",
-      "value": 75000.0,
+      "value": 75260.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "At sea level on Earth, standard atmospheric pressure is about one hundred thousand pascals by definition. It sets boiling points, cooking times, and aircraft calibration. Weather systems drift a few percent above and below. The number is the canonical reference for pressure units.",
+      "content_status": "curated",
+      "description": "The IP-DUO pressure cooker's manual lists 70 to 80 kilopascals above the surrounding air as its high working-pressure range. The chart shows the upper end. That extra pressure raises water's boiling temperature, which is why food in the cooker can get hotter than it does in an open pot of boiling water. It is an operating specification for this design, not an absolute pressure. [Manufacturer's manual](https://www.williams-sonoma.com/netstorage/pdf/101063-InstantPot-Duo-Manual.pdf).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "At sea level on Earth, standard atmospheric pressure is about one hundred thousand pascals by definition. It sets boiling points, cooking times, and aircraft calibration. Weather systems drift a few percent above and below. The number is the canonical reference for pressure units.",
+      "description_medium": "The IP-DUO pressure cooker's manual lists 70 to 80 kilopascals above the surrounding air as its high working-pressure range. The chart shows the upper end. That extra pressure raises water's boiling temperature, which is why food in the cooker can get hotter than it does in an open pot of boiling water. It is an operating specification for this design, not an absolute pressure. [Manufacturer's manual](https://www.williams-sonoma.com/netstorage/pdf/101063-InstantPot-Duo-Manual.pdf).",
+      "display_status": "display",
+      "facts": {
+        "ingest_source": "dataset/raw/legacy_yaml/pressure.yaml",
+        "legacy_item_name": "Pressure Cooker",
+        "source_trace": {
+          "derivation_note": "80 kPa = 80,000 Pa above ambient.",
+          "method": "derived",
+          "original_value_text": "80000",
+          "source_basis": "Upper end of normal high working-pressure range in the manual for the IP-DUO line. It is not a safety valve release setting or an absolute chamber pressure.",
+          "source_locator": "Instant Pot IP-DUO User Manual, specification, Working pressure",
+          "source_unit": "kPa",
+          "source_url": "https://www.williams-sonoma.com/netstorage/pdf/101063-InstantPot-Duo-Manual.pdf",
+          "source_value_text": "High working-pressure range 70\u201380 kPa"
+        }
+      },
+      "hook": null,
+      "id": "obs:pressure:scenario-pressure-pressure-cooker",
+      "name": "Pressure Cooker",
+      "qualifiers": {
+        "pressure_kind": "positive gauge pressure in a named design"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.williams-sonoma.com/netstorage/pdf/101063-InstantPot-Duo-Manual.pdf",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-williams-sonoma-com-netstorage-pdf-101063-instantpot-duo-manual-pdf",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.williams-sonoma.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "101063-InstantPot-Duo-Manual.pdf",
+          "url": "https://www.williams-sonoma.com/netstorage/pdf/101063-InstantPot-Duo-Manual.pdf"
+        },
+        {
+          "id": "src:repo-dataset-raw-legacy-yaml-pressure-yaml",
+          "license_text": "MIT",
+          "note": "dataset/raw/legacy_yaml/pressure.yaml",
+          "publisher": "universe-scales repo",
+          "role": "legacy_seed",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/legacy_yaml/pressure.yaml",
+          "url": "repo://dataset/raw/legacy_yaml/pressure.yaml"
+        }
+      ],
+      "summary_short": "A pressure cooker increases internal pressure modestly so water boils hotter and dinner finishes faster.",
+      "value": 80000.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "One [standard atmosphere](https://www.bipm.org/en/committees/cg/cgpm/10-1954/resolution-4) is exactly 101,325 pascals. It is a reference close to sea-level air pressure, not a prediction of what a barometer will read at the coast. Weather moves the real figure up and down. This fixed value is useful because it lets measurements for places such as Mount Everest or Mars be compared with the same familiar baseline.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "One [standard atmosphere](https://www.bipm.org/en/committees/cg/cgpm/10-1954/resolution-4) is exactly 101,325 pascals. It is a reference close to sea-level air pressure, not a prediction of what a barometer will read at the coast. Weather moves the real figure up and down. This fixed value is useful because it lets measurements for places such as Mount Everest or Mars be compared with the same familiar baseline.",
       "display_status": "display",
       "facts": {
         "ingest_source": "dataset/raw/legacy_yaml/pressure.yaml",
@@ -524,28 +628,34 @@
         "source_trace": {
           "method": "derived",
           "original_value_text": "101325",
-          "source_url": "https://en.wikipedia.org/wiki/Atmospheric_pressure"
+          "source_basis": "Exact definition of one standard atmosphere, used as a sea-level reference; not a pressure measurement or a climatological mean.",
+          "source_locator": "10th CGPM (1954), Resolution 4",
+          "source_unit": "Pa",
+          "source_url": "https://www.bipm.org/en/committees/cg/cgpm/10-1954/resolution-4",
+          "source_value_text": "1 standard atmosphere = 101,325 Pa"
         }
       },
       "hook": null,
       "id": "obs:pressure:scenario-pressure-earth-sea-level",
       "name": "Earth Sea Level",
-      "qualifiers": {},
+      "qualifiers": {
+        "pressure_kind": "absolute reference pressure"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Atmospheric_pressure",
+      "source": "https://www.bipm.org/en/committees/cg/cgpm/10-1954/resolution-4",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-atmospheric-pressure",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-bipm-org-en-committees-cg-cgpm-10-1954-resolution-4",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.bipm.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Atmospheric pressure",
-          "url": "https://en.wikipedia.org/wiki/Atmospheric_pressure"
+          "title": "resolution-4",
+          "url": "https://www.bipm.org/en/committees/cg/cgpm/10-1954/resolution-4"
         },
         {
           "id": "src:repo-dataset-raw-legacy-yaml-pressure-yaml",
@@ -561,60 +671,6 @@
       ],
       "summary_short": "At sea level on Earth, standard atmospheric pressure is about one hundred thousand pascals by definition.",
       "value": 101325.0,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "A pressure cooker increases internal pressure modestly so water boils hotter and dinner finishes faster. Safety valves and lids are engineered against accidental opening under load. Recipes account for altitude and cooker setting. The number is for a common kitchen unit at operating pressure.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "A pressure cooker increases internal pressure modestly so water boils hotter and dinner finishes faster. Safety valves and lids are engineered against accidental opening under load. Recipes account for altitude and cooker setting. The number is for a common kitchen unit at operating pressure.",
-      "display_status": "display",
-      "facts": {
-        "ingest_source": "dataset/raw/legacy_yaml/pressure.yaml",
-        "legacy_item_name": "Pressure Cooker",
-        "source_trace": {
-          "method": "derived",
-          "original_value_text": "1.2e5",
-          "source_url": "https://en.wikipedia.org/wiki/Pressure_cooking"
-        }
-      },
-      "hook": null,
-      "id": "obs:pressure:scenario-pressure-pressure-cooker",
-      "name": "Pressure Cooker",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Pressure_cooking",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-pressure-cooking",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Pressure cooking",
-          "url": "https://en.wikipedia.org/wiki/Pressure_cooking"
-        },
-        {
-          "id": "src:repo-dataset-raw-legacy-yaml-pressure-yaml",
-          "license_text": "MIT",
-          "note": "dataset/raw/legacy_yaml/pressure.yaml",
-          "publisher": "universe-scales repo",
-          "role": "legacy_seed",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/legacy_yaml/pressure.yaml",
-          "url": "repo://dataset/raw/legacy_yaml/pressure.yaml"
-        }
-      ],
-      "summary_short": "A pressure cooker increases internal pressure modestly so water boils hotter and dinner finishes faster.",
-      "value": 120000.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
@@ -944,40 +1000,47 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Champagne and other sparkling wines keep dissolved carbon dioxide under several bars of pressure inside the bottle. That is why corks eject so energetically when restraint is removed. Temperature matters strongly because dissolved gas and headspace both respond to warming. The number is a common room-temperature bottle pressure.",
+      "content_status": "curated",
+      "description": "At the end of the fermentation that creates the bubbles, the carbon dioxide above the wine in a bottle of Champagne can exert about six bar at cellar temperature, around 12 \u00b0C. This is the gas's [partial pressure](https://en.wikipedia.org/wiki/Partial_pressure). A long-term study found that the closure lets some carbon dioxide escape slowly; how much fizz remains after aging depends partly on the bottle size. [Champagne aging study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10308572/).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Champagne and other sparkling wines keep dissolved carbon dioxide under several bars of pressure inside the bottle. That is why corks eject so energetically when restraint is removed. Temperature matters strongly because dissolved gas and headspace both respond to warming. The number is a common room-temperature bottle pressure.",
+      "description_medium": "At the end of the fermentation that creates the bubbles, the carbon dioxide above the wine in a bottle of Champagne can exert about six bar at cellar temperature, around 12 \u00b0C. This is the gas's [partial pressure](https://en.wikipedia.org/wiki/Partial_pressure). A long-term study found that the closure lets some carbon dioxide escape slowly; how much fizz remains after aging depends partly on the bottle size. [Champagne aging study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10308572/).",
       "display_status": "display",
       "facts": {
         "ingest_source": "dataset/raw/legacy_yaml/pressure.yaml",
         "legacy_item_name": "Champagne Bottle",
         "source_trace": {
+          "derivation_note": "6 bar = 600,000 Pa.",
           "method": "derived",
-          "original_value_text": "6e5",
-          "source_url": "https://en.wikipedia.org/wiki/Champagne"
+          "original_value_text": "600000",
+          "source_basis": "Study of 13 Champagne vintages describes about 6 bar CO2 partial pressure at 12 \u00b0C just after secondary fermentation, with measurements and model of losses during aging. Not ambient-relative gauge pressure.",
+          "source_locator": "Losses of Yeast-Fermented Carbon Dioxide during Prolonged Champagne Aging, Figure 3 and text",
+          "source_unit": "bar",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308572/",
+          "source_value_text": "Close to 6 bar CO2 partial pressure at 12 \u00b0C"
         }
       },
       "hook": null,
       "id": "obs:pressure:scenario-pressure-champagne-bottle",
       "name": "Champagne Bottle",
-      "qualifiers": {},
+      "qualifiers": {
+        "pressure_kind": "carbon dioxide partial pressure in the sealed bottle"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Champagne",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308572/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-champagne",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-pmc-ncbi-nlm-nih-gov-articles-pmc10308572",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "pmc.ncbi.nlm.nih.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Champagne",
-          "url": "https://en.wikipedia.org/wiki/Champagne"
+          "title": "PMC10308572",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308572/"
         },
         {
           "id": "src:repo-dataset-raw-legacy-yaml-pressure-yaml",
@@ -1160,40 +1223,47 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Venus wears a blanket of carbon dioxide so thick that the surface experiences pressures dozens of times higher than Earth. Metals soften and electronics require special cooling even before the heat is considered. Probes survive only hours with heroic engineering. The value is for the mean surface under cloud cover.",
+      "content_status": "curated",
+      "description": "In March 1982, Venera 13 landed on Venus where the air pressed at about 9.07 megapascals, nearly 90 times Earth's standard atmosphere. That pressure is similar in magnitude to what a kilometre of ocean water adds on Earth, but on Venus it comes from the weight of the atmosphere. This is the [lander reading archived by NASA](https://solarsystem.nasa.gov/system/downloadable_items/165_DSC_monograph24.pdf), not an average over the planet.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Venus wears a blanket of carbon dioxide so thick that the surface experiences pressures dozens of times higher than Earth. Metals soften and electronics require special cooling even before the heat is considered. Probes survive only hours with heroic engineering. The value is for the mean surface under cloud cover.",
+      "description_medium": "In March 1982, Venera 13 landed on Venus where the air pressed at about 9.07 megapascals, nearly 90 times Earth's standard atmosphere. That pressure is similar in magnitude to what a kilometre of ocean water adds on Earth, but on Venus it comes from the weight of the atmosphere. This is the [lander reading archived by NASA](https://solarsystem.nasa.gov/system/downloadable_items/165_DSC_monograph24.pdf), not an average over the planet.",
       "display_status": "display",
       "facts": {
         "ingest_source": "dataset/raw/legacy_yaml/pressure.yaml",
         "legacy_item_name": "Venus Surface",
         "source_trace": {
+          "derivation_note": "89.5 \u00d7 101,325 Pa = 9,068,587.5 Pa, reported as 9.07 MPa.",
           "method": "derived",
-          "original_value_text": "9.2e6",
-          "source_url": "https://en.wikipedia.org/wiki/Atmosphere_of_Venus"
+          "original_value_text": "9070000",
+          "source_basis": "NASA's mission chronology reports the historical Venera 13 post-landing surface measurement at 7.5\u00b0 S, 303\u00b0 E on 1982-03-01.",
+          "source_locator": "Deep Space Chronicle, entry 166 Venera 13, pp. 151\u2013152",
+          "source_unit": "atm",
+          "source_url": "https://solarsystem.nasa.gov/system/downloadable_items/165_DSC_monograph24.pdf",
+          "source_value_text": "89.5 standard atmospheres"
         }
       },
       "hook": null,
       "id": "obs:pressure:scenario-pressure-venus-surface",
       "name": "Venus Surface",
-      "qualifiers": {},
+      "qualifiers": {
+        "pressure_kind": "absolute air pressure at one landing site"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Atmosphere_of_Venus",
+      "source": "https://solarsystem.nasa.gov/system/downloadable_items/165_DSC_monograph24.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-atmosphere-of-venus",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-solarsystem-nasa-gov-system-downloadable-items-165-dsc-monograph24-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "NASA",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Atmosphere of Venus",
-          "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Venus"
+          "title": "165 DSC monograph24.pdf",
+          "url": "https://solarsystem.nasa.gov/system/downloadable_items/165_DSC_monograph24.pdf"
         },
         {
           "id": "src:repo-dataset-raw-legacy-yaml-pressure-yaml",
@@ -1208,7 +1278,7 @@
         }
       ],
       "summary_short": "Venus wears a blanket of carbon dioxide so thick that the surface experiences pressures dozens of times higher than Earth.",
-      "value": 9200000.0,
+      "value": 9070000.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
@@ -1484,40 +1554,47 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "At the bottom of the Mariana Trench, the weight of nearly eleven kilometers of water piles up a crushing pressure. Only specialized research vessels and adapted organisms operate here. Material imperfections become critical under such loads. The number gives the scale at the deepest natural point on Earth.",
+      "content_status": "curated",
+      "description": "Near the bottom of Challenger Deep, an almost eleven-kilometre column of seawater adds roughly 110 megapascals. The dives in the [2020 survey](https://repository.library.noaa.gov/view/noaa/33477/noaa_33477_DS1.pdf) used calibrated pressure gauges to work the other way: infer depth from pressure, accounting for seawater compressibility, the local density profile and gravity. The chart shows the scale of the pressure, not the exact reading of an individual instrument.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "At the bottom of the Mariana Trench, the weight of nearly eleven kilometers of water piles up a crushing pressure. Only specialized research vessels and adapted organisms operate here. Material imperfections become critical under such loads. The number gives the scale at the deepest natural point on Earth.",
+      "description_medium": "Near the bottom of Challenger Deep, an almost eleven-kilometre column of seawater adds roughly 110 megapascals. The dives in the [2020 survey](https://repository.library.noaa.gov/view/noaa/33477/noaa_33477_DS1.pdf) used calibrated pressure gauges to work the other way: infer depth from pressure, accounting for seawater compressibility, the local density profile and gravity. The chart shows the scale of the pressure, not the exact reading of an individual instrument.",
       "display_status": "display",
       "facts": {
         "ingest_source": "dataset/raw/legacy_yaml/pressure.yaml",
         "legacy_item_name": "Mariana Trench",
         "source_trace": {
+          "derivation_note": "\u03c1gh \u2248 1.1e8 Pa using average seawater density of order 10^3 kg/m^3 and g \u2248 9.8 m/s^2; actual density and gravity vary.",
           "method": "derived",
-          "original_value_text": "1.1e8",
-          "source_url": "https://en.wikipedia.org/wiki/Mariana_Trench"
+          "original_value_text": "110000000",
+          "source_basis": "Challenger Deep submersible transects estimated a maximum depth of 10,935 m. Use the observed depth and order-of-magnitude hydrostatic relation; the chart is not the exact CTD pressure reported at a dive station.",
+          "source_locator": "Greenaway et al., Abstract and Appendix A",
+          "source_unit": "m",
+          "source_url": "https://repository.library.noaa.gov/view/noaa/33477/noaa_33477_DS1.pdf",
+          "source_value_text": "10,935 \u00b1 6 m estimated maximum depth in the 2020 transects"
         }
       },
       "hook": null,
       "id": "obs:pressure:scenario-pressure-mariana-trench",
       "name": "Mariana Trench",
-      "qualifiers": {},
+      "qualifiers": {
+        "pressure_kind": "approximate hydrostatic pressure relative to the sea surface"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Mariana_Trench",
+      "source": "https://repository.library.noaa.gov/view/noaa/33477/noaa_33477_DS1.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-mariana-trench",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-repository-library-noaa-gov-view-noaa-33477-noaa-33477-ds1-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "repository.library.noaa.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Mariana Trench",
-          "url": "https://en.wikipedia.org/wiki/Mariana_Trench"
+          "title": "noaa 33477 DS1.pdf",
+          "url": "https://repository.library.noaa.gov/view/noaa/33477/noaa_33477_DS1.pdf"
         },
         {
           "id": "src:repo-dataset-raw-legacy-yaml-pressure-yaml",
@@ -1700,40 +1777,47 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "At Earth\u2019s core, pressure from the overlying rock squeezes iron into exotic phases and drives a slowly convecting outer layer. Seismic waves reveal the magnitude indirectly. This pressure and temperature together power the geodynamo. The number is a standard estimate for the center.",
+      "content_status": "curated",
+      "description": "A widely used model of Earth's interior puts its central pressure at about 364 gigapascals. No instrument has measured it in place. The [Preliminary Reference Earth Model](https://lweb.cfa.harvard.edu/~lzeng/papers/PREM.pdf) infers an interior compatible with seismic and other geophysical data; its pressure profile accounts for the weight of the material above each depth under gravity. This number is for the very centre, not the boundary of the core.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "At Earth\u2019s core, pressure from the overlying rock squeezes iron into exotic phases and drives a slowly convecting outer layer. Seismic waves reveal the magnitude indirectly. This pressure and temperature together power the geodynamo. The number is a standard estimate for the center.",
+      "description_medium": "A widely used model of Earth's interior puts its central pressure at about 364 gigapascals. No instrument has measured it in place. The [Preliminary Reference Earth Model](https://lweb.cfa.harvard.edu/~lzeng/papers/PREM.pdf) infers an interior compatible with seismic and other geophysical data; its pressure profile accounts for the weight of the material above each depth under gravity. This number is for the very centre, not the boundary of the core.",
       "display_status": "display",
       "facts": {
         "ingest_source": "dataset/raw/legacy_yaml/pressure.yaml",
         "legacy_item_name": "Earth's Core",
         "source_trace": {
+          "derivation_note": "3638.521 \u00d7 10^8 Pa = 3.638521e11 Pa; table precision is not observational accuracy.",
           "method": "derived",
-          "original_value_text": "3.6e11",
-          "source_url": "https://en.wikipedia.org/wiki/Earth%27s_core"
+          "original_value_text": "363852100000",
+          "source_basis": "PREM's hydrostatic pressure at Earth's centre. The model is fitted to global data, not a direct gauge measurement.",
+          "source_locator": "Dziewonski and Anderson (1981), PREM reference table, radius 0 km, pressure column",
+          "source_unit": "kbar",
+          "source_url": "https://lweb.cfa.harvard.edu/~lzeng/papers/PREM.pdf",
+          "source_value_text": "3638.521 kbar at zero radius"
         }
       },
       "hook": null,
       "id": "obs:pressure:scenario-pressure-earth-s-core",
       "name": "Earth's Core",
-      "qualifiers": {},
+      "qualifiers": {
+        "pressure_kind": "modeled absolute pressure at the centre"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Earth%27s_core",
+      "source": "https://lweb.cfa.harvard.edu/~lzeng/papers/PREM.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-earth-27s-core",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-lweb-cfa-harvard-edu-lzeng-papers-prem-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "lweb.cfa.harvard.edu",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Earth's core",
-          "url": "https://en.wikipedia.org/wiki/Earth%27s_core"
+          "title": "PREM.pdf",
+          "url": "https://lweb.cfa.harvard.edu/~lzeng/papers/PREM.pdf"
         },
         {
           "id": "src:repo-dataset-raw-legacy-yaml-pressure-yaml",
@@ -1748,46 +1832,53 @@
         }
       ],
       "summary_short": "At Earth\u2019s core, pressure from the overlying rock squeezes iron into exotic phases and drives a slowly convecting outer layer.",
-      "value": 360000000000.0,
+      "value": 363852100000.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The solar core carries stupendous pressure that enables fusion by pushing nuclei close despite their repulsion. Energy leaks outward over hundreds of thousands of years as heat and light. Surface storms above are gentle by comparison. The value is the order of magnitude for models of the Sun\u2019s interior.",
+      "content_status": "curated",
+      "description": "In the middle of the Sun, [Model S](https://phys.au.dk/~jcd/solar_models/) puts the pressure at about 23.5 quadrillion pascals, enough to hold up the enormous mass of hot plasma above it. Astronomers compare such models against measurements of waves that travel through the Sun. The number comes from the centre row of that model's table; it is not an average pressure throughout the region where fusion occurs.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The solar core carries stupendous pressure that enables fusion by pushing nuclei close despite their repulsion. Energy leaks outward over hundreds of thousands of years as heat and light. Surface storms above are gentle by comparison. The value is the order of magnitude for models of the Sun\u2019s interior.",
+      "description_medium": "In the middle of the Sun, [Model S](https://phys.au.dk/~jcd/solar_models/) puts the pressure at about 23.5 quadrillion pascals, enough to hold up the enormous mass of hot plasma above it. Astronomers compare such models against measurements of waves that travel through the Sun. The number comes from the centre row of that model's table; it is not an average pressure throughout the region where fusion occurs.",
       "display_status": "display",
       "facts": {
         "ingest_source": "dataset/raw/legacy_yaml/pressure.yaml",
         "legacy_item_name": "Sun's Core",
         "source_trace": {
+          "derivation_note": "1 dyn/cm^2 = 0.1 Pa; central value rounded to four significant figures.",
           "method": "derived",
-          "original_value_text": "2.5e16",
-          "source_url": "https://en.wikipedia.org/wiki/Sun"
+          "original_value_text": "23490000000000000",
+          "source_basis": "Christensen-Dalsgaard et al. Model S, limited variables table: central pressure in the final r/R = 0 row, stated in cgs units.",
+          "source_locator": "Model S, cptrho.l5bi.d.15c, final row and header",
+          "source_unit": "dyn/cm^2",
+          "source_url": "https://phys.au.dk/~jcd/solar_models/",
+          "source_value_text": "2.3492475 \u00d7 10^17 dyn/cm^2 at r/R = 0"
         }
       },
       "hook": null,
       "id": "obs:pressure:scenario-pressure-sun-s-core",
       "name": "Sun's Core",
-      "qualifiers": {},
+      "qualifiers": {
+        "pressure_kind": "modeled absolute pressure at the centre"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Sun",
+      "source": "https://phys.au.dk/~jcd/solar_models/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-sun",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-phys-au-dk-jcd-solar-models",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "phys.au.dk",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Sun",
-          "url": "https://en.wikipedia.org/wiki/Sun"
+          "title": "solar models",
+          "url": "https://phys.au.dk/~jcd/solar_models/"
         },
         {
           "id": "src:repo-dataset-raw-legacy-yaml-pressure-yaml",
@@ -1802,7 +1893,7 @@
         }
       ],
       "summary_short": "The solar core carries stupendous pressure that enables fusion by pushing nuclei close despite their repulsion.",
-      "value": 2.5e+16,
+      "value": 2.349e+16,
       "value_type": "derived",
       "wikidata_qid": null
     },
@@ -1857,60 +1948,6 @@
       ],
       "summary_short": "Matter inside a neutron star is compressed beyond atomic structure, reaching pressures that defy ordinary materials science.",
       "value": 1e+34,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Near a black hole, pressures defined in usual material terms become meaningless as spacetime curvature dominates. Still, models of accretion disks describe effective pressures that are astronomical. Observations of x ray spectra inform these estimates. The value here is illustrative of those extremes.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Near a black hole, pressures defined in usual material terms become meaningless as spacetime curvature dominates. Still, models of accretion disks describe effective pressures that are astronomical. Observations of x ray spectra inform these estimates. The value here is illustrative of those extremes.",
-      "display_status": "display",
-      "facts": {
-        "ingest_source": "dataset/raw/legacy_yaml/pressure.yaml",
-        "legacy_item_name": "Black Hole",
-        "source_trace": {
-          "method": "derived",
-          "original_value_text": "1e40",
-          "source_url": "https://en.wikipedia.org/wiki/Black_hole"
-        }
-      },
-      "hook": null,
-      "id": "obs:pressure:scenario-pressure-black-hole",
-      "name": "Black Hole",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Black_hole",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-black-hole",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Black hole",
-          "url": "https://en.wikipedia.org/wiki/Black_hole"
-        },
-        {
-          "id": "src:repo-dataset-raw-legacy-yaml-pressure-yaml",
-          "license_text": "MIT",
-          "note": "dataset/raw/legacy_yaml/pressure.yaml",
-          "publisher": "universe-scales repo",
-          "role": "legacy_seed",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/legacy_yaml/pressure.yaml",
-          "url": "repo://dataset/raw/legacy_yaml/pressure.yaml"
-        }
-      ],
-      "summary_short": "Near a black hole, pressures defined in usual material terms become meaningless as spacetime curvature dominates.",
-      "value": 1e+40,
       "value_type": "derived",
       "wikidata_qid": null
     }

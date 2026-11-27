@@ -37,19 +37,27 @@
     "qualifiers": {"measurement": "system entropy increase", "assumption": "one ideal-gas molecule; isothermal equilibrium states; accessible volume doubles"}
   },
   {
-    "canonical_name": "Protein folding of one molecule",
+    "canonical_name": "Egg-white lysozyme folding, per molecule",
     "category": "biology",
     "dimension": "entropy",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Protein_folding",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9680786/",
     "subject_key": "entity:single-protein-folding-entropy",
     "subject_type": "entity",
-    "summary": "A single protein-folding event involves a tiny but real entropy change.",
-    "value_base": 1e-21,
-    "value_type": "measured",
-    "source_value_text": "1e-21",
-    "source_unit": "J/K",
-    "source_basis": "Order-of-magnitude entropy change for one protein folding event."
+    "summary": "Per-molecule share of a reversible protein-in-solution entropy change.",
+    "value_base": 3.04e-21,
+    "value_type": "derived",
+    "source_value_text": "0.437 kcal/(mol K) calorimetric unfolding entropy",
+    "source_unit": "kcal/(mol K)",
+    "source_basis": "Convert the ensemble standard used for the reversible hen egg-white lysozyme transition into a per-molecule benchmark; it is not a direct single-molecule entropy measurement.",
+    "source_class": "official_dataset",
+    "source_locator": "Molecular understanding of calorimetric protein unfolding experiments, lysozyme example, calorimetric entropy",
+    "derivation_note": "0.437 x 4184 / 6.02214076e23 = 3.04e-21 J/K in magnitude; folding reverses the sign.",
+    "qualifiers": {
+      "system": "Per-molecule contribution in the study solution",
+      "signed_change_j_per_k": -3.04e-21,
+      "magnitude_basis": "Molar calorimetric result divided by Avogadro's constant"
+    }
   },
   {
     "canonical_name": "RNA hairpin folding",
@@ -376,19 +384,27 @@
     }
   },
   {
-    "canonical_name": "Protein folding of one mole of protein",
+    "canonical_name": "Folding one mole of egg-white lysozyme",
     "category": "biology",
     "dimension": "entropy",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Protein_folding",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9680786/",
     "subject_key": "entity:mole-protein-folding-entropy",
     "subject_type": "entity",
-    "summary": "At macroscopic scale, molecular events become everyday thermodynamic quantities.",
-    "value_base": 10.0,
-    "value_type": "measured",
-    "source_value_text": "10",
-    "source_unit": "J/K",
-    "source_basis": "Order-of-magnitude entropy change for a mole of folding events."
+    "summary": "Magnitude of the reverse of one reversible unfolding entropy for hen egg-white lysozyme.",
+    "value_base": 1830,
+    "value_type": "derived",
+    "source_value_text": "0.437 kcal/(mol K) calorimetric unfolding entropy",
+    "source_unit": "kcal/(mol K)",
+    "source_basis": "A named reversible thermal unfolding example has an entropy increase of 0.437 kcal/(mol K). Folding between those same equilibrium reference states reverses the sign.",
+    "source_class": "official_dataset",
+    "source_locator": "Molecular understanding of calorimetric protein unfolding experiments, lysozyme example, calorimetric entropy",
+    "derivation_note": "For one mole, 0.437 x 4184 = 1828.408 J/K in magnitude; reversing the direction yields about -1830 J/K.",
+    "qualifiers": {
+      "system": "Lysozyme in the study solution, including solvent contributions to the measured transition",
+      "signed_change_j_per_k": -1830,
+      "temperature": "Reference unfolding midpoint about 62 C; not a universal protein-folding value"
+    }
   },
   {
     "canonical_name": "Equal ideal-gas mixing",
@@ -462,7 +478,7 @@
     "canonical_name": "Dissolve table salt in water",
     "category": "chemistry",
     "dimension": "entropy",
-    "display_eligible": true,
+    "display_eligible": false,
     "source_url": "https://en.wikipedia.org/wiki/Sodium_chloride",
     "subject_key": "scenario:entropy:dissolve-table-salt",
     "subject_type": "scenario",
@@ -594,34 +610,54 @@
     "qualifiers": {"measurement": "absolute magnitude of selected-system entropy change", "assumption": "1.000 kg steam completely condenses at 100 °C and 1 atm", "system_delta_s_sign": "negative", "environment_delta_s_sign": "positive"}
   },
   {
-    "canonical_name": "Daily human metabolism",
+    "canonical_name": "Room entropy gain from one day of resting heat",
     "category": "biology",
     "dimension": "entropy",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Basal_metabolic_rate",
+    "source_url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6729.pdf",
     "subject_key": "entity:daily-human-metabolism-entropy",
     "subject_type": "entity",
-    "summary": "Human metabolism exports entropy continuously as it dissipates energy at body temperature.",
-    "value_base": 27000.0,
-    "value_type": "measured",
-    "source_value_text": "2.7e4",
-    "source_unit": "J/K",
-    "source_basis": "Order-of-magnitude daily metabolic entropy export."
+    "summary": "Heat received by an ideal 25 C reservoir from a stipulated day at a 1-met resting rate.",
+    "value_base": 30400,
+    "value_type": "derived",
+    "source_value_text": "1 met = 58.2 W/m^2; 1.8 m^2 reference adult",
+    "source_unit": "W/m^2; m^2",
+    "source_basis": "One metabolic equivalent over the reference area gives about 105 W. Stipulate a day at that rate and an isothermal heat sink at 25 C; only the sink's heat-related entropy change is counted.",
+    "source_class": "official_dataset",
+    "source_locator": "NISTIR 6729, metabolic generation rates and 1.8 square-meter reference adult",
+    "derivation_note": "58.2 x 1.8 x 86400 / 298.15 = 30358 J/K, rounded to 3.04e4 J/K.",
+    "qualifiers": {
+      "system": "Ideal receiving reservoir, not the person's total entropy",
+      "temperature_k": 298.15,
+      "duration_h": 24,
+      "signed_change_j_per_k": 30400,
+      "assumptions": "Constant 1-met metabolism; all reference power eventually becomes heat in the sink; no separate moisture or work budget"
+    }
   },
   {
-    "canonical_name": "Gasoline combustion",
+    "canonical_name": "Room entropy gain from a liter of gasoline's heat",
     "category": "energy",
     "dimension": "entropy",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Gasoline",
+    "source_url": "https://www.eia.gov/energyexplained/units-and-calculators/",
     "subject_key": "entity:burn-1l-gasoline-entropy",
     "subject_type": "entity",
-    "summary": "Combustion on everyday energy scales implies very large entropy exports.",
-    "value_base": 140000.0,
-    "value_type": "measured",
-    "source_value_text": "1.4e5",
-    "source_unit": "J/K",
-    "source_basis": "Order-of-magnitude entropy export from burning one liter of gasoline."
+    "summary": "Ideal room-temperature reservoir entropy gain for heat equal to the EIA energy content of a liter of motor gasoline.",
+    "value_base": 112000,
+    "value_type": "derived",
+    "source_value_text": "120,214 Btu per U.S. gallon of motor gasoline",
+    "source_unit": "Btu/US gal",
+    "source_basis": "Convert the listed motor gasoline heat content to joules per liter; stipulate that energy as heat received by a 25 C isothermal reservoir. No energy is retained as work.",
+    "source_class": "official_dataset",
+    "source_locator": "U.S. EIA, Energy units and calculators explained, motor gasoline heat content",
+    "derivation_note": "120214 x 1055.05585 / 3.785411784 / 298.15 is about 1.12e5 J/K.",
+    "qualifiers": {
+      "system": "Ideal receiving reservoir; excludes fuel chemistry and exhaust entropy",
+      "temperature_k": 298.15,
+      "fuel_volume_l": 1,
+      "signed_change_j_per_k": 112000,
+      "assumptions": "Reference fuel heat content; all of that energy enters the specified heat sink as heat"
+    }
   },
   {
     "canonical_name": "Form Arctic sea ice",
@@ -662,19 +698,24 @@
     "category": "thermodynamics",
     "dimension": "entropy",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Sodium_chloride",
+    "source_url": "https://www.nist.gov/system/files/documents/srd/jpcrd440.pdf",
     "subject_key": "scenario:entropy:dissolve-1mol-of-sodium-chloride",
     "subject_type": "scenario",
-    "summary": "Dissolving salt in water is an everyday entropy-increasing process.",
-    "value_base": 20,
+    "summary": "Standard entropy of solution of one mole of crystalline sodium chloride into the dilute aqueous reference state.",
+    "value_base": 43.25,
     "value_type": "derived",
-    "source_value_text": "~20 J/K",
-    "source_unit": "J/K",
-    "source_basis": "Representative order-of-magnitude entropy of solution.",
-    "derivation_note": "solution entropy estimate",
+    "source_value_text": "Delta H = +3.853 kJ/mol; Delta G = -9.041 kJ/mol at 298.15 K",
+    "source_unit": "kJ/mol",
+    "source_basis": "Use the evaluated enthalpy and Gibbs energy of solution from the same fitted equation at 298.15 K and 0.1 MPa.",
+    "derivation_note": "(3853 - (-9041)) / 298.15 = 43.25 J/(mol K); one mole gives 43.25 J/K.",
     "qualifiers": {
-      "assumption": "dilute aqueous solution"
-    }
+      "state": "Crystalline NaCl to dilute aqueous standard state; standard entropy of solution",
+      "temperature_k": 298.15,
+      "pressure_mpa": 0.1,
+      "signed_change_j_per_k": 43.25
+    },
+    "source_class": "official_dataset",
+    "source_locator": "Archer, Thermodynamic Properties of the NaCl + H2O System, sections 5-6, standard-state properties"
   },
   {
     "canonical_name": "Ice tray freezing",

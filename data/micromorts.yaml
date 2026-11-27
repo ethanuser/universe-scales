@@ -140,104 +140,6 @@ items:
     mode: Car occupant, including driver
     region: Great Britain
     source_rate_per_billion_passenger_km: '1.0174508179970083'
-- id: obs:micromorts:scenario-micromorts-long-car-commute
-  name: Long car commute
-  value: 0.3
-  description: Commuting accumulates risk slowly but non-negligibly.
-  description_format: markdown
-  summary_short: Commuting accumulates risk slowly but non-negligibly.
-  description_medium: Commuting accumulates risk slowly but non-negligibly.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Long car commute
-    ingest_source: dataset/raw/curated/micromorts.json
-    source_trace:
-      method: derived
-      original_value_text: '0.3'
-      source_basis: A single long commute is a fraction of a car-travel micromort benchmark.
-      source_unit: uMort
-      source_url: https://en.wikipedia.org/wiki/Traffic_collision
-      source_value_text: 0.3 uMort
-  source: https://en.wikipedia.org/wiki/Traffic_collision
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-traffic-collision
-    url: https://en.wikipedia.org/wiki/Traffic_collision
-    title: Traffic collision
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-micromorts-json
-    url: repo://dataset/raw/curated/micromorts.json
-    title: dataset/raw/curated/micromorts.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers:
-    assumption: one commute
-- id: obs:micromorts:scenario-micromorts-one-pack-of-cigarettes
-  name: One pack of cigarettes
-  value: 0.5
-  description: Tiny repeated risks accumulate substantially over time.
-  description_format: markdown
-  summary_short: Tiny repeated risks accumulate substantially over time.
-  description_medium: Tiny repeated risks accumulate substantially over time.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: One pack of cigarettes
-    ingest_source: dataset/raw/curated/micromorts.json
-    source_trace:
-      method: derived
-      original_value_text: '0.5'
-      source_basis: Mortality risk from smoking is sometimes translated into very small per-pack increments.
-      source_unit: uMort
-      source_url: https://en.wikipedia.org/wiki/Tobacco_smoking
-      source_value_text: 0.5 uMort equivalent
-  source: https://en.wikipedia.org/wiki/Tobacco_smoking
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-tobacco-smoking
-    url: https://en.wikipedia.org/wiki/Tobacco_smoking
-    title: Tobacco smoking
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-micromorts-json
-    url: repo://dataset/raw/curated/micromorts.json
-    title: dataset/raw/curated/micromorts.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers:
-    assumption: order-of-magnitude risk translation
 - id: obs:micromorts:scenario-micromorts-running-a-marathon
   name: Cardiac death during a marathon or half marathon
   value: 2.0
@@ -452,88 +354,41 @@ items:
   qualifiers:
     scope: Australian residents; exposure estimated from 2001-2010 participation surveys
     uncertainty: Reported interval 3.7-5.9 deaths per million dives
-- id: obs:micromorts:scenario-micromorts-scenic-helicopter-ride
-  name: Scenic helicopter ride
-  value: 9.0
-  description: Aviation risk depends strongly on the flight type.
-  description_format: markdown
-  summary_short: Aviation risk depends strongly on the flight type.
-  description_medium: Aviation risk depends strongly on the flight type.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Scenic helicopter ride
-    ingest_source: dataset/raw/curated/micromorts.json
-    source_trace:
-      method: derived
-      original_value_text: '9.0'
-      source_basis: Small-aircraft and helicopter operations are riskier than large commercial jets.
-      source_unit: uMort
-      source_url: https://en.wikipedia.org/wiki/Helicopter
-      source_value_text: 9 uMort
-  source: https://en.wikipedia.org/wiki/Helicopter
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-helicopter
-    url: https://en.wikipedia.org/wiki/Helicopter
-    title: Helicopter
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-micromorts-json
-    url: repo://dataset/raw/curated/micromorts.json
-    title: dataset/raw/curated/micromorts.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers:
-    assumption: per flight
 - id: obs:micromorts:scenario-micromorts-general-anesthesia-for-elective-surgery
-  name: General anesthesia for elective surgery
-  value: 10.0
-  description: Anesthesia is a well-known medical low-double-digit micromort event.
+  name: Anesthesia-attributed death per anesthetic (Southeastern U.S. cohort)
+  value: 5.09
+  description: Across 785,467 anesthesia procedures recorded from 2011 to 2016 in a southeastern U.S. quality-assurance cohort, a review panel judged four deaths solely attributable to anesthesia. That corresponds to 5.09 micromorts per procedure in this particular dataset; its confidence interval was wide because the attributed-death count was small. The result is distinct from all deaths occurring around surgery, most of which the panel judged not attributable to anesthesia. [Original population study](https://doi.org/10.1213/ANE.0000000000003483).
   description_format: markdown
-  summary_short: Anesthesia is a well-known medical low-double-digit micromort event.
-  description_medium: Anesthesia is a well-known medical low-double-digit micromort event.
+  summary_short: A prospective quality-assurance cohort examined 785,467 anesthesia procedures in the southeastern United States from 2011 to 2016.
+  description_medium: Across 785,467 anesthesia procedures recorded from 2011 to 2016 in a southeastern U.S. quality-assurance cohort, a review panel judged four deaths solely attributable to anesthesia. That corresponds to 5.09 micromorts per procedure in this particular dataset; its confidence interval was wide because the attributed-death count was small. The result is distinct from all deaths occurring around surgery, most of which the panel judged not attributable to anesthesia. [Original population study](https://doi.org/10.1213/ANE.0000000000003483).
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: General anesthesia for elective surgery
+    canonical_name: Anesthesia-attributed death per anesthetic (Southeastern U.S. cohort)
     ingest_source: dataset/raw/curated/micromorts.json
     source_trace:
+      derivation_note: 4 / 785467 * 1,000,000 = 5.0925 micromorts per procedure, rounded to 5.09.
       method: derived
-      original_value_text: '10.0'
-      source_basis: Modern anesthesia risk is low but not zero.
+      original_value_text: '5.09'
+      source_basis: 'Pollard et al. examined 785,467 procedures in a prospective QA database (2011-2016; 20 facilities in two southeastern U.S. states). Three anesthesiologists judged four perioperative deaths solely attributable to anesthesia: 0.509 per 100,000 procedures (95% CI 0.198-1.31). Converted to 5.09 deaths per million procedures. This is a cohort rate, not an individualized estimate.'
+      source_locator: Pollard et al. (2018), Results
       source_unit: uMort
-      source_url: https://en.wikipedia.org/wiki/General_anaesthesia
-      source_value_text: 10 uMort
-  source: https://en.wikipedia.org/wiki/General_anaesthesia
+      source_url: https://doi.org/10.1213/ANE.0000000000003483
+      source_value_text: 4 anesthesia-attributed deaths / 785,467 procedures; 0.509 per 100,000 (95% CI 0.198-1.31)
+  source: https://doi.org/10.1213/ANE.0000000000003483
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-general-anaesthesia
-    url: https://en.wikipedia.org/wiki/General_anaesthesia
-    title: General anaesthesia
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-doi-org-10-1213-ane-0000000000003483
+    url: https://doi.org/10.1213/ANE.0000000000003483
+    title: ANE.0000000000003483
+    publisher: doi.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -549,7 +404,11 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    assumption: healthy elective patient
+    endpoint: Perioperative death judged solely attributable to anesthesia
+    exposure: 785,467 anesthesia procedures
+    period: 2011-2016
+    region: Southeastern United States; 20 facilities in two states
+    uncertainty: 0.198-1.31 deaths per 100,000 procedures
 - id: obs:micromorts:scenario-micromorts-motorcycle-commute
   name: 100 miles by motorcycle
   value: 10.7
@@ -605,55 +464,6 @@ items:
     mode: Motorcycle driver or passenger
     region: Great Britain
     source_rate_per_billion_passenger_km: '66.29075906818589'
-- id: obs:micromorts:scenario-micromorts-deep-cave-dive
-  name: Deep cave dive
-  value: 100.0
-  description: Specialized technical diving belongs well above ordinary scuba.
-  description_format: markdown
-  summary_short: Specialized technical diving belongs well above ordinary scuba.
-  description_medium: Specialized technical diving belongs well above ordinary scuba.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Deep cave dive
-    ingest_source: dataset/raw/curated/micromorts.json
-    source_trace:
-      method: derived
-      original_value_text: '100.0'
-      source_basis: Extreme environments raise already nontrivial diving risk sharply.
-      source_unit: uMort
-      source_url: https://en.wikipedia.org/wiki/Cave_diving
-      source_value_text: 100 uMort
-  source: https://en.wikipedia.org/wiki/Cave_diving
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-cave-diving
-    url: https://en.wikipedia.org/wiki/Cave_diving
-    title: Cave diving
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-micromorts-json
-    url: repo://dataset/raw/curated/micromorts.json
-    title: dataset/raw/curated/micromorts.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers:
-    assumption: per dive
 - id: obs:micromorts:scenario-micromorts-giving-birth-in-a-high-income-country
   name: U.S. maternal mortality per live birth
   value: 179.0
@@ -760,55 +570,6 @@ items:
     period: 1995-2005
     region: Kjerag massif, Norway
     scope: Recorded jumps at this site; not a general BASE-jumping rate
-- id: obs:micromorts:scenario-micromorts-a-major-surgery
-  name: A major surgery
-  value: 500.0
-  description: Surgery is a standard hundreds-scale medical risk benchmark.
-  description_format: markdown
-  summary_short: Surgery is a standard hundreds-scale medical risk benchmark.
-  description_medium: Surgery is a standard hundreds-scale medical risk benchmark.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: A major surgery
-    ingest_source: dataset/raw/curated/micromorts.json
-    source_trace:
-      method: derived
-      original_value_text: '500.0'
-      source_basis: Major surgery often carries a mortality risk of hundreds of micromorts.
-      source_unit: uMort
-      source_url: https://en.wikipedia.org/wiki/Surgery
-      source_value_text: 500 uMort
-  source: https://en.wikipedia.org/wiki/Surgery
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-surgery
-    url: https://en.wikipedia.org/wiki/Surgery
-    title: Surgery
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-micromorts-json
-    url: repo://dataset/raw/curated/micromorts.json
-    title: dataset/raw/curated/micromorts.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers:
-    assumption: single major procedure
 - id: obs:micromorts:scenario-micromorts-everest-summit-attempt-from-base-camp
   name: Everest summit attempt from base camp
   value: 7000.0
@@ -861,3 +622,58 @@ items:
   qualifiers:
     period: 2007-2024
     scope: Recorded mountaineers going above Everest base camp; not trekking to base camp or only successful summiters
+- id: obs:micromorts:scenario-micromorts-a-major-surgery
+  name: Major general surgery, 30-day cohort
+  value: 30189.0
+  description: In the international VISION cohort, 240 of 7,950 patients undergoing major general surgery died during the 30 days after their operation, a study-reported rate of 3.0%. Using the published count and denominator gives 30,189 micromorts per operation for this cohort and follow-up window. It is all-cause mortality among the observed patients, not an estimate that surgery itself caused every death; the population and procedure category matter. [Original cohort report](https://pmc.ncbi.nlm.nih.gov/articles/PMC6663503/).
+  description_format: markdown
+  summary_short: In the international VISION prospective cohort, 240 of 7,950 patients undergoing major general surgery died within 30 days (3.0%), equivalent to about 30,000 micromorts per operation in that cohort.
+  description_medium: In the international VISION cohort, 240 of 7,950 patients undergoing major general surgery died during the 30 days after their operation, a study-reported rate of 3.0%. Using the published count and denominator gives 30,189 micromorts per operation for this cohort and follow-up window. It is all-cause mortality among the observed patients, not an estimate that surgery itself caused every death; the population and procedure category matter. [Original cohort report](https://pmc.ncbi.nlm.nih.gov/articles/PMC6663503/).
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Major general surgery, 30-day cohort
+    ingest_source: dataset/raw/curated/micromorts.json
+    source_trace:
+      derivation_note: 240 / 7950 * 1,000,000 = 30,188.68 micromorts, rounded to 30,189. The paper reports the cohort rate rounded to 3.0%.
+      method: derived
+      original_value_text: '30189.0'
+      source_basis: 'VISION prospective cohort: 240 of 7,950 patients undergoing major general surgery died within 30 days (3.019% calculated from counts; reported as 3.0%, 95% CI 2.7-3.4). This is the study population''s all-cause mortality over postoperative follow-up, not mortality causally attributed to the operation. Converted from the measured numerator and denominator.'
+      source_locator: VISION cohort, 30-day mortality by surgical category
+      source_unit: uMort
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6663503/
+      source_value_text: 240 deaths / 7,950 patients within 30 days (3.0%)
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC6663503/
+  source_count: 2
+  sources:
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc6663503
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6663503/
+    title: PMC6663503
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-micromorts-json
+    url: repo://dataset/raw/curated/micromorts.json
+    title: dataset/raw/curated/micromorts.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    endpoint: All-cause mortality during follow-up; not procedure-attributable mortality
+    exposure: 7,950 patients undergoing major general surgery
+    period: 30 days after operation
+    region: 28 centers in 14 countries
+    uncertainty: 3.0%; 95% CI 2.7-3.4%

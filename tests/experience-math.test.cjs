@@ -66,7 +66,7 @@ test('local audio assets have traceable sources, valid containers, and matching 
     for (const clip of Object.values(manifest.audio)) {
         assert.match(
             clip.source,
-            /^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|freesound\.org\/people\/)/
+            /^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|freesound\.org\/people\/|www\.nasa\.gov\/artemisaudio\/$)/
         );
         assert.ok(clip.author && clip.license && clip.title);
         const bytes = fs.readFileSync(path.join(root, clip.src));

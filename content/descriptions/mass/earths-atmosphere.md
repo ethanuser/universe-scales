@@ -4,4 +4,4 @@ item_name: Earth's atmosphere
 content_status: curated
 ---
 
-The air above us has a combined mass more than four hundred times that of Lake Superior's water. [Surface pressure](https://www.noaa.gov/jetstream/atmosphere/air-pressure) records the weight of the air above each site, giving scientists a way to estimate how much air surrounds the whole planet. The total shifts slightly through the year as the atmosphere gains and loses water vapor.
+The atmosphere's mean total mass is about 5.148 × 10¹⁸ kg, more than 400 times the mass of Lake Superior's water. Trenberth and Smith estimated it from global surface-pressure analyses, accounting for terrain and gravity; the total includes water vapor, not just dry air. Water vapor causes a small annual variation of order 10¹⁵ kg, which is variability in the atmosphere's mass, not uncertainty in the quoted mean. The estimate is derived from pressure and atmospheric data, not a direct weighing of the planet's air.
