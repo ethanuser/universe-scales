@@ -18,3 +18,11 @@ Drafted six of the remaining Precision records. Kept the five existing plaques u
 The other 14 catalog entries remain stubs. Several do not support one generic precision value: pure guess and back-of-envelope are informal scenarios; forecast performance needs a specified forecast product, lead time, place, and verification statistic; consumer blood-pressure and household-scale claims need named products and test conditions; stopwatch resolution is not human timing accuracy; a speedometer needs a specific legal or manufacturer tolerance; machining tolerances depend on process, material, and drawing; survey GNSS needs a specified receiver, correction mode, baseline, and confidence definition; semiconductor overlay depends on process and metrology definition; a ppb concentration is not assay precision; and GPS satellite clocks and rubidium standards require timebase, averaging interval, and stability-versus-accuracy distinctions. No medical guidance was added.
 
 The selected sources use `official_dataset`, the repository's existing first-party/measurement source class. No new source classes were introduced. No changes outside `dataset/raw/curated/precision.json`, `content/descriptions/precision/`, and this report.
+
+## Follow-up
+
+Survey-grade GNSS baseline, at its existing ID, changed from `1e-7` to `2.5e-7`.
+The [Trimble R12i datasheet](https://trakkitgps.com/wp-content/uploads/2023/09/Trimble_R12i_Datasheet-English-USL.pdf)
+states 3 mm + 0.1 ppm horizontal RMS in high-precision static mode. At a stipulated
+20 km baseline, the allowance is 5 mm, or 2.5e-7 of the baseline. It is a horizontal
+RMS specification, not a guaranteed error bound. Precision coverage is now 12/23.
