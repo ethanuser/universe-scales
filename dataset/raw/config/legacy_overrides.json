@@ -434,6 +434,130 @@
       "source_basis": "Approximate peak derivative of the rider-axis accelerometer trace during the measured Valkyria dive-to-valley transition.",
       "source_locator": "Figure 9 and section 5.2, Jerk and snap in a valley",
       "conversion_note": "Multiply about 7 g/s by 9.80665 m/s^2 per g and round to about 69 m/s^3."
+    },
+    "Rutford Ice Stream tidal jerk": {
+      "subject_key": "scenario:jerk:glacier-flow",
+      "value_type": "derived",
+      "source_value_text": "5.65 cm/day velocity amplitude at a period of 14.77 days",
+      "source_unit": "cm/day; day",
+      "source_locator": "Murray et al. (2007), Table 1, MSf row and Figure 1",
+      "source_basis": "Jerk amplitude of the fitted fortnightly harmonic of downstream surface velocity at the GPS receiver, about 40 km upstream of the grounding line.",
+      "derivation_note": "Convert A = 0.0565/86400 m/s and T = 14.77 × 86400 s, then evaluate A(2π/T)^2 = 1.5853e-17 m/s^3."
+    },
+    "Hospital bed backrest lifting": {
+      "subject_key": "scenario:jerk:hospital-bed-adjustment",
+      "value_type": "derived",
+      "source_value_text": "About 2.7, 3.1 and 4.5 degrees/s at 16, 24 and 32 s; backboard length 776.3 mm",
+      "source_unit": "deg/s; s; mm",
+      "source_locator": "Pei et al. (2023), Section 2, Table 1 and Figure 4, measured head-region trace",
+      "source_basis": "Coarse magnitude of a centered second difference of the linear velocity vector at the far end of an ideal rigid backrest. This estimates jerk over a 16-second window during lifting.",
+      "derivation_note": "Set r = 0.7763 m and the initial angle to zero. Integrate angular speed by trapezoids to get relative angles 0, 23.2, 53.6 degrees. Convert angular speeds to rad/s and form v = rω(−sin θ, cos θ). Then take |v(32) − 2v(24) + v(16)|/(8 s)^2 ≈ 2.6e-4 m/s^3, rounded to one significant digit."
+    },
+    "N700 Shinkansen departure from Nagoya": {
+      "subject_key": "scenario:jerk:shinkansen-departure",
+      "value_type": "derived",
+      "source_value_text": "About 0 to 2.5 (km/h)/s over approximately 48 s",
+      "source_unit": "(km/h)/s; s",
+      "source_locator": "Gudo Soft, section 4-1, diagram 041_1.png, second station stop (Nagoya)",
+      "source_basis": "Coarse longitudinal accelerometer estimate from one N700 Hikari departure; the reading and time resolution are limited by the published graph.",
+      "derivation_note": "In the 1143 px-wide plot, trace x≈591 to x≈597 across departure. Major ticks are 10 min apart and about 75 px apart. Read 0 and about 2.5 (km/h)/s from the red trace. 2.5 ÷ 3.6 ÷ 48 ≈ 0.014 m/s^3."
+    },
+    "Manual wheelchair braking test": {
+      "subject_key": "scenario:jerk:wheelchair-stop",
+      "value_type": "derived",
+      "source_value_text": "About 2.03, 1.86 and 0.98 m/s at 0.25, 0.50 and 0.75 s",
+      "source_unit": "m/s; s",
+      "source_locator": "Effects of Trunk Functional Capacity on the Control of Angular Momentum During Manual Wheelchair Braking (2022), Figure 2, top left",
+      "source_basis": "Magnitude of a centered second difference of one horizontal wheelchair velocity trace, evaluated over two 0.25 s intervals spanning braking onset.",
+      "derivation_note": "|0.98 − 2 × 1.86 + 2.03|/(0.25 s)^2 ≈ 11 m/s^3."
+    },
+    "Car lane change on a test track": {
+      "subject_key": "scenario:jerk:car-lane-change",
+      "value_type": "measured",
+      "source_value_text": "40.0 m/s^3 (mean peak lateral jerk, range 30.0–50.0 m/s^3)",
+      "source_unit": "m/s^3",
+      "source_locator": "Assessment of Ride Quality at Lane Change Maneuver Using Virtual Human Driver Model (2018), Section 2.1 and Table 2",
+      "source_basis": "Mean of vehicle peak lateral jerk values in the controlled 50 km/h lane-change tests."
+    },
+    "Drone climb jerk limit": {
+      "subject_key": "scenario:jerk:drone-punch-out",
+      "value_type": "derived",
+      "source_value_text": "8 m/s^3 default maximum",
+      "source_unit": "m/s^3",
+      "source_locator": "PX4 v1.15 Parameter Reference, MPC_JERK_MAX; Jerk-limited Type Trajectory, Manual Mode vertical axis",
+      "source_basis": "Default limit on the planned vertical acceleration rate in the optional jerk-limited manual position mode. This is a controller setting."
+    },
+    "Balder roller coaster crest": {
+      "subject_key": "scenario:jerk:roller-coaster-crest-transition",
+      "value_type": "derived",
+      "source_value_text": "About 4.0 g at 43.3 s and −0.35 g at 45.3 s",
+      "source_unit": "g; s",
+      "source_locator": "Pendrill and Rödjegård (2005), Figure 2, upper trace, first valley into the next hill",
+      "source_basis": "Magnitude of the average slope of one measured rider-axis acceleration trace. The axis rotates with the coaster.",
+      "derivation_note": "|−0.35 − 4.0| × 9.80665 m/s^2 ÷ 2.0 s ≈ 21 m/s^3."
+    },
+    "AtmosFear drop-tower release": {
+      "subject_key": "scenario:jerk:amusement-ride-drop-transition",
+      "value_type": "derived",
+      "source_value_text": "About 1.0 g at 117.8 s and 0.1 g at 118.1 s",
+      "source_unit": "g; s",
+      "source_locator": "Lund University physics resource centre, AtmosFear 2011, detailed drop graph (atmosfear detalj)",
+      "source_basis": "Magnitude of the average slope of the vertical accelerometer trace as the gondola is released into near free fall.",
+      "derivation_note": "|0.1 − 1.0| × 9.80665 m/s^2 ÷ 0.3 s ≈ 29 m/s^3, rounded to about 30."
+    },
+    "Shadowboxing wrist jerk": {
+      "subject_key": "scenario:jerk:boxer-punch-onset",
+      "value_type": "derived",
+      "source_value_text": "1.585 g at 0.100 s and about 5.8 g at 0.160 s",
+      "source_unit": "g; s",
+      "source_locator": "Kimm and Thiel (2015), Figure 2, blue X trace, initial noncontact motion",
+      "source_basis": "Magnitude of the average rate of change of the forearm-aligned wrist accelerometer reading in one noncontact trial.",
+      "derivation_note": "|5.8 − 1.585| × 9.80665 m/s^2 ÷ 0.060 s ≈ 690 m/s^3, rounded to about 700."
+    },
+    "Apollo 11 first-stage cutoff": {
+      "subject_key": "scenario:jerk:rocket-launch",
+      "value_type": "derived",
+      "source_value_text": "About 3.7 g at 161.75 s and −0.2 g at 162.25 s",
+      "source_unit": "g; s",
+      "source_locator": "NASA Marshall Space Flight Center AS-506 flight evaluation report, Figure 9-5, upper right (command module), print page 9-6",
+      "source_basis": "Magnitude of the mean longitudinal accelerometer slope over a half-second during first-stage engine cutoff, before the marked data dropout.",
+      "derivation_note": "|−0.2 − 3.7| × 9.80665 m/s^2 ÷ 0.50 s ≈ 76 m/s^3, rounded to about 80."
+    },
+    "Car crossing a pothole": {
+      "subject_key": "scenario:jerk:pothole-impact-in-a-car",
+      "value_type": "derived",
+      "source_value_text": "About 4.5 m/s^2 at 0.95 s and 9.3 m/s^2 at 1.15 s",
+      "source_unit": "m/s^2; s",
+      "source_locator": "A Road Defect Detection System Using Smartphones (2024), Section 3.1.1 and Figure 2(c), blue Z trace",
+      "source_basis": "Approximate mean slope of the phone-frame Z-axis accelerometer trace during one pothole event. The axis is defined by the phone orientation within the vehicle.",
+      "derivation_note": "|9.3 − 4.5| m/s^2 ÷ 0.20 s ≈ 24 m/s^3."
+    },
+    "Earth rotation at the equator": {
+      "subject_key": "scenario:jerk:earth-rotation-at-the-equator",
+      "value_type": "derived",
+      "source_value_text": "Equatorial radius 6378136.6 m; nominal mean angular velocity 7.292115e-5 rad/s",
+      "source_unit": "m; rad/s",
+      "source_locator": "IERS Conventions (2003), Technical Note 32, Table 1.1",
+      "source_basis": "Magnitude of the acceleration-vector derivative of a point at the equator in an Earth-centered nonrotating frame, isolating uniform rotation.",
+      "derivation_note": "For uniform circular motion the acceleration magnitude is rω^2 and the acceleration direction rotates at ω, so |j| = rω^3 = 2.47317e-6 m/s^3."
+    },
+    "Skateboard Hitting a Curb": {
+      "review_status": "needs_source",
+      "quality_flags": [
+        "unsupported_estimate"
+      ],
+      "qualifiers": {
+        "audit_reason": "A calibrated acceleration trace and time window are needed for a specified wheel or board during curb impact."
+      }
+    },
+    "Whip Crack Tip Motion": {
+      "review_status": "needs_source",
+      "quality_flags": [
+        "unsupported_estimate"
+      ],
+      "qualifiers": {
+        "audit_reason": "Published tip speed and peak acceleration alone do not establish how acceleration changes with time."
+      }
     }
   },
   "duration": {
