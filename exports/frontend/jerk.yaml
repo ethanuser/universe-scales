@@ -1,6 +1,6 @@
 dimension: jerk
 base_unit: meters_per_second_cubed
-dimension_description: Jerk is the time rate of change of acceleration, indicating how abruptly a motion profile is being altered. Human comfort is strongly tied to jerk limits rather than raw acceleration because nerves respond to changes. Vehicles, elevators, and robots therefore shape motion with bounded jerk for smoothness. Each value below states the scenario and operating condition so the number maps to a real ride or mechanism.
+dimension_description: Jerk is the rate at which acceleration changes in strength or direction. It helps describe how abruptly a ride starts, a vehicle turns, or a wheel hits a bump. A short pulse can have high jerk even if acceleration stays modest. The scale shows magnitudes. Values depend on the direction, averaging window, and whether the example is an observation, calculation, or control setting.
 related_resources: []
 show_limitations: true
 units:
@@ -22,6 +22,56 @@ frontend_group: motion
 frontend_group_label: Motion & Mechanics
 frontend_order: 350
 items:
+- id: obs:jerk:scenario-jerk-glacier-flow
+  name: Rutford Ice Stream tidal jerk
+  value: 1.59e-17
+  description: The speed of Antarctica's Rutford Ice Stream rises and falls with the tides even 40 kilometres upstream of the [grounding line](https://nsidc.org/learn/parts-cryosphere/ice-shelves/science-ice-shelves). In one long GPS record, the strongest velocity oscillation followed the roughly two-week [spring–neap cycle](https://oceanservice.noaa.gov/facts/springtide.html). Its contribution to jerk is tiny because the flow takes days to change appreciably. The value is the amplitude for that single tidal component of downstream flow.
+  description_format: markdown
+  summary_short: Jerk amplitude of the fortnightly tide-driven component of downstream ice velocity.
+  description_medium: The speed of Antarctica's Rutford Ice Stream rises and falls with the tides even 40 kilometres upstream of the [grounding line](https://nsidc.org/learn/parts-cryosphere/ice-shelves/science-ice-shelves). In one long GPS record, the strongest velocity oscillation followed the roughly two-week [spring–neap cycle](https://oceanservice.noaa.gov/facts/springtide.html). Its contribution to jerk is tiny because the flow takes days to change appreciably. The value is the amplitude for that single tidal component of downstream flow.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    ingest_source: dataset/raw/legacy_yaml/jerk.yaml
+    legacy_item_name: Rutford Ice Stream tidal jerk
+    source_trace:
+      derivation_note: Convert A = 0.0565/86400 m/s and T = 14.77 × 86400 s, then evaluate A(2π/T)^2 = 1.5853e-17 m/s^3.
+      method: derived
+      original_value_text: '1.59e-17'
+      source_basis: Jerk amplitude of the fitted fortnightly harmonic of downstream surface velocity at the GPS receiver, about 40 km upstream of the grounding line.
+      source_locator: Murray et al. (2007), Table 1, MSf row and Figure 1
+      source_unit: cm/day; day
+      source_url: https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2007GL031207
+      source_value_text: 5.65 cm/day velocity amplitude at a period of 14.77 days
+  source: https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2007GL031207
+  source_count: 2
+  sources:
+  - id: src:https-agupubs-onlinelibrary-wiley-com-doi-10-1029-2007gl031207
+    url: https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2007GL031207
+    title: 2007GL031207
+    publisher: agupubs.onlinelibrary.wiley.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-legacy-yaml-jerk-yaml
+    url: repo://dataset/raw/legacy_yaml/jerk.yaml
+    title: dataset/raw/legacy_yaml/jerk.yaml
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: legacy_seed
+    note: dataset/raw/legacy_yaml/jerk.yaml
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
 - id: obs:jerk:scenario-jerk-continental-drift
   name: Continental Drift
   value: 1.0e-15
@@ -49,51 +99,6 @@ items:
   - id: src:https-en-wikipedia-org-wiki-continental-drift
     url: https://en.wikipedia.org/wiki/Continental_drift
     title: Continental drift
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-legacy-yaml-jerk-yaml
-    url: repo://dataset/raw/legacy_yaml/jerk.yaml
-    title: dataset/raw/legacy_yaml/jerk.yaml
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: legacy_seed
-    note: dataset/raw/legacy_yaml/jerk.yaml
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
-- id: obs:jerk:scenario-jerk-glacier-flow
-  name: Glacier Flow
-  value: 1.0e-13
-  description: A glacier changes speed so gradually that even year-to-year acceleration changes correspond to tiny jerk.
-  description_format: markdown
-  summary_short: A glacier changes speed so gradually that even year-to-year acceleration changes correspond to tiny jerk.
-  description_medium: A glacier changes speed so gradually that even year-to-year acceleration changes correspond to tiny jerk.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    ingest_source: dataset/raw/legacy_yaml/jerk.yaml
-    legacy_item_name: Glacier Flow
-    source_trace:
-      method: derived
-      original_value_text: 1e-13
-      source_url: https://en.wikipedia.org/wiki/Glacier
-  source: https://en.wikipedia.org/wiki/Glacier
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-glacier
-    url: https://en.wikipedia.org/wiki/Glacier
-    title: Glacier
     publisher: Wikipedia
     license_text: CC BY-SA 4.0
     source_class: secondary_reference
@@ -254,35 +259,140 @@ items:
   qualifiers:
     measurement: magnitude of the time derivative of the heliocentric acceleration vector
     orbit: circular two-body approximation at 1 au
-- id: obs:jerk:scenario-jerk-hospital-bed-adjustment
-  name: Hospital Bed Adjustment
-  value: 0.05
-  description: Electric hospital beds ramp motion gently so patients are not jolted.
+- id: obs:jerk:scenario-jerk-earth-rotation-at-the-equator
+  name: Earth rotation at the equator
+  value: 2.47e-06
+  description: A point on Earth's equator travels in a circle around the spin axis. Its [centripetal acceleration](https://science.nasa.gov/learn/basics-of-space-flight/chapter3-3/) is always directed toward that axis, so it turns once a day when viewed from a frame that stays fixed relative to the stars. This change in direction gives the point a tiny jerk even at constant speed. The effect decreases toward the poles.
   description_format: markdown
-  summary_short: Electric hospital beds ramp motion gently so patients are not jolted.
-  description_medium: Electric hospital beds ramp motion gently so patients are not jolted.
+  summary_short: Kinematic jerk of a point on the equator due to Earth’s daily rotation.
+  description_medium: A point on Earth's equator travels in a circle around the spin axis. Its [centripetal acceleration](https://science.nasa.gov/learn/basics-of-space-flight/chapter3-3/) is always directed toward that axis, so it turns once a day when viewed from a frame that stays fixed relative to the stars. This change in direction gives the point a tiny jerk even at constant speed. The effect decreases toward the poles.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
     ingest_source: dataset/raw/legacy_yaml/jerk.yaml
-    legacy_item_name: Hospital Bed Adjustment
+    legacy_item_name: Earth rotation at the equator
     source_trace:
+      derivation_note: For uniform circular motion the acceleration magnitude is rω^2 and the acceleration direction rotates at ω, so |j| = rω^3 = 2.47317e-6 m/s^3.
       method: derived
-      original_value_text: '0.05'
-      source_url: https://en.wikipedia.org/wiki/Hospital_bed
-  source: https://en.wikipedia.org/wiki/Hospital_bed
+      original_value_text: '2.47e-06'
+      source_basis: Magnitude of the acceleration-vector derivative of a point at the equator in an Earth-centered nonrotating frame, isolating uniform rotation.
+      source_locator: IERS Conventions (2003), Technical Note 32, Table 1.1
+      source_unit: m; rad/s
+      source_url: https://www.iers.org/SharedDocs/Publikationen/EN/IERS/Publications/tn/TechnNote32/tn32.pdf?__blob=publicationFile&v=1
+      source_value_text: Equatorial radius 6378136.6 m; nominal mean angular velocity 7.292115e-5 rad/s
+  source: https://www.iers.org/SharedDocs/Publikationen/EN/IERS/Publications/tn/TechnNote32/tn32.pdf?__blob=publicationFile&v=1
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-hospital-bed
-    url: https://en.wikipedia.org/wiki/Hospital_bed
-    title: Hospital bed
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-iers-org-shareddocs-publikationen-en-iers-publications-tn-technnote32-tn32-pdf-blob-publicationfile-v-1
+    url: https://www.iers.org/SharedDocs/Publikationen/EN/IERS/Publications/tn/TechnNote32/tn32.pdf?__blob=publicationFile&v=1
+    title: tn32.pdf
+    publisher: www.iers.org
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-legacy-yaml-jerk-yaml
+    url: repo://dataset/raw/legacy_yaml/jerk.yaml
+    title: dataset/raw/legacy_yaml/jerk.yaml
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: legacy_seed
+    note: dataset/raw/legacy_yaml/jerk.yaml
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
+- id: obs:jerk:scenario-jerk-hospital-bed-adjustment
+  name: Hospital bed backrest lifting
+  value: 0.0003
+  description: An electric nursing bed raises its backrest by turning a broad panel around a hinge. A point at the free end sweeps a longer arc than a point near the hinge, so the same changes in turning speed have a larger effect there. This estimate describes how gradually the motion changed over 16 seconds of one backrest test, with the head end already rising.
+  description_format: markdown
+  summary_short: Coarse estimate of linear jerk at the far end of a hinged nursing-bed backrest during a lab test.
+  description_medium: An electric nursing bed raises its backrest by turning a broad panel around a hinge. A point at the free end sweeps a longer arc than a point near the hinge, so the same changes in turning speed have a larger effect there. This estimate describes how gradually the motion changed over 16 seconds of one backrest test, with the head end already rising.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    ingest_source: dataset/raw/legacy_yaml/jerk.yaml
+    legacy_item_name: Hospital bed backrest lifting
+    source_trace:
+      derivation_note: Set r = 0.7763 m and the initial angle to zero. Integrate angular speed by trapezoids to get relative angles 0, 23.2, 53.6 degrees. Convert angular speeds to rad/s and form v = rω(−sin θ, cos θ). Then take |v(32) − 2v(24) + v(16)|/(8 s)^2 ≈ 2.6e-4 m/s^3, rounded to one significant digit.
+      method: derived
+      original_value_text: '0.0003'
+      source_basis: Coarse magnitude of a centered second difference of the linear velocity vector at the far end of an ideal rigid backrest. This estimates jerk over a 16-second window during lifting.
+      source_locator: Pei et al. (2023), Section 2, Table 1 and Figure 4, measured head-region trace
+      source_unit: deg/s; s; mm
+      source_url: https://iopscience.iop.org/article/10.1088/1742-6596/2578/1/012028/pdf
+      source_value_text: About 2.7, 3.1 and 4.5 degrees/s at 16, 24 and 32 s; backboard length 776.3 mm
+  source: https://iopscience.iop.org/article/10.1088/1742-6596/2578/1/012028/pdf
+  source_count: 2
+  sources:
+  - id: src:https-iopscience-iop-org-article-10-1088-1742-6596-2578-1-012028-pdf
+    url: https://iopscience.iop.org/article/10.1088/1742-6596/2578/1/012028/pdf
+    title: pdf
+    publisher: iopscience.iop.org
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-legacy-yaml-jerk-yaml
+    url: repo://dataset/raw/legacy_yaml/jerk.yaml
+    title: dataset/raw/legacy_yaml/jerk.yaml
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: legacy_seed
+    note: dataset/raw/legacy_yaml/jerk.yaml
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
+- id: obs:jerk:scenario-jerk-shinkansen-departure
+  name: N700 Shinkansen departure from Nagoya
+  value: 0.014
+  description: An N700-series Shinkansen can build forward acceleration as it leaves the platform, well before it reaches intercity speeds. On one Hikari run out of Nagoya, a passenger's phone recorded the change from a stop to an acceleration close to the [figure JR Central lists](https://jr-central.co.jp/news/release/_pdf/000011705.pdf). The jerk shown here averages that change across roughly 48 seconds, including time at the platform.
+  description_format: markdown
+  summary_short: Approximate longitudinal jerk over a roughly 48-second window spanning one Hikari departure.
+  description_medium: An N700-series Shinkansen can build forward acceleration as it leaves the platform, well before it reaches intercity speeds. On one Hikari run out of Nagoya, a passenger's phone recorded the change from a stop to an acceleration close to the [figure JR Central lists](https://jr-central.co.jp/news/release/_pdf/000011705.pdf). The jerk shown here averages that change across roughly 48 seconds, including time at the platform.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    ingest_source: dataset/raw/legacy_yaml/jerk.yaml
+    legacy_item_name: N700 Shinkansen departure from Nagoya
+    source_trace:
+      derivation_note: In the 1143 px-wide plot, trace x≈591 to x≈597 across departure. Major ticks are 10 min apart and about 75 px apart. Read 0 and about 2.5 (km/h)/s from the red trace. 2.5 ÷ 3.6 ÷ 48 ≈ 0.014 m/s^3.
+      method: derived
+      original_value_text: '0.014'
+      source_basis: Coarse longitudinal accelerometer estimate from one N700 Hikari departure; the reading and time resolution are limited by the published graph.
+      source_locator: Gudo Soft, section 4-1, diagram 041_1.png, second station stop (Nagoya)
+      source_unit: (km/h)/s; s
+      source_url: https://www.gudo-soft.com/diagram/041.html
+      source_value_text: About 0 to 2.5 (km/h)/s over approximately 48 s
+  source: https://www.gudo-soft.com/diagram/041.html
+  source_count: 2
+  sources:
+  - id: src:https-www-gudo-soft-com-diagram-041-html
+    url: https://www.gudo-soft.com/diagram/041.html
+    title: 041.html
+    publisher: www.gudo-soft.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -332,51 +442,6 @@ items:
     title: '15691861261469894'
     publisher: journals.sagepub.com
     license_text: null
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-legacy-yaml-jerk-yaml
-    url: repo://dataset/raw/legacy_yaml/jerk.yaml
-    title: dataset/raw/legacy_yaml/jerk.yaml
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: legacy_seed
-    note: dataset/raw/legacy_yaml/jerk.yaml
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
-- id: obs:jerk:scenario-jerk-shinkansen-departure
-  name: Shinkansen Departure
-  value: 0.4
-  description: High-speed passenger trains are tuned for low jerk during departure so standing riders remain comfortable.
-  description_format: markdown
-  summary_short: High-speed passenger trains are tuned for low jerk during departure so standing riders remain comfortable.
-  description_medium: High-speed passenger trains are tuned for low jerk during departure so standing riders remain comfortable.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    ingest_source: dataset/raw/legacy_yaml/jerk.yaml
-    legacy_item_name: Shinkansen Departure
-    source_trace:
-      method: derived
-      original_value_text: '0.4'
-      source_url: https://en.wikipedia.org/wiki/Shinkansen
-  source: https://en.wikipedia.org/wiki/Shinkansen
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-shinkansen
-    url: https://en.wikipedia.org/wiki/Shinkansen
-    title: Shinkansen
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -585,51 +650,6 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers: {}
-- id: obs:jerk:scenario-jerk-wheelchair-stop
-  name: Wheelchair Stop
-  value: 2.5
-  description: A manual wheelchair stopping abruptly can create a few meters per second cubed of jerk.
-  description_format: markdown
-  summary_short: A manual wheelchair stopping abruptly can create a few meters per second cubed of jerk.
-  description_medium: A manual wheelchair stopping abruptly can create a few meters per second cubed of jerk.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    ingest_source: dataset/raw/legacy_yaml/jerk.yaml
-    legacy_item_name: Wheelchair Stop
-    source_trace:
-      method: derived
-      original_value_text: '2.5'
-      source_url: https://en.wikipedia.org/wiki/Wheelchair
-  source: https://en.wikipedia.org/wiki/Wheelchair
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-wheelchair
-    url: https://en.wikipedia.org/wiki/Wheelchair
-    title: Wheelchair
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-legacy-yaml-jerk-yaml
-    url: repo://dataset/raw/legacy_yaml/jerk.yaml
-    title: dataset/raw/legacy_yaml/jerk.yaml
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: legacy_seed
-    note: dataset/raw/legacy_yaml/jerk.yaml
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
 - id: obs:jerk:scenario-jerk-car-acceleration
   name: Car Acceleration
   value: 5.0
@@ -675,35 +695,39 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers: {}
-- id: obs:jerk:scenario-jerk-car-lane-change
-  name: Car lane change
-  value: 5.0
-  description: A comfortable lane change uses a bounded jerk curve rather than a sharp steering step. The driver or controller eases the lateral acceleration in and out.
+- id: obs:jerk:scenario-jerk-drone-punch-out
+  name: Drone climb jerk limit
+  value: 8.0
+  description: When a multicopter climbs from a hover, its flight controller can ease in the change in acceleration that begins the climb. In PX4's optional [jerk-limited position mode](https://docs.px4.io/v1.15/en/config_mc/mc_jerk_limited_type_trajectory), this produces an S-shaped speed curve with a gradual start and finish. The value is the software's default ceiling for that kind of planned climb. Actual flight motion depends on the aircraft and conditions.
   description_format: markdown
-  summary_short: A comfortable lane change uses a bounded jerk curve rather than a sharp steering step.
-  description_medium: A comfortable lane change uses a bounded jerk curve rather than a sharp steering step. The driver or controller eases the lateral acceleration in and out.
+  summary_short: PX4 v1.15 default vertical jerk ceiling for a jerk-limited manual position trajectory.
+  description_medium: When a multicopter climbs from a hover, its flight controller can ease in the change in acceleration that begins the climb. In PX4's optional [jerk-limited position mode](https://docs.px4.io/v1.15/en/config_mc/mc_jerk_limited_type_trajectory), this produces an S-shaped speed curve with a gradual start and finish. The value is the software's default ceiling for that kind of planned climb. Actual flight motion depends on the aircraft and conditions.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
     ingest_source: dataset/raw/legacy_yaml/jerk.yaml
-    legacy_item_name: Car lane change
+    legacy_item_name: Drone climb jerk limit
     source_trace:
       method: derived
-      original_value_text: '5.0'
-      source_url: https://en.wikipedia.org/wiki/Lane_change
-  source: https://en.wikipedia.org/wiki/Lane_change
+      original_value_text: '8'
+      source_basis: Default limit on the planned vertical acceleration rate in the optional jerk-limited manual position mode. This is a controller setting.
+      source_locator: PX4 v1.15 Parameter Reference, MPC_JERK_MAX; Jerk-limited Type Trajectory, Manual Mode vertical axis
+      source_unit: m/s^3
+      source_url: https://docs.px4.io/v1.15/en/advanced_config/parameter_reference#MPC_JERK_MAX
+      source_value_text: 8 m/s^3 default maximum
+  source: https://docs.px4.io/v1.15/en/advanced_config/parameter_reference#MPC_JERK_MAX
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-lane-change
-    url: https://en.wikipedia.org/wiki/Lane_change
-    title: Lane change
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-docs-px4-io-v1-15-en-advanced-config-parameter-reference-mpc-jerk-max
+    url: https://docs.px4.io/v1.15/en/advanced_config/parameter_reference#MPC_JERK_MAX
+    title: parameter reference
+    publisher: docs.px4.io
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -747,51 +771,6 @@ items:
   - id: src:https-en-wikipedia-org-wiki-railway-traction
     url: https://en.wikipedia.org/wiki/Railway_traction
     title: Railway traction
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-legacy-yaml-jerk-yaml
-    url: repo://dataset/raw/legacy_yaml/jerk.yaml
-    title: dataset/raw/legacy_yaml/jerk.yaml
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: legacy_seed
-    note: dataset/raw/legacy_yaml/jerk.yaml
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
-- id: obs:jerk:scenario-jerk-drone-punch-out
-  name: Drone Punch-Out
-  value: 10.0
-  description: A quadcopter commanded into a fast climb changes acceleration very abruptly.
-  description_format: markdown
-  summary_short: A quadcopter commanded into a fast climb changes acceleration very abruptly.
-  description_medium: A quadcopter commanded into a fast climb changes acceleration very abruptly.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    ingest_source: dataset/raw/legacy_yaml/jerk.yaml
-    legacy_item_name: Drone Punch-Out
-    source_trace:
-      method: derived
-      original_value_text: '10'
-      source_url: https://en.wikipedia.org/wiki/Quadcopter
-  source: https://en.wikipedia.org/wiki/Quadcopter
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-quadcopter
-    url: https://en.wikipedia.org/wiki/Quadcopter
-    title: Quadcopter
     publisher: Wikipedia
     license_text: CC BY-SA 4.0
     source_class: secondary_reference
@@ -855,6 +834,56 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers: {}
+- id: obs:jerk:scenario-jerk-wheelchair-stop
+  name: Manual wheelchair braking test
+  value: 11.0
+  description: When a manual wheelchair starts to brake, the chair slows while the rider's upper body tends to keep moving forward. In a laboratory trial, researchers tracked both motions to study how riders maintain their balance. The jerk estimate comes from the first half-second of the plotted braking onset in one successful stop. It describes the chair's forward motion over that interval.
+  description_format: markdown
+  summary_short: Estimated rate of change of horizontal acceleration at the start of one laboratory stop.
+  description_medium: When a manual wheelchair starts to brake, the chair slows while the rider's upper body tends to keep moving forward. In a laboratory trial, researchers tracked both motions to study how riders maintain their balance. The jerk estimate comes from the first half-second of the plotted braking onset in one successful stop. It describes the chair's forward motion over that interval.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    ingest_source: dataset/raw/legacy_yaml/jerk.yaml
+    legacy_item_name: Manual wheelchair braking test
+    source_trace:
+      derivation_note: '|0.98 − 2 × 1.86 + 2.03|/(0.25 s)^2 ≈ 11 m/s^3.'
+      method: derived
+      original_value_text: '11'
+      source_basis: Magnitude of a centered second difference of one horizontal wheelchair velocity trace, evaluated over two 0.25 s intervals spanning braking onset.
+      source_locator: Effects of Trunk Functional Capacity on the Control of Angular Momentum During Manual Wheelchair Braking (2022), Figure 2, top left
+      source_unit: m/s; s
+      source_url: https://opensportssciencesjournal.com/VOLUME/15/ELOCATOR/e1875399X2208150/FULLTEXT/
+      source_value_text: About 2.03, 1.86 and 0.98 m/s at 0.25, 0.50 and 0.75 s
+  source: https://opensportssciencesjournal.com/VOLUME/15/ELOCATOR/e1875399X2208150/FULLTEXT/
+  source_count: 2
+  sources:
+  - id: src:https-opensportssciencesjournal-com-volume-15-elocator-e1875399x2208150-fulltext
+    url: https://opensportssciencesjournal.com/VOLUME/15/ELOCATOR/e1875399X2208150/FULLTEXT/
+    title: FULLTEXT
+    publisher: opensportssciencesjournal.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-legacy-yaml-jerk-yaml
+    url: repo://dataset/raw/legacy_yaml/jerk.yaml
+    title: dataset/raw/legacy_yaml/jerk.yaml
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: legacy_seed
+    note: dataset/raw/legacy_yaml/jerk.yaml
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
 - id: obs:jerk:scenario-jerk-robot-arm-motion
   name: Robot Arm Motion
   value: 20.0
@@ -901,34 +930,139 @@ items:
   value_type: derived
   qualifiers: {}
 - id: obs:jerk:scenario-jerk-roller-coaster-crest-transition
-  name: Roller coaster crest transition
-  value: 30.0
-  description: Roller coasters deliberately permit much larger jerk than ordinary transit to create a dramatic thrill. The crest or drop transition is one of the moments riders feel most strongly.
+  name: Balder roller coaster crest
+  value: 21.0
+  description: On the Balder wooden roller coaster in Sweden, a sensor recorded the transition out of the first valley and into the next hill. Over about two seconds the reading along the rider's up-and-down axis fell from roughly four g to slightly below zero. The rapid loss of seat pressure is part of what gives riders the floating sensation known as [airtime](https://www.liseberg.se/en/liseberg-park/rides-attractions/balder).
   description_format: markdown
-  summary_short: Roller coasters deliberately permit much larger jerk than ordinary transit to create a dramatic thrill.
-  description_medium: Roller coasters deliberately permit much larger jerk than ordinary transit to create a dramatic thrill. The crest or drop transition is one of the moments riders feel most strongly.
+  summary_short: Average rider-axis jerk on the approach to a hill crest in a recorded ride on Balder.
+  description_medium: On the Balder wooden roller coaster in Sweden, a sensor recorded the transition out of the first valley and into the next hill. Over about two seconds the reading along the rider's up-and-down axis fell from roughly four g to slightly below zero. The rapid loss of seat pressure is part of what gives riders the floating sensation known as [airtime](https://www.liseberg.se/en/liseberg-park/rides-attractions/balder).
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
     ingest_source: dataset/raw/legacy_yaml/jerk.yaml
-    legacy_item_name: Roller coaster crest transition
+    legacy_item_name: Balder roller coaster crest
     source_trace:
+      derivation_note: '|−0.35 − 4.0| × 9.80665 m/s^2 ÷ 2.0 s ≈ 21 m/s^3.'
       method: derived
-      original_value_text: '30.0'
-      source_url: https://en.wikipedia.org/wiki/Roller_coaster
-  source: https://en.wikipedia.org/wiki/Roller_coaster
+      original_value_text: '21'
+      source_basis: Magnitude of the average slope of one measured rider-axis acceleration trace. The axis rotates with the coaster.
+      source_locator: Pendrill and Rödjegård (2005), Figure 2, upper trace, first valley into the next hill
+      source_unit: g; s
+      source_url: https://physics.gu.se/LISEBERG/eng/pe5602.pdf
+      source_value_text: About 4.0 g at 43.3 s and −0.35 g at 45.3 s
+  source: https://physics.gu.se/LISEBERG/eng/pe5602.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-roller-coaster
-    url: https://en.wikipedia.org/wiki/Roller_coaster
-    title: Roller coaster
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-physics-gu-se-liseberg-eng-pe5602-pdf
+    url: https://physics.gu.se/LISEBERG/eng/pe5602.pdf
+    title: pe5602.pdf
+    publisher: physics.gu.se
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-legacy-yaml-jerk-yaml
+    url: repo://dataset/raw/legacy_yaml/jerk.yaml
+    title: dataset/raw/legacy_yaml/jerk.yaml
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: legacy_seed
+    note: dataset/raw/legacy_yaml/jerk.yaml
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
+- id: obs:jerk:scenario-jerk-pothole-impact-in-a-car
+  name: Car crossing a pothole
+  value: 24.0
+  description: When a car crosses a pothole, its wheels and suspension respond to the dip and the far edge in quick succession. In one recorded crossing, a phone inside the car registered a dip followed by a rebound. The steep rise is useful for detecting road defects because it captures how suddenly the car shakes. The estimate uses one phone axis over the rising portion of the signal.
+  description_format: markdown
+  summary_short: Average rate of change of a car-mounted phone accelerometer reading over the rising edge of one pothole event.
+  description_medium: When a car crosses a pothole, its wheels and suspension respond to the dip and the far edge in quick succession. In one recorded crossing, a phone inside the car registered a dip followed by a rebound. The steep rise is useful for detecting road defects because it captures how suddenly the car shakes. The estimate uses one phone axis over the rising portion of the signal.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    ingest_source: dataset/raw/legacy_yaml/jerk.yaml
+    legacy_item_name: Car crossing a pothole
+    source_trace:
+      derivation_note: '|9.3 − 4.5| m/s^2 ÷ 0.20 s ≈ 24 m/s^3.'
+      method: derived
+      original_value_text: '24'
+      source_basis: Approximate mean slope of the phone-frame Z-axis accelerometer trace during one pothole event. The axis is defined by the phone orientation within the vehicle.
+      source_locator: A Road Defect Detection System Using Smartphones (2024), Section 3.1.1 and Figure 2(c), blue Z trace
+      source_unit: m/s^2; s
+      source_url: https://www.mdpi.com/1424-8220/24/7/2099
+      source_value_text: About 4.5 m/s^2 at 0.95 s and 9.3 m/s^2 at 1.15 s
+  source: https://www.mdpi.com/1424-8220/24/7/2099
+  source_count: 2
+  sources:
+  - id: src:https-www-mdpi-com-1424-8220-24-7-2099
+    url: https://www.mdpi.com/1424-8220/24/7/2099
+    title: '2099'
+    publisher: www.mdpi.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-legacy-yaml-jerk-yaml
+    url: repo://dataset/raw/legacy_yaml/jerk.yaml
+    title: dataset/raw/legacy_yaml/jerk.yaml
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: legacy_seed
+    note: dataset/raw/legacy_yaml/jerk.yaml
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
+- id: obs:jerk:scenario-jerk-amusement-ride-drop-transition
+  name: AtmosFear drop-tower release
+  value: 30.0
+  description: At the top of the AtmosFear drop tower, the seat supports the rider with about one g. As the gondola is released, the seat and rider begin falling together and that support almost disappears. The sudden change produces the transition into near [weightlessness](https://www.nasa.gov/centers-and-facilities/glenn/what-is-microgravity/). This example gives the average rate of change during the short release interval in a 2011 recording of the ride.
+  description_format: markdown
+  summary_short: Average change in vertical accelerometer reading during the first fraction of a second at release.
+  description_medium: At the top of the AtmosFear drop tower, the seat supports the rider with about one g. As the gondola is released, the seat and rider begin falling together and that support almost disappears. The sudden change produces the transition into near [weightlessness](https://www.nasa.gov/centers-and-facilities/glenn/what-is-microgravity/). This example gives the average rate of change during the short release interval in a 2011 recording of the ride.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    ingest_source: dataset/raw/legacy_yaml/jerk.yaml
+    legacy_item_name: AtmosFear drop-tower release
+    source_trace:
+      derivation_note: '|0.1 − 1.0| × 9.80665 m/s^2 ÷ 0.3 s ≈ 29 m/s^3, rounded to about 30.'
+      method: derived
+      original_value_text: '30'
+      source_basis: Magnitude of the average slope of the vertical accelerometer trace as the gondola is released into near free fall.
+      source_locator: Lund University physics resource centre, AtmosFear 2011, detailed drop graph (atmosfear detalj)
+      source_unit: g; s
+      source_url: https://tivoli.fysik.org/liseberg/attraktioner/atmosfear/maet-och-analysera/
+      source_value_text: About 1.0 g at 117.8 s and 0.1 g at 118.1 s
+  source: https://tivoli.fysik.org/liseberg/attraktioner/atmosfear/maet-och-analysera/
+  source_count: 2
+  sources:
+  - id: src:https-tivoli-fysik-org-liseberg-attraktioner-atmosfear-maet-och-analysera
+    url: https://tivoli.fysik.org/liseberg/attraktioner/atmosfear/maet-och-analysera/
+    title: maet-och-analysera
+    publisher: tivoli.fysik.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -990,35 +1124,39 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers: {}
-- id: obs:jerk:scenario-jerk-amusement-ride-drop-transition
-  name: Amusement Ride Drop Transition
+- id: obs:jerk:scenario-jerk-car-lane-change
+  name: Car lane change on a test track
   value: 40.0
-  description: Drop-tower rides shape jerk carefully because riders feel it immediately at the onset of the drop.
+  description: Changing lanes pushes a passenger sideways first one way, then the other, as the car settles into the adjacent lane. In a controlled lane-change experiment, the peak sideways acceleration stayed close to one g from run to run, while the peak lateral jerk varied from 30 to 50 meters per second cubed. The value is the mean of those peak jerk readings.
   description_format: markdown
-  summary_short: Drop-tower rides shape jerk carefully because riders feel it immediately at the onset of the drop.
-  description_medium: Drop-tower rides shape jerk carefully because riders feel it immediately at the onset of the drop.
+  summary_short: Mean of peak lateral jerk readings during a set of controlled lane changes.
+  description_medium: Changing lanes pushes a passenger sideways first one way, then the other, as the car settles into the adjacent lane. In a controlled lane-change experiment, the peak sideways acceleration stayed close to one g from run to run, while the peak lateral jerk varied from 30 to 50 meters per second cubed. The value is the mean of those peak jerk readings.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
     ingest_source: dataset/raw/legacy_yaml/jerk.yaml
-    legacy_item_name: Amusement Ride Drop Transition
+    legacy_item_name: Car lane change on a test track
     source_trace:
-      method: derived
+      method: legacy_seed
       original_value_text: '40'
-      source_url: https://en.wikipedia.org/wiki/Drop_tower
-  source: https://en.wikipedia.org/wiki/Drop_tower
+      source_basis: Mean of vehicle peak lateral jerk values in the controlled 50 km/h lane-change tests.
+      source_locator: Assessment of Ride Quality at Lane Change Maneuver Using Virtual Human Driver Model (2018), Section 2.1 and Table 2
+      source_unit: m/s^3
+      source_url: https://ep.liu.se/ecp/148/002/ecp18148002.pdf
+      source_value_text: 40.0 m/s^3 (mean peak lateral jerk, range 30.0–50.0 m/s^3)
+  source: https://ep.liu.se/ecp/148/002/ecp18148002.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-drop-tower
-    url: https://en.wikipedia.org/wiki/Drop_tower
-    title: Drop tower
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-ep-liu-se-ecp-148-002-ecp18148002-pdf
+    url: https://ep.liu.se/ecp/148/002/ecp18148002.pdf
+    title: ecp18148002.pdf
+    publisher: ep.liu.se
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1033,7 +1171,7 @@ items:
     role: legacy_seed
     note: dataset/raw/legacy_yaml/jerk.yaml
   wikidata_qid: null
-  value_type: derived
+  value_type: measured
   qualifiers: {}
 - id: obs:jerk:scenario-jerk-formula-1-car
   name: Formula 1 Car
@@ -1091,9 +1229,10 @@ items:
   hook: null
   caveats: null
   content_status: seeded
-  review_status: accepted
+  review_status: needs_source
   display_status: display
-  quality_flags: []
+  quality_flags:
+  - unsupported_estimate
   facts:
     ingest_source: dataset/raw/legacy_yaml/jerk.yaml
     legacy_item_name: Skateboard Hitting a Curb
@@ -1124,7 +1263,8 @@ items:
     note: dataset/raw/legacy_yaml/jerk.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    audit_reason: A calibrated acceleration trace and time window are needed for a specified wheel or board during curb impact.
 - id: obs:jerk:scenario-jerk-roller-coaster-transition
   name: Valkyria dive-to-valley transition
   value: 69.0
@@ -1175,35 +1315,40 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers: {}
-- id: obs:jerk:scenario-jerk-boxer-punch-onset
-  name: Boxer Punch Onset
+- id: obs:jerk:scenario-jerk-rocket-launch
+  name: Apollo 11 first-stage cutoff
   value: 80.0
-  description: The acceleration of a punch rises fast enough to create a high jerk over a very short interval.
+  description: During Apollo 11's climb to orbit, the crew went from being pressed into their seats to a brief interval of near [weightlessness](https://www.nasa.gov/centers-and-facilities/glenn/what-is-microgravity/) as the first stage stopped thrusting. The command module's accelerometer recorded part of the release of that load. The value is the magnitude of the average rate of change in acceleration over a half-second window during cutoff.
   description_format: markdown
-  summary_short: The acceleration of a punch rises fast enough to create a high jerk over a very short interval.
-  description_medium: The acceleration of a punch rises fast enough to create a high jerk over a very short interval.
+  summary_short: Average longitudinal jerk over half a second of the Saturn V first-stage cutoff.
+  description_medium: During Apollo 11's climb to orbit, the crew went from being pressed into their seats to a brief interval of near [weightlessness](https://www.nasa.gov/centers-and-facilities/glenn/what-is-microgravity/) as the first stage stopped thrusting. The command module's accelerometer recorded part of the release of that load. The value is the magnitude of the average rate of change in acceleration over a half-second window during cutoff.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
     ingest_source: dataset/raw/legacy_yaml/jerk.yaml
-    legacy_item_name: Boxer Punch Onset
+    legacy_item_name: Apollo 11 first-stage cutoff
     source_trace:
+      derivation_note: '|−0.2 − 3.7| × 9.80665 m/s^2 ÷ 0.50 s ≈ 76 m/s^3, rounded to about 80.'
       method: derived
       original_value_text: '80'
-      source_url: https://en.wikipedia.org/wiki/Punch_(combat)
-  source: https://en.wikipedia.org/wiki/Punch_(combat)
+      source_basis: Magnitude of the mean longitudinal accelerometer slope over a half-second during first-stage engine cutoff, before the marked data dropout.
+      source_locator: NASA Marshall Space Flight Center AS-506 flight evaluation report, Figure 9-5, upper right (command module), print page 9-6
+      source_unit: g; s
+      source_url: https://www.ibiblio.org/apollo/Documents/lvfea-AS506-Apollo11.pdf
+      source_value_text: About 3.7 g at 161.75 s and −0.2 g at 162.25 s
+  source: https://www.ibiblio.org/apollo/Documents/lvfea-AS506-Apollo11.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-punch-combat
-    url: https://en.wikipedia.org/wiki/Punch_(combat)
-    title: Punch (combat)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-ibiblio-org-apollo-documents-lvfea-as506-apollo11-pdf
+    url: https://www.ibiblio.org/apollo/Documents/lvfea-AS506-Apollo11.pdf
+    title: lvfea-AS506-Apollo11.pdf
+    publisher: www.ibiblio.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1310,80 +1455,40 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers: {}
-- id: obs:jerk:scenario-jerk-rocket-launch
-  name: Rocket launch
-  value: 200.0
-  description: A launch vehicle can ramp acceleration quickly enough that the jerk is far beyond everyday transport. Structural loads, passenger tolerance, and guidance all constrain how sharp the ramp can be.
+- id: obs:jerk:scenario-jerk-boxer-punch-onset
+  name: Shadowboxing wrist jerk
+  value: 700.0
+  description: A wrist sensor recorded a sharp rise in acceleration when a boxer began moving a gloved hand through the air in a [shadowboxing](https://en.wikipedia.org/wiki/Shadowboxing) trial. The reading changed by several times Earth's gravity in a fraction of a second, placing the rate of change well above the vehicle-motion examples. The value describes one sensor axis over a short interval in one noncontact recording.
   description_format: markdown
-  summary_short: A launch vehicle can ramp acceleration quickly enough that the jerk is far beyond everyday transport.
-  description_medium: A launch vehicle can ramp acceleration quickly enough that the jerk is far beyond everyday transport. Structural loads, passenger tolerance, and guidance all constrain how sharp the ramp can be.
+  summary_short: Average rate of change in one wrist-sensor axis during the onset of a noncontact shadowboxing motion.
+  description_medium: A wrist sensor recorded a sharp rise in acceleration when a boxer began moving a gloved hand through the air in a [shadowboxing](https://en.wikipedia.org/wiki/Shadowboxing) trial. The reading changed by several times Earth's gravity in a fraction of a second, placing the rate of change well above the vehicle-motion examples. The value describes one sensor axis over a short interval in one noncontact recording.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
     ingest_source: dataset/raw/legacy_yaml/jerk.yaml
-    legacy_item_name: Rocket launch
+    legacy_item_name: Shadowboxing wrist jerk
     source_trace:
+      derivation_note: '|5.8 − 1.585| × 9.80665 m/s^2 ÷ 0.060 s ≈ 690 m/s^3, rounded to about 700.'
       method: derived
-      original_value_text: '200.0'
-      source_url: https://en.wikipedia.org/wiki/Rocket_launch
-  source: https://en.wikipedia.org/wiki/Rocket_launch
+      original_value_text: '700'
+      source_basis: Magnitude of the average rate of change of the forearm-aligned wrist accelerometer reading in one noncontact trial.
+      source_locator: Kimm and Thiel (2015), Figure 2, blue X trace, initial noncontact motion
+      source_unit: g; s
+      source_url: https://d-nb.info/1203379595/34
+      source_value_text: 1.585 g at 0.100 s and about 5.8 g at 0.160 s
+  source: https://d-nb.info/1203379595/34
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-rocket-launch
-    url: https://en.wikipedia.org/wiki/Rocket_launch
-    title: Rocket launch
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-legacy-yaml-jerk-yaml
-    url: repo://dataset/raw/legacy_yaml/jerk.yaml
-    title: dataset/raw/legacy_yaml/jerk.yaml
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: legacy_seed
-    note: dataset/raw/legacy_yaml/jerk.yaml
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
-- id: obs:jerk:scenario-jerk-pothole-impact-in-a-car
-  name: Pothole Impact in a Car
-  value: 500.0
-  description: A car wheel hitting a pothole creates a very abrupt suspension-driven jerk pulse.
-  description_format: markdown
-  summary_short: A car wheel hitting a pothole creates a very abrupt suspension-driven jerk pulse.
-  description_medium: A car wheel hitting a pothole creates a very abrupt suspension-driven jerk pulse.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    ingest_source: dataset/raw/legacy_yaml/jerk.yaml
-    legacy_item_name: Pothole Impact in a Car
-    source_trace:
-      method: derived
-      original_value_text: '500'
-      source_url: https://en.wikipedia.org/wiki/Pothole
-  source: https://en.wikipedia.org/wiki/Pothole
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-pothole
-    url: https://en.wikipedia.org/wiki/Pothole
-    title: Pothole
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-d-nb-info-1203379595-34
+    url: https://d-nb.info/1203379595/34
+    title: '34'
+    publisher: d-nb.info
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1550,9 +1655,10 @@ items:
   hook: null
   caveats: null
   content_status: seeded
-  review_status: accepted
+  review_status: needs_source
   display_status: display
-  quality_flags: []
+  quality_flags:
+  - unsupported_estimate
   facts:
     ingest_source: dataset/raw/legacy_yaml/jerk.yaml
     legacy_item_name: Whip Crack Tip Motion
@@ -1583,4 +1689,5 @@ items:
     note: dataset/raw/legacy_yaml/jerk.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    audit_reason: Published tip speed and peak acceleration alone do not establish how acceleration changes with time.
