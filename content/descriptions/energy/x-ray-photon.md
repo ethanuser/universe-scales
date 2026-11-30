@@ -4,4 +4,4 @@ item_name: X-ray Photon
 content_status: curated
 ---
 
-A 10 kiloelectronvolt X-ray photon carries thousands of times the energy of a green-light photon. Its short wavelength is on the scale of distances between atoms in solids, which makes X-rays useful for studying crystal structure. The same energy falls inside the band of NASA’s [NuSTAR telescope](https://science.nasa.gov/resource/nustar-nuclear-spectroscopic-telescope-array/), which observes high-energy radiation from objects such as black holes.
+A 10-kiloelectronvolt X-ray photon carries roughly 4,400 times the energy of a green-light photon. Its wavelength is only about a tenth of a nanometer, near the spacing between atoms in many solids. These short wavelengths let researchers use [X-ray diffraction](https://www.iucr.org/what-we-do/education/pamphlets/non-mathematical-introduction-x-ray-diffraction) to work out how atoms are arranged in a crystal.

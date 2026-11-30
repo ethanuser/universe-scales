@@ -4,4 +4,4 @@ item_name: Marathon Effort
 content_status: curated
 ---
 
-A runner can spend around ten megajoules over a flat marathon. The body keeps using energy to support weight, swing the legs, and push off even when the runner holds a steady pace. Much of that energy becomes heat, which the body has to shed over the course of the race. For the same runner, a half marathon at a similar pace takes roughly half as much energy.
+A 60-kilogram runner spends around ten megajoules above resting energy use in a flat marathon. Even at a steady pace, muscles use energy to support the body, swing the legs, and push off, giving off heat as they work. For the same runner, a half marathon at a similar pace costs roughly half as much energy above rest.

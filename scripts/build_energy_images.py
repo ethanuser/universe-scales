@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Energy chart's schematic and archival JPEGs and 300 px thumbnails."""
+"""Build the Energy chart's illustrations and 300 px thumbnails."""
 
 from __future__ import annotations
 
@@ -29,18 +29,18 @@ CC0 = "https://creativecommons.org/publicdomain/zero/1.0/"
 
 # Each pair depicts a mechanism or identifies the inputs represented by the energy value.
 DIAGRAMS = {
-    "atp_hydrolysis": ("ATP", "ADP + Pi", "Hydrolysis releases free energy"),
+    "atp_hydrolysis": ("ATP + H2O", "ADP + phosphate", "ATP hydrolysis"),
     "glucose_oxidation": ("C6H12O6 + 6 O2", "6 CO2 + 6 H2O", "Complete oxidation"),
     "hydrogen_ionization": ("H", "H+ + e-", "Ground-state ionization threshold"),
     "chemical_bond": ("CH3-H", "CH3 + H", "Methane bond dissociation"),
-    "photon_radio": ("wave", 2, "100 kHz  /  about 3 km"),
-    "photon_visible": ("wave", 5, "550 nm  /  green light"),
-    "x_ray_photon": ("wave", 12, "10 keV  /  about 0.124 nm"),
+    "photon_radio": ("wave", "about 3 km", "100 kHz radio photon"),
+    "photon_visible": ("wave", "550 nm", "Green-light photon"),
+    "x_ray_photon": ("wave", "about 0.124 nm", "10 keV X-ray photon"),
     "aa_battery": ("battery-full", "timer", "Lithium AA at a 250 mW load"),
     "apple_drop": ("apple", "arrow-down-to-line", "100 g dropped 1 m"),
     "boil_a_mug_of_water": ("cup-soda", "thermometer-sun", "250 mL  /  20 to 100 °C"),
     "boiling_kettle_1_liter": ("droplets", "thermometer-sun", "1 L  /  20 to 100 °C"),
-    "bread_baking_1_loaf": ("wheat", "microwave", "Oven energy per 500 g of dough"),
+    "bread_baking_1_loaf": ("wheat", "baking-oven", "Energy to bake 500 g in a batch"),
     "bus_stop_recovery": ("bus-front", "battery-charging", "Available before braking losses"),
     "car_at_60_mph": ("car-front", "gauge", "1,500 kg at 60 mph"),
     "car_battery": ("battery-full", "car-front", "12 V  /  40 Ah"),
@@ -78,7 +78,8 @@ DIAGRAMS = {
     "workday_computing": ("monitor", "timer", "Short-idle desktop and lit display"),
     "world_electricity_use_1_year": ("earth", "utility-pole", "Worldwide final electricity use in 2023"),
     "earthquake_magnitude_7": ("activity", "waves", "Energy radiated as seismic waves"),
-    "solar_flare": ("sun", "flare", "X17 flare on 28 October 2003"),
+    # Moore, Chamberlin & Hock (2014), Table 1, TSI-Imp divided by TSI-Tot.
+    "solar_flare": ("flare-phases", 87 / 626, "Radiant energy, 28 October 2003"),
 }
 
 # Only the unit illustrations already in the image library are replaced.
@@ -116,11 +117,12 @@ PHOTOS = {
         "GRB 221009A in X-ray light, about an hour later",
     ),
     "chicxulub_impact": (
-        "https://science.nasa.gov/photojournal/space-radar-image-of-the-yucatan-impact-crater-site/",
-        "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia01/pia01723/PIA01723.jpg",
-        "7c76e119a9b1c5fd0b12d28f0762d3f2bdb566a5098cc9ef6c91549f61b6bd03",
-        "NASA/JPL-Caltech", "NASA media usage terms", NASA_MEDIA,
-        "Radar view of the buried crater’s southwest rim",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7251121/#Fig2",
+        "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/359c/7251121/ea8772c9be3d/41467_2020_15269_Fig2_HTML.jpg",
+        "7a6589282c1879069fada14cfd33a329aa188114224b9578ebcbfea06d6e64c2",
+        "Collins et al. (2020), Fig. 2b", "CC BY 4.0",
+        "https://creativecommons.org/licenses/by/4.0/",
+        "Modeled crater in km, 20 seconds after impact",
     ),
     "hiroshima_bomb": (
         "https://commons.wikimedia.org/wiki/File:Atomic_cloud_over_Hiroshima_-_NARA_542192_-_Edit.jpg",
@@ -139,6 +141,9 @@ PHOTOS = {
         "Cloud-to-ground lightning near Columbus, Georgia",
     ),
 }
+
+# Keep the entire second panel, including its original distance scales.
+PHOTO_CROPS = {"chicxulub_impact": (0, 288, 678, 577)}
 
 PALETTE = {
     "astronomy": ("#f4ba7a", "#35243c"),
@@ -180,7 +185,9 @@ def icon_shape(name: str, archive: tarfile.TarFile) -> str | None:
     original_shapes = {
         "baseball": '<circle cx="12" cy="12" r="9"/><path d="M7 4.5c4 5 4 10 0 15M17 4.5c-4 5-4 10 0 15"/>',
         "soccer": '<circle cx="12" cy="12" r="9"/><path d="m12 8 4 3-1.5 4.5h-5L8 11zM12 8V3M16 11l4.5-1.5m-6 6 3 4m-8-4-3 4M8 11 3.5 9.5"/>',
-        "flare": '<path d="M3 18c4-9 5-12 7-12s2 9 4 9c2 0 4-9 7-12M3 21c6-3 12-3 18 0"/>',
+        "baking-oven": ('<rect x="3" y="4" width="18" height="17" rx="2"/>'
+                        '<rect x="6" y="10" width="12" height="8" rx="1"/>'
+                        '<path d="M6 7h5m4 0h.1m2.9 0h.1M8 15h8m-7 0a3 2 0 0 1 6 0"/>'),
     }
     if name in original_shapes:
         return original_shapes[name]
@@ -248,11 +255,26 @@ def diagram(row: tuple, category: str, archive: tarfile.TarFile, key: str) -> Im
     if left == "wave":
         if key == "photon_visible":
             color = "#9bea9d"
-        draw.line((102, 180, 666, 180), fill="#54657a", width=2)
-        points = [(x, 180 + 48 * math.sin(math.tau * right * (x - 104) / 560)) for x in range(104, 666)]
+        start_x, end_x = 120, 648
+        draw.line((start_x, 164, end_x, 164), fill="#54657a", width=2)
+        points = [(x, 164 - 54 * math.sin(math.tau * (x - start_x) / (end_x - start_x)))
+                  for x in range(start_x, end_x + 1)]
         draw.line(points, fill=color, width=6)
-        for x in (104, 664):
-            draw.line((x, 107, x, 244), fill="#748ba7", width=2)
+        for x in (start_x, end_x):
+            draw.line((x, 155, x, 253), fill="#748ba7", width=2)
+        draw.line((start_x, 253, end_x, 253), fill="#748ba7", width=2)
+        draw.text((384, 280), f"One wavelength spans {right}", font=ImageFont.load_default(29),
+                  fill=color, anchor="mm")
+        return canvas
+
+    if left == "flare-phases":
+        start_x, end_x = 82, 686
+        split = round(start_x + right * (end_x - start_x))
+        draw.rectangle((start_x, 157, end_x, 220), fill="#bcb0f3")
+        draw.rectangle((start_x, 157, split - 1, 220), fill=color)
+        label_font = ImageFont.load_default(30)
+        draw.text((start_x, 258), f"Impulsive {right:.0%}", font=label_font, fill=color, anchor="lm")
+        draw.text((end_x, 258), f"Gradual {1 - right:.0%}", font=label_font, fill="#d4cbff", anchor="rm")
         return canvas
 
     for x, element in ((218, left), (550, right)):
@@ -270,10 +292,12 @@ def diagram(row: tuple, category: str, archive: tarfile.TarFile, key: str) -> Im
     return canvas
 
 
-def photo(row: tuple, cache: Path) -> Image.Image:
+def photo(row: tuple, cache: Path, crop: tuple[int, int, int, int] | None) -> Image.Image:
     _source, url, checksum, credit, _license, _license_url, caption = row
     with Image.open(BytesIO(pinned_input(url, checksum, cache))) as im:
         image = im.convert("RGB")
+        if crop is not None:
+            image = image.crop(crop)
     image.thumbnail((730, 339), Image.Resampling.LANCZOS)
     canvas = Image.new("RGB", SIZE, "#121821")
     canvas.paste(image, ((SIZE[0] - image.width) // 2, 9 + (339 - image.height) // 2))
@@ -313,9 +337,13 @@ def build(cache: Path, check: bool) -> None:
             file = f"images/energy_{key}.jpg"
             if key in PHOTOS:
                 source, url, checksum, author, license_name, license_url, caption = row
-                image = photo(row, cache)
+                crop = PHOTO_CROPS.get(key)
+                image = photo(row, cache, crop)
                 changes = "Resized and framed with an explanatory caption and visible credit."
                 provenance = {"download_url": url, "source_sha256": checksum}
+                if crop is not None:
+                    changes = f"Cropped to panel b. {changes}"
+                    provenance["source_crop_px"] = crop
             else:
                 item = items.get(key, {})
                 source = item.get("source_url", "https://www.bipm.org/en/publications/si-brochure")
@@ -327,6 +355,10 @@ def build(cache: Path, check: bool) -> None:
                 caption = row[2]
                 license_name, license_url = "CC0 1.0 (original illustration)", CC0
                 changes = "Original conceptual diagram. Schematic geometry and wave cycles are illustrative."
+                if row[0] == "wave":
+                    changes = "Original schematic of one wavelength. Each photon illustration has its own horizontal scale."
+                if key == "solar_flare":
+                    changes = "Original chart of the impulsive and gradual fractions of total radiant energy in Table 1."
                 provenance = {}
                 if icon_names:
                     provenance["icons"] = {"names": icon_names, "source": LUCIDE_SOURCE,

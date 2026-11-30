@@ -4,4 +4,4 @@ item_name: Football Kick
 content_status: curated
 ---
 
-In a study of skilled soccer players, a strong instep kick with the preferred foot sent the ball off at about 32 meters per second. A regulation ball at that speed carries a little over 200 joules of motion. It is much slower than a fastball, but weighs about three times as much, so it carries more energy.
+Five skilled soccer players averaged about 32 meters per second when they struck the ball with the instep of their preferred foot. A regulation ball at that speed carries a little over 200 joules of [kinetic energy](https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy). The soccer ball travels at about three quarters of a 95 mph fastball’s speed and carries about 70 percent more energy because it has three times the mass.
