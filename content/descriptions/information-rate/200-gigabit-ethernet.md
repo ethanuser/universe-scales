@@ -1,8 +1,8 @@
 ---
 dimension: information-rate
 item_name: 200 Gigabit Ethernet
-summary_short: 200 Gigabit Ethernet carries a nominal 200 billion bits per second.
+summary_short: 200 Gigabit Ethernet has a nominal Ethernet MAC rate of 200 Gbit/s per direction.
 content_status: curated
 ---
 
-200 Gigabit Ethernet provides a link capacity of 200 billion bits per second for high-volume networks. Standards achieve these rates by using multiple high-speed electrical or optical lanes in parallel. The aggregate is a nominal signaling rate; Ethernet frames and network protocols reduce the useful data carried for applications.
+A 200 Gigabit Ethernet port can move frames at 200 billion bits per second in each direction. On a [200GBASE-DR4](https://www.ieee802.org/3/bs/) connection, a switch sends that traffic over four parallel optical lanes at a nominal share of 50 gigabits per second per lane. The lanes work together as a single link, and frame overhead takes some of the rate available to a file transfer.

@@ -1,8 +1,8 @@
 ---
 dimension: information-rate
 item_name: 10 Gigabit Ethernet
-summary_short: 10 Gigabit Ethernet defines a nominal link rate of 10 billion bits per second.
+summary_short: 10 Gigabit Ethernet has a nominal Ethernet MAC rate of 10 Gbit/s per direction.
 content_status: curated
 ---
 
-10 Gigabit Ethernet moves frames across a wired network link at a nominal 10 billion bits per second. The standard supports several physical media, including optical fiber and copper, with different reach and power tradeoffs. Framing and higher-level protocols consume part of the line rate, so useful file-transfer speed is lower.
+A 10 Gigabit Ethernet port can move frames at ten billion bits per second in each direction. When IEEE introduced this rate, optical links let the same Ethernet framing reach beyond a building into metropolitan networks. Later interfaces also supported shorter copper links. The nominal rate counts the Ethernet service, and a file transfer has to make room for frame overhead.

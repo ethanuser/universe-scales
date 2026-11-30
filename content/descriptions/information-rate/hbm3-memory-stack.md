@@ -1,7 +1,8 @@
 ---
 dimension: information-rate
-item_name: "HBM3 memory stack"
+item_name: HBM3 memory stack
+summary_short: One Samsung HBM3 stack reaches a quoted peak of 819 GB/s.
 content_status: curated
 ---
 
-One Samsung HBM3 stack can reach about 819 GB/s without having to send the data out over the short but much narrower connection to a conventional memory module. The chips are stacked and placed next to the processor in the same package, which supports a broad parallel interface. The listed rate is for one stack at up to 6.4 Gbit/s per data pin, not the combined memory bandwidth of a GPU.
+One Samsung HBM3 stack can transfer about 819 gigabytes per second over a 1,024-bit interface. Its chips sit on top of one another, close to the processor, with [connections through the silicon](https://en.wikipedia.org/wiki/Through-silicon_via). The interface is as wide as Samsung’s earlier HBM2 example, and faster transfers on each pin raise the rate of the whole stack.

@@ -1,8 +1,8 @@
 ---
 dimension: information-rate
 item_name: 2.5 Gigabit Ethernet
-summary_short: 2.5GBASE-T signals 2.5 billion bits per second over twisted-pair cable.
+summary_short: 2.5 Gigabit Ethernet has a nominal Ethernet MAC rate of 2.5 Gbit/s per direction.
 content_status: curated
 ---
 
-2.5GBASE-T carries Ethernet at 2.5 billion bits per second over balanced twisted-pair cabling, the kind already installed in many buildings. It offers a middle step between 1 and 10 Gigabit Ethernet without requiring new fiber or a wholesale recabling. This is the link's nominal signaling rate, not a promise of equal application-data throughput.
+A 2.5GBASE-T port carries Ethernet frames at 2.5 gigabits per second in each direction over [twisted-pair cable](https://en.wikipedia.org/wiki/Twisted_pair). The standard gives buildings wired for gigabit Ethernet an upgrade path over suitable installed cable. The quoted rate belongs to the wired link between two devices, and the time it takes to copy a file also includes frame overhead and the devices’ own limits.

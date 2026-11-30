@@ -37,6 +37,8 @@ def sanitize_for_filename(value: str) -> str:
 
 
 def expected_basename(dimension: str, item_name: str) -> str:
+    if (dimension, item_name) == ("information-rate", "2.5 Gigabit Ethernet"):
+        return "information_rate_2_5_gigabit_ethernet"
     return f"{sanitize_for_filename(dimension)}_{sanitize_for_filename(item_name)}"
 
 

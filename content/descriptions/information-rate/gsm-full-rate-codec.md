@@ -5,4 +5,4 @@ summary_short: The original GSM full-rate codec represents active speech at 13 k
 content_status: curated
 ---
 
-The original GSM speech [codec](https://en.wikipedia.org/wiki/Audio_codec) describes a voice call in 20-millisecond chunks. For each chunk it sends a compact description of the speech waveform that the receiving phone uses to rebuild the sound. The encoder puts out 13 kilobits per second during speech, and the mobile network adds bits for error protection before sending it over the air.
+The original GSM speech [codec](https://en.wikipedia.org/wiki/Audio_codec) represents a voice call in blocks of 260 bits for every 20 milliseconds of active speech. The receiving phone uses each block’s compact description to rebuild the sound. This gives the encoder a rate of 13 kilobits per second. The mobile network adds bits for error protection before it sends those blocks over the air.
