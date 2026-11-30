@@ -1,8 +1,8 @@
 ---
 dimension: information-rate
 item_name: Bell 103 modem
-summary_short: Bell 103 dial-up carried up to 300 bits per second in each direction.
+summary_short: The Bell 103A design supports up to 300 bit/s in each direction.
 content_status: curated
 ---
 
-At 300 bits per second, a Bell 103 connection could exchange short computer messages over an ordinary telephone line. Its two users transmitted simultaneously in opposite directions, each in a different audio-frequency band; the modem encoded bits by shifting between two tones. Later standards raised the rate by orders of magnitude, but Bell 103 made remote computer access practical over the phone network.
+A Bell 103 modem sent computer data over an ordinary telephone line at up to 300 bits per second in each direction. It used [frequency-shift keying](https://www.itu.int/rec/T-REC-V.21/en), switching between two audio tones to send the two bit values. The caller and the answering modem used different pairs of tones, so a terminal could send a keystroke while the computer was sending a reply.

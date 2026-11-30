@@ -1,8 +1,8 @@
 ---
 dimension: information-rate
 item_name: 100 Gigabit Ethernet
-summary_short: 100 Gigabit Ethernet carries a nominal 100 billion bits per second.
+summary_short: 100 Gigabit Ethernet has a nominal Ethernet MAC rate of 100 Gbit/s per direction.
 content_status: curated
 ---
 
-100 Gigabit Ethernet moves frames across a link at 100 billion bits per second, serving data centers and network backbones. The standard supports multiple physical-layer designs, so the same Ethernet rate can travel over different cable types and distances. Framing, forwarding and transport protocols mean useful application throughput is lower than the link rate.
+At 100 Gigabit Ethernet’s nominal rate, a port can carry 100 billion bits per second in each direction. The number describes what the network sees, even when different physical links split the traffic differently. For example, a [100GBASE-LR4](https://www.ieee802.org/3/ba/) link uses four wavelengths on single-mode fiber for each direction, combining them into one 100-gigabit service.
