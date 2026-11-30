@@ -4,4 +4,4 @@ item_name: Chicxulub Impact
 content_status: curated
 ---
 
-The asteroid that struck near today’s Yucatán Peninsula excavated a crater about 180 kilometers across. In one simulation that reproduces key features of the crater, the incoming asteroid carried nearly half a trillion trillion joules. The impact drove dust and gases into the atmosphere, changing the climate around the time the non-avian dinosaurs disappeared.
+Sixty-six million years ago, an asteroid struck near today’s Yucatán Peninsula. In the crater simulation shown here, a 17-kilometer asteroid arrives with nearly half a trillion trillion joules of [kinetic energy](https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy). The shock excavates a deep cavity and vaporizes some of the target rock. Gases and debris from the impact changed the climate around the time the non-avian dinosaurs disappeared.

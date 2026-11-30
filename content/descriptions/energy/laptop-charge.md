@@ -4,4 +4,4 @@ item_name: Laptop Charge
 content_status: curated
 ---
 
-An empty-to-full charge of a 57-watt-hour ThinkPad battery puts about 0.2 megajoules of energy into the pack at its rated capacity. The wall outlet has to supply more because the charger and charging circuit give off some heat. The battery stores several times as much as the Fairphone battery on this scale.
+A fully charged Lenovo ThinkPad 70+ battery has a rated capacity of 57 watt-hours, about three and a half times the Fairphone battery shown on this scale. An empty-to-full charge uses more electricity at the wall because the charger and battery give off some heat. The laptop can draw additional power if it runs while charging.
