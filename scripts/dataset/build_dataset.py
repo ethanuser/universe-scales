@@ -47,6 +47,8 @@ DEFAULT_PREFERRED_TARGET_ITEMS = 24
 DEFAULT_PREFERRED_MAX_ITEMS = 24
 DEFAULT_SELECTION_BIN_COUNT = 24
 
+DISPLAY_ZERO_DIMENSIONS = {"correlation", "scoville"}
+
 PRIMARY_SOURCE_CLASS_SCORE = {
     "official_dataset": 1.0,
     "secondary_reference": 0.75,
@@ -1266,7 +1268,7 @@ class DatasetBuilder:
 
     def is_display_candidate(self, row: sqlite3.Row, slug: str) -> bool:
         value = float(row["value_base"])
-        has_display_value = value > 0 or (slug == "scoville" and value == 0)
+        has_display_value = value > 0 or (slug in DISPLAY_ZERO_DIMENSIONS and value == 0)
         return bool(row["display_eligible"]) and has_display_value and not is_reference_category(row["category"])
 
     def display_representative_rank(self, row: sqlite3.Row) -> tuple[float, int, float, str]:

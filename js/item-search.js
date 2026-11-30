@@ -85,6 +85,7 @@
     const power = exponent => exponent === 0 ? '1' : `10${String(exponent).replace(/[-0-9]/g, c => SUPERSCRIPT[c])}`;
     function band(value, dimension) {
         if (dimension === 'scoville' && value === 0) return { key: 'zero', label: 'No heat', range: '0 SHU' };
+        if (dimension === 'correlation' && value === 0) return { key: 'zero', label: 'No linear correlation', range: '|r| = 0' };
         if (!(value > 0) || !Number.isFinite(value)) return { key: 'other', label: 'No value yet', range: '' };
         const order = LENGTH_ORDER[dimension];
         if (order) {
