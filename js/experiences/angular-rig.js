@@ -15,7 +15,7 @@ export function createAngularRig(root, specification) {
     const delta = new THREE.Quaternion();
     return {
         rotations,
-        faceCamera(side, tilt = 0) {
+        faceCamera(side, tilt = 0, roll = 0) {
             root.updateMatrixWorld(true);
             const axis = rotations[0].axis.clone().transformDirection(rotations[0].node.matrixWorld);
             // Keep the visible end of the spindle, then look straight along it.
@@ -28,6 +28,8 @@ export function createAngularRig(root, specification) {
             if (!Number.isFinite(tilt) || Math.abs(tilt) >= 90) throw new Error('Angular inspection tilt must be below 90 degrees');
             root.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(
                 new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(tilt)));
+            if (roll) root.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(
+                new THREE.Vector3(0, 0, 1), THREE.MathUtils.degToRad(roll)));
             root.updateMatrixWorld(true);
             // Reverse the whole mechanism together, retaining gearing and any
             // counter-rotation (e.g. level gondolas on a Ferris wheel).
