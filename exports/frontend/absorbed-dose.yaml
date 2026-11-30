@@ -89,6 +89,59 @@ items:
   qualifiers:
     quantity: Absorbed dose to skin, not effective dose or air kerma
     scope: One historical two-sided backscatter X-ray scan; modeled reference adult skin dose
+- id: obs:absorbed-dose:scenario-absorbed-dose-reflect-research-flight-silicon-dose
+  name: REFLECT research flight silicon dose
+  value: 2.7e-06
+  description: A silicon detector aboard a 2017 research flight over Czechia absorbed about 2.7 microgray during roughly 90 minutes of cruise at nearly 12 kilometers above sea level. At cruising altitude, the thinner atmosphere above the aircraft offers less shielding from radiation produced when [cosmic rays](https://www.faa.gov/nextgen/programs/weather/awrp/space-weather) strike the atmosphere. This dose describes energy deposited in the detector's silicon.
+  description_format: markdown
+  summary_short: Absorbed dose in a silicon detector estimated from its measured cruise dose rate during a 2017 research flight.
+  description_medium: A silicon detector aboard a 2017 research flight over Czechia absorbed about 2.7 microgray during roughly 90 minutes of cruise at nearly 12 kilometers above sea level. At cruising altitude, the thinner atmosphere above the aircraft offers less shielding from radiation produced when [cosmic rays](https://www.faa.gov/nextgen/programs/weather/awrp/space-weather) strike the atmosphere. This dose describes energy deposited in the detector's silicon.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: REFLECT research flight silicon dose
+    ingest_source: dataset/raw/curated/absorbed-dose.json
+    source_trace:
+      conversion_note: 2.7 microGy x 1e-6 Gy/microGy = 2.7e-6 Gy.
+      derivation_note: 1.8 microGy/h x approximately 1.5 h = about 2.7 microGy.
+      method: derived
+      original_value_text: '2.7e-06'
+      source_basis: The REFLECT comparison reports a measured absorbed dose rate in silicon of 1.8 microGy/h for the Airdos T4 instrument at flight level 390.
+      source_locator: Ambrožová et al. (2020), section 3.1 and section 4, Table 4, Airdos T4, DSi
+      source_unit: microGy/h
+      source_url: https://doi.org/10.1016/j.radmeas.2020.106433
+      source_value_text: 1.8 +/- 0.2 microGy/h in silicon (Airdos T4), about 90 minutes at cruise
+  source: https://doi.org/10.1016/j.radmeas.2020.106433
+  source_count: 2
+  sources:
+  - id: src:https-doi-org-10-1016-j-radmeas-2020-106433
+    url: https://doi.org/10.1016/j.radmeas.2020.106433
+    title: j.radmeas.2020.106433
+    publisher: doi.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-absorbed-dose-json
+    url: repo://dataset/raw/curated/absorbed-dose.json
+    title: dataset/raw/curated/absorbed-dose.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    quantity: Cruise-segment absorbed dose derived from the instrument's measured rate
+    scope: Airdos T4 silicon detector, stable cruise at about 11.9 km, 29 November 2017 REFLECT flight over Czechia
 - id: obs:absorbed-dose:scenario-absorbed-dose-chest-x-ray
   name: Chest X-ray
   value: 4.6e-05
@@ -460,15 +513,15 @@ items:
     scope: Bone marrow, selected cleanup-worker study subjects, external exposure during 1986-1990 missions
 - id: obs:absorbed-dose:scenario-absorbed-dose-acute-radiation-syndrome-threshold
   name: Acute radiation syndrome threshold
-  value: 1.0
-  description: The one-gray scale matters clinically.
+  value: 0.7
+  description: A brief exposure to penetrating radiation across most or all of the body can cause bone marrow syndrome at around 0.7 gray. Radiation damages the [blood-forming stem cells](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/hematopoietic-stem-cell) that replenish the blood. After the first symptoms pass, a person can seem well for a time even as the damage to the marrow leaves them increasingly vulnerable to infection and bleeding.
   description_format: markdown
-  summary_short: The one-gray scale matters clinically.
-  description_medium: The one-gray scale matters clinically.
+  summary_short: Approximate onset benchmark for full bone marrow syndrome after a brief, penetrating exposure to most or all of the body.
+  description_medium: A brief exposure to penetrating radiation across most or all of the body can cause bone marrow syndrome at around 0.7 gray. Radiation damages the [blood-forming stem cells](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/hematopoietic-stem-cell) that replenish the blood. After the first symptoms pass, a person can seem well for a time even as the damage to the marrow leaves them increasingly vulnerable to infection and bleeding.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -476,21 +529,23 @@ items:
     canonical_name: Acute radiation syndrome threshold
     ingest_source: dataset/raw/curated/absorbed-dose.json
     source_trace:
-      method: direct
-      original_value_text: '1.0'
-      source_basis: Whole-body doses around one gray can cause acute symptoms.
+      derivation_note: Plot the approximate lower boundary of the CDC range.
+      method: derived
+      original_value_text: '0.7'
+      source_basis: CDC gives 0.7 Gy as the lower edge of the usual range for full bone marrow syndrome. Milder symptoms can occur below that benchmark.
+      source_locator: CDC Acute Radiation Syndrome clinical guidance, Conditions for ARS and Table 1
       source_unit: Gy
-      source_url: https://en.wikipedia.org/wiki/Acute_radiation_syndrome
-      source_value_text: 1 Gy
-  source: https://en.wikipedia.org/wiki/Acute_radiation_syndrome
+      source_url: https://www.cdc.gov/radiation-emergencies/hcp/clinical-guidance/ars.html
+      source_value_text: Above about 0.7 Gy for full bone marrow syndrome
+  source: https://www.cdc.gov/radiation-emergencies/hcp/clinical-guidance/ars.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-acute-radiation-syndrome
-    url: https://en.wikipedia.org/wiki/Acute_radiation_syndrome
-    title: Acute radiation syndrome
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-cdc-gov-radiation-emergencies-hcp-clinical-guidance-ars-html
+    url: https://www.cdc.gov/radiation-emergencies/hcp/clinical-guidance/ars.html
+    title: ars.html
+    publisher: www.cdc.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -504,8 +559,10 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    endpoint: Approximate onset of full hematopoietic syndrome
+    scope: Human body, brief external penetrating exposure to most or all of the body
 - id: obs:absorbed-dose:scenario-absorbed-dose-long-fluoroscopy-guided-procedure
   name: Coronary angioplasty peak skin dose
   value: 1.14
@@ -614,14 +671,14 @@ items:
 - id: obs:absorbed-dose:scenario-absorbed-dose-whole-body-ld50-without-treatment
   name: Whole-body LD50 without treatment
   value: 4.0
-  description: A few gray is life-threatening at whole-body scale.
+  description: A whole-body dose of about 3 to 4 gray delivered over a short time is estimated to kill half of an exposed group within 60 days if they have no supportive care. The [LD50/60](https://www.remm.hhs.gov/LD50-60.htm) benchmark reflects damage to the marrow that makes blood cells. Transfusions and antibiotics can improve survival during the weeks when the marrow produces too few blood cells to protect against bleeding and infection.
   description_format: markdown
-  summary_short: A few gray is life-threatening at whole-body scale.
-  description_medium: A few gray is life-threatening at whole-body scale.
+  summary_short: Upper end of a consensus estimate for the acute whole-body dose associated with 50% mortality within 60 days without supportive care.
+  description_medium: A whole-body dose of about 3 to 4 gray delivered over a short time is estimated to kill half of an exposed group within 60 days if they have no supportive care. The [LD50/60](https://www.remm.hhs.gov/LD50-60.htm) benchmark reflects damage to the marrow that makes blood cells. Transfusions and antibiotics can improve survival during the weeks when the marrow produces too few blood cells to protect against bleeding and infection.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -629,21 +686,23 @@ items:
     canonical_name: Whole-body LD50 without treatment
     ingest_source: dataset/raw/curated/absorbed-dose.json
     source_trace:
-      method: direct
+      derivation_note: Plot the upper end of the cited 3 to 4 Gy estimate.
+      method: derived
       original_value_text: '4.0'
-      source_basis: A classic lethal-dose benchmark without major medical support.
+      source_basis: A WHO-convened consensus panel reports an estimated LD50/60 of 3 to 4 Gy without supportive care.
+      source_locator: Dainiak et al. (2011), Literature Review and Global Consensus on Management of Acute Radiation Syndrome Affecting Nonhematopoietic Organ Systems, background discussion of LD50/60
       source_unit: Gy
-      source_url: https://en.wikipedia.org/wiki/Radiation_poisoning
-      source_value_text: 4 Gy
-  source: https://en.wikipedia.org/wiki/Radiation_poisoning
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3638239/
+      source_value_text: 3 to 4 Gy estimated LD50/60 without supportive care
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC3638239/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-radiation-poisoning
-    url: https://en.wikipedia.org/wiki/Radiation_poisoning
-    title: Radiation poisoning
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc3638239
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3638239/
+    title: PMC3638239
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -657,41 +716,45 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    endpoint: Population estimate for 50% mortality within 60 days
+    scope: Acute whole-body human absorbed dose in the absence of supportive care
 - id: obs:absorbed-dose:scenario-absorbed-dose-skin-erythema-threshold
-  name: Skin erythema threshold
+  name: Main skin erythema threshold
   value: 6.0
-  description: Localized tissue damage appears in the multi-gray regime.
+  description: When a patch of skin absorbs about 6 gray during an X-ray-guided procedure, a delayed reddening called main erythema can appear about a week and a half later. The International Commission on Radiological Protection puts the chance of this reaction at about one in a hundred at that peak skin dose. A separate [short-lived flush](https://www.cdc.gov/radiation-emergencies/hcp/clinical-guidance/cri.html) can appear within hours at a lower local dose.
   description_format: markdown
-  summary_short: Localized tissue damage appears in the multi-gray regime.
-  description_medium: Localized tissue damage appears in the multi-gray regime.
+  summary_short: ICRP benchmark for the delayed main skin reddening reaction, expressed as the maximum local skin dose in fluoroscopy.
+  description_medium: When a patch of skin absorbs about 6 gray during an X-ray-guided procedure, a delayed reddening called main erythema can appear about a week and a half later. The International Commission on Radiological Protection puts the chance of this reaction at about one in a hundred at that peak skin dose. A separate [short-lived flush](https://www.cdc.gov/radiation-emergencies/hcp/clinical-guidance/cri.html) can appear within hours at a lower local dose.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Skin erythema threshold
+    canonical_name: Main skin erythema threshold
     ingest_source: dataset/raw/curated/absorbed-dose.json
     source_trace:
-      method: direct
+      derivation_note: Use ICRP's estimated 1% incidence dose for the main reaction.
+      method: derived
       original_value_text: '6.0'
-      source_basis: Skin injury becomes likely around a few gray.
+      source_basis: ICRP Publication 157 illustrates its threshold convention with 6 Gy maximum skin dose and about one main erythema reaction per 100 patients in the fluoroscopy example.
+      source_locator: ICRP Publication 157, section 4.1.2.1, paragraph 163
       source_unit: Gy
-      source_url: https://en.wikipedia.org/wiki/Radiation_burn
-      source_value_text: 6 Gy
-  source: https://en.wikipedia.org/wiki/Radiation_burn
+      source_url: https://journals.sagepub.com/doi/10.1177/01466453231220518
+      source_value_text: 6 Gy maximum skin dose, approximately 1% incidence of main erythema
+  source: https://journals.sagepub.com/doi/10.1177/01466453231220518
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-radiation-burn
-    url: https://en.wikipedia.org/wiki/Radiation_burn
-    title: Radiation burn
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-journals-sagepub-com-doi-10-1177-01466453231220518
+    url: https://journals.sagepub.com/doi/10.1177/01466453231220518
+    title: 01466453231220518
+    publisher: journals.sagepub.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -705,41 +768,45 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    endpoint: Main erythema at about 1.5 weeks, under the ICRP 1% threshold convention
+    scope: Maximum local human skin dose in a fluoroscopically guided procedure
 - id: obs:absorbed-dose:scenario-absorbed-dose-severe-acute-whole-body-accident-dose
-  name: Severe acute whole-body accident dose
-  value: 10.0
-  description: Catastrophic acute exposure.
+  name: Nesvizh accident whole-body dose
+  value: 11.0
+  description: In 1991 a worker at an industrial irradiation facility in Nesvizh, Belarus, was accidentally exposed to [gamma rays](https://www.epa.gov/radiation/radiation-basics). The investigation put his whole-body absorbed dose at about 11 gray, with some areas reaching 20 gray. A whole-body estimate can capture the scale of an accident even when the energy deposited per kilogram varies considerably across the body.
   description_format: markdown
-  summary_short: Catastrophic acute exposure.
-  description_medium: Catastrophic acute exposure.
+  summary_short: IAEA estimate of the acute whole-body dose to the operator in the 1991 Nesvizh irradiation accident.
+  description_medium: In 1991 a worker at an industrial irradiation facility in Nesvizh, Belarus, was accidentally exposed to [gamma rays](https://www.epa.gov/radiation/radiation-basics). The investigation put his whole-body absorbed dose at about 11 gray, with some areas reaching 20 gray. A whole-body estimate can capture the scale of an accident even when the energy deposited per kilogram varies considerably across the body.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Severe acute whole-body accident dose
+    canonical_name: Nesvizh accident whole-body dose
     ingest_source: dataset/raw/curated/absorbed-dose.json
     source_trace:
-      method: direct
-      original_value_text: '10.0'
-      source_basis: Very large accidental exposures can reach around ten gray.
+      derivation_note: Use the post-accident report's whole-body estimate.
+      method: derived
+      original_value_text: '11'
+      source_basis: The IAEA investigation reports an estimated 11 Gy whole-body dose for the injured operator and substantially higher doses in some local areas.
+      source_locator: The Radiological Accident at the Irradiation Facility in Nesvizh, Summary
       source_unit: Gy
-      source_url: https://en.wikipedia.org/wiki/Radiation_poisoning
-      source_value_text: 10 Gy
-  source: https://en.wikipedia.org/wiki/Radiation_poisoning
+      source_url: https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1010_web.pdf
+      source_value_text: Estimated 11 Gy whole body, with localized doses up to 20 Gy
+  source: https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1010_web.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-radiation-poisoning
-    url: https://en.wikipedia.org/wiki/Radiation_poisoning
-    title: Radiation poisoning
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-pub-iaea-org-mtcd-publications-pdf-pub1010-web-pdf
+    url: https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1010_web.pdf
+    title: Pub1010 web.pdf
+    publisher: www-pub.iaea.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -753,41 +820,45 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    quantity: Reconstructed whole-body absorbed dose in a non-uniform exposure
+    scope: One operator, acute external cobalt-60 gamma exposure, Nesvizh, Belarus, 26 October 1991
 - id: obs:absorbed-dose:scenario-absorbed-dose-chernobyl-firefighter-extreme-dose
-  name: Chernobyl firefighter extreme dose
+  name: Chornobyl emergency-worker dose (upper estimate)
   value: 16.0
-  description: Extreme accident cases show how quickly the scale becomes unsurvivable.
+  description: After the 1986 [Chornobyl reactor accident](https://www.unscear.org/unscear/en/areas-of-work/chernobyl.html), 134 emergency workers were diagnosed with acute radiation sickness. The 21 most severely affected had estimated whole-body doses ranging from 6.5 to 16 gray. In eight workers whose skin doses were also estimated, beta radiation deposited enough energy at the surface to push local skin doses to 10 to 30 times their whole-body doses.
   description_format: markdown
-  summary_short: Extreme accident cases show how quickly the scale becomes unsurvivable.
-  description_medium: Extreme accident cases show how quickly the scale becomes unsurvivable.
+  summary_short: Upper estimate of the external whole-body dose range for the most severely affected Chornobyl emergency workers.
+  description_medium: After the 1986 [Chornobyl reactor accident](https://www.unscear.org/unscear/en/areas-of-work/chernobyl.html), 134 emergency workers were diagnosed with acute radiation sickness. The 21 most severely affected had estimated whole-body doses ranging from 6.5 to 16 gray. In eight workers whose skin doses were also estimated, beta radiation deposited enough energy at the surface to push local skin doses to 10 to 30 times their whole-body doses.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Chernobyl firefighter extreme dose
+    canonical_name: Chornobyl emergency-worker dose (upper estimate)
     ingest_source: dataset/raw/curated/absorbed-dose.json
     source_trace:
-      method: direct
+      derivation_note: Plot the upper end of the estimated range for the very severe group.
+      method: derived
       original_value_text: '16.0'
-      source_basis: Some firefighters received extremely large doses during the disaster response.
+      source_basis: UNSCEAR gives an estimated 6.5 to 16 Gy external whole-body range for the 21 patients in the very severe group of the 1986 emergency-worker cohort.
+      source_locator: UNSCEAR 2000 Report, Annex J, paragraphs 177 and 191 and Table 11
       source_unit: Gy
-      source_url: https://en.wikipedia.org/wiki/Deaths_due_to_the_Chernobyl_disaster
-      source_value_text: 16 Gy
-  source: https://en.wikipedia.org/wiki/Deaths_due_to_the_Chernobyl_disaster
+      source_url: https://www.unscear.org/docs/reports/annexj.pdf
+      source_value_text: 6.5 to 16 Gy for 21 emergency workers with very severe acute radiation sickness
+  source: https://www.unscear.org/docs/reports/annexj.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-deaths-due-to-the-chernobyl-disaster
-    url: https://en.wikipedia.org/wiki/Deaths_due_to_the_Chernobyl_disaster
-    title: Deaths due to the Chernobyl disaster
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-unscear-org-docs-reports-annexj-pdf
+    url: https://www.unscear.org/docs/reports/annexj.pdf
+    title: annexj.pdf
+    publisher: www.unscear.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -801,19 +872,21 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    quantity: Upper estimated endpoint for the cohort's severity group
+    scope: External whole-body absorbed dose, 1986 Chornobyl emergency workers with very severe acute radiation sickness
 - id: obs:absorbed-dose:scenario-absorbed-dose-sterile-insect-technique-dose
   name: Sterile insect technique dose
   value: 100.0
-  description: Biotechnology can use doses utterly unlike diagnostic medicine.
+  description: Male Mediterranean fruit flies in a Valencia citrus pest-control program received 100 gray as pupae, the stage before they emerge as adults. The dose left the flies able to emerge and mate while sharply reducing the number of eggs that could hatch after mating. The [sterile insect technique](https://nucleus.iaea.org/sites/naipc/twd/Lists/News/Attachments/936/5-web_FruitFlyPest-FAO%20website.pdf) uses those unproductive matings to reduce the next generation of wild flies.
   description_format: markdown
-  summary_short: Biotechnology can use doses utterly unlike diagnostic medicine.
-  description_medium: Biotechnology can use doses utterly unlike diagnostic medicine.
+  summary_short: Reported irradiation dose to male Mediterranean fruit fly pupae in the Valencia citrus pest-control program.
+  description_medium: Male Mediterranean fruit flies in a Valencia citrus pest-control program received 100 gray as pupae, the stage before they emerge as adults. The dose left the flies able to emerge and mate while sharply reducing the number of eggs that could hatch after mating. The [sterile insect technique](https://nucleus.iaea.org/sites/naipc/twd/Lists/News/Attachments/936/5-web_FruitFlyPest-FAO%20website.pdf) uses those unproductive matings to reduce the next generation of wild flies.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -821,21 +894,74 @@ items:
     canonical_name: Sterile insect technique dose
     ingest_source: dataset/raw/curated/absorbed-dose.json
     source_trace:
-      method: direct
+      derivation_note: Use the reported program treatment dose as the benchmark.
+      method: derived
       original_value_text: '100.0'
-      source_basis: Sterilizing insects often uses doses in the hundred-gray range.
+      source_basis: The Valencia program report documents 100 Gy electron-beam irradiation of Mediterranean fruit fly pupae and reports the resulting induced sterility in its quality-control tests.
+      source_locator: Plá et al. (2021), Introduction and Figure 3
       source_unit: Gy
-      source_url: https://en.wikipedia.org/wiki/Sterile_insect_technique
-      source_value_text: 100 Gy
-  source: https://en.wikipedia.org/wiki/Sterile_insect_technique
+      source_url: https://www.mdpi.com/2075-4450/12/5/415
+      source_value_text: 100 Gy for VIENNA 8 GSS-Valencia male pupae
+  source: https://www.mdpi.com/2075-4450/12/5/415
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-sterile-insect-technique
-    url: https://en.wikipedia.org/wiki/Sterile_insect_technique
-    title: Sterile insect technique
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-mdpi-com-2075-4450-12-5-415
+    url: https://www.mdpi.com/2075-4450/12/5/415
+    title: '415'
+    publisher: www.mdpi.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-absorbed-dose-json
+    url: repo://dataset/raw/curated/absorbed-dose.json
+    title: dataset/raw/curated/absorbed-dose.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    quantity: Reported program treatment dose to the pupae
+    scope: Male Ceratitis capitata pupae of the VIENNA 8 GSS-Valencia strain in the Spanish citrus program
+- id: obs:absorbed-dose:scenario-absorbed-dose-rice-seed-irradiation-experiment
+  name: Rice-seed irradiation experiment
+  value: 389.0
+  description: A study of Nipponbare rice used a measured dose of 389 gray for its highest-dose batch of dried seeds. One second-generation plant from that batch grew shorter and produced empty grains, while another looked like ordinary Nipponbare. Sequencing revealed DNA changes in both, showing why [mutation breeding](https://www.iaea.org/interactive/world-of-na/download/07-plant-mutation-breeding.pdf) studies can examine inherited DNA alongside visible traits.
+  description_format: markdown
+  summary_short: Absorbed dose assigned by dosimetry to the highest-dose batch of Nipponbare rice seeds in a published experiment.
+  description_medium: A study of Nipponbare rice used a measured dose of 389 gray for its highest-dose batch of dried seeds. One second-generation plant from that batch grew shorter and produced empty grains, while another looked like ordinary Nipponbare. Sequencing revealed DNA changes in both, showing why [mutation breeding](https://www.iaea.org/interactive/world-of-na/download/07-plant-mutation-breeding.pdf) studies can examine inherited DNA alongside visible traits.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Rice-seed irradiation experiment
+    ingest_source: dataset/raw/curated/absorbed-dose.json
+    source_trace:
+      method: direct
+      original_value_text: '389'
+      source_basis: Li et al. report 389 Gy as the experimentally verified dose for the highest of three gamma-irradiated dried seed groups.
+      source_locator: Li et al. (2016), section 2.1 and Figure 1a
+      source_unit: Gy
+      source_url: https://jzus.zju.edu.cn/opentxt.php?doi=10.1631%2Fjzus.B1600125
+      source_value_text: 389 Gy measured by ferrous sulfate dosimetry for the highest-dose dried seed group
+  source: https://jzus.zju.edu.cn/opentxt.php?doi=10.1631%2Fjzus.B1600125
+  source_count: 2
+  sources:
+  - id: src:https-jzus-zju-edu-cn-opentxt-php-doi-10-1631-2fjzus-b1600125
+    url: https://jzus.zju.edu.cn/opentxt.php?doi=10.1631%2Fjzus.B1600125
+    title: opentxt.php
+    publisher: jzus.zju.edu.cn
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -850,7 +976,9 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    quantity: Batch exposure dose established by a chemical dosimeter
+    scope: Highest-dose group of dried Nipponbare rice seeds in one published study
 - id: obs:absorbed-dose:scenario-absorbed-dose-food-irradiation-low-end
   name: Fresh-food irradiation ceiling (U.S.)
   value: 1000.0
