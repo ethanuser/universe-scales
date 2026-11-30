@@ -137,6 +137,21 @@ reading angle.
   Washington (north of 45.5° N) were paired in order of decreasing great-circle distance, and the first
   pair whose great circle stays inside the outline (0.01° raster test, confirmed against the polygon) was
   kept: (-80.21047, 27.2233) to (-124.30836, 47.35267), 4,417.2 km on a 6,371.0088 km sphere.
-- The listed 4,509 km comes from Wikipedia, which names no endpoints; it is 2% longer. The ruler shows
-  the listed value; the path is not stretched to it.
-- Rebuild: `build_route_models.py usgc --geometry content/visualizations/models/sources/routes/contiguous-us-great-circle.geojson`.
+- The pinned polyline sums to 4,417.2159 km at the stated mean Earth radius. The ruler gives this
+  distance rounded to the nearest meter internally and about 4,417 km in its label. The number
+  describes the best tested sampled pair. Changes in shoreline resolution and candidate sampling
+  could move the endpoints. The path is unstretched.
+- Land context uses the local Natural Earth land outline, in the public domain. Relative elevation
+  comes from Mapzen Terrarium z5 tiles (Mapzen/Tilezen attribution and underlying USGS data), sampled
+  onto the terrain mesh at the same scale as Earth curvature. The route width, color, side walls and
+  terrain tint aid visibility. The registry's `processing` record pins both local geometries and
+  all 28 downloaded elevation tile URLs and SHA-256 digests.
+- Rebuild from the repository root with the project Python environment.
+
+  ```sh
+  python scripts/build_route_models.py usgc \
+    --geometry content/visualizations/models/sources/routes/contiguous-us-great-circle.geojson \
+    --land content/visualizations/land.geojson \
+    --cache /tmp/us-route-tiles --output /tmp/us-route-build
+  cmp /tmp/us-route-build/contiguous-us-great-circle.glb content/visualizations/models/contiguous-us-great-circle.glb
+  ```

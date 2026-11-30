@@ -206,6 +206,7 @@ def cell(kind):
 def entry(kind):
     name, ref, basis, note = SPECS[kind]
     pose = {'reference_size': ref, 'yaw': -15, 'pitch': 10, 'layout_width_factor': 1.3}
+    basis_label = 'Biological basis and representative dimension'
     if kind == 'platelet': pose.update(yaw=-20, pitch=22)
     if kind == 'cone':
         pose.update(roll=-16, pitch=0, yaw=-10, layout_width_factor=3,
@@ -213,7 +214,7 @@ def entry(kind):
     if kind == 'capillary': pose.update(yaw=-18, pitch=12)
     if kind == 'membrane': pose.update(yaw=-22, pitch=12)
     return dict(id='bio3d2-'+kind, name=name, source=basis, basis_url=basis,
-        basis_label='Biological basis and representative dimension', author='Universe Scales contributors',
+        basis_label=basis_label, author='Universe Scales contributors',
         license='CC0-1.0', license_url='https://creativecommons.org/publicdomain/zero/1.0/',
         license_files=['licenses/CC0-1.0.txt'], matches={'length': [name]}, geometry='mesh',
         representation='authored_illustration', volume_semantics='not_applicable', closed_volume_checked=False,
