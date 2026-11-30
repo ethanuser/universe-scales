@@ -1,8 +1,8 @@
 ---
 dimension: length
 item_name: Water Molecule
-summary_short: A representative molecular diameter, not the length of an O–H bond.
+summary_short: Neighboring oxygen atoms in ice give a molecular size estimate.
 content_status: curated
 ---
 
-Water's bend matters more than its rough diameter. Its two O–H bonds meet at about 104.5°, so their electrical polarities reinforce rather than cancel; neighboring molecules can then form a shifting network of hydrogen bonds. The 2.75 Å marker is an approximate overall molecular diameter, not a bond length. In an isolated molecule, each O–H distance is only 0.958 Å, as recorded in [NIST's experimental geometry](https://cccbdb.nist.gov/expgeom2x.asp?casno=7732185).
+In ordinary ice, neighboring water molecules sit about 0.275 nanometers apart, measured from oxygen to oxygen. That spacing gives a practical estimate of molecular size. The two [oxygen–hydrogen bonds](https://cccbdb.nist.gov/expgeom2x.asp?casno=7732185) in a free molecule are each about a third as long. Their bent arrangement helps water molecules attract one another and link into the open framework of ice.

@@ -1,3 +1,5 @@
 # Mycoplasma cell schematic (mycoplasma-cell-schematic)
 
-Original CC0 schematic built by scripts/build_mycoplasma_model.py (units nm): a wall-less, slightly flask-shaped cell 200 nm across and 260 nm long with a short attachment tip (typical of Mycoplasma genitalium), an 8 nm membrane, 70 ribosome glyphs of 20 nm (the size of a bacterial 70S ribosome) and a 3 nm coiled nucleoid. Counts and arrangement are illustrative.
+The 200 nm transverse calibration matches the approximate width Sato et al. reported for *Mycoplasma mobile*. Their cells were about 800 nm long. The schematic's length is 260 nm, with an 8 nm membrane, 20 nm ribosome symbols and a 3 nm nucleoid strand. These features and their arrangement are illustrative. [Sato et al. (2012)](https://www.sciencedirect.com/science/article/abs/pii/S0006291X11023205)
+
+The original mesh is CC0. Rebuild in nanometers with `./venv/bin/python scripts/build_mycoplasma_model.py /tmp/mycoplasma-cell-schematic.glb`.

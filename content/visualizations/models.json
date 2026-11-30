@@ -1402,7 +1402,7 @@
         ]
       },
       "geometry": "mesh",
-      "note": "A human insulin monomer, not an interchangeable model of every small protein. The listed 5 nm is a representative protein scale, not a measured diameter of this conformer; its longest visible mesh extent is normalized to that illustrative value.",
+      "note": "A human insulin monomer. Its longest visible mesh extent is normalized to the listed 3 nm diffusion-equivalent diameter, not a measured diameter of this conformer.",
       "src": "content/visualizations/models/sketchfab-insulin-monomer.glb",
       "format": "glb",
       "gltf_version": "2.0",
@@ -10723,8 +10723,8 @@
     {
       "id": "bio3d2-cone",
       "name": "Human Cone Cell",
-      "source": "https://en.wikipedia.org/wiki/Cone_cell",
-      "basis_url": "https://en.wikipedia.org/wiki/Cone_cell",
+      "source": "https://ao.ukbonn.de/pdfs/Domdei%20et%20al._2023_OuterSegmentLength-ConeDesnity.pdf",
+      "basis_url": "https://ao.ukbonn.de/pdfs/Domdei%20et%20al._2023_OuterSegmentLength-ConeDesnity.pdf",
       "basis_label": "Biological basis and representative dimension",
       "author": "Universe Scales contributors",
       "license": "CC0-1.0",
@@ -10742,18 +10742,20 @@
       "volume_semantics": "not_applicable",
       "closed_volume_checked": false,
       "presentation": {
-        "reference_size": 45,
+        "reference_size": 15,
         "yaw": -10,
         "pitch": 0,
-        "layout_width_factor": 1.3,
+        "layout_width_factor": 3,
         "roll": -16,
+        "focus_scale_factor": 3,
+        "display_extent_factor": 3,
         "display_label": "Human Cone Cell (diagram)"
       },
-      "note": "A representative 45 \u00b5m retinal cone-cell diagram, with a tapered folded-membrane outer segment, connecting cilium, mitochondria-rich inner segment, nucleus and synaptic pedicel. The total length follows the catalog\u2019s approximate convention; regional proportions vary across the retina. Internal lengths, visible fold count, mitochondria, colours and cutaway are authored explanatory geometry, not a human cell reconstruction.",
+      "note": "The gold outer segment is scaled to the listed 35 \u00b5m. The remaining cell shows the connecting cilium, inner segment, nucleus and synaptic terminal for context. Their proportions, the taper and the visible membrane folds are illustrative.",
       "processing": {
         "script": "scripts/build_bio3d2_cells.py",
-        "model_unit": "um",
-        "calibrated_quantity": "total cell length",
+        "model_unit": "unitless",
+        "calibrated_quantity": "outer-segment length",
         "provenance": "content/visualizations/models/sources/bio3d2-cone.md"
       },
       "src": "content/visualizations/models/bio3d2-cone.glb",
@@ -11177,7 +11179,7 @@
         "layout_width_factor": 1.3,
         "display_label": "Tardigrade (152 \u00b5m nano-CT specimen)"
       },
-      "note": "Native-micrometre nano-CT reconstruction of one fixed, dried Hypsibius exemplaris from Gross et al. (2019), via Tardigraph\u2019s organ meshes and CT-traced body surface. The published 152 \u00b5m body length excludes the fourth leg pair; those legs remain in the mesh. The dorsal/front shell quarter is removed to expose original whole-body organ segmentations, with false colours. The independently registered head scan is omitted; labels identified as probable by Tardigraph remain interpretive. Drying shrinkage and resolution limit fine detail; this is one small specimen, not a species-wide standard. Dataset integration must use the 152 \u00b5m specimen definition.",
+      "note": "Native-micrometre nano-CT reconstruction of one fixed, dried Hypsibius exemplaris from Gross et al. (2019), via Tardigraph\u2019s organ meshes and CT-traced body surface. The published 152 \u00b5m body length excludes the fourth leg pair; those legs remain in the mesh. The dorsal/front shell quarter is removed to expose original whole-body organ segmentations, with false colours. The independently registered head scan is omitted; labels identified as probable by Tardigraph remain interpretive. Drying shrinkage and resolution limit fine detail; this is one small specimen, not a species-wide standard.",
       "processing": {
         "script": "scripts/build_bio3d2_tardigrade.py",
         "model_unit": "um",
@@ -13412,7 +13414,7 @@
         "layout_width_factor": 0.9,
         "yaw": 20
       },
-      "note": "An artist's model of bacteriophage T4 (andresfranciscosanchez13, CC BY 4.0): the icosahedral head that holds its DNA, the contractile tail sheath and the six long tail fibers that grab a bacterium. Scaled so head through tail is the listed 200 nanometers; the fibers reach below the baseplate. Illustrative shapes and colors, not a structure determination; the source's display platform was removed.",
+      "note": "Artist\u2019s model by andresfranciscosanchez13 (CC BY 4.0). The axial span of the head and extended tail is scaled to 220 nanometers. The long fibers extend beyond the calibrated span in this pose. Shapes and colors are illustrative.",
       "processing": {
         "operations": [
           "Removed the source's ground plane (node Object_4)",
@@ -13463,7 +13465,7 @@
       "presentation": {
         "layout_width_factor": 1
       },
-      "note": "An artist's model of a mimivirus particle (AH, CC BY 4.0): a capsid of repeated protein units bristling with surface fibers, scaled so its full width including the fibers is the listed 600 nanometers, larger than some bacteria. Illustrative, not a structure determination.",
+      "note": "Artist\u2019s model by AH (CC BY 4.0). The protein shell and surface fibers are illustrative. The full width including fibers is scaled to the listed 750 nanometers.",
       "processing": {
         "operations": [
           "gltf-transform 4.5.0 weld, simplify (ratio 0.08, error 0.05; 525k to 42k triangles), resize textures to 512 px, prune, quantize"
@@ -13499,7 +13501,7 @@
     },
     {
       "id": "mycoplasma-cell-schematic",
-      "source": "https://en.wikipedia.org/wiki/Mycoplasma",
+      "source": "https://www.sciencedirect.com/science/article/abs/pii/S0006291X11023205",
       "author": "Universe Scales",
       "license": "CC0-1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -13519,7 +13521,7 @@
         "layout_width_factor": 1.35,
         "yaw": 25
       },
-      "note": "A schematic mycoplasma cell 200 nanometers across, among the smallest free-living cells: a single translucent membrane with no cell wall, a short attachment tip, ribosome glyphs (each 20 nanometers, the size of a bacterial ribosome) and a coiled nucleoid of DNA. Shape is typical of Mycoplasma genitalium; the number and arrangement of parts are illustrative, not a reconstruction of one cell.",
+      "note": "A schematic wall-less bacterium with a representative width of 200 nanometers. The overall length, tip and internal details are illustrative.",
       "processing": {
         "script": "scripts/build_mycoplasma_model.py"
       },
@@ -13537,7 +13539,9 @@
       "mesh_count": 4,
       "triangle_count": 28516,
       "animations": 0,
-      "skins": 0
+      "skins": 0,
+      "basis_url": "https://www.sciencedirect.com/science/article/abs/pii/S0006291X11023205",
+      "basis_label": "Sato et al. (2012), transverse cell width"
     },
     {
       "id": "earth3d4-fruit-fly",
