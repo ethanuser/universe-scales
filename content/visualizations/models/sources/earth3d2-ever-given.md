@@ -17,10 +17,8 @@ builder: `scripts/build_earth3d2_ship.py`.
   supplier's product specification provides the illustrative boxes' envelope;
   it does not establish the actual containers aboard Ever Given.
 
-The report's 399.98 m differs from the unchanged catalog's 399.94 m by 4 cm
-(about 0.01%). Calibration uses **399.98 model metres** and uniformly maps it
-to the existing catalog value. The beam and all details scale together.
-No independent-axis stretch or silent dataset change is made.
+The report and the Length catalog both give an overall length of **399.98 m**.
+The model uses **399.98 model metres** for calibration.
 
 ## Representation limits
 

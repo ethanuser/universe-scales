@@ -69,11 +69,11 @@ CONFIG = {
     "mount-thor": dict(
         uid="8c007fe69c0c4187bbccbbe0daacc5be", item="Mount Thor Cliff", title="Monte Thor, Isla de Baffin, Canada",
         archive_sha256="224ecf3b25e6baa97da48ec2eb417005ec04c1d37280953f77843fde7d64f77a", fit=dict(m_per_unit=85.96, lat=66.53447, lon=-65.31449, zoom=12),
-        feature=(66.5413, -65.3328), window=(2800, 2600), grid=180, reference=1200.0, axis="y",
+        feature=(66.5413, -65.3328), window=(2800, 2600), grid=180, reference=1250.0, axis="y",
         presentation=dict(yaw=90, pitch=12),
         note=("Mount Thor in Auyuittuq National Park, Baffin Island, as real terrain: a 2.8 by 2.6 km window of CMPLab's "
               "Sketchfab model of the ALOS AW3D30 surface draped with satellite imagery, seen from the west, the side of "
-              "its famous face. The listed 1,200 m is the west face's near-vertical drop. The model is at true scale "
+              "its famous face. The listed 1,250 m is the climbing expedition's approximate height for the west face. The model is at true scale "
               "with no vertical exaggeration, its scale recovered by matching its heights to public elevation tiles. A "
               "30 m elevation grid cannot hold the face's slight overhang, so it reads as a very steep slope, and the "
               "imagery, shot from above, smears down the wall.")),
