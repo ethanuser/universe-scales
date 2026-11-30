@@ -129,18 +129,22 @@
     "category": "biology",
     "dimension": "cell-count",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Escherichia_coli",
+    "source_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0023126#pone-0023126-t001",
     "subject_key": "scenario:cell-count:an-e-coli-culture-in-one-milliliter",
     "subject_type": "scenario",
-    "summary": "A milliliter of dense culture jumps by nine orders of magnitude from a lone bacterium.",
-    "value_base": 1000000000,
+    "summary": "About 1.1 billion E. coli K-12 cells in a one-milliliter optical-density reference sample.",
+    "value_base": 1100000000,
     "value_type": "derived",
-    "source_value_text": "~1 billion cells",
+    "source_value_text": "(11.0 ± 1.1) × 10⁸ cells per milliliter per OD unit (mean ± SD)",
     "source_unit": "cells",
-    "source_basis": "Dense laboratory culture on the order of a billion cells per milliliter.",
-    "derivation_note": "order-of-magnitude lab culture estimate",
+    "source_basis": "Volkmer and Heinemann measured cell concentration by flow cytometry and normalized it to the optical density of each sample. The second K-12 MG1655 row gives 11.0 × 10⁸ cells per milliliter per OD unit.",
+    "source_class": "official_dataset",
+    "source_locator": "Volkmer and Heinemann (2011), Table 1, second MG1655 row, OD-specific cell concentration column",
+    "derivation_note": "Use the reported concentration at one OD unit and multiply by the reference sample volume of 1 mL to get 1.1e9 cells.",
     "qualifiers": {
-      "assumption": "dense culture"
+      "scope": "1 mL optical-density reference for the study's E. coli K-12 MG1655 sample",
+      "optical_density": "OD at 600 nm normalized to 1 with the study's spectrophotometer",
+      "method": "Flow-cytometry cell count normalized by optical density"
     }
   },
   {
@@ -237,22 +241,46 @@
     "source_locator": "Azevedo et al. (2009), abstract and results, whole-brain counts"
   },
   {
-    "canonical_name": "A mature oak tree",
+    "canonical_name": "Guard cells in a mature oak leaf",
     "category": "biology",
     "dimension": "cell-count",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Oak",
+    "source_url": "https://scholars.direct/Articles/botany/jbr-7-023.pdf#page=5",
     "subject_key": "entity:cell-count:a-mature-oak-tree",
     "subject_type": "entity",
-    "summary": "A mature tree moves the scale into trillion-cell territory.",
-    "value_base": 1000000000000,
+    "summary": "About 3.4 million guard cells on the underside of one common oak leaf.",
+    "value_base": 3400000,
     "value_type": "derived",
-    "source_value_text": "~1e12 cells",
+    "source_value_text": "3,188 mm² mean leaf blade area and 531 stomata per mm² mean underside density, tree No. 3",
     "source_unit": "cells",
-    "source_basis": "Large trees contain trillions of cells across wood, leaves, and roots.",
-    "derivation_note": "tree cell count estimate",
+    "source_basis": "Nedukha measured blade area and stomatal density in leaves from four Quercus robur trees. Both means here come from tree No. 3, a sun-exposed oak of about 80 years. The study observed stomata on the lower surface only.",
+    "source_class": "official_dataset",
+    "source_locator": "Nedukha (2024), Tables 1–3, tree No. 3",
+    "derivation_note": "3,188 mm² × 531 stomata/mm² × 2 guard cells per stoma = 3,385,656 guard cells, rounded to 3.4 million.",
     "qualifiers": {
-      "assumption": "mature tree"
+      "scope": "Guard cells on the underside of one representative leaf blade from common oak tree No. 3",
+      "estimate": "Applies the mean density from microscopy fields in the second upper lobe to the mean area of the entire blade. Density can vary within and between leaves."
+    }
+  },
+  {
+    "canonical_name": "Human immune cells",
+    "category": "biology",
+    "dimension": "cell-count",
+    "display_eligible": true,
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/37871201/",
+    "subject_key": "scenario:cell-count:human-immune-cells",
+    "subject_type": "scenario",
+    "summary": "An estimated 1.8 trillion immune cells across the tissues of a 73 kg reference adult male.",
+    "value_base": 1800000000000,
+    "value_type": "derived",
+    "source_value_text": "1.8 × 10¹² immune cells (95% CI 1.5–2.3 × 10¹²)",
+    "source_unit": "cells",
+    "source_basis": "Sender et al. combined cell densities from the literature and tissue imaging with reference organ masses. They used methylation-based estimates to cross-check the literature-based densities.",
+    "source_class": "official_dataset",
+    "source_locator": "Sender et al. (2023), abstract and Figure 2 (whole-body count and tissue distribution)",
+    "qualifiers": {
+      "scope": "Major immune cell types across the tissues of a healthy 73 kg adult male reference body",
+      "statistic": "Model estimate with 95% confidence interval of 1.5–2.3 trillion cells"
     }
   },
   {
@@ -299,22 +327,26 @@
     "source_locator": "Estimation of the Number of Bacteria in the Body, Table 1 and Box 2"
   },
   {
-    "canonical_name": "A blue whale body",
+    "canonical_name": "A blue whale body (mass-scaled model)",
     "category": "biology",
     "dimension": "cell-count",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Blue_whale",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7428811/",
     "subject_key": "entity:cell-count:a-blue-whale-body",
     "subject_type": "entity",
-    "summary": "A blue whale pushes the cell-count scale toward the top of animal life.",
-    "value_base": 100000000000000,
+    "summary": "About 80 quadrillion cells for a 150-tonne blue whale if it had as many cells per kilogram as a reference human.",
+    "value_base": 80000000000000000,
     "value_type": "derived",
-    "source_value_text": "~1e14 cells",
+    "source_value_text": "150,000 kg model whale and ≈36 trillion cells per 70 kg reference human",
     "source_unit": "cells",
-    "source_basis": "A very large mammal has an enormous cell count.",
-    "derivation_note": "body cell count estimate",
+    "source_basis": "Nunney's cancer-risk model uses a 150,000 kg blue whale and assumes tissue cell counts scale in proportion to body mass. Applying that proportional rule to the whole body with Hatton et al.'s human cell inventory gives this scenario.",
+    "source_class": "official_dataset",
+    "source_locator": "Nunney (2020), section 2.2 (model species and scaling assumption). Hatton et al. (2023), abstract and Whole-Body Patterns of Cell Size and Count.",
+    "derivation_note": "(150,000 kg / 70 kg) × 3.6e13 cells = 7.71e16 cells, rounded to one significant figure.",
     "qualifiers": {
-      "assumption": "adult blue whale"
+      "scope": "Whole body of a hypothetical 150-tonne Balaenoptera musculus, excluding microbes",
+      "assumption": "Applies the whole-body human cells-per-kilogram ratio to a whale. Differences in tissue proportions and cell sizes could change the answer substantially.",
+      "human_reference_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10523466/"
     }
   },
   {
