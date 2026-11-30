@@ -1,11 +1,11 @@
 dimension: charge
 base_unit: coulombs
-dimension_description: Electric charge measures how much net positive or negative charge a system carries. This version now leans toward perspective-giving examples like static shocks, lightning, thunderclouds, batteries, and the Faraday constant rather than long ladders of arbitrary capacitors. The goal is to connect microscopic charge, biology, atmospheric electricity, and stored electrical systems on one axis.
+dimension_description: This scale compares charge magnitudes, from a single proton to the charge a grid battery can move through its terminals. A rubbed balloon carries an imbalance of charge, a capacitor separates opposite charges, and a lightning flash transfers charge. Battery capacity adds up the charge delivered over a discharge.
 related_resources:
 - name: Electric charge
-  url: https://en.wikipedia.org/wiki/Electric_charge
+  url: https://openstax.org/books/university-physics-volume-2/pages/5-1-electric-charge
 - name: Coulomb
-  url: https://en.wikipedia.org/wiki/Coulomb
+  url: https://www.nist.gov/pml/special-publication-330/sp-330-section-2
 show_limitations: true
 units:
 - conversion_factor: 1.0
@@ -38,7 +38,7 @@ units:
   description: Milliampere-hours are useful for small batteries and portable electronics.
 - name: Planck charges
   symbol: q_P
-  conversion_factor: 5.331089733701478e+17
+  conversion_factor: 5.3317806096249434e+17
   description: Planck charge is the natural electromagnetic charge scale.
 required_min_items: 24
 preferred_target_items: 50
@@ -53,14 +53,14 @@ items:
 - id: obs:charge:entity-elementary-charge
   name: Elementary charge
   value: 1.602176634e-19
-  description: The elementary charge is the magnitude of charge carried by a single proton or electron.
+  description: A proton carries one positive elementary charge, and an electron carries the same amount with a negative sign. Since 2019 the [International System of Units](https://www.bipm.org/en/measurement-units) has fixed that amount exactly, so counting charges can define a current. A current of one ampere corresponds to a flow of about 6.24 billion billion elementary charges each second.
   description_format: markdown
-  summary_short: The elementary charge is the magnitude of charge carried by a single proton or electron.
-  description_medium: The elementary charge is the magnitude of charge carried by a single proton or electron.
+  summary_short: The elementary charge is the magnitude shared by the proton and electron.
+  description_medium: A proton carries one positive elementary charge, and an electron carries the same amount with a negative sign. Since 2019 the [International System of Units](https://www.bipm.org/en/measurement-units) has fixed that amount exactly, so counting charges can define a current. A current of one ampere corresponds to a flow of about 6.24 billion billion elementary charges each second.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -68,22 +68,23 @@ items:
     canonical_name: Elementary charge
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
-      derivation_note: Defined constant e.
+      derivation_note: Exact SI defining value of e.
       method: derived
       original_value_text: '1.602176634e-19'
-      source_basis: SI defined constant for the magnitude of the elementary charge.
+      source_basis: The SI fixes the numerical value of the elementary charge in coulombs.
+      source_locator: SI defining constants, elementary charge e
       source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Elementary_charge
-      source_value_text: 1.602176634e-19 C
-  source: https://en.wikipedia.org/wiki/Elementary_charge
+      source_url: https://www.bipm.org/en/measurement-units/si-defining-constants
+      source_value_text: 1.602176634 × 10⁻¹⁹ C (exact)
+  source: https://www.bipm.org/en/measurement-units/si-defining-constants
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-elementary-charge
-    url: https://en.wikipedia.org/wiki/Elementary_charge
-    title: Elementary charge
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-bipm-org-en-measurement-units-si-defining-constants
+    url: https://www.bipm.org/en/measurement-units/si-defining-constants
+    title: si-defining-constants
+    publisher: www.bipm.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -99,18 +100,18 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: fundamental charge magnitude
+    measurement: elementary charge magnitude
 - id: obs:charge:entity-alpha-particle-charge
   name: Alpha particle charge
   value: 3.204353268e-19
-  description: An alpha particle carries two positive elementary charges.
+  description: An alpha particle is a helium nucleus made of two protons and two neutrons. Each proton contributes one positive elementary charge, while the neutrons contribute zero. As the particle travels through matter, its electric field can knock electrons loose in a process called [ionization](https://www.epa.gov/radiation/radiation-basics), leaving a trail of charged atoms and molecules.
   description_format: markdown
-  summary_short: An alpha particle carries two positive elementary charges.
-  description_medium: An alpha particle carries two positive elementary charges.
+  summary_short: A bare helium nucleus carries two positive elementary charges.
+  description_medium: An alpha particle is a helium nucleus made of two protons and two neutrons. Each proton contributes one positive elementary charge, while the neutrons contribute zero. As the particle travels through matter, its electric field can knock electrons loose in a process called [ionization](https://www.epa.gov/radiation/radiation-basics), leaving a trail of charged atoms and molecules.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -118,22 +119,23 @@ items:
     canonical_name: Alpha particle charge
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
-      derivation_note: Charge magnitude equals two elementary charges.
+      derivation_note: Multiply the exact SI elementary charge by the proton count.
       method: derived
       original_value_text: '3.204353268e-19'
-      source_basis: An alpha particle has charge +2e.
-      source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Alpha_particle
+      source_basis: The US Environmental Protection Agency identifies the alpha particle as a group of two protons and two neutrons with charge +2 e.
+      source_locator: Teacher Information, Alpha Particles
+      source_unit: e
+      source_url: https://www.epa.gov/radtown/radtown-radioactive-atom-teacher-information
       source_value_text: +2 e
-  source: https://en.wikipedia.org/wiki/Alpha_particle
+  source: https://www.epa.gov/radtown/radtown-radioactive-atom-teacher-information
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-alpha-particle
-    url: https://en.wikipedia.org/wiki/Alpha_particle
-    title: Alpha particle
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-epa-gov-radtown-radtown-radioactive-atom-teacher-information
+    url: https://www.epa.gov/radtown/radtown-radioactive-atom-teacher-information
+    title: radtown-radioactive-atom-teacher-information
+    publisher: www.epa.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -149,18 +151,19 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: particle charge
+    measurement: net particle charge magnitude
+    polarity: positive
 - id: obs:charge:entity-planck-charge
   name: Planck charge
-  value: 1.8755460372050785e-18
-  description: Planck charge is the natural charge scale formed from fundamental constants.
+  value: 1.8755460384e-18
+  description: The Planck charge gives electric charge a unit built from the speed of light, the Planck constant and the electric properties of empty space. It is about 11.7 times the charge magnitude of an electron. That ratio reflects the [fine-structure constant](https://physics.nist.gov/cgi-bin/cuu/Value?alph), a number without units that describes the strength of electromagnetic interactions.
   description_format: markdown
-  summary_short: Planck charge is the natural charge scale formed from fundamental constants.
-  description_medium: Planck charge is the natural charge scale formed from fundamental constants.
+  summary_short: The Planck charge is a natural unit about 11.7 times the elementary charge.
+  description_medium: The Planck charge gives electric charge a unit built from the speed of light, the Planck constant and the electric properties of empty space. It is about 11.7 times the charge magnitude of an electron. That ratio reflects the [fine-structure constant](https://physics.nist.gov/cgi-bin/cuu/Value?alph), a number without units that describes the strength of electromagnetic interactions.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -168,22 +171,23 @@ items:
     canonical_name: Planck charge
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
-      derivation_note: q_P = \sqrt{4\pi\varepsilon_0\hbar c}
+      derivation_note: q_P = e / sqrt(α) = sqrt(4π ε₀ ħ c). The approximate standard uncertainty from α is 1.4e−28 C.
       method: derived
-      original_value_text: '1.8755460372050785e-18'
-      source_basis: Derived from c, ħ, G, and ε0 using the Planck-unit charge scale.
+      original_value_text: '1.8755460384e-18'
+      source_basis: Conventional unrationalized Planck charge from CODATA 2022 constants.
+      source_locator: 2022 CODATA adjustment, Table XXXIII, elementary charge and fine-structure constant
       source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Planck_units
-      source_value_text: 1.8755460372050785e-18 C
-  source: https://en.wikipedia.org/wiki/Planck_units
+      source_url: https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf
+      source_value_text: e = 1.602176634 × 10⁻¹⁹ C (exact), α = 7.2973525643(11) × 10⁻³
+  source: https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-planck-units
-    url: https://en.wikipedia.org/wiki/Planck_units
-    title: Planck units
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-physics-nist-gov-cuu-pdf-jpcrd2022codata-pdf
+    url: https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf
+    title: JPCRD2022CODATA.pdf
+    publisher: physics.nist.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -199,18 +203,172 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: natural charge scale
-- id: obs:charge:scenario-static-cling-laundry-charge
-  name: Static cling from synthetic laundry
-  value: 5.0e-08
-  description: A crackling piece of static-clung laundry carries tens of nanocoulombs to microcoulombs of excess charge.
+    measurement: natural unit of charge
+- id: obs:charge:entity-uranium-nucleus-charge
+  name: Uranium nucleus charge
+  value: 1.47400250328e-17
+  description: Every uranium nucleus has 92 protons, so its positive charge is 46 times that of an alpha particle. The count stays at 92 across uranium [isotopes](https://www.nrc.gov/education-regulatory-research/glossary/isotope), which differ in their numbers of neutrons. In a neutral uranium atom, an equal number of electrons balances that nuclear charge, although the two kinds of charge occupy very different volumes.
   description_format: markdown
-  summary_short: A crackling piece of static-clung laundry carries tens of nanocoulombs to microcoulombs of excess charge.
-  description_medium: A crackling piece of static-clung laundry carries tens of nanocoulombs to microcoulombs of excess charge.
+  summary_short: The bare nucleus of any uranium isotope carries 92 positive elementary charges.
+  description_medium: Every uranium nucleus has 92 protons, so its positive charge is 46 times that of an alpha particle. The count stays at 92 across uranium [isotopes](https://www.nrc.gov/education-regulatory-research/glossary/isotope), which differ in their numbers of neutrons. In a neutral uranium atom, an equal number of electrons balances that nuclear charge, although the two kinds of charge occupy very different volumes.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Uranium nucleus charge
+    ingest_source: dataset/raw/curated/charge.json
+    source_trace:
+      derivation_note: Multiply uranium’s proton count by the exact SI elementary charge.
+      method: derived
+      original_value_text: '1.47400250328e-17'
+      source_basis: DOE nuclear physics training gives uranium’s atomic number as 92.
+      source_locator: DOE Radiological Control Technician training, Module 1.03, atomic number and uranium
+      source_unit: e
+      source_url: https://www.energy.gov/documents/doe-hdbk-1122-99studyguidemodule103pdf
+      source_value_text: 92 protons
+  source: https://www.energy.gov/documents/doe-hdbk-1122-99studyguidemodule103pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-energy-gov-documents-doe-hdbk-1122-99studyguidemodule103pdf
+    url: https://www.energy.gov/documents/doe-hdbk-1122-99studyguidemodule103pdf
+    title: doe-hdbk-1122-99studyguidemodule103pdf
+    publisher: www.energy.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-charge-json
+    url: repo://dataset/raw/curated/charge.json
+    title: dataset/raw/curated/charge.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: net charge magnitude of a bare uranium nucleus
+    polarity: positive
+- id: obs:charge:entity-laser-printer-toner-grain-charge
+  name: Laser printer toner grain charge
+  value: 2.22e-15
+  description: A laser printer can guide a fine powder with electric fields because each toner grain carries a tiny charge. In one study of [electrophotographic toner](https://en.wikipedia.org/wiki/Electrophotography), grains in one sample averaged just over two femtocoulombs, equivalent to roughly fourteen thousand elementary charges. That is enough for charged grains to follow the electrically patterned drum that transfers the image to paper.
+  description_format: markdown
+  summary_short: Sample A toner grains averaged 2.22 femtocoulombs of charge per grain.
+  description_medium: A laser printer can guide a fine powder with electric fields because each toner grain carries a tiny charge. In one study of [electrophotographic toner](https://en.wikipedia.org/wiki/Electrophotography), grains in one sample averaged just over two femtocoulombs, equivalent to roughly fourteen thousand elementary charges. That is enough for charged grains to follow the electrically patterned drum that transfers the image to paper.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Laser printer toner grain charge
+    ingest_source: dataset/raw/curated/charge.json
+    source_trace:
+      method: direct
+      original_value_text: '2.22e-15'
+      source_basis: The investigators measured individual grains and report the sample’s mean particle charge.
+      source_locator: Data Processing of Particle Size and Electric Charge of Electrophotographic Toner, Table 1, Sample A
+      source_unit: fC
+      source_url: https://www.imaging.org/common/uploaded%20files/pdfs/Papers/1997/RP-0-68/2308.pdf
+      source_value_text: 2.22 fC mean magnitude of negative charge
+  source: https://www.imaging.org/common/uploaded%20files/pdfs/Papers/1997/RP-0-68/2308.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-imaging-org-common-uploaded-20files-pdfs-papers-1997-rp-0-68-2308-pdf
+    url: https://www.imaging.org/common/uploaded%20files/pdfs/Papers/1997/RP-0-68/2308.pdf
+    title: 2308.pdf
+    publisher: www.imaging.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-charge-json
+    url: repo://dataset/raw/curated/charge.json
+    title: dataset/raw/curated/charge.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: mean particle charge magnitude of one toner sample
+    polarity: negative
+- id: obs:charge:entity-thunderstorm-raindrop-charge
+  name: Thunderstorm raindrop charge
+  value: 1.0e-11
+  description: A single raindrop can carry a tiny net charge out of a thundercloud. Aircraft measurements in New Mexico found drop charges typically near ten picocoulombs, about sixty million elementary charges and close to the limit of what the instrument could detect. Falling droplets can carry some of the [charge inside a cloud](https://ntrs.nasa.gov/citations/19820058793) from one layer to another.
+  description_format: markdown
+  summary_short: New Mexico storm flights found drop charges typically near ten picocoulombs in their sample.
+  description_medium: A single raindrop can carry a tiny net charge out of a thundercloud. Aircraft measurements in New Mexico found drop charges typically near ten picocoulombs, about sixty million elementary charges and close to the limit of what the instrument could detect. Falling droplets can carry some of the [charge inside a cloud](https://ntrs.nasa.gov/citations/19820058793) from one layer to another.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Thunderstorm raindrop charge
+    ingest_source: dataset/raw/curated/charge.json
+    source_trace:
+      method: direct
+      original_value_text: 1e-11
+      source_basis: The authors report individual precipitation drop charges measured during storm flights.
+      source_locator: Hugh J. Christian Jr., Thunderstorm Electric Fields, NASA CP-2145, PDF pages 134–135
+      source_unit: pC
+      source_url: https://ntrs.nasa.gov/api/citations/19800020464/downloads/19800020464.pdf#page=135
+      source_value_text: typical values close to 10 pC
+  source: https://ntrs.nasa.gov/api/citations/19800020464/downloads/19800020464.pdf#page=135
+  source_count: 2
+  sources:
+  - id: src:https-ntrs-nasa-gov-api-citations-19800020464-downloads-19800020464-pdf-page-135
+    url: https://ntrs.nasa.gov/api/citations/19800020464/downloads/19800020464.pdf#page=135
+    title: 19800020464.pdf
+    publisher: NASA
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-charge-json
+    url: repo://dataset/raw/curated/charge.json
+    title: dataset/raw/curated/charge.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    assumption: Airborne sample. About 10 pC is near the lower sensitivity of this instrument.
+    measurement: typical observed charge magnitude per drop in one airborne study
+- id: obs:charge:scenario-static-cling-laundry-charge
+  name: Static cling from synthetic laundry
+  value: 3.6e-07
+  description: Freshly washed clothes can cling after they rub together and transfer charge, a process called [contact electrification](https://en.wikipedia.org/wiki/Contact_electrification). In a controlled test, a washed and tumble-dried garment carried a little over a third of a microcoulomb after rubbing with acrylic. That small imbalance is enough to matter when fabric layers are close together, and the amount depends on the fabrics and humidity.
+  description_format: markdown
+  summary_short: A standardized test measured 0.36 microcoulomb on a washed garment rubbed with acrylic.
+  description_medium: Freshly washed clothes can cling after they rub together and transfer charge, a process called [contact electrification](https://en.wikipedia.org/wiki/Contact_electrification). In a controlled test, a washed and tumble-dried garment carried a little over a third of a microcoulomb after rubbing with acrylic. That small imbalance is enough to matter when fabric layers are close together, and the amount depends on the fabrics and humidity.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -219,20 +377,21 @@ items:
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
       method: direct
-      original_value_text: 5e-08
-      source_basis: Representative net charge in a static-cling laundry discharge.
-      source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Static_electricity
-      source_value_text: 50 nC
-  source: https://en.wikipedia.org/wiki/Static_electricity
+      original_value_text: '3.6e-07'
+      source_basis: KAKEN reports the charge on a washed and tumble-dried test garment after rubbing it with acrylic in the garment test.
+      source_locator: JIS T 8118, garment test example, acrylic rubbing fabric
+      source_unit: μC
+      source_url: https://www.kaken.or.jp/test/search/detail/104
+      source_value_text: 0.36 μC per garment
+  source: https://www.kaken.or.jp/test/search/detail/104
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-static-electricity
-    url: https://en.wikipedia.org/wiki/Static_electricity
-    title: Static electricity
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-kaken-or-jp-test-search-detail-104
+    url: https://www.kaken.or.jp/test/search/detail/104
+    title: '104'
+    publisher: www.kaken.or.jp
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -248,19 +407,19 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    assumption: order-of-magnitude representative value
-    measurement: net static charge
+    assumption: JIS T 8118 garment test, 20 °C and 40% relative humidity
+    measurement: measured net charge magnitude per garment after controlled rubbing
 - id: obs:charge:scenario-charge-rubbed-balloon
   name: Static charge on a rubbed balloon
-  value: 1.0e-07
-  description: A rubbed balloon can easily hold on the order of a hundred nanocoulombs of static charge.
+  value: 5.0e-07
+  description: Rub a balloon with fur and it can pick up electrons, leaving a negative charge on its surface. In a winter experiment, two small balloons pushed each other apart with enough force to estimate a typical charge of about half a microcoulomb using [Coulomb’s law](https://openstax.org/books/university-physics-volume-2/pages/5-3-coulombs-law). The repulsion weakened as the charge on the balloons gradually faded.
   description_format: markdown
-  summary_short: A rubbed balloon can easily hold on the order of a hundred nanocoulombs of static charge.
-  description_medium: A rubbed balloon can easily hold on the order of a hundred nanocoulombs of static charge.
+  summary_short: A fur-rubbed balloon started near half a microcoulomb in a winter experiment.
+  description_medium: Rub a balloon with fur and it can pick up electrons, leaving a negative charge on its surface. In a winter experiment, two small balloons pushed each other apart with enough force to estimate a typical charge of about half a microcoulomb using [Coulomb’s law](https://openstax.org/books/university-physics-volume-2/pages/5-3-coulombs-law). The repulsion weakened as the charge on the balloons gradually faded.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -268,21 +427,23 @@ items:
     canonical_name: Static charge on a rubbed balloon
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
-      method: direct
-      original_value_text: 1e-07
-      source_basis: Representative static charge scale for a rubbed balloon.
-      source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Static_electricity
-      source_value_text: 100 nC
-  source: https://en.wikipedia.org/wiki/Static_electricity
+      derivation_note: Read and round the first point of the small-balloon curve on the logarithmic charge axis. The study derives the geometric mean from the repulsive force.
+      method: derived
+      original_value_text: 5e-07
+      source_basis: Pantaleone inferred charge from the electrostatic repulsion of two suspended balloons.
+      source_locator: Section III, Figure 2, small balloon, initial winter reading
+      source_unit: μC
+      source_url: https://arxiv.org/abs/2611.08521v1
+      source_value_text: about 0.5 μC
+  source: https://arxiv.org/abs/2611.08521v1
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-static-electricity
-    url: https://en.wikipedia.org/wiki/Static_electricity
-    title: Static electricity
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-arxiv-org-abs-2611-08521v1
+    url: https://arxiv.org/abs/2611.08521v1
+    title: 2611.08521v1
+    publisher: arxiv.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -296,21 +457,22 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    assumption: order-of-magnitude representative value
-    measurement: net static charge
+    assumption: 7-inch size on package, fur rubbing, winter observation from a preprint
+    measurement: geometric mean of two same-size balloons’ net charge magnitudes
+    polarity: negative
 - id: obs:charge:scenario-charge-walking-carpet-esd
   name: Doorknob static shock
   value: 1.0e-06
-  description: A small static shock from touching a metal doorknob after walking on carpet.
+  description: Walking across carpet can leave your body electrically charged. As your hand approaches a metal doorknob, the electric field can turn the last sliver of air into a conducting path and release the charge in a brief [electrostatic discharge](https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/). A simple estimate gives about a microcoulomb for a person at ten thousand volts whose charge drains to ground.
   description_format: markdown
-  summary_short: A small static shock from touching a metal doorknob after walking on carpet.
-  description_medium: A small static shock from touching a metal doorknob after walking on carpet.
+  summary_short: An adult at 10 kilovolts can transfer about a microcoulomb to grounded metal.
+  description_medium: Walking across carpet can leave your body electrically charged. As your hand approaches a metal doorknob, the electric field can turn the last sliver of air into a conducting path and release the charge in a brief [electrostatic discharge](https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/). A simple estimate gives about a microcoulomb for a person at ten thousand volts whose charge drains to ground.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -318,21 +480,23 @@ items:
     canonical_name: Doorknob static shock
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
-      method: direct
+      derivation_note: Q = C × V = 100 pF × 10 kV.
+      method: derived
       original_value_text: 1e-06
-      source_basis: Representative transferred charge in a noticeable static discharge.
-      source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Electrostatic_discharge
-      source_value_text: 1 uC
-  source: https://en.wikipedia.org/wiki/Electrostatic_discharge
+      source_basis: NBS Technical Note 1314 gives an illustrative adult body capacitance and charged-person voltage.
+      source_locator: NBS Technical Note 1314, section 2, Pre-Discharge Effects and Discharge Current
+      source_unit: pF and kV
+      source_url: https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1314.pdf#page=13
+      source_value_text: 100 pF and 8–10 kV
+  source: https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1314.pdf#page=13
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-electrostatic-discharge
-    url: https://en.wikipedia.org/wiki/Electrostatic_discharge
-    title: Electrostatic discharge
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-nvlpubs-nist-gov-nistpubs-legacy-tn-nbstechnicalnote1314-pdf-page-13
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1314.pdf#page=13
+    title: nbstechnicalnote1314.pdf
+    publisher: nvlpubs.nist.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -346,21 +510,21 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    assumption: order-of-magnitude representative value
-    measurement: discharge transferred charge
+    assumption: Adult body model with nearly complete discharge to grounded metal
+    measurement: estimated charge transferred in a spark to grounded metal
 - id: obs:charge:entity-van-de-graaff-dome-charge
   name: Van de Graaff generator dome charge
-  value: 1.0e-05
-  description: A classroom Van de Graaff generator can hold around ten microcoulombs on its dome.
+  value: 5.6e-06
+  description: A Van de Graaff generator uses a moving belt to carry charge to a metal dome. The rounded dome spreads that charge over its surface, and a wider dome has greater [capacitance](https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance), so it can hold more charge at the same voltage. A classroom generator’s quarter-metre dome holds roughly six microcoulombs at its advertised maximum in an isolated-sphere estimate.
   description_format: markdown
-  summary_short: A classroom Van de Graaff generator can hold around ten microcoulombs on its dome.
-  description_medium: A classroom Van de Graaff generator can hold around ten microcoulombs on its dome.
+  summary_short: An isolated-sphere estimate gives 5.6 microcoulombs for the PASCO SE-8691 dome.
+  description_medium: A Van de Graaff generator uses a moving belt to carry charge to a metal dome. The rounded dome spreads that charge over its surface, and a wider dome has greater [capacitance](https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance), so it can hold more charge at the same voltage. A classroom generator’s quarter-metre dome holds roughly six microcoulombs at its advertised maximum in an isolated-sphere estimate.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -368,21 +532,23 @@ items:
     canonical_name: Van de Graaff generator dome charge
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
-      method: direct
-      original_value_text: 1e-05
-      source_basis: Representative Van de Graaff dome charge.
-      source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Van_de_Graaff_generator
-      source_value_text: 10 uC
-  source: https://en.wikipedia.org/wiki/Van_de_Graaff_generator
+      derivation_note: Use Q = 4π ε₀ r V with r = 0.125 m and V = 400 kV, then round to 5.6 μC.
+      method: derived
+      original_value_text: '5.6e-06'
+      source_basis: PASCO specifies the size and approximate voltage of this demonstration generator.
+      source_locator: Product Summary, SE-8691 dome diameter and approximate maximum voltage
+      source_unit: cm and kV
+      source_url: https://www.pasco.com/products/lab-apparatus/electricity-and-magnetism/electrostatics-and-electric-fields/van-de-graaff-generator-high-voltage
+      source_value_text: 25 cm diameter, about 400 kV
+  source: https://www.pasco.com/products/lab-apparatus/electricity-and-magnetism/electrostatics-and-electric-fields/van-de-graaff-generator-high-voltage
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-van-de-graaff-generator
-    url: https://en.wikipedia.org/wiki/Van_de_Graaff_generator
-    title: Van de Graaff generator
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-pasco-com-products-lab-apparatus-electricity-and-magnetism-electrostatics-and-electric-fields-van-de-graaff-generator-high-voltage
+    url: https://www.pasco.com/products/lab-apparatus/electricity-and-magnetism/electrostatics-and-electric-fields/van-de-graaff-generator-high-voltage
+    title: van-de-graaff-generator-high-voltage
+    publisher: www.pasco.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -396,71 +562,21 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    assumption: order-of-magnitude representative value
-    measurement: stored dome charge
-- id: obs:charge:entity-tesla-coil-terminal-charge
-  name: Tesla coil terminal charge
-  value: 5.0e-05
-  description: A tabletop Tesla coil terminal can carry only tens of microcoulombs despite its dramatic discharges.
-  description_format: markdown
-  summary_short: A tabletop Tesla coil terminal can carry only tens of microcoulombs despite its dramatic discharges.
-  description_medium: A tabletop Tesla coil terminal can carry only tens of microcoulombs despite its dramatic discharges.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Tesla coil terminal charge
-    ingest_source: dataset/raw/curated/charge.json
-    source_trace:
-      method: direct
-      original_value_text: 5e-05
-      source_basis: Representative Tesla-coil terminal charge.
-      source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Tesla_coil
-      source_value_text: 50 uC
-  source: https://en.wikipedia.org/wiki/Tesla_coil
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-tesla-coil
-    url: https://en.wikipedia.org/wiki/Tesla_coil
-    title: Tesla coil
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-charge-json
-    url: repo://dataset/raw/curated/charge.json
-    title: dataset/raw/curated/charge.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    assumption: order-of-magnitude representative value
-    measurement: terminal charge
+    assumption: Isolated conducting sphere. Supports, nearby walls and air leakage can affect the actual dome charge.
+    measurement: estimated net charge magnitude on the dome near maximum voltage
 - id: obs:charge:entity-electric-eel-discharge-charge
   name: Electric eel discharge packet charge
-  value: 0.002
-  description: An electric eel pulse moves a noticeable packet of charge through surrounding water.
+  value: 3.0e-05
+  description: An electric eel’s electric organ releases a volley of brief pulses. In one experiment with a juvenile eel, the recorded current passed about thirty microcoulombs through a researcher’s arm in a single strong pulse. Each pulse adds to the charge moved over the whole volley, and the amount depends on how easily current can flow through the target and back to the water.
   description_format: markdown
-  summary_short: An electric eel pulse moves a noticeable packet of charge through surrounding water.
-  description_medium: An electric eel pulse moves a noticeable packet of charge through surrounding water.
+  summary_short: One strong pulse in a juvenile eel’s defensive volley transferred roughly thirty microcoulombs through the measured circuit.
+  description_medium: An electric eel’s electric organ releases a volley of brief pulses. In one experiment with a juvenile eel, the recorded current passed about thirty microcoulombs through a researcher’s arm in a single strong pulse. Each pulse adds to the charge moved over the whole volley, and the amount depends on how easily current can flow through the target and back to the water.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -468,20 +584,74 @@ items:
     canonical_name: Electric eel discharge packet charge
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
+      derivation_note: Calibrate the red current trace from the 0–50 mA axis and 50 ms bar. Integrate across the selected pulse to obtain about 34 μC, displayed to one significant figure.
       method: derived
-      original_value_text: '0.002'
-      source_basis: Order-of-magnitude charge transfer in one strong electric-eel pulse.
-      source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Electric_eel
-      source_value_text: about 2 mC
-  source: https://en.wikipedia.org/wiki/Electric_eel
+      original_value_text: 3e-05
+      source_basis: Catania records the current through a human arm during the defensive leap of one juvenile electric eel.
+      source_locator: Catania (2017), Figure 2D, one high-amplitude pulse around 320 ms into the plotted trace
+      source_unit: mA and ms
+      source_url: https://cdn.vanderbilt.edu/vu-wordpress-0/wp-content/uploads/sites/182/2018/04/19174939/2017-Power-Transfer-to-a-Human-during-an-Electric-Eel%E2%80%99s-Shocking-Leap.pdf#page=4
+      source_value_text: Current trace with 43 mA reported peak and a 50 ms time bar
+  source: https://cdn.vanderbilt.edu/vu-wordpress-0/wp-content/uploads/sites/182/2018/04/19174939/2017-Power-Transfer-to-a-Human-during-an-Electric-Eel%E2%80%99s-Shocking-Leap.pdf#page=4
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-electric-eel
-    url: https://en.wikipedia.org/wiki/Electric_eel
-    title: Electric eel
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-cdn-vanderbilt-edu-vu-wordpress-0-wp-content-uploads-sites-182-2018-04-19174939-2017-power-transfer-to-a-human-during-an-electric-eel-e2-80-99s-shocking-leap-pdf-page-4
+    url: https://cdn.vanderbilt.edu/vu-wordpress-0/wp-content/uploads/sites/182/2018/04/19174939/2017-Power-Transfer-to-a-Human-during-an-Electric-Eel%E2%80%99s-Shocking-Leap.pdf#page=4
+    title: 2017-Power-Transfer-to-a-Human-during-an-Electric-Eel’s-Shocking-Leap.pdf
+    publisher: cdn.vanderbilt.edu
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-charge-json
+    url: repo://dataset/raw/curated/charge.json
+    title: dataset/raw/curated/charge.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    assumption: Approximate integration of the published figure for this animal and current path
+    measurement: charge transferred through the arm during one strong pulse
+- id: obs:charge:entity-tesla-coil-terminal-charge
+  name: Tesla coil terminal charge
+  value: 5.0e-05
+  description: A Tesla coil drives its top terminal with a rapidly alternating voltage. The terminal’s small [capacitance](https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance) means a peak of two million volts can correspond to only about 50 microcoulombs in a high-voltage example. The terminal’s charge reverses sign as the voltage swings, and its changing electric field can launch bright discharges into the air.
+  description_format: markdown
+  summary_short: A 25-picofarad Tesla coil terminal at a 2-megavolt peak carries about 50 microcoulombs.
+  description_medium: A Tesla coil drives its top terminal with a rapidly alternating voltage. The terminal’s small [capacitance](https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance) means a peak of two million volts can correspond to only about 50 microcoulombs in a high-voltage example. The terminal’s charge reverses sign as the voltage swings, and its changing electric field can launch bright discharges into the air.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Tesla coil terminal charge
+    ingest_source: dataset/raw/curated/charge.json
+    source_trace:
+      derivation_note: Q_peak ≈ C_top × V_peak. Use 25 pF and 2 MV as illustrative values within the cited ranges.
+      method: derived
+      original_value_text: 5e-05
+      source_basis: The research thesis gives typical terminal capacitances and a range of secondary voltages.
+      source_locator: Denicolai, Tesla Transformer for Experimentation and Research, section 2.1
+      source_unit: pF and kV
+      source_url: https://www.eltem.fi/lthesis.pdf
+      source_value_text: 15–30 pF, 100 kV to several MV
+  source: https://www.eltem.fi/lthesis.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-eltem-fi-lthesis-pdf
+    url: https://www.eltem.fi/lthesis.pdf
+    title: lthesis.pdf
+    publisher: www.eltem.fi
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -498,19 +668,19 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    assumption: order-of-magnitude representative value
-    measurement: pulse charge transfer
+    assumption: Lumped terminal-to-ground capacitance and illustrative pre-discharge peak voltage
+    measurement: illustrative instantaneous peak charge magnitude at the top terminal
 - id: obs:charge:entity-camera-flash-capacitor-charge
   name: Camera flash capacitor charge
-  value: 0.033
-  description: A photographic flash capacitor can hold a visible burst of charge before discharge.
+  value: 0.1155
+  description: A camera flash can gather charge slowly and release it in a fraction of a second. A photographic flash capacitor of this size has about a tenth of a coulomb on each plate, with opposite signs, when fully charged to its rated voltage. The sudden discharge through a [xenon flash tube](https://www.hamamatsu.com/us/en/product/light-and-radiation-sources/lamp/xe-f.html) turns that short electrical pulse into a burst of light.
   description_format: markdown
-  summary_short: A photographic flash capacitor can hold a visible burst of charge before discharge.
-  description_medium: A photographic flash capacitor can hold a visible burst of charge before discharge.
+  summary_short: A 330-microfarad photoflash capacitor holds about 0.12 coulomb per plate at its rated voltage.
+  description_medium: A camera flash can gather charge slowly and release it in a fraction of a second. A photographic flash capacitor of this size has about a tenth of a coulomb on each plate, with opposite signs, when fully charged to its rated voltage. The sudden discharge through a [xenon flash tube](https://www.hamamatsu.com/us/en/product/light-and-radiation-sources/lamp/xe-f.html) turns that short electrical pulse into a burst of light.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -518,22 +688,23 @@ items:
     canonical_name: Camera flash capacitor charge
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
-      derivation_note: Q = C x V
+      derivation_note: Q = C × V = 330 μF × 350 V.
       method: derived
-      original_value_text: '0.033'
-      source_basis: Representative flash capacitor charge derived from capacitance and voltage.
-      source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Flash_(photography)
-      source_value_text: 330 uF x 100 V
-  source: https://en.wikipedia.org/wiki/Flash_(photography)
+      original_value_text: '0.1155'
+      source_basis: FTCAP specifies this combination for a photoflash capacitor.
+      source_locator: FTCAP Photoflash capacitors, axial case table, 350 V and 330 μF row
+      source_unit: μF and V
+      source_url: https://www.mersen.com/sites/default/files/files_imported_ep/Data%20Sheet_Axial%20photo%20flash%20capacitors.pdf
+      source_value_text: 330 μF at 350 V
+  source: https://www.mersen.com/sites/default/files/files_imported_ep/Data%20Sheet_Axial%20photo%20flash%20capacitors.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-flash-photography
-    url: https://en.wikipedia.org/wiki/Flash_(photography)
-    title: Flash (photography)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-mersen-com-sites-default-files-files-imported-ep-data-20sheet-axial-20photo-20flash-20capacitors-pdf
+    url: https://www.mersen.com/sites/default/files/files_imported_ep/Data%20Sheet_Axial%20photo%20flash%20capacitors.pdf
+    title: Data Sheet Axial photo flash capacitors.pdf
+    publisher: www.mersen.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -549,18 +720,19 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: stored flash charge
+    assumption: At rated voltage with nominal capacitance
+    measurement: nominal charge magnitude on either plate at rated voltage
 - id: obs:charge:entity-defibrillator-capacitor-charge
   name: Defibrillator capacitor charge
   value: 0.4
-  description: Defibrillator capacitors store enough charge for a short, high-energy pulse.
+  description: An external defibrillator charges a [capacitor](https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance) before delivering a short pulse to interrupt a dangerous heart rhythm. A conventional capacitor at the upper end of the cited capacitance range can hold about four tenths of a coulomb on each plate, with opposite signs. The pulse circuitry shapes the current and determines how much charge actually passes through the patient.
   description_format: markdown
-  summary_short: Defibrillator capacitors store enough charge for a short, high-energy pulse.
-  description_medium: Defibrillator capacitors store enough charge for a short, high-energy pulse.
+  summary_short: A 200-microfarad defibrillator capacitor charged to 2,000 volts has 0.4 coulomb per plate.
+  description_medium: An external defibrillator charges a [capacitor](https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance) before delivering a short pulse to interrupt a dangerous heart rhythm. A conventional capacitor at the upper end of the cited capacitance range can hold about four tenths of a coulomb on each plate, with opposite signs. The pulse circuitry shapes the current and determines how much charge actually passes through the patient.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -568,21 +740,22 @@ items:
     canonical_name: Defibrillator capacitor charge
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
-      derivation_note: Q = C x V
+      derivation_note: Q = C × V = 200 μF × 2000 V.
       method: derived
       original_value_text: '0.4'
-      source_basis: Representative capacitor charge for a defibrillator discharge.
-      source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Defibrillator
-      source_value_text: 200 uF x 2000 V
-  source: https://en.wikipedia.org/wiki/Defibrillator
+      source_basis: The Philips patent describes capacitances and voltage ratings of conventional external defibrillator storage capacitors.
+      source_locator: Description, conventional external defibrillator storage capacitors
+      source_unit: μF and V
+      source_url: https://patents.google.com/patent/US20080319495A1/en
+      source_value_text: 100–200 μF rated for approximately 2000 V
+  source: https://patents.google.com/patent/US20080319495A1/en
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-defibrillator
-    url: https://en.wikipedia.org/wiki/Defibrillator
-    title: Defibrillator
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-patents-google-com-patent-us20080319495a1-en
+    url: https://patents.google.com/patent/US20080319495A1/en
+    title: en
+    publisher: patents.google.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -599,18 +772,19 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: stored capacitor charge
+    assumption: Illustrative upper-capacitance example at the stated voltage rating
+    measurement: illustrative stored charge magnitude per plate before discharge
 - id: obs:charge:scenario-charge-1f-supercapacitor-2-7v
   name: Small supercapacitor stored charge
   value: 2.7
-  description: A one-farad supercapacitor at 2.7 volts stores a few coulombs.
+  description: This small Eaton supercapacitor separates nearly three coulombs of opposite charge between its electrodes at its rated voltage. Inside, ions in the electrolyte gather close to the surfaces of porous electrodes, forming an [electric double layer](https://goldbook.iupac.org/terms/view/14008). The large contact area and tiny separation let a component about the size of a shirt button hold several times the charge of a defibrillator capacitor example.
   description_format: markdown
-  summary_short: A one-farad supercapacitor at 2.7 volts stores a few coulombs.
-  description_medium: A one-farad supercapacitor at 2.7 volts stores a few coulombs.
+  summary_short: A one-farad Eaton supercapacitor holds about 2.7 coulombs per electrode at rated voltage.
+  description_medium: This small Eaton supercapacitor separates nearly three coulombs of opposite charge between its electrodes at its rated voltage. Inside, ions in the electrolyte gather close to the surfaces of porous electrodes, forming an [electric double layer](https://goldbook.iupac.org/terms/view/14008). The large contact area and tiny separation let a component about the size of a shirt button hold several times the charge of a defibrillator capacitor example.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -618,22 +792,23 @@ items:
     canonical_name: Small supercapacitor stored charge
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
-      derivation_note: Q = C x V
+      derivation_note: Nominal Q = C × V = 1 F × 2.7 V.
       method: derived
       original_value_text: '2.7'
-      source_basis: Derived from the capacitor relation Q = C V.
-      source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Supercapacitor
-      source_value_text: 1 F x 2.7 V
-  source: https://en.wikipedia.org/wiki/Supercapacitor
+      source_basis: Eaton lists a 1 F nominal capacitance and a 2.7 V maximum operating voltage.
+      source_locator: Technical Data 4376, HV0810-2R7105-R row
+      source_unit: F and V
+      source_url: https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/data-sheet/eaton-hv-supercapacitors-cylindrical-cells-data-sheet.pdf
+      source_value_text: 1 F at 2.7 V
+  source: https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/data-sheet/eaton-hv-supercapacitors-cylindrical-cells-data-sheet.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-supercapacitor
-    url: https://en.wikipedia.org/wiki/Supercapacitor
-    title: Supercapacitor
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-eaton-com-content-dam-eaton-products-electronic-components-resources-data-sheet-eaton-hv-supercapacitors-cylindrical-cells-data-sheet-pdf
+    url: https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/data-sheet/eaton-hv-supercapacitors-cylindrical-cells-data-sheet.pdf
+    title: eaton-hv-supercapacitors-cylindrical-cells-data-sheet.pdf
+    publisher: www.eaton.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -649,18 +824,19 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: stored capacitor charge
+    assumption: Nominal capacitance at the maximum operating voltage
+    measurement: nominal charge magnitude per electrode at rated voltage
 - id: obs:charge:scenario-charge-lightning-bolt-charge-transfer
   name: Lightning bolt charge transfer
-  value: 5.0
-  description: A single lightning stroke moves only a few coulombs, which is surprisingly little compared with its voltage and power.
+  value: 5.2
+  description: When the first lightning channel connects a cloud to the ground, a bright [return stroke](https://www.weather.gov/mlb/what_is_lightning) travels back up the channel. The first stroke transferred a median of 5.2 coulombs in a set of Swiss tower measurements. The current can reach tens of thousands of amperes even though the strongest part of the pulse lasts only a fraction of a millisecond.
   description_format: markdown
-  summary_short: A single lightning stroke moves only a few coulombs, which is surprisingly little compared with its voltage and power.
-  description_medium: A single lightning stroke moves only a few coulombs, which is surprisingly little compared with its voltage and power.
+  summary_short: The median first negative stroke in the Swiss tower measurements transferred 5.2 coulombs.
+  description_medium: When the first lightning channel connects a cloud to the ground, a bright [return stroke](https://www.weather.gov/mlb/what_is_lightning) travels back up the channel. The first stroke transferred a median of 5.2 coulombs in a set of Swiss tower measurements. The current can reach tens of thousands of amperes even though the strongest part of the pulse lasts only a fraction of a millisecond.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -668,21 +844,22 @@ items:
     canonical_name: Lightning bolt charge transfer
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
-      method: derived
-      original_value_text: '5.0'
-      source_basis: Representative charge transfer in one lightning return stroke.
+      method: direct
+      original_value_text: '5.2'
+      source_basis: Berger, Anderson and Kröninger integrated tower current waveforms at Monte San Salvatore, Switzerland.
+      source_locator: Berger et al. (1975), Table I, printed page 27, Charge for negative first strokes, 50% exceedance
       source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Lightning
-      source_value_text: about 5 C
-  source: https://en.wikipedia.org/wiki/Lightning
+      source_url: https://fkh.ch/wp-content/uploads/2014/07/1975_Berger_Coups-de-foudre-lightning-flashes_s.23-37.pdf#page=5
+      source_value_text: 5.2 C median (93 first strokes)
+  source: https://fkh.ch/wp-content/uploads/2014/07/1975_Berger_Coups-de-foudre-lightning-flashes_s.23-37.pdf#page=5
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-lightning
-    url: https://en.wikipedia.org/wiki/Lightning
-    title: Lightning
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-fkh-ch-wp-content-uploads-2014-07-1975-berger-coups-de-foudre-lightning-flashes-s-23-37-pdf-page-5
+    url: https://fkh.ch/wp-content/uploads/2014/07/1975_Berger_Coups-de-foudre-lightning-flashes_s.23-37.pdf#page=5
+    title: 1975 Berger Coups-de-foudre-lightning-flashes s.23-37.pdf
+    publisher: fkh.ch
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -696,21 +873,21 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: derived
+  value_type: measured
   qualifiers:
-    assumption: order-of-magnitude representative value
-    measurement: stroke charge transfer
+    measurement: median charge transfer magnitude for the first stroke of a negative ground flash
+    polarity: negative
 - id: obs:charge:scenario-charge-cloud-to-ground-lightning-charge
   name: Cloud-to-ground lightning charge
-  value: 10.0
-  description: A lightning stroke can transfer a noticeable fraction of a coulomb to a few coulombs of charge.
+  value: 7.5
+  description: A negative cloud-to-ground flash can flicker as several [return strokes](https://www.weather.gov/mlb/what_is_lightning) follow the first connection to Earth. Over the lifetime of the entire flash, the Swiss tower measurements gave a median transfer of 7.5 coulombs. The total includes charge that continues to flow between or after the bright strokes, so the flash can keep moving charge after its brightest moment.
   description_format: markdown
-  summary_short: A lightning stroke can transfer a noticeable fraction of a coulomb to a few coulombs of charge.
-  description_medium: A lightning stroke can transfer a noticeable fraction of a coulomb to a few coulombs of charge.
+  summary_short: Complete negative flashes in the Swiss tower measurements transferred a median of 7.5 coulombs.
+  description_medium: A negative cloud-to-ground flash can flicker as several [return strokes](https://www.weather.gov/mlb/what_is_lightning) follow the first connection to Earth. Over the lifetime of the entire flash, the Swiss tower measurements gave a median transfer of 7.5 coulombs. The total includes charge that continues to flow between or after the bright strokes, so the flash can keep moving charge after its brightest moment.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -719,20 +896,21 @@ items:
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
       method: direct
-      original_value_text: '10.0'
-      source_basis: Representative cloud-to-ground lightning charge transfer.
+      original_value_text: '7.5'
+      source_basis: Berger, Anderson and Kröninger integrated tower current waveforms at Monte San Salvatore, Switzerland.
+      source_locator: Berger et al. (1975), Table I, printed page 27, Charge for negative flashes, 50% exceedance
       source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Lightning
-      source_value_text: about 10 C
-  source: https://en.wikipedia.org/wiki/Lightning
+      source_url: https://fkh.ch/wp-content/uploads/2014/07/1975_Berger_Coups-de-foudre-lightning-flashes_s.23-37.pdf#page=5
+      source_value_text: 7.5 C median (94 complete flashes)
+  source: https://fkh.ch/wp-content/uploads/2014/07/1975_Berger_Coups-de-foudre-lightning-flashes_s.23-37.pdf#page=5
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-lightning
-    url: https://en.wikipedia.org/wiki/Lightning
-    title: Lightning
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-fkh-ch-wp-content-uploads-2014-07-1975-berger-coups-de-foudre-lightning-flashes-s-23-37-pdf-page-5
+    url: https://fkh.ch/wp-content/uploads/2014/07/1975_Berger_Coups-de-foudre-lightning-flashes_s.23-37.pdf#page=5
+    title: 1975 Berger Coups-de-foudre-lightning-flashes s.23-37.pdf
+    publisher: fkh.ch
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -748,19 +926,19 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    assumption: order-of-magnitude representative value
-    measurement: charge transfer
+    measurement: median charge transfer magnitude over a complete negative cloud-to-ground flash
+    polarity: negative
 - id: obs:charge:entity-lightning-stroke-charge
   name: Transferred charge in a lightning stroke
-  value: 15.0
-  description: A typical lightning stroke transfers only tens of coulombs even though the currents are enormous.
+  value: 16.0
+  description: A positive lightning [return stroke](https://www.weather.gov/mlb/what_is_lightning) delivers positive charge to the ground. The brief impulse transferred a median of 16 coulombs in 25 single-stroke flashes measured at Swiss towers. A weaker continuing current can carry additional charge after the bright pulse, which is why the charge delivered over an entire positive flash may be much larger.
   description_format: markdown
-  summary_short: A typical lightning stroke transfers only tens of coulombs even though the currents are enormous.
-  description_medium: A typical lightning stroke transfers only tens of coulombs even though the currents are enormous.
+  summary_short: In a Swiss sample, a positive return stroke transferred a median of 16 coulombs during the impulse.
+  description_medium: A positive lightning [return stroke](https://www.weather.gov/mlb/what_is_lightning) delivers positive charge to the ground. The brief impulse transferred a median of 16 coulombs in 25 single-stroke flashes measured at Swiss towers. A weaker continuing current can carry additional charge after the bright pulse, which is why the charge delivered over an entire positive flash may be much larger.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -769,20 +947,21 @@ items:
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
       method: direct
-      original_value_text: '15.0'
-      source_basis: Representative transferred charge for a lightning stroke.
+      original_value_text: '16.0'
+      source_basis: Berger, Anderson and Kröninger integrated tower current waveforms at Monte San Salvatore, Switzerland.
+      source_locator: Berger et al. (1975), Table I, printed page 27, Impulse charge for positive flashes, 50% exceedance
       source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Lightning
-      source_value_text: '15'
-  source: https://en.wikipedia.org/wiki/Lightning
+      source_url: https://fkh.ch/wp-content/uploads/2014/07/1975_Berger_Coups-de-foudre-lightning-flashes_s.23-37.pdf#page=5
+      source_value_text: 16 C median impulse charge (25 positive single-stroke flashes)
+  source: https://fkh.ch/wp-content/uploads/2014/07/1975_Berger_Coups-de-foudre-lightning-flashes_s.23-37.pdf#page=5
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-lightning
-    url: https://en.wikipedia.org/wiki/Lightning
-    title: Lightning
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-fkh-ch-wp-content-uploads-2014-07-1975-berger-coups-de-foudre-lightning-flashes-s-23-37-pdf-page-5
+    url: https://fkh.ch/wp-content/uploads/2014/07/1975_Berger_Coups-de-foudre-lightning-flashes_s.23-37.pdf#page=5
+    title: 1975 Berger Coups-de-foudre-lightning-flashes s.23-37.pdf
+    publisher: fkh.ch
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -798,19 +977,20 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    assumption: representative lightning stroke
-    measurement: transferred charge
+    assumption: Impulse only, excluding continuing current
+    measurement: median impulse charge transfer magnitude of a positive return stroke
+    polarity: positive
 - id: obs:charge:scenario-charge-10f-supercapacitor-2-7v
   name: Large supercapacitor stored charge
   value: 27.0
-  description: A ten-farad supercapacitor at 2.7 volts holds a few dozen coulombs.
+  description: This 10-farad Eaton supercapacitor holds ten times the charge of the one-farad example at the same voltage. With an [electric double layer](https://goldbook.iupac.org/terms/view/14008) at each porous electrode, the cell separates about 27 coulombs at its rated voltage. The total charge it can deliver in a circuit depends on how far the voltage is allowed to fall during discharge.
   description_format: markdown
-  summary_short: A ten-farad supercapacitor at 2.7 volts holds a few dozen coulombs.
-  description_medium: A ten-farad supercapacitor at 2.7 volts holds a few dozen coulombs.
+  summary_short: A ten-farad Eaton supercapacitor holds about 27 coulombs per electrode at rated voltage.
+  description_medium: This 10-farad Eaton supercapacitor holds ten times the charge of the one-farad example at the same voltage. With an [electric double layer](https://goldbook.iupac.org/terms/view/14008) at each porous electrode, the cell separates about 27 coulombs at its rated voltage. The total charge it can deliver in a circuit depends on how far the voltage is allowed to fall during discharge.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -818,22 +998,23 @@ items:
     canonical_name: Large supercapacitor stored charge
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
-      derivation_note: Q = C x V
+      derivation_note: Nominal Q = C × V = 10 F × 2.7 V.
       method: derived
       original_value_text: '27.0'
-      source_basis: Derived from the capacitor relation Q = C V.
-      source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Supercapacitor
-      source_value_text: 10 F x 2.7 V
-  source: https://en.wikipedia.org/wiki/Supercapacitor
+      source_basis: Eaton lists a 10 F nominal capacitance and a 2.7 V maximum operating voltage.
+      source_locator: Technical Data 4376, HV1030-2R7106-R row
+      source_unit: F and V
+      source_url: https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/data-sheet/eaton-hv-supercapacitors-cylindrical-cells-data-sheet.pdf
+      source_value_text: 10 F at 2.7 V
+  source: https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/data-sheet/eaton-hv-supercapacitors-cylindrical-cells-data-sheet.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-supercapacitor
-    url: https://en.wikipedia.org/wiki/Supercapacitor
-    title: Supercapacitor
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-eaton-com-content-dam-eaton-products-electronic-components-resources-data-sheet-eaton-hv-supercapacitors-cylindrical-cells-data-sheet-pdf
+    url: https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/data-sheet/eaton-hv-supercapacitors-cylindrical-cells-data-sheet.pdf
+    title: eaton-hv-supercapacitors-cylindrical-cells-data-sheet.pdf
+    publisher: www.eaton.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -849,68 +1030,19 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: stored capacitor charge
-- id: obs:charge:entity-thundercloud-charge-center
-  name: Net charge in a thundercloud center
-  value: 30.0
-  description: A thundercloud charge center can hold tens of coulombs of net charge before discharge.
-  description_format: markdown
-  summary_short: A thundercloud charge center can hold tens of coulombs of net charge before discharge.
-  description_medium: A thundercloud charge center can hold tens of coulombs of net charge before discharge.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Net charge in a thundercloud center
-    ingest_source: dataset/raw/curated/charge.json
-    source_trace:
-      method: direct
-      original_value_text: '30.0'
-      source_basis: Representative thundercloud charge-center magnitude.
-      source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Lightning
-      source_value_text: '30'
-  source: https://en.wikipedia.org/wiki/Lightning
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-lightning
-    url: https://en.wikipedia.org/wiki/Lightning
-    title: Lightning
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-charge-json
-    url: repo://dataset/raw/curated/charge.json
-    title: dataset/raw/curated/charge.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    assumption: order-of-magnitude representative value
-    measurement: net cloud charge
+    assumption: Nominal capacitance at the maximum operating voltage
+    measurement: nominal charge magnitude per electrode at rated voltage
 - id: obs:charge:scenario-charge-storm-cloud-charge-separation
   name: Storm cloud charge separation
-  value: 100.0
-  description: A thundercloud stores a much larger separated charge reservoir than any single lightning stroke releases.
+  value: 30.0
+  description: Ice crystals and soft hail called [graupel](https://www.weather.gov/safety/lightning-science-electrification) exchange charge when they collide in a thundercloud. Updrafts can carry the small crystals higher while heavier particles fall, separating opposite charges over kilometres. Tens of coulombs on each side of this simplified picture can build a large electric field even while the opposite charges substantially cancel when added across the cloud.
   description_format: markdown
-  summary_short: A thundercloud stores a much larger separated charge reservoir than any single lightning stroke releases.
-  description_medium: A thundercloud stores a much larger separated charge reservoir than any single lightning stroke releases.
+  summary_short: A representative storm dipole separates tens of coulombs of opposite charge over kilometres.
+  description_medium: Ice crystals and soft hail called [graupel](https://www.weather.gov/safety/lightning-science-electrification) exchange charge when they collide in a thundercloud. Updrafts can carry the small crystals higher while heavier particles fall, separating opposite charges over kilometres. Tens of coulombs on each side of this simplified picture can build a large electric field even while the opposite charges substantially cancel when added across the cloud.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -918,20 +1050,22 @@ items:
     canonical_name: Storm cloud charge separation
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
+      derivation_note: Use 30 C, the midpoint of the reported 10–50 C illustrative range.
       method: derived
-      original_value_text: '100.0'
-      source_basis: Representative separated charge scale for an active thundercloud.
+      original_value_text: '30.0'
+      source_basis: Fuks gives a 10–50 C estimate for separated charge Q in a thunderstorm dipole with a 2–5 km separation.
+      source_locator: Fuks (2001), NOAA Technical Memorandum OAR ETL-301, section 6.1, printed page 45
       source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Lightning
-      source_value_text: about 100 C
-  source: https://en.wikipedia.org/wiki/Lightning
+      source_url: https://repository.library.noaa.gov/view/noaa/18888/noaa_18888_DS1.pdf#page=49
+      source_value_text: estimated 10–50 C, sometimes over 100 C
+  source: https://repository.library.noaa.gov/view/noaa/18888/noaa_18888_DS1.pdf#page=49
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-lightning
-    url: https://en.wikipedia.org/wiki/Lightning
-    title: Lightning
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-repository-library-noaa-gov-view-noaa-18888-noaa-18888-ds1-pdf-page-49
+    url: https://repository.library.noaa.gov/view/noaa/18888/noaa_18888_DS1.pdf#page=49
+    title: noaa 18888 DS1.pdf
+    publisher: repository.library.noaa.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -948,19 +1082,72 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    assumption: order-of-magnitude representative value
-    measurement: net separated atmospheric charge
-- id: obs:charge:entity-coin-cell-battery-total-charge
-  name: Coin cell total charge
-  value: 792.0
-  description: A coin cell only stores a few hundred coulombs over its whole life.
+    assumption: Simplified two-region picture. Real storms can have several charge layers.
+    measurement: illustrative magnitude of one polarity of separated storm charge
+- id: obs:charge:entity-thundercloud-charge-center
+  name: Net charge in a thundercloud center
+  value: 100.0
+  description: A thundercloud can hide a broad layer of negative charge several kilometres above the ground. In New Mexico, instruments flown through storms suggested that one such [charge center](https://ntrs.nasa.gov/citations/19820058793) could hold roughly a hundred coulombs of net negative charge. Balloons probed the electric field as they rose through the cloud, while aircraft measured how the field varied across it.
   description_format: markdown
-  summary_short: A coin cell only stores a few hundred coulombs over its whole life.
-  description_medium: A coin cell only stores a few hundred coulombs over its whole life.
+  summary_short: New Mexico field measurements suggest a main negative cloud region can contain on the order of 100 coulombs.
+  description_medium: A thundercloud can hide a broad layer of negative charge several kilometres above the ground. In New Mexico, instruments flown through storms suggested that one such [charge center](https://ntrs.nasa.gov/citations/19820058793) could hold roughly a hundred coulombs of net negative charge. Balloons probed the electric field as they rose through the cloud, while aircraft measured how the field varied across it.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Net charge in a thundercloud center
+    ingest_source: dataset/raw/curated/charge.json
+    source_trace:
+      derivation_note: Field-based order-of-magnitude inference, displayed as the magnitude of −100 C.
+      method: derived
+      original_value_text: '100.0'
+      source_basis: Balloon and airplane electric-field measurements were used to infer the charge of the main negative region.
+      source_locator: Hugh J. Christian Jr., Thunderstorm Electric Fields, NASA CP-2145, PDF page 134
+      source_unit: C
+      source_url: https://ntrs.nasa.gov/api/citations/19800020464/downloads/19800020464.pdf#page=134
+      source_value_text: on the order of −100 C
+  source: https://ntrs.nasa.gov/api/citations/19800020464/downloads/19800020464.pdf#page=134
+  source_count: 2
+  sources:
+  - id: src:https-ntrs-nasa-gov-api-citations-19800020464-downloads-19800020464-pdf-page-134
+    url: https://ntrs.nasa.gov/api/citations/19800020464/downloads/19800020464.pdf#page=134
+    title: 19800020464.pdf
+    publisher: NASA
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-charge-json
+    url: repo://dataset/raw/curated/charge.json
+    title: dataset/raw/curated/charge.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    assumption: Main negative region in New Mexico storm observations
+    measurement: inferred net charge magnitude of a main negative charge region
+    polarity: negative
+- id: obs:charge:entity-coin-cell-battery-total-charge
+  name: Coin cell total charge
+  value: 792.0
+  description: A CR2032 coin cell can keep a clock running by moving charge through the circuit a little at a time. Murata rates this one at 792 coulombs down to a two-volt [cutoff](https://en.wikipedia.org/wiki/Cutoff_voltage). That is far more charge than a typical lightning flash moves, spread out over a far longer time at a much lower current.
+  description_format: markdown
+  summary_short: A Murata CR2032 coin cell is rated to move 792 coulombs through its circuit.
+  description_medium: A CR2032 coin cell can keep a clock running by moving charge through the circuit a little at a time. Murata rates this one at 792 coulombs down to a two-volt [cutoff](https://en.wikipedia.org/wiki/Cutoff_voltage). That is far more charge than a typical lightning flash moves, spread out over a far longer time at a much lower current.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -968,22 +1155,23 @@ items:
     canonical_name: Coin cell total charge
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
-      derivation_note: mAh x 3.6 = C
+      derivation_note: Multiply the stated mAh capacity by 3.6 C/mAh.
       method: derived
       original_value_text: '792.0'
-      source_basis: Derived from a representative coin cell capacity.
-      source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Coin_cell
+      source_basis: Murata CR2032 manufacturer capacity.
+      source_locator: CR2032 datasheet, Specifications
+      source_unit: mAh
+      source_url: https://www.murata.com/products/productdata/8801541062686/CR2032.pdf
       source_value_text: 220 mAh
-  source: https://en.wikipedia.org/wiki/Coin_cell
+  source: https://www.murata.com/products/productdata/8801541062686/CR2032.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-coin-cell
-    url: https://en.wikipedia.org/wiki/Coin_cell
-    title: Coin cell
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-murata-com-products-productdata-8801541062686-cr2032-pdf
+    url: https://www.murata.com/products/productdata/8801541062686/CR2032.pdf
+    title: CR2032.pdf
+    publisher: www.murata.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -999,18 +1187,19 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: battery capacity
+    assumption: Nominal capacity, standard 0.2 mA discharge current, 2.0 V cutoff
+    measurement: charge delivered at the battery terminals over a rated discharge
 - id: obs:charge:entity-aa-battery-total-charge
   name: AA battery total moved charge
   value: 7200.0
-  description: A 2000 mAh AA cell corresponds to about 7200 coulombs of charge moved through a circuit.
+  description: One rechargeable Energizer AA cell delivers 7,200 coulombs in its rated discharge. That charge would pass through the circuit over five hours at the test current of 400 milliamperes. The rating applies to this [nickel-metal hydride](https://en.wikipedia.org/wiki/Nickel%E2%80%93metal_hydride_battery) cell under a specified load and cutoff voltage, so other AA cells of the same physical size can deliver different totals.
   description_format: markdown
-  summary_short: A 2000 mAh AA cell corresponds to about 7200 coulombs of charge moved through a circuit.
-  description_medium: A 2000 mAh AA cell corresponds to about 7200 coulombs of charge moved through a circuit.
+  summary_short: Energizer’s rechargeable NH15-2000 AA is rated to deliver 7,200 coulombs in one discharge.
+  description_medium: One rechargeable Energizer AA cell delivers 7,200 coulombs in its rated discharge. That charge would pass through the circuit over five hours at the test current of 400 milliamperes. The rating applies to this [nickel-metal hydride](https://en.wikipedia.org/wiki/Nickel%E2%80%93metal_hydride_battery) cell under a specified load and cutoff voltage, so other AA cells of the same physical size can deliver different totals.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1018,22 +1207,23 @@ items:
     canonical_name: AA battery total moved charge
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
-      derivation_note: Q = ampere_hours x 3600
+      derivation_note: Multiply the stated mAh capacity by 3.6 C/mAh.
       method: derived
       original_value_text: '7200.0'
-      source_basis: Derived from a representative 2000 mAh AA battery capacity.
+      source_basis: Energizer NH15-2000 rechargeable AA manufacturer capacity.
+      source_locator: NH15-2000 datasheet, rated capacity
       source_unit: mAh
-      source_url: https://en.wikipedia.org/wiki/AA_battery
+      source_url: https://energizer.com/wp-content/uploads/2024/09/nh15-2000.pdf
       source_value_text: 2000 mAh
-  source: https://en.wikipedia.org/wiki/AA_battery
+  source: https://energizer.com/wp-content/uploads/2024/09/nh15-2000.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-aa-battery
-    url: https://en.wikipedia.org/wiki/AA_battery
-    title: AA battery
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-energizer-com-wp-content-uploads-2024-09-nh15-2000-pdf
+    url: https://energizer.com/wp-content/uploads/2024/09/nh15-2000.pdf
+    title: nh15-2000.pdf
+    publisher: energizer.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1049,18 +1239,19 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: nominal charge throughput
+    assumption: 400 mA discharge to 1.0 V
+    measurement: charge delivered at the battery terminals over a rated discharge
 - id: obs:charge:entity-power-tool-battery-total-charge
   name: 3 Ah power-tool battery total moved charge
   value: 10800.0
-  description: A small 3 Ah battery pack corresponds to a little over ten thousand coulombs.
+  description: Makita’s three-ampere-hour drill battery can move about eleven thousand coulombs through a tool between charges. The same charge can pass quickly as a drill bites into wood or slowly during lighter work. The [ampere-hour](https://en.wikipedia.org/wiki/Ampere-hour) label describes the total charge available at the terminals, while the current through the motor varies with the work the tool is doing.
   description_format: markdown
-  summary_short: A small 3 Ah battery pack corresponds to a little over ten thousand coulombs.
-  description_medium: A small 3 Ah battery pack corresponds to a little over ten thousand coulombs.
+  summary_short: Makita’s 3 ampere-hour BL1830B pack is rated to move 10,800 coulombs.
+  description_medium: Makita’s three-ampere-hour drill battery can move about eleven thousand coulombs through a tool between charges. The same charge can pass quickly as a drill bites into wood or slowly during lighter work. The [ampere-hour](https://en.wikipedia.org/wiki/Ampere-hour) label describes the total charge available at the terminals, while the current through the motor varies with the work the tool is doing.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1068,22 +1259,23 @@ items:
     canonical_name: 3 Ah power-tool battery total moved charge
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
-      derivation_note: Q = ampere_hours x 3600
+      derivation_note: Multiply the stated Ah capacity by 3600 C/Ah.
       method: derived
       original_value_text: '10800.0'
-      source_basis: Derived from a representative 3 Ah tool-battery capacity.
+      source_basis: Makita BL1830B 18 V tool pack manufacturer capacity.
+      source_locator: BL1830B product specifications, ampere-hour capacity
       source_unit: Ah
-      source_url: https://en.wikipedia.org/wiki/Lithium-ion_battery
+      source_url: https://makitatools.com/products/details/BL1830B/
       source_value_text: 3 Ah
-  source: https://en.wikipedia.org/wiki/Lithium-ion_battery
+  source: https://makitatools.com/products/details/BL1830B/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-lithium-ion-battery
-    url: https://en.wikipedia.org/wiki/Lithium-ion_battery
-    title: Lithium-ion battery
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-makitatools-com-products-details-bl1830b
+    url: https://makitatools.com/products/details/BL1830B/
+    title: BL1830B
+    publisher: makitatools.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1099,119 +1291,18 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: nominal charge throughput
-- id: obs:charge:entity-drone-battery-total-charge
-  name: Drone battery pack total charge
-  value: 18000.0
-  description: A small drone battery can still move thousands of coulombs through the motor system.
-  description_format: markdown
-  summary_short: A small drone battery can still move thousands of coulombs through the motor system.
-  description_medium: A small drone battery can still move thousands of coulombs through the motor system.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Drone battery pack total charge
-    ingest_source: dataset/raw/curated/charge.json
-    source_trace:
-      derivation_note: mAh x 3.6 = C
-      method: derived
-      original_value_text: '18000.0'
-      source_basis: Derived from a representative drone battery capacity.
-      source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Drone
-      source_value_text: 5000 mAh
-  source: https://en.wikipedia.org/wiki/Drone
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-drone
-    url: https://en.wikipedia.org/wiki/Drone
-    title: Drone
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-charge-json
-    url: repo://dataset/raw/curated/charge.json
-    title: dataset/raw/curated/charge.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers:
-    measurement: battery capacity
-- id: obs:charge:entity-smartphone-battery-total-charge
-  name: Smartphone battery total moved charge
-  value: 18000.0
-  description: A 5000 mAh phone battery corresponds to about eighteen thousand coulombs of total charge throughput.
-  description_format: markdown
-  summary_short: A 5000 mAh phone battery corresponds to about eighteen thousand coulombs of total charge throughput.
-  description_medium: A 5000 mAh phone battery corresponds to about eighteen thousand coulombs of total charge throughput.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Smartphone battery total moved charge
-    ingest_source: dataset/raw/curated/charge.json
-    source_trace:
-      derivation_note: Q = ampere_hours x 3600
-      method: derived
-      original_value_text: '18000.0'
-      source_basis: Derived from a representative smartphone battery capacity.
-      source_unit: mAh
-      source_url: https://en.wikipedia.org/wiki/Lithium-ion_battery
-      source_value_text: 5000 mAh
-  source: https://en.wikipedia.org/wiki/Lithium-ion_battery
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-lithium-ion-battery
-    url: https://en.wikipedia.org/wiki/Lithium-ion_battery
-    title: Lithium-ion battery
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-charge-json
-    url: repo://dataset/raw/curated/charge.json
-    title: dataset/raw/curated/charge.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers:
-    assumption: 5000 mAh battery
-    measurement: nominal charge throughput
+    measurement: charge delivered at the battery terminals over a rated discharge
 - id: obs:charge:entity-laptop-battery-total-charge
   name: Laptop battery total charge
-  value: 21600.0
-  description: A laptop battery stores tens of thousands of coulombs of charge.
+  value: 14900.0
+  description: Dell’s four-cell Latitude 5420 battery has an estimated charge capacity of about fifteen thousand coulombs at its nominal pack voltage. That puts it close to the phone and drone batteries on this scale. Two packs that move similar amounts of charge can still supply different amounts of energy, because [voltage](https://openstax.org/books/university-physics-volume-2/pages/7-2-electric-potential-and-potential-difference) measures the energy available per coulomb.
   description_format: markdown
-  summary_short: A laptop battery stores tens of thousands of coulombs of charge.
-  description_medium: A laptop battery stores tens of thousands of coulombs of charge.
+  summary_short: The Dell Latitude 5420 63 Wh pack corresponds to about 14,900 coulombs at its nominal voltage.
+  description_medium: Dell’s four-cell Latitude 5420 battery has an estimated charge capacity of about fifteen thousand coulombs at its nominal pack voltage. That puts it close to the phone and drone batteries on this scale. Two packs that move similar amounts of charge can still supply different amounts of energy, because [voltage](https://openstax.org/books/university-physics-volume-2/pages/7-2-electric-potential-and-potential-difference) measures the energy available per coulomb.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1219,22 +1310,23 @@ items:
     canonical_name: Laptop battery total charge
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
-      derivation_note: mAh x 3.6 = C
+      derivation_note: Q ≈ E / V = 63 Wh × 3600 J/Wh / 15.20 V, rounded to about 14.9 kC.
       method: derived
-      original_value_text: '21600.0'
-      source_basis: Derived from a representative laptop battery capacity.
-      source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Laptop
-      source_value_text: 6000 mAh
-  source: https://en.wikipedia.org/wiki/Laptop
+      original_value_text: '14900.0'
+      source_basis: Dell gives the energy rating and pack voltage for its four-cell Latitude 5420 battery.
+      source_locator: Latitude 5420 Setup and Specifications, Battery, Table 1, four-cell 63 Wh option
+      source_unit: Wh and V
+      source_url: https://www.dell.com/support/manuals/en-us/latitude-5420-laptop/5420_sp14_setupspecs/battery?guid=guid-415979ac-ae81-4b5b-9137-4a1c6e51299a&lang=en-us
+      source_value_text: 63 Wh at 15.20 V
+  source: https://www.dell.com/support/manuals/en-us/latitude-5420-laptop/5420_sp14_setupspecs/battery?guid=guid-415979ac-ae81-4b5b-9137-4a1c6e51299a&lang=en-us
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-laptop
-    url: https://en.wikipedia.org/wiki/Laptop
-    title: Laptop
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-dell-com-support-manuals-en-us-latitude-5420-laptop-5420-sp14-setupspecs-battery-guid-guid-415979ac-ae81-4b5b-9137-4a1c6e51299a-lang-en-us
+    url: https://www.dell.com/support/manuals/en-us/latitude-5420-laptop/5420_sp14_setupspecs/battery?guid=guid-415979ac-ae81-4b5b-9137-4a1c6e51299a&lang=en-us
+    title: battery
+    publisher: www.dell.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1250,18 +1342,123 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: battery capacity
-- id: obs:charge:entity-e-bike-battery-total-charge
-  name: E-bike battery total charge
-  value: 54000.0
-  description: An e-bike battery typically stores a larger charge reservoir than a laptop battery.
+    assumption: Uses nominal pack voltage in place of average discharge voltage
+    measurement: nominal terminal charge equivalent inferred from energy and pack voltage
+- id: obs:charge:entity-drone-battery-total-charge
+  name: Drone battery pack total charge
+  value: 18000.0
+  description: The DJI Mavic 3 flight battery moves about eighteen thousand coulombs through its terminals over a rated discharge, the same charge capacity as the Galaxy A55 phone example. The flight battery uses four cells [in series](https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules), so their voltages add and the same charge passes through every cell. The higher voltage gives each coulomb more energy to deliver to the drone.
   description_format: markdown
-  summary_short: An e-bike battery typically stores a larger charge reservoir than a laptop battery.
-  description_medium: An e-bike battery typically stores a larger charge reservoir than a laptop battery.
+  summary_short: The DJI Mavic 3 flight battery is rated for 18,000 coulombs at its terminals.
+  description_medium: The DJI Mavic 3 flight battery moves about eighteen thousand coulombs through its terminals over a rated discharge, the same charge capacity as the Galaxy A55 phone example. The flight battery uses four cells [in series](https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules), so their voltages add and the same charge passes through every cell. The higher voltage gives each coulomb more energy to deliver to the drone.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Drone battery pack total charge
+    ingest_source: dataset/raw/curated/charge.json
+    source_trace:
+      derivation_note: Multiply the stated mAh capacity by 3.6 C/mAh.
+      method: derived
+      original_value_text: '18000.0'
+      source_basis: DJI Mavic 3 flight pack manufacturer capacity.
+      source_locator: Mavic 3 Intelligent Flight Battery specifications, BWX260-5000-15.4
+      source_unit: mAh
+      source_url: https://app-store.dji.com/product/dji-mavic-3-intelligent-flight-battery
+      source_value_text: 5000 mAh
+  source: https://app-store.dji.com/product/dji-mavic-3-intelligent-flight-battery
+  source_count: 2
+  sources:
+  - id: src:https-app-store-dji-com-product-dji-mavic-3-intelligent-flight-battery
+    url: https://app-store.dji.com/product/dji-mavic-3-intelligent-flight-battery
+    title: dji-mavic-3-intelligent-flight-battery
+    publisher: app-store.dji.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-charge-json
+    url: repo://dataset/raw/curated/charge.json
+    title: dataset/raw/curated/charge.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    assumption: Pack nominal voltage 15.4 V, nominal energy 77 Wh
+    measurement: charge delivered at the battery terminals over a rated discharge
+- id: obs:charge:entity-smartphone-battery-total-charge
+  name: Smartphone battery total moved charge
+  value: 18000.0
+  description: Samsung gives the Galaxy A55 phone a typical battery capacity of five ampere-hours, enough to move about eighteen thousand coulombs over a discharge. A bright screen or a busy processor draws that charge down more quickly because more passes through the circuit each second. The [ampere-hour](https://en.wikipedia.org/wiki/Ampere-hour) figure describes the quantity of charge the phone can draw.
+  description_format: markdown
+  summary_short: Samsung’s Galaxy A55 5G battery has a typical charge capacity of 18,000 coulombs.
+  description_medium: Samsung gives the Galaxy A55 phone a typical battery capacity of five ampere-hours, enough to move about eighteen thousand coulombs over a discharge. A bright screen or a busy processor draws that charge down more quickly because more passes through the circuit each second. The [ampere-hour](https://en.wikipedia.org/wiki/Ampere-hour) figure describes the quantity of charge the phone can draw.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Smartphone battery total moved charge
+    ingest_source: dataset/raw/curated/charge.json
+    source_trace:
+      derivation_note: Multiply the stated mAh capacity by 3.6 C/mAh.
+      method: derived
+      original_value_text: '18000.0'
+      source_basis: Samsung Galaxy A55 5G manufacturer capacity.
+      source_locator: Galaxy A55 5G product page, battery capacity (typical)
+      source_unit: mAh
+      source_url: https://www.samsung.com/levant/smartphones/galaxy-a/galaxy-a55-5g-awesome-lemon-256gb-sm-a556ezywmea/
+      source_value_text: 5000 mAh
+  source: https://www.samsung.com/levant/smartphones/galaxy-a/galaxy-a55-5g-awesome-lemon-256gb-sm-a556ezywmea/
+  source_count: 2
+  sources:
+  - id: src:https-www-samsung-com-levant-smartphones-galaxy-a-galaxy-a55-5g-awesome-lemon-256gb-sm-a556ezywmea
+    url: https://www.samsung.com/levant/smartphones/galaxy-a/galaxy-a55-5g-awesome-lemon-256gb-sm-a556ezywmea/
+    title: galaxy-a55-5g-awesome-lemon-256gb-sm-a556ezywmea
+    publisher: www.samsung.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-charge-json
+    url: repo://dataset/raw/curated/charge.json
+    title: dataset/raw/curated/charge.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    assumption: Manufacturer typical capacity
+    measurement: charge delivered at the battery terminals over a rated discharge
+- id: obs:charge:entity-e-bike-battery-total-charge
+  name: E-bike battery total charge
+  value: 54000.0
+  description: The Ride1Up Vorsa’s battery is rated to move about fifty-four thousand coulombs through the bike’s electrical system. On a steep climb the motor may draw charge faster than it does on level ground, leaving less for the rest of the ride. The [ampere-hour](https://en.wikipedia.org/wiki/Ampere-hour) capacity gives the total available charge, while the riding conditions determine how quickly the motor uses it.
+  description_format: markdown
+  summary_short: A Ride1Up Vorsa e-bike battery is rated to move 54,000 coulombs per discharge.
+  description_medium: The Ride1Up Vorsa’s battery is rated to move about fifty-four thousand coulombs through the bike’s electrical system. On a steep climb the motor may draw charge faster than it does on level ground, leaving less for the rest of the ride. The [ampere-hour](https://en.wikipedia.org/wiki/Ampere-hour) capacity gives the total available charge, while the riding conditions determine how quickly the motor uses it.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1269,22 +1466,23 @@ items:
     canonical_name: E-bike battery total charge
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
-      derivation_note: mAh x 3.6 = C
+      derivation_note: Multiply the stated Ah capacity by 3600 C/Ah.
       method: derived
       original_value_text: '54000.0'
-      source_basis: Derived from a representative e-bike battery capacity.
-      source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Electric_bicycle
-      source_value_text: 15000 mAh
-  source: https://en.wikipedia.org/wiki/Electric_bicycle
+      source_basis: Ride1Up Vorsa 48 V e-bike pack manufacturer capacity.
+      source_locator: Vorsa Battery, product information
+      source_unit: Ah
+      source_url: https://ride1up.com/product/vorsa-battery/
+      source_value_text: 15 Ah
+  source: https://ride1up.com/product/vorsa-battery/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-electric-bicycle
-    url: https://en.wikipedia.org/wiki/Electric_bicycle
-    title: Electric bicycle
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-ride1up-com-product-vorsa-battery
+    url: https://ride1up.com/product/vorsa-battery/
+    title: vorsa-battery
+    publisher: ride1up.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1300,18 +1498,19 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: battery capacity
+    assumption: Pack nominal voltage 48 V
+    measurement: charge delivered at the battery terminals over a rated discharge
 - id: obs:charge:entity-faraday-constant-charge
   name: One mole of electrons
   value: 96485.33212
-  description: One mole of electrons carries the Faraday constant, a major benchmark in electrochemistry.
+  description: One [mole](https://www.bipm.org/en/measurement-units/si-base-units/mole) of electrons adds up to roughly 96,485 coulombs of negative charge. This quantity connects what happens at a single atom to what a meter reads in a circuit. For example, depositing one mole of copper from copper ions that each need two electrons calls for two moles of electrons’ worth of charge.
   description_format: markdown
-  summary_short: One mole of electrons carries the Faraday constant, a major benchmark in electrochemistry.
-  description_medium: One mole of electrons carries the Faraday constant, a major benchmark in electrochemistry.
+  summary_short: One mole of electrons has a charge magnitude of about 96,485 coulombs.
+  description_medium: One [mole](https://www.bipm.org/en/measurement-units/si-base-units/mole) of electrons adds up to roughly 96,485 coulombs of negative charge. This quantity connects what happens at a single atom to what a meter reads in a circuit. For example, depositing one mole of copper from copper ions that each need two electrons calls for two moles of electrons’ worth of charge.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1319,21 +1518,23 @@ items:
     canonical_name: One mole of electrons
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
-      method: direct
+      derivation_note: Multiply the exact Faraday constant by 1 mol. The stored magnitude is rounded at the displayed CODATA precision.
+      method: derived
       original_value_text: '96485.33212'
-      source_basis: Faraday constant.
-      source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Faraday_constant
-      source_value_text: 96485 C
-  source: https://en.wikipedia.org/wiki/Faraday_constant
+      source_basis: The Faraday constant is the product of the exact SI Avogadro constant and elementary charge.
+      source_locator: 2022 CODATA adjustment, Table XXXIII, Faraday constant
+      source_unit: C/mol
+      source_url: https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf
+      source_value_text: 96,485.33212… C/mol (exact)
+  source: https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-faraday-constant
-    url: https://en.wikipedia.org/wiki/Faraday_constant
-    title: Faraday constant
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-physics-nist-gov-cuu-pdf-jpcrd2022codata-pdf
+    url: https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf
+    title: JPCRD2022CODATA.pdf
+    publisher: physics.nist.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1347,20 +1548,21 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measurement: charge of one mole of elementary charges
+    measurement: magnitude of charge of one mole of electrons
+    polarity: negative
 - id: obs:charge:entity-car-battery-total-charge
   name: Car battery total moved charge
   value: 216000.0
-  description: A 60 Ah car battery corresponds to about two hundred thousand coulombs of charge throughput.
+  description: Varta’s Blue Dynamic D24 is a twelve-volt [lead-acid battery](https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery) rated to deliver about 216,000 coulombs. Starting an engine uses only part of that charge, but the starter draws it in a brief burst of high current to turn the engine over. The battery’s ampere-hour rating describes the full discharge, while its cranking-amp rating describes how strongly it can supply current in the cold.
   description_format: markdown
-  summary_short: A 60 Ah car battery corresponds to about two hundred thousand coulombs of charge throughput.
-  description_medium: A 60 Ah car battery corresponds to about two hundred thousand coulombs of charge throughput.
+  summary_short: A Varta D24 starter battery is rated to move 216,000 coulombs in one discharge.
+  description_medium: Varta’s Blue Dynamic D24 is a twelve-volt [lead-acid battery](https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery) rated to deliver about 216,000 coulombs. Starting an engine uses only part of that charge, but the starter draws it in a brief burst of high current to turn the engine over. The battery’s ampere-hour rating describes the full discharge, while its cranking-amp rating describes how strongly it can supply current in the cold.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1368,22 +1570,23 @@ items:
     canonical_name: Car battery total moved charge
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
-      derivation_note: Q = ampere_hours x 3600
+      derivation_note: Multiply the stated Ah capacity by 3600 C/Ah.
       method: derived
       original_value_text: '216000.0'
-      source_basis: Derived from a representative 60 Ah automotive battery capacity.
+      source_basis: Varta Blue Dynamic D24 starter battery manufacturer capacity.
+      source_locator: Blue Dynamic 5604080543132, capacity
       source_unit: Ah
-      source_url: https://en.wikipedia.org/wiki/Automotive_battery
+      source_url: https://www.varta-automotive.com/apac/products/product/5604080543132
       source_value_text: 60 Ah
-  source: https://en.wikipedia.org/wiki/Automotive_battery
+  source: https://www.varta-automotive.com/apac/products/product/5604080543132
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-automotive-battery
-    url: https://en.wikipedia.org/wiki/Automotive_battery
-    title: Automotive battery
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-varta-automotive-com-apac-products-product-5604080543132
+    url: https://www.varta-automotive.com/apac/products/product/5604080543132
+    title: '5604080543132'
+    publisher: www.varta-automotive.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1399,18 +1602,18 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: nominal charge throughput
+    measurement: charge delivered at the battery terminals over a rated discharge
 - id: obs:charge:scenario-charge-electric-vehicle-battery-pack-total-charge
   name: Electric vehicle battery pack total charge
-  value: 675000.0
-  description: An electric car battery moves hundreds of thousands of coulombs when you think of its stored energy as charge at pack voltage.
+  value: 464400.0
+  description: Porsche lists the Taycan’s 93.4-kilowatt-hour Performance Battery Plus at 129 ampere-hours, a little under half a million coulombs at the pack terminals. That is just over twice the charge capacity of the Varta starter battery example. Its much higher [voltage](https://openstax.org/books/university-physics-volume-2/pages/7-2-electric-potential-and-potential-difference) gives the traction battery far more energy per coulomb to drive the car.
   description_format: markdown
-  summary_short: An electric car battery moves hundreds of thousands of coulombs when you think of its stored energy as charge at pack voltage.
-  description_medium: An electric car battery moves hundreds of thousands of coulombs when you think of its stored energy as charge at pack voltage.
+  summary_short: Porsche’s Taycan Performance Battery Plus is rated for 464,400 coulombs at the pack terminals.
+  description_medium: Porsche lists the Taycan’s 93.4-kilowatt-hour Performance Battery Plus at 129 ampere-hours, a little under half a million coulombs at the pack terminals. That is just over twice the charge capacity of the Varta starter battery example. Its much higher [voltage](https://openstax.org/books/university-physics-volume-2/pages/7-2-electric-potential-and-potential-difference) gives the traction battery far more energy per coulomb to drive the car.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1418,22 +1621,23 @@ items:
     canonical_name: Electric vehicle battery pack total charge
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
-      derivation_note: Q = E / V
+      derivation_note: Multiply the stated Ah capacity by 3600 C/Ah.
       method: derived
-      original_value_text: '675000.0'
-      source_basis: Derived by converting battery energy to an equivalent stored charge at a representative pack voltage.
-      source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Electric_vehicle_battery
-      source_value_text: 75 kWh at 400 V
-  source: https://en.wikipedia.org/wiki/Electric_vehicle_battery
+      original_value_text: '464400.0'
+      source_basis: 2021 Porsche Taycan Performance Battery Plus manufacturer capacity.
+      source_locator: Porsche 2021 Taycan Technical Data, battery specifications
+      source_unit: Ah
+      source_url: https://newsroom.porsche.com/dam/jcr:f0326d9f-b493-4d76-9a74-636daddc97a5/TaycanTechnicalSpecSheet20210304.pdf
+      source_value_text: 129 Ah
+  source: https://newsroom.porsche.com/dam/jcr:f0326d9f-b493-4d76-9a74-636daddc97a5/TaycanTechnicalSpecSheet20210304.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-electric-vehicle-battery
-    url: https://en.wikipedia.org/wiki/Electric_vehicle_battery
-    title: Electric vehicle battery
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-newsroom-porsche-com-dam-jcr-f0326d9f-b493-4d76-9a74-636daddc97a5-taycantechnicalspecsheet20210304-pdf
+    url: https://newsroom.porsche.com/dam/jcr:f0326d9f-b493-4d76-9a74-636daddc97a5/TaycanTechnicalSpecSheet20210304.pdf
+    title: TaycanTechnicalSpecSheet20210304.pdf
+    publisher: newsroom.porsche.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1449,19 +1653,19 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    assumption: 75 kWh pack at 400 V
-    measurement: equivalent stored charge
+    assumption: 2021 specifications, pack nominal voltage 723 V
+    measurement: charge delivered at the battery terminals over a rated discharge
 - id: obs:charge:scenario-charge-utility-scale-battery-container-total-charge
   name: Utility-scale battery container total charge
-  value: 3600000.0
-  description: A utility-scale battery container corresponds to millions of coulombs once you translate its stored energy into charge at pack-scale voltage.
+  value: 11016000.0
+  description: A grid battery container can deliver about eleven million coulombs through its direct-current terminals. In the RCT Power example, most of the cells in each rack are wired to raise the voltage. The ten racks work [in parallel](https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules), so they can each contribute charge to the same output, giving the container ten times the charge capacity of a single rack.
   description_format: markdown
-  summary_short: A utility-scale battery container corresponds to millions of coulombs once you translate its stored energy into charge at pack-scale voltage.
-  description_medium: A utility-scale battery container corresponds to millions of coulombs once you translate its stored energy into charge at pack-scale voltage.
+  summary_short: One RCT Power CESS+ 4000 container has an inferred nominal DC capacity of roughly eleven million coulombs.
+  description_medium: A grid battery container can deliver about eleven million coulombs through its direct-current terminals. In the RCT Power example, most of the cells in each rack are wired to raise the voltage. The ten racks work [in parallel](https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules), so they can each contribute charge to the same output, giving the container ten times the charge capacity of a single rack.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1469,22 +1673,23 @@ items:
     canonical_name: Utility-scale battery container total charge
     ingest_source: dataset/raw/curated/charge.json
     source_trace:
-      derivation_note: Q = E / V
+      derivation_note: Eight series packs give 416 cells at 3.2 V per rack, matching the system voltage. Ten such racks in parallel give 3060 Ah, or 11,016,000 C. The table labels 50.92 kWh per rack, which matches one 52-cell pack at 3.2 V and 306 Ah.
       method: derived
-      original_value_text: '3600000.0'
-      source_basis: Derived by converting stored energy to an equivalent charge at a representative system voltage.
-      source_unit: C
-      source_url: https://en.wikipedia.org/wiki/Grid_energy_storage
-      source_value_text: 1 MWh at 1000 V
-  source: https://en.wikipedia.org/wiki/Grid_energy_storage
+      original_value_text: '11016000.0'
+      source_basis: The 10-rack topology and 4073 kWh system rating at 1331.2 V both imply about 3060 Ah.
+      source_locator: RCT Power CESS+ 4000 datasheet, Battery table and nominal system energy
+      source_unit: Ah and V
+      source_url: https://www.rct-power.com/de/gewerbespeicher/downloads.html?cid=1798&file=files%2FDownload-Bereich%2FDownload+Bereich+DE%2F11_Gewerbespeicher%2FDatasheet.pdf
+      source_value_text: 10 racks, 8 packs per rack, 1P52S per pack, 306 Ah per cell, 1331.2 V rated DC
+  source: https://www.rct-power.com/de/gewerbespeicher/downloads.html?cid=1798&file=files%2FDownload-Bereich%2FDownload+Bereich+DE%2F11_Gewerbespeicher%2FDatasheet.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-grid-energy-storage
-    url: https://en.wikipedia.org/wiki/Grid_energy_storage
-    title: Grid energy storage
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-rct-power-com-de-gewerbespeicher-downloads-html-cid-1798-file-files-2fdownload-bereich-2fdownload-bereich-de-2f11-gewerbespeicher-2fdatasheet-pdf
+    url: https://www.rct-power.com/de/gewerbespeicher/downloads.html?cid=1798&file=files%2FDownload-Bereich%2FDownload+Bereich+DE%2F11_Gewerbespeicher%2FDatasheet.pdf
+    title: downloads.html
+    publisher: www.rct-power.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1500,5 +1705,5 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    assumption: 1000 volt system voltage
-    measurement: equivalent stored charge
+    assumption: Nominal cell capacities and a single container at its rated DC output
+    measurement: nominal charge delivered at one container’s DC output
