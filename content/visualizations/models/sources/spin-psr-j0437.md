@@ -1,9 +1,0 @@
-# PSR J0437−4715 Spin model
-
-The measured spin frequency is 173.68794799450 Hz at MJD 57920, from NICER timing Table 2. The equatorial radius in the view is 11.36 km, the median from the 2024 Choudhury et al. high-resolution CST+PDT X-ray fit in Table 4. That fit reports a 68% credible interval of 10.73–12.31 km. The viewing inclination is 2.39993 radians (137.5°), from the orbital inclination prior used for the spin axis in that fit. [NICER timing paper](https://www.mdpi.com/2218-1997/10/4/174), [Choudhury et al., Table 4](https://arxiv.org/html/2407.06789#A1), [Reardon et al. orbital inclination](https://arxiv.org/abs/2407.07132)
-
-The generator tessellates a sphere in kilometres with a 22.72 km diameter. In local +Y spin coordinates, the primary annulus has colatitude 0.146 rad, emitting angular radius 0.433 rad and omitted fraction 0.139. The secondary warm cap has colatitude 2.307 rad and angular radius 0.197 rad. The hotter superseding cap uses colatitude 2.348 rad and angular radius 0.0299 rad. The fit's phase offsets are 0.4429 cycles and 0.4704 cycles, with the latter measured from the antipodal meridian. The secondary components differ in azimuth by 0.0041 rad. The hot component is offset by another 17 m above the warm one to keep their surfaces distinct during rasterization. This is a diagram using marginal medians with a spherical surface. It omits oblateness, light bending, spectrum and flux. Colours encode the fitted regions qualitatively. The regions' angles are relative to the spin pole and do not establish the global magnetic obliquity. The cyan axis is a fixed 40 km guide.
-
-Original mesh and materials are CC0-1.0. The published material remains under its own license. The builder uses transcribed fit parameters and no downloaded media.
-
-Rebuild with the project Python environment via `python scripts/build_spin_models.py --register`. Run `python scripts/build_spin_models.py --check` to verify the GLB and registry.
