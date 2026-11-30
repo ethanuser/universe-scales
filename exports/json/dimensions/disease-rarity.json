@@ -2,72 +2,80 @@
   "base_unit": "prevalence_fraction",
   "coverage_report": {
     "bin_count": 24,
-    "candidate_count": 31,
-    "candidate_shortfall_to_preferred_target": 19,
+    "candidate_count": 33,
+    "candidate_shortfall_to_preferred_target": 17,
     "duplicate_candidate_count": 0,
-    "empty_bin_count": 12,
+    "empty_bin_count": 11,
     "preferred_max_items": 80,
     "preferred_target_items": 50,
-    "raw_candidate_count": 31,
+    "raw_candidate_count": 33,
     "required_min_items": 24,
-    "selected_count": 31,
-    "selected_primary_count": 12,
-    "selected_secondary_count": 19,
+    "selected_count": 33,
+    "selected_primary_count": 13,
+    "selected_secondary_count": 20,
     "selected_shortfall_to_required_min": 0,
     "source_class_distribution": {
-      "official_dataset": 27,
-      "secondary_reference": 4
+      "official_dataset": 33
     },
-    "target_selected_count": 31
+    "target_selected_count": 33
   },
   "description_format": "markdown",
   "dimension": "disease-rarity",
-  "dimension_description": "This scale stores disease rarity as prevalence fraction, so higher values mean more common conditions and lower values mean rarer ones. It is intentionally simple and does not collapse incidence, prevalence, lifetime risk, and carrier frequency into one number unless that qualifier is stated. The frontend can later re-express these as \u201c1 in N\u201d when helpful.",
+  "dimension_description": "Disease rarity compares how often conditions are recorded in the populations studied. Some entries count people living with a condition, some count new cases per year, and others count affected births or people who report an illness. Each value depends on the population, time period and measure named in the entry.",
   "frontend_group": "health",
   "frontend_group_label": "Health & Biology",
   "frontend_order": 930,
   "items": [
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Public-health control can push disease risk into the billionth range.",
+      "content_status": "curated",
+      "description": "From 2015 to 2024, the CDC documented 15 cases of human rabies acquired in the United States, including Puerto Rico. That averages one or two recorded cases a year across a population of hundreds of millions. Widespread dog vaccination helped drive the historical decline, and [preventive care after exposure](https://www.cdc.gov/mmwr/volumes/68/wr/mm6823e1.htm) helps keep human cases rare even though rabies persists in wildlife.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Public-health control can push disease risk into the billionth range.",
+      "description_medium": "From 2015 to 2024, the CDC documented 15 cases of human rabies acquired in the United States, including Puerto Rico. That averages one or two recorded cases a year across a population of hundreds of millions. Widespread dog vaccination helped drive the historical decline, and [preventive care after exposure](https://www.cdc.gov/mmwr/volumes/68/wr/mm6823e1.htm) helps keep human cases rare even though rabies persists in wildlife.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Rabies in the United States",
         "ingest_source": "dataset/raw/curated/disease-rarity.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "3e-09",
-          "source_basis": "Human rabies is now extremely rare in the US.",
-          "source_unit": "fraction",
-          "source_url": "https://en.wikipedia.org/wiki/Rabies_in_the_United_States",
-          "source_value_text": "3 per 1,000,000,000 annually"
+          "derivation_note": "Subtract 2 cases acquired abroad from 17 documented cases. Divide the 15 remaining cases by 3,339,156,899 approximate person-years from summed midyear populations. Round to three significant digits.",
+          "method": "derived",
+          "original_value_text": "4.49e-09",
+          "source_basis": "CDC human rabies surveillance. The denominator uses U.S. Census Bureau July 1 estimates for the 50 states, District of Columbia and Puerto Rico.",
+          "source_locator": "CDC, Human rabies surveillance in the U.S., September 30, 2025",
+          "source_unit": "documented cases",
+          "source_url": "https://www.cdc.gov/rabies/php/protecting-public-health/",
+          "source_value_text": "17 documented cases, including 2 acquired abroad"
         }
       },
       "hook": null,
       "id": "obs:disease-rarity:scenario-disease-rarity-rabies-in-the-united-states",
       "name": "Rabies in the United States",
       "qualifiers": {
-        "measure": "annual incidence"
+        "case_definition": "Reported human rabies cases acquired in the United States or Puerto Rico",
+        "data_period": "2015\u20132024",
+        "denominator_person_years": "3339156899",
+        "denominator_source_urls": "['https://www2.census.gov/programs-surveys/popest/tables/2010-2020/intercensal/national/nst-est2020int-pop.xlsx', 'https://www2.census.gov/programs-surveys/popest/tables/2020-2025/state/totals/NST-EST2025-POP.xlsx']",
+        "geography": "United States and Puerto Rico",
+        "measure": "crude annual rate of reported domestically acquired cases",
+        "numerator": "15",
+        "population": "Residents of the 50 states, District of Columbia and Puerto Rico"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Rabies_in_the_United_States",
+      "source": "https://www.cdc.gov/rabies/php/protecting-public-health/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-rabies-in-the-united-states",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-cdc-gov-rabies-php-protecting-public-health",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.cdc.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Rabies in the United States",
-          "url": "https://en.wikipedia.org/wiki/Rabies_in_the_United_States"
+          "title": "protecting-public-health",
+          "url": "https://www.cdc.gov/rabies/php/protecting-public-health/"
         },
         {
           "id": "src:repo-dataset-raw-curated-disease-rarity-json",
@@ -81,68 +89,9 @@
           "url": "repo://dataset/raw/curated/disease-rarity.json"
         }
       ],
-      "summary_short": "Public-health control can push disease risk into the billionth range.",
-      "value": 3e-09,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "An extreme-rarity anchor that still has a real clinical referent.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "An extreme-rarity anchor that still has a real clinical referent.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Fatal familial insomnia",
-        "ingest_source": "dataset/raw/curated/disease-rarity.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "1e-08",
-          "source_basis": "A famously ultra-rare inherited prion disease.",
-          "source_unit": "fraction",
-          "source_url": "https://en.wikipedia.org/wiki/Fatal_insomnia",
-          "source_value_text": "1 in 100,000,000"
-        }
-      },
-      "hook": null,
-      "id": "obs:disease-rarity:scenario-disease-rarity-fatal-familial-insomnia",
-      "name": "Fatal familial insomnia",
-      "qualifiers": {
-        "measure": "family-level prevalence estimate"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Fatal_insomnia",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-fatal-insomnia",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Fatal insomnia",
-          "url": "https://en.wikipedia.org/wiki/Fatal_insomnia"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-disease-rarity-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/disease-rarity.json",
-          "url": "repo://dataset/raw/curated/disease-rarity.json"
-        }
-      ],
-      "summary_short": "An extreme-rarity anchor that still has a real clinical referent.",
-      "value": 1e-08,
-      "value_type": "measured",
+      "summary_short": "From 2015 to 2024, the CDC documented 15 domestically acquired human cases in the United States and Puerto Rico, about 4.5 reported cases per billion person-years.",
+      "value": 4.49e-09,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
@@ -213,45 +162,54 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Prion disorders sit far down the rarity scale.",
+      "content_status": "curated",
+      "description": "Spain recorded 74 cases of fatal familial insomnia from 1993 to 2018, or about one case per 15 million people per year. The inherited disease damages the [thalamus](https://pubmed.ncbi.nlm.nih.gov/41107634/), a region of the brain that helps regulate sleep. The Basque Country accounted for 31 of the 74 cases, a concentration that a national average can hide.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Prion disorders sit far down the rarity scale.",
+      "description_medium": "Spain recorded 74 cases of fatal familial insomnia from 1993 to 2018, or about one case per 15 million people per year. The inherited disease damages the [thalamus](https://pubmed.ncbi.nlm.nih.gov/41107634/), a region of the brain that helps regulate sleep. The Basque Country accounted for 31 of the 74 cases, a concentration that a national average can hide.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Creutzfeldt-Jakob disease",
+        "canonical_name": "Fatal familial insomnia",
         "ingest_source": "dataset/raw/curated/disease-rarity.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "1e-06",
-          "source_basis": "Prion disease annual incidence is about one per million.",
-          "source_unit": "fraction",
-          "source_url": "https://en.wikipedia.org/wiki/Creutzfeldt%E2%80%93Jakob_disease",
-          "source_value_text": "1 per 1,000,000 per year"
+          "derivation_note": "Divide 74 registered cases by 1,131,649,038.65 approximate person-years, the sum of Spanish July 1 population estimates for 1993\u20132018. Round to three significant digits.",
+          "method": "derived",
+          "original_value_text": "6.54e-08",
+          "source_basis": "Spain\u2019s national human prion disease registry and Spain\u2019s INE national population series ECP320. The registry includes retrospective case finding in 1993 and 1994.",
+          "source_locator": "De Pedro-Cuesta et al., Prion 15 (2021), Results and Figure 1",
+          "source_unit": "registered cases",
+          "source_url": "https://repisalud.isciii.es/rest/api/core/bitstreams/2dbc3a0f-6441-4f99-951a-e29e5da8700c/content",
+          "source_value_text": "74 registered cases, 31 in the Basque Country"
         }
       },
       "hook": null,
-      "id": "obs:disease-rarity:scenario-disease-rarity-creutzfeldt-jakob-disease",
-      "name": "Creutzfeldt-Jakob disease",
+      "id": "obs:disease-rarity:scenario-disease-rarity-fatal-familial-insomnia",
+      "name": "Fatal familial insomnia",
       "qualifiers": {
-        "measure": "annual incidence"
+        "case_definition": "Persons registered with fatal familial insomnia in Spanish human prion disease surveillance",
+        "data_period": "1993\u20132018",
+        "denominator_person_years": "1131649038.65",
+        "denominator_source_url": "https://www.ine.es/consul/serie.do?L=1&d=true&nult=0&s=ECP320",
+        "geography": "Spain",
+        "measure": "crude annual rate of registered cases",
+        "numerator": "74",
+        "population": "Spanish residents of all ages"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Creutzfeldt%E2%80%93Jakob_disease",
+      "source": "https://repisalud.isciii.es/rest/api/core/bitstreams/2dbc3a0f-6441-4f99-951a-e29e5da8700c/content",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-creutzfeldt-e2-80-93jakob-disease",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-repisalud-isciii-es-rest-api-core-bitstreams-2dbc3a0f-6441-4f99-951a-e29e5da8700c-content",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "repisalud.isciii.es",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Creutzfeldt\u2013Jakob disease",
-          "url": "https://en.wikipedia.org/wiki/Creutzfeldt%E2%80%93Jakob_disease"
+          "title": "content",
+          "url": "https://repisalud.isciii.es/rest/api/core/bitstreams/2dbc3a0f-6441-4f99-951a-e29e5da8700c/content"
         },
         {
           "id": "src:repo-dataset-raw-curated-disease-rarity-json",
@@ -265,8 +223,138 @@
           "url": "repo://dataset/raw/curated/disease-rarity.json"
         }
       ],
-      "summary_short": "Prion disorders sit far down the rarity scale.",
-      "value": 1e-06,
+      "summary_short": "Spain registered 74 cases of fatal familial insomnia from 1993 to 2018, roughly one per 15 million person-years.",
+      "value": 6.54e-08,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Spain recorded about one new case of sporadic Creutzfeldt-Jakob disease per million people each year from 1998 to 2018, after accounting for age. Sporadic cases arise with no known inherited or acquired cause and make up most cases of CJD. [Prions](https://www.cdc.gov/prions/about/index.html), misfolded proteins, damage the brain, and memory and coordination can deteriorate rapidly. In a [study from the Spanish registry](https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2021.773727/full#T1), the median age at first symptoms was 69.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Spain recorded about one new case of sporadic Creutzfeldt-Jakob disease per million people each year from 1998 to 2018, after accounting for age. Sporadic cases arise with no known inherited or acquired cause and make up most cases of CJD. [Prions](https://www.cdc.gov/prions/about/index.html), misfolded proteins, damage the brain, and memory and coordination can deteriorate rapidly. In a [study from the Spanish registry](https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2021.773727/full#T1), the median age at first symptoms was 69.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Creutzfeldt-Jakob disease",
+        "ingest_source": "dataset/raw/curated/disease-rarity.json",
+        "source_trace": {
+          "conversion_note": "Divide the published rate by 1,000,000 to express cases per person-year.",
+          "method": "converted",
+          "original_value_text": "1.25e-06",
+          "source_basis": "Spain\u2019s national human prion disease surveillance network. Rates were age-adjusted using the 1975 European standard population.",
+          "source_locator": "De Pedro-Cuesta et al., Prion 15 (2021), Results, Table 2, Spain total",
+          "source_unit": "cases per million person-years",
+          "source_url": "https://repisalud.isciii.es/rest/api/core/bitstreams/2dbc3a0f-6441-4f99-951a-e29e5da8700c/content",
+          "source_value_text": "1.25 cases per million person-years"
+        }
+      },
+      "hook": null,
+      "id": "obs:disease-rarity:scenario-disease-rarity-creutzfeldt-jakob-disease",
+      "name": "Creutzfeldt-Jakob disease",
+      "qualifiers": {
+        "case_definition": "Probable or definite sporadic Creutzfeldt-Jakob disease",
+        "data_period": "1998\u20132018",
+        "geography": "Spain",
+        "measure": "age-adjusted annual incidence",
+        "population": "All ages, standardized to the 1975 European standard population"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://repisalud.isciii.es/rest/api/core/bitstreams/2dbc3a0f-6441-4f99-951a-e29e5da8700c/content",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-repisalud-isciii-es-rest-api-core-bitstreams-2dbc3a0f-6441-4f99-951a-e29e5da8700c-content",
+          "license_text": null,
+          "note": null,
+          "publisher": "repisalud.isciii.es",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "content",
+          "url": "https://repisalud.isciii.es/rest/api/core/bitstreams/2dbc3a0f-6441-4f99-951a-e29e5da8700c/content"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-disease-rarity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/disease-rarity.json",
+          "url": "repo://dataset/raw/curated/disease-rarity.json"
+        }
+      ],
+      "summary_short": "The Spanish surveillance registry reported an age-adjusted incidence of 1.25 probable or definite sporadic CJD cases per million person-years in 1998\u20132018.",
+      "value": 1.25e-06,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "At the end of 2005, Scotland\u2019s specialist referral center recorded nine people living with idiopathic pulmonary arterial hypertension per million residents. \u201cIdiopathic\u201d means the cause is unknown. As the [small arteries in the lungs](https://www.nhlbi.nih.gov/news/2022/novel-blood-test-helps-evaluate-severity-pulmonary-arterial-hypertension-rare-lung) narrow, the right side of the heart must work harder to push blood through. The estimate counts people known to the center on one date.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "At the end of 2005, Scotland\u2019s specialist referral center recorded nine people living with idiopathic pulmonary arterial hypertension per million residents. \u201cIdiopathic\u201d means the cause is unknown. As the [small arteries in the lungs](https://www.nhlbi.nih.gov/news/2022/novel-blood-test-helps-evaluate-severity-pulmonary-arterial-hypertension-rare-lung) narrow, the right side of the heart must work harder to push blood through. The estimate counts people known to the center on one date.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Idiopathic pulmonary arterial hypertension, Scotland (2005)",
+        "ingest_source": "dataset/raw/curated/disease-rarity.json",
+        "source_trace": {
+          "conversion_note": "Divide the published prevalence per million by 1,000,000.",
+          "method": "converted",
+          "original_value_text": "9e-06",
+          "source_basis": "Survivors registered at the Scottish Pulmonary Vascular Unit on December 31, 2005, divided by the total Scottish population.",
+          "source_locator": "Peacock et al., European Respiratory Journal 30 (2007), Results, SPVU data set, and Table 2, Prevalence/SPVU/IPH",
+          "source_unit": "cases per million residents",
+          "source_url": "https://publications.ersnet.org/content/erj/30/1/104",
+          "source_value_text": "9 living cases per million population"
+        }
+      },
+      "hook": null,
+      "id": "obs:disease-rarity:scenario-disease-rarity-idiopathic-pulmonary-arterial-hypertension-scotland-2005",
+      "name": "Idiopathic pulmonary arterial hypertension, Scotland (2005)",
+      "qualifiers": {
+        "case_definition": "People living with idiopathic pulmonary arterial hypertension in the Scottish Pulmonary Vascular Unit database",
+        "data_period": "December 31, 2005",
+        "geography": "Scotland",
+        "measure": "specialist-registry point prevalence",
+        "population": "Total Scottish population"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://publications.ersnet.org/content/erj/30/1/104",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-publications-ersnet-org-content-erj-30-1-104",
+          "license_text": null,
+          "note": null,
+          "publisher": "publications.ersnet.org",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "104",
+          "url": "https://publications.ersnet.org/content/erj/30/1/104"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-disease-rarity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/disease-rarity.json",
+          "url": "repo://dataset/raw/curated/disease-rarity.json"
+        }
+      ],
+      "summary_short": "Scotland\u2019s specialist pulmonary vascular unit recorded nine people living with idiopathic pulmonary arterial hypertension per million residents at the end of 2005.",
+      "value": 9e-06,
       "value_type": "measured",
       "wikidata_qid": null
     },
@@ -665,6 +753,73 @@
       "summary_short": "345 detected cases and 28 missed cases among 2,573,293 screened births; about 1 in 6,899 in the specified population and time period.",
       "value": 0.00014495045842039753,
       "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "About one in 2,070 babies born in 11 U.S. states from 2016 to 2020 had sickle cell disease. In this inherited group of disorders, a change in [hemoglobin](https://www.nhlbi.nih.gov/health/sickle-cell-disease/causes) can make red blood cells stiff and crescent-shaped. The combined birth prevalence masks differences among the participating states. In the same study, about one in 760 Alabama newborns had the disease.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "About one in 2,070 babies born in 11 U.S. states from 2016 to 2020 had sickle cell disease. In this inherited group of disorders, a change in [hemoglobin](https://www.nhlbi.nih.gov/health/sickle-cell-disease/causes) can make red blood cells stiff and crescent-shaped. The combined birth prevalence masks differences among the participating states. In the same study, about one in 760 Alabama newborns had the disease.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Sickle cell disease at birth, 11 U.S. states (2016\u20132020)",
+        "ingest_source": "dataset/raw/curated/disease-rarity.json",
+        "source_trace": {
+          "conversion_note": "Divide the published prevalence per 10,000 by 10,000.",
+          "method": "converted",
+          "original_value_text": "0.000483",
+          "source_basis": "State newborn screening records linked to birth data and confirmation testing results when available. Uses the crude overall estimate for the participating states.",
+          "source_locator": "CDC MMWR 73(12), Table 2, Total row, Overall crude prevalence",
+          "source_unit": "cases per 10,000 live births",
+          "source_url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7312a1.htm",
+          "source_value_text": "3,305 of 6,846,827 live births (4.83 per 10,000)"
+        }
+      },
+      "hook": null,
+      "id": "obs:disease-rarity:scenario-disease-rarity-sickle-cell-disease-us-births-2016-2020",
+      "name": "Sickle cell disease at birth, 11 U.S. states (2016\u20132020)",
+      "qualifiers": {
+        "case_definition": "Newborns identified with sickle cell disease through state newborn screening records",
+        "data_period": "2016\u20132020",
+        "denominator": "6846827",
+        "geography": "Alabama, California, Colorado, Georgia, Indiana, Michigan, Minnesota, North Carolina, Tennessee, Virginia and Wisconsin",
+        "measure": "birth prevalence",
+        "numerator": "3305",
+        "population": "Live births in the 11 participating U.S. states"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7312a1.htm",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-cdc-gov-mmwr-volumes-73-wr-mm7312a1-htm",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.cdc.gov",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "mm7312a1.htm",
+          "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7312a1.htm"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-disease-rarity-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/disease-rarity.json",
+          "url": "repo://dataset/raw/curated/disease-rarity.json"
+        }
+      ],
+      "summary_short": "Newborn screening records found sickle cell disease in about 1 in 2,070 live births across 11 states in the U.S.",
+      "value": 0.000483,
+      "value_type": "measured",
       "wikidata_qid": null
     },
     {
@@ -1969,45 +2124,53 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Common colds sit near the common-disease end of the rarity scale.",
+      "content_status": "curated",
+      "description": "About two in three staff members who answered a 2015 survey question at 50 Philadelphia schools reported a cold in the previous year. The survey counted people, so someone who remembered three colds contributed the same as someone who remembered one. The [common cold](https://www.cdc.gov/common-cold/about/) describes a familiar cluster of nose and throat symptoms that many different viruses can cause.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Common colds sit near the common-disease end of the rarity scale.",
+      "description_medium": "About two in three staff members who answered a 2015 survey question at 50 Philadelphia schools reported a cold in the previous year. The survey counted people, so someone who remembered three colds contributed the same as someone who remembered one. The [common cold](https://www.cdc.gov/common-cold/about/) describes a familiar cluster of nose and throat symptoms that many different viruses can cause.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Common cold in a year",
         "ingest_source": "dataset/raw/curated/disease-rarity.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.5",
-          "source_basis": "Adults often get several colds per year, making annual infection probability very high.",
-          "source_unit": "fraction",
-          "source_url": "https://en.wikipedia.org/wiki/Common_cold",
-          "source_value_text": "50%"
+          "conversion_note": "Divide the published rounded percentage by 100.",
+          "method": "converted",
+          "original_value_text": "0.64",
+          "source_basis": "Unadjusted proportion among teaching and non-teaching staff who answered the common cold question and reported a job title.",
+          "source_locator": "Park et al., Building and Environment 271 (2025), Methods section 2.1 and Table 3, Common cold, Overall",
+          "source_unit": "percent",
+          "source_url": "https://stacks.cdc.gov/view/cdc/261593/cdc_261593_DS1.pdf",
+          "source_value_text": "871 of 1,357 respondents (64%)"
         }
       },
       "hook": null,
       "id": "obs:disease-rarity:scenario-disease-rarity-common-cold-in-a-year",
       "name": "Common cold in a year",
       "qualifiers": {
-        "measure": "annual incidence"
+        "case_definition": "Self-reported common cold in the preceding 12 months",
+        "data_period": "12 months preceding the summer 2015 survey",
+        "denominator": "1357",
+        "geography": "Philadelphia, Pennsylvania, United States",
+        "measure": "12-month self-reported period prevalence",
+        "numerator": "871",
+        "population": "Teaching and non-teaching staff at 50 Philadelphia schools"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Common_cold",
+      "source": "https://stacks.cdc.gov/view/cdc/261593/cdc_261593_DS1.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-common-cold",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-stacks-cdc-gov-view-cdc-261593-cdc-261593-ds1-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "stacks.cdc.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Common cold",
-          "url": "https://en.wikipedia.org/wiki/Common_cold"
+          "title": "cdc 261593 DS1.pdf",
+          "url": "https://stacks.cdc.gov/view/cdc/261593/cdc_261593_DS1.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-disease-rarity-json",
@@ -2021,8 +2184,8 @@
           "url": "repo://dataset/raw/curated/disease-rarity.json"
         }
       ],
-      "summary_short": "Common colds sit near the common-disease end of the rarity scale.",
-      "value": 0.5,
+      "summary_short": "About 64% of respondents to a 2015 survey question at 50 Philadelphia schools reported a cold in the preceding 12 months.",
+      "value": 0.64,
       "value_type": "measured",
       "wikidata_qid": null
     }
@@ -2042,7 +2205,7 @@
   "units": [
     {
       "conversion_factor": 1.0,
-      "description": "Fraction of a population affected under the stated qualifier.",
+      "description": "Proportion affected, or cases per person-year for annual rates, as specified in each entry.",
       "name": "prevalence fraction",
       "symbol": "fraction"
     },
