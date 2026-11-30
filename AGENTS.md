@@ -88,6 +88,26 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
 - Browser lab checked Markdown-backed entries, both GLBs, their rotations, and the ruler at desktop
   and phone widths. See `handoff/area-volume-1126/REPORT.md` for source and verification details.
 
+## 2026-11-30 fourth Codex round merged (Claude; 19 Codex jobs)
+
+- Drafted 2,048 -> 2,388 of 2,399 (the owner's own 2026-11-26/27 commits had already drafted much
+  of the catalog). Drafts: angle, charge, flops, odor-concentration, population-density,
+  historical-time, specific-heat, agricultural-density, correlation, event-rate, jerk,
+  absorbed-dose, disease-rarity. Audits: energy, costs, information-rate, Length
+  (`audit-length-1123`) and the first Length primary-sources batch (`length-sources-1-1123`:
+  29 Wikipedia measurement sources replaced, five values corrected, cone model recalibrated to
+  its outer segment). Where the two Length jobs disagreed (small protein, T4, Mimivirus, cone
+  cell) the primary-sources job's value won. Details per job in `handoff/<job-id>/`.
+- Spin explorer (`spin-models-1123`, `build_spin_models.py`, `tests/spin-models.test.mjs`): new
+  dimensioned models for both hard-drive platters, the ultracentrifuge rotor, the W&H dental
+  turbine, the London Eye, the car wheel and the fastest pulsar, NASA axial tilts for Earth,
+  Jupiter and Saturn, and slow-motion labels. Its PSR J0437−4715 "Pulsar" model was dropped:
+  the owner's commits define Pulsar as PSR B1509−58 (41.9 rad/s), so it falls back to the
+  existing beam diagram. Rebuild a B1509−58 model with `build_spin_models.py` if wanted.
+- Renamed items (correlation, absorbed-dose, flops) keep their old images, copied by observation
+  id. Items added by jobs have no image yet; `handoff/codex-queue/jobs/05-new-item-images.md`
+  asks Codex for sourced images or CC0 diagrams.
+
 ## 2026-11-23 third Codex round merged (Claude; 3 Codex jobs) and terrain blocks
 
 - Drafts for torque (watch and toothbrush values use patent figures), probability (two gap
