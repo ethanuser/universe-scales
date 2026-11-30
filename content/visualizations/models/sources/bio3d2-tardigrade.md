@@ -14,9 +14,9 @@ The dorsal/front quarter of the CT-derived body shell is removed for inspection.
 
 The full mesh spans about 164 µm, including the retained legs. `reference_size: 152` measures the published body length, rather than fitting that full box. Units remain µm.
 
-## Required dataset integration
+## Catalog measurement
 
-**Before publishing this model, change the Tardigrade item from the generic 500 µm to this specimen’s 152 µm body length.** Exact YAML/plaque wording is supplied in [REPORT.md](../../../../handoff/bio3d2/REPORT.md). Neither the model nor its reference should be enlarged to 500 µm. There is no changeset touching the protected dataset or exports in this worktree.
+The Length entry uses this specimen’s 152 µm body length. The viewer divides 152 µm by the existing 152-unit reference to render its native scale.
 
 ## Offline rebuild
 
