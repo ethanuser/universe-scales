@@ -1,8 +1,8 @@
 ---
 dimension: information-rate
 item_name: 802.11ac Wi-Fi
-summary_short: The catalog's 6.93 Gbit/s figure is the maximum theoretical PHY rate for a specified 802.11ac configuration.
+summary_short: Eight streams in a 160 MHz 802.11ac channel can reach about 6.93 Gbit/s at the physical layer.
 content_status: curated
 ---
 
-IEEE 802.11ac, marketed as Wi-Fi 5, uses wider channels and multiple spatial streams to carry more data in the 5 GHz band. The catalog's 6.93 Gbit/s is a theoretical physical-layer ceiling for a high-end configuration, not the speed a typical device or internet connection achieves. Walls, interference, channel width and the number of antennas all reduce real-world throughput.
+Wi-Fi 5 can reach about 6.93 gigabits per second on the radio link by carrying eight [spatial streams](https://en.wikipedia.org/wiki/MIMO) in a 160 MHz channel. With enough antennas, the receiver can separate simultaneous streams sent on the same frequencies. The figure assumes the fastest modulation and shortest guard interval. Phones and laptops with fewer antennas can use fewer streams at once.

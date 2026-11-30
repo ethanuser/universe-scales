@@ -1,8 +1,8 @@
 ---
 dimension: information-rate
 item_name: SATA III
-summary_short: SATA Revision 3.0 signals at 6 gigabits per second.
+summary_short: SATA Revision 3.0 signals at 6 Gbit/s per direction.
 content_status: curated
 ---
 
-SATA Revision 3.0, commonly called SATA III, raised the serial link rate to 6 billion bits per second for connecting storage drives. The number describes encoded signaling on the wire; protocol overhead means a drive cannot deliver that entire rate as file data. The standard kept the familiar SATA cables and connectors used by its slower predecessors.
+SATA Revision 3.0 raised the wire rate to 6 gigabits per second while keeping the same cable and connector. Its [8b/10b coding](https://en.wikipedia.org/wiki/8b/10b_encoding) leaves 600 megabytes per second before command and packet overhead. A newer solid-state drive can fill much more of that capacity than many spinning drives can, even though both use the same link.

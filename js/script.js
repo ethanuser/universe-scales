@@ -1710,7 +1710,15 @@ class UniversalScales {
             }
         }
 
-        // Otherwise use the original logic
+        return this.getCatalogImagePath(itemName);
+    }
+
+    getCatalogImagePath(itemName) {
+        // Removing the decimal point would give 2.5 and 25 Gigabit Ethernet the same image.
+        if (this.currentDimension === 'information-rate' && itemName === '2.5 Gigabit Ethernet') {
+            return 'images/information_rate_2_5_gigabit_ethernet';
+        }
+
         const sanitizedDimension = this.currentDimension
             .replace(/[^\w\s-]/g, '')  // Remove special characters
             .replace(/[-\s]+/g, '_')    // Replace spaces and dashes with underscores

@@ -1,8 +1,8 @@
 ---
 dimension: information-rate
 item_name: DDR4-3200 memory channel
-summary_short: One 64-bit DDR4-3200 channel has a theoretical bandwidth of 25.6 GB/s, or 204.8 Gbit/s.
+summary_short: A single DDR4-3200 memory channel moves 25.6 GB each second, or 204.8 Gbit/s.
 content_status: curated
 ---
 
-A DDR4-3200 channel transfers 3.2 billion data units per second across a 64-bit-wide path. Multiplying 3.2 billion transfers/s by 8 bytes per transfer gives 25.6 GB/s; multiplying by eight bits per byte gives 204.8 Gbit/s. This is peak theoretical bandwidth for one channel, not sustained application performance.
+A 64-bit DDR4-3200 memory channel has a peak bandwidth of 25.6 gigabytes per second. The data pins move bits together in parallel, and each pin transfers on both edges of the clock signal in [double data rate](https://en.wikipedia.org/wiki/Double_data_rate) operation. This is a peak for one channel sending a stream of transfers. Opening memory rows and refreshing their contents take time on real workloads.
