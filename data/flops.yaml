@@ -1,11 +1,11 @@
 dimension: flops
 base_unit: flops
-dimension_description: This scale treats FLOPs pragmatically as floating-point operations per second, the throughput measure most people mean when they compare processors, GPUs, AI accelerators, and supercomputers. It now includes AI-flavored reference points such as approximate LLM inference workloads and training-scale estimates alongside direct hardware specs. Precision mode still matters in real hardware, so the notes are representative rather than exhaustive.
+dimension_description: FLOP/s counts floating-point arithmetic operations per second. The entries include theoretical hardware peaks, measured benchmark rates, and estimated rates for workloads with stated time targets. Compare like precision and workload where possible. For example, TOP500 Linpack solves equations in double precision, while many AI chips achieve their highest rates with smaller number formats.
 related_resources:
-- name: FLOPS
-  url: https://en.wikipedia.org/wiki/FLOPS
-- name: Supercomputer performance
-  url: https://en.wikipedia.org/wiki/Supercomputer#Performance
+- name: Floating-point number formats
+  url: https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html
+- name: The Linpack benchmark
+  url: https://www.top500.org/project/linpack/
 show_limitations: true
 units:
 - name: floating-point operations per second
@@ -42,17 +42,70 @@ frontend_group: information
 frontend_group_label: Information & Computation
 frontend_order: 630
 items:
-- id: obs:flops:entity-flops-cdc-6600
-  name: CDC 6600
-  value: 3000000.0
-  description: The CDC 6600 is a classic early supercomputer benchmark.
+- id: obs:flops:entity-flops-ibm-704
+  name: IBM 704
+  value: 11900.0
+  description: The IBM 704 could add roughly twelve thousand pairs of floating-point numbers a second. Its hardware tracked a number’s scale and significant digits directly, useful when scientific calculations combined quantities many orders of magnitude apart. A floating-point multiplication took more than twice as long as an addition, so the rate naturally depended on how a program mixed the two.
   description_format: markdown
-  summary_short: The CDC 6600 is a classic early supercomputer benchmark.
-  description_medium: The CDC 6600 is a classic early supercomputer benchmark.
+  summary_short: The IBM 704 could add roughly twelve thousand pairs of floating-point numbers a second.
+  description_medium: The IBM 704 could add roughly twelve thousand pairs of floating-point numbers a second. Its hardware tracked a number’s scale and significant digits directly, useful when scientific calculations combined quantities many orders of magnitude apart. A floating-point multiplication took more than twice as long as an addition, so the rate naturally depended on how a program mixed the two.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: IBM 704
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      derivation_note: 1 / (84 × 10^-6 s) ≈ 1.19 × 10^4 additions/s.
+      method: derived
+      original_value_text: '11900.0'
+      source_basis: The survey lists 84 µs for a floating-point add with storage access. Additional shifts can increase the time.
+      source_locator: Ballistic Research Laboratories, A Second Survey of Domestic Electronic Digital Computing Systems, IBM 704, arithmetic timings with storage access, printed page 173
+      source_unit: µs
+      source_url: https://ed-thelen.org/comp-hist/BRL2nd/I3.pdf
+      source_value_text: 84 µs per floating-point addition
+  source: https://ed-thelen.org/comp-hist/BRL2nd/I3.pdf
+  source_count: 2
+  sources:
+  - id: src:https-ed-thelen-org-comp-hist-brl2nd-i3-pdf
+    url: https://ed-thelen.org/comp-hist/BRL2nd/I3.pdf
+    title: I3.pdf
+    publisher: ed-thelen.org
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    arithmetic: IBM 704 36-bit floating-point format
+    measurement: Floating-point addition instruction rate
+    workload: addition including storage access
+- id: obs:flops:entity-flops-cdc-6600
+  name: CDC 6600
+  value: 3000000.0
+  description: The CDC 6600 could do about three million floating-point operations a second, a supercomputer-class rate in the mid-1960s. Ten smaller peripheral processors handled tasks such as reading cards and moving data to tape, freeing the main processor for arithmetic. Within a dozen years the Cray-1 would reach 160 million operations a second by feeding whole streams of numbers through its arithmetic units.
+  description_format: markdown
+  summary_short: The CDC 6600 could do about three million floating-point operations a second, a supercomputer-class rate in the mid-1960s.
+  description_medium: The CDC 6600 could do about three million floating-point operations a second, a supercomputer-class rate in the mid-1960s. Ten smaller peripheral processors handled tasks such as reading cards and moving data to tape, freeing the main processor for arithmetic. Within a dozen years the Cray-1 would reach 160 million operations a second by feeding whole streams of numbers through its arithmetic units.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -62,18 +115,19 @@ items:
     source_trace:
       method: direct
       original_value_text: '3000000.0'
-      source_basis: Classic peak performance reference for the CDC 6600.
+      source_basis: The Bradbury Science Museum lists a nominal 3 MFLOP/s for the machine. The exhibit supplies no benchmark protocol.
+      source_locator: Los Alamos Bradbury Science Museum, CDC 6600 exhibit video description
       source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/CDC_6600
-      source_value_text: 3 MFLOPS
-  source: https://en.wikipedia.org/wiki/CDC_6600
+      source_url: https://www.youtube.com/watch?v=TRuAq039yN8
+      source_value_text: 3 million floating-point operations per second
+  source: https://www.youtube.com/watch?v=TRuAq039yN8
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-cdc-6600
-    url: https://en.wikipedia.org/wiki/CDC_6600
-    title: CDC 6600
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-youtube-com-watch-v-truaq039yn8
+    url: https://www.youtube.com/watch?v=TRuAq039yN8
+    title: watch
+    publisher: www.youtube.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -89,18 +143,20 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    arithmetic: CDC 60-bit floating-point format
+    measurement: Historical nominal floating-point rate
 - id: obs:flops:entity-flops-cray-1
   name: Cray-1
   value: 160000000.0
-  description: The Cray-1 marked a major jump in vector supercomputing.
+  description: The Cray-1 reached a theoretical 160 million floating-point operations per second by applying the same instruction to a string of numbers. In this kind of [vector processing](https://en.wikipedia.org/wiki/Vector_processor), the output of one arithmetic unit could feed directly into the next. Long sequences of calculations such as the ones in weather models gave those units a chance to stay busy.
   description_format: markdown
-  summary_short: The Cray-1 marked a major jump in vector supercomputing.
-  description_medium: The Cray-1 marked a major jump in vector supercomputing.
+  summary_short: The Cray-1 reached a theoretical 160 million floating-point operations per second by applying the same instruction to a string of numbers.
+  description_medium: The Cray-1 reached a theoretical 160 million floating-point operations per second by applying the same instruction to a string of numbers. In this kind of [vector processing](https://en.wikipedia.org/wiki/Vector_processor), the output of one arithmetic unit could feed directly into the next. Long sequences of calculations such as the ones in weather models gave those units a chance to stay busy.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -108,20 +164,22 @@ items:
     canonical_name: Cray-1
     ingest_source: dataset/raw/curated/flops.json
     source_trace:
-      method: direct
+      conversion_note: One MFLOP/s equals 10^6 FLOP/s.
+      method: converted
       original_value_text: '160000000.0'
-      source_basis: Widely cited peak performance for the Cray-1.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/Cray-1
-      source_value_text: 160 MFLOPS
-  source: https://en.wikipedia.org/wiki/Cray-1
+      source_basis: NCAR reports 160 MFLOP/s peak for its Cray-1A, with an 80 MHz clock.
+      source_locator: HPC at NCAR, The Cray-1A, operating specifications of serial number 3
+      source_unit: MFLOP/s
+      source_url: https://cray-history.net/wp-content/uploads/2022/01/HPC-at-NCAR-Past-Present-and-Future.pdf
+      source_value_text: 160 MFLOP/s
+  source: https://cray-history.net/wp-content/uploads/2022/01/HPC-at-NCAR-Past-Present-and-Future.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-cray-1
-    url: https://en.wikipedia.org/wiki/Cray-1
-    title: Cray-1
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-cray-history-net-wp-content-uploads-2022-01-hpc-at-ncar-past-present-and-future-pdf
+    url: https://cray-history.net/wp-content/uploads/2022/01/HPC-at-NCAR-Past-Present-and-Future.pdf
+    title: HPC-at-NCAR-Past-Present-and-Future.pdf
+    publisher: cray-history.net
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -137,18 +195,72 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
-- id: obs:flops:entity-flops-deep-blue
-  name: Deep Blue
-  value: 11380000000.0
-  description: Deep Blue is a classic historical FLOP benchmark from the pre-GPU era.
+  qualifiers:
+    arithmetic: Cray 64-bit floating-point format
+    measurement: Theoretical peak
+- id: obs:flops:entity-flops-cray-2
+  name: Cray-2
+  value: 1410000000.0
+  description: The first TOP500 list in 1993 records 1.41 billion operations per second on [Linpack](https://www.top500.org/project/linpack/) for a four-processor Cray-2 at NASA Ames. Each processor could stream through long lists of numbers with vector instructions. A large shared memory held both the grid of numbers in the benchmark and the intermediate results as the processors worked on it.
   description_format: markdown
-  summary_short: Deep Blue is a classic historical FLOP benchmark from the pre-GPU era.
-  description_medium: Deep Blue is a classic historical FLOP benchmark from the pre-GPU era.
+  summary_short: The first TOP500 list in 1993 records 1.41 billion operations per second on Linpack for a four-processor Cray-2 at NASA Ames.
+  description_medium: The first TOP500 list in 1993 records 1.41 billion operations per second on [Linpack](https://www.top500.org/project/linpack/) for a four-processor Cray-2 at NASA Ames. Each processor could stream through long lists of numbers with vector instructions. A large shared memory held both the grid of numbers in the benchmark and the intermediate results as the processors worked on it.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Cray-2
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      conversion_note: One GFLOP/s equals 10^9 FLOP/s.
+      method: converted
+      original_value_text: '1410000000.0'
+      source_basis: The NASA Ames four-processor CRAY-2/4-256 listing reports 1.41 GFLOP/s.
+      source_locator: TOP500, CRAY-2/4-256, NASA Ames, June 1993, Linpack Performance (Rmax)
+      source_unit: GFLOP/s
+      source_url: https://top500.org/system/167090/
+      source_value_text: 1.41 GFLOP/s
+  source: https://top500.org/system/167090/
+  source_count: 2
+  sources:
+  - id: src:https-top500-org-system-167090
+    url: https://top500.org/system/167090/
+    title: '167090'
+    publisher: top500.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    configuration: four-processor CRAY-2/4-256 at NASA Ames
+    measurement: Linpack Rmax
+- id: obs:flops:entity-flops-deep-blue
+  name: Deep Blue
+  value: 11380000000.0
+  description: IBM’s Deep Blue reached 11.38 billion operations per second in the [Linpack benchmark](https://www.top500.org/project/linpack/), which times a large system of simultaneous equations. Its 1997 victory over Garry Kasparov drew on a different part of the machine. [Custom chess chips](https://research.ibm.com/publications/ibms-deep-blue-chess-grandmaster-chips) searched possible moves while the general-purpose processors coordinated the search.
+  description_format: markdown
+  summary_short: IBM’s Deep Blue reached 11.38 billion operations per second in the Linpack benchmark, which times a large system of simultaneous equations.
+  description_medium: IBM’s Deep Blue reached 11.38 billion operations per second in the [Linpack benchmark](https://www.top500.org/project/linpack/), which times a large system of simultaneous equations. Its 1997 victory over Garry Kasparov drew on a different part of the machine. [Custom chess chips](https://research.ibm.com/publications/ibms-deep-blue-chess-grandmaster-chips) searched possible moves while the general-purpose processors coordinated the search.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -156,22 +268,23 @@ items:
     canonical_name: Deep Blue
     ingest_source: dataset/raw/curated/flops.json
     source_trace:
-      derivation_note: GFLOP/s to FLOP/s conversion
-      method: derived
+      conversion_note: One GFLOP/s equals 10^9 FLOP/s.
+      method: converted
       original_value_text: '11380000000.0'
-      source_basis: Deep Blue is often quoted around 11.38 GFLOPS.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)
+      source_basis: The June 1997 TOP500 entry reports 11.38 GFLOP/s for the 32-processor IBM SP2 at Thomas J. Watson Research Center.
+      source_locator: TOP500, June 1997, rank 259, Rmax
+      source_unit: GFLOP/s
+      source_url: https://top500.org/lists/top500/list/1997/06/?page=3
       source_value_text: 11.38 GFLOP/s
-  source: https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)
+  source: https://top500.org/lists/top500/list/1997/06/?page=3
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-deep-blue-chess-computer
-    url: https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)
-    title: Deep Blue (chess computer)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-top500-org-lists-top500-list-1997-06-page-3
+    url: https://top500.org/lists/top500/list/1997/06/?page=3
+    title: '06'
+    publisher: top500.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -186,18 +299,20 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    measurement: Linpack Rmax
+    precision: double precision
 - id: obs:flops:entity-flops-a-raspberry-pi-4
   name: A Raspberry Pi 4
-  value: 15000000000.0
-  description: A small single-board computer gives the low end of practical modern FLOP/s.
+  value: 13500000000.0
+  description: A Raspberry Pi 4B with 4 GB of memory reached 13.5 billion operations per second in a four-thread [Linpack](https://www.top500.org/project/linpack/) test. That puts a board small enough to fit in a pocket in the same range as Deep Blue’s 1997 Linpack result. The same lab recorded a lower rate with a different software setup, a reminder that the software helps determine how much of the chip’s arithmetic power a program uses.
   description_format: markdown
-  summary_short: A small single-board computer gives the low end of practical modern FLOP/s.
-  description_medium: A small single-board computer gives the low end of practical modern FLOP/s.
+  summary_short: A Raspberry Pi 4B with 4 GB of memory reached 13.5 billion operations per second in a four-thread Linpack test.
+  description_medium: A Raspberry Pi 4B with 4 GB of memory reached 13.5 billion operations per second in a four-thread [Linpack](https://www.top500.org/project/linpack/) test. That puts a board small enough to fit in a pocket in the same range as Deep Blue’s 1997 Linpack result. The same lab recorded a lower rate with a different software setup, a reminder that the software helps determine how much of the chip’s arithmetic power a program uses.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -205,21 +320,74 @@ items:
     canonical_name: A Raspberry Pi 4
     ingest_source: dataset/raw/curated/flops.json
     source_trace:
-      derivation_note: GFLOP/s to FLOP/s conversion
-      method: derived
-      original_value_text: '15000000000.0'
-      source_basis: Representative single-board-computer floating-point throughput.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/Raspberry_Pi_4
-      source_value_text: 15 GFLOP/s
-  source: https://en.wikipedia.org/wiki/Raspberry_Pi_4
+      conversion_note: One GFLOP/s equals 10^9 FLOP/s.
+      method: converted
+      original_value_text: '13500000000.0'
+      source_basis: OpenBLAS Linpack on a 4 GB Raspberry Pi 4B with 64-bit kernel and userspace, four threads and a matrix of order 20,000.
+      source_locator: Vincent Weaver research group, Raspberry Pi-4B (4GB), 64-bit kernel and userspace, row 5
+      source_unit: GFLOP/s
+      source_url: https://web.eece.maine.edu/~vweaver/group/green_machines.html
+      source_value_text: 13.5 GFLOP/s
+  source: https://web.eece.maine.edu/~vweaver/group/green_machines.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-raspberry-pi-4
-    url: https://en.wikipedia.org/wiki/Raspberry_Pi_4
-    title: Raspberry Pi 4
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-web-eece-maine-edu-vweaver-group-green-machines-html
+    url: https://web.eece.maine.edu/~vweaver/group/green_machines.html
+    title: green machines.html
+    publisher: web.eece.maine.edu
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: Measured Linpack throughput
+    precision: double precision
+- id: obs:flops:scenario-70b-llm-single-token-inference-flops
+  name: 70B-parameter LLM single-token inference (1 s target)
+  value: 140000000000.0
+  description: To generate one [token](https://arxiv.org/abs/2211.05102) per second, a dense 70-billion-parameter language model needs roughly 140 billion floating-point operations per second for its main arithmetic. A token can be a word or a piece of one. For a single response, the processor also has to read a large collection of model weights for each new token, so memory speed can determine how fast the text appears.
+  description_format: markdown
+  summary_short: To generate one token per second, a dense 70-billion-parameter language model needs roughly 140 billion floating-point operations per second for its main arithmetic.
+  description_medium: To generate one [token](https://arxiv.org/abs/2211.05102) per second, a dense 70-billion-parameter language model needs roughly 140 billion floating-point operations per second for its main arithmetic. A token can be a word or a piece of one. For a single response, the processor also has to read a large collection of model weights for each new token, so memory speed can determine how fast the text appears.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: 70B-parameter LLM single-token inference (1 s target)
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      derivation_note: 2 FLOP/parameter/token × 70e9 parameters × 1 generated token / 1 s.
+      method: derived
+      original_value_text: '140000000000.0'
+      source_basis: Uses the leading term in the Transformer forward-pass estimate. A nominal 70 billion parameters is representative of dense models such as Llama 2 70B.
+      source_locator: Kaplan et al., Scaling Laws for Neural Language Models, equation (2.2) and Table 1
+      source_unit: FLOP/parameter/token
+      source_url: https://arxiv.org/pdf/2001.08361#page=7
+      source_value_text: About 2 FLOP per active non-embedding parameter per forward token
+  source: https://arxiv.org/pdf/2001.08361#page=7
+  source_count: 2
+  sources:
+  - id: src:https-arxiv-org-pdf-2001-08361-page-7
+    url: https://arxiv.org/pdf/2001.08361#page=7
+    title: '2001.08361'
+    publisher: arxiv.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -235,18 +403,21 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    assumption: nominal parameter count approximates active non-embedding weights
+    excluded_work: prompt processing, context-dependent attention and other smaller terms
+    measurement: Estimated arithmetic rate for a one-second decode target
 - id: obs:flops:scenario-flops-an-intel-core-i9-cpu-core
   name: An Intel Core i9 CPU core
-  value: 100000000000.0
-  description: Modern CPU cores move the scale into the hundred-gigaflop band.
+  value: 163200000000.0
+  description: One performance core of a Core i9-12900K can theoretically reach about 163 billion single-precision operations a second at its rated turbo clock. An [AVX2](https://cdrdv2-public.intel.com/821612/248966-Optimization-Reference-Manual-V1-050.pdf) instruction applies the same arithmetic to a group of values in one go, keeping several calculations in flight on one core. That rate depends on a stream of independent operations and on the core sustaining its turbo frequency.
   description_format: markdown
-  summary_short: Modern CPU cores move the scale into the hundred-gigaflop band.
-  description_medium: Modern CPU cores move the scale into the hundred-gigaflop band.
+  summary_short: One performance core of a Core i9-12900K can theoretically reach about 163 billion single-precision operations a second at its rated turbo clock.
+  description_medium: One performance core of a Core i9-12900K can theoretically reach about 163 billion single-precision operations a second at its rated turbo clock. An [AVX2](https://cdrdv2-public.intel.com/821612/248966-Optimization-Reference-Manual-V1-050.pdf) instruction applies the same arithmetic to a group of values in one go, keeping several calculations in flight on one core. That rate depends on a stream of independent operations and on the core sustaining its turbo frequency.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -254,21 +425,22 @@ items:
     canonical_name: An Intel Core i9 CPU core
     ingest_source: dataset/raw/curated/flops.json
     source_trace:
-      derivation_note: GFLOP/s to FLOP/s conversion
+      derivation_note: 5.10e9 cycles/s × 2 fused multiply-add instructions/cycle × 8 FP32 lanes/instruction × 2 FLOP/lane.
       method: derived
-      original_value_text: '100000000000.0'
-      source_basis: A high-end CPU core can reach about a hundred gigaflops peak in vectorized workloads.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/Intel_Core
-      source_value_text: 100 GFLOP/s
-  source: https://en.wikipedia.org/wiki/Intel_Core
+      original_value_text: '163200000000.0'
+      source_basis: Intel specifies a 5.10 GHz P-core turbo frequency. See the Golden Cove execution-unit table in the Intel Optimization Reference Manual for the two 256-bit FMA units.
+      source_locator: Intel i9-12900K CPU Specifications, Performance-core Max Turbo Frequency
+      source_unit: GHz
+      source_url: https://www.intel.com/content/www/us/en/products/sku/134599/intel-core-i912900k-processor-30m-cache-up-to-5-20-ghz/specifications.html
+      source_value_text: 5.10 GHz P-core max turbo
+  source: https://www.intel.com/content/www/us/en/products/sku/134599/intel-core-i912900k-processor-30m-cache-up-to-5-20-ghz/specifications.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-intel-core
-    url: https://en.wikipedia.org/wiki/Intel_Core
-    title: Intel Core
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-intel-com-content-www-us-en-products-sku-134599-intel-core-i912900k-processor-30m-cache-up-to-5-20-ghz-specifications-html
+    url: https://www.intel.com/content/www/us/en/products/sku/134599/intel-core-i912900k-processor-30m-cache-up-to-5-20-ghz/specifications.html
+    title: specifications.html
+    publisher: www.intel.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -285,67 +457,20 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    assumption: one high-end core
-- id: obs:flops:scenario-70b-llm-single-token-inference-flops
-  name: 70B-parameter LLM single-token inference
-  value: 140000000000.0
-  description: A rough transformer rule of thumb puts one token from a 70B-parameter model in the hundred-billion-FLOP range.
-  description_format: markdown
-  summary_short: A rough transformer rule of thumb puts one token from a 70B-parameter model in the hundred-billion-FLOP range.
-  description_medium: A rough transformer rule of thumb puts one token from a 70B-parameter model in the hundred-billion-FLOP range.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: 70B-parameter LLM single-token inference
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      derivation_note: F \approx 2 N_{\mathrm{params}}
-      method: derived
-      original_value_text: '140000000000.0'
-      source_basis: Order-of-magnitude dense-transformer inference estimate for one generated token.
-      source_unit: FLOP
-      source_url: https://en.wikipedia.org/wiki/Large_language_model
-      source_value_text: 70B parameters x about 2 FLOPs/parameter/token
-  source: https://en.wikipedia.org/wiki/Large_language_model
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-large-language-model
-    url: https://en.wikipedia.org/wiki/Large_language_model
-    title: Large language model
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
+    configuration: one Golden Cove performance core of the i9-12900K
+    measurement: Theoretical FP32 vector peak
+    precision: FP32
 - id: obs:flops:entity-flops-playstation-3-cell-processor
   name: PlayStation 3 Cell processor
-  value: 204800000000.0
-  description: The Cell processor gave consumer hardware an early high-FLOPS benchmark.
+  value: 179200000000.0
+  description: Seven small [vector processors](https://en.wikipedia.org/wiki/Vector_processor) in the PlayStation 3’s Cell chip could together do about 179 billion single-precision operations a second at peak. Each processor had its own small store of fast memory, so programs had to move data in and out explicitly to keep the arithmetic running. Linux applications could use six of the seven processors, which lowered their ceiling.
   description_format: markdown
-  summary_short: The Cell processor gave consumer hardware an early high-FLOPS benchmark.
-  description_medium: The Cell processor gave consumer hardware an early high-FLOPS benchmark.
+  summary_short: Seven small vector processors in the PlayStation 3’s Cell chip could together do about 179 billion single-precision operations a second at peak.
+  description_medium: Seven small [vector processors](https://en.wikipedia.org/wiki/Vector_processor) in the PlayStation 3’s Cell chip could together do about 179 billion single-precision operations a second at peak. Each processor had its own small store of fast memory, so programs had to move data in and out explicitly to keep the arithmetic running. Linux applications could use six of the seven processors, which lowered their ceiling.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -353,1091 +478,22 @@ items:
     canonical_name: PlayStation 3 Cell processor
     ingest_source: dataset/raw/curated/flops.json
     source_trace:
-      derivation_note: GFLOP/s to FLOP/s conversion
+      derivation_note: 7 enabled SPEs × 25.6 GFLOP/s per SPE × 10^9.
       method: derived
-      original_value_text: '204800000000'
-      source_basis: Peak theoretical floating-point throughput for the Cell processor.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/Cell_Broadband_Engine
-      source_value_text: 204.8 GFLOPS
-  source: https://en.wikipedia.org/wiki/Cell_Broadband_Engine
+      original_value_text: '179200000000.0'
+      source_basis: Each of the seven hardware-enabled Synergistic Processing Elements peaks at 25.6 GFLOP/s. The calculation excludes the Power Processing Element. Linux applications could access six SPEs.
+      source_locator: Kurzak et al., The PlayStation 3 for High-Performance Scientific Computing, pp. 84–85
+      source_unit: GFLOP/s
+      source_url: https://www.netlib.org/utk/people/JackDongarra/PAPERS/186_2008_the-playstation-3-for-high-performance-scientific-computing.pdf
+      source_value_text: 25.6 GFLOP/s per SPE, seven enabled
+  source: https://www.netlib.org/utk/people/JackDongarra/PAPERS/186_2008_the-playstation-3-for-high-performance-scientific-computing.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-cell-broadband-engine
-    url: https://en.wikipedia.org/wiki/Cell_Broadband_Engine
-    title: Cell Broadband Engine
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flops:entity-flops-an-apple-m2-gpu
-  name: An Apple M2 GPU
-  value: 3600000000000.0
-  description: Integrated laptop and tablet GPUs anchor the low-teraflop range.
-  description_format: markdown
-  summary_short: Integrated laptop and tablet GPUs anchor the low-teraflop range.
-  description_medium: Integrated laptop and tablet GPUs anchor the low-teraflop range.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: An Apple M2 GPU
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      derivation_note: TFLOP/s to FLOP/s conversion
-      method: derived
-      original_value_text: '3600000000000.0'
-      source_basis: Mobile integrated GPUs operate in the low-teraflop band.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/Apple_M2
-      source_value_text: 3.6 TFLOP/s
-  source: https://en.wikipedia.org/wiki/Apple_M2
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-apple-m2
-    url: https://en.wikipedia.org/wiki/Apple_M2
-    title: Apple M2
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flops:entity-flops-a-playstation-5-gpu
-  name: A PlayStation 5 GPU
-  value: 10300000000000.0
-  description: Consumer gaming hardware sits comfortably in the teraflop range.
-  description_format: markdown
-  summary_short: Consumer gaming hardware sits comfortably in the teraflop range.
-  description_medium: Consumer gaming hardware sits comfortably in the teraflop range.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: A PlayStation 5 GPU
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      derivation_note: TFLOP/s to FLOP/s conversion
-      method: derived
-      original_value_text: '10300000000000.0'
-      source_basis: Console-class GPU peak is around 10.3 TFLOPS.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/PlayStation_5
-      source_value_text: 10.3 TFLOP/s
-  source: https://en.wikipedia.org/wiki/PlayStation_5
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-playstation-5
-    url: https://en.wikipedia.org/wiki/PlayStation_5
-    title: PlayStation 5
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flops:entity-flops-apple-m1-max
-  name: Apple M1 Max
-  value: 10400000000000.0
-  description: The M1 Max is a strong laptop-class GPU throughput reference.
-  description_format: markdown
-  summary_short: The M1 Max is a strong laptop-class GPU throughput reference.
-  description_medium: The M1 Max is a strong laptop-class GPU throughput reference.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Apple M1 Max
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      method: direct
-      original_value_text: '10400000000000.0'
-      source_basis: Approximate GPU peak throughput for Apple M1 Max.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/Apple_M1
-      source_value_text: 10.4 TFLOPS
-  source: https://en.wikipedia.org/wiki/Apple_M1
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-apple-m1
-    url: https://en.wikipedia.org/wiki/Apple_M1
-    title: Apple M1
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flops:scenario-70b-llm-100-token-response-flops
-  name: 70B-parameter LLM 100-token response
-  value: 14000000000000.0
-  description: A short assistant response from a large dense model already pushes into the tens-of-teraflop range.
-  description_format: markdown
-  summary_short: A short assistant response from a large dense model already pushes into the tens-of-teraflop range.
-  description_medium: A short assistant response from a large dense model already pushes into the tens-of-teraflop range.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: 70B-parameter LLM 100-token response
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      derivation_note: F \approx n_{\mathrm{tokens}} \times 2 N_{\mathrm{params}}
-      method: derived
-      original_value_text: '14000000000000.0'
-      source_basis: Order-of-magnitude inference cost for a 100-token reply from a 70B-parameter dense model.
-      source_unit: FLOP
-      source_url: https://en.wikipedia.org/wiki/Large_language_model
-      source_value_text: 100 tokens x 1.4e11 FLOP/token
-  source: https://en.wikipedia.org/wiki/Large_language_model
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-large-language-model
-    url: https://en.wikipedia.org/wiki/Large_language_model
-    title: Large language model
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
-- id: obs:flops:entity-flops-an-nvidia-a100
-  name: An NVIDIA A100
-  value: 19500000000000.0
-  description: Datacenter GPUs live in the tens-of-teraflops band.
-  description_format: markdown
-  summary_short: Datacenter GPUs live in the tens-of-teraflops band.
-  description_medium: Datacenter GPUs live in the tens-of-teraflops band.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: An NVIDIA A100
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      derivation_note: TFLOP/s to FLOP/s conversion
-      method: derived
-      original_value_text: '19500000000000.0'
-      source_basis: A100 peak FP32 performance is around 19.5 TFLOPS.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/A100_GPU
-      source_value_text: 19.5 TFLOP/s
-  source: https://en.wikipedia.org/wiki/A100_GPU
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-a100-gpu
-    url: https://en.wikipedia.org/wiki/A100_GPU
-    title: A100 GPU
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flops:entity-flops-nvidia-geforce-rtx-3090
-  name: NVIDIA GeForce RTX 3090
-  value: 35600000000000.0
-  description: A high-end consumer GPU is a useful tens-of-teraflops anchor.
-  description_format: markdown
-  summary_short: A high-end consumer GPU is a useful tens-of-teraflops anchor.
-  description_medium: A high-end consumer GPU is a useful tens-of-teraflops anchor.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: NVIDIA GeForce RTX 3090
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      derivation_note: TFLOP/s to FLOP/s conversion
-      method: derived
-      original_value_text: '35600000000000'
-      source_basis: Published FP32 peak throughput figure.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/GeForce_30_series
-      source_value_text: 35.6 TFLOPS
-  source: https://en.wikipedia.org/wiki/GeForce_30_series
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-geforce-30-series
-    url: https://en.wikipedia.org/wiki/GeForce_30_series
-    title: GeForce 30 series
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flops:entity-flops-an-nvidia-h100
-  name: An NVIDIA H100
-  value: 60000000000000.0
-  description: Hopper-class accelerators extend the datacenter envelope further.
-  description_format: markdown
-  summary_short: Hopper-class accelerators extend the datacenter envelope further.
-  description_medium: Hopper-class accelerators extend the datacenter envelope further.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: An NVIDIA H100
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      derivation_note: TFLOP/s to FLOP/s conversion
-      method: derived
-      original_value_text: '60000000000000.0'
-      source_basis: H100-class GPUs push into higher FP64 throughput.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/Hopper_(microarchitecture)
-      source_value_text: 60 TFLOP/s
-  source: https://en.wikipedia.org/wiki/Hopper_(microarchitecture)
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-hopper-microarchitecture
-    url: https://en.wikipedia.org/wiki/Hopper_(microarchitecture)
-    title: Hopper (microarchitecture)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flops:entity-flops-amd-radeon-rx-7900-xtx
-  name: AMD Radeon RX 7900 XTX
-  value: 61000000000000.0
-  description: The RX 7900 XTX is another high-end consumer GPU benchmark.
-  description_format: markdown
-  summary_short: The RX 7900 XTX is another high-end consumer GPU benchmark.
-  description_medium: The RX 7900 XTX is another high-end consumer GPU benchmark.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: AMD Radeon RX 7900 XTX
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      method: direct
-      original_value_text: '61000000000000.0'
-      source_basis: Approximate peak floating-point throughput for RX 7900 XTX.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/Radeon_RX_7000_series
-      source_value_text: 61 TFLOPS
-  source: https://en.wikipedia.org/wiki/Radeon_RX_7000_series
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-radeon-rx-7000-series
-    url: https://en.wikipedia.org/wiki/Radeon_RX_7000_series
-    title: Radeon RX 7000 series
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flops:entity-flops-an-nvidia-rtx-4090
-  name: An NVIDIA RTX 4090
-  value: 82600000000000.0
-  description: High-end consumer GPUs are an easy teraflop-scale anchor.
-  description_format: markdown
-  summary_short: High-end consumer GPUs are an easy teraflop-scale anchor.
-  description_medium: High-end consumer GPUs are an easy teraflop-scale anchor.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: An NVIDIA RTX 4090
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      derivation_note: TFLOP/s to FLOP/s conversion
-      method: derived
-      original_value_text: '82600000000000.0'
-      source_basis: Top consumer GPUs reach tens of teraflops.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/GeForce_40_series
-      source_value_text: 82.6 TFLOP/s
-  source: https://en.wikipedia.org/wiki/GeForce_40_series
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-geforce-40-series
-    url: https://en.wikipedia.org/wiki/GeForce_40_series
-    title: GeForce 40 series
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flops:entity-flops-amd-mi300x
-  name: AMD MI300X
-  value: 130000000000000.0
-  description: MI300X sits in the data-center accelerator band.
-  description_format: markdown
-  summary_short: MI300X sits in the data-center accelerator band.
-  description_medium: MI300X sits in the data-center accelerator band.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: AMD MI300X
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      method: direct
-      original_value_text: '130000000000000.0'
-      source_basis: Approximate accelerator throughput for AMD MI300X.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/AMD_Instinct
-      source_value_text: 130 TFLOPS
-  source: https://en.wikipedia.org/wiki/AMD_Instinct
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-amd-instinct
-    url: https://en.wikipedia.org/wiki/AMD_Instinct
-    title: AMD Instinct
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flops:entity-flops-aws-trainium
-  name: AWS Trainium
-  value: 190000000000000.0
-  description: Trainium is a dedicated training accelerator benchmark.
-  description_format: markdown
-  summary_short: Trainium is a dedicated training accelerator benchmark.
-  description_medium: Trainium is a dedicated training accelerator benchmark.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: AWS Trainium
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      method: direct
-      original_value_text: '190000000000000.0'
-      source_basis: Approximate training throughput for AWS Trainium.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/AWS_Trainium
-      source_value_text: 190 TFLOPS
-  source: https://en.wikipedia.org/wiki/AWS_Trainium
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-aws-trainium
-    url: https://en.wikipedia.org/wiki/AWS_Trainium
-    title: AWS Trainium
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flops:entity-flops-google-tpu-v4
-  name: Google TPU v4
-  value: 275000000000000.0
-  description: TPU v4 continues the accelerator scaling trend.
-  description_format: markdown
-  summary_short: TPU v4 continues the accelerator scaling trend.
-  description_medium: TPU v4 continues the accelerator scaling trend.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Google TPU v4
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      method: direct
-      original_value_text: '275000000000000.0'
-      source_basis: Approximate per-chip throughput for TPU v4.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/Tensor_Processing_Unit
-      source_value_text: 275 TFLOPS
-  source: https://en.wikipedia.org/wiki/Tensor_Processing_Unit
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-tensor-processing-unit
-    url: https://en.wikipedia.org/wiki/Tensor_Processing_Unit
-    title: Tensor Processing Unit
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flops:entity-flops-ibm-blue-gene-l:2
-  name: IBM Blue Gene/L
-  value: 360000000000000.0
-  description: Blue Gene/L pushed supercomputing into the hundreds of teraflops.
-  description_format: markdown
-  summary_short: Blue Gene/L pushed supercomputing into the hundreds of teraflops.
-  description_medium: Blue Gene/L pushed supercomputing into the hundreds of teraflops.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: IBM Blue Gene/L
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      derivation_note: TFLOP/s to FLOP/s conversion
-      method: derived
-      original_value_text: '360000000000000'
-      source_basis: Published peak performance figure for Blue Gene/L.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/IBM_Blue_Gene
-      source_value_text: 360 TFLOPS
-  source: https://en.wikipedia.org/wiki/IBM_Blue_Gene
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-ibm-blue-gene
-    url: https://en.wikipedia.org/wiki/IBM_Blue_Gene
-    title: IBM Blue Gene
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flops:entity-flops-google-tpu-v3
-  name: Google TPU v3
-  value: 420000000000000.0
-  description: TPU v3 is a notable tensor accelerator reference.
-  description_format: markdown
-  summary_short: TPU v3 is a notable tensor accelerator reference.
-  description_medium: TPU v3 is a notable tensor accelerator reference.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Google TPU v3
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      method: direct
-      original_value_text: '420000000000000.0'
-      source_basis: Approximate peak bfloat16 throughput for TPU v3.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/Tensor_Processing_Unit
-      source_value_text: 420 TFLOPS
-  source: https://en.wikipedia.org/wiki/Tensor_Processing_Unit
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-tensor-processing-unit
-    url: https://en.wikipedia.org/wiki/Tensor_Processing_Unit
-    title: Tensor Processing Unit
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flops:entity-flops-tianhe-2:2
-  name: Tianhe-2
-  value: 5.49e+16
-  description: Tianhe-2 is a major pre-exascale benchmark.
-  description_format: markdown
-  summary_short: Tianhe-2 is a major pre-exascale benchmark.
-  description_medium: Tianhe-2 is a major pre-exascale benchmark.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Tianhe-2
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      derivation_note: PFLOP/s to FLOP/s conversion
-      method: derived
-      original_value_text: '54900000000000000'
-      source_basis: Published Linpack result and approximate peak class.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/Tianhe-2
-      source_value_text: 54.9 PFLOPS
-  source: https://en.wikipedia.org/wiki/Tianhe-2
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-tianhe-2
-    url: https://en.wikipedia.org/wiki/Tianhe-2
-    title: Tianhe-2
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flops:scenario-1024-h100-training-cluster-throughput
-  name: 1024 H100 training cluster throughput
-  value: 6.144e+16
-  description: A large AI training cluster reaches supercomputer-scale throughput even before you talk about total training time.
-  description_format: markdown
-  summary_short: A large AI training cluster reaches supercomputer-scale throughput even before you talk about total training time.
-  description_medium: A large AI training cluster reaches supercomputer-scale throughput even before you talk about total training time.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: 1024 H100 training cluster throughput
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      derivation_note: F = 1024 imes 60\,\mathrm{TFLOP/s}
-      method: derived
-      original_value_text: '6.144e+16'
-      source_basis: Approximate FP throughput from a 1024-GPU H100-class cluster.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/Nvidia_Hopper
-      source_value_text: 1024 x 60 TFLOP/s
-  source: https://en.wikipedia.org/wiki/Nvidia_Hopper
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-nvidia-hopper
-    url: https://en.wikipedia.org/wiki/Nvidia_Hopper
-    title: Nvidia Hopper
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
-- id: obs:flops:entity-flops-cerebras-wse-2
-  name: Cerebras Wafer Scale Engine 2
-  value: 1.0e+17
-  description: Cerebras WSE-2 is a purpose-built AI chip benchmark.
-  description_format: markdown
-  summary_short: Cerebras WSE-2 is a purpose-built AI chip benchmark.
-  description_medium: Cerebras WSE-2 is a purpose-built AI chip benchmark.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Cerebras Wafer Scale Engine 2
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      method: direct
-      original_value_text: 1e+17
-      source_basis: Approximate peak AI throughput for WSE-2.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/Cerebras
-      source_value_text: 100 PFLOPS
-  source: https://en.wikipedia.org/wiki/Cerebras
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-cerebras
-    url: https://en.wikipedia.org/wiki/Cerebras
-    title: Cerebras
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flops:entity-flops-summit
-  name: Summit
-  value: 2.0e+17
-  description: Another petaflop benchmark, useful for a different design generation.
-  description_format: markdown
-  summary_short: Another petaflop benchmark, useful for a different design generation.
-  description_medium: Another petaflop benchmark, useful for a different design generation.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Summit
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      derivation_note: PFLOP/s to FLOP/s conversion
-      method: derived
-      original_value_text: 2e+17
-      source_basis: Summit is commonly quoted around 200 petaflops.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/Summit_(supercomputer)
-      source_value_text: 200 PFLOP/s
-  source: https://en.wikipedia.org/wiki/Summit_(supercomputer)
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-summit-supercomputer
-    url: https://en.wikipedia.org/wiki/Summit_(supercomputer)
-    title: Summit (supercomputer)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flops:entity-flops-fugaku
-  name: Fugaku
-  value: 4.42e+17
-  description: Petaflop supercomputers are an obvious bridge to exascale systems.
-  description_format: markdown
-  summary_short: Petaflop supercomputers are an obvious bridge to exascale systems.
-  description_medium: Petaflop supercomputers are an obvious bridge to exascale systems.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Fugaku
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      derivation_note: PFLOP/s to FLOP/s conversion
-      method: derived
-      original_value_text: '4.42e+17'
-      source_basis: Fugaku has been reported at around 442 petaflops.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/Fugaku_(supercomputer)
-      source_value_text: 442 PFLOP/s
-  source: https://en.wikipedia.org/wiki/Fugaku_(supercomputer)
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-fugaku-supercomputer
-    url: https://en.wikipedia.org/wiki/Fugaku_(supercomputer)
-    title: Fugaku (supercomputer)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flops:entity-flops-frontier
-  name: Frontier
-  value: 1.206e+18
-  description: Frontier is the classic exascale anchor.
-  description_format: markdown
-  summary_short: Frontier is the classic exascale anchor.
-  description_medium: Frontier is the classic exascale anchor.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Frontier
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      derivation_note: EFLOP/s to FLOP/s conversion
-      method: derived
-      original_value_text: '1.206e+18'
-      source_basis: Frontier crossed the exaflop barrier.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/Frontier_(supercomputer)
-      source_value_text: 1.206 EFLOP/s
-  source: https://en.wikipedia.org/wiki/Frontier_(supercomputer)
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-frontier-supercomputer
-    url: https://en.wikipedia.org/wiki/Frontier_(supercomputer)
-    title: Frontier (supercomputer)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:flops:scenario-flops-a-future-zettaflop-class-machine
-  name: A future zettaflop-class machine
-  value: 1.0e+21
-  description: A zettaflop machine is a forward-looking anchor for the upper end.
-  description_format: markdown
-  summary_short: A zettaflop machine is a forward-looking anchor for the upper end.
-  description_medium: A zettaflop machine is a forward-looking anchor for the upper end.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: A future zettaflop-class machine
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      derivation_note: ZFLOP/s to FLOP/s conversion
-      method: derived
-      original_value_text: 1e+21
-      source_basis: A hypothetical but useful upper benchmark for the scale.
-      source_unit: FLOP/s
-      source_url: https://en.wikipedia.org/wiki/Supercomputer
-      source_value_text: 1 ZFLOP/s
-  source: https://en.wikipedia.org/wiki/Supercomputer
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-supercomputer
-    url: https://en.wikipedia.org/wiki/Supercomputer
-    title: Supercomputer
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-flops-json
-    url: repo://dataset/raw/curated/flops.json
-    title: dataset/raw/curated/flops.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
-- id: obs:flops:entity-gpt3-training-flops-estimate
-  name: GPT-3 training run estimate
-  value: 3.14e+23
-  description: The commonly cited GPT-3 training estimate is one of the best-known AI-scale compute landmarks.
-  description_format: markdown
-  summary_short: The commonly cited GPT-3 training estimate is one of the best-known AI-scale compute landmarks.
-  description_medium: The commonly cited GPT-3 training estimate is one of the best-known AI-scale compute landmarks.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: GPT-3 training run estimate
-    ingest_source: dataset/raw/curated/flops.json
-    source_trace:
-      method: derived
-      original_value_text: '3.14e+23'
-      source_basis: Representative published estimate of GPT-3 training compute.
-      source_unit: FLOP
-      source_url: https://en.wikipedia.org/wiki/GPT-3
-      source_value_text: about 3.14e23 FLOP
-  source: https://en.wikipedia.org/wiki/GPT-3
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-gpt-3
-    url: https://en.wikipedia.org/wiki/GPT-3
-    title: GPT-3
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-netlib-org-utk-people-jackdongarra-papers-186-2008-the-playstation-3-for-high-performance-scientific-computing-pdf
+    url: https://www.netlib.org/utk/people/JackDongarra/PAPERS/186_2008_the-playstation-3-for-high-performance-scientific-computing.pdf
+    title: 186 2008 the-playstation-3-for-high-performance-scientific-computing.pdf
+    publisher: www.netlib.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1454,4 +510,1276 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: total training compute
+    measurement: Theoretical FP32 peak of enabled SPEs
+    precision: FP32
+- id: obs:flops:entity-flops-asci-red
+  name: ASCI Red
+  value: 1068000000000.0
+  description: Sandia’s ASCI Red was the first machine to top a trillion operations per second on [Linpack](https://www.top500.org/project/linpack/). Its June 1997 run spread the calculation over thousands of processor cores. Each processor handled a piece of the same system of equations, and a dedicated network carried the numbers needed to put the pieces together.
+  description_format: markdown
+  summary_short: Sandia’s ASCI Red was the first machine to top a trillion operations per second on Linpack.
+  description_medium: Sandia’s ASCI Red was the first machine to top a trillion operations per second on [Linpack](https://www.top500.org/project/linpack/). Its June 1997 run spread the calculation over thousands of processor cores. Each processor handled a piece of the same system of equations, and a dedicated network carried the numbers needed to put the pieces together.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: ASCI Red
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      conversion_note: One GFLOP/s equals 10^9 FLOP/s.
+      method: converted
+      original_value_text: '1068000000000.0'
+      source_basis: The June 1997 TOP500 submission recorded 1,068 GFLOP/s, the first Linpack result over one teraflop per second.
+      source_locator: TOP500, June 1997, Sandia ASCI Red, rank 1, Rmax
+      source_unit: GFLOP/s
+      source_url: https://www.top500.org/lists/top500/list/1997/06/
+      source_value_text: 1,068 GFLOP/s
+  source: https://www.top500.org/lists/top500/list/1997/06/
+  source_count: 2
+  sources:
+  - id: src:https-www-top500-org-lists-top500-list-1997-06
+    url: https://www.top500.org/lists/top500/list/1997/06/
+    title: '06'
+    publisher: www.top500.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    configuration: June 1997 TOP500 configuration
+    measurement: Linpack Rmax
+    precision: double precision
+- id: obs:flops:entity-flops-an-apple-m2-gpu
+  name: An Apple M2 GPU
+  value: 2240000000000.0
+  description: The Apple M2 GPU in a Mac mini reached 2.24 trillion single-precision operations per second in a [matrix multiplication](https://en.wikipedia.org/wiki/Matrix_multiplication) test. Apple’s Metal Performance Shaders library kept the GPU busy on large grids of numbers. In the same experiment the CPU reached 1.09 trillion operations per second with its best library, and the advantage of the GPU shrank on the smallest grids.
+  description_format: markdown
+  summary_short: The Apple M2 GPU in a Mac mini reached 2.24 trillion single-precision operations per second in a matrix multiplication test.
+  description_medium: The Apple M2 GPU in a Mac mini reached 2.24 trillion single-precision operations per second in a [matrix multiplication](https://en.wikipedia.org/wiki/Matrix_multiplication) test. Apple’s Metal Performance Shaders library kept the GPU busy on large grids of numbers. In the same experiment the CPU reached 1.09 trillion operations per second with its best library, and the advantage of the GPU shrank on the smallest grids.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: An Apple M2 GPU
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      conversion_note: One TFLOP/s equals 10^12 FLOP/s.
+      method: converted
+      original_value_text: '2240000000000.0'
+      source_basis: The researchers report 2.24 TFLOP/s for FP32 matrix multiplication on the GPU of a 2023 M2 Mac mini using Metal Performance Shaders.
+      source_locator: Hübner et al., Apple vs. Oranges, Table 3 and §5.2 Computational Performance
+      source_unit: TFLOP/s
+      source_url: https://arxiv.org/pdf/2502.05317
+      source_value_text: 2.24 TFLOP/s
+  source: https://arxiv.org/pdf/2502.05317
+  source_count: 2
+  sources:
+  - id: src:https-arxiv-org-pdf-2502-05317
+    url: https://arxiv.org/pdf/2502.05317
+    title: '2502.05317'
+    publisher: arxiv.org
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    configuration: 2023 M2 Mac mini, Metal Performance Shaders
+    measurement: Measured FP32 matrix multiplication
+    precision: FP32
+- id: obs:flops:entity-flops-a-playstation-5-gpu
+  name: A PlayStation 5 GPU
+  value: 10300000000000.0
+  description: Sony rated the original PlayStation 5 graphics processor at 10.3 trillion floating-point operations per second at its maximum clock. Much of that arithmetic goes into [shaders](https://en.wikipedia.org/wiki/Shader), programs that work out how surfaces look as lighting and camera position change. Frame rates also depend on how quickly the console can feed the GPU data and on how much math each frame requires.
+  description_format: markdown
+  summary_short: Sony rated the original PlayStation 5 graphics processor at 10.3 trillion floating-point operations per second at its maximum clock.
+  description_medium: Sony rated the original PlayStation 5 graphics processor at 10.3 trillion floating-point operations per second at its maximum clock. Much of that arithmetic goes into [shaders](https://en.wikipedia.org/wiki/Shader), programs that work out how surfaces look as lighting and camera position change. Frame rates also depend on how quickly the console can feed the GPU data and on how much math each frame requires.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: A PlayStation 5 GPU
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      conversion_note: One TFLOP/s equals 10^12 FLOP/s.
+      method: converted
+      original_value_text: '10300000000000.0'
+      source_basis: Sony rates the original PlayStation 5 variable-frequency RDNA 2 GPU at 10.3 TFLOP/s at up to 2.23 GHz.
+      source_locator: Sony, PS5 Hardware Technical Specs, GPU row
+      source_unit: TFLOP/s
+      source_url: https://blog.playstation.com/2020/03/18/unveiling-new-details-of-playstation-5-hardware-technical-specs/
+      source_value_text: 10.3 TFLOP/s
+  source: https://blog.playstation.com/2020/03/18/unveiling-new-details-of-playstation-5-hardware-technical-specs/
+  source_count: 2
+  sources:
+  - id: src:https-blog-playstation-com-2020-03-18-unveiling-new-details-of-playstation-5-hardware-technical-specs
+    url: https://blog.playstation.com/2020/03/18/unveiling-new-details-of-playstation-5-hardware-technical-specs/
+    title: unveiling-new-details-of-playstation-5-hardware-technical-specs
+    publisher: blog.playstation.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    configuration: original PS5, GPU at up to 2.23 GHz
+    measurement: Theoretical GPU peak
+    precision: FP32
+- id: obs:flops:entity-flops-apple-m1-max
+  name: Apple M1 Max
+  value: 10400000000000.0
+  description: The top M1 Max had 32 graphics cores, four times as many as the original [eight-core M1 GPU](https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/). An estimate based on that wider design puts its peak near 10 trillion operations per second. Its [unified memory](https://developer.apple.com/documentation/metal/mtldevice/hasunifiedmemory) lets the CPU and GPU work on the same data, which helps when a rendering job moves between them.
+  description_format: markdown
+  summary_short: The top M1 Max had 32 graphics cores, four times as many as the original eight-core M1 GPU.
+  description_medium: The top M1 Max had 32 graphics cores, four times as many as the original [eight-core M1 GPU](https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/). An estimate based on that wider design puts its peak near 10 trillion operations per second. Its [unified memory](https://developer.apple.com/documentation/metal/mtldevice/hasunifiedmemory) lets the CPU and GPU work on the same data, which helps when a rendering job moves between them.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Apple M1 Max
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      derivation_note: 2.6 TFLOP/s × (32 / 8) × 10^12, assuming equal throughput per core.
+      method: derived
+      original_value_text: '10400000000000.0'
+      source_basis: Apple specifies 32 GPU cores for the full M1 Max. Its original M1 announcement gives 2.6 TFLOP/s for the eight-core GPU. Scaling assumes equal throughput per core.
+      source_locator: Apple M1 Pro and M1 Max announcement, M1 Max GPU configuration
+      source_unit: TFLOP/s
+      source_url: https://www.apple.com/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/
+      source_value_text: 32 GPU cores (M1 Max), 2.6 TFLOP/s from 8 GPU cores (M1)
+  source: https://www.apple.com/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/
+  source_count: 2
+  sources:
+  - id: src:https-www-apple-com-newsroom-2021-10-introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built
+    url: https://www.apple.com/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/
+    title: introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built
+    publisher: www.apple.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    assumption: equal per-core throughput to M1
+    configuration: 32-core M1 Max GPU
+    measurement: Estimated theoretical GPU peak
+- id: obs:flops:scenario-70b-llm-100-token-response-flops
+  name: 70B-parameter LLM 100-token response (1 s target)
+  value: 14000000000000.0
+  description: A 100-token reply from a dense 70-billion-parameter [language model](https://arxiv.org/abs/2307.09288) would need about 14 trillion operations per second to finish decoding in one second. A typical model generates these chunks of text in order, using earlier ones to pick the next. The arithmetic target alone gives little indication of whether the machine can keep that pace for a single reply.
+  description_format: markdown
+  summary_short: A 100-token reply from a dense 70-billion-parameter language model would need about 14 trillion operations per second to finish decoding in one second.
+  description_medium: A 100-token reply from a dense 70-billion-parameter [language model](https://arxiv.org/abs/2307.09288) would need about 14 trillion operations per second to finish decoding in one second. A typical model generates these chunks of text in order, using earlier ones to pick the next. The arithmetic target alone gives little indication of whether the machine can keep that pace for a single reply.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: 70B-parameter LLM 100-token response (1 s target)
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      derivation_note: 2 FLOP/parameter/token × 70e9 parameters × 100 generated tokens / 1 s.
+      method: derived
+      original_value_text: '14000000000000.0'
+      source_basis: The estimate multiplies the leading term of a dense Transformer forward pass by 100 generated tokens. Llama 2 70B is one example of this model size.
+      source_locator: Kaplan et al., Scaling Laws for Neural Language Models, equation (2.2) and Table 1
+      source_unit: FLOP/parameter/token
+      source_url: https://arxiv.org/pdf/2001.08361#page=7
+      source_value_text: About 2 FLOP per active non-embedding parameter per forward token
+  source: https://arxiv.org/pdf/2001.08361#page=7
+  source_count: 2
+  sources:
+  - id: src:https-arxiv-org-pdf-2001-08361-page-7
+    url: https://arxiv.org/pdf/2001.08361#page=7
+    title: '2001.08361'
+    publisher: arxiv.org
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    assumption: nominal parameter count approximates active non-embedding weights
+    excluded_work: prompt processing, context-dependent attention and other smaller terms
+    measurement: Estimated arithmetic rate for a one-second response target
+- id: obs:flops:entity-flops-an-nvidia-a100
+  name: An NVIDIA A100
+  value: 19500000000000.0
+  description: The A100 reaches a rated 19.5 trillion single-precision operations per second on its general arithmetic units. It also has [Tensor Cores](https://images.nvidia.com/aem-dam/en-zz/Solutions/data-center/nvidia-ampere-architecture-whitepaper.pdf) that multiply blocks of numbers together, a common step in neural networks. The same chip can have very different throughput figures depending on which units it uses and which number formats the workload permits.
+  description_format: markdown
+  summary_short: The A100 reaches a rated 19.5 trillion single-precision operations per second on its general arithmetic units.
+  description_medium: The A100 reaches a rated 19.5 trillion single-precision operations per second on its general arithmetic units. It also has [Tensor Cores](https://images.nvidia.com/aem-dam/en-zz/Solutions/data-center/nvidia-ampere-architecture-whitepaper.pdf) that multiply blocks of numbers together, a common step in neural networks. The same chip can have very different throughput figures depending on which units it uses and which number formats the workload permits.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: An NVIDIA A100
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      conversion_note: One TFLOP/s equals 10^12 FLOP/s.
+      method: converted
+      original_value_text: '19500000000000.0'
+      source_basis: NVIDIA specifies 19.5 TFLOP/s for FP32 arithmetic on the A100 80 GB.
+      source_locator: NVIDIA A100 data sheet, FP32 performance
+      source_unit: TFLOP/s
+      source_url: https://images.nvidia.com/data-center/a100/a100-datasheet.pdf
+      source_value_text: 19.5 TFLOP/s
+  source: https://images.nvidia.com/data-center/a100/a100-datasheet.pdf
+  source_count: 2
+  sources:
+  - id: src:https-images-nvidia-com-data-center-a100-a100-datasheet-pdf
+    url: https://images.nvidia.com/data-center/a100/a100-datasheet.pdf
+    title: a100-datasheet.pdf
+    publisher: images.nvidia.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    configuration: A100 80 GB, non-Tensor
+    measurement: Theoretical FP32 peak
+    precision: FP32
+- id: obs:flops:entity-flops-nvidia-geforce-rtx-3090
+  name: NVIDIA GeForce RTX 3090
+  value: 35600000000000.0
+  description: The GeForce RTX 3090 has a rated peak of 35.6 trillion [single-precision](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html) operations per second on its general-purpose arithmetic units. A graphics card can put thousands of those operations in flight at once because details such as the color of nearby pixels can often be computed independently. The RTX 4090 more than doubled this particular peak in the following generation.
+  description_format: markdown
+  summary_short: The GeForce RTX 3090 has a rated peak of 35.6 trillion single-precision operations per second on its general-purpose arithmetic units.
+  description_medium: The GeForce RTX 3090 has a rated peak of 35.6 trillion [single-precision](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html) operations per second on its general-purpose arithmetic units. A graphics card can put thousands of those operations in flight at once because details such as the color of nearby pixels can often be computed independently. The RTX 4090 more than doubled this particular peak in the following generation.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: NVIDIA GeForce RTX 3090
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      conversion_note: One TFLOP/s equals 10^12 FLOP/s.
+      method: converted
+      original_value_text: '35600000000000.0'
+      source_basis: NVIDIA lists 35.6 TFLOP/s in the non-Tensor FP32 column for the desktop RTX 3090.
+      source_locator: NVIDIA RTX Blackwell architecture whitepaper, Appendix A, peak FP32 comparison
+      source_unit: TFLOP/s
+      source_url: https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf
+      source_value_text: 35.6 TFLOP/s
+  source: https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf
+  source_count: 2
+  sources:
+  - id: src:https-images-nvidia-com-aem-dam-solutions-geforce-blackwell-nvidia-rtx-blackwell-gpu-architecture-pdf
+    url: https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf
+    title: nvidia-rtx-blackwell-gpu-architecture.pdf
+    publisher: images.nvidia.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    configuration: desktop card, non-Tensor
+    measurement: Theoretical FP32 peak
+    precision: FP32
+- id: obs:flops:entity-flops-amd-radeon-rx-7900-xtx
+  name: AMD Radeon RX 7900 XTX
+  value: 61400000000000.0
+  description: The Radeon RX 7900 XTX has a rated peak of 61.4 trillion [single-precision](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html) operations per second. For some instructions the GPU can do two independent arithmetic jobs alongside each other, which raises its ceiling when software has plenty of suitable work. Rendering still depends on the mix of arithmetic, texture lookups and other work in a frame.
+  description_format: markdown
+  summary_short: The Radeon RX 7900 XTX has a rated peak of 61.4 trillion single-precision operations per second.
+  description_medium: The Radeon RX 7900 XTX has a rated peak of 61.4 trillion [single-precision](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html) operations per second. For some instructions the GPU can do two independent arithmetic jobs alongside each other, which raises its ceiling when software has plenty of suitable work. Rendering still depends on the mix of arithmetic, texture lookups and other work in a frame.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: AMD Radeon RX 7900 XTX
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      conversion_note: One TFLOP/s equals 10^12 FLOP/s.
+      method: converted
+      original_value_text: '61400000000000.0'
+      source_basis: AMD specifies 61.4 TFLOP/s for peak FP32 vector arithmetic on the Radeon RX 7900 XTX.
+      source_locator: AMD Graphics Specifications, Radeon RX 7900 XTX, FP32 vector column
+      source_unit: TFLOP/s
+      source_url: https://www.amd.com/en/products/specifications/graphics.html
+      source_value_text: 61.4 TFLOP/s
+  source: https://www.amd.com/en/products/specifications/graphics.html
+  source_count: 2
+  sources:
+  - id: src:https-www-amd-com-en-products-specifications-graphics-html
+    url: https://www.amd.com/en/products/specifications/graphics.html
+    title: graphics.html
+    publisher: www.amd.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: Theoretical FP32 vector peak
+    precision: FP32
+- id: obs:flops:entity-flops-an-nvidia-h100
+  name: An NVIDIA H100
+  value: 66900000000000.0
+  description: One H100 SXM reaches a rated 66.9 trillion [single-precision](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html) operations per second on its general arithmetic units. Deep-learning software often sends large blocks of arithmetic to specialized matrix units instead, where the same chip can process many more operations per second at reduced precision. The choice of units and number format matters as much as the name on the chip.
+  description_format: markdown
+  summary_short: One H100 SXM reaches a rated 66.9 trillion single-precision operations per second on its general arithmetic units.
+  description_medium: One H100 SXM reaches a rated 66.9 trillion [single-precision](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html) operations per second on its general arithmetic units. Deep-learning software often sends large blocks of arithmetic to specialized matrix units instead, where the same chip can process many more operations per second at reduced precision. The choice of units and number format matters as much as the name on the chip.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: An NVIDIA H100
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      conversion_note: One TFLOP/s equals 10^12 FLOP/s.
+      method: converted
+      original_value_text: '66900000000000.0'
+      source_basis: NVIDIA lists 66.9 TFLOP/s for one H100 SXM5 GPU in the standard FP32 row.
+      source_locator: NVIDIA Hopper architecture whitepaper, Table 1, H100 SXM5, Peak FP32 row
+      source_unit: TFLOP/s
+      source_url: https://resources.nvidia.com/en-us-hopper-architecture
+      source_value_text: 66.9 TFLOP/s
+  source: https://resources.nvidia.com/en-us-hopper-architecture
+  source_count: 2
+  sources:
+  - id: src:https-resources-nvidia-com-en-us-hopper-architecture
+    url: https://resources.nvidia.com/en-us-hopper-architecture
+    title: en-us-hopper-architecture
+    publisher: resources.nvidia.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    configuration: one H100 SXM, non-Tensor
+    measurement: Theoretical FP32 peak
+    precision: FP32
+- id: obs:flops:entity-flops-an-nvidia-rtx-4090
+  name: An NVIDIA RTX 4090
+  value: 82600000000000.0
+  description: The desktop GeForce RTX 4090 reaches a rated 82.6 trillion [single-precision](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html) operations per second on its general-purpose arithmetic units. It has over half again as many of those units as the RTX 3090 and drives them at a higher boost clock. Those two changes together lift its arithmetic ceiling by a factor of about 2.3.
+  description_format: markdown
+  summary_short: The desktop GeForce RTX 4090 reaches a rated 82.6 trillion single-precision operations per second on its general-purpose arithmetic units.
+  description_medium: The desktop GeForce RTX 4090 reaches a rated 82.6 trillion [single-precision](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html) operations per second on its general-purpose arithmetic units. It has over half again as many of those units as the RTX 3090 and drives them at a higher boost clock. Those two changes together lift its arithmetic ceiling by a factor of about 2.3.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: An NVIDIA RTX 4090
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      conversion_note: One TFLOP/s equals 10^12 FLOP/s.
+      method: converted
+      original_value_text: '82600000000000.0'
+      source_basis: NVIDIA lists 82.6 TFLOP/s in the non-Tensor FP32 column for the desktop RTX 4090.
+      source_locator: NVIDIA RTX Blackwell architecture whitepaper, Appendix A, peak FP32 comparison
+      source_unit: TFLOP/s
+      source_url: https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf
+      source_value_text: 82.6 TFLOP/s
+  source: https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf
+  source_count: 2
+  sources:
+  - id: src:https-images-nvidia-com-aem-dam-solutions-geforce-blackwell-nvidia-rtx-blackwell-gpu-architecture-pdf
+    url: https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf
+    title: nvidia-rtx-blackwell-gpu-architecture.pdf
+    publisher: images.nvidia.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    configuration: desktop card, non-Tensor
+    measurement: Theoretical FP32 peak
+    precision: FP32
+- id: obs:flops:entity-flops-google-tpu-v3
+  name: Google TPU v3
+  value: 123000000000000.0
+  description: A single TPU v3 chip has a peak rate of 123 trillion operations per second in [bfloat16](https://cloud.google.com/blog/products/ai-machine-learning/bfloat16-the-secret-to-high-performance-on-cloud-tpus). Its dedicated units multiply blocks of numbers together, an operation that dominates much of neural-network training. Google connects up to 1,024 of the chips in a pod, so one installation has an arithmetic ceiling roughly a thousand times that of one chip.
+  description_format: markdown
+  summary_short: A single TPU v3 chip has a peak rate of 123 trillion operations per second in bfloat16.
+  description_medium: A single TPU v3 chip has a peak rate of 123 trillion operations per second in [bfloat16](https://cloud.google.com/blog/products/ai-machine-learning/bfloat16-the-secret-to-high-performance-on-cloud-tpus). Its dedicated units multiply blocks of numbers together, an operation that dominates much of neural-network training. Google connects up to 1,024 of the chips in a pod, so one installation has an arithmetic ceiling roughly a thousand times that of one chip.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Google TPU v3
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      conversion_note: One TFLOP/s equals 10^12 FLOP/s.
+      method: converted
+      original_value_text: '123000000000000.0'
+      source_basis: Google specifies 123 TFLOP/s of BF16 peak arithmetic for one v3 TPU chip. One TPU v3 Pod comprises 1,024 chips.
+      source_locator: Google Cloud TPU v3, System architecture table, Peak compute per chip
+      source_unit: TFLOP/s
+      source_url: https://docs.cloud.google.com/tpu/docs/v3
+      source_value_text: 123 TFLOP/s
+  source: https://docs.cloud.google.com/tpu/docs/v3
+  source_count: 2
+  sources:
+  - id: src:https-docs-cloud-google-com-tpu-docs-v3
+    url: https://docs.cloud.google.com/tpu/docs/v3
+    title: v3
+    publisher: docs.cloud.google.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    configuration: one TPU v3 chip
+    measurement: Theoretical BF16 peak
+    precision: BF16
+- id: obs:flops:entity-flops-amd-mi300x
+  name: AMD MI300X
+  value: 163400000000000.0
+  description: The Instinct MI300X can perform up to 163.4 trillion single-precision operations per second on its vector units. Feeding large calculations is a challenge of its own, so the package also holds 192 GB of [high-bandwidth memory](https://cloud.google.com/blog/topics/developers-practitioners/decoding-high-bandwidth-memory-a-practical-guide-to-gpu-memory-for-fine-tuning-llms). The extra room lets larger models fit on one accelerator and can reduce traffic between accelerators.
+  description_format: markdown
+  summary_short: The Instinct MI300X can perform up to 163.4 trillion single-precision operations per second on its vector units.
+  description_medium: The Instinct MI300X can perform up to 163.4 trillion single-precision operations per second on its vector units. Feeding large calculations is a challenge of its own, so the package also holds 192 GB of [high-bandwidth memory](https://cloud.google.com/blog/topics/developers-practitioners/decoding-high-bandwidth-memory-a-practical-guide-to-gpu-memory-for-fine-tuning-llms). The extra room lets larger models fit on one accelerator and can reduce traffic between accelerators.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: AMD MI300X
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      conversion_note: One TFLOP/s equals 10^12 FLOP/s.
+      method: converted
+      original_value_text: '163400000000000.0'
+      source_basis: AMD specifies 163.4 TFLOP/s for FP32 vector arithmetic at the stated peak boost clock.
+      source_locator: AMD Instinct MI300X data sheet, peak performance table, FP32 Vector
+      source_unit: TFLOP/s
+      source_url: https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/data-sheets/amd-instinct-mi300x-data-sheet.pdf
+      source_value_text: 163.4 TFLOP/s
+  source: https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/data-sheets/amd-instinct-mi300x-data-sheet.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-amd-com-content-dam-amd-en-documents-instinct-tech-docs-data-sheets-amd-instinct-mi300x-data-sheet-pdf
+    url: https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/data-sheets/amd-instinct-mi300x-data-sheet.pdf
+    title: amd-instinct-mi300x-data-sheet.pdf
+    publisher: www.amd.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: Theoretical FP32 vector peak
+    precision: FP32
+- id: obs:flops:entity-flops-aws-trainium
+  name: AWS Trainium
+  value: 190000000000000.0
+  description: One first-generation AWS Trainium chip reaches a rated 190 trillion operations a second in 16-bit floating point. The [bfloat16](https://cloud.google.com/blog/products/ai-machine-learning/bfloat16-the-secret-to-high-performance-on-cloud-tpus) format keeps about the same range of magnitudes as 32-bit floating point with fewer digits of precision. The smaller numbers take less space to hold and move, and the chip can process them about four times as fast as its full 32-bit floating-point numbers.
+  description_format: markdown
+  summary_short: One first-generation AWS Trainium chip reaches a rated 190 trillion operations a second in 16-bit floating point.
+  description_medium: One first-generation AWS Trainium chip reaches a rated 190 trillion operations a second in 16-bit floating point. The [bfloat16](https://cloud.google.com/blog/products/ai-machine-learning/bfloat16-the-secret-to-high-performance-on-cloud-tpus) format keeps about the same range of magnitudes as 32-bit floating point with fewer digits of precision. The smaller numbers take less space to hold and move, and the chip can process them about four times as fast as its full 32-bit floating-point numbers.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: AWS Trainium
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      conversion_note: One TFLOP/s equals 10^12 FLOP/s.
+      method: converted
+      original_value_text: '190000000000000.0'
+      source_basis: AWS rates the two NeuronCore-v2 cores on one first-generation Trainium chip at 190 TFLOP/s in FP16 or BF16.
+      source_locator: AWS Neuron documentation, Trainium Architecture, Compute row
+      source_unit: TFLOP/s
+      source_url: https://awsdocs-neuron.readthedocs-hosted.com/en/v2.26.1/about-neuron/arch/neuron-hardware/trainium.html
+      source_value_text: 190 TFLOP/s
+  source: https://awsdocs-neuron.readthedocs-hosted.com/en/v2.26.1/about-neuron/arch/neuron-hardware/trainium.html
+  source_count: 2
+  sources:
+  - id: src:https-awsdocs-neuron-readthedocs-hosted-com-en-v2-26-1-about-neuron-arch-neuron-hardware-trainium-html
+    url: https://awsdocs-neuron.readthedocs-hosted.com/en/v2.26.1/about-neuron/arch/neuron-hardware/trainium.html
+    title: trainium.html
+    publisher: awsdocs-neuron.readthedocs-hosted.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    configuration: one first-generation Trainium chip
+    measurement: Theoretical FP16/BF16 peak
+    precision: FP16 or BF16
+- id: obs:flops:entity-flops-google-tpu-v4
+  name: Google TPU v4
+  value: 275000000000000.0
+  description: One TPU v4 chip is rated for 275 trillion [bfloat16](https://cloud.google.com/blog/products/ai-machine-learning/bfloat16-the-secret-to-high-performance-on-cloud-tpus) operations per second. Each of its two computing cores has four units that multiply blocks of numbers, twice the number per core in TPU v3. Running more of that arithmetic side by side helps explain the jump between the two generations on the scale.
+  description_format: markdown
+  summary_short: One TPU v4 chip is rated for 275 trillion bfloat16 operations per second.
+  description_medium: One TPU v4 chip is rated for 275 trillion [bfloat16](https://cloud.google.com/blog/products/ai-machine-learning/bfloat16-the-secret-to-high-performance-on-cloud-tpus) operations per second. Each of its two computing cores has four units that multiply blocks of numbers, twice the number per core in TPU v3. Running more of that arithmetic side by side helps explain the jump between the two generations on the scale.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Google TPU v4
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      conversion_note: One TFLOP/s equals 10^12 FLOP/s.
+      method: converted
+      original_value_text: '275000000000000.0'
+      source_basis: Google lists 275 TFLOP/s in BF16 for one chip. An integer mode is also rated at the same numerical rate and is excluded here.
+      source_locator: Google Cloud TPU v4, System architecture table, Peak compute per chip
+      source_unit: TFLOP/s
+      source_url: https://docs.cloud.google.com/tpu/docs/v4
+      source_value_text: 275 TFLOP/s
+  source: https://docs.cloud.google.com/tpu/docs/v4
+  source_count: 2
+  sources:
+  - id: src:https-docs-cloud-google-com-tpu-docs-v4
+    url: https://docs.cloud.google.com/tpu/docs/v4
+    title: v4
+    publisher: docs.cloud.google.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    configuration: one TPU v4 chip
+    measurement: Theoretical BF16 peak
+    precision: BF16
+- id: obs:flops:entity-flops-ibm-blue-gene-l:2
+  name: IBM Blue Gene/L
+  value: 280600000000000.0
+  description: Lawrence Livermore’s Blue Gene/L reached 280.6 trillion operations per second on the [Linpack benchmark](https://www.top500.org/project/linpack/) in 2005. Its design used many small, low-power processors and divided the work among them. As the laboratory expanded the machine, it could solve larger systems of equations in the same test and raise the measured rate.
+  description_format: markdown
+  summary_short: Lawrence Livermore’s Blue Gene/L reached 280.6 trillion operations per second on the Linpack benchmark in 2005.
+  description_medium: Lawrence Livermore’s Blue Gene/L reached 280.6 trillion operations per second on the [Linpack benchmark](https://www.top500.org/project/linpack/) in 2005. Its design used many small, low-power processors and divided the work among them. As the laboratory expanded the machine, it could solve larger systems of equations in the same test and raise the measured rate.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: IBM Blue Gene/L
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      conversion_note: One TFLOP/s equals 10^12 FLOP/s.
+      method: converted
+      original_value_text: '280600000000000.0'
+      source_basis: The 131,072-core LLNL configuration scored 280.60 TFLOP/s in November 2005. Later upgrades used a larger configuration.
+      source_locator: TOP500, November 2005, LLNL BlueGene/L, rank 1, Rmax
+      source_unit: TFLOP/s
+      source_url: https://www.top500.org/lists/top500/list/2005/11/
+      source_value_text: 280.60 TFLOP/s
+  source: https://www.top500.org/lists/top500/list/2005/11/
+  source_count: 2
+  sources:
+  - id: src:https-www-top500-org-lists-top500-list-2005-11
+    url: https://www.top500.org/lists/top500/list/2005/11/
+    title: '11'
+    publisher: www.top500.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    configuration: 131,072 cores at LLNL, November 2005
+    measurement: Linpack Rmax
+    precision: FP64
+- id: obs:flops:entity-flops-roadrunner
+  name: Roadrunner
+  value: 1026000000000000.0
+  description: Los Alamos’s Roadrunner became the first machine to exceed a quadrillion operations per second on [Linpack](https://www.top500.org/project/linpack/) in 2008. Its main processors shared the job with PowerXCell accelerators descended from the chip in the PlayStation 3. Those accelerators were redesigned to handle much more double-precision arithmetic for calculations like the benchmark.
+  description_format: markdown
+  summary_short: Los Alamos’s Roadrunner became the first machine to exceed a quadrillion operations per second on Linpack in 2008.
+  description_medium: Los Alamos’s Roadrunner became the first machine to exceed a quadrillion operations per second on [Linpack](https://www.top500.org/project/linpack/) in 2008. Its main processors shared the job with PowerXCell accelerators descended from the chip in the PlayStation 3. Those accelerators were redesigned to handle much more double-precision arithmetic for calculations like the benchmark.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Roadrunner
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      conversion_note: One TFLOP/s equals 10^12 FLOP/s.
+      method: converted
+      original_value_text: '1026000000000000.0'
+      source_basis: The June 2008 TOP500 submission recorded 1,026.00 TFLOP/s, the first Linpack result over one petaflop per second.
+      source_locator: TOP500, June 2008, Los Alamos Roadrunner, rank 1, Rmax
+      source_unit: TFLOP/s
+      source_url: https://www.top500.org/lists/top500/list/2008/06/
+      source_value_text: 1,026.00 TFLOP/s
+  source: https://www.top500.org/lists/top500/list/2008/06/
+  source_count: 2
+  sources:
+  - id: src:https-www-top500-org-lists-top500-list-2008-06
+    url: https://www.top500.org/lists/top500/list/2008/06/
+    title: '06'
+    publisher: www.top500.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    configuration: June 2008 TOP500 configuration
+    measurement: Linpack Rmax
+    precision: FP64
+- id: obs:flops:entity-flops-cerebras-wse-2
+  name: Cerebras Wafer Scale Engine 2
+  value: 7500000000000000.0
+  description: Cerebras built the WSE-2 across nearly a whole [silicon wafer](https://www.cerebras.ai/blog/announcing-the-cerebras-architecture-for-extreme-scale-ai), so many computing cores can exchange data without leaving the chip. It rates the engine at 7.5 quadrillion half-precision operations per second for matrix calculations that use every entry. If a calculation has a lot of zeros, skipping those entries can produce a much higher effective rate.
+  description_format: markdown
+  summary_short: Cerebras built the WSE-2 across nearly a whole silicon wafer, so many computing cores can exchange data without leaving the chip.
+  description_medium: Cerebras built the WSE-2 across nearly a whole [silicon wafer](https://www.cerebras.ai/blog/announcing-the-cerebras-architecture-for-extreme-scale-ai), so many computing cores can exchange data without leaving the chip. It rates the engine at 7.5 quadrillion half-precision operations per second for matrix calculations that use every entry. If a calculation has a lot of zeros, skipping those entries can produce a much higher effective rate.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Cerebras Wafer Scale Engine 2
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      conversion_note: One PFLOP/s equals 10^15 FLOP/s.
+      method: converted
+      original_value_text: '7500000000000000.0'
+      source_basis: Cerebras lists 7.5 PFLOP/s for dense FP16 matrix operations on one WSE-2. The separate sparsity-dependent figure is 75 PFLOP/s.
+      source_locator: Cerebras Architecture Deep Dive, Compute section, dense FP16
+      source_unit: PFLOP/s
+      source_url: https://www.cerebras.ai/blog/cerebras-architecture-deep-dive-first-look-inside-the-hw-sw-co-design-for-deep-learning
+      source_value_text: 7.5 PFLOP/s
+  source: https://www.cerebras.ai/blog/cerebras-architecture-deep-dive-first-look-inside-the-hw-sw-co-design-for-deep-learning
+  source_count: 2
+  sources:
+  - id: src:https-www-cerebras-ai-blog-cerebras-architecture-deep-dive-first-look-inside-the-hw-sw-co-design-for-deep-learning
+    url: https://www.cerebras.ai/blog/cerebras-architecture-deep-dive-first-look-inside-the-hw-sw-co-design-for-deep-learning
+    title: cerebras-architecture-deep-dive-first-look-inside-the-hw-sw-co-design-for-deep-learning
+    publisher: www.cerebras.ai
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: Theoretical dense FP16 peak
+    precision: FP16
+    workload: dense matrix operations
+- id: obs:flops:entity-flops-tianhe-2:2
+  name: Tianhe-2
+  value: 3.38627e+16
+  description: Tianhe-2 reached 33.86 quadrillion double-precision operations a second on [High Performance Linpack](https://www.top500.org/project/linpack/) in 2013. The original system paired Intel Xeon server processors with many-core Xeon Phi accelerators to solve large systems of equations. The measured result was about three-fifths of the arithmetic ceiling obtained by adding up what all those processors could do under ideal conditions.
+  description_format: markdown
+  summary_short: Tianhe-2 reached 33.86 quadrillion double-precision operations a second on High Performance Linpack in 2013.
+  description_medium: Tianhe-2 reached 33.86 quadrillion double-precision operations a second on [High Performance Linpack](https://www.top500.org/project/linpack/) in 2013. The original system paired Intel Xeon server processors with many-core Xeon Phi accelerators to solve large systems of equations. The measured result was about three-fifths of the arithmetic ceiling obtained by adding up what all those processors could do under ideal conditions.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Tianhe-2
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      conversion_note: One TFLOP/s equals 10^12 FLOP/s.
+      method: converted
+      original_value_text: '3.38627e+16'
+      source_basis: The original Xeon Phi configuration measured 33,862.70 TFLOP/s on Linpack. Its theoretical peak was 54,902.40 TFLOP/s.
+      source_locator: TOP500, June 2013, rank 1, Rmax
+      source_unit: TFLOP/s
+      source_url: https://www.top500.org/lists/top500/list/2013/06/
+      source_value_text: 33,862.70 TFLOP/s
+  source: https://www.top500.org/lists/top500/list/2013/06/
+  source_count: 2
+  sources:
+  - id: src:https-www-top500-org-lists-top500-list-2013-06
+    url: https://www.top500.org/lists/top500/list/2013/06/
+    title: '06'
+    publisher: www.top500.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    configuration: original Intel Xeon Phi system, June 2013
+    measurement: Linpack Rmax
+    precision: FP64
+- id: obs:flops:entity-flops-summit
+  name: Summit
+  value: 1.486e+17
+  description: Oak Ridge’s Summit sustained 148.6 quadrillion operations a second on [High Performance Linpack](https://www.top500.org/project/linpack/) in 2019. A typical node combined two IBM processors with six NVIDIA GPUs, which could handle many of the benchmark’s double-precision calculations in parallel. The measured result was about three-quarters of the combined arithmetic peak of the full machine.
+  description_format: markdown
+  summary_short: Oak Ridge’s Summit sustained 148.6 quadrillion operations a second on High Performance Linpack in 2019.
+  description_medium: Oak Ridge’s Summit sustained 148.6 quadrillion operations a second on [High Performance Linpack](https://www.top500.org/project/linpack/) in 2019. A typical node combined two IBM processors with six NVIDIA GPUs, which could handle many of the benchmark’s double-precision calculations in parallel. The measured result was about three-quarters of the combined arithmetic peak of the full machine.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Summit
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      conversion_note: One PFLOP/s equals 10^15 FLOP/s.
+      method: converted
+      original_value_text: '1.486e+17'
+      source_basis: The June 2019 listing gives 148.60 PFLOP/s on Linpack. Oak Ridge quotes about 200 PFLOP/s as theoretical peak.
+      source_locator: TOP500, June 2019, rank 1, Rmax
+      source_unit: PFLOP/s
+      source_url: https://www.top500.org/lists/top500/list/2019/06/
+      source_value_text: 148.60 PFLOP/s
+  source: https://www.top500.org/lists/top500/list/2019/06/
+  source_count: 2
+  sources:
+  - id: src:https-www-top500-org-lists-top500-list-2019-06
+    url: https://www.top500.org/lists/top500/list/2019/06/
+    title: '06'
+    publisher: www.top500.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    configuration: June 2019 TOP500 configuration
+    measurement: Linpack Rmax
+    precision: FP64
+- id: obs:flops:entity-flops-fugaku
+  name: Fugaku
+  value: 4.4201e+17
+  description: Japan’s Fugaku reached 442.01 quadrillion double-precision operations per second on [High Performance Linpack](https://www.top500.org/project/linpack/) in November 2020. Its Fujitsu A64FX processors do the heavy arithmetic with wide vector instructions, which apply the same operation across several numbers. The benchmark shows how far a machine built around processors with fast arithmetic and memory can go without separate GPUs.
+  description_format: markdown
+  summary_short: Japan’s Fugaku reached 442.01 quadrillion double-precision operations per second on High Performance Linpack in November 2020.
+  description_medium: Japan’s Fugaku reached 442.01 quadrillion double-precision operations per second on [High Performance Linpack](https://www.top500.org/project/linpack/) in November 2020. Its Fujitsu A64FX processors do the heavy arithmetic with wide vector instructions, which apply the same operation across several numbers. The benchmark shows how far a machine built around processors with fast arithmetic and memory can go without separate GPUs.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Fugaku
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      conversion_note: One PFLOP/s equals 10^15 FLOP/s.
+      method: converted
+      original_value_text: '4.4201e+17'
+      source_basis: RIKEN reports a November 2020 Linpack score of 442.01 PFLOP/s for the full Fugaku system.
+      source_locator: RIKEN, November 17, 2020 announcement, TOP500 LINPACK score
+      source_unit: PFLOP/s
+      source_url: https://www.riken.jp/en/news_pubs/news/2020/20201117_2/index.html
+      source_value_text: 442.01 PFLOP/s
+  source: https://www.riken.jp/en/news_pubs/news/2020/20201117_2/index.html
+  source_count: 2
+  sources:
+  - id: src:https-www-riken-jp-en-news-pubs-news-2020-20201117-2-index-html
+    url: https://www.riken.jp/en/news_pubs/news/2020/20201117_2/index.html
+    title: index.html
+    publisher: www.riken.jp
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    configuration: November 2020 TOP500 configuration
+    measurement: Linpack Rmax
+    precision: FP64
+- id: obs:flops:scenario-1024-h100-training-cluster-throughput
+  name: 1024 H100 training cluster throughput
+  value: 1.0131456e+18
+  description: The combined peak of 1,024 H100 GPUs is about one exaflop per second for dense [bfloat16](https://cloud.google.com/blog/products/ai-machine-learning/bfloat16-the-secret-to-high-performance-on-cloud-tpus) matrix arithmetic. In a training job those GPUs can work on different parts of the task, but they also have to exchange updates and sometimes wait for one another. The sum gives a ceiling for this arithmetic mode before any of that coordination is counted.
+  description_format: markdown
+  summary_short: The combined peak of 1,024 H100 GPUs is about one exaflop per second for dense bfloat16 matrix arithmetic.
+  description_medium: The combined peak of 1,024 H100 GPUs is about one exaflop per second for dense [bfloat16](https://cloud.google.com/blog/products/ai-machine-learning/bfloat16-the-secret-to-high-performance-on-cloud-tpus) matrix arithmetic. In a training job those GPUs can work on different parts of the task, but they also have to exchange updates and sometimes wait for one another. The sum gives a ceiling for this arithmetic mode before any of that coordination is counted.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: 1024 H100 training cluster throughput
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      derivation_note: 1,024 × 989.4 TFLOP/s × 10^12.
+      method: derived
+      original_value_text: '1.0131456e+18'
+      source_basis: The sum assumes all 1,024 H100 SXM5 GPUs sustain their rated dense BF16 Tensor Core peak independently.
+      source_locator: NVIDIA Hopper architecture whitepaper, Table 1, H100 SXM5, dense BF16 Tensor Core peak
+      source_unit: TFLOP/s
+      source_url: https://resources.nvidia.com/en-us-hopper-architecture
+      source_value_text: 989.4 TFLOP/s dense BF16 per H100 SXM5
+  source: https://resources.nvidia.com/en-us-hopper-architecture
+  source_count: 2
+  sources:
+  - id: src:https-resources-nvidia-com-en-us-hopper-architecture
+    url: https://resources.nvidia.com/en-us-hopper-architecture
+    title: en-us-hopper-architecture
+    publisher: resources.nvidia.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    configuration: 1,024 H100 SXM5 GPUs
+    measurement: Sum of theoretical dense BF16 peaks
+    precision: BF16
+    workload: dense Tensor Core matrix arithmetic
+- id: obs:flops:entity-flops-frontier
+  name: Frontier
+  value: 1.206e+18
+  description: Frontier became the first machine to cross one exaflop per second on the double-precision [High Performance Linpack](https://www.top500.org/project/linpack/) test in 2022. The June 2024 run shown here reached 1.206 exaflops per second. Each node has four AMD accelerators, and the machine’s high-speed network lets thousands of nodes work on one system of equations.
+  description_format: markdown
+  summary_short: Frontier became the first machine to cross one exaflop per second on the double-precision High Performance Linpack test in 2022.
+  description_medium: Frontier became the first machine to cross one exaflop per second on the double-precision [High Performance Linpack](https://www.top500.org/project/linpack/) test in 2022. The June 2024 run shown here reached 1.206 exaflops per second. Each node has four AMD accelerators, and the machine’s high-speed network lets thousands of nodes work on one system of equations.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Frontier
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      conversion_note: One PFLOP/s equals 10^15 FLOP/s.
+      method: converted
+      original_value_text: '1.206e+18'
+      source_basis: The June 2024 submission lists 1,206.00 PFLOP/s. The same system reached 1.102 EFLOP/s in its debut and later posted higher scores.
+      source_locator: TOP500, Frontier, TOP500 List History, June 2024, Rmax
+      source_unit: PFLOP/s
+      source_url: https://top500.org/system/180047/
+      source_value_text: 1,206.00 PFLOP/s
+  source: https://top500.org/system/180047/
+  source_count: 2
+  sources:
+  - id: src:https-top500-org-system-180047
+    url: https://top500.org/system/180047/
+    title: '180047'
+    publisher: top500.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    configuration: June 2024 TOP500 configuration
+    measurement: Linpack Rmax
+    precision: FP64
+- id: obs:flops:entity-gpt3-training-flops-estimate
+  name: GPT-3 training run estimate (1 day target)
+  value: 3.64e+18
+  description: Training the largest original GPT-3 model took an estimated 314 sextillion floating-point operations. Fitting that arithmetic into a single day would call for an average of 3.64 exaflops per second. During training, each [backward pass](https://www.deeplearningbook.org/contents/mlp.html) works out how to adjust the model’s weights, adding considerably more arithmetic than generating text with weights that are already set.
+  description_format: markdown
+  summary_short: Training the largest original GPT-3 model took an estimated 314 sextillion floating-point operations.
+  description_medium: Training the largest original GPT-3 model took an estimated 314 sextillion floating-point operations. Fitting that arithmetic into a single day would call for an average of 3.64 exaflops per second. During training, each [backward pass](https://www.deeplearningbook.org/contents/mlp.html) works out how to adjust the model’s weights, adding considerably more arithmetic than generating text with weights that are already set.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: GPT-3 training run estimate (1 day target)
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      derivation_note: 3.64e3 PFLOP/s-days / 1 day × 10^15 FLOP/s per PFLOP/s.
+      method: derived
+      original_value_text: '3.64e+18'
+      source_basis: The paper estimates total pretraining arithmetic for GPT-3 175B. A one-day duration is the catalog’s illustrative scenario, independent of the original run’s hardware and elapsed time.
+      source_locator: Brown et al., Language Models are Few-Shot Learners, Appendix D, Table D.1, GPT-3 175B
+      source_unit: PFLOP/s-days
+      source_url: https://arxiv.org/pdf/2005.14165#page=46
+      source_value_text: 3.64e3 PFLOP/s-days (about 3.14e23 FLOP)
+  source: https://arxiv.org/pdf/2005.14165#page=46
+  source_count: 2
+  sources:
+  - id: src:https-arxiv-org-pdf-2005-14165-page-46
+    url: https://arxiv.org/pdf/2005.14165#page=46
+    title: '2005.14165'
+    publisher: arxiv.org
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    assumed_duration: 1 day (86,400 s)
+    measurement: Estimated average arithmetic rate for a hypothetical one-day run
+    total_pretraining_flop: '3.14e+23'
+- id: obs:flops:scenario-flops-a-future-zettaflop-class-machine
+  name: A future zettaflop-class machine
+  value: 1.0e+21
+  description: A zettaflop-class machine would do a sextillion floating-point operations every second. In double precision that is a thousand times the threshold Frontier crossed on [High Performance Linpack](https://www.top500.org/project/linpack/). A machine aiming for that rate would have to keep the arithmetic units supplied with data and move results between them fast enough to keep them working.
+  description_format: markdown
+  summary_short: A zettaflop-class machine would do a sextillion floating-point operations every second.
+  description_medium: A zettaflop-class machine would do a sextillion floating-point operations every second. In double precision that is a thousand times the threshold Frontier crossed on [High Performance Linpack](https://www.top500.org/project/linpack/). A machine aiming for that rate would have to keep the arithmetic units supplied with data and move results between them fast enough to keep them working.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: A future zettaflop-class machine
+    ingest_source: dataset/raw/curated/flops.json
+    source_trace:
+      derivation_note: 1 ZFLOP/s × 10^21 FLOP/s per ZFLOP/s.
+      method: derived
+      original_value_text: 1e+21
+      source_basis: The SI prefix zetta denotes 10^21. This hypothetical benchmark uses full, 64-bit floating-point arithmetic.
+      source_locator: BIPM, SI prefixes table, zetta (Z)
+      source_unit: ZFLOP/s
+      source_url: https://www.bipm.org/en/measurement-units/si-prefixes/
+      source_value_text: 1 ZFLOP/s
+  source: https://www.bipm.org/en/measurement-units/si-prefixes/
+  source_count: 2
+  sources:
+  - id: src:https-www-bipm-org-en-measurement-units-si-prefixes
+    url: https://www.bipm.org/en/measurement-units/si-prefixes/
+    title: si-prefixes
+    publisher: www.bipm.org
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-flops-json
+    url: repo://dataset/raw/curated/flops.json
+    title: dataset/raw/curated/flops.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Hypothetical rate threshold
+    precision: FP64
+    status: hypothetical scale marker
