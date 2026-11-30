@@ -1,8 +1,8 @@
 ---
 dimension: information-rate
 item_name: DisplayPort 2.1
-summary_short: Four UHBR20 lanes provide an 80 Gbit/s DisplayPort link rate.
+summary_short: DisplayPort 2.1 reaches 80 Gbit/s across four UHBR20 lanes.
 content_status: curated
 ---
 
-At its fastest UHBR20 setting, DisplayPort 2.1 signals 20 billion bits per second on each of four lanes, for an 80 Gbit/s link. With 128b/132b coding, up to about 77.6 Gbit/s remains before higher-level overhead. That capacity can carry demanding high-resolution displays, but it is a maximum link configuration rather than a normal file-transfer rate.
+At its fastest setting, UHBR20, DisplayPort 2.1 signals at 20 gigabits per second on each of four lanes. VESA gives about 77.37 gigabits per second as the maximum payload for this [four-lane link](https://vesa.org/featured-articles/vesa-releases-updated-displayport-alt-mode-spec-to-bring-displayport-2-0-performance-to-usb4-and-new-usb-type-c-devices/). That is the budget available to carry pictures after link overhead, and features like higher refresh rates and higher color depth compete for it.

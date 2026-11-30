@@ -1,8 +1,8 @@
 ---
 dimension: information-rate
 item_name: 50 Gigabit Ethernet
-summary_short: 50 Gigabit Ethernet defines a nominal link rate of 50 billion bits per second.
+summary_short: 50 Gigabit Ethernet has a nominal Ethernet MAC rate of 50 Gbit/s per direction.
 content_status: curated
 ---
 
-50 Gigabit Ethernet carries Ethernet frames at a nominal 50 billion bits per second. IEEE's standards cover different physical implementations, including optical links and copper-based data-center connections. The number is the line rate before Ethernet framing and higher-level protocol overhead, so delivered file throughput is lower.
+A 50 Gigabit Ethernet port can carry frames at 50 billion bits per second in each direction. One optical version, 50GBASE-SR, carries that rate on one lane per direction by using [four-level signaling](https://www.ieee802.org/3/cd/). Each symbol represents two coded bits, making higher rates possible even when there is little room to raise the number of symbols sent each second.

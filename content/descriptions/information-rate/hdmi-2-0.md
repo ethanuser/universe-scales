@@ -1,8 +1,8 @@
 ---
 dimension: information-rate
 item_name: HDMI 2.0
-summary_short: HDMI 2.0's transition-minimized differential signaling links total 18 Gbit/s.
+summary_short: HDMI 2.0 reaches 18 Gbit/s across three coded TMDS data lanes.
 content_status: curated
 ---
 
-HDMI 2.0 raised the interface's maximum aggregate signaling rate to 18 billion bits per second across its three high-speed data channels. That bandwidth supports demanding combinations of resolution, refresh rate, color depth and audio, but it is not a general-purpose file-transfer speed. The image data is carried continuously to a display rather than delivered as a stream of user files.
+HDMI 2.0 could send 18 gigabits per second across its three [TMDS](https://en.wikipedia.org/wiki/Transition-minimized_differential_signaling) data lanes, up from 4.95 gigabits per second in HDMI 1.0. Much of that extra room went to sending more pixels in the same time, including 4K video at 60 frames per second in supported formats. The wire rate also includes bits used to encode the display signal.

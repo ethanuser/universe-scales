@@ -828,19 +828,7 @@ class ItemEditor {
             return item.imageData;
         }
 
-        // Otherwise use the same logic as getImagePath in script.js
-        const sanitizedDimension = this.app.currentDimension
-            .replace(/[^\w\s-]/g, '')  // Remove special characters
-            .replace(/[-\s]+/g, '_')    // Replace spaces and dashes with underscores
-            .toLowerCase();
-
-        const sanitizedName = (item.name || '')
-            .replace(/[^\w\s-]/g, '')  // Remove special characters
-            .replace(/[-\s]+/g, '_')    // Replace spaces and dashes with underscores
-            .toLowerCase();
-
-        const baseFilename = `${sanitizedDimension}_${sanitizedName}`;
-        return `images/${baseFilename}`;
+        return this.app.getCatalogImagePath(item.name || '');
     }
 
     createItemEditorCard(item, itemNumber) {

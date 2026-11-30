@@ -5,4 +5,4 @@ summary_short: The revised V.34 dial-up standard supports up to 33.6 kbit/s per 
 content_status: curated
 ---
 
-A V.34 modem could push 33.6 kilobits per second through the voice band of a telephone connection. During the audible handshake, the modems [probe the line](https://en.wikipedia.org/wiki/Channel_sounding) to find a rate and signal settings that it can support. A clean line could sustain the top rate in both directions, which later V.90 dial-up could still match for uploads.
+The revised V.34 standard let a modem send up to 33.6 kilobits per second through the voice band of a telephone line. During the audible handshake the modems [probe the line](https://en.wikipedia.org/wiki/Channel_sounding) and choose settings it can support. The top rate was optional in V.34 and became the maximum upload rate in the later V.90 standard.
