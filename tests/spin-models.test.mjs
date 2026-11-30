@@ -34,7 +34,6 @@ const cases = [
     ['Hard drive platter at 7200 rpm', 7200 * tau / 60, [0, 1, 0], 24, -1, 'Single 65 mm platter', 'x', 65],
     ['Ultracentrifuge rotor', 100000 * tau / 60, [0, 1, 0], 51, -1, 'Tube1', null, 51],
     ['Dentist drill turbine', 400000 * tau / 60, [0, 0, 1], 53, -1, '10 mm sectioned head', 'x', 10],
-    ['Pulsar', 173.68794799450 * tau, [0, 1, 0], 180 - 2.39993 * 180 / Math.PI, 1, 'Star', 'x', 22.72],
     ['Fastest known pulsar', 716.35556 * tau, [0, 1, 0], 45, 1, 'Star', 'x', 32],
 ];
 

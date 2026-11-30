@@ -340,10 +340,6 @@ MODELS_TO_BUILD = [
      motion(Z, "positive", 53, 8), {"roll": 23},
      "The W&H Synea TK-97 head is 10 mm wide and takes a 1.6 mm shank. "
      "The air turbine and bur share an axis perpendicular to the head; bucket profiles and the cutaway housing are illustrative."),
-    ("spin-psr-j0437", "Pulsar", functools.partial(pulsar, timed=True), NICER, 22.72, "km",
-     motion(Y, "negative", 180 - math.degrees(2.39993), roll=-66), {"pitch": -90},
-     "PSR J0437−4715 with an 11.36 km equatorial radius and hot X-ray regions inferred from NICER pulse fits. "
-     "The view uses the fit’s 137.5° inclination to the spin axis. Colors and the spherical surface are diagram conventions."),
     ("spin-psr-j1748", "Fastest known pulsar", functools.partial(pulsar, timed=False), HESSELS, 32, "km",
      motion(Y, "negative", 45, roll=-66), {"pitch": -90},
      "PSR J1748−2446ad spins at 716.35556 turns per second. The blue ring marks a conditional 16 km bound "
