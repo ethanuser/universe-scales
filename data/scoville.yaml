@@ -1,6 +1,6 @@
 dimension: scoville
 base_unit: scoville_heat_units
-dimension_description: Scoville heat units (SHU) express pungency from capsaicinoids. Modern tests usually estimate SHU from the concentration of these compounds. Peppers vary by variety, growing conditions and ripeness. Ratings for fresh peppers, dried peppers and finished sauces describe the material tested. Entries based on a published range use its midpoint. The chart lists a value of zero separately because the logarithmic axis starts above zero.
+dimension_description: Scoville heat units (SHU) express pungency from capsaicinoids. Modern tests usually estimate SHU from the concentration of these compounds. Peppers vary by variety, growing conditions and ripeness. Ratings describe the material tested, such as fresh pepper, dried pepper, finished sauce or the liquid dispensed by a spray. Entries based on a published range use its midpoint. The chart lists a value of zero separately because the logarithmic axis starts above zero.
 related_resources:
 - name: Measuring pepper heat
   url: https://www.nist.gov/how-do-you-measure-it/how-do-you-measure-heat-pepper
@@ -19,7 +19,7 @@ units:
 - name: million Scoville heat units
   symbol: MSHU
   conversion_factor: 1.0e-06
-  description: Millions of SHU are useful for extreme peppers and pepper sprays.
+  description: Millions of SHU are useful for extreme peppers and pure capsaicinoids.
 required_min_items: 24
 preferred_target_items: 50
 preferred_max_items: 80
@@ -1383,6 +1383,59 @@ items:
     assumption: arithmetic range midpoint
     measurement: pepper pungency
     representative: Burpee Thai Hot
+- id: obs:scoville:entity-pepper-spray-scoville
+  name: Pepper spray
+  value: 180000.0
+  description: A 2001 forensic study estimated a median of 180,000 Scoville units for the liquid dispensed by seven pepper-extract spray samples. The researchers measured [capsaicinoids](https://www.nist.gov/how-do-you-measure-it/how-do-you-measure-heat-pepper), the compounds that give chiles their burn. Samples bearing the same rating on the can yielded very different results. A Scoville figure is more informative when it names the material that went into the test.
+  description_format: markdown
+  summary_short: Median Scoville estimate for seven dispensed pepper-extract sprays in a 2001 forensic study.
+  description_medium: A 2001 forensic study estimated a median of 180,000 Scoville units for the liquid dispensed by seven pepper-extract spray samples. The researchers measured [capsaicinoids](https://www.nist.gov/how-do-you-measure-it/how-do-you-measure-heat-pepper), the compounds that give chiles their burn. Samples bearing the same rating on the can yielded very different results. A Scoville figure is more informative when it names the material that went into the test.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Pepper spray
+    ingest_source: dataset/raw/curated/scoville.json
+    source_trace:
+      derivation_note: Take the median of the seven published calculated values for samples PS1–PS7. The two nonivamide-only samples, PS8 and PS9, used a different calculation and were left out of this statistic.
+      method: derived
+      original_value_text: '180000'
+      source_basis: Table 4 gives estimates from measured capsaicinoid concentrations in the dispensed liquid. Its separate label column reports ratings of 1.5 or 2 million SHU for these samples.
+      source_locator: Reilly, Crouch and Yost (2001), Tables 3–4, samples PS1–PS7
+      source_unit: SHU
+      source_url: https://www.sabrered.com/content/Documents/hplc%20utah%20study.pdf#page=6
+      source_value_text: 15,000 to 240,000 calculated SHU across samples PS1–PS7
+  source: https://www.sabrered.com/content/Documents/hplc%20utah%20study.pdf#page=6
+  source_count: 2
+  sources:
+  - id: src:https-www-sabrered-com-content-documents-hplc-20utah-20study-pdf-page-6
+    url: https://www.sabrered.com/content/Documents/hplc%20utah%20study.pdf#page=6
+    title: hplc utah study.pdf
+    publisher: www.sabrered.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-scoville-json
+    url: repo://dataset/raw/curated/scoville.json
+    title: dataset/raw/curated/scoville.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: Scoville estimate for dispensed liquid on the study's concentration basis
+    scope: Historical study samples
+    statistic: Median across seven tested samples, including different lots
 - id: obs:scoville:entity-scotch-bonnet-scoville
   name: Scotch bonnet
   value: 225000.0
@@ -1845,102 +1898,6 @@ items:
   value_type: measured
   qualifiers:
     statistic: Reported mean quoted to three significant figures
-- id: obs:scoville:entity-pepper-spray-scoville
-  name: Pepper spray
-  value: 2000000.0
-  description: Pepper spray formulations are often measured in the low millions of SHU.
-  description_format: markdown
-  summary_short: Pepper spray formulations are often measured in the low millions of SHU.
-  description_medium: Pepper spray formulations are often measured in the low millions of SHU.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Pepper spray
-    ingest_source: dataset/raw/curated/scoville.json
-    source_trace:
-      method: direct
-      original_value_text: '2000000.0'
-      source_basis: Representative pepper-spray pungency.
-      source_unit: SHU
-      source_url: https://en.wikipedia.org/wiki/Pepper_spray
-      source_value_text: 2000000 SHU
-  source: https://en.wikipedia.org/wiki/Pepper_spray
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-pepper-spray
-    url: https://en.wikipedia.org/wiki/Pepper_spray
-    title: Pepper spray
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-scoville-json
-    url: repo://dataset/raw/curated/scoville.json
-    title: dataset/raw/curated/scoville.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:scoville:entity-dragons-breath-scoville
-  name: Dragon's Breath pepper claim
-  value: 2400000.0
-  description: An example of the multi-million-SHU superhot breeding frontier.
-  description_format: markdown
-  summary_short: An example of the multi-million-SHU superhot breeding frontier.
-  description_medium: An example of the multi-million-SHU superhot breeding frontier.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Dragon's Breath pepper claim
-    ingest_source: dataset/raw/curated/scoville.json
-    source_trace:
-      method: direct
-      original_value_text: '2400000.0'
-      source_basis: Representative reported Scoville value.
-      source_unit: SHU
-      source_url: https://en.wikipedia.org/wiki/Dragon%27s_Breath_(chili_pepper)
-      source_value_text: 2400000 SHU
-  source: https://en.wikipedia.org/wiki/Dragon%27s_Breath_(chili_pepper)
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-dragon-27s-breath-chili-pepper
-    url: https://en.wikipedia.org/wiki/Dragon%27s_Breath_(chili_pepper)
-    title: Dragon's Breath (chili pepper)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-scoville-json
-    url: repo://dataset/raw/curated/scoville.json
-    title: dataset/raw/curated/scoville.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
 - id: obs:scoville:entity-pepper-x-scoville
   name: Pepper X
   value: 2693000.0
@@ -1992,39 +1949,41 @@ items:
   qualifiers:
     scope: Guinness World Records announcement in October 2023
     statistic: Reported record mean
-- id: obs:scoville:entity-police-oc-spray-scoville
-  name: Police-grade OC spray
-  value: 5000000.0
-  description: Some stronger oleoresin capsicum sprays push into several million SHU.
+- id: obs:scoville:entity-pure-nordihydrocapsaicin-scoville
+  name: Pure nordihydrocapsaicin
+  value: 9300000.0
+  description: Nordihydrocapsaicin is one of several [capsaicinoids](https://pmc.ncbi.nlm.nih.gov/articles/PMC2291355/) that give chiles their burn. The pure compound has a conventional rating of 9.3 million Scoville units, a little under three fifths of the rating for pure capsaicin. In a pepper the two compounds occur in a mixture. Lab methods weight each compound by its own pungency when estimating the heat of the whole pepper.
   description_format: markdown
-  summary_short: Some stronger oleoresin capsicum sprays push into several million SHU.
-  description_medium: Some stronger oleoresin capsicum sprays push into several million SHU.
+  summary_short: Conventional Scoville value of one of the pungent compounds in chili peppers.
+  description_medium: Nordihydrocapsaicin is one of several [capsaicinoids](https://pmc.ncbi.nlm.nih.gov/articles/PMC2291355/) that give chiles their burn. The pure compound has a conventional rating of 9.3 million Scoville units, a little under three fifths of the rating for pure capsaicin. In a pepper the two compounds occur in a mixture. Lab methods weight each compound by its own pungency when estimating the heat of the whole pepper.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Police-grade OC spray
+    canonical_name: Pure nordihydrocapsaicin
     ingest_source: dataset/raw/curated/scoville.json
     source_trace:
-      method: direct
-      original_value_text: '5000000.0'
-      source_basis: Representative high-strength OC spray.
+      derivation_note: The pure compound is present at mass fraction one, so its conventional value is 1 times its heat factor of 9.3 million SHU.
+      method: derived
+      original_value_text: '9300000'
+      source_basis: ASTA Method 21.3 assigns different heat factors to the three major capsaicinoids it quantifies.
+      source_locator: ASTA Method 21.3 (April 2026 revision), E.2, accepted heat factors
       source_unit: SHU
-      source_url: https://en.wikipedia.org/wiki/Pepper_spray
-      source_value_text: 5000000 SHU
-  source: https://en.wikipedia.org/wiki/Pepper_spray
+      source_url: https://astaspice.org/safe-view/2424690#page=3
+      source_value_text: 9.3 million SHU heat factor for nordihydrocapsaicin
+  source: https://astaspice.org/safe-view/2424690#page=3
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-pepper-spray
-    url: https://en.wikipedia.org/wiki/Pepper_spray
-    title: Pepper spray
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-astaspice-org-safe-view-2424690-page-3
+    url: https://astaspice.org/safe-view/2424690#page=3
+    title: '2424690'
+    publisher: astaspice.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -2038,8 +1997,10 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    measurement: Conventional pungency reference
+    scope: Pure nordihydrocapsaicin
 - id: obs:scoville:entity-pure-capsaicin-scoville
   name: Pure capsaicin
   value: 16000000.0
