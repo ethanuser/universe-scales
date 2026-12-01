@@ -361,11 +361,11 @@ def build_trappist():
 
 
 def build_sgr():
-    p = PARAMS['sgr_a']; reference = 25400000000/1000
+    p = PARAMS['sgr_a']; reference = 24520000000/1000
     radius = 2*C['solar_gm_km3_s2']*p['mass_solar']/(C['c_m_s']/1000)**2
     glb = GLB('Schwarzschild reference-horizon scale diagram')
     e = entry('space3d3-sgr-a-horizon', 'Sagittarius A* Event Horizon', p['source'],
-        'A Schwarzschild reference horizon calculated as r_s = 2GM/c² from the 2019 GRAVITY noise-model mass of 4.152 million solar masses. Its Euclidean drawing diameter is about 24.52 million km, close to the catalog’s approximate 25.4 million km. This is a mass-based nonrotating reference boundary, not an observed black surface, EHT shadow, accretion disk, or embedding of curved space. Violet great circles and the rim are authored guides to the causal boundary; their thickness is not physical. Spin and mass uncertainty are not modeled.', 'km', reference)
+        'A Schwarzschild reference horizon calculated as r_s = 2GM/c² from the 2019 GRAVITY noise-model mass of 4.152 million solar masses. The model and the catalog both show a coordinate diameter of about 24.52 million km. This is a mass-based nonrotating reference boundary, not an observed black surface, EHT shadow, accretion disk, or embedding of curved space. Violet great circles and the rim are authored guides to the causal boundary; their thickness is not physical. Spin and mass uncertainty are not modeled.', 'km', reference)
     black = glb.material('Unlit reference horizon interior', color=(.003, .005, .012, 1), double_sided=False)
     sphere(glb, 'Schwarzschild reference horizon', radius, black)
     # Sparse boundary guides stay on the physical sphere, without glowing matter.

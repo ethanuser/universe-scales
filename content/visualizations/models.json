@@ -2503,12 +2503,13 @@
         "layout_width_factor": 1.22,
         "pitch": 10
       },
-      "note": "A true-scale block of ocean around Challenger Deep, from public Mapzen elevation tiles whose open-ocean depths come from NOAA's ETOPO1 grid (about 1.85 km resolution, so the seafloor is smoothed). The deepest sample is anchored to the surveyed 10,935 m, and sea level to that point is calibrated to the listed 11,000 m; a thin rock slab sits below. The translucent blue is the water column: Everest, at 8.8 km, would fit inside it with more than 2 km to spare.",
+      "note": "A true-scale cutaway of the western Challenger Deep basin from Mapzen tiles backed by NOAA ETOPO1 bathymetry. Its deepest grid cell is locally adjusted to 10,935 m for scale, the depth observed in a separate survey of the eastern basin. The blue water column runs from mean sea level to that depth. A thin layer of rock sits below.",
+      "reference": "content/visualizations/models/sources/mapzen-mariana-trench-dem.md",
       "processing": {
         "operations": [
           "Fetched the public Terrarium z10 elevation tile (about 150 m/pixel at this latitude) covering 11.3299 N, 142.1993 E with scripts/build_dem_block.py --mode sea; z11/z12 tiles in this remote area returned flat, no-data pixels and were not usable",
           "Sampled a 91x91 grid (about 13.49 km square, step 1 native pixel) centered on the pixel nearest the 2010 CCOM/JHC multibeam sonar position for Challenger Deep",
-          "Applied one narrow Gaussian correction anchoring the sampled deepest pixel (-10,905 m) to the surveyed -10,935 m, without rescaling the rest of the sampled relief (build_everest_dem.py's summit-correction technique, generalized to a minimum instead of a maximum)",
+          "Applied one narrow Gaussian correction anchoring the sampled deepest pixel (-10,905 m) to the -10,935 m benchmark from a separate eastern-basin survey, without rescaling the rest of the sampled relief (build_everest_dem.py's summit-correction technique, generalized to a minimum instead of a maximum)",
           "Built an opaque seafloor top surface colored by a depth-stretched bathymetric ramp, plus opaque rock walls dropping from the terrain boundary to a flat base 300 m below the deepest point and a floor cap closing the block",
           "Added a second, translucent primitive (alphaMode BLEND, RGBA vertex colors) for the water shell: a flat quad at sea level (y=0) plus walls following the terrain boundary from y=0 down to the seafloor, colored lighter/more transparent near the top and darker/more opaque toward the bottom",
           "Packed both primitives into one GLB buffer (scripts/fetch_model_assets.py pack_glb); no Draco, meshopt, or external textures",
@@ -4154,7 +4155,7 @@
         ]
       },
       "basis_url": "https://science.nasa.gov/missions/hubble/hubbles-sparkling-new-view-of-the-carina-nebula/",
-      "basis_label": "NASA: about 300 light-years, 7,500 light-years away",
+      "basis_label": "Projected span of the CTIO mosaic at 7,500 light-years",
       "presentation": {
         "reference_size": 300,
         "layout_width_factor": 0.75,
@@ -9401,7 +9402,7 @@
       },
       "geometry": "mesh",
       "representation": "scientific-agency-illustration",
-      "note": "NASA VTAD’s original Saturn globe and ring meshes, retaining their textures and relative proportions. Calibration uses the catalog 280,360 km span to the F ring in the source’s 120,536 km equatorial-diameter units. The model’s outer edge is within 1% of that span. This is a main-ring view; the diffuse E ring and individual particles are not represented.",
+      "note": "NASA VTAD’s original Saturn globe and ring meshes, retaining their textures and relative proportions. Calibration uses the catalog 280,448 km span across the F ring’s dense core in the source’s 120,536 km equatorial-diameter units. The model’s outer edge is within 1% of that span. This is a main-ring view; the diffuse E ring and individual particles are not represented.",
       "source": "https://science.nasa.gov/resource/saturn-3d-model/",
       "author": "NASA Visualization Technology Applications and Development (VTAD)",
       "reference": "content/visualizations/models/sources/nasa-saturn-main-rings.md",
@@ -9415,7 +9416,7 @@
       "presentation": {
         "roughness": 1,
         "metalness": 0,
-        "reference_size": 2325.9441162806133,
+        "reference_size": 2326.6741886241452,
         "pitch": 28,
         "roll": -18,
         "layout_width_factor": 1.2
@@ -12702,7 +12703,7 @@
       "source": "https://arxiv.org/html/1904.05721v1",
       "reference": "content/visualizations/models/sources/space3d3-sgr-a-horizon.md",
       "representation": "measurement-diagram",
-      "note": "A Schwarzschild reference horizon calculated as r_s = 2GM/c² from the 2019 GRAVITY noise-model mass of 4.152 million solar masses. Its Euclidean drawing diameter is about 24.52 million km, close to the catalog’s approximate 25.4 million km. This is a mass-based nonrotating reference boundary, not an observed black surface, EHT shadow, accretion disk, or embedding of curved space. Violet great circles and the rim are authored guides to the causal boundary; their thickness is not physical. Spin and mass uncertainty are not modeled.",
+      "note": "A Schwarzschild reference horizon calculated as r_s = 2GM/c² from the 2019 GRAVITY noise-model mass of 4.152 million solar masses. The model and the catalog both show a coordinate diameter of about 24.52 million km. This is a mass-based nonrotating reference boundary, not an observed black surface, EHT shadow, accretion disk, or embedding of curved space. Violet great circles and the rim are authored guides to the causal boundary; their thickness is not physical. Spin and mass uncertainty are not modeled.",
       "license": "CC0-1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "license_files": [
@@ -12711,7 +12712,7 @@
       "volume_semantics": "not_a_volume_measurement",
       "closed_volume_checked": false,
       "presentation": {
-        "reference_size": 25400000,
+        "reference_size": 24520000,
         "layout_width_factor": 1.3,
         "roughness": 1,
         "metalness": 0,
@@ -16472,13 +16473,13 @@
       "geometry": "mesh",
       "representation": "measured_reconstruction",
       "presentation": {
-        "reference_size": 27000,
+        "reference_size": 26659,
         "measure_axis": "x",
         "pitch": 58,
         "yaw": 0,
         "layout_width_factor": 1
       },
-      "note": "The Large Hadron Collider's ring at its design circumference of 26,659 m (listed as about 27 km), 8.49 km across, with the four large experiments at their interaction points: ATLAS at Point 1, ALICE at 2, CMS at 5 and LHCb at 8. In front, the same length is laid out straight so it can be compared with the other items. The ring is drawn as a perfect circle; the real machine alternates eight curved arcs with eight straight sections. The tunnel, 3.8 m wide and 50 to 175 m underground, is drawn far wider so it can be seen.",
+      "note": "The Large Hadron Collider's ring at its design circumference of 26,659 m, rounded to the nearest meter, 8.49 km across, with the four large experiments at their interaction points: ATLAS at Point 1, ALICE at 2, CMS at 5 and LHCb at 8. In front, the same length is laid out straight so it can be compared with the other items. The ring is drawn as a perfect circle; the real machine alternates eight curved arcs with eight straight sections. The tunnel, 3.8 m wide and 50 to 175 m underground, is drawn far wider so it can be seen.",
       "processing": {
         "script": "scripts/build_measured_models.py",
         "model": "lhc-ring"

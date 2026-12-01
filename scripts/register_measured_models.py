@@ -87,7 +87,7 @@ MODELS = {
         source="https://doi.org/10.1088/1748-0221/3/08/S08001",
         basis_label="Evans & Bryant (2008), LHC Machine, JINST 3 S08001",
         presentation={"pitch": 58, "yaw": 0, "layout_width_factor": 1.0},
-        note="The Large Hadron Collider's ring at its design circumference of 26,659 m (listed as about 27 km), "
+        note="The Large Hadron Collider's ring at its design circumference of 26,659 m, rounded to the nearest meter, "
              "8.49 km across, with the four large experiments at their interaction points: ATLAS at Point 1, "
              "ALICE at 2, CMS at 5 and LHCb at 8. In front, the same length is laid out straight so it can be "
              "compared with the other items. The ring is drawn as a perfect circle; the real machine alternates "
