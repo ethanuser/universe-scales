@@ -273,7 +273,7 @@ export const nuclearModelMetadata = Object.freeze({
             display_extent_factor: 1, yaw: 20, pitch: 10 }),
         basis_url: 'https://doi.org/10.1016/j.adt.2011.12.006',
         basis_label: 'Charge radii: Angeli & Marinova (2013)',
-        note: 'An iron-56 nucleus, the most tightly bound kind, drawn as 26 red protons and 30 gray neutrons packed into a sphere 9.7 fm across, the size implied by its measured charge radius. That is about 14,000 times smaller than a carbon atom. Real nucleons are not hard balls: they are fuzzy quantum objects in constant motion, so this is the conventional picture, not a snapshot.' })
+        note: 'An illustrative iron-56 nucleus with 26 red protons and 30 gray neutrons. A uniform sphere 9.7 fm across has the same root-mean-square charge radius as the measured nucleus. The colors and nucleon positions illustrate its composition.' })
 });
 
 export function muonicHydrogenScene() {
