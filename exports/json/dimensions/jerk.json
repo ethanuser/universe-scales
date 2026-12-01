@@ -2,22 +2,22 @@
   "base_unit": "meters_per_second_cubed",
   "coverage_report": {
     "bin_count": 24,
-    "candidate_count": 35,
-    "candidate_shortfall_to_preferred_target": 15,
+    "candidate_count": 36,
+    "candidate_shortfall_to_preferred_target": 14,
     "duplicate_candidate_count": 0,
     "empty_bin_count": 9,
     "preferred_max_items": 80,
     "preferred_target_items": 50,
-    "raw_candidate_count": 35,
+    "raw_candidate_count": 36,
     "required_min_items": 24,
-    "selected_count": 35,
+    "selected_count": 36,
     "selected_primary_count": 15,
-    "selected_secondary_count": 20,
+    "selected_secondary_count": 21,
     "selected_shortfall_to_required_min": 0,
     "source_class_distribution": {
-      "secondary_reference": 35
+      "secondary_reference": 36
     },
-    "target_selected_count": 35
+    "target_selected_count": 36
   },
   "description_format": "markdown",
   "dimension": "jerk",
@@ -365,6 +365,67 @@
       ],
       "summary_short": "Kinematic jerk of a point on the equator due to Earth\u2019s daily rotation.",
       "value": 2.47e-06,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "A [geostationary satellite](https://www.esa.int/media/geostationary-orbit) stays above the same spot on the equator because it circles Earth at the same rate that Earth spins. Viewed from a frame fixed relative to the stars, its inward acceleration turns once per orbit. It has nearly seven times the jerk of a point on Earth\u2019s equator, where the acceleration turns at the same rate but the circle is much smaller.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "A [geostationary satellite](https://www.esa.int/media/geostationary-orbit) stays above the same spot on the equator because it circles Earth at the same rate that Earth spins. Viewed from a frame fixed relative to the stars, its inward acceleration turns once per orbit. It has nearly seven times the jerk of a point on Earth\u2019s equator, where the acceleration turns at the same rate but the circle is much smaller.",
+      "display_status": "display",
+      "facts": {
+        "ingest_source": "dataset/raw/legacy_yaml/jerk.yaml",
+        "legacy_item_name": "Geostationary satellite orbit",
+        "source_trace": {
+          "derivation_note": "The inward acceleration has magnitude r\u03c9^2 and turns at angular speed \u03c9. Set r = 42,164,000 m and \u03c9 = 2\u03c0 / (86,164 s) to obtain |j| = r\u03c9^3 \u2248 1.63495e-5 m/s^3.",
+          "method": "derived",
+          "original_value_text": "1.63e-05",
+          "source_basis": "Direction change of the inward gravitational acceleration vector in an ideal circular equatorial orbit, in an Earth-centered nonrotating frame. Period is given by ESA at https://www.esa.int/media/geostationary-orbit.",
+          "source_locator": "NASA Earth Observatory, High Earth Orbit, and ESA Geostationary orbit, first paragraph",
+          "source_unit": "km and s",
+          "source_url": "https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits/",
+          "source_value_text": "Orbital radius 42,164 km and period 23 h 56 min 4 s"
+        }
+      },
+      "hook": null,
+      "id": "obs:jerk:scenario-jerk-geostationary-satellite-orbit",
+      "name": "Geostationary satellite orbit",
+      "qualifiers": {
+        "orbit": "Ideal circular geostationary orbit in an Earth-centered nonrotating frame"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits/",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-science-nasa-gov-earth-earth-observatory-catalog-of-earth-satellite-orbits",
+          "license_text": null,
+          "note": null,
+          "publisher": "NASA",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "catalog-of-earth-satellite-orbits",
+          "url": "https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits/"
+        },
+        {
+          "id": "src:repo-dataset-raw-legacy-yaml-jerk-yaml",
+          "license_text": "MIT",
+          "note": "dataset/raw/legacy_yaml/jerk.yaml",
+          "publisher": "universe-scales repo",
+          "role": "legacy_seed",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/legacy_yaml/jerk.yaml",
+          "url": "repo://dataset/raw/legacy_yaml/jerk.yaml"
+        }
+      ],
+      "summary_short": "Jerk from the changing direction of gravity in an ideal circular orbit that matches Earth's rotation.",
+      "value": 1.63e-05,
       "value_type": "derived",
       "wikidata_qid": null
     },
@@ -1450,64 +1511,6 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A skateboard wheel striking a curb produces a sharp, very noticeable jerk.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "A skateboard wheel striking a curb produces a sharp, very noticeable jerk.",
-      "display_status": "display",
-      "facts": {
-        "ingest_source": "dataset/raw/legacy_yaml/jerk.yaml",
-        "legacy_item_name": "Skateboard Hitting a Curb",
-        "source_trace": {
-          "method": "derived",
-          "original_value_text": "50",
-          "source_url": "https://en.wikipedia.org/wiki/Skateboarding"
-        }
-      },
-      "hook": null,
-      "id": "obs:jerk:scenario-jerk-skateboard-hitting-a-curb",
-      "name": "Skateboard Hitting a Curb",
-      "qualifiers": {
-        "audit_reason": "A calibrated acceleration trace and time window are needed for a specified wheel or board during curb impact."
-      },
-      "quality_flags": [
-        "unsupported_estimate"
-      ],
-      "review_status": "needs_source",
-      "source": "https://en.wikipedia.org/wiki/Skateboarding",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-skateboarding",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Skateboarding",
-          "url": "https://en.wikipedia.org/wiki/Skateboarding"
-        },
-        {
-          "id": "src:repo-dataset-raw-legacy-yaml-jerk-yaml",
-          "license_text": "MIT",
-          "note": "dataset/raw/legacy_yaml/jerk.yaml",
-          "publisher": "universe-scales repo",
-          "role": "legacy_seed",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/legacy_yaml/jerk.yaml",
-          "url": "repo://dataset/raw/legacy_yaml/jerk.yaml"
-        }
-      ],
-      "summary_short": "A skateboard wheel striking a curb produces a sharp, very noticeable jerk.",
-      "value": 50.0,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
       "content_status": "curated",
       "description": "On the Valkyria dive coaster, an accelerometer trace captures the transition from the initial drop into the valley. Pendrill and Eager estimate the peak rider-axis jerk at about 7 g per second, or roughly 69 meters per second cubed. The sharp change accompanies the rapid shift from a downward dive to the valley's strong upward force. This is a reported feature of one measured ride trace, not a general value for roller coasters; numerical differentiation also makes the estimate sensitive to sensor noise.",
       "description_format": "markdown",
@@ -1794,6 +1797,67 @@
     {
       "caveats": null,
       "content_status": "curated",
+      "description": "When a skater hops off a ledge and lands on the board, the wheels transmit the impact from the ground. In a lab test with a 46-centimeter platform, the force on the board rose to more than four times the skater\u2019s weight in about 45 milliseconds. That short rise gives the skater and board together a sharp upward jerk, estimated from how quickly the [ground reaction force](https://openstax.org/books/university-physics-volume-1/pages/5-5-newtons-third-law) built up.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "When a skater hops off a ledge and lands on the board, the wheels transmit the impact from the ground. In a lab test with a 46-centimeter platform, the force on the board rose to more than four times the skater\u2019s weight in about 45 milliseconds. That short rise gives the skater and board together a sharp upward jerk, estimated from how quickly the [ground reaction force](https://openstax.org/books/university-physics-volume-1/pages/5-5-newtons-third-law) built up.",
+      "display_status": "display",
+      "facts": {
+        "ingest_source": "dataset/raw/legacy_yaml/jerk.yaml",
+        "legacy_item_name": "Skateboard landing after an ollie",
+        "source_trace": {
+          "derivation_note": "Use \u0394a_z = \u0394F_z / m because gravity is essentially constant. Approximate the combined mass by the skater's mass because board masses were not reported. Force rises from about zero to 4.519 times skater weight. The midpoint estimate is 4.519 \u00d7 9.80665 m/s^2 \u00f7 0.045 s \u2248 985 m/s^3, rounded to 1000.",
+          "method": "derived",
+          "original_value_text": "1000",
+          "source_basis": "Order-of-magnitude estimate for the upward jerk of the skater\u2013board center of mass from first contact to the first landing-force peak. The force plate recorded landings from a 45.7 cm platform. The analysis uses the study's mean initial impact peak and midpoint of its typical rise times.",
+          "source_locator": "Frederick et al. (2006), DOI 10.1123/jab.22.1.33, Ollie Down results on pp. 38\u201339 after Figure 5; setup in Figure 1b and individual trials in Figure 3",
+          "source_unit": "body weights and ms",
+          "source_url": "https://www.researchgate.net/publication/7021835_Biomechanics_of_Skateboarding_Kinetics_of_the_Ollie",
+          "source_value_text": "Mean initial impact peak 4.519 body weights, reached after about 40 to 50 ms"
+        }
+      },
+      "hook": null,
+      "id": "obs:jerk:scenario-jerk-skateboard-hitting-a-curb",
+      "name": "Skateboard landing after an ollie",
+      "qualifiers": {
+        "measurement": "Approximate mean upward jerk over the initial force rise, pooled force and representative interval"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.researchgate.net/publication/7021835_Biomechanics_of_Skateboarding_Kinetics_of_the_Ollie",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-researchgate-net-publication-7021835-biomechanics-of-skateboarding-kinetics-of-the-ollie",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.researchgate.net",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "7021835 Biomechanics of Skateboarding Kinetics of the Ollie",
+          "url": "https://www.researchgate.net/publication/7021835_Biomechanics_of_Skateboarding_Kinetics_of_the_Ollie"
+        },
+        {
+          "id": "src:repo-dataset-raw-legacy-yaml-jerk-yaml",
+          "license_text": "MIT",
+          "note": "dataset/raw/legacy_yaml/jerk.yaml",
+          "publisher": "universe-scales repo",
+          "role": "legacy_seed",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/legacy_yaml/jerk.yaml",
+          "url": "repo://dataset/raw/legacy_yaml/jerk.yaml"
+        }
+      ],
+      "summary_short": "Approximate average vertical jerk of the skater and board together as the landing force first rises.",
+      "value": 1000.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
       "description": "Franka's Research 3 robot specifies a maximum commanded Cartesian translation jerk of 4,500 m/s\u00b3 at the end effector. This is a controller limit for linear motion through space, not a typical pick-and-place trace; the robot lists separate bounds for rotation and each joint. A motion generator can be asked to move quickly, but its trajectory must stay within the interface's allowed envelope or the controller may alter or abort it.",
       "description_format": "markdown",
       "description_long": null,
@@ -1959,44 +2023,47 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The tip of a cracking whip experiences one of the most abrupt everyday changes in acceleration.",
+      "content_status": "curated",
+      "description": "The tip of a whip speeds up and slows down within a few milliseconds around the crack. That rapid swing in acceleration gives a high jerk even when estimated from just a few points on a high-speed camera trace. The value is an approximate lower bound on the peak during those frames. The crack itself is a [shock wave from the tip moving faster than sound](https://link.springer.com/article/10.1007/s001930050093).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The tip of a cracking whip experiences one of the most abrupt everyday changes in acceleration.",
+      "description_medium": "The tip of a whip speeds up and slows down within a few milliseconds around the crack. That rapid swing in acceleration gives a high jerk even when estimated from just a few points on a high-speed camera trace. The value is an approximate lower bound on the peak during those frames. The crack itself is a [shock wave from the tip moving faster than sound](https://link.springer.com/article/10.1007/s001930050093).",
       "display_status": "display",
       "facts": {
         "ingest_source": "dataset/raw/legacy_yaml/jerk.yaml",
-        "legacy_item_name": "Whip Crack Tip Motion",
+        "legacy_item_name": "Whip-tip jerk near the crack",
         "source_trace": {
+          "derivation_note": "The centered second difference of speed is (170 \u2212 2 \u00d7 235 + 90) \u00f7 (0.002 s)^2 \u2248 \u22125.25e7 m/s^3. This is a triangularly weighted mean of s'' over the window. For positive speed s, s'' = j_parallel + |a_perp|^2/s, where j_parallel is the jerk projected along the direction of travel and a_perp is the acceleration perpendicular to it. Where s'' is negative, |j| is at least \u2212s''. Thus the peak |j| is at least approximately 5e7 m/s^3 given the plotted speeds.",
           "method": "derived",
-          "original_value_text": "1000000",
-          "source_url": "https://en.wikipedia.org/wiki/Whip"
+          "original_value_text": "50000000.0",
+          "source_basis": "Approximate lower bound on peak jerk across four milliseconds in a camera-based tip speed trace. The plot samples the motion too slowly to resolve the brief supersonic peak. The calculation assumes a smooth trajectory with positive speed consistent with the plotted points.",
+          "source_locator": "Jefferson Taft, The Propagation of Waves through a Cracking Whip, Figure 13, PDF page 8, three blue markers",
+          "source_unit": "m/s and s",
+          "source_url": "https://archive.math.arizona.edu/ura-reports/031/Taft.Jefferson/Report.pdf#page=8",
+          "source_value_text": "About 90, 235 and 170 m/s at 0.210, 0.212 and 0.214 s"
         }
       },
       "hook": null,
       "id": "obs:jerk:scenario-jerk-whip-crack-tip-motion",
-      "name": "Whip Crack Tip Motion",
+      "name": "Whip-tip jerk near the crack",
       "qualifiers": {
-        "audit_reason": "Published tip speed and peak acceleration alone do not establish how acceleration changes with time."
+        "measurement": "Approximate lower bound on peak jerk magnitude inferred from the speed trace"
       },
-      "quality_flags": [
-        "unsupported_estimate"
-      ],
-      "review_status": "needs_source",
-      "source": "https://en.wikipedia.org/wiki/Whip",
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://archive.math.arizona.edu/ura-reports/031/Taft.Jefferson/Report.pdf#page=8",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-whip",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-archive-math-arizona-edu-ura-reports-031-taft-jefferson-report-pdf-page-8",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "archive.math.arizona.edu",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Whip",
-          "url": "https://en.wikipedia.org/wiki/Whip"
+          "title": "Report.pdf",
+          "url": "https://archive.math.arizona.edu/ura-reports/031/Taft.Jefferson/Report.pdf#page=8"
         },
         {
           "id": "src:repo-dataset-raw-legacy-yaml-jerk-yaml",
@@ -2010,8 +2077,8 @@
           "url": "repo://dataset/raw/legacy_yaml/jerk.yaml"
         }
       ],
-      "summary_short": "The tip of a cracking whip experiences one of the most abrupt everyday changes in acceleration.",
-      "value": 1000000.0,
+      "summary_short": "Approximate lower bound on peak jerk inferred from three plotted tip speeds spanning four milliseconds near a crack.",
+      "value": 50000000.0,
       "value_type": "derived",
       "wikidata_qid": null
     }
