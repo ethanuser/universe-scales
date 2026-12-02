@@ -4,4 +4,4 @@ item_name: Betelgeuse
 content_status: curated
 ---
 
-Betelgeuse is a red supergiant nearing the late stages of its evolution, but its mass is not known as precisely as its familiar size suggests. Estimates depend on distance, stellar models and how much surrounding material is included. Its large, cool outer envelope contrasts with its much smaller initial mass: stars lose substantial material through winds as they age.
+It would take roughly eighteen Suns to match the mass of Betelgeuse in one model that uses the star's [pulsations](https://www.aavso.org/vsots_alphaori) to probe its interior. Betelgeuse is a red supergiant with a vast, cool envelope, so this mass is spread across a star hundreds of times wider than the Sun. Winds carry matter away as such stars age, leaving their present mass below their birth mass.

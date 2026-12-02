@@ -4,4 +4,4 @@ item_name: Earth's atmosphere
 content_status: curated
 ---
 
-The atmosphere's mean total mass is about 5.148 × 10¹⁸ kg, more than 400 times the mass of Lake Superior's water. Trenberth and Smith estimated it from global surface-pressure analyses, accounting for terrain and gravity; the total includes water vapor, not just dry air. Water vapor causes a small annual variation of order 10¹⁵ kg, which is variability in the atmosphere's mass, not uncertainty in the quoted mean. The estimate is derived from pressure and atmospheric data, not a direct weighing of the planet's air.
+Earth's air and water vapor together have more than 400 times the mass of Lake Superior's water. Atmospheric scientists estimated that total from the [surface pressure](https://www.weather.gov/jetstream/pressure) exerted by the air overhead, accounting for differences in elevation and gravity. The water in the air changes with the seasons, enough to move the global total by roughly a quadrillion kilograms over a year.

@@ -4,4 +4,4 @@ item_name: Human red blood cell dry mass
 content_status: curated
 ---
 
-A human red blood cell contains only a few dozen picograms of dry material once its water is excluded. Much of that material is [hemoglobin](https://medlineplus.gov/ency/article/003645.htm), the protein that carries oxygen. Even dry, a red blood cell from the sample has nearly fifty times the mass of the entire E. coli cell on this scale, water included.
+A red blood cell from a healthy adult donor contained about 35 picograms of dry material. Much of that material is [hemoglobin](https://medlineplus.gov/ency/article/003645.htm), the protein that carries oxygen through the bloodstream. Even after taking its water out of the accounting, the red cell comes to nearly fifty times the total mass of the E. coli cell on this scale.
