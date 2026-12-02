@@ -5,4 +5,4 @@ summary_short: Eight streams in a 160 MHz 802.11ac channel can reach about 6.93 
 content_status: curated
 ---
 
-Wi-Fi 5 can reach about 6.93 gigabits per second on the radio link by carrying eight [spatial streams](https://en.wikipedia.org/wiki/MIMO) in a 160 MHz channel. With enough antennas, the receiver can separate simultaneous streams sent on the same frequencies. The figure assumes the fastest modulation and shortest guard interval. Phones and laptops with fewer antennas can use fewer streams at once.
+Wi-Fi 5 reaches a theoretical 6.93 gigabits per second using eight [spatial streams](https://en.wikipedia.org/wiki/MIMO) in a 160 MHz channel. Multiple antennas let a receiver untangle streams sent at the same time on the same frequencies. The figure also assumes the fastest modulation and shortest gap between symbols. A device with two streams has one quarter of that radio data rate under the same conditions.

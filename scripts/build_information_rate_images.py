@@ -38,16 +38,19 @@ ART = {
     "v34-modem": ("phone", "Optional maximum per direction", "Line probe", "Voice band"),
     "v90-modem": ("link", "Maximum downstream rate", "Digital network", "56 kbit/s down", "Modem", 1),
     "isdn-b-channel": ("frame", "One bearer channel", "Basic-rate ISDN channels", (("B1", 4), ("B2", 4), ("D", 1))),
-    "bluetooth-1-2-payload": ("frame", "Asymmetric forward payload", "Six slots in both directions", (("Forward DH5", 5), ("Reply", 1))),
+    "bluetooth-1-2-payload": ("bluetooth", "Asymmetric forward payload"),
     "compact-disc-audio": ("disc", "Uncompressed stereo", "CD audio", "16 bits x 2 channels", "44.1 kHz"),
     "usb-low-speed": ("link", "Wire rate", "Host", "Low-speed bus", "Mouse", 1),
-    "t1-line": ("frame", "Framed DS1 line rate", "24 data slots + one framing bit", (("24 x 8 bits", 192), ("", 1))),
-    "e1-line": ("frame", "Framed E1 line rate", "32 slots, including framing and signaling", (("F", 1), ("15 voice slots", 15), ("S", 1), ("15 voice slots", 15))),
+    "t1-line": ("frame", "Framed DS1 line rate", "One 193-bit frame", (("", 1), ("24 x 8-bit channels", 192)),
+                ((0, "1 framing bit"),)),
+    "e1-line": ("frame", "Framed E1 line rate", "32 slots in one telephone frame",
+                (("", 1), ("15 voice slots", 15), ("", 1), ("15 voice slots", 15)),
+                ((0, "Slot 0: frame alignment"), (2, "Slot 16: call signaling"))),
     "adsl-connection": ("phone", "SureConnect 9001 downstream", "Voice band", "Data at higher frequencies"),
     "dvd-video-stream": ("disc", "Combined playback ceiling", "DVD-Video", "Picture, audio", "and subtitles"),
     "80211b-wifi": ("radio", "Peak radio data rate", "Access point", "2.4 GHz", "Wi-Fi device"),
     "usb-full-speed": ("link", "Wire rate", "Host", "1 ms frames", "Audio device", 1),
-    "blu-ray-disc": ("disc", "Reference transfer speed", "Blu-ray", "1x speed", "36 Mbit/s"),
+    "blu-ray-disc": ("disc", "Reference transfer speed", "Blu-ray", "BD-R and BD-RE", "1x data transfer"),
     "fast-ethernet": ("ethernet", "Ethernet MAC rate per direction", "100BASE-TX", 1),
     "usb-high-speed": ("link", "Wire rate", "Host", "High-speed bus", "Drive", 1),
     "gigabit-ethernet": ("ethernet", "Ethernet MAC rate per direction", "1000BASE-T", 4),
@@ -71,14 +74,16 @@ ART = {
     "hdmi-2-1": ("display", "Coded link rate", "4 x 12 Gbit/s", "Display", 4),
     "50-gigabit-ethernet": ("ethernet", "Ethernet MAC rate per direction", "50GBASE-SR", 1),
     "displayport-2-1": ("display", "Coded link rate", "4 x 20 Gbit/s", "Display", 4),
-    "100-gigabit-ethernet": ("ethernet", "Ethernet MAC rate per direction", "100GBASE-LR4 wavelengths", 4),
+    "100-gigabit-ethernet": ("wavelengths", "Ethernet MAC rate per direction"),
     "ddr4-3200-memory-channel": ("memory", "Peak DDR4 bandwidth", "DDR4 DIMM", "64 data bits", 1),
     "200-gigabit-ethernet": ("ethernet", "Ethernet MAC rate per direction", "200GBASE-DR4", 4),
     "400-gigabit-ethernet": ("ethernet", "Ethernet MAC rate per direction", "400GBASE-DR4", 4),
     "ddr5-6400-memory-channel": ("memory", "Peak across one DIMM", "DDR5 DIMM", "2 x 32 data bits", 2),
     "pcie-5-x16": ("link", "One way after block coding", "Host", "16 PCIe lanes", "Card", 16),
     "800-gigabit-ethernet": ("ethernet", "Ethernet MAC rate per direction", "800GBASE-DR8", 8),
-    "pcie-6-x16": ("frame", "Transaction packet space", "One 256-byte flit", (("236 bytes for packets", 236), ("", 20))),
+    "pcie-6-x16": ("frame", "Transaction packet space", "One 256-byte flit",
+                    (("236 bytes for packets", 236), ("", 6), ("", 8), ("", 6)),
+                    ((1, "6 B link control"), (2, "8 B error check"), (3, "6 B error correction"))),
     "hbm2-memory-stack": ("stack", "Peak for one Flarebolt stack", "HBM2", "1,024-bit data interface"),
     "hbm3-memory-stack": ("stack", "Peak for one Samsung stack", "HBM3", "6.4 Gbit/s per data pin"),
     "opus-stereo-music": ("media", "Example stereo audio setting", "Stereo audio", "Opus packets"),
@@ -111,10 +116,12 @@ PHOTOS = {
 PALETTES = {
     "link": ("#132b35", "#38dfc3", "#ffe2a3"),
     "ethernet": ("#102a33", "#70e1e5", "#e9f89b"),
+    "wavelengths": ("#102a33", "#70e1e5", "#e9f89b"),
     "display": ("#25223d", "#c3a7fb", "#ffb5a5"),
     "radio": ("#142649", "#8cd9ff", "#a9f4d1"),
     "phone": ("#332630", "#ffb0a1", "#fbe998"),
     "frame": ("#152d38", "#ffda97", "#91e2f1"),
+    "bluetooth": ("#152d38", "#ffda97", "#91e2f1"),
     "media": ("#302545", "#e4baff", "#ffb593"),
     "paper": ("#382b24", "#ffd0a6", "#f2eac3"),
     "disc": ("#29283f", "#c7cef8", "#f4cbc1"),
@@ -197,6 +204,17 @@ class Diagram:
                 for dx in (-17, 17):
                     self.dot((x+dx, 189), 9, self.accent)
 
+    def wavelengths(self):
+        self.text((400, 104), "100GBASE-LR4", 29)
+        self.line(((292, 186), (508, 186)), WHITE, 4)
+        self.arrow(369, 186, 430, WHITE, 4)
+        for y, color in zip((144, 172, 200, 228), (self.ink, self.accent, "#ffb0a1", "#c3a7fb"), strict=True):
+            self.line(((102, y), (213, y), (292, 186)), color, 4)
+            self.line(((508, 186), (587, y), (698, y)), color, 4)
+        self.dot((292, 186), 6, WHITE)
+        self.dot((508, 186), 6, WHITE)
+        self.text((400, 288), "Four wavelengths on one fiber", 28, self.accent)
+
     def display(self, label, receiver, count):
         self.lanes(count, label, 192, 534)
         self.box((58, 151, 179, 229), self.bg, self.ink)
@@ -213,20 +231,43 @@ class Diagram:
         self.text((96, 278), first, 27, anchor="lm")
         self.text((704, 278), second, 27, self.accent, "rm")
 
-    def frame(self, title, fields):
+    def frame(self, title, fields, legend=()):
         self.text((400, 109), title, 29)
         width = sum(w for _, w in fields)
+        accents = (self.accent, "#ffc2b3", "#c2b6fa")
+        legend_colors = {field: accents[i] for i, (field, _) in enumerate(legend)}
         x = 81
         for i, (label, share) in enumerate(fields):
             end = x + 638 * share / width
-            color = self.ink if i % 2 == 0 else self.accent
-            if end-x < 10:
-                self.line(((x, 157), (x, 223)), color, 3)
+            if legend:
+                color = legend_colors.get(i, self.ink)
+                self.pen.rectangle((round(x), 157, round(end)-1, 223), fill=color)
             else:
+                color = self.ink if i % 2 == 0 else self.accent
                 self.box((x+2, 157, end-2, 223), color, radius=6)
-                self.text(((x+end)/2, 190), label, 17 if share == 1 and width == 32 else 21, self.bg)
+            if label:
+                self.text(((x+end)/2, 190), label, 23 if legend else 21, self.bg)
             x = end
-        self.arrow(82, 269, 714, MUTED, 3)
+        self.arrow(82, 252 if legend else 269, 714, MUTED, 3)
+        column = 638 / len(legend) if legend else 0
+        for i, (field, label) in enumerate(legend):
+            x = 82 + column * i
+            self.dot((x+6, 298), 6, legend_colors[field])
+            self.text((x+19, 298), label, 21, anchor="lm")
+
+    def bluetooth(self):
+        self.text((400, 100), "Six slots in 3.75 ms", 29)
+        for i in range(1, 6):
+            x = 81 + 638 * i / 6
+            self.line(((x, 130), (x, 139)), MUTED, 2)
+        self.box((81, 144, 611, 208), self.ink, radius=6)
+        self.box((615, 144, 719, 208), self.accent, radius=6)
+        self.text((346, 176), "DH5 forward", 25, self.bg)
+        self.text((667, 176), "DH1 back", 19, self.bg)
+        self.arrow(88, 230, 604, self.ink, 3)
+        self.arrow(714, 230, 620, self.accent, 3)
+        self.text((89, 288), "339 user bytes forward", 25, self.ink, "lm")
+        self.text((714, 288), "27 user bytes back", 25, self.accent, "rm")
 
     def radio(self, sender, label, receiver):
         for radius in (54, 87, 120):

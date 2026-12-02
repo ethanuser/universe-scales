@@ -5,4 +5,4 @@ summary_short: A standard-definition DVD-Video stream has a combined limit of 10
 content_status: curated
 ---
 
-A standard-definition DVD-Video stream has a shared bit budget of up to 10.08 megabits per second for picture, sound and subtitles. The [MPEG-2](https://www.itu.int/rec/T-REC-H.262/en) picture has a separate ceiling of 9.8 megabits per second. When a disc offers multiple soundtracks, their data takes up part of the shared budget even when the viewer listens to only one.
+A standard-definition DVD-Video player has a shared playback budget of 10.08 megabits per second for picture, sound and subtitles. The disc has to fit all those streams inside that budget, even when the viewer listens to just one soundtrack. Using less space for the sound leaves more bits for the [MPEG-2](https://www.itu.int/rec/T-REC-H.262/en) picture, which can spend them on scenes with more motion or detail.
