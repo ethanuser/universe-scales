@@ -4,4 +4,4 @@ item_name: M87*
 content_status: curated
 ---
 
-M87* is the supermassive black hole at the center of the giant elliptical galaxy Messier 87. Its mass is billions of times the Sun's, inferred from the motion of nearby stars and gas and constrained by the Event Horizon Telescope image. The black hole launches a jet extending thousands of light-years, but remains far less massive than its host galaxy.
+M87* is the black hole at the center of the giant elliptical galaxy Messier 87. Gravity bends radio light from the gas around it into a ring. The Event Horizon Telescope used the ring's size and the galaxy's distance to estimate a mass of about 6.5 billion Suns, roughly 1,500 times that of the black hole at the Milky Way's center.

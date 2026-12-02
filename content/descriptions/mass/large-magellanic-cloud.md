@@ -4,4 +4,4 @@ item_name: Large Magellanic Cloud
 content_status: curated
 ---
 
-The Large Magellanic Cloud is a nearby satellite galaxy of the Milky Way, rich in gas and active star formation. A stellar-mass estimate counts the stars but excludes much of the surrounding dark matter; a total dynamical mass is larger and depends on the boundary chosen for the galaxy. Its proximity makes it a rare galaxy that can be studied star by star.
+The Large Magellanic Cloud's gravity bends the path of the [Orphan stellar stream](https://arxiv.org/abs/1812.08098), a trail of stars moving through the Milky Way's outskirts. A model of that bend puts the satellite at about 140 billion solar masses, including its extended dark-matter halo. That makes it substantial enough to disturb stars well outside its own bright disk.
