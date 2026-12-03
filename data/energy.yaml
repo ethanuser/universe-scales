@@ -91,6 +91,7 @@ items:
       derivation_note: E = h × 100,000 Hz.
       method: derived
       original_value_text: '6.62607015e-29'
+      source_basis: BIPM SI defining constants
       source_locator: SI defining constants, Planck constant
       source_url: https://www.bipm.org/en/measurement-units/si-defining-constants
       source_value_text: h = 6.62607015e−34 J s. Chosen frequency 100 kHz.
@@ -123,10 +124,10 @@ items:
 - id: obs:energy:scenario-energy-atp-hydrolysis
   name: ATP Hydrolysis
   value: 7.5e-20
-  description: When ATP reacts with water, it forms ADP and inorganic phosphate. The drop in [Gibbs energy](https://goldbook.iupac.org/terms/view/G02629) is a measure of the work the reaction can drive. Cells use that small drop to power tasks such as moving ions across membranes. How much work is available depends on the concentrations of ATP and its products.
+  description: When ATP reacts with water, it forms ADP and inorganic phosphate. The drop in [Gibbs energy](https://goldbook.iupac.org/terms/view/G02629) sets an upper limit on the work this reaction can drive at constant temperature and pressure. Cells can couple many such reactions to move ions across a membrane. The value shown uses a reference mixture. Changing the concentrations of ATP or its products changes the work available.
   description_format: markdown
   summary_short: Magnitude of the Gibbs energy change per ATP hydrolyzed to ADP and phosphate in the eQuilibrator millimolar reference scenario.
-  description_medium: When ATP reacts with water, it forms ADP and inorganic phosphate. The drop in [Gibbs energy](https://goldbook.iupac.org/terms/view/G02629) is a measure of the work the reaction can drive. Cells use that small drop to power tasks such as moving ions across membranes. How much work is available depends on the concentrations of ATP and its products.
+  description_medium: When ATP reacts with water, it forms ADP and inorganic phosphate. The drop in [Gibbs energy](https://goldbook.iupac.org/terms/view/G02629) sets an upper limit on the work this reaction can drive at constant temperature and pressure. Cells can couple many such reactions to move ions across a membrane. The value shown uses a reference mixture. Changing the concentrations of ATP or its products changes the work available.
   description_long: null
   hook: null
   caveats: null
@@ -138,9 +139,10 @@ items:
     canonical_name: ATP Hydrolysis
     ingest_source: dataset/raw/curated/energy.json
     source_trace:
-      derivation_note: Take the magnitude and divide by the Avogadro constant, to two significant figures.
+      derivation_note: The cited worked example starts from ≈ −26 kJ/mol and applies RT ln(0.001) for the millimolar state. Take the magnitude and divide by the Avogadro constant, to two significant figures.
       method: derived
       original_value_text: '7.5e-20'
+      source_basis: eQuilibrator biochemical thermodynamics
       source_locator: eQuilibrator, Energy Currency and ATP Hydrolysis, millimolar reference state
       source_url: https://equilibrator.weizmann.ac.il/static/classic_rxns/classic_reactions/atp.html
       source_value_text: Illustrative transformed Gibbs energy change ≈ −45 kJ/mol at 25 °C with ATP, ADP and phosphate each at 1 mmol/L and unit water activity.
@@ -191,6 +193,7 @@ items:
       derivation_note: E = hc / 550 nm, to three significant figures.
       method: derived
       original_value_text: '3.61e-19'
+      source_basis: BIPM SI defining constants
       source_locator: SI defining constants, Planck constant and speed of light
       source_url: https://www.bipm.org/en/measurement-units/si-defining-constants
       source_value_text: h = 6.62607015e−34 J s. c = 299,792,458 m/s. Chosen vacuum wavelength 550 nm.
@@ -222,11 +225,11 @@ items:
     supporting_sources: '{''photon_energy'': ''https://science.nasa.gov/ems/01_intro/''}'
 - id: obs:energy:scenario-energy-chemical-bond
   name: Chemical Bond
-  value: 7.294e-19
-  description: Detaching a hydrogen atom from a methane molecule takes about 4.6 electronvolts. In this kind of [bond dissociation](https://goldbook.iupac.org/terms/view/B00699), each fragment keeps one of the bond’s two electrons. Methane combustion releases energy overall because forming bonds in carbon dioxide and water returns more energy than breaking the original bonds requires.
+  value: 7.29e-19
+  description: Separating one hydrogen atom from a methane molecule takes about 4.55 electronvolts at room temperature. In this kind of [bond dissociation](https://goldbook.iupac.org/terms/view/B00699), each fragment keeps one of the bond’s two electrons. Methane combustion releases energy overall because forming the new bonds in carbon dioxide and water gives back more energy than separating the starting molecules requires.
   description_format: markdown
   summary_short: Standard gas-phase enthalpy for detaching one hydrogen atom from methane at 298.15 K, forming CH₃ and H.
-  description_medium: Detaching a hydrogen atom from a methane molecule takes about 4.6 electronvolts. In this kind of [bond dissociation](https://goldbook.iupac.org/terms/view/B00699), each fragment keeps one of the bond’s two electrons. Methane combustion releases energy overall because forming bonds in carbon dioxide and water returns more energy than breaking the original bonds requires.
+  description_medium: Separating one hydrogen atom from a methane molecule takes about 4.55 electronvolts at room temperature. In this kind of [bond dissociation](https://goldbook.iupac.org/terms/view/B00699), each fragment keeps one of the bond’s two electrons. Methane combustion releases energy overall because forming the new bonds in carbon dioxide and water gives back more energy than separating the starting molecules requires.
   description_long: null
   hook: null
   caveats: null
@@ -238,19 +241,20 @@ items:
     canonical_name: Chemical Bond
     ingest_source: dataset/raw/curated/energy.json
     source_trace:
-      derivation_note: Divide the molar enthalpy by the Avogadro constant and round to four significant figures.
+      derivation_note: Subtract the formation enthalpy of methane from the sum for atomic hydrogen and methyl. Divide the molar result by the Avogadro constant and round to four significant figures.
       method: derived
-      original_value_text: '7.294e-19'
-      source_locator: Ruscic et al. (2005), p. 608, methane C–H bond dissociation at 298.15 K
-      source_url: https://doi.org/10.1063/1.1724828
-      source_value_text: 439.27 ± 0.14 kJ/mol.
-  source: https://doi.org/10.1063/1.1724828
+      original_value_text: '7.29e-19'
+      source_basis: Argonne Active Thermochemical Tables
+      source_locator: Argonne Active Thermochemical Tables, version 1.176, CH₄(g) → H(g) + CH₃(g) at 298.15 K
+      source_url: https://atct.anl.gov/Thermochemical%20Data/version%201.176/reaction/?c1=1&c2=-1&c3=1&species_number%5B%5D=19&species_number%5B%5D=22&species_number%5B%5D=33
+      source_value_text: 438.989 ± 0.026 kJ/mol at 298.15 K.
+  source: https://atct.anl.gov/Thermochemical%20Data/version%201.176/reaction/?c1=1&c2=-1&c3=1&species_number%5B%5D=19&species_number%5B%5D=22&species_number%5B%5D=33
   source_count: 2
   sources:
-  - id: src:https-doi-org-10-1063-1-1724828
-    url: https://doi.org/10.1063/1.1724828
-    title: '1.1724828'
-    publisher: doi.org
+  - id: src:https-atct-anl-gov-thermochemical-20data-version-201-176-reaction-c1-1-c2-1-c3-1-species-number-5b-5d-19-species-number-5b-5d-22-species-number-5b-5d-33
+    url: https://atct.anl.gov/Thermochemical%20Data/version%201.176/reaction/?c1=1&c2=-1&c3=1&species_number%5B%5D=19&species_number%5B%5D=22&species_number%5B%5D=33
+    title: reaction
+    publisher: atct.anl.gov
     license_text: null
     source_class: official_dataset
     source_type: web_page
@@ -269,7 +273,7 @@ items:
   value_type: derived
   qualifiers:
     measurement: Standard gas-phase enthalpy for detaching one hydrogen atom from methane at 298.15 K, forming CH₃ and H.
-    supporting_sources: '{''avogadro_constant'': ''https://www.bipm.org/en/measurement-units/si-defining-constants'', ''author_reprint'': ''https://atct.anl.gov/~ruscic/reprints/Ruscic%202005.pdf''}'
+    supporting_sources: '{''avogadro_constant'': ''https://www.bipm.org/en/measurement-units/si-defining-constants'', ''earlier_iupac_evaluation'': ''https://atct.anl.gov/~ruscic/reprints/Ruscic%202005.pdf#page=36''}'
 - id: obs:energy:scenario-energy-hydrogen-ionization
   name: Hydrogen Ionization
   value: 2.18e-18
@@ -291,6 +295,7 @@ items:
       derivation_note: Multiply by 1.602176634e−19 J/eV, rounded to three significant figures.
       method: derived
       original_value_text: '2.18e-18'
+      source_basis: NIST Atomic Spectra Database
       source_locator: NIST Elemental Data Index, hydrogen ionization energy
       source_url: https://physics.nist.gov/cgi-bin/Elements/elInfo.pl?context=noframes&element=1
       source_value_text: 13.598434599702 eV (ground state).
@@ -323,10 +328,10 @@ items:
 - id: obs:energy:scenario-energy-glucose-oxidation
   name: Glucose Oxidation
   value: 4.658e-18
-  description: Burning crystalline glucose in oxygen produces carbon dioxide and water and releases about 29 electronvolts as heat per molecule. Our cells reach the same end products during [cellular respiration](https://openstax.org/books/biology-2e/pages/7-introduction), through a series of reactions that transfer some of glucose’s chemical energy to ATP. The per-molecule figure here comes from combustion calorimetry.
+  description: Burning crystalline glucose in oxygen produces carbon dioxide and water and releases about 29 electronvolts as heat per molecule. Cells reach the same end products through [cellular respiration](https://openstax.org/books/biology-2e/pages/7-introduction), a series of reactions that transfers some of the available energy to ATP. The laboratory heat of combustion gives a sense of the energy scale of a single sugar molecule.
   description_format: markdown
   summary_short: Standard combustion enthalpy per molecule of crystalline alpha-D-glucose, expressed as heat released.
-  description_medium: Burning crystalline glucose in oxygen produces carbon dioxide and water and releases about 29 electronvolts as heat per molecule. Our cells reach the same end products during [cellular respiration](https://openstax.org/books/biology-2e/pages/7-introduction), through a series of reactions that transfer some of glucose’s chemical energy to ATP. The per-molecule figure here comes from combustion calorimetry.
+  description_medium: Burning crystalline glucose in oxygen produces carbon dioxide and water and releases about 29 electronvolts as heat per molecule. Cells reach the same end products through [cellular respiration](https://openstax.org/books/biology-2e/pages/7-introduction), a series of reactions that transfers some of the available energy to ATP. The laboratory heat of combustion gives a sense of the energy scale of a single sugar molecule.
   description_long: null
   hook: null
   caveats: null
@@ -341,6 +346,7 @@ items:
       derivation_note: Take the magnitude, multiply by 4184 J/kcal, then divide by the Avogadro constant and round to four significant figures.
       method: derived
       original_value_text: '4.658e-18'
+      source_basis: NIST Chemistry WebBook
       source_locator: NIST Chemistry WebBook, alpha-D-glucose, condensed-phase thermochemistry
       source_url: https://webbook.nist.gov/cgi/cbook.cgi?ID=C492626&Units=CAL&Mask=2#Thermo-Condensed
       source_value_text: NIST’s compilation gives −670.40 ± 0.31 thermochemical kcal/mol for crystalline alpha-D-glucose from Ponomarev and Migarskaya, reanalyzed by Cox and Pilcher.
@@ -391,6 +397,7 @@ items:
       derivation_note: 10,000 eV × the joules per electronvolt.
       method: derived
       original_value_text: '1.602176634e-15'
+      source_basis: BIPM SI defining constants
       source_locator: SI defining constants, elementary charge
       source_url: https://www.bipm.org/en/measurement-units/si-defining-constants
       source_value_text: 1 eV = 1.602176634e−19 J. Chosen photon energy 10 keV.
@@ -441,6 +448,7 @@ items:
       derivation_note: E = mgh, about 0.98 J, rounded to 1 J.
       method: derived
       original_value_text: '1'
+      source_basis: BIPM standard gravity
       source_locator: 3rd CGPM, Resolution 2, standard acceleration of gravity
       source_url: https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2
       source_value_text: g = 9.80665 m/s². Chosen apple mass 0.10 kg and vertical drop 1.0 m.
@@ -473,10 +481,10 @@ items:
 - id: obs:energy:scenario-energy-heartbeat
   name: Heartbeat
   value: 1.3
-  description: With each beat at rest, the heart’s left ventricle does about as much mechanical work as a falling apple carries after a one-meter drop. Researchers estimate that work from a [pressure–volume loop](https://pmc.ncbi.nlm.nih.gov/articles/PMC8285573/), which follows the pressure and volume of the chamber as it fills and empties. The work rises when the ventricle pumps more blood or pumps at higher pressure.
+  description: In a study of 16 healthy adults, the left ventricle did an average of 1.3 joules of mechanical work per beat at rest. That is close to the energy of a small apple falling one meter. Researchers estimated the work from a [pressure–volume loop](https://pmc.ncbi.nlm.nih.gov/articles/PMC8285573/). The area inside the loop measures how much work the ventricle does to pump blood during a beat.
   description_format: markdown
-  summary_short: Approximate mechanical work of the left ventricle in one resting heartbeat.
-  description_medium: With each beat at rest, the heart’s left ventricle does about as much mechanical work as a falling apple carries after a one-meter drop. Researchers estimate that work from a [pressure–volume loop](https://pmc.ncbi.nlm.nih.gov/articles/PMC8285573/), which follows the pressure and volume of the chamber as it fills and empties. The work rises when the ventricle pumps more blood or pumps at higher pressure.
+  summary_short: Mean resting left-ventricular stroke work per beat, inferred from pressure–volume loops in 16 healthy adults.
+  description_medium: In a study of 16 healthy adults, the left ventricle did an average of 1.3 joules of mechanical work per beat at rest. That is close to the energy of a small apple falling one meter. Researchers estimated the work from a [pressure–volume loop](https://pmc.ncbi.nlm.nih.gov/articles/PMC8285573/). The area inside the loop measures how much work the ventricle does to pump blood during a beat.
   description_long: null
   hook: null
   caveats: null
@@ -490,14 +498,15 @@ items:
     source_trace:
       method: direct
       original_value_text: '1.3'
-      source_locator: Sjöberg et al. (2021), Table 2 and abstract, resting human left-ventricular stroke work
-      source_url: https://lup.lub.lu.se/search/publication/1054d8ba-0c97-4881-aa56-33883c941c53
+      source_basis: Sjöberg et al.
+      source_locator: Sjöberg et al. (2021), §2.2, resting human left-ventricular stroke work
+      source_url: https://lup.lub.lu.se/record/1054d8ba-0c97-4881-aa56-33883c941c53
       source_value_text: Mean resting left-ventricular stroke work of 1.3 J (standard deviation 0.3 J) in 16 healthy participants.
-  source: https://lup.lub.lu.se/search/publication/1054d8ba-0c97-4881-aa56-33883c941c53
+  source: https://lup.lub.lu.se/record/1054d8ba-0c97-4881-aa56-33883c941c53
   source_count: 2
   sources:
-  - id: src:https-lup-lub-lu-se-search-publication-1054d8ba-0c97-4881-aa56-33883c941c53
-    url: https://lup.lub.lu.se/search/publication/1054d8ba-0c97-4881-aa56-33883c941c53
+  - id: src:https-lup-lub-lu-se-record-1054d8ba-0c97-4881-aa56-33883c941c53
+    url: https://lup.lub.lu.se/record/1054d8ba-0c97-4881-aa56-33883c941c53
     title: 1054d8ba-0c97-4881-aa56-33883c941c53
     publisher: lup.lub.lu.se
     license_text: null
@@ -517,7 +526,7 @@ items:
   wikidata_qid: null
   value_type: estimated
   qualifiers:
-    measurement: Approximate mechanical work of the left ventricle in one resting heartbeat.
+    measurement: Mean resting left-ventricular stroke work per beat, inferred from pressure–volume loops in 16 healthy adults.
     supporting_sources: '{''journal_article'': ''https://doi.org/10.1111/cpf.12718''}'
 - id: obs:energy:scenario-energy-one-kilogram-lifted-one-meter
   name: One Kilogram Lifted One Meter
@@ -540,6 +549,7 @@ items:
       derivation_note: E = mgh, rounded to 9.8 J.
       method: derived
       original_value_text: '9.8'
+      source_basis: BIPM standard gravity
       source_locator: 3rd CGPM, Resolution 2, standard acceleration of gravity
       source_url: https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2
       source_value_text: g = 9.80665 m/s². Chosen mass 1 kg, rise 1 m.
@@ -590,6 +600,7 @@ items:
       derivation_note: E = mgh ≈ 98 J, rounded to 100 J.
       method: derived
       original_value_text: '100'
+      source_basis: BIPM standard gravity
       source_locator: 3rd CGPM, Resolution 2, standard acceleration of gravity
       source_url: https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2
       source_value_text: g = 9.80665 m/s². Chosen mass 10 kg, rise 1.0 m.
@@ -640,6 +651,7 @@ items:
       derivation_note: E = mgh, rounded to the nearest joule.
       method: derived
       original_value_text: '124'
+      source_basis: BIPM standard gravity
       source_locator: 3rd CGPM, Resolution 2, standard acceleration of gravity
       source_url: https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2
       source_value_text: g = 9.80665 m/s². Chosen mass 70 kg and stair rise 18 cm.
@@ -690,6 +702,7 @@ items:
       derivation_note: ½ × ball mass in kg × release speed in m/s squared, rounded to the nearest joule.
       method: derived
       original_value_text: '131'
+      source_basis: MLB Official Baseball Rules
       source_locator: MLB Official Baseball Rules, Rule 3.01, baseball mass
       source_url: https://content.mlb.com/documents/2/2/4/305750224/2019_Official_Baseball_Rules_FINAL_.pdf
       source_value_text: 5 to 5.25 oz. Use the midpoint 5.125 oz. Chosen release speed 95 mph.
@@ -722,10 +735,10 @@ items:
 - id: obs:energy:scenario-energy-football-kick
   name: Football Kick
   value: 222.0
-  description: Five skilled soccer players averaged about 32 meters per second when they struck the ball with the instep of their preferred foot. A regulation ball at that speed carries a little over 200 joules of [kinetic energy](https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy). The soccer ball travels at about three quarters of a 95 mph fastball’s speed and carries about 70 percent more energy because it has three times the mass.
+  description: Five skilled soccer players averaged about 32 meters per second when they struck the ball with the instep of their preferred foot. A regulation ball at that speed carries a little over 200 joules of [kinetic energy](https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy). It carries about 70 percent more energy than the 95 mph fastball on this scale because the soccer ball has three times the mass.
   description_format: markdown
   summary_short: Translational energy of a regulation soccer ball at the mean launch speed in a small instep-kick study.
-  description_medium: Five skilled soccer players averaged about 32 meters per second when they struck the ball with the instep of their preferred foot. A regulation ball at that speed carries a little over 200 joules of [kinetic energy](https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy). The soccer ball travels at about three quarters of a 95 mph fastball’s speed and carries about 70 percent more energy because it has three times the mass.
+  description_medium: Five skilled soccer players averaged about 32 meters per second when they struck the ball with the instep of their preferred foot. A regulation ball at that speed carries a little over 200 joules of [kinetic energy](https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy). It carries about 70 percent more energy than the 95 mph fastball on this scale because the soccer ball has three times the mass.
   description_long: null
   hook: null
   caveats: null
@@ -740,16 +753,17 @@ items:
       derivation_note: Translational kinetic energy = ½ × 0.430 kg × (32.1 m/s)², rounded to the nearest joule.
       method: derived
       original_value_text: '222'
-      source_locator: Nunome et al. (2006), mean preferred-leg ball velocity
-      source_url: https://www.tandfonline.com/doi/abs/10.1080/02640410500298024
+      source_basis: Nunome et al. and IFAB
+      source_locator: Nunome et al. (2006), article abstract, mean preferred-leg ball velocity
+      source_url: https://pubmed.ncbi.nlm.nih.gov/16608767/
       source_value_text: Mean preferred-leg ball speed 32.1 m/s in a study of five skilled players. Use 0.430 kg, the midpoint of the IFAB range (410–450 g).
-  source: https://www.tandfonline.com/doi/abs/10.1080/02640410500298024
+  source: https://pubmed.ncbi.nlm.nih.gov/16608767/
   source_count: 2
   sources:
-  - id: src:https-www-tandfonline-com-doi-abs-10-1080-02640410500298024
-    url: https://www.tandfonline.com/doi/abs/10.1080/02640410500298024
-    title: 02640410500298024
-    publisher: www.tandfonline.com
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-16608767
+    url: https://pubmed.ncbi.nlm.nih.gov/16608767/
+    title: '16608767'
+    publisher: pubmed.ncbi.nlm.nih.gov
     license_text: null
     source_class: official_dataset
     source_type: web_page
@@ -768,14 +782,14 @@ items:
   value_type: derived
   qualifiers:
     measurement: Translational energy of a regulation soccer ball at the mean launch speed in a small instep-kick study.
-    supporting_sources: '{''ball_mass'': ''https://www.theifab.com/laws/2025-26/the-ball/''}'
+    supporting_sources: '{''journal_article'': ''https://doi.org/10.1080/02640410500298024'', ''ball_mass'': ''https://www.theifab.com/laws/2025-26/the-ball/''}'
 - id: obs:energy:scenario-energy-one-chatgpt-style-response
   name: One ChatGPT-Style Response
   value: 864.0
-  description: Google estimated a median serving cost of 0.24 watt-hours per Gemini Apps text prompt in May 2025. A 100-watt lamp would draw that much in about nine seconds. The estimate covers generating the reply as well as the host computers, shared idle capacity, and facility overhead. Energy per response varies with the workload, model, and hardware.
+  description: Google estimated a median of 0.24 watt-hours to serve a Gemini Apps text prompt in May 2025. A 100-watt lamp draws that much in about nine seconds. The estimate covers the computing that generates a reply and a share of the host computers, idle machines, and building overhead. Different services and workloads can have different energy costs.
   description_format: markdown
   summary_short: Median serving energy for a Gemini Apps text prompt and response in Google’s May 2025 study.
-  description_medium: Google estimated a median serving cost of 0.24 watt-hours per Gemini Apps text prompt in May 2025. A 100-watt lamp would draw that much in about nine seconds. The estimate covers generating the reply as well as the host computers, shared idle capacity, and facility overhead. Energy per response varies with the workload, model, and hardware.
+  description_medium: Google estimated a median of 0.24 watt-hours to serve a Gemini Apps text prompt in May 2025. A 100-watt lamp draws that much in about nine seconds. The estimate covers the computing that generates a reply and a share of the host computers, idle machines, and building overhead. Different services and workloads can have different energy costs.
   description_long: null
   hook: null
   caveats: The title describes the kind of interaction. The underlying measurement is for Gemini Apps.
@@ -790,15 +804,16 @@ items:
       derivation_note: 0.24 Wh × 3600 J/Wh.
       method: derived
       original_value_text: '864'
-      source_locator: Google, Measuring the environmental impact of delivering AI at Google Scale, §4.1 and Table 1
-      source_url: https://arxiv.org/abs/2508.15734
-      source_value_text: 0.24 Wh in the study’s May 2025 sample.
-  source: https://arxiv.org/abs/2508.15734
+      source_basis: Google production serving study
+      source_locator: Google, Measuring the environmental impact of delivering AI at Google Scale, §4.1 and Table 2
+      source_url: https://arxiv.org/html/2508.15734v1
+      source_value_text: 0.24 Wh per median text prompt in May 2025 under the comprehensive serving methodology. Includes facility overhead and allocated idle capacity.
+  source: https://arxiv.org/html/2508.15734v1
   source_count: 2
   sources:
-  - id: src:https-arxiv-org-abs-2508-15734
-    url: https://arxiv.org/abs/2508.15734
-    title: '2508.15734'
+  - id: src:https-arxiv-org-html-2508-15734v1
+    url: https://arxiv.org/html/2508.15734v1
+    title: 2508.15734v1
     publisher: arxiv.org
     license_text: null
     source_class: official_dataset
@@ -839,6 +854,7 @@ items:
       derivation_note: Multiply by 1.355817948 J per ft lbf and round to one significant figure.
       method: derived
       original_value_text: '3000'
+      source_basis: Winchester product catalog
       source_locator: Winchester 2026 product catalog, p. 34, listed muzzle energy for the reference cartridge
       source_url: https://online.flippingbook.com/view/721179895/34/
       source_value_text: 2,286 foot-pounds of energy.
@@ -871,10 +887,10 @@ items:
 - id: obs:energy:scenario-energy-warm-room-air-1-m3-plus-10-c
   name: Warm Room Air (1 m3, plus 10 C)
   value: 12100.0
-  description: One cubic meter of dry room air takes about 12 kilojoules to warm by ten degrees as it expands at constant pressure. The same heat would warm a mug of water by only about 12 degrees, even though the mug holds far less volume. Heating a real room also means warming its surfaces and replacing heat lost through walls and ventilation.
+  description: A cubic meter of dry room air takes about 12 kilojoules to warm by ten degrees when it can expand at constant pressure. That much heat would raise a mug of water by about 12 degrees even though the mug holds far less volume. Heating an actual room also warms its walls and furniture and replaces heat lost to the outdoors.
   description_format: markdown
   summary_short: Heat absorbed by an initially one-cubic-meter parcel of dry air warmed from 20 to 30 °C at constant pressure.
-  description_medium: One cubic meter of dry room air takes about 12 kilojoules to warm by ten degrees as it expands at constant pressure. The same heat would warm a mug of water by only about 12 degrees, even though the mug holds far less volume. Heating a real room also means warming its surfaces and replacing heat lost through walls and ventilation.
+  description_medium: A cubic meter of dry room air takes about 12 kilojoules to warm by ten degrees when it can expand at constant pressure. That much heat would raise a mug of water by about 12 degrees even though the mug holds far less volume. Heating an actual room also warms its walls and furniture and replaces heat lost to the outdoors.
   description_long: null
   hook: null
   caveats: null
@@ -889,6 +905,7 @@ items:
       derivation_note: Ideal-gas density p/(R_air T), then heat Q = m cp ΔT for a freely expanding parcel at constant pressure.
       method: derived
       original_value_text: '12100.0'
+      source_basis: WMO heat capacity benchmark via NIST
       source_locator: NIST study of dry-air heat capacity, WMO reference cp
       source_url: https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=929976
       source_value_text: cp ≈ 1005 J/(kg K). 1 m³ dry air initially at 20 °C and 101.325 kPa has mass ≈ 1.204 kg.
@@ -921,10 +938,10 @@ items:
 - id: obs:energy:scenario-energy-aa-battery
   name: AA Battery
   value: 18000.0
-  description: A lithium AA cell delivered about five watt-hours in Energizer’s quarter-watt discharge test. A device that draws power only in short bursts spreads its energy use over a much longer time. The battery’s usable energy also depends on how quickly a device draws power and how low the voltage can fall before the device shuts off.
+  description: At a steady quarter-watt draw, an Energizer lithium AA ran about 20 hours before its voltage fell to one volt, delivering about five watt-hours. An alkaline AA reached the same cutoff in about nine hours in the same test. A battery’s usable energy depends on both how hard the device draws power and how far it lets the voltage fall.
   description_format: markdown
   summary_short: Approximate electrical energy delivered by a lithium iron disulfide AA at a continuous 250 mW load.
-  description_medium: A lithium AA cell delivered about five watt-hours in Energizer’s quarter-watt discharge test. A device that draws power only in short bursts spreads its energy use over a much longer time. The battery’s usable energy also depends on how quickly a device draws power and how low the voltage can fall before the device shuts off.
+  description_medium: At a steady quarter-watt draw, an Energizer lithium AA ran about 20 hours before its voltage fell to one volt, delivering about five watt-hours. An alkaline AA reached the same cutoff in about nine hours in the same test. A battery’s usable energy depends on both how hard the device draws power and how far it lets the voltage fall.
   description_long: null
   hook: null
   caveats: null
@@ -939,14 +956,15 @@ items:
       derivation_note: 0.250 W × 20 h × 3600 s/h ≈ 18 kJ.
       method: derived
       original_value_text: '18000'
+      source_basis: Energizer discharge test
       source_locator: Energizer Cylindrical Primary Lithium Handbook, p. 8, Fig. 6 (lithium trace)
-      source_url: https://energizer.com/apac/phillippines/wp-content/uploads/sites/11/2024/09/lithiuml91l92_appman.pdf
-      source_value_text: About 20 hours at 250 mW to a 1.0 V cutoff at 21 °C, read from the lithium trace.
-  source: https://energizer.com/apac/phillippines/wp-content/uploads/sites/11/2024/09/lithiuml91l92_appman.pdf
+      source_url: https://energizer.com/apac/phillippines/wp-content/uploads/sites/11/2024/09/lithiuml91l92_appman.pdf#page=8
+      source_value_text: At 21 °C and a continuous 250 mW power draw, the lithium trace reaches 1.0 V after about 20 h. The alkaline and nickel-metal hydride traces reach the same voltage after about 9 and 10 h, respectively.
+  source: https://energizer.com/apac/phillippines/wp-content/uploads/sites/11/2024/09/lithiuml91l92_appman.pdf#page=8
   source_count: 2
   sources:
-  - id: src:https-energizer-com-apac-phillippines-wp-content-uploads-sites-11-2024-09-lithiuml91l92-appman-pdf
-    url: https://energizer.com/apac/phillippines/wp-content/uploads/sites/11/2024/09/lithiuml91l92_appman.pdf
+  - id: src:https-energizer-com-apac-phillippines-wp-content-uploads-sites-11-2024-09-lithiuml91l92-appman-pdf-page-8
+    url: https://energizer.com/apac/phillippines/wp-content/uploads/sites/11/2024/09/lithiuml91l92_appman.pdf#page=8
     title: lithiuml91l92 appman.pdf
     publisher: energizer.com
     license_text: null
@@ -988,6 +1006,7 @@ items:
       derivation_note: E = mgh = 20,594 J, rounded to 21 kJ.
       method: derived
       original_value_text: '21000.0'
+      source_basis: BIPM standard gravity
       source_locator: 3rd CGPM, Resolution 2, standard acceleration of gravity
       source_url: https://www.bipm.org/en/committees/cg/cgpm/3-1901/resolution-2
       source_value_text: g = 9.80665 m/s². Chosen passenger 70 kg and rise 30 m.
@@ -1038,14 +1057,15 @@ items:
       derivation_note: Multiply by nominal voltage and 3600 J/Wh, to three significant figures.
       method: derived
       original_value_text: '58500.0'
+      source_basis: Fairphone component documentation
       source_locator: Fairphone 5 repair and recycling information, section 6, battery F5AC1
-      source_url: https://www.fairphone.com/resources/pdf/Fairphone-5_-Information-on-how-to-repair-and-recycle.pdf
+      source_url: https://www.fairphone.com/wp-content/uploads/2025/07/Fairphone-5_-Information-on-how-to-repair-and-recycle.pdf#page=6
       source_value_text: 4.2 Ah nominal capacity at 3.87 V nominal.
-  source: https://www.fairphone.com/resources/pdf/Fairphone-5_-Information-on-how-to-repair-and-recycle.pdf
+  source: https://www.fairphone.com/wp-content/uploads/2025/07/Fairphone-5_-Information-on-how-to-repair-and-recycle.pdf#page=6
   source_count: 2
   sources:
-  - id: src:https-www-fairphone-com-resources-pdf-fairphone-5-information-on-how-to-repair-and-recycle-pdf
-    url: https://www.fairphone.com/resources/pdf/Fairphone-5_-Information-on-how-to-repair-and-recycle.pdf
+  - id: src:https-www-fairphone-com-wp-content-uploads-2025-07-fairphone-5-information-on-how-to-repair-and-recycle-pdf-page-6
+    url: https://www.fairphone.com/wp-content/uploads/2025/07/Fairphone-5_-Information-on-how-to-repair-and-recycle.pdf#page=6
     title: Fairphone-5 -Information-on-how-to-repair-and-recycle.pdf
     publisher: www.fairphone.com
     license_text: null
@@ -1087,6 +1107,7 @@ items:
       derivation_note: Use the initial density to get the mass of 0.250 L. Multiply the mass by the liquid enthalpy rise and round to three significant figures.
       method: derived
       original_value_text: '83600.0'
+      source_basis: NIST Chemistry WebBook
       source_locator: NIST Chemistry WebBook water isobar at 101.325 kPa, 20 °C row and saturated-liquid row
       source_url: https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7732185&Type=IsoBar&Digits=6&P=0.101325&THigh=100&TLow=20&TInc=10&TUnit=C&PUnit=MPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg
       source_value_text: At 20 °C, density 998.207 kg/m³ and enthalpy 84.0073 kJ/kg. At the onset of boiling (99.9743 °C), liquid enthalpy 419.058 kJ/kg.
@@ -1136,6 +1157,7 @@ items:
       derivation_note: 57 Wh × 3600 J/Wh.
       method: derived
       original_value_text: '205200'
+      source_basis: Lenovo product specification
       source_locator: Lenovo ThinkPad Battery 70+ specification
       source_url: https://support.lenovo.com/np/en/solutions/pd024285-thinkpad-battery-70-6-cell-and-thinkpad-battery-70-9-cell-overview
       source_value_text: 57 Wh.
@@ -1185,6 +1207,7 @@ items:
       derivation_note: Use the initial density to get the mass of 1.0 L. Multiply the mass by the liquid enthalpy rise and round to three significant figures.
       method: derived
       original_value_text: '334000.0'
+      source_basis: NIST Chemistry WebBook
       source_locator: NIST Chemistry WebBook water isobar at 101.325 kPa, 20 °C row and saturated-liquid row
       source_url: https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7732185&Type=IsoBar&Digits=6&P=0.101325&THigh=100&TLow=20&TInc=10&TUnit=C&PUnit=MPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg
       source_value_text: At 20 °C, density 998.207 kg/m³ and enthalpy 84.0073 kJ/kg. At the onset of boiling (99.9743 °C), liquid enthalpy 419.058 kJ/kg.
@@ -1234,6 +1257,7 @@ items:
       derivation_note: E = 100 W × 3600 s.
       method: derived
       original_value_text: '360000'
+      source_basis: BIPM SI Brochure
       source_locator: SI derived units and non-SI units accepted for use with SI
       source_url: https://www.bipm.org/en/publications/si-brochure
       source_value_text: 1 W = 1 J/s and 1 h = 3600 s. Chosen lamp input power 100 W.
@@ -1283,6 +1307,7 @@ items:
       derivation_note: Translational kinetic energy = ½ × 1500 kg × (26.8224 m/s)², to three significant figures.
       method: derived
       original_value_text: '540000.0'
+      source_basis: NIST Guide to the SI
       source_locator: NIST SP 811, mile per hour to meters per second
       source_url: https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8
       source_value_text: 1 mph = 0.44704 m/s. Chosen mass 1500 kg, speed 60 mph.
@@ -1333,6 +1358,7 @@ items:
       derivation_note: Add the two input powers, multiply by 28,800 s and round to three significant figures.
       method: derived
       original_value_text: '778000.0'
+      source_basis: ENERGY STAR product certification
       source_locator: ENERGY STAR, Dell ECS1250 short idle and Dell E2725HMc on mode
       source_url: https://www.energystar.gov/productfinder/product/certified-computers/details/4020851/export/pdf
       source_value_text: Desktop 12.3 W in short idle. Monitor 14.71 W in on mode. Assume those powers are maintained for eight hours.
@@ -1365,10 +1391,10 @@ items:
 - id: obs:energy:scenario-energy-bread-baking-1-loaf
   name: Bread Baking (1 loaf)
   value: 800000.0
-  description: In one bread-making trial, an already hot oven used around 0.8 megajoules during the bake for every half kilogram of dough in its batch. Some of the energy warmed the dough and evaporated water. Much of it escaped to the surroundings. At home, oven preheating and the number of loaves sharing that heat can shift the energy cost per loaf.
+  description: In a test with an already hot oven, baking a batch and bringing the oven back up to temperature took about 0.8 megajoules per half kilogram of dough. Warming the dough and evaporating water used only part of the energy. Much escaped through the oven walls or vent. A home oven starting cold also has to preheat, and several loaves can share that cost.
   description_format: markdown
-  summary_short: Per-loaf share of oven energy during the bake for a half-kilogram portion of dough in a conventional baking batch.
-  description_medium: In one bread-making trial, an already hot oven used around 0.8 megajoules during the bake for every half kilogram of dough in its batch. Some of the energy warmed the dough and evaporated water. Much of it escaped to the surroundings. At home, oven preheating and the number of loaves sharing that heat can shift the energy cost per loaf.
+  summary_short: Per-loaf share of energy for a half-kilogram dough portion in the CONV4 oven batch, including reheating the already warm oven to its set point after the bake.
+  description_medium: In a test with an already hot oven, baking a batch and bringing the oven back up to temperature took about 0.8 megajoules per half kilogram of dough. Warming the dough and evaporating water used only part of the energy. Much escaped through the oven walls or vent. A home oven starting cold also has to preheat, and several loaves can share that cost.
   description_long: null
   hook: null
   caveats: null
@@ -1383,16 +1409,17 @@ items:
       derivation_note: 1.58 MJ/kg × 0.50 kg ≈ 0.8 MJ allocated per loaf.
       method: derived
       original_value_text: '800000.0'
-      source_locator: Le-Bail et al. (2010), Table 4, conventional oven trial CONV4
-      source_url: https://www.sciencedirect.com/science/article/abs/pii/S0260877409004397
-      source_value_text: 1.58 MJ per kg of dough during the conventional bake, excluding oven preheating. Chosen dough mass 0.50 kg per loaf.
-  source: https://www.sciencedirect.com/science/article/abs/pii/S0260877409004397
+      source_basis: EU-FRESHBAKE oven trial
+      source_locator: EU-FRESHBAKE Guide, Table 6, conventional CONV4 trial. See also Le-Bail et al. (2010), Table 4.
+      source_url: https://ttz-bremerhaven.de/wp-content/uploads/2023/04/FRESHBAKE_Guide_Good_Practice.pdf#page=29
+      source_value_text: 1.58 MJ per kg of dough for baking and restoring the oven to its set point. Initial preheating was excluded.
+  source: https://ttz-bremerhaven.de/wp-content/uploads/2023/04/FRESHBAKE_Guide_Good_Practice.pdf#page=29
   source_count: 2
   sources:
-  - id: src:https-www-sciencedirect-com-science-article-abs-pii-s0260877409004397
-    url: https://www.sciencedirect.com/science/article/abs/pii/S0260877409004397
-    title: S0260877409004397
-    publisher: www.sciencedirect.com
+  - id: src:https-ttz-bremerhaven-de-wp-content-uploads-2023-04-freshbake-guide-good-practice-pdf-page-29
+    url: https://ttz-bremerhaven.de/wp-content/uploads/2023/04/FRESHBAKE_Guide_Good_Practice.pdf#page=29
+    title: FRESHBAKE Guide Good Practice.pdf
+    publisher: ttz-bremerhaven.de
     license_text: null
     source_class: official_dataset
     source_type: web_page
@@ -1410,8 +1437,8 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: Per-loaf share of oven energy during the bake for a half-kilogram portion of dough in a conventional baking batch.
-    supporting_sources: '{''project_report'': ''https://ttz-bremerhaven.de/wp-content/uploads/2023/04/FRESHBAKE_Guide_Good_Practice.pdf''}'
+    measurement: Per-loaf share of energy for a half-kilogram dough portion in the CONV4 oven batch, including reheating the already warm oven to its set point after the bake.
+    supporting_sources: '{''journal_article'': ''https://www.sciencedirect.com/science/article/abs/pii/S0260877409004397''}'
 - id: obs:energy:scenario-energy-car-battery
   name: Car Battery
   value: 1728000.0
@@ -1433,6 +1460,7 @@ items:
       derivation_note: 'Nominal energy estimate: 12 V × 40 Ah × 3600 J/Wh.'
       method: derived
       original_value_text: '1728000'
+      source_basis: GS Yuasa product specification
       source_locator: GS Yuasa YBX1063 product specification
       source_url: https://www.yuasa.com/en-fr/ybx1063
       source_value_text: 12 V nominal, 40 Ah.
@@ -1464,10 +1492,10 @@ items:
 - id: obs:energy:scenario-energy-bus-stop-recovery
   name: Bus Stop Recovery
   value: 1930000.0
-  description: A 20-tonne bus traveling at 50 kilometers per hour has nearly two megajoules of [kinetic energy](https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy) to shed at the next stop. In a bus with regenerative braking, the motor acts as a generator and sends some of that energy to the battery. Friction and electrical losses leave the bus with less energy to use when it pulls away.
+  description: A 20-tonne bus traveling at 50 kilometers per hour carries about two megajoules of [kinetic energy](https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy) into a stop. With regenerative braking, the motor acts as a generator and returns some of that energy to the battery. The amount recovered depends on how the bus brakes and how much power the battery can accept.
   description_format: markdown
   summary_short: Translational kinetic energy available when an illustrative 20-tonne bus brakes to a stop from 50 km/h.
-  description_medium: A 20-tonne bus traveling at 50 kilometers per hour has nearly two megajoules of [kinetic energy](https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy) to shed at the next stop. In a bus with regenerative braking, the motor acts as a generator and sends some of that energy to the battery. Friction and electrical losses leave the bus with less energy to use when it pulls away.
+  description_medium: A 20-tonne bus traveling at 50 kilometers per hour carries about two megajoules of [kinetic energy](https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy) into a stop. With regenerative braking, the motor acts as a generator and returns some of that energy to the battery. The amount recovered depends on how the bus brakes and how much power the battery can accept.
   description_long: null
   hook: null
   caveats: null
@@ -1482,6 +1510,7 @@ items:
       derivation_note: ½ × bus mass × initial speed squared, to three significant figures. This is the translational kinetic energy available before losses.
       method: derived
       original_value_text: '1930000.0'
+      source_basis: U.S. DOE Alternative Fuels Data Center
       source_locator: DOE AFDC regenerative braking mechanism; stated vehicle scenario
       source_url: https://afdc.energy.gov/fueleconomy/animations/hybrids/hybrid/hybridbraking.html
       source_value_text: Chosen total bus mass 20,000 kg and starting speed 50 km/h.
@@ -1532,6 +1561,7 @@ items:
       derivation_note: 700 W × 3600 s.
       method: derived
       original_value_text: '2520000'
+      source_basis: NVIDIA H100 specifications
       source_locator: NVIDIA H100 specifications, SXM maximum thermal design power
       source_url: https://www.nvidia.com/en-eu/data-center/h100/
       source_value_text: Up to 700 W, configurable. Chosen duration 1 h.
@@ -1581,6 +1611,7 @@ items:
       derivation_note: Divide by 1,000 kg per metric ton.
       method: derived
       original_value_text: '4184000.0'
+      source_basis: NIST Guide to the SI
       source_locator: NIST SP 811 Appendix B.8, ton of TNT (energy equivalent)
       source_url: https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8
       source_value_text: 1 metric ton of TNT equivalent = 4.184 GJ.
@@ -1630,6 +1661,7 @@ items:
       derivation_note: 2,000 kcal × 4184 J per kcal.
       method: derived
       original_value_text: '8368000.0'
+      source_basis: U.S. Food and Drug Administration
       source_locator: Calories on the Nutrition Facts Label, 2,000 Calories a day
       source_url: https://www.fda.gov/food/nutrition-facts-label/calories-nutrition-facts-label
       source_value_text: 2,000 dietary kcal/day, a labeling reference.
@@ -1680,6 +1712,7 @@ items:
       derivation_note: 1 kcal/(kg km) × 60 kg × 42.195 km × 4184 J/kcal ≈ 10.6 MJ, rounded to 10 MJ.
       method: derived
       original_value_text: '10000000.0'
+      source_basis: Margaria et al. and World Athletics
       source_locator: Margaria et al. (1963), approximate net energy cost of level running
       source_url: https://journals.physiology.org/doi/10.1152/jappl.1963.18.2.367
       source_value_text: About 1 kcal/(kg km). Chosen runner mass 60 kg. World Athletics marathon distance 42.195 km.
@@ -1712,10 +1745,10 @@ items:
 - id: obs:energy:scenario-energy-data-center-rack-hour
   name: Data Center Rack-Hour
   value: 24480000.0
-  description: An hour at 6.8 kilowatts uses about as much electricity as ten H100 accelerators drawing rated maximum power for that time. The rack figure comes from the most common power levels at facilities in an industry survey, with exceptionally dense facilities excluded. Much of that electricity turns into heat, so the building needs a separate energy budget for cooling.
+  description: An hour at 6.8 kilowatts uses about as much electricity as ten H100 accelerators at their maximum design power for that time. The figure averages the most common rack loads reported by data centers in a 2024 survey, excluding facilities where that typical load reached 30 kilowatts. The rack electricity mostly becomes heat, which the facility uses additional energy to remove.
   description_format: markdown
   summary_short: One hour of IT energy at a 6.8 kW rack load.
-  description_medium: An hour at 6.8 kilowatts uses about as much electricity as ten H100 accelerators drawing rated maximum power for that time. The rack figure comes from the most common power levels at facilities in an industry survey, with exceptionally dense facilities excluded. Much of that electricity turns into heat, so the building needs a separate energy budget for cooling.
+  description_medium: An hour at 6.8 kilowatts uses about as much electricity as ten H100 accelerators at their maximum design power for that time. The figure averages the most common rack loads reported by data centers in a 2024 survey, excluding facilities where that typical load reached 30 kilowatts. The rack electricity mostly becomes heat, which the facility uses additional energy to remove.
   description_long: null
   hook: null
   caveats: null
@@ -1730,7 +1763,8 @@ items:
       derivation_note: 6.8 kW × 3600 s.
       method: derived
       original_value_text: '24480000.0'
-      source_locator: Uptime Institute Global Data Center Survey 2025, Rack Density, 2024 average modal-density comparison
+      source_basis: Uptime Institute rack density survey
+      source_locator: Uptime Institute Global Data Center Survey 2025, p. 9, Rack densities on the move
       source_url: https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.Annual.Survey.Report.pdf?version=0
       source_value_text: Average of respondents’ most common rack densities for 2024, about 6.8 kW per rack after excluding facilities whose most common rack density was 30 kW or higher. Chosen duration 1 h.
   source: https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.Annual.Survey.Report.pdf?version=0
@@ -1761,10 +1795,10 @@ items:
 - id: obs:energy:scenario-energy-gasoline-1-liter
   name: Gasoline (1 liter)
   value: 32000000.0
-  description: One liter of gasoline holds roughly 32 megajoules of chemical energy. Its [lower heating value](https://afdc.energy.gov/fuels/equivalency-methodology) counts the heat available when water in the exhaust stays as vapor. A car engine transfers only part of this energy to the wheels. Much of the rest leaves with the exhaust and cooling system.
+  description: A liter of gasoline blended with ethanol releases roughly 32 megajoules when burned, with the water in the exhaust still in vapor form. This convention is called the [lower heating value](https://atb.nlr.gov/transportation/2024/definitions). A car engine transfers only part of that energy to the wheels. Much of the rest leaves with the hot exhaust and through the cooling system.
   description_format: markdown
   summary_short: Representative lower heating value of one liter of U.S.
-  description_medium: One liter of gasoline holds roughly 32 megajoules of chemical energy. Its [lower heating value](https://afdc.energy.gov/fuels/equivalency-methodology) counts the heat available when water in the exhaust stays as vapor. A car engine transfers only part of this energy to the wheels. Much of the rest leaves with the exhaust and cooling system.
+  description_medium: A liter of gasoline blended with ethanol releases roughly 32 megajoules when burned, with the water in the exhaust still in vapor form. This convention is called the [lower heating value](https://atb.nlr.gov/transportation/2024/definitions). A car engine transfers only part of that energy to the wheels. Much of the rest leaves with the hot exhaust and through the cooling system.
   description_long: null
   hook: null
   caveats: null
@@ -1779,15 +1813,16 @@ items:
       derivation_note: Use a rounded representative 32 MJ/L from the converted range.
       method: derived
       original_value_text: '32000000.0'
-      source_locator: DOE AFDC Fuel Properties Comparison, gasoline/E10 lower heating value
-      source_url: https://afdc.energy.gov/fuels/properties
+      source_basis: U.S. DOE Alternative Fuels Data Center
+      source_locator: DOE AFDC Gasoline and Diesel Gallon Equivalency Methodology, gasoline (E10) lower heating value range
+      source_url: https://afdc.energy.gov/fuels/equivalency-methodology
       source_value_text: 112,114 to 116,090 Btu per U.S. gallon, about 31.2 to 32.4 MJ/L.
-  source: https://afdc.energy.gov/fuels/properties
+  source: https://afdc.energy.gov/fuels/equivalency-methodology
   source_count: 2
   sources:
-  - id: src:https-afdc-energy-gov-fuels-properties
-    url: https://afdc.energy.gov/fuels/properties
-    title: properties
+  - id: src:https-afdc-energy-gov-fuels-equivalency-methodology
+    url: https://afdc.energy.gov/fuels/equivalency-methodology
+    title: equivalency-methodology
     publisher: afdc.energy.gov
     license_text: null
     source_class: official_dataset
@@ -1811,10 +1846,10 @@ items:
 - id: obs:energy:scenario-energy-household-daily
   name: Household (Daily)
   value: 106400000.0
-  description: In 2022, the average U.S. residential utility customer bought close to 30 kilowatt-hours of electricity per day. A water heater or air conditioner can use a large share of that total by running for hours. The figure covers purchases from the grid, so a home with rooftop solar can use more electricity than its utility bill shows.
+  description: In 2022, the average U.S. residential utility customer bought close to 30 kilowatt-hours of electricity per day. That comes from spreading a year of purchases across all 365 days. A water heater or air conditioner can use a large share by running for hours. Homes with rooftop solar can consume electricity they generate themselves on top of what they buy.
   description_format: markdown
   summary_short: Mean daily grid electricity purchased per U.S.
-  description_medium: In 2022, the average U.S. residential utility customer bought close to 30 kilowatt-hours of electricity per day. A water heater or air conditioner can use a large share of that total by running for hours. The figure covers purchases from the grid, so a home with rooftop solar can use more electricity than its utility bill shows.
+  description_medium: In 2022, the average U.S. residential utility customer bought close to 30 kilowatt-hours of electricity per day. That comes from spreading a year of purchases across all 365 days. A water heater or air conditioner can use a large share by running for hours. Homes with rooftop solar can consume electricity they generate themselves on top of what they buy.
   description_long: null
   hook: null
   caveats: null
@@ -1829,6 +1864,7 @@ items:
       derivation_note: Multiply by 3.6 MJ/kWh, divide by 365 days and round to four significant figures.
       method: derived
       original_value_text: '106400000.0'
+      source_basis: U.S. Energy Information Administration
       source_locator: EIA residential electricity purchases, 2022
       source_url: https://www.eia.gov/tools/faqs/faq.php?id=97&t=3
       source_value_text: 10,791 kWh per U.S. residential electric-utility customer during 2022.
@@ -1878,6 +1914,7 @@ items:
       derivation_note: 75 kWh × 3.6 MJ/kWh.
       method: derived
       original_value_text: '270000000.0'
+      source_basis: NIO product announcement
       source_locator: NIO 2021 Standard-Range Hybrid-Cell Battery announcement
       source_url: https://www.nio.com/news/nio-launches-standard-range-hybrid-cell-battery
       source_value_text: 75 kWh advertised pack capacity.
@@ -1909,10 +1946,10 @@ items:
 - id: obs:energy:scenario-energy-lightning-bolt
   name: Lightning Bolt
   value: 950000000.0
-  description: The flicker in a lightning flash can be several strokes following the same path. One model estimates that a four-stroke flash to the ground dissipates nearly a billion joules, enough energy to equal several fully charged electric-car batteries. The channel heats almost instantly, making the surrounding air expand and launch the pressure wave we hear as thunder.
+  description: A lightning flash can flicker as several strokes follow the same path. A model of a four-stroke flash to the ground estimates that it dissipates nearly a billion joules, about as much energy as three and a half of the 75-kilowatt-hour car batteries on this scale. The channel heats rapidly and pushes the surrounding air outward, creating the pressure wave we hear as thunder.
   description_format: markdown
   summary_short: Modeled electrical energy dissipated by a four-stroke cloud-to-ground flash.
-  description_medium: The flicker in a lightning flash can be several strokes following the same path. One model estimates that a four-stroke flash to the ground dissipates nearly a billion joules, enough energy to equal several fully charged electric-car batteries. The channel heats almost instantly, making the surrounding air expand and launch the pressure wave we hear as thunder.
+  description_medium: A lightning flash can flicker as several strokes follow the same path. A model of a four-stroke flash to the ground estimates that it dissipates nearly a billion joules, about as much energy as three and a half of the 75-kilowatt-hour car batteries on this scale. The channel heats rapidly and pushes the surrounding air outward, creating the pressure wave we hear as thunder.
   description_long: null
   hook: null
   caveats: null
@@ -1926,9 +1963,10 @@ items:
     source_trace:
       method: direct
       original_value_text: '950000000.0'
+      source_basis: Cooray lightning model
       source_locator: Cooray (1997), abstract, modeled four-stroke ground flash
       source_url: https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/96JD01917
-      source_value_text: About 9.5 × 10^8 J.
+      source_value_text: About 9.5 × 10^8 J in a four-stroke model flash, about 4.5 × 10^8 J in the leader stages and 5 × 10^8 J in the return-stroke stages.
   source: https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/96JD01917
   source_count: 2
   sources:
@@ -1954,13 +1992,14 @@ items:
   value_type: estimated
   qualifiers:
     measurement: Modeled electrical energy dissipated by a four-stroke cloud-to-ground flash.
+    supporting_sources: '{''indexed_abstract'': ''https://erda.sdsc.edu/ERR/52453/''}'
 - id: obs:energy:scenario-energy-refrigerator-annual
   name: Refrigerator (Annual)
   value: 1321200000.0
-  description: The annual label for this Kenmore refrigerator says 367 kilowatt-hours, about one kilowatt-hour per day. The compressor turns on periodically to move heat out of the cold compartments as warmth leaks through the insulation or enters when the door opens. The yearly rating adds up those cycles under standard test conditions, so home use will vary.
+  description: This Kenmore refrigerator is rated at 367 kilowatt-hours per year, roughly one kilowatt-hour a day. That annual figure is calculated from a standardized lab test. A refrigerator’s compressor moves heat out of its cold compartments, and more heat enters when the room is warmer or the doors open. Those conditions can change the electricity it uses at home.
   description_format: markdown
   summary_short: Rated annual electricity use of one Kenmore 18.1 ft³ top-freezer refrigerator.
-  description_medium: The annual label for this Kenmore refrigerator says 367 kilowatt-hours, about one kilowatt-hour per day. The compressor turns on periodically to move heat out of the cold compartments as warmth leaks through the insulation or enters when the door opens. The yearly rating adds up those cycles under standard test conditions, so home use will vary.
+  description_medium: This Kenmore refrigerator is rated at 367 kilowatt-hours per year, roughly one kilowatt-hour a day. That annual figure is calculated from a standardized lab test. A refrigerator’s compressor moves heat out of its cold compartments, and more heat enters when the room is warmer or the doors open. Those conditions can change the electricity it uses at home.
   description_long: null
   hook: null
   caveats: null
@@ -1975,6 +2014,7 @@ items:
       derivation_note: 367 kWh × 3.6 MJ/kWh.
       method: derived
       original_value_text: '1321200000.0'
+      source_basis: ENERGY STAR product certification
       source_locator: ENERGY STAR product finder, Kenmore 896.61342420
       source_url: https://www.energystar.gov/productfinder/product/certified-residential-refrigerators/details/3543891/export/pdf/download
       source_value_text: 367 kWh/year certified annual energy use.
@@ -2006,10 +2046,10 @@ items:
 - id: obs:energy:scenario-energy-planck-energy
   name: Planck Energy
   value: 1956081328.678887
-  description: The Planck energy is the [rest energy](https://openstax.org/books/university-physics-volume-3/pages/5-9-relativistic-energy) of the Planck mass, a mass scale set by gravity, relativity, and quantum mechanics. Its roughly two billion joules would fit in a large battery bank. Concentrating that same energy in a single particle would reach far beyond accelerator energies, toward the regime where physicists expect quantum effects of gravity to matter.
+  description: The Planck energy is the [rest energy](https://openstax.org/books/university-physics-volume-3/pages/5-9-relativistic-energy) associated with the Planck mass, a scale built from the constants of gravity, relativity, and quantum mechanics. Its roughly two billion joules could be spread across a bank of large batteries. As an energy scale for a single particle, it lies far beyond accelerators and marks a regime where quantum effects of gravity may matter.
   description_format: markdown
   summary_short: Planck mass expressed as rest energy.
-  description_medium: The Planck energy is the [rest energy](https://openstax.org/books/university-physics-volume-3/pages/5-9-relativistic-energy) of the Planck mass, a mass scale set by gravity, relativity, and quantum mechanics. Its roughly two billion joules would fit in a large battery bank. Concentrating that same energy in a single particle would reach far beyond accelerator energies, toward the regime where physicists expect quantum effects of gravity to matter.
+  description_medium: The Planck energy is the [rest energy](https://openstax.org/books/university-physics-volume-3/pages/5-9-relativistic-energy) associated with the Planck mass, a scale built from the constants of gravity, relativity, and quantum mechanics. Its roughly two billion joules could be spread across a bank of large batteries. As an energy scale for a single particle, it lies far beyond accelerators and marks a regime where quantum effects of gravity may matter.
   description_long: null
   hook: null
   caveats: null
@@ -2024,6 +2064,7 @@ items:
       derivation_note: m_P × c² using c = 299,792,458 m/s. The stored central value also defines the reciprocal display-unit factor. The mass uncertainty corresponds to about 22 kJ in the energy.
       method: derived
       original_value_text: '1956081328.678887'
+      source_basis: CODATA 2022
       source_locator: 2022 CODATA adjustment, Table XXXIII, Planck mass
       source_url: https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf
       source_value_text: Planck mass 2.176434(24) × 10^−8 kg.
@@ -2074,6 +2115,7 @@ items:
       derivation_note: Use the conventional 4.184 GJ per metric ton directly.
       method: derived
       original_value_text: '4184000000.0'
+      source_basis: NIST Guide to the SI
       source_locator: NIST SP 811 Appendix B.8, ton of TNT (energy equivalent)
       source_url: https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8
       source_value_text: 1 ton of TNT equivalent = 4.184 × 10^9 J.
@@ -2105,10 +2147,10 @@ items:
 - id: obs:energy:scenario-energy-jet-flight-per-passenger
   name: Jet Flight (per passenger)
   value: 5400000000.0
-  description: The fuel assigned to one passenger on a 4,000-kilometer flight represents about 5.4 gigajoules at the 2019 U.S. domestic fleet average. That is the chemical energy in roughly 120 kilograms of jet fuel. A particular passenger’s share varies with the aircraft, route, and number of travelers splitting the trip’s fuel use.
+  description: One passenger’s share of jet fuel for a 4,000-kilometer trip comes to about 5.4 gigajoules at the average fuel intensity of U.S. domestic passenger flights in 2019. That is the energy released by burning roughly 120 kilograms of jet fuel. The amount assigned to each traveler varies with the route, the aircraft, and the number of passengers sharing the flight.
   description_format: markdown
   summary_short: Modeled jet-fuel energy allocated to one passenger for 4,000 km at 2019 U.S.
-  description_medium: The fuel assigned to one passenger on a 4,000-kilometer flight represents about 5.4 gigajoules at the 2019 U.S. domestic fleet average. That is the chemical energy in roughly 120 kilograms of jet fuel. A particular passenger’s share varies with the aircraft, route, and number of travelers splitting the trip’s fuel use.
+  description_medium: One passenger’s share of jet fuel for a 4,000-kilometer trip comes to about 5.4 gigajoules at the average fuel intensity of U.S. domestic passenger flights in 2019. That is the energy released by burning roughly 120 kilograms of jet fuel. The amount assigned to each traveler varies with the route, the aircraft, and the number of passengers sharing the flight.
   description_long: null
   hook: null
   caveats: null
@@ -2123,6 +2165,7 @@ items:
       derivation_note: Allocate 0.096 kg CO₂/km × 4,000 km ÷ 3.16 kg CO₂/kg fuel, giving about 122 kg of jet fuel. Multiply by 44.1 MJ/kg and round to two significant figures.
       method: derived
       original_value_text: '5400000000.0'
+      source_basis: International Council on Clean Transportation and IPCC
       source_locator: ICCT report, Table 6 and Methods, plus IPCC Vol. 2, Ch. 1, Table 1.2, jet kerosene
       source_url: https://theicct.org/wp-content/uploads/2021/06/CO2-commercial-aviation-oct2020.pdf
       source_value_text: 96 g CO₂ per revenue passenger-km and 3.16 kg CO₂/kg fuel in ICCT. IPCC jet kerosene net heating value 44.1 MJ/kg. Chosen distance 4,000 km.
@@ -2173,6 +2216,7 @@ items:
       derivation_note: 2,000 kcal/day × 4184 J/kcal × 365.25 days/year × 80 years.
       method: derived
       original_value_text: '244512960000.0'
+      source_basis: U.S. Food and Drug Administration
       source_locator: FDA food-label reference calorie intake
       source_url: https://www.fda.gov/food/nutrition-facts-label/calories-nutrition-facts-label
       source_value_text: 2,000 kcal per day. Assumed 80 years of 365.25 days each.
@@ -2223,6 +2267,7 @@ items:
       derivation_note: Multiply by 1,000 metric tons.
       method: derived
       original_value_text: '4184000000000.0'
+      source_basis: NIST Guide to the SI
       source_locator: NIST SP 811 Appendix B.8, ton of TNT (energy equivalent)
       source_url: https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8
       source_value_text: 1 metric ton of TNT equivalent = 4.184 GJ.
@@ -2272,6 +2317,7 @@ items:
       conversion_note: Multiply 16,000 tons by 4.184 GJ/ton.
       method: converted
       original_value_text: '66944000000000.0'
+      source_basis: Radiation Effects Research Foundation DS02
       source_locator: Radiation Effects Research Foundation, DS02 revised Hiroshima yield
       source_url: https://www.rerf.or.jp/en/library/archives-en/scientific_pub/rrtoc/rr2006-en/rr0607-en/
       source_value_text: 16 kilotons of TNT equivalent. The bomb-parameters chapter gives ±2 kt.
@@ -2322,6 +2368,7 @@ items:
       derivation_note: One kilogram / approximately 235 g/mol × Avogadro constant × 200 MeV ≈ 8.2 × 10^13 J, rounded to 8 × 10^13 J.
       method: derived
       original_value_text: '80000000000000.0'
+      source_basis: U.S. Department of Energy reactor handbook
       source_locator: DOE Fundamentals Handbook, Nuclear Physics and Reactor Theory, Energy Release from Fission, pp. 60–63
       source_url: https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1019-93_VOL1.pdf
       source_value_text: About 200 MeV of heat per fission in the reactor energy balance, including neutron capture and excluding energy carried away by neutrinos.
@@ -2354,10 +2401,10 @@ items:
 - id: obs:energy:scenario-energy-earthquake-magnitude-7
   name: Earthquake (Magnitude 7)
   value: 2000000000000000.0
-  description: A magnitude 7 earthquake can radiate around two quadrillion joules as seismic waves. The estimate starts with [moment magnitude](https://www.usgs.gov/programs/earthquake-hazards/magnitude-types), which accounts for how much of the fault moved and how far it slipped. A rise of one magnitude point corresponds to roughly 28 times as much wave energy in this estimate. Actual wave energy varies substantially among earthquakes of the same magnitude.
+  description: A magnitude 7 earthquake can send roughly two quadrillion joules out as seismic waves. [Moment magnitude](https://www.usgs.gov/programs/earthquake-hazards/magnitude-types) reflects the size of the fault rupture and how far it slipped. Seismic-wave energy also depends on how the rupture unfolded. The actual wave energy can therefore vary substantially among earthquakes with the same magnitude.
   description_format: markdown
   summary_short: Order-of-magnitude estimate of energy radiated in seismic waves by a moment-magnitude 7 earthquake.
-  description_medium: A magnitude 7 earthquake can radiate around two quadrillion joules as seismic waves. The estimate starts with [moment magnitude](https://www.usgs.gov/programs/earthquake-hazards/magnitude-types), which accounts for how much of the fault moved and how far it slipped. A rise of one magnitude point corresponds to roughly 28 times as much wave energy in this estimate. Actual wave energy varies substantially among earthquakes of the same magnitude.
+  description_medium: A magnitude 7 earthquake can send roughly two quadrillion joules out as seismic waves. [Moment magnitude](https://www.usgs.gov/programs/earthquake-hazards/magnitude-types) reflects the size of the fault rupture and how far it slipped. Seismic-wave energy also depends on how the rupture unfolded. The actual wave energy can therefore vary substantially among earthquakes with the same magnitude.
   description_long: null
   hook: null
   caveats: null
@@ -2372,6 +2419,7 @@ items:
       derivation_note: For Mw = 7, 10^(5.24 + 1.44 × 7) J ≈ 2.1 × 10^15 J, rounded to one significant figure.
       method: derived
       original_value_text: '2000000000000000.0'
+      source_basis: U.S. Geological Survey
       source_locator: USGS earthquake magnitude and energy release, rough relation log10(E in J) = 5.24 + 1.44 Mw
       source_url: https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity
       source_value_text: USGS gives the rough relation log₁₀(E/J) = 5.24 + 1.44 M_w.
@@ -2422,6 +2470,7 @@ items:
       conversion_note: 50 million metric tons × 4.184 GJ/ton.
       method: converted
       original_value_text: '2.092e+17'
+      source_basis: Comprehensive Nuclear-Test-Ban Treaty Organization
       source_locator: CTBTO, International Day against Nuclear Tests, conventional 50 megaton figure
       source_url: https://www.ctbto.org/news-and-events/news/international-day-against-nuclear-tests-2012
       source_value_text: 50 megatons TNT equivalent.
@@ -2472,6 +2521,7 @@ items:
       conversion_note: 415 TWh × 3.6 × 10^15 J/TWh.
       method: converted
       original_value_text: '1.494e+18'
+      source_basis: International Energy Agency
       source_locator: IEA Energy and AI, Energy demand from AI, global data-center electricity consumption in 2024
       source_url: https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai
       source_value_text: Estimated 415 TWh.
@@ -2521,7 +2571,8 @@ items:
       conversion_note: Convert exajoules to joules, 1 EJ = 10^18 J.
       method: converted
       original_value_text: '8.8e+19'
-      source_locator: 'Tracking SDG 7: The Energy Progress Report 2026, electricity in total final energy consumption'
+      source_basis: SDG 7 custodian agencies
+      source_locator: 'Tracking SDG 7: The Energy Progress Report 2026, Chapter 3, Electricity section preceding Figure 3.9'
       source_url: https://www.iea.org/files/5e20ffbb-fdb0-4bc4-98ea-41add3575f2f/TrackingSDG7TheEnergyProgressReport%2C2026.pdf
       source_value_text: 88 EJ of global electricity consumption in 2023.
   source: https://www.iea.org/files/5e20ffbb-fdb0-4bc4-98ea-41add3575f2f/TrackingSDG7TheEnergyProgressReport%2C2026.pdf
@@ -2552,10 +2603,10 @@ items:
 - id: obs:energy:scenario-energy-transportation-energy-use-1-year
   name: Transportation Energy Use (1 year)
   value: 1.22e+20
-  description: Moving people and freight used about 122 exajoules in 2023, just over a quarter of the world’s final energy consumption. It includes fuel bought for cars, aircraft, and ships, as well as electricity used in transport. The two annual totals for transport and electricity partly overlap because trains and some other vehicles run on electricity.
+  description: Moving people and freight used about 122 exajoules in 2023, just over a quarter of the world’s final energy consumption. The total includes fuels for road vehicles, international flights and shipping, and electricity used in transport. That last share also appears in the world electricity entry because the two estimates organize the same energy by different categories.
   description_format: markdown
   summary_short: Worldwide final energy consumption in transportation during 2023.
-  description_medium: Moving people and freight used about 122 exajoules in 2023, just over a quarter of the world’s final energy consumption. It includes fuel bought for cars, aircraft, and ships, as well as electricity used in transport. The two annual totals for transport and electricity partly overlap because trains and some other vehicles run on electricity.
+  description_medium: Moving people and freight used about 122 exajoules in 2023, just over a quarter of the world’s final energy consumption. The total includes fuels for road vehicles, international flights and shipping, and electricity used in transport. That last share also appears in the world electricity entry because the two estimates organize the same energy by different categories.
   description_long: null
   hook: null
   caveats: null
@@ -2570,6 +2621,7 @@ items:
       conversion_note: Convert exajoules to joules.
       method: converted
       original_value_text: '1.22e+20'
+      source_basis: International Energy Agency
       source_locator: IEA Energy Efficiency 2024, §2.4, total final transport consumption
       source_url: https://www.iea.org/files/f304f2ba-e9a2-4e6d-b529-fb67cd13f646/EnergyEfficiency2024.pdf
       source_value_text: About 122 EJ in 2023, including international bunkers.
@@ -2619,6 +2671,7 @@ items:
       derivation_note: Spherical mass = 4πr³ρ/3 and impact kinetic energy = ½mv². Round to two significant figures.
       method: derived
       original_value_text: '4.9e+23'
+      source_basis: Collins et al. numerical simulation
       source_locator: Collins et al. (2020), Figure 2, representative 60° impact simulation
       source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7251121/#Fig2
       source_value_text: Diameter 17 km, density 2,630 kg/m³, impact speed 12 km/s.
@@ -2651,10 +2704,10 @@ items:
 - id: obs:energy:scenario-energy-solar-flare
   name: Solar Flare
   value: 6.26e+25
-  description: The flare of 28 October 2003 released about as much radiation as the whole Sun normally emits in a sixth of a second. As stressed magnetic fields rearrange through [magnetic reconnection](https://science.nasa.gov/sun/solar-storms-and-flares/), hot gas brightens across a range of wavelengths. The satellite-based estimate assigns most of the extra radiant energy to the flare’s slower, gradual phase.
+  description: The solar flare of 28 October 2003 emitted extra radiation equal to what the whole Sun normally puts out in about a sixth of a second. Stressed magnetic fields can rearrange through [magnetic reconnection](https://science.nasa.gov/sun/solar-storms-and-flares/), heating gas that brightens across many wavelengths. In the estimate from satellite observations, most of the extra light came during the flare’s slower, gradual phase.
   description_format: markdown
   summary_short: Estimated radiant energy above the Sun’s background during the X17 flare on 28 October 2003, integrated over wavelengths and time.
-  description_medium: The flare of 28 October 2003 released about as much radiation as the whole Sun normally emits in a sixth of a second. As stressed magnetic fields rearrange through [magnetic reconnection](https://science.nasa.gov/sun/solar-storms-and-flares/), hot gas brightens across a range of wavelengths. The satellite-based estimate assigns most of the extra radiant energy to the flare’s slower, gradual phase.
+  description_medium: The solar flare of 28 October 2003 emitted extra radiation equal to what the whole Sun normally puts out in about a sixth of a second. Stressed magnetic fields can rearrange through [magnetic reconnection](https://science.nasa.gov/sun/solar-storms-and-flares/), heating gas that brightens across many wavelengths. In the estimate from satellite observations, most of the extra light came during the flare’s slower, gradual phase.
   description_long: null
   hook: null
   caveats: null
@@ -2669,15 +2722,16 @@ items:
       conversion_note: Multiply by 10^−7 J/erg. The paper fits the change in irradiance seen from Earth and assumes uniform emission over an outward hemisphere to estimate total radiant energy.
       method: converted
       original_value_text: '6.26e+25'
-      source_locator: Moore, Chamberlin and Hock (2014), Table 1, 2003 October 28, TSI-Tot
-      source_url: https://ntrs.nasa.gov/citations/20150007700
+      source_basis: Moore, Chamberlin and Hock
+      source_locator: Moore, Chamberlin and Hock (2014), Table 1, 2003 October 28, TSI-Tot from irradiance fit
+      source_url: https://ntrs.nasa.gov/api/citations/20150007700/downloads/20150007700.pdf#page=2
       source_value_text: 626 × 10^30 erg across both phases, apportioned as 87 × 10^30 erg impulsive and 539 × 10^30 erg gradual.
-  source: https://ntrs.nasa.gov/citations/20150007700
+  source: https://ntrs.nasa.gov/api/citations/20150007700/downloads/20150007700.pdf#page=2
   source_count: 2
   sources:
-  - id: src:https-ntrs-nasa-gov-citations-20150007700
-    url: https://ntrs.nasa.gov/citations/20150007700
-    title: '20150007700'
+  - id: src:https-ntrs-nasa-gov-api-citations-20150007700-downloads-20150007700-pdf-page-2
+    url: https://ntrs.nasa.gov/api/citations/20150007700/downloads/20150007700.pdf#page=2
+    title: 20150007700.pdf
     publisher: NASA
     license_text: null
     source_class: official_dataset
@@ -2697,6 +2751,7 @@ items:
   value_type: estimated
   qualifiers:
     measurement: Estimated radiant energy above the Sun’s background during the X17 flare on 28 October 2003, integrated over wavelengths and time.
+    supporting_sources: '{''nasa_record'': ''https://ntrs.nasa.gov/citations/20150007700''}'
 - id: obs:energy:scenario-energy-sun-1-second
   name: Sun (1 second)
   value: 3.828e+26
@@ -2718,6 +2773,7 @@ items:
       derivation_note: Multiply by one second.
       method: derived
       original_value_text: '3.828e+26'
+      source_basis: International Astronomical Union
       source_locator: IAU 2015 Resolution B3, nominal solar luminosity
       source_url: https://www.iau.org/common/Uploaded%20files/IAUGA2015-Resolution-B3-recommended-nominal-conversion.pdf
       source_value_text: 3.828 × 10^26 W nominal luminosity.
@@ -2749,10 +2805,10 @@ items:
 - id: obs:energy:scenario-energy-supernova
   name: Supernova
   value: 2.0e+46
-  description: When the core of the star that became SN 1987A collapsed, the newborn remnant shed energy in [neutrinos](https://www.energy.gov/science/doe-explainsneutrinos). These particles rarely interact with matter, so only a handful were detected on Earth. Their energies and arrival times gave researchers a way to infer how much gravitational binding energy the core released as it shrank, far more than the supernova radiated as visible light.
+  description: When the core of the star that became SN 1987A collapsed, the newborn remnant shed energy in [neutrinos](https://www.energy.gov/science/doe-explainsneutrinos). A few detectors on Earth caught only a handful because these particles rarely interact with matter. Researchers used those detections and a model of the remnant’s cooling to estimate the energy released as the core shrank. The image shows the remnant decades later.
   description_format: markdown
   summary_short: Compact remnant binding energy inferred from the SN 1987A neutrino burst in a cooling model.
-  description_medium: When the core of the star that became SN 1987A collapsed, the newborn remnant shed energy in [neutrinos](https://www.energy.gov/science/doe-explainsneutrinos). These particles rarely interact with matter, so only a handful were detected on Earth. Their energies and arrival times gave researchers a way to infer how much gravitational binding energy the core released as it shrank, far more than the supernova radiated as visible light.
+  description_medium: When the core of the star that became SN 1987A collapsed, the newborn remnant shed energy in [neutrinos](https://www.energy.gov/science/doe-explainsneutrinos). A few detectors on Earth caught only a handful because these particles rarely interact with matter. Researchers used those detections and a model of the remnant’s cooling to estimate the energy released as the core shrank. The image shows the remnant decades later.
   description_long: null
   hook: null
   caveats: Model dependent. This estimate describes the energy released in neutrino cooling of the remnant.
@@ -2767,6 +2823,7 @@ items:
       conversion_note: Multiply by 10^−7 J/erg.
       method: converted
       original_value_text: 2e+46
+      source_basis: Kahana, Cooperstein and Baron
       source_locator: Kahana, Cooperstein and Baron (1987), abstract, inferred compact remnant binding energy
       source_url: https://www.sciencedirect.com/science/article/pii/0370269387907271
       source_value_text: (2.0 ± 0.50) × 10^53 erg.
@@ -2798,10 +2855,10 @@ items:
 - id: obs:energy:scenario-energy-gamma-ray-burst
   name: Gamma Ray Burst
   value: 1.2e+48
-  description: GRB 221009A sent a burst of high-energy radiation toward Earth. To compare it with other bursts, astronomers calculate the energy it would have needed to shine that brightly in every direction. That [isotropic-equivalent energy](https://science.nasa.gov/universe/gamma-ray-bursts-harvesting-knowledge-from-the-universes-most-powerful-explosions/) is the quantity plotted here. The burst was beamed in a jet, so the actual amount of radiation depends on how widely the jet spread.
+  description: GRB 221009A sent a burst of high-energy radiation toward Earth. Its [isotropic-equivalent energy](https://science.nasa.gov/universe/gamma-ray-bursts-harvesting-knowledge-from-the-universes-most-powerful-explosions/) is the energy it would have needed to shine that brightly in every direction during the initial burst. The radiation was concentrated in a jet, so its true energy depends on how widely the jet spread. The X-ray image shows the later afterglow.
   description_format: markdown
   summary_short: Isotropic-equivalent prompt radiation energy of GRB 221009A.
-  description_medium: GRB 221009A sent a burst of high-energy radiation toward Earth. To compare it with other bursts, astronomers calculate the energy it would have needed to shine that brightly in every direction. That [isotropic-equivalent energy](https://science.nasa.gov/universe/gamma-ray-bursts-harvesting-knowledge-from-the-universes-most-powerful-explosions/) is the quantity plotted here. The burst was beamed in a jet, so the actual amount of radiation depends on how widely the jet spread.
+  description_medium: GRB 221009A sent a burst of high-energy radiation toward Earth. Its [isotropic-equivalent energy](https://science.nasa.gov/universe/gamma-ray-bursts-harvesting-knowledge-from-the-universes-most-powerful-explosions/) is the energy it would have needed to shine that brightly in every direction during the initial burst. The radiation was concentrated in a jet, so its true energy depends on how widely the jet spread. The X-ray image shows the later afterglow.
   description_long: null
   hook: null
   caveats: null
@@ -2816,14 +2873,15 @@ items:
       conversion_note: Multiply by 10^−7 J/erg.
       method: converted
       original_value_text: '1.2e+48'
-      source_locator: Frederiks et al. (2023), §4.2, rest-frame energetics
-      source_url: https://arxiv.org/abs/2302.13383
+      source_basis: Frederiks et al.
+      source_locator: Frederiks et al. (2023), §4.2, rest-frame energetics and isotropic-equivalent energy
+      source_url: https://arxiv.org/html/2302.13383
       source_value_text: (1.2 ± 0.1) × 10^55 erg isotropic-equivalent prompt energy across 1 keV to 10 MeV in the source frame.
-  source: https://arxiv.org/abs/2302.13383
+  source: https://arxiv.org/html/2302.13383
   source_count: 2
   sources:
-  - id: src:https-arxiv-org-abs-2302-13383
-    url: https://arxiv.org/abs/2302.13383
+  - id: src:https-arxiv-org-html-2302-13383
+    url: https://arxiv.org/html/2302.13383
     title: '2302.13383'
     publisher: arxiv.org
     license_text: null
