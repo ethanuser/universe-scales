@@ -6,4 +6,4 @@ caveats: The title describes the kind of interaction. The underlying measurement
   for Gemini Apps.
 ---
 
-Google estimated a median serving cost of 0.24 watt-hours per Gemini Apps text prompt in May 2025. A 100-watt lamp would draw that much in about nine seconds. The estimate covers generating the reply as well as the host computers, shared idle capacity, and facility overhead. Energy per response varies with the workload, model, and hardware.
+Google estimated a median of 0.24 watt-hours to serve a Gemini Apps text prompt in May 2025. A 100-watt lamp draws that much in about nine seconds. The estimate covers the computing that generates a reply and a share of the host computers, idle machines, and building overhead. Different services and workloads can have different energy costs.

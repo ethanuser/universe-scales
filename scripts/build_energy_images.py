@@ -36,12 +36,13 @@ DIAGRAMS = {
     "photon_radio": ("wave", "about 3 km", "100 kHz radio photon"),
     "photon_visible": ("wave", "550 nm", "Green-light photon"),
     "x_ray_photon": ("wave", "about 0.124 nm", "10 keV X-ray photon"),
-    "aa_battery": ("battery-full", "timer", "Lithium AA at a 250 mW load"),
+    "aa_battery": ("aa-discharge", (("Lithium", 20), ("NiMH", 10), ("Alkaline", 9)),
+                   "250 mW draw at 21 °C, to 1.0 V"),
     "apple_drop": ("apple", "arrow-down-to-line", "100 g dropped 1 m"),
     "boil_a_mug_of_water": ("cup-soda", "thermometer-sun", "250 mL  /  20 to 100 °C"),
     "boiling_kettle_1_liter": ("droplets", "thermometer-sun", "1 L  /  20 to 100 °C"),
-    "bread_baking_1_loaf": ("wheat", "baking-oven", "Energy to bake 500 g in a batch"),
-    "bus_stop_recovery": ("bus-front", "battery-charging", "Available before braking losses"),
+    "bread_baking_1_loaf": ("baking-oven", "0.8 MJ", "Baking and reheating, per 500 g of dough"),
+    "bus_stop_recovery": ("bus-front", "1.93 MJ", "Kinetic energy before braking"),
     "car_at_60_mph": ("car-front", "gauge", "1,500 kg at 60 mph"),
     "car_battery": ("battery-full", "car-front", "12 V  /  40 Ah"),
     "data_center_rack_hour": ("server", "timer", "6.8 kW for one hour"),
@@ -51,7 +52,7 @@ DIAGRAMS = {
     "football_kick": ("soccer", "gauge", "Regulation soccer ball at 32.1 m/s"),
     "gasoline_1_liter": ("fuel", "flame", "1 L of gasoline / E10"),
     "global_datacenter_electricity_1_year": ("earth", "server", "Worldwide data-center use in 2024"),
-    "heartbeat": ("heart-pulse", "activity", "Left-ventricular work per beat"),
+    "heartbeat": ("pressure-volume", "Stroke work", "Left ventricle, schematic"),
     "household_daily": ("utility-pole", "house", "U.S. grid purchases per day, 2022"),
     "human_daily": ("utensils", "calendar-days", "Food-label reference for one day"),
     "human_lifetime_food": ("utensils", "hourglass", "80 years at the food-label reference"),
@@ -61,20 +62,20 @@ DIAGRAMS = {
     "light_bulb_1_hour": ("lightbulb", "timer", "100 W for one hour"),
     "marathon_effort": ("footprints", "flag", "60 kg runner over 42.195 km"),
     "nuclear_bomb_1_kt": ("1 kt", "1,000 t", "Conventional TNT energy equivalent"),
-    "one_chatgpt_style_response": ("messages-square", "cpu", "Median Gemini Apps text prompt"),
+    "one_chatgpt_style_response": ("messages-square", "0.24 Wh", "Median Gemini Apps text prompt, May 2025"),
     "one_h100_gpu_hour": ("cpu", "timer", "700 W for one hour"),
     "one_kilogram_lifted_one_meter": ("weight", "arrow-up-from-line", "1 kg raised 1 m"),
     "one_kilogram_of_uranium_fissioned": ("atom", "thermometer-sun", "Reactor heat from uranium-235 fission"),
     "one_step_up_a_stair": ("footprints", "arrow-up-right", "A 70 kg person ascends 18 cm"),
     "one_ton_of_tnt": ("1 tonne", "4.184 GJ", "Conventional TNT energy equivalent"),
-    "planck_energy": ("Mass", "Energy", "Planck mass expressed as rest energy"),
-    "refrigerator_annual": ("refrigerator", "calendar-days", "367 kWh for one test year"),
+    "planck_energy": ("Planck mass", "1.96 GJ", "Rest-energy equivalent"),
+    "refrigerator_annual": ("refrigerator", "367 kWh", "Annual electricity rating from a lab test"),
     "rifle_cartridge": ("move-right", "gauge", "Projectile kinetic energy at the muzzle"),
     "smartphone_battery": ("battery-full", "smartphone", "Fairphone 5, approximately 16 Wh"),
     "tnt_1_kg": ("1 kg", "4.184 MJ", "Conventional TNT energy equivalent"),
     "transportation_energy_use_1_year": ("earth", "train-front", "Worldwide final transport energy in 2023"),
     "tsar_bomba": ("50 Mt TNT", "209 PJ", "Yield estimate for the Novaya Zemlya test"),
-    "warm_room_air_1_m3_plus_10_c": ("wind", "thermometer-sun", "1 m³ of dry air, warmed by 10 °C"),
+    "warm_room_air_1_m3_plus_10_c": ("wind", "thermometer-sun", "One cubic meter of dry air warmed by 10 °C"),
     "workday_computing": ("monitor", "timer", "Short-idle desktop and lit display"),
     "world_electricity_use_1_year": ("earth", "utility-pole", "Worldwide final electricity use in 2023"),
     "earthquake_magnitude_7": ("activity", "waves", "Energy radiated as seismic waves"),
@@ -91,6 +92,12 @@ UNIT_DIAGRAMS = {
     "calories": ("1 cal", "4.184 J", "Thermochemical calorie"),
     "electronvolts": ("e across 1 V", "1 eV", "Energy gained by one elementary charge"),
     "planck_energies": ("m(P)", "E(P)", "Rest-energy equivalent of the Planck mass"),
+}
+
+UNIT_SOURCES = {
+    "calories": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "electronvolts": "https://www.bipm.org/en/measurement-units/si-defining-constants",
+    "planck_energies": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf",
 }
 
 PHOTOS = {
@@ -114,7 +121,7 @@ PHOTOS = {
         "https://svs.gsfc.nasa.gov/vis/a010000/a014200/a014227/XRT_image_crop.jpg",
         "2b1814aa810a372f87d92f602c59fa29a335b99f43ad7132b1748cdd8784783e",
         "NASA/Swift/A. Beardmore (University of Leicester)", "NASA media usage terms", NASA_MEDIA,
-        "GRB 221009A in X-ray light, about an hour later",
+        "GRB 221009A X-ray afterglow, about an hour later",
     ),
     "chicxulub_impact": (
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC7251121/#Fig2",
@@ -138,7 +145,7 @@ PHOTOS = {
         "9fc9e4034b8ec570836a6dead0decc06a0eb31fecc1587e65cd98c59ca59b0d4",
         "Brandon McGahee and Dana Barker", "Reuse permitted with attribution",
         "https://www.weather.gov/ffc/gallery",
-        "Cloud-to-ground lightning near Columbus, Georgia",
+        "Example flash photographed near Columbus, Georgia",
     ),
 }
 
@@ -237,6 +244,33 @@ def icon_primitive(node: ElementTree.Element) -> str:
             raise ValueError(f"Unsupported Lucide SVG shape: {node.tag}")
 
 
+def draw_aa_discharge(draw: ImageDraw.ImageDraw, color: str, runtimes: tuple) -> None:
+    font = ImageFont.load_default(28)
+    for index, (chemistry, hours) in enumerate(runtimes):
+        y = 104 + index * 76
+        draw.text((83, y), chemistry, font=font, fill="#eef3fa", anchor="lm")
+        end = 230 + 18 * hours
+        draw.rounded_rectangle((230, y - 13, end, y + 13), radius=5,
+                               fill=color if index == 0 else "#94a4ba")
+        draw.text((end + 15, y), f"~{hours} h", font=font, fill="#eef3fa", anchor="lm")
+
+
+def draw_pressure_volume(draw: ImageDraw.ImageDraw, color: str, label: str) -> None:
+    axis_color = "#b0bccd"
+    draw.line(((150, 62), (150, 260), (669, 260)), fill=axis_color, width=2)
+    draw.text((135, 62), "Pressure", font=ImageFont.load_default(24), fill=axis_color, anchor="rt")
+    draw.text((669, 274), "Volume", font=ImageFont.load_default(24), fill=axis_color, anchor="rt")
+    # Filling runs rightward at low pressure. Ejection runs leftward near the top.
+    loop = [(302, 234), (376, 232), (446, 228), (514, 219), (560, 208),
+            (560, 136), (542, 113), (508, 96), (467, 87), (421, 87),
+            (373, 92), (332, 107), (302, 126)]
+    draw.polygon(loop, fill="#653e50")
+    draw.line(loop + [loop[0]], fill=color, width=5, joint="curve")
+    draw.line(((454, 78), (441, 87), (454, 96)), fill=color, width=4)
+    draw.line(((402, 222), (415, 231), (402, 240)), fill=color, width=4)
+    draw.text((431, 154), label, font=ImageFont.load_default(31), fill="#fff0ec", anchor="mm")
+
+
 def diagram(row: tuple, category: str, archive: tarfile.TarFile, key: str) -> Image.Image:
     left, right, caption = row
     color, tint = PALETTE[category]
@@ -251,6 +285,14 @@ def diagram(row: tuple, category: str, archive: tarfile.TarFile, key: str) -> Im
     draw.rounded_rectangle((33, 32, 735, 400), radius=32, outline="#435164", width=2)
     draw.line((60, 314, 708, 314), fill="#435164", width=2)
     draw.text((384, 355), caption, font=ImageFont.load_default(27), fill="#eef3fa", anchor="mm")
+
+    if left == "aa-discharge":
+        draw_aa_discharge(draw, color, right)
+        return canvas
+
+    if left == "pressure-volume":
+        draw_pressure_volume(draw, color, right)
+        return canvas
 
     if left == "wave":
         if key == "photon_visible":
@@ -346,7 +388,9 @@ def build(cache: Path, check: bool) -> None:
                     provenance["source_crop_px"] = crop
             else:
                 item = items.get(key, {})
-                source = item.get("source_url", "https://www.bipm.org/en/publications/si-brochure")
+                source = item.get("source_url") or UNIT_SOURCES.get(
+                    key, "https://www.bipm.org/en/publications/si-brochure"
+                )
                 category = item.get("category", "physics")
                 image = diagram(row, category, archive, key)
                 icon_names = [name for name in row[:2] if isinstance(name, str) and
@@ -359,6 +403,10 @@ def build(cache: Path, check: bool) -> None:
                     changes = "Original schematic of one wavelength. Each photon illustration has its own horizontal scale."
                 if key == "solar_flare":
                     changes = "Original chart of the impulsive and gradual fractions of total radiant energy in Table 1."
+                if key == "aa_battery":
+                    changes = "Original bar chart of rounded times to 1.0 V, read from Energizer Figure 6."
+                if key == "heartbeat":
+                    changes = "Original pressure–volume schematic. The loop geometry is illustrative."
                 provenance = {}
                 if icon_names:
                     provenance["icons"] = {"names": icon_names, "source": LUCIDE_SOURCE,
