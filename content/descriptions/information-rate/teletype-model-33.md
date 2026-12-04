@@ -5,4 +5,4 @@ summary_short: The Teletype Model 33 sends 110 serial bits per second, enough fo
 content_status: curated
 ---
 
-The electromechanical Model 33 prints ten characters a second, a line at a time. Each seven-bit [ASCII](https://www.rfc-editor.org/rfc/rfc20.html) character travels with a start bit, a parity bit and two stop bits, making eleven bits on the wire. The framing gives the receiving machine a timing cue for each character, and the parity bit helps it detect an error.
+The electromechanical Model 33 types ten characters per second at a line rate of 110 bits per second. A seven-bit [ASCII](https://www.rfc-editor.org/rfc/rfc20.html) character has a start interval, a parity bit and two stop intervals on the wire. The start and stop intervals give the receiving machine time to synchronize, and the parity bit can flag a bit that flipped in transit.

@@ -5,4 +5,4 @@ summary_short: A sixteen-lane PCIe 6.0 link has up to 118 GB/s in one direction 
 content_status: curated
 ---
 
-PCIe 6.0 uses [four-level signaling](https://pcisig.com/pci-express-6.0-specification), packing two bits into each symbol. It sends 256-byte blocks called flits, with room for 236 bytes of transaction packets in each block. Across sixteen lanes, that gives packets and their headers up to 118 gigabytes per second in either direction. The other bytes in each flit help manage the link and detect or correct errors.
+PCIe 6.0 uses [four-level signaling](https://pcisig.com/pci-express-6.0-specification), so each symbol carries two bits. It groups traffic into 256-byte blocks called flits, with space for 236 bytes of transaction packets in each block. Across sixteen lanes, a fully occupied packet region gives up to 118 gigabytes per second in one direction, including packet headers. The remaining bytes manage the link and detect or correct errors.
