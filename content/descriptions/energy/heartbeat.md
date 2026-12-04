@@ -4,4 +4,4 @@ item_name: Heartbeat
 content_status: curated
 ---
 
-With each beat at rest, the heart’s left ventricle does about as much mechanical work as a falling apple carries after a one-meter drop. Researchers estimate that work from a [pressure–volume loop](https://pmc.ncbi.nlm.nih.gov/articles/PMC8285573/), which follows the pressure and volume of the chamber as it fills and empties. The work rises when the ventricle pumps more blood or pumps at higher pressure.
+In a study of 16 healthy adults, the left ventricle did an average of 1.3 joules of mechanical work per beat at rest. That is close to the energy of a small apple falling one meter. Researchers estimated the work from a [pressure–volume loop](https://pmc.ncbi.nlm.nih.gov/articles/PMC8285573/). The area inside the loop measures how much work the ventricle does to pump blood during a beat.
