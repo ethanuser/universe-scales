@@ -4,4 +4,4 @@ item_name: Refrigerator (Annual)
 content_status: curated
 ---
 
-The annual label for this Kenmore refrigerator says 367 kilowatt-hours, about one kilowatt-hour per day. The compressor turns on periodically to move heat out of the cold compartments as warmth leaks through the insulation or enters when the door opens. The yearly rating adds up those cycles under standard test conditions, so home use will vary.
+This Kenmore refrigerator is rated at 367 kilowatt-hours per year, roughly one kilowatt-hour a day. That annual figure is calculated from a standardized lab test. A refrigerator’s compressor moves heat out of its cold compartments, and more heat enters when the room is warmer or the doors open. Those conditions can change the electricity it uses at home.

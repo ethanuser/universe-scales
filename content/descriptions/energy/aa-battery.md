@@ -4,4 +4,4 @@ item_name: AA Battery
 content_status: curated
 ---
 
-A lithium AA cell delivered about five watt-hours in Energizer’s quarter-watt discharge test. A device that draws power only in short bursts spreads its energy use over a much longer time. The battery’s usable energy also depends on how quickly a device draws power and how low the voltage can fall before the device shuts off.
+At a steady quarter-watt draw, an Energizer lithium AA ran about 20 hours before its voltage fell to one volt, delivering about five watt-hours. An alkaline AA reached the same cutoff in about nine hours in the same test. A battery’s usable energy depends on both how hard the device draws power and how far it lets the voltage fall.

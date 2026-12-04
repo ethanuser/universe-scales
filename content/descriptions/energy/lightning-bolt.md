@@ -4,4 +4,4 @@ item_name: Lightning Bolt
 content_status: curated
 ---
 
-The flicker in a lightning flash can be several strokes following the same path. One model estimates that a four-stroke flash to the ground dissipates nearly a billion joules, enough energy to equal several fully charged electric-car batteries. The channel heats almost instantly, making the surrounding air expand and launch the pressure wave we hear as thunder.
+A lightning flash can flicker as several strokes follow the same path. A model of a four-stroke flash to the ground estimates that it dissipates nearly a billion joules, about as much energy as three and a half of the 75-kilowatt-hour car batteries on this scale. The channel heats rapidly and pushes the surrounding air outward, creating the pressure wave we hear as thunder.

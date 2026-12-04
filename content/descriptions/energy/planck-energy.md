@@ -4,4 +4,4 @@ item_name: Planck Energy
 content_status: curated
 ---
 
-The Planck energy is the [rest energy](https://openstax.org/books/university-physics-volume-3/pages/5-9-relativistic-energy) of the Planck mass, a mass scale set by gravity, relativity, and quantum mechanics. Its roughly two billion joules would fit in a large battery bank. Concentrating that same energy in a single particle would reach far beyond accelerator energies, toward the regime where physicists expect quantum effects of gravity to matter.
+The Planck energy is the [rest energy](https://openstax.org/books/university-physics-volume-3/pages/5-9-relativistic-energy) associated with the Planck mass, a scale built from the constants of gravity, relativity, and quantum mechanics. Its roughly two billion joules could be spread across a bank of large batteries. As an energy scale for a single particle, it lies far beyond accelerators and marks a regime where quantum effects of gravity may matter.
