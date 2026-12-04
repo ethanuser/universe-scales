@@ -541,22 +541,39 @@
       "source_basis": "Magnitude of the acceleration-vector derivative of a point at the equator in an Earth-centered nonrotating frame, isolating uniform rotation.",
       "derivation_note": "For uniform circular motion the acceleration magnitude is rω^2 and the acceleration direction rotates at ω, so |j| = rω^3 = 2.47317e-6 m/s^3."
     },
-    "Skateboard Hitting a Curb": {
-      "review_status": "needs_source",
-      "quality_flags": [
-        "unsupported_estimate"
-      ],
+    "Skateboard landing after an ollie": {
+      "subject_key": "scenario:jerk:skateboard-hitting-a-curb",
+      "value_type": "derived",
+      "source_value_text": "Mean initial impact peak 4.519 body weights, reached after about 40 to 50 ms",
+      "source_unit": "body weights and ms",
+      "source_locator": "Frederick et al. (2006), DOI 10.1123/jab.22.1.33, Ollie Down results on pp. 38–39 after Figure 5; setup in Figure 1b and individual trials in Figure 3",
+      "source_basis": "Order-of-magnitude estimate for the upward jerk of the skater–board center of mass from first contact to the first landing-force peak. The force plate recorded landings from a 45.7 cm platform. The analysis uses the study's mean initial impact peak and midpoint of its typical rise times.",
+      "derivation_note": "Use Δa_z = ΔF_z / m because gravity is essentially constant. Approximate the combined mass by the skater's mass because board masses were not reported. Force rises from about zero to 4.519 times skater weight. The midpoint estimate is 4.519 × 9.80665 m/s^2 ÷ 0.045 s ≈ 985 m/s^3, rounded to 1000.",
       "qualifiers": {
-        "audit_reason": "A calibrated acceleration trace and time window are needed for a specified wheel or board during curb impact."
+        "measurement": "Approximate mean upward jerk over the initial force rise, pooled force and representative interval"
       }
     },
-    "Whip Crack Tip Motion": {
-      "review_status": "needs_source",
-      "quality_flags": [
-        "unsupported_estimate"
-      ],
+    "Whip-tip jerk near the crack": {
+      "subject_key": "scenario:jerk:whip-crack-tip-motion",
+      "value_type": "derived",
+      "source_value_text": "About 90, 235 and 170 m/s at 0.210, 0.212 and 0.214 s",
+      "source_unit": "m/s and s",
+      "source_locator": "Jefferson Taft, The Propagation of Waves through a Cracking Whip, Figure 13, PDF page 8, three blue markers",
+      "source_basis": "Approximate lower bound on peak jerk across four milliseconds in a camera-based tip speed trace. The plot samples the motion too slowly to resolve the brief supersonic peak. The calculation assumes a smooth trajectory with positive speed consistent with the plotted points.",
+      "derivation_note": "The centered second difference of speed is (170 − 2 × 235 + 90) ÷ (0.002 s)^2 ≈ −5.25e7 m/s^3. This is a triangularly weighted mean of s'' over the window. For positive speed s, s'' = j_parallel + |a_perp|^2/s, where j_parallel is the jerk projected along the direction of travel and a_perp is the acceleration perpendicular to it. Where s'' is negative, |j| is at least −s''. Thus the peak |j| is at least approximately 5e7 m/s^3 given the plotted speeds.",
       "qualifiers": {
-        "audit_reason": "Published tip speed and peak acceleration alone do not establish how acceleration changes with time."
+        "measurement": "Approximate lower bound on peak jerk magnitude inferred from the speed trace"
+      }
+    },
+    "Geostationary satellite orbit": {
+      "value_type": "derived",
+      "source_value_text": "Orbital radius 42,164 km and period 23 h 56 min 4 s",
+      "source_unit": "km and s",
+      "source_locator": "NASA Earth Observatory, High Earth Orbit, and ESA Geostationary orbit, first paragraph",
+      "source_basis": "Direction change of the inward gravitational acceleration vector in an ideal circular equatorial orbit, in an Earth-centered nonrotating frame. Period is given by ESA at https://www.esa.int/media/geostationary-orbit.",
+      "derivation_note": "The inward acceleration has magnitude rω^2 and turns at angular speed ω. Set r = 42,164,000 m and ω = 2π / (86,164 s) to obtain |j| = rω^3 ≈ 1.63495e-5 m/s^3.",
+      "qualifiers": {
+        "orbit": "Ideal circular geostationary orbit in an Earth-centered nonrotating frame"
       }
     }
   },
