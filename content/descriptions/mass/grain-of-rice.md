@@ -4,4 +4,4 @@ item_name: Grain of rice
 content_status: curated
 ---
 
-A single grain of uncooked white rice is just a few tens of milligrams. The Nipponbare grain shown here has had its bran removed by milling, which cuts a little mass from every kernel. Other rice varieties give different values, which is why crop scientists often compare the mass of a thousand grains to average out the differences between individual seeds.
+One uncooked grain of milled Nipponbare rice averages about 23 milligrams. Milling removes the outer bran and cuts a little mass from each kernel. Weighing a thousand grains at a time gives farmers and researchers a way to compare varieties without depending on the size of a single seed.

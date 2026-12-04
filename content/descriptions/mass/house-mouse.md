@@ -4,4 +4,4 @@ item_name: House mouse
 content_status: curated
 ---
 
-A house mouse's mass depends on population, sex, age, and condition. This entry uses the 18.8 g mean measured for four commensal mice sampled in Qatar, not a species-wide average; the paper reports a ±2.2 g spread for that tiny sample. At roughly 19 g, one mouse has the mass of about 800 uncooked rice grains. The cohort and small sample matter more here than the extra decimal places.
+The four house mice sampled in a study of rodents living around people in Qatar averaged about 19 grams. A mouse at that mass balances roughly 800 uncooked rice grains. Even within one species, a mouse's age, sex and condition affect its mass, so a sample from another place can give a different average.

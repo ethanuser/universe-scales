@@ -4,4 +4,4 @@ item_name: "Milky Way"
 content_status: curated
 ---
 
-From inside the Milky Way, we can see its stars but not weigh its dark halo directly. A study of galaxies moving around the edge of the Local Group inferred about 1.06 trillion solar masses for our Galaxy. That uses the same model as the Andromeda point, making the two estimates comparable. The figures depend on how the authors split the Local Group's gravity between its two largest galaxies.
+Galaxies moving around the edge of the [Local Group](https://science.nasa.gov/universe/galaxies/) trace the pull of both the Milky Way and Andromeda. One model of their motion assigns our Galaxy about 1.06 trillion solar masses, including its extended dark-matter halo. The estimate is directly comparable with Andromeda's on this scale because both come from the same model.
