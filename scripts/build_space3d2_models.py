@@ -159,12 +159,12 @@ def build_saturn(ringed):
         glb.mesh_node(node['name'], primitives)
     model_id = 'nasa-saturn-main-rings' if ringed else 'nasa-saturn-globe-length'
     item = "Saturn's Rings" if ringed else 'Saturn'
-    note = ('NASA VTAD’s original Saturn globe and ring meshes, retaining their textures and relative proportions. Calibration uses the catalog 280,360 km span to the F ring in the source’s 120,536 km equatorial-diameter units. The model’s outer edge is within 1% of that span. This is a main-ring view; the diffuse E ring and individual particles are not represented.' if ringed else
+    note = ('NASA VTAD’s original Saturn globe and ring meshes, retaining their textures and relative proportions. Calibration uses the catalog 280,448 km span across the F ring’s dense core in the source’s 120,536 km equatorial-diameter units. The model’s outer edge is within 1% of that span. This is a main-ring view; the diffuse E ring and individual particles are not represented.' if ringed else
             'NASA VTAD’s original oblate textured Saturn globe. The catalog mean diameter is calibrated against the source’s equatorial-diameter scale, preserving polar flattening. Rings are shown at their true relative scale under the separate Saturn’s Rings item; including them here would exceed the explorer’s 1.3× body-diameter extent rule. The texture is an illustrative global mosaic, not current weather.')
     entry = agency(base_entry(model_id, item, 'scientific-agency-illustration', note,
                  'https://science.nasa.gov/resource/saturn-3d-model/', 'NASA Visualization Technology Applications and Development (VTAD)'))
     # NASA source filename establishes a 1000-unit equatorial diameter = 120536 km.
-    entry['presentation'].update(reference_size=(280360 if ringed else 116464)/120536*1000,
+    entry['presentation'].update(reference_size=(280448 if ringed else 116464)/120536*1000,
                                   pitch=28 if ringed else 8, roll=-18 if ringed else -12,
                                   layout_width_factor=1.2)
     entry['processing'].update(source_models=[{'id': 'nasa-saturn-angular', 'sha256': sha(source)}],

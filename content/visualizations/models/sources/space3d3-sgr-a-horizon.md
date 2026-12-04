@@ -1,13 +1,13 @@
 # Sagittarius A* Event Horizon
 
-A Schwarzschild reference horizon calculated as r_s = 2GM/c² from the 2019 GRAVITY noise-model mass of 4.152 million solar masses. Its Euclidean drawing diameter is about 24.52 million km, close to the catalog’s approximate 25.4 million km. This is a mass-based nonrotating reference boundary, not an observed black surface, EHT shadow, accretion disk, or embedding of curved space. Violet great circles and the rim are authored guides to the causal boundary; their thickness is not physical. Spin and mass uncertainty are not modeled.
+A Schwarzschild reference horizon calculated as r_s = 2GM/c² from the 2019 GRAVITY noise-model mass of 4.152 million solar masses. The model and the catalog both show a coordinate diameter of about 24.52 million km. This is a mass-based nonrotating reference boundary, not an observed black surface, EHT shadow, accretion disk, or embedding of curved space. Violet great circles and the rim are authored guides to the causal boundary; their thickness is not physical. Spin and mass uncertainty are not modeled.
 
 ## Scientific basis and calibration
 
 - Primary source: https://arxiv.org/html/1904.05721v1
 - Parameter citations: `space3d3/parameters.json` (each group has its primary URL).
 - Native units: km.
-- One catalog length is 25400000 native units.
+- One catalog length is 24520000 native units.
 - Inspection pose: {"pitch": 15, "yaw": 18} degrees, Three.js XYZ.
 - Parameters and downloaded inputs are pinned by SHA-256 in `space3d3/manifest.json`.
 - Source-specific numerical facts and operations: see the entry's `processing` record

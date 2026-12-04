@@ -2,7 +2,7 @@
 // relative three.js import resolves to the same module as the page's import map
 // and also works under Node for tests.
 import * as THREE from '../vendor/three/three.module.min.js';
-import { atomicModelMetadata, atomicScenes, atomicVolumeMetadata, nuclearModelMetadata } from './atomic-models.js?v=93424eae84';
+import { atomicModelMetadata, atomicScenes, atomicVolumeMetadata, nuclearModelMetadata } from './atomic-models.js?v=fa8a8cd775';
 import { cosmicModelMetadata, cosmicScenes } from './cosmic-models.js?v=ed1ef5fd83';
 import { waveModelMetadata, waveScenes } from './wave-models.js?v=d9360c0030';
 

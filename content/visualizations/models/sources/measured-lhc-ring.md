@@ -1,6 +1,6 @@
 # Large Hadron Collider Ring (measured-lhc-ring)
 
-The Large Hadron Collider's ring at its design circumference of 26,659 m (listed as about 27 km), 8.49 km across, with the four large experiments at their interaction points: ATLAS at Point 1, ALICE at 2, CMS at 5 and LHCb at 8. In front, the same length is laid out straight so it can be compared with the other items. The ring is drawn as a perfect circle; the real machine alternates eight curved arcs with eight straight sections. The tunnel, 3.8 m wide and 50 to 175 m underground, is drawn far wider so it can be seen.
+The Large Hadron Collider's ring at its design circumference of 26,659 m, rounded to the nearest meter, 8.49 km across, with the four large experiments at their interaction points: ATLAS at Point 1, ALICE at 2, CMS at 5 and LHCb at 8. In front, the same length is laid out straight so it can be compared with the other items. The ring is drawn as a perfect circle; the real machine alternates eight curved arcs with eight straight sections. The tunnel, 3.8 m wide and 50 to 175 m underground, is drawn far wider so it can be seen.
 
 ## Sources
 
