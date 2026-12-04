@@ -100,17 +100,24 @@
     "category": "health",
     "dimension": "precision",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Sphygmomanometer",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9957726/#Tab3",
     "subject_key": "scenario:precision:consumer-blood-pressure-cuff",
     "subject_type": "scenario",
-    "summary": "Home medical devices live in the percent-level precision band.",
-    "value_base": 0.02,
-    "value_type": "measured",
-    "source_value_text": "2%",
-    "source_unit": "fractional uncertainty",
-    "source_basis": "A couple of mmHg on a ~120 mmHg reading is a few percent.",
+    "summary": "For the Omron BP7450, paired systolic differences from a mercury reference had a standard deviation of 7.7 mmHg.",
+    "value_base": 0.0642,
+    "value_type": "derived",
+    "source_value_text": "7.7 mmHg standard deviation across 255 paired systolic differences",
+    "source_unit": "mmHg",
+    "source_basis": "Peprah et al. tested the Omron BP7450 against blinded observers using a calibrated mercury sphygmomanometer. Table 3 reports a mean systolic difference of 0.5 mmHg and a standard deviation of 7.7 mmHg across 255 pairs from 85 adults under the study's ISO 81060-2:2018/AMD 1:2020 protocol.",
+    "source_class": "official_dataset",
+    "source_locator": "Peprah, Lee and Persell (2023), Table 3, BP7450 row, paired systolic measurements",
+    "derivation_note": "Divide the reported 7.7 mmHg standard deviation by an illustrative systolic reference point of 120 mmHg to obtain 0.064166..., stored as 0.0642. The reported spread is pooled across the study's pressure range.",
     "qualifiers": {
-      "measurement": "fractional uncertainty"
+      "measurement": "standard deviation of paired systolic differences scaled to a fixed reference pressure",
+      "condition": "Omron BP7450 (HEM-7342T-Z) upper-arm monitor, compared with same-arm sequential mercury reference readings in adults",
+      "sample_adults": 85,
+      "paired_readings": 255,
+      "normalizing_pressure_mmhg": 120
     }
   },
   {

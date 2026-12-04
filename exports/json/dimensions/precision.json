@@ -15,8 +15,8 @@
     "selected_secondary_count": 11,
     "selected_shortfall_to_required_min": 1,
     "source_class_distribution": {
-      "official_dataset": 17,
-      "secondary_reference": 6
+      "official_dataset": 18,
+      "secondary_reference": 5
     },
     "target_selected_count": 23
   },
@@ -1083,65 +1083,6 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Home medical devices live in the percent-level precision band.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Home medical devices live in the percent-level precision band.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Consumer blood pressure cuff",
-        "ingest_source": "dataset/raw/curated/precision.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.02",
-          "source_basis": "A couple of mmHg on a ~120 mmHg reading is a few percent.",
-          "source_unit": "fractional uncertainty",
-          "source_url": "https://en.wikipedia.org/wiki/Sphygmomanometer",
-          "source_value_text": "2%"
-        }
-      },
-      "hook": null,
-      "id": "obs:precision:scenario-precision-consumer-blood-pressure-cuff",
-      "name": "Consumer blood pressure cuff",
-      "qualifiers": {
-        "measurement": "fractional uncertainty"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Sphygmomanometer",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-sphygmomanometer",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Sphygmomanometer",
-          "url": "https://en.wikipedia.org/wiki/Sphygmomanometer"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-precision-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/precision.json",
-          "url": "repo://dataset/raw/curated/precision.json"
-        }
-      ],
-      "summary_short": "Home medical devices live in the percent-level precision band.",
-      "value": 0.02,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
       "content_status": "curated",
       "description": "A certified 25-kilogram load read 24.0 kilograms on average across 18 analog bathroom scales in a 2013 study. The 1.0-kilogram shortfall amounts to 4% of the reference load. This is the gap between the group's mean reading and the known load, not the smallest increment on the scale or the average error of individual readings. [Study, Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC3890563/).",
       "description_format": "markdown",
@@ -1266,6 +1207,71 @@
       "summary_short": "In one college football sample, hand times were about 6% shorter than electronic times for the same 40-yard runs.",
       "value": 0.06,
       "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "In a study of 85 adults, the Omron BP7450 read an average of 0.5 mmHg higher than a mercury reference for systolic pressure, the upper number. The paired differences had a standard deviation of 7.7 mmHg, a spread equal to about 6.4% of a 120 mmHg comparison point. An [oscillometric monitor](https://pubmed.ncbi.nlm.nih.gov/31824333/) estimates blood pressure from the changing size of the tiny pressure ripples each heartbeat makes in the cuff.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "In a study of 85 adults, the Omron BP7450 read an average of 0.5 mmHg higher than a mercury reference for systolic pressure, the upper number. The paired differences had a standard deviation of 7.7 mmHg, a spread equal to about 6.4% of a 120 mmHg comparison point. An [oscillometric monitor](https://pubmed.ncbi.nlm.nih.gov/31824333/) estimates blood pressure from the changing size of the tiny pressure ripples each heartbeat makes in the cuff.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Consumer blood pressure cuff",
+        "ingest_source": "dataset/raw/curated/precision.json",
+        "source_trace": {
+          "derivation_note": "Divide the reported 7.7 mmHg standard deviation by an illustrative systolic reference point of 120 mmHg to obtain 0.064166..., stored as 0.0642. The reported spread is pooled across the study's pressure range.",
+          "method": "derived",
+          "original_value_text": "0.0642",
+          "source_basis": "Peprah et al. tested the Omron BP7450 against blinded observers using a calibrated mercury sphygmomanometer. Table 3 reports a mean systolic difference of 0.5 mmHg and a standard deviation of 7.7 mmHg across 255 pairs from 85 adults under the study's ISO 81060-2:2018/AMD 1:2020 protocol.",
+          "source_locator": "Peprah, Lee and Persell (2023), Table 3, BP7450 row, paired systolic measurements",
+          "source_unit": "mmHg",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9957726/#Tab3",
+          "source_value_text": "7.7 mmHg standard deviation across 255 paired systolic differences"
+        }
+      },
+      "hook": null,
+      "id": "obs:precision:scenario-precision-consumer-blood-pressure-cuff",
+      "name": "Consumer blood pressure cuff",
+      "qualifiers": {
+        "condition": "Omron BP7450 (HEM-7342T-Z) upper-arm monitor, compared with same-arm sequential mercury reference readings in adults",
+        "measurement": "standard deviation of paired systolic differences scaled to a fixed reference pressure",
+        "normalizing_pressure_mmhg": "120",
+        "paired_readings": "255",
+        "sample_adults": "85"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9957726/#Tab3",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-pmc-ncbi-nlm-nih-gov-articles-pmc9957726-tab3",
+          "license_text": null,
+          "note": null,
+          "publisher": "pmc.ncbi.nlm.nih.gov",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "PMC9957726",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9957726/#Tab3"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-precision-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/precision.json",
+          "url": "repo://dataset/raw/curated/precision.json"
+        }
+      ],
+      "summary_short": "For the Omron BP7450, paired systolic differences from a mercury reference had a standard deviation of 7.7 mmHg.",
+      "value": 0.0642,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
