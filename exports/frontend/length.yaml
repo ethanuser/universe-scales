@@ -52,16 +52,16 @@ units:
   description: Nanometers are useful for molecules, wavelengths, and semiconductor features.
 - name: astronomical units
   symbol: AU
-  conversion_factor: 6.6845871226706e-12
-  description: Astronomical units compare distances inside planetary systems.
+  conversion_factor: 6.684587122268445e-12
+  description: The astronomical unit is exactly 149,597,870,700 meters, close to Earth's average distance from the Sun.
 - name: parsecs
   symbol: pc
-  conversion_factor: 3.2407792896664e-17
-  description: Parsecs are useful for stellar and galactic distances.
+  conversion_factor: 3.240779289444365e-17
+  description: A parsec is exactly 648,000 divided by pi astronomical units, or about 3.26 light-years. Astronomers use it to express distances inferred from parallax.
 - name: Planck lengths
   symbol: l_P
-  conversion_factor: 6.187927353732898e+34
-  description: Planck length is the natural quantum-gravity length scale.
+  conversion_factor: 6.18714249917247e+34
+  description: Using the 2022 CODATA constants, one Planck length is about 1.616255 × 10⁻³⁵ meters.
 required_min_items: 24
 preferred_target_items: 300
 preferred_max_items: 320
@@ -245,7 +245,11 @@ items:
     source_trace:
       method: derived
       original_value_text: '6.97771e-16'
+      source_basis: Ordinary Compton wavelength h/(mc), calculated using the particle rest mass and exact h and c.
+      source_locator: 2022 CODATA recommended value, tau Compton wavelength
+      source_unit: m
       source_url: https://physics.nist.gov/cgi-bin/cuu/Value?tcomwl
+      source_value_text: 6.97771 × 10^-16
   source: https://physics.nist.gov/cgi-bin/cuu/Value?tcomwl
   source_count: 2
   sources:
@@ -269,7 +273,9 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    constants_release: 2022 CODATA
+    measurement: Ordinary Compton wavelength using the particle rest mass
 - id: obs:length:scenario-length-proton-radius
   name: Proton Radius
   value: 8.4075e-16
@@ -342,7 +348,11 @@ items:
     source_trace:
       method: derived
       original_value_text: '1.3214098536e-15'
+      source_basis: Ordinary Compton wavelength h/(mc), calculated using the particle rest mass and exact h and c.
+      source_locator: 2022 CODATA recommended value, proton Compton wavelength
+      source_unit: m
       source_url: https://physics.nist.gov/cgi-bin/cuu/Value?pcomwl
+      source_value_text: 1.32140985360 × 10^-15
   source: https://physics.nist.gov/cgi-bin/cuu/Value?pcomwl
   source_count: 2
   sources:
@@ -366,7 +376,9 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    constants_release: 2022 CODATA
+    measurement: Ordinary Compton wavelength using the particle rest mass
 - id: obs:length:scenario-length-electron
   name: Electron
   value: 2.8179403205e-15
@@ -471,10 +483,10 @@ items:
 - id: obs:length:scenario-length-atomic-nucleus
   name: Atomic Nucleus
   value: 1.0e-14
-  description: The nucleus of iron-56 has a characteristic diameter of about ten femtometers. Its 26 protons and 30 neutrons occupy a region thousands of times narrower than the surrounding atom. Nuclear physicists estimate its size from how the positive charge is spread, a measurement known as the [charge radius](https://nds.iaea.org/records/hvz07-8rq22). Heavier nuclei generally contain more particles and spread that charge over a larger region.
+  description: An iron-56 nucleus measures about ten femtometers across in a simple model of its electric charge. Scattering experiments reveal how widely the charge is spread, expressed as a [root-mean-square charge radius](https://nds.iaea.org/records/hvz07-8rq22). Imagine spreading that charge evenly inside a sphere with the same measured radius of spread. Even this sphere would span less than one ten-thousandth of a typical atom.
   description_format: markdown
-  summary_short: The nucleus of iron-56 has a characteristic diameter of about ten femtometers.
-  description_medium: The nucleus of iron-56 has a characteristic diameter of about ten femtometers. Its 26 protons and 30 neutrons occupy a region thousands of times narrower than the surrounding atom. Nuclear physicists estimate its size from how the positive charge is spread, a measurement known as the [charge radius](https://nds.iaea.org/records/hvz07-8rq22). Heavier nuclei generally contain more particles and spread that charge over a larger region.
+  summary_short: An iron-56 nucleus measures about ten femtometers across in a simple model of its electric charge.
+  description_medium: An iron-56 nucleus measures about ten femtometers across in a simple model of its electric charge. Scattering experiments reveal how widely the charge is spread, expressed as a [root-mean-square charge radius](https://nds.iaea.org/records/hvz07-8rq22). Imagine spreading that charge evenly inside a sphere with the same measured radius of spread. Even this sphere would span less than one ten-thousandth of a typical atom.
   description_long: null
   hook: null
   caveats: null
@@ -486,13 +498,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Atomic Nucleus
     source_trace:
-      derivation_note: Multiply the RMS charge radius by 2√(5/3) for the diameter of a uniformly charged sphere with the same RMS charge radius, then round to about 10 fm.
+      derivation_note: For a uniform sphere the rms radius is sqrt(3/5) times its surface radius. Multiply by 2 sqrt(5/3) to obtain 9.65 fm, shown to one significant figure.
       method: derived
       original_value_text: 1e-14
-      source_locator: Angeli and Marinova (2013), experimental rms charge radius for iron-56
+      source_basis: Diameter of a uniform sphere with the measured root-mean-square charge radius of iron-56.
+      source_locator: Angeli and Marinova (2013), Table I, iron-56 experimental rms charge radius
       source_unit: fm
       source_url: https://doi.org/10.1016/j.adt.2011.12.006
-      source_value_text: about 3.74
+      source_value_text: '3.7377'
   source: https://doi.org/10.1016/j.adt.2011.12.006
   source_count: 2
   sources:
@@ -517,7 +530,7 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: rounded effective charge diameter for iron-56
+    measurement: Rounded equivalent uniform-charge sphere diameter for iron-56
 - id: obs:length:scenario-length-muon-compton-wavelength
   name: Muon Compton Wavelength
   value: 1.17344411e-14
@@ -538,7 +551,11 @@ items:
     source_trace:
       method: derived
       original_value_text: '1.17344411e-14'
+      source_basis: Ordinary Compton wavelength h/(mc), calculated using the particle rest mass and exact h and c.
+      source_locator: 2022 CODATA recommended value, muon Compton wavelength
+      source_unit: m
       source_url: https://physics.nist.gov/cgi-bin/cuu/Value?mcomwl
+      source_value_text: 1.173444110 × 10^-14
   source: https://physics.nist.gov/cgi-bin/cuu/Value?mcomwl
   source_count: 2
   sources:
@@ -562,7 +579,9 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    constants_release: 2022 CODATA
+    measurement: Ordinary Compton wavelength using the particle rest mass
 - id: obs:length:scenario-length-muonic-hydrogen-atom
   name: Muonic Hydrogen Atom
   value: 5.694950864874306e-13
@@ -581,9 +600,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Muonic Hydrogen Atom
     source_trace:
+      derivation_note: Multiply twice the Bohr radius by the electron mass divided by the muon–proton reduced mass.
       method: derived
       original_value_text: '5.694950864874306e-13'
+      source_basis: Bohr diameter of muonic hydrogen in the ground state, including the motion of the proton.
+      source_locator: Pohl et al. (2010), muonic hydrogen experiment. CODATA 2022, muon–electron mass ratio and Bohr radius.
+      source_unit: electron masses
       source_url: https://doi.org/10.1038/nature09250
+      source_value_text: '206.7682827'
   source: https://doi.org/10.1038/nature09250
   source_count: 2
   sources:
@@ -607,7 +631,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Ground-state Bohr diameter of muonic hydrogen using the reduced mass
 - id: obs:length:scenario-length-gamma-ray-wavelength
   name: Gamma Ray Wavelength
   value: 1.057e-12
@@ -730,7 +755,11 @@ items:
     source_trace:
       method: derived
       original_value_text: '2.42631023538e-12'
+      source_basis: Ordinary Compton wavelength h/(mc), calculated using the particle rest mass and exact h and c.
+      source_locator: 2022 CODATA recommended value, electron Compton wavelength
+      source_unit: m
       source_url: https://physics.nist.gov/cgi-bin/cuu/Value?ecomwl
+      source_value_text: 2.42631023538 × 10^-12
   source: https://physics.nist.gov/cgi-bin/cuu/Value?ecomwl
   source_count: 2
   sources:
@@ -754,7 +783,9 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    constants_release: 2022 CODATA
+    measurement: Ordinary Compton wavelength using the particle rest mass
 - id: obs:length:scenario-length-hydrogen-atom
   name: Hydrogen Atom
   value: 1.058e-10
@@ -1423,16 +1454,21 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: SARS-CoV-2 Spike
     source_trace:
+      conversion_note: Multiply by 1e-9 m/nm.
       method: derived
       original_value_text: 2e-08
-      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7665311/
-  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7665311/
+      source_basis: Approximate extent of a single spike projecting from the virus surface.
+      source_locator: Turoňová et al. (2020), introductory structural dimensions
+      source_unit: nm
+      source_url: https://doi.org/10.1126/science.abd5223
+      source_value_text: about 20
+  source: https://doi.org/10.1126/science.abd5223
   source_count: 2
   sources:
-  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc7665311
-    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7665311/
-    title: PMC7665311
-    publisher: pmc.ncbi.nlm.nih.gov
+  - id: src:https-doi-org-10-1126-science-abd5223
+    url: https://doi.org/10.1126/science.abd5223
+    title: science.abd5223
+    publisher: doi.org
     license_text: null
     source_class: secondary_reference
     source_type: web_page
@@ -1449,7 +1485,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Representative length of one projecting spike
 - id: obs:length:scenario-length-microtubule
   name: Microtubule
   value: 2.5e-08
@@ -1568,9 +1605,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Virus
     source_trace:
+      conversion_note: Multiply the mean by 1e-9 m/nm.
       method: derived
       original_value_text: '9.1e-08'
+      source_basis: Mean diameter of the membrane-enclosed body across the sampled virions.
+      source_locator: 'Ke et al. (2020), Fig. 1b, cryo-electron tomograms: 91 ± 11 nm for 179 virions from VeroE6 cells'
+      source_unit: nm
       source_url: https://www.nature.com/articles/s41586-020-2665-2
+      source_value_text: 91 ± 11
   source: https://www.nature.com/articles/s41586-020-2665-2
   source_count: 2
   sources:
@@ -1594,7 +1636,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Mean SARS-CoV-2 membrane envelope diameter excluding projecting spikes
 - id: obs:length:scenario-length-nuclear-pore-complex
   name: Nuclear Pore Complex
   value: 1.2e-07
@@ -2198,10 +2241,10 @@ items:
 - id: obs:length:scenario-length-mitochondrion
   name: Mitochondrion
   value: 4.3e-06
-  description: This mitochondrion, from a human T cell imaged by electron microscopy, is about 4.3 micrometers long and 1.4 wide; others range from under one micrometer to about ten. Mitochondria make most of a cell's ATP on their inner membrane, which folds into plates called cristae to fit more surface inside. They descend from bacteria taken in by an ancestral cell more than 1.5 billion years ago and still carry a small genome of their own.
+  description: One mitochondrion in a human Jurkat T cell spans about 4.3 micrometers along its longest direction. Researchers used [volume electron microscopy](https://www.janelia.org/project-team/cellmap) to trace its outline through many consecutive slices. Mitochondria can fuse and divide, so a single cell can contain short fragments and much longer shapes. The reconstruction captures one organelle at one instant.
   description_format: markdown
-  summary_short: This mitochondrion, from a human T cell imaged by electron microscopy, is about 4.3 micrometers long and 1.4 wide; others range from under one micrometer to about ten.
-  description_medium: This mitochondrion, from a human T cell imaged by electron microscopy, is about 4.3 micrometers long and 1.4 wide; others range from under one micrometer to about ten. Mitochondria make most of a cell's ATP on their inner membrane, which folds into plates called cristae to fit more surface inside. They descend from bacteria taken in by an ancestral cell more than 1.5 billion years ago and still carry a small genome of their own.
+  summary_short: One mitochondrion in a human Jurkat T cell spans about 4.3 micrometers along its longest direction.
+  description_medium: One mitochondrion in a human Jurkat T cell spans about 4.3 micrometers along its longest direction. Researchers used [volume electron microscopy](https://www.janelia.org/project-team/cellmap) to trace its outline through many consecutive slices. Mitochondria can fuse and divide, so a single cell can contain short fragments and much longer shapes. The reconstruction captures one organelle at one instant.
   description_long: null
   hook: null
   caveats: null
@@ -2213,16 +2256,21 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Mitochondrion
     source_trace:
+      derivation_note: Round the longest of the three extents of object 265 in labels/mito_seg/s0 in native physical units.
       method: derived
       original_value_text: '4.3e-06'
-      source_url: https://openorganelle.janelia.org/datasets/jrc_jurkat-1
-  source: https://openorganelle.janelia.org/datasets/jrc_jurkat-1
+      source_basis: Length of one reconstructed mitochondrion from an immortalized human T cell.
+      source_locator: Heinrich et al. (2021), associated OpenOrganelle jrc_jurkat-1 mitochondrial segmentation, object 265 and local model source note
+      source_unit: µm
+      source_url: https://doi.org/10.1038/s41586-021-03977-3
+      source_value_text: '4.28'
+  source: https://doi.org/10.1038/s41586-021-03977-3
   source_count: 2
   sources:
-  - id: src:https-openorganelle-janelia-org-datasets-jrc-jurkat-1
-    url: https://openorganelle.janelia.org/datasets/jrc_jurkat-1
-    title: jrc jurkat-1
-    publisher: openorganelle.janelia.org
+  - id: src:https-doi-org-10-1038-s41586-021-03977-3
+    url: https://doi.org/10.1038/s41586-021-03977-3
+    title: s41586-021-03977-3
+    publisher: doi.org
     license_text: null
     source_class: secondary_reference
     source_type: web_page
@@ -2239,7 +2287,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Approximate end-to-end extent of the selected mitochondrial segmentation
 - id: obs:length:scenario-length-budding-yeast-cell
   name: Budding Yeast Cell
   value: 5.0e-06
@@ -2943,10 +2992,10 @@ items:
 - id: obs:length:scenario-length-fruit-fly-brain
   name: Fruit Fly Brain
   value: 0.0008
-  description: An adult fruit fly brain spans roughly 0.8 millimeters from one optic lobe to the other, as measured in the FlyWire reconstruction. In 2024 the FlyWire collaboration published the complete wiring diagram of this female brain, about 139,000 neurons joined by more than fifty million synapses. The model shows 2,200 of those reconstructed neurons, colored by broad class. A brain smaller than a poppy seed steers flight, navigation, learning and courtship.
+  description: An adult fruit fly brain spans about eight-tenths of a millimeter across its two optic lobes. Those lobes process input from the compound eyes and occupy much of the brain's width. The [FlyWire wiring map](https://doi.org/10.1038/s41586-024-07558-y) follows individual neurons through that tiny volume, including cells that carry visual information from the lobes into the central brain.
   description_format: markdown
-  summary_short: An adult fruit fly brain spans roughly 0.8 millimeters from one optic lobe to the other, as measured in the FlyWire reconstruction.
-  description_medium: An adult fruit fly brain spans roughly 0.8 millimeters from one optic lobe to the other, as measured in the FlyWire reconstruction. In 2024 the FlyWire collaboration published the complete wiring diagram of this female brain, about 139,000 neurons joined by more than fifty million synapses. The model shows 2,200 of those reconstructed neurons, colored by broad class. A brain smaller than a poppy seed steers flight, navigation, learning and courtship.
+  summary_short: An adult fruit fly brain spans about eight-tenths of a millimeter across its two optic lobes.
+  description_medium: An adult fruit fly brain spans about eight-tenths of a millimeter across its two optic lobes. Those lobes process input from the compound eyes and occupy much of the brain's width. The [FlyWire wiring map](https://doi.org/10.1038/s41586-024-07558-y) follows individual neurons through that tiny volume, including cells that carry visual information from the lobes into the central brain.
   description_long: null
   hook: null
   caveats: null
@@ -2960,14 +3009,18 @@ items:
     source_trace:
       method: derived
       original_value_text: '0.0008'
-      source_url: https://doi.org/10.1038/s41586-024-07558-y
-  source: https://doi.org/10.1038/s41586-024-07558-y
+      source_basis: Approximate transverse span of the reconstructed adult Drosophila brain, including both optic lobes.
+      source_locator: Schlegel and Jefferis, FlyWire release 783 skeleton deposit, sk_lod1_783_healed_ds2.parquet, and repository flybrain source note
+      source_unit: µm
+      source_url: https://zenodo.org/records/10877326
+      source_value_text: about 800
+  source: https://zenodo.org/records/10877326
   source_count: 2
   sources:
-  - id: src:https-doi-org-10-1038-s41586-024-07558-y
-    url: https://doi.org/10.1038/s41586-024-07558-y
-    title: s41586-024-07558-y
-    publisher: doi.org
+  - id: src:https-zenodo-org-records-10877326
+    url: https://zenodo.org/records/10877326
+    title: '10877326'
+    publisher: zenodo.org
     license_text: null
     source_class: secondary_reference
     source_type: web_page
@@ -2984,7 +3037,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Approximate left-to-right span across both optic lobes
 - id: obs:length:scenario-length-neuron
   name: Neuron
   value: 0.0008
@@ -3005,7 +3059,11 @@ items:
     source_trace:
       method: derived
       original_value_text: 8e-4
+      source_basis: Approximate longest extent of the traced axon and dendrites in one preserved rat cortical projection neuron.
+      source_locator: NeuroMorpho.Org, Feldmeyer archive, NMO_109111, BC140212B_21 standardized SWC and local source note
+      source_unit: µm
       source_url: https://neuromorpho.org/neuron_info.jsp?neuron_name=BC140212B_21
+      source_value_text: about 800
   source: https://neuromorpho.org/neuron_info.jsp?neuron_name=BC140212B_21
   source_count: 2
   sources:
@@ -3029,7 +3087,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Approximate spatial span of the preserved trace in the slice
 - id: obs:length:scenario-length-grain-of-sand
   name: Grain of Sand
   value: 0.001
@@ -3800,7 +3859,11 @@ items:
     source_trace:
       method: derived
       original_value_text: '0.1476'
+      source_basis: Manufacturer-specified height of the iPhone 16 chassis.
+      source_locator: Apple iPhone 16 technical specifications, Size and Weight
+      source_unit: mm
       source_url: https://www.apple.com/iphone-16/specs/
+      source_value_text: '147.6'
   source: https://www.apple.com/iphone-16/specs/
   source_count: 2
   sources:
@@ -3824,7 +3887,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Overall chassis height of the iPhone 16
 - id: obs:length:scenario-length-titan-beetle
   name: Titan Beetle
   value: 0.155
@@ -3893,9 +3957,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Vivian Hailstone
     source_trace:
+      conversion_note: Multiply by 0.0254 m/in.
       method: derived
       original_value_text: '0.2032'
+      source_basis: Maximum measured diameter of the preserved Vivian hailstone.
+      source_locator: National Weather Service Aberdeen, Vivian Hailstone, official diameter measured 23 July 2010
+      source_unit: in
       source_url: https://www.weather.gov/abr/vivianhailstone
+      source_value_text: '8.0'
   source: https://www.weather.gov/abr/vivianhailstone
   source_count: 2
   sources:
@@ -3919,7 +3988,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Maximum measured preserved diameter
 - id: obs:length:scenario-length-basketball
   name: Basketball
   value: 0.239
@@ -4184,9 +4254,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Cat Length
     source_trace:
+      conversion_note: 18 in equals 45.72 cm, rounded to 46 cm.
       method: derived
       original_value_text: '0.46'
+      source_basis: Representative head-and-body length of an adult domestic cat, excluding the tail.
+      source_locator: U.S. Department of Agriculture feral-cat account, p. 13, average body and tail lengths
+      source_unit: in
       source_url: https://www.govinfo.gov/content/pkg/GOVPUB-A101-PURL-gpo173402/pdf/GOVPUB-A101-PURL-gpo173402.pdf
+      source_value_text: about 18
   source: https://www.govinfo.gov/content/pkg/GOVPUB-A101-PURL-gpo173402/pdf/GOVPUB-A101-PURL-gpo173402.pdf
   source_count: 2
   sources:
@@ -4210,7 +4285,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Representative adult head-and-body length
 - id: obs:length:scenario-length-meganeura
   name: Meganeura
   value: 0.7
@@ -4527,7 +4603,11 @@ items:
     source_trace:
       method: derived
       original_value_text: '3.63'
+      source_basis: Wingtip-to-wingtip span of one captured male in the Tasman Sea.
+      source_locator: Guinness record for the largest living bird wingspan, entry for the USNS Eltanin observation on 18 September 1965
+      source_unit: m
       source_url: https://www.guinnessworldrecords.com/world-records/69469-largest-wingspan-of-any-living-species-of-bird
+      source_value_text: '3.63'
   source: https://www.guinnessworldrecords.com/world-records/69469-largest-wingspan-of-any-living-species-of-bird
   source_count: 2
   sources:
@@ -4551,7 +4631,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Recorded span of the 1965 specimen with both wings spread
 - id: obs:length:scenario-length-giant-pacific-octopus
   name: Giant Pacific Octopus
   value: 4.3
@@ -4570,9 +4651,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Giant Pacific Octopus
     source_trace:
+      conversion_note: 14 ft is 4.2672 m, rounded to 4.3 m.
       method: derived
       original_value_text: '4.3'
+      source_basis: Upper end of the aquarium’s reported 12–14 ft relaxed tip-to-tip adult range.
+      source_locator: Seattle Aquarium, Giant Pacific Octopus, adult arm span account
+      source_unit: ft
       source_url: https://www.seattleaquarium.org/animal/giant-pacific-octopus/
+      source_value_text: 12–14
   source: https://www.seattleaquarium.org/animal/giant-pacific-octopus/
   source_count: 2
   sources:
@@ -4596,7 +4682,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Representative adult arm span from tip to opposite tip
 - id: obs:length:scenario-length-giraffe-height
   name: Giraffe Height
   value: 5.5
@@ -4649,10 +4736,10 @@ items:
 - id: obs:length:scenario-length-lolong-the-crocodile
   name: Lolong the Crocodile
   value: 6.17
-  description: Lolong measured 6.17 meters from snout to tail after his capture in the Philippines in 2011. That length belongs to one named animal, more than twice the length of the adult Komodo dragon on this scale. A large part of a saltwater crocodile's total length is its powerful swimming tail.
+  description: The saltwater crocodile Lolong measured 6.17 meters from snout tip to tail tip along his back. The researchers also measured him horizontally and got a slightly shorter result because the tape followed the slope of his skull and tail in the first measurement. His tail alone accounted for about 3.3 meters of the total.
   description_format: markdown
-  summary_short: Lolong measured 6.17 meters from snout to tail after his capture in the Philippines in 2011.
-  description_medium: Lolong measured 6.17 meters from snout to tail after his capture in the Philippines in 2011. That length belongs to one named animal, more than twice the length of the adult Komodo dragon on this scale. A large part of a saltwater crocodile's total length is its powerful swimming tail.
+  summary_short: The saltwater crocodile Lolong measured 6.17 meters from snout tip to tail tip along his back.
+  description_medium: The saltwater crocodile Lolong measured 6.17 meters from snout tip to tail tip along his back. The researchers also measured him horizontally and got a slightly shorter result because the tape followed the slope of his skull and tail in the first measurement. His tail alone accounted for about 3.3 meters of the total.
   description_long: null
   hook: null
   caveats: null
@@ -4666,17 +4753,18 @@ items:
     source_trace:
       method: derived
       original_value_text: '6.17'
-      source_locator: Guinness record, Lolong measured in 2011.
+      source_basis: Dorsal midline tape measurement from snout tip to tail tip, following the contours of the skull and tail.
+      source_locator: Britton, Whitaker and Whitaker (2012), Herpetological Review 43(4), Table 1, Method A
       source_unit: m
-      source_url: https://www.guinnessworldrecords.com/world-records/117291-largest-crocodile-in-captivity-ever
+      source_url: https://www.researchgate.net/publication/265511442_Here_be_a_dragon_exceptional_size_in_a_saltwater_crocodile_Crocodylus_porosus_from_the_Philippines
       source_value_text: '6.17'
-  source: https://www.guinnessworldrecords.com/world-records/117291-largest-crocodile-in-captivity-ever
+  source: https://www.researchgate.net/publication/265511442_Here_be_a_dragon_exceptional_size_in_a_saltwater_crocodile_Crocodylus_porosus_from_the_Philippines
   source_count: 2
   sources:
-  - id: src:https-www-guinnessworldrecords-com-world-records-117291-largest-crocodile-in-captivity-ever
-    url: https://www.guinnessworldrecords.com/world-records/117291-largest-crocodile-in-captivity-ever
-    title: 117291-largest-crocodile-in-captivity-ever
-    publisher: www.guinnessworldrecords.com
+  - id: src:https-www-researchgate-net-publication-265511442-here-be-a-dragon-exceptional-size-in-a-saltwater-crocodile-crocodylus-porosus-from-the-philippines
+    url: https://www.researchgate.net/publication/265511442_Here_be_a_dragon_exceptional_size_in_a_saltwater_crocodile_Crocodylus_porosus_from_the_Philippines
+    title: 265511442 Here be a dragon exceptional size in a saltwater crocodile Crocodylus porosus from the Philippines
+    publisher: www.researchgate.net
     license_text: null
     source_class: secondary_reference
     source_type: web_page
@@ -4694,7 +4782,7 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: Measured overall length of the named captive saltwater crocodile.
+    measurement: Measured total length along the dorsal midline of Lolong
 - id: obs:length:scenario-length-very-large-telescope-mirror
   name: Very Large Telescope Mirror
   value: 8.2
@@ -4911,9 +4999,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Sperm Whale
     source_trace:
+      conversion_note: Multiply by 0.0254 m/ft. The input is an approximate biological benchmark.
       method: derived
       original_value_text: '15.8496'
+      source_basis: Reported approximate length of a mature male.
+      source_locator: NOAA Fisheries, Sperm Whale, Appearance, large adult male length reference
+      source_unit: ft
       source_url: https://www.fisheries.noaa.gov/species/sperm-whale
+      source_value_text: '52'
   source: https://www.fisheries.noaa.gov/species/sperm-whale
   source_count: 2
   sources:
@@ -4937,7 +5030,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Representative adult male total length
 - id: obs:length:scenario-length-james-webb-sunshield
   name: James Webb Sunshield
   value: 21.197
@@ -5107,16 +5201,17 @@ items:
     source_trace:
       method: legacy_seed
       original_value_text: '37.24'
-      source_locator: NASA orbiter specification, total length
+      source_basis: Overall orbiter length along its longitudinal axis.
+      source_locator: NASA Space Shuttle News Reference, Figure 1-3, Dimensions and Weight, Length
       source_unit: m
-      source_url: https://ntrs.nasa.gov/api/citations/19810022734/downloads/19810022734.pdf
+      source_url: https://www.nasa.gov/history/diagrams/e1-8.htm
       source_value_text: '37.24'
-  source: https://ntrs.nasa.gov/api/citations/19810022734/downloads/19810022734.pdf
+  source: https://www.nasa.gov/history/diagrams/e1-8.htm
   source_count: 2
   sources:
-  - id: src:https-ntrs-nasa-gov-api-citations-19810022734-downloads-19810022734-pdf
-    url: https://ntrs.nasa.gov/api/citations/19810022734/downloads/19810022734.pdf
-    title: 19810022734.pdf
+  - id: src:https-www-nasa-gov-history-diagrams-e1-8-htm
+    url: https://www.nasa.gov/history/diagrams/e1-8.htm
+    title: e1-8.htm
     publisher: NASA
     license_text: null
     source_class: secondary_reference
@@ -5306,7 +5401,11 @@ items:
     source_trace:
       method: derived
       original_value_text: '92.99'
+      source_basis: Elevation from ground level to the tip of the torch, including the pedestal.
+      source_locator: National Park Service Statue Statistics, Ground to tip of torch
+      source_unit: m
       source_url: https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm
+      source_value_text: '92.99'
   source: https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm
   source_count: 2
   sources:
@@ -5330,7 +5429,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Ground-to-torch height including the pedestal
 - id: obs:length:scenario-length-international-space-station
   name: International Space Station
   value: 109.0
@@ -5351,7 +5451,11 @@ items:
     source_trace:
       method: derived
       original_value_text: '109.0'
+      source_basis: Approximate end-to-end width across the station’s integrated truss.
+      source_locator: NASA Space Station Facts and Figures, longest dimension of the integrated truss
+      source_unit: m
       source_url: https://www.nasa.gov/international-space-station/space-station-facts-and-figures/
+      source_value_text: '109'
   source: https://www.nasa.gov/international-space-station/space-station-facts-and-figures/
   source_count: 2
   sources:
@@ -5375,7 +5479,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Approximate end-to-end truss span
 - id: obs:length:scenario-length-hyperion
   name: Hyperion
   value: 116.2
@@ -5428,10 +5533,10 @@ items:
 - id: obs:length:scenario-length-great-pyramid-of-giza
   name: Great Pyramid of Giza
   value: 146.6
-  description: The Great Pyramid originally rose 146.6 m (280 royal cubits); erosion and the loss of its capstone and casing have reduced it to about 138.5 m. Its base side is 230.33 m, and it is made of an estimated 2.3 million large blocks. It was the tallest human-made structure on Earth for more than 3,700 years, a record that stood until the Middle Ages.
+  description: The Great Pyramid rose about 147 meters above its base when its original casing was intact. Surveyors can reconstruct the missing apex from the slope of the surviving casing stones and the width of the square base. The pyramid still dominates the plateau at Giza, although the stonework visible at its summit today stops several meters below the reconstructed tip.
   description_format: markdown
-  summary_short: The Great Pyramid originally rose 146.6 m (280 royal cubits); erosion and the loss of its capstone and casing have reduced it to about 138.5 m.
-  description_medium: The Great Pyramid originally rose 146.6 m (280 royal cubits); erosion and the loss of its capstone and casing have reduced it to about 138.5 m. Its base side is 230.33 m, and it is made of an estimated 2.3 million large blocks. It was the tallest human-made structure on Earth for more than 3,700 years, a record that stood until the Middle Ages.
+  summary_short: The Great Pyramid rose about 147 meters above its base when its original casing was intact.
+  description_medium: The Great Pyramid rose about 147 meters above its base when its original casing was intact. Surveyors can reconstruct the missing apex from the slope of the surviving casing stones and the width of the square base. The pyramid still dominates the plateau at Giza, although the stonework visible at its summit today stops several meters below the reconstructed tip.
   description_long: null
   hook: null
   caveats: null
@@ -5443,18 +5548,21 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Great Pyramid of Giza
     source_trace:
+      derivation_note: Petrie gives 5776 in, approximately 146.71 m. The retained 146.6 m reconstruction is within his uncertainty.
       method: derived
       original_value_text: '146.6'
-      source_locator: Petrie (1883), chapter 7, casing-base survey and reconstructed casing slope; Lehner and Hawass (2017) report approximately 146.6 m original height.
-      source_url: https://archive.org/details/pyramidsandtempl00petr
-      source_value_text: 230.33 m base; about 51.9° slope
-  source: https://archive.org/details/pyramidsandtempl00petr
+      source_basis: Original apex height inferred from the casing slope and average base width.
+      source_locator: Flinders Petrie (1883), chapter 7, Casing of the Pyramid, p. 42
+      source_unit: in
+      source_url: https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/petrie_gizeh.pdf#page=26
+      source_value_text: 5776 ± 7
+  source: https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/petrie_gizeh.pdf#page=26
   source_count: 2
   sources:
-  - id: src:https-archive-org-details-pyramidsandtempl00petr
-    url: https://archive.org/details/pyramidsandtempl00petr
-    title: pyramidsandtempl00petr
-    publisher: archive.org
+  - id: src:https-gizamedia-rc-fas-harvard-edu-images-mfa-images-giza-gizaimage-full-library-petrie-gizeh-pdf-page-26
+    url: https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/petrie_gizeh.pdf#page=26
+    title: petrie gizeh.pdf
+    publisher: gizamedia.rc.fas.harvard.edu
     license_text: null
     source_class: secondary_reference
     source_type: web_page
@@ -6379,9 +6487,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Golden Gate Bridge Main Span
     source_trace:
+      conversion_note: 4,200 ft equals 1280.16 m, rounded to 1280 m.
       method: derived
       original_value_text: '1280.0'
+      source_basis: Distance between the centers of the two main suspension towers.
+      source_locator: Golden Gate Bridge District, Design and Construction Stats, main span
+      source_unit: ft
       source_url: https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/
+      source_value_text: 4,200
   source: https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/
   source_count: 2
   sources:
@@ -6405,7 +6518,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Tower-to-tower main suspension span
 - id: obs:length:scenario-length-lake-baikal-depth
   name: Lake Baikal Depth
   value: 1642.0
@@ -6426,14 +6540,18 @@ items:
     source_trace:
       method: derived
       original_value_text: '1642.0'
-      source_url: https://lin.irk.ru/intas_eng/morphometry.htm
-  source: https://lin.irk.ru/intas_eng/morphometry.htm
+      source_basis: Maximum mapped depth below the lake surface, measured from bathymetric soundings.
+      source_locator: De Batist et al., Computer-based bathymetric map of Lake Baikal, Table 2, Central basin, INTAS maximum depth
+      source_unit: m
+      source_url: https://www.vliz.be/imisdocs/publications/280249.pdf
+      source_value_text: '1642'
+  source: https://www.vliz.be/imisdocs/publications/280249.pdf
   source_count: 2
   sources:
-  - id: src:https-lin-irk-ru-intas-eng-morphometry-htm
-    url: https://lin.irk.ru/intas_eng/morphometry.htm
-    title: morphometry.htm
-    publisher: lin.irk.ru
+  - id: src:https-www-vliz-be-imisdocs-publications-280249-pdf
+    url: https://www.vliz.be/imisdocs/publications/280249.pdf
+    title: 280249.pdf
+    publisher: www.vliz.be
     license_text: null
     source_class: secondary_reference
     source_type: web_page
@@ -6450,7 +6568,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Maximum mapped water depth
 - id: obs:length:scenario-length-victoria-falls
   name: Victoria Falls
   value: 1708.0
@@ -6518,9 +6637,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: El Reno Tornado
     source_trace:
+      conversion_note: Multiply by 1609.344 m/mi. The input value has two significant figures.
       method: derived
       original_value_text: '4184.294400000001'
+      source_basis: Maximum estimated cross-track width, determined using the damage survey and OU RaXPol mobile radar.
+      source_locator: National Weather Service Norman, May 31–June 1, 2013 event, El Reno tornado survey
+      source_unit: mi
       source_url: https://www.weather.gov/oun/events-20130531
+      source_value_text: '2.6'
   source: https://www.weather.gov/oun/events-20130531
   source_count: 2
   sources:
@@ -6544,7 +6668,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Maximum surveyed width of the 31 May 2013 El Reno tornado
 - id: obs:length:scenario-length-comet-67p
   name: Comet 67P
   value: 4300.0
@@ -6712,7 +6837,11 @@ items:
     source_trace:
       method: derived
       original_value_text: '10211.0'
+      source_basis: Sum of 4,205 m above sea level and 6,006 m of submarine relief to the selected base.
+      source_locator: USGS Volcano Hazards Program, How big are Hawaiian volcanoes?, Mauna Kea summit and submarine base
+      source_unit: m
       source_url: https://www.usgs.gov/faqs/how-big-are-hawaiian-volcanoes
+      source_value_text: '10211'
   source: https://www.usgs.gov/faqs/how-big-are-hawaiian-volcanoes
   source_count: 2
   sources:
@@ -6736,14 +6865,15 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Approximate relief from submarine base to summit
 - id: obs:length:scenario-length-mariana-trench
   name: Mariana Trench
-  value: 11000.0
-  description: The Challenger Deep, the deepest measured part of the Mariana Trench, lies almost eleven kilometers below sea level. A submersible team estimated the depth from pressure, accounting for the weight and density of the seawater above the instrument. The dive measured slightly more downward distance than Mauna Kea rises from the ocean floor to its summit.
+  value: 10935.0
+  description: The deepest sounding in the Challenger Deep study put the seafloor 10,935 meters below mean sea level. A submersible team inferred the depth from [water pressure](https://oceanexplorer.noaa.gov/ocean-fact/pressure/), accounting for the changing density of seawater and the effect of gravity. The overlying water column is more than two kilometers taller than Mount Everest is above sea level.
   description_format: markdown
-  summary_short: The Challenger Deep, the deepest measured part of the Mariana Trench, lies almost eleven kilometers below sea level.
-  description_medium: The Challenger Deep, the deepest measured part of the Mariana Trench, lies almost eleven kilometers below sea level. A submersible team estimated the depth from pressure, accounting for the weight and density of the seawater above the instrument. The dive measured slightly more downward distance than Mauna Kea rises from the ocean floor to its summit.
+  summary_short: The deepest sounding in the Challenger Deep study put the seafloor 10,935 meters below mean sea level.
+  description_medium: The deepest sounding in the Challenger Deep study put the seafloor 10,935 meters below mean sea level. A submersible team inferred the depth from [water pressure](https://oceanexplorer.noaa.gov/ocean-fact/pressure/), accounting for the changing density of seawater and the effect of gravity. The overlying water column is more than two kilometers taller than Mount Everest is above sea level.
   description_long: null
   hook: null
   caveats: null
@@ -6755,10 +6885,10 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Mariana Trench
     source_trace:
-      derivation_note: Round the measured 10,935 m depth to about 11 km.
-      method: derived
-      original_value_text: '11000'
-      source_locator: Greenaway et al. (2021), deepest observed seafloor below mean sea level, 95% uncertainty
+      method: legacy_seed
+      original_value_text: '10935'
+      source_basis: Deepest observed seafloor below mean sea level in the eastern basin, 95% uncertainty.
+      source_locator: Greenaway et al. (2021), abstract and §4.3, eastern basin of Challenger Deep
       source_unit: m
       source_url: https://repository.library.noaa.gov/view/noaa/33477
       source_value_text: 10935 ± 6
@@ -6784,9 +6914,9 @@ items:
     role: legacy_seed
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
-  value_type: derived
+  value_type: measured
   qualifiers:
-    measurement: representative maximum depth of the Challenger Deep below mean sea level
+    measurement: Pressure-derived maximum observed depth of Challenger Deep below mean sea level
 - id: obs:length:scenario-length-kola-superdeep-borehole
   name: Kola Superdeep Borehole
   value: 12262.0
@@ -6838,11 +6968,11 @@ items:
     measurement: Reported deepest drilled interval of the Kola SG-3 well.
 - id: obs:length:scenario-length-deimos
   name: Deimos
-  value: 12540.0
-  description: Deimos is about 12.5 kilometers across in mean diameter, a small, irregular moon of Mars. Its subdued, dusty surface contrasts with the sharply cratered appearance of some other small bodies, while its weak gravity gives loose material a different environment from that on Earth. An entire moon occupies a scale comparable with a deep borehole's length rather than the dimensions of a planet.
+  value: 12400.0
+  description: Deimos, the smaller of Mars's two moons, has a mean diameter of about 12.4 kilometers. Its uneven outline and craters stand out in [close-up images](https://science.nasa.gov/mars/moons/deimos/), even though loose debris has softened much of the visible relief. A mean diameter gives an overall scale for a body whose width varies depending on the direction of measurement.
   description_format: markdown
-  summary_short: Deimos is about 12.5 kilometers across in mean diameter, a small, irregular moon of Mars.
-  description_medium: Deimos is about 12.5 kilometers across in mean diameter, a small, irregular moon of Mars. Its subdued, dusty surface contrasts with the sharply cratered appearance of some other small bodies, while its weak gravity gives loose material a different environment from that on Earth. An entire moon occupies a scale comparable with a deep borehole's length rather than the dimensions of a planet.
+  summary_short: Deimos, the smaller of Mars's two moons, has a mean diameter of about 12.4 kilometers.
+  description_medium: Deimos, the smaller of Mars's two moons, has a mean diameter of about 12.4 kilometers. Its uneven outline and craters stand out in [close-up images](https://science.nasa.gov/mars/moons/deimos/), even though loose debris has softened much of the visible relief. A mean diameter gives an overall scale for a body whose width varies depending on the direction of measurement.
   description_long: null
   hook: null
   caveats: null
@@ -6854,10 +6984,11 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Deimos
     source_trace:
-      derivation_note: The catalog’s 12.54 km mean diameter is within the uncertainty from twice this radius.
+      derivation_note: 2 × 6.2 km = 12.4 km.
       method: derived
-      original_value_text: '12540'
-      source_locator: JPL Solar System Dynamics, Deimos mean radius
+      original_value_text: '12400'
+      source_basis: Twice the tabulated mean radius of Deimos.
+      source_locator: JPL Solar System Dynamics, Planetary Satellite Physical Parameters, Satellites of Mars, mean radius
       source_unit: km
       source_url: https://ssd.jpl.nasa.gov/sats/phys_par/sep.html
       source_value_text: 6.2 ± 0.24
@@ -6885,7 +7016,7 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: representative mean diameter of Deimos
+    measurement: Mean diameter of Deimos
 - id: obs:length:scenario-length-strait-of-gibraltar
   name: Strait of Gibraltar
   value: 14200.0
@@ -7037,10 +7168,10 @@ items:
 - id: obs:length:scenario-length-psr-j0437-4715-neutron-star
   name: PSR J0437-4715 Neutron Star
   value: 22720.0
-  description: The pulsar PSR J0437-4715 has an inferred equatorial diameter of about 22.7 kilometers, twice the radius measured with NASA's NICER telescope. A star's remnant can therefore fit within the width of a city while containing more mass than the Sun. The measurement constrains how matter behaves at extraordinary density, where the interior cannot be recreated as a stable sample in a laboratory.
+  description: The preferred fit to [NICER's X-ray observations](https://heasarc.gsfc.nasa.gov/docs/nicer/science_nuggets/20240822.html) placed the pulsar PSR J0437-4715 at about 22.7 kilometers across its equator. As hot regions on the spinning star sweep across our view, the pattern of X-rays depends on how strongly the star's gravity bends the light. That pattern helps constrain the size of a remnant more massive than the Sun.
   description_format: markdown
-  summary_short: The pulsar PSR J0437-4715 has an inferred equatorial diameter of about 22.7 kilometers, twice the radius measured with NASA's NICER telescope.
-  description_medium: The pulsar PSR J0437-4715 has an inferred equatorial diameter of about 22.7 kilometers, twice the radius measured with NASA's NICER telescope. A star's remnant can therefore fit within the width of a city while containing more mass than the Sun. The measurement constrains how matter behaves at extraordinary density, where the interior cannot be recreated as a stable sample in a laboratory.
+  summary_short: The preferred fit to [NICER's X-ray observations](https://heasarc.gsfc.nasa.gov/docs/nicer/science_nuggets/20240822.html) placed the pulsar PSR J0437-4715 at about 22.7 kilometers across its equator.
+  description_medium: The preferred fit to [NICER's X-ray observations](https://heasarc.gsfc.nasa.gov/docs/nicer/science_nuggets/20240822.html) placed the pulsar PSR J0437-4715 at about 22.7 kilometers across its equator. As hot regions on the spinning star sweep across our view, the pattern of X-rays depends on how strongly the star's gravity bends the light. That pattern helps constrain the size of a remnant more massive than the Sun.
   description_long: null
   hook: null
   caveats: null
@@ -7052,16 +7183,21 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: PSR J0437-4715 Neutron Star
     source_trace:
+      derivation_note: Double the equatorial radius and convert to meters.
       method: derived
       original_value_text: '22720'
-      source_url: https://heasarc.gsfc.nasa.gov/docs/nicer/science_nuggets/20240822.html
-  source: https://heasarc.gsfc.nasa.gov/docs/nicer/science_nuggets/20240822.html
+      source_basis: Twice the inferred equatorial radius in the preferred 2024 model.
+      source_locator: Choudhury et al. (2024), abstract, preferred fit to NICER pulse profiles
+      source_unit: km
+      source_url: https://arxiv.org/abs/2407.06789
+      source_value_text: 11.36 (+0.95, −0.63)
+  source: https://arxiv.org/abs/2407.06789
   source_count: 2
   sources:
-  - id: src:https-heasarc-gsfc-nasa-gov-docs-nicer-science-nuggets-20240822-html
-    url: https://heasarc.gsfc.nasa.gov/docs/nicer/science_nuggets/20240822.html
-    title: 20240822.html
-    publisher: NASA
+  - id: src:https-arxiv-org-abs-2407-06789
+    url: https://arxiv.org/abs/2407.06789
+    title: '2407.06789'
+    publisher: arxiv.org
     license_text: null
     source_class: secondary_reference
     source_type: web_page
@@ -7078,14 +7214,15 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Model-inferred equatorial diameter from NICER X-ray pulse profiles
 - id: obs:length:scenario-length-large-hadron-collider-ring
   name: Large Hadron Collider Ring
-  value: 27000.0
-  description: The Large Hadron Collider follows a ring about twenty-seven kilometers in circumference beneath the countryside near Geneva. Superconducting magnets bend beams around this route while electric fields accelerate the particles before collisions. The number measures the complete path around the machine, rather than its diameter; a structure spanning several kilometers lets scientists investigate phenomena far below the dimensions of an atomic nucleus.
+  value: 26659.0
+  description: A beam makes a 26.66-kilometer circuit of the Large Hadron Collider under the countryside near Geneva. Eight curved sections alternate with eight straights, where equipment accelerates the beams or brings them together at experiments. [Superconducting magnets](https://home.cern/science/engineering/pulling-together-superconducting-electromagnets) steer the particles around the curves. The distance around the machine is roughly three times its width across.
   description_format: markdown
-  summary_short: The Large Hadron Collider follows a ring about twenty-seven kilometers in circumference beneath the countryside near Geneva.
-  description_medium: The Large Hadron Collider follows a ring about twenty-seven kilometers in circumference beneath the countryside near Geneva. Superconducting magnets bend beams around this route while electric fields accelerate the particles before collisions. The number measures the complete path around the machine, rather than its diameter; a structure spanning several kilometers lets scientists investigate phenomena far below the dimensions of an atomic nucleus.
+  summary_short: A beam makes a 26.66-kilometer circuit of the Large Hadron Collider under the countryside near Geneva.
+  description_medium: A beam makes a 26.66-kilometer circuit of the Large Hadron Collider under the countryside near Geneva. Eight curved sections alternate with eight straights, where equipment accelerates the beams or brings them together at experiments. [Superconducting magnets](https://home.cern/science/engineering/pulling-together-superconducting-electromagnets) steer the particles around the curves. The distance around the machine is roughly three times its width across.
   description_long: null
   hook: null
   caveats: null
@@ -7097,16 +7234,21 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Large Hadron Collider Ring
     source_trace:
+      derivation_note: Round the design circumference to the nearest meter.
       method: derived
-      original_value_text: '27000'
-      source_url: https://home.cern/science/accelerators/large-hadron-collider
-  source: https://home.cern/science/accelerators/large-hadron-collider
+      original_value_text: '26659'
+      source_basis: Circumference along the nominal circulating beam path.
+      source_locator: CERN LHC Design Report, Vol. I, Table 2.1, machine geometry
+      source_unit: m
+      source_url: https://cds.cern.ch/record/787922/files/CERN-2004-007.pdf#page=12
+      source_value_text: '26658.883'
+  source: https://cds.cern.ch/record/787922/files/CERN-2004-007.pdf#page=12
   source_count: 2
   sources:
-  - id: src:https-home-cern-science-accelerators-large-hadron-collider
-    url: https://home.cern/science/accelerators/large-hadron-collider
-    title: large-hadron-collider
-    publisher: home.cern
+  - id: src:https-cds-cern-ch-record-787922-files-cern-2004-007-pdf-page-12
+    url: https://cds.cern.ch/record/787922/files/CERN-2004-007.pdf#page=12
+    title: CERN-2004-007.pdf
+    publisher: cds.cern.ch
     license_text: null
     source_class: secondary_reference
     source_type: web_page
@@ -7123,7 +7265,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Design circumference of the LHC beam ring
 - id: obs:length:scenario-length-eros
   name: Eros
   value: 34400.0
@@ -7290,9 +7433,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Hunga Tonga Eruption Plume
     source_trace:
+      conversion_note: Multiply by 1,000 m/km.
       method: derived
       original_value_text: '58000.0'
+      source_basis: Maximum observed altitude of the overshooting plume top in the January 15, 2022 eruption.
+      source_locator: Proud et al. (2022), abstract and maximum plume height from three-satellite stereo reconstruction
+      source_unit: km
       source_url: https://doi.org/10.1029/2022GL102341
+      source_value_text: about 58
   source: https://doi.org/10.1029/2022GL102341
   source_count: 2
   sources:
@@ -7316,7 +7464,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Maximum observed plume-top altitude above sea level
 - id: obs:length:scenario-length-panama-canal
   name: Panama Canal
   value: 80000.0
@@ -7434,9 +7583,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Danyang-Kunshan Grand Bridge
     source_trace:
+      conversion_note: Multiply by 1,000 m/km.
       method: derived
       original_value_text: '164851.0'
+      source_basis: Operator-reported length of the named railway viaduct.
+      source_locator: China Railway Group, bridge engineering project listing, Danyang–Kunshan Grand Bridge
+      source_unit: km
       source_url: https://www.crec.cn/web/cyyfw/jcssjs88/ql/index.html
+      source_value_text: '164.851'
   source: https://www.crec.cn/web/cyyfw/jcssjs88/ql/index.html
   source_count: 2
   sources:
@@ -7460,7 +7614,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Reported route length of the viaduct
 - id: obs:length:scenario-length-chicxulub-crater
   name: Chicxulub Crater
   value: 180000.0
@@ -7482,17 +7637,18 @@ items:
       conversion_note: Multiply km by 1000 m/km.
       method: converted
       original_value_text: '180000.0'
-      source_locator: Hildebrand et al. (1995), radial pattern in gravity gradients and cenotes
+      source_basis: Approximate structural diameter inferred from drill holes, gravity, magnetic data and seismic reflections.
+      source_locator: Pilkington, Hildebrand and Ortiz-Alemán (1994), abstract and crater-structure interpretation
       source_unit: km
-      source_url: https://www.nature.com/articles/376415a0
+      source_url: https://doi.org/10.1029/94JE01089
       source_value_text: about 180
-  source: https://www.nature.com/articles/376415a0
+  source: https://doi.org/10.1029/94JE01089
   source_count: 2
   sources:
-  - id: src:https-www-nature-com-articles-376415a0
-    url: https://www.nature.com/articles/376415a0
-    title: 376415a0
-    publisher: www.nature.com
+  - id: src:https-doi-org-10-1029-94je01089
+    url: https://doi.org/10.1029/94JE01089
+    title: 94JE01089
+    publisher: doi.org
     license_text: null
     source_class: secondary_reference
     source_type: web_page
@@ -7629,9 +7785,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: ISS Orbital Altitude
     source_trace:
+      conversion_note: 250 international miles equals 402,336 m.
       method: derived
       original_value_text: '402336.0'
+      source_basis: Rounded typical altitude above Earth; orbital height varies between reboosts.
+      source_locator: NASA International Space Station overview, typical orbital altitude
+      source_unit: mi
       source_url: https://www.nasa.gov/international-space-station/
+      source_value_text: about 250
   source: https://www.nasa.gov/international-space-station/
   source_count: 2
   sources:
@@ -7655,7 +7816,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Representative height above Earth during low Earth orbit
 - id: obs:length:scenario-length-grand-canyon-length
   name: Grand Canyon Length
   value: 446000.0
@@ -7674,16 +7836,21 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Grand Canyon Length
     source_trace:
+      conversion_note: Use the National Park Service’s rounded equivalent of 446 km.
       method: derived
       original_value_text: '446000.0'
-      source_url: https://nps.gov/grca/faqs.htm
-  source: https://nps.gov/grca/faqs.htm
+      source_basis: River distance along the Colorado through the Grand Canyon.
+      source_locator: National Park Service, Grand Canyon FAQs, river miles from Lees Ferry to Grand Wash Cliffs
+      source_unit: mi
+      source_url: https://www.nps.gov/grca/faqs.htm
+      source_value_text: '277'
+  source: https://www.nps.gov/grca/faqs.htm
   source_count: 2
   sources:
-  - id: src:https-nps-gov-grca-faqs-htm
-    url: https://nps.gov/grca/faqs.htm
+  - id: src:https-www-nps-gov-grca-faqs-htm
+    url: https://www.nps.gov/grca/faqs.htm
     title: faqs.htm
-    publisher: nps.gov
+    publisher: www.nps.gov
     license_text: null
     source_class: secondary_reference
     source_type: web_page
@@ -7700,7 +7867,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Along-river distance from Lees Ferry to the Grand Wash Cliffs
 - id: obs:length:scenario-length-enceladus
   name: Enceladus
   value: 504080.0
@@ -7818,9 +7986,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Olympus Mons Width
     source_trace:
+      conversion_note: Multiply by 1,000 m/km.
       method: derived
       original_value_text: '585000.0'
+      source_basis: Approximate width of the shield volcano across its main edifice.
+      source_locator: NASA/JPL/Arizona State University, Mars Odyssey THEMIS Photojournal PIA03763, Olympus Mons width
+      source_unit: km
       source_url: https://science.nasa.gov/photojournal/pj-olympus-mons-lava-flows-2
+      source_value_text: about 585
   source: https://science.nasa.gov/photojournal/pj-olympus-mons-lava-flows-2
   source_count: 2
   sources:
@@ -7844,7 +8017,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Approximate basal width of the main volcanic edifice
 - id: obs:length:scenario-length-lake-tanganyika
   name: Lake Tanganyika
   value: 673000.0
@@ -7962,9 +8136,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Longest Lightning Flash
     source_trace:
+      conversion_note: Multiply by 1,000 m/km.
       method: derived
       original_value_text: '829000.0'
+      source_basis: Maximum great-circle distance between detected illuminated pixels in one associated flash.
+      source_locator: WMO World Weather and Climate Extremes Archive announcement, 31 July 2025, 22 October 2017 flash
+      source_unit: km
       source_url: https://wmo.int/news/media-centre/wmo-certifies-megaflash-lightning-record-usa
+      source_value_text: 829 ± 8
   source: https://wmo.int/news/media-centre/wmo-certifies-megaflash-lightning-record-usa
   source_count: 2
   sources:
@@ -7988,7 +8167,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Maximum separation between detected endpoints of one flash
 - id: obs:length:scenario-length-ceres
   name: Ceres
   value: 939400.0
@@ -8301,16 +8481,21 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Pluto
     source_trace:
+      derivation_note: Twice the radius is 2376.6 km, consistent with the rounded 2376 km benchmark.
       method: derived
       original_value_text: '2376000'
-      source_url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html
-  source: https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html
+      source_basis: Twice the mean-radius estimate from the New Horizons encounter.
+      source_locator: Nimmo et al. (2017), abstract and preferred Pluto mean radius from New Horizons limb images
+      source_unit: km
+      source_url: https://arxiv.org/abs/1603.00821
+      source_value_text: 1188.3 ± 1.6
+  source: https://arxiv.org/abs/1603.00821
   source_count: 2
   sources:
-  - id: src:https-nssdc-gsfc-nasa-gov-planetary-factsheet-plutofact-html
-    url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html
-    title: plutofact.html
-    publisher: NASA
+  - id: src:https-arxiv-org-abs-1603-00821
+    url: https://arxiv.org/abs/1603.00821
+    title: '1603.00821'
+    publisher: arxiv.org
     license_text: null
     source_class: secondary_reference
     source_type: web_page
@@ -8327,7 +8512,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Approximate mean diameter of Pluto
 - id: obs:length:scenario-length-earth-s-inner-core
   name: Earth's Inner Core
   value: 2443000.0
@@ -8992,9 +9178,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Amazon River
     source_trace:
-      method: legacy_seed
+      conversion_note: Multiply by 1,000 m/km.
+      method: converted
       original_value_text: '6400000'
+      source_basis: Representative length along the river course using the cited mission caption’s endpoints.
+      source_locator: NASA MODIS Aqua, 26 October 2018 Amazon delta image caption
+      source_unit: km
       source_url: https://modis.gsfc.nasa.gov/gallery/individual.php?db_date=2018-10-26
+      source_value_text: about 6400
   source: https://modis.gsfc.nasa.gov/gallery/individual.php?db_date=2018-10-26
   source_count: 2
   sources:
@@ -9291,16 +9482,17 @@ items:
     source_trace:
       method: derived
       original_value_text: '16350000'
-      source_locator: Juno mission, April 2017 cited east–west span; storm width evolves.
+      source_basis: Width across the Jovian storm on the date cited by the mission team.
+      source_locator: JPL Juno mission report, width as of April 3, 2017
       source_unit: km
-      source_url: https://www.nasa.gov/image-article/jupiters-great-red-spot-swallows-earth/
+      source_url: https://www.jpl.nasa.gov/news/nasas-juno-spacecraft-completes-flyby-over-jupiters-great-red-spot/
       source_value_text: 16,350
-  source: https://www.nasa.gov/image-article/jupiters-great-red-spot-swallows-earth/
+  source: https://www.jpl.nasa.gov/news/nasas-juno-spacecraft-completes-flyby-over-jupiters-great-red-spot/
   source_count: 2
   sources:
-  - id: src:https-www-nasa-gov-image-article-jupiters-great-red-spot-swallows-earth
-    url: https://www.nasa.gov/image-article/jupiters-great-red-spot-swallows-earth/
-    title: jupiters-great-red-spot-swallows-earth
+  - id: src:https-www-jpl-nasa-gov-news-nasas-juno-spacecraft-completes-flyby-over-jupiters-great-red-spot
+    url: https://www.jpl.nasa.gov/news/nasas-juno-spacecraft-completes-flyby-over-jupiters-great-red-spot/
+    title: nasas-juno-spacecraft-completes-flyby-over-jupiters-great-red-spot
     publisher: NASA
     license_text: null
     source_class: secondary_reference
@@ -9338,16 +9530,21 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Great Wall of China
     source_trace:
-      method: legacy_seed
+      conversion_note: Multiply the reported survey total by 1,000 m/km.
+      method: converted
       original_value_text: '21196180'
-      source_url: https://www.greatwallheritage.cn/CCMCMS/html/1/54/index.html
-  source: https://www.greatwallheritage.cn/CCMCMS/html/1/54/index.html
+      source_basis: Sum of mapped remains from all periods across China, including branches and earthworks.
+      source_locator: People’s Daily, 3 December 2012, statement by the State Administration of Cultural Heritage confirming the 2012 national survey total
+      source_unit: km
+      source_url: https://culture.people.com.cn/n/2012/1203/c172318-19776997.html
+      source_value_text: '21196.18'
+  source: https://culture.people.com.cn/n/2012/1203/c172318-19776997.html
   source_count: 2
   sources:
-  - id: src:https-www-greatwallheritage-cn-ccmcms-html-1-54-index-html
-    url: https://www.greatwallheritage.cn/CCMCMS/html/1/54/index.html
-    title: index.html
-    publisher: www.greatwallheritage.cn
+  - id: src:https-culture-people-com-cn-n-2012-1203-c172318-19776997-html
+    url: https://culture.people.com.cn/n/2012/1203/c172318-19776997.html
+    title: c172318-19776997.html
+    publisher: culture.people.com.cn
     license_text: null
     source_class: secondary_reference
     source_type: web_page
@@ -9721,11 +9918,11 @@ items:
     measurement: inferred photospheric diameter
 - id: obs:length:scenario-length-saturn-s-rings
   name: Saturn's Rings
-  value: 280360000.0
-  description: A line through Saturn from one side of its narrow F ring to the other spans about 280,000 kilometers. The F ring orbits just beyond the bright A ring. Fainter ring material extends much farther out, so the ring system's total width depends on which ring supplies the endpoints.
+  value: 280448000.0
+  description: Saturn's narrow F ring circles the planet just beyond the bright A ring. Its dense, slightly elliptical core has a characteristic diameter of about 280,000 kilometers, more than twice Saturn's own diameter. Nearby moons stir the F ring into [knots and streamers](https://science.nasa.gov/resource/saturns-f-ring/). Wisps of much fainter ring material also extend beyond the span marked here.
   description_format: markdown
-  summary_short: A line through Saturn from one side of its narrow F ring to the other spans about 280,000 kilometers.
-  description_medium: A line through Saturn from one side of its narrow F ring to the other spans about 280,000 kilometers. The F ring orbits just beyond the bright A ring. Fainter ring material extends much farther out, so the ring system's total width depends on which ring supplies the endpoints.
+  summary_short: Saturn's narrow F ring circles the planet just beyond the bright A ring.
+  description_medium: Saturn's narrow F ring circles the planet just beyond the bright A ring. Its dense, slightly elliptical core has a characteristic diameter of about 280,000 kilometers, more than twice Saturn's own diameter. Nearby moons stir the F ring into [knots and streamers](https://science.nasa.gov/resource/saturns-f-ring/). Wisps of much fainter ring material also extend beyond the span marked here.
   description_long: null
   hook: null
   caveats: null
@@ -9737,11 +9934,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Saturn's Rings
     source_trace:
+      derivation_note: Double 140,224 km and convert to meters. The F ring is eccentric, so its local radius varies.
       method: derived
-      original_value_text: '280360000.0'
-      source_locator: NASA PDS Ring-Moon Systems Node, outer boundary of the narrow F ring. Multiply orbital radius by two.
+      original_value_text: '280448000'
+      source_basis: Twice the nominal semimajor axis of the dense core of the F ring.
+      source_locator: NASA PDS Ring-Moon Systems Node, Vital Statistics for Saturn’s Rings, F Ring row
+      source_unit: km
       source_url: https://pds-rings.seti.org/saturn/saturn_rings_table.html
-      source_value_text: 140,180 km radius
+      source_value_text: '140224'
   source: https://pds-rings.seti.org/saturn/saturn_rings_table.html
   source_count: 2
   sources:
@@ -9766,14 +9966,14 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: Diameter through Saturn reaching the nominal F-ring orbit on opposite sides.
+    measurement: Nominal diameter of the dense F-ring core orbit
 - id: obs:length:scenario-length-earth-moon-distance
   name: Earth-Moon Distance
   value: 384000000.0
-  description: The Moon's average orbital scale is about 384,000 kilometers from Earth's center. Its mildly elliptical orbit brings it closer and carries it farther away over each month, so an individual measurement differs from this reference. The mean separation is about thirty Earth diameters, far more empty space than most diagrams show.
+  description: The Moon's orbit has a [semimajor axis](https://ssd.jpl.nasa.gov/sats/elem/sep.html) of about 384,000 kilometers. That is half the length of the orbit's long axis, a useful measure of its scale. As the Moon moves around its slightly elliptical path, its distance from Earth's center changes. Roughly thirty Earths could fit side by side across the reference gap.
   description_format: markdown
-  summary_short: The Moon's average orbital scale is about 384,000 kilometers from Earth's center.
-  description_medium: The Moon's average orbital scale is about 384,000 kilometers from Earth's center. Its mildly elliptical orbit brings it closer and carries it farther away over each month, so an individual measurement differs from this reference. The mean separation is about thirty Earth diameters, far more empty space than most diagrams show.
+  summary_short: The Moon's orbit has a [semimajor axis](https://ssd.jpl.nasa.gov/sats/elem/sep.html) of about 384,000 kilometers.
+  description_medium: The Moon's orbit has a [semimajor axis](https://ssd.jpl.nasa.gov/sats/elem/sep.html) of about 384,000 kilometers. That is half the length of the orbit's long axis, a useful measure of its scale. As the Moon moves around its slightly elliptical path, its distance from Earth's center changes. Roughly thirty Earths could fit side by side across the reference gap.
   description_long: null
   hook: null
   caveats: null
@@ -9788,16 +9988,17 @@ items:
       derivation_note: Round to three significant figures and multiply by 1000 m/km.
       method: derived
       original_value_text: 3.84e8
-      source_locator: JPL mean orbital elements, Moon. The catalog rounds the semimajor axis for the representative center-to-center separation.
+      source_basis: Rounded semimajor axis of the Moon’s orbit relative to Earth.
+      source_locator: JPL Solar System Dynamics, Planetary Satellite Mean Elements, Satellites of Earth, Moon a = 384400 km
       source_unit: km
-      source_url: https://ssd.jpl.nasa.gov/sats/elem/
+      source_url: https://ssd.jpl.nasa.gov/sats/elem/sep.html
       source_value_text: 384,400
-  source: https://ssd.jpl.nasa.gov/sats/elem/
+  source: https://ssd.jpl.nasa.gov/sats/elem/sep.html
   source_count: 2
   sources:
-  - id: src:https-ssd-jpl-nasa-gov-sats-elem
-    url: https://ssd.jpl.nasa.gov/sats/elem/
-    title: elem
+  - id: src:https-ssd-jpl-nasa-gov-sats-elem-sep-html
+    url: https://ssd.jpl.nasa.gov/sats/elem/sep.html
+    title: sep.html
     publisher: NASA
     license_text: null
     source_class: secondary_reference
@@ -9885,9 +10086,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: James Webb Space Telescope Orbit
     source_trace:
+      conversion_note: Multiply by 1,000 m/km.
       method: derived
       original_value_text: '1500000000.0'
+      source_basis: Earth-to-L2 separation used as a characteristic Earth-to-Webb distance.
+      source_locator: NASA Webb Orbit, nominal Sun–Earth L2 distance from Earth
+      source_unit: km
       source_url: https://science.nasa.gov/mission/webb/orbit/
+      source_value_text: 1.5 million
   source: https://science.nasa.gov/mission/webb/orbit/
   source_count: 2
   sources:
@@ -9911,7 +10117,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Nominal Earth-to-Sun–Earth L2 separation
 - id: obs:length:scenario-length-vega-diameter
   name: Vega Diameter
   value: 3792956400.0
@@ -9980,9 +10187,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Parker Solar Probe Closest Approach
     source_trace:
+      conversion_note: Multiply by 1609.344 m/mi. The mission’s published distance is rounded.
       method: derived
       original_value_text: '6115507200.0'
+      source_basis: Minimum nominal altitude above the Sun’s visible surface at the December 2024 perihelion.
+      source_locator: NASA Scientific Visualization Studio, Parker Solar Probe record-breaking perihelion, distance above solar surface
+      source_unit: mi
       source_url: https://svs.gsfc.nasa.gov/14741/
+      source_value_text: about 3.8 million
   source: https://svs.gsfc.nasa.gov/14741/
   source_count: 2
   sources:
@@ -10006,7 +10218,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Approximate closest distance above the solar photosphere
 - id: obs:length:scenario-length-trappist-1-system
   name: TRAPPIST-1 System
   value: 18520216392.66
@@ -10057,11 +10270,11 @@ items:
     measurement: Diameter of the orbit of the outermost known planet in the cited fit.
 - id: obs:length:scenario-length-sagittarius-a-event-horizon
   name: Sagittarius A* Event Horizon
-  value: 25400000000.0
-  description: A nonrotating black hole with the measured mass of Sagittarius A* would have an [event horizon](https://science.nasa.gov/universe/black-holes/) about 25 million kilometers across. Telescopes infer that mass from stars orbiting the center of the Milky Way. The glowing ring seen by the Event Horizon Telescope surrounds a larger dark shadow shaped by the paths of light near the black hole.
+  value: 24520000000.0
+  description: A nonrotating black hole with the fitted mass of Sagittarius A* would have an [event horizon](https://science.nasa.gov/universe/black-holes/) about 24.52 million kilometers across. Inside that boundary, light cannot escape to a distant observer. The [bright radio ring](https://doi.org/10.3847/2041-8213/ac6674) seen by the Event Horizon Telescope is larger. Hot gas emits that light, and the black hole's gravity bends its path before it reaches us.
   description_format: markdown
-  summary_short: A nonrotating black hole with the measured mass of Sagittarius A* would have an [event horizon](https://science.nasa.gov/universe/black-holes/) about 25 million kilometers across.
-  description_medium: A nonrotating black hole with the measured mass of Sagittarius A* would have an [event horizon](https://science.nasa.gov/universe/black-holes/) about 25 million kilometers across. Telescopes infer that mass from stars orbiting the center of the Milky Way. The glowing ring seen by the Event Horizon Telescope surrounds a larger dark shadow shaped by the paths of light near the black hole.
+  summary_short: A nonrotating black hole with the fitted mass of Sagittarius A* would have an [event horizon](https://science.nasa.gov/universe/black-holes/) about 24.52 million kilometers across.
+  description_medium: A nonrotating black hole with the fitted mass of Sagittarius A* would have an [event horizon](https://science.nasa.gov/universe/black-holes/) about 24.52 million kilometers across. Inside that boundary, light cannot escape to a distant observer. The [bright radio ring](https://doi.org/10.3847/2041-8213/ac6674) seen by the Event Horizon Telescope is larger. Hot gas emits that light, and the black hole's gravity bends its path before it reaches us.
   description_long: null
   hook: null
   caveats: null
@@ -10073,17 +10286,20 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Sagittarius A* Event Horizon
     source_trace:
+      derivation_note: D = 4GM/c²; use the IAU nominal solar GM and round to 24.52 million km.
       method: derived
-      original_value_text: '25400000000.0'
-      source_locator: GRAVITY Collaboration orbital fit. A nonrotating 4.3-million-solar-mass black hole has a Schwarzschild diameter of about 25.4 million km.
-      source_url: https://arxiv.org/abs/1904.05721
-      source_value_text: 4.261 million solar masses
-  source: https://arxiv.org/abs/1904.05721
+      original_value_text: '24520000000'
+      source_basis: Schwarzschild diameter for the mass from the 2019 GRAVITY fit used in the existing model.
+      source_locator: GRAVITY Collaboration (2019), Table 1, noise model fit; IAU 2015 Resolution B3 nominal solar mass parameter
+      source_unit: million solar masses
+      source_url: https://arxiv.org/html/1904.05721v1#S3.T1
+      source_value_text: 4.152 ± 0.014
+  source: https://arxiv.org/html/1904.05721v1#S3.T1
   source_count: 2
   sources:
-  - id: src:https-arxiv-org-abs-1904-05721
-    url: https://arxiv.org/abs/1904.05721
-    title: '1904.05721'
+  - id: src:https-arxiv-org-html-1904-05721v1-s3-t1
+    url: https://arxiv.org/html/1904.05721v1#S3.T1
+    title: 1904.05721v1
     publisher: arxiv.org
     license_text: null
     source_class: secondary_reference
@@ -10102,7 +10318,7 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: Model-derived event horizon diameter for a nonrotating approximation.
+    measurement: Coordinate diameter for a nonrotating black hole with the fitted mass
 - id: obs:length:scenario-length-sun-mercury-distance
   name: Sun-Mercury Distance
   value: 57900000000.0
@@ -10121,9 +10337,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Sun-Mercury Distance
     source_trace:
+      conversion_note: Convert millions of kilometers to meters. The catalog figure is rounded.
       method: derived
       original_value_text: '57900000000.0'
+      source_basis: Semimajor axis of Mercury’s orbit used as its characteristic separation from the Sun.
+      source_locator: NASA Planetary Fact Sheet, Mercury, Orbital Parameters, semimajor axis
+      source_unit: million km
       source_url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html
+      source_value_text: '57.909'
   source: https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html
   source_count: 2
   sources:
@@ -10147,7 +10368,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Approximate heliocentric orbital semimajor axis of Mercury
 - id: obs:length:scenario-length-astronomical-unit
   name: Astronomical Unit
   value: 149597870700.0
@@ -10169,16 +10391,17 @@ items:
       derivation_note: Exact conventional length defined in SI meters.
       method: derived
       original_value_text: '149597870700'
-      source_locator: International Astronomical Union 2012 Resolution B2
+      source_basis: Exact length fixed by IAU Resolution B2 in 2012.
+      source_locator: International Astronomical Union, 2012 English resolutions, Resolution B2
       source_unit: m
-      source_url: https://www.iau.org/static/resolutions/IAU2012_English.pdf
+      source_url: https://www.iau.org/Iau/Iau/Publications/List-of-Resolutions.aspx
       source_value_text: '149597870700'
-  source: https://www.iau.org/static/resolutions/IAU2012_English.pdf
+  source: https://www.iau.org/Iau/Iau/Publications/List-of-Resolutions.aspx
   source_count: 2
   sources:
-  - id: src:https-www-iau-org-static-resolutions-iau2012-english-pdf
-    url: https://www.iau.org/static/resolutions/IAU2012_English.pdf
-    title: IAU2012 English.pdf
+  - id: src:https-www-iau-org-iau-iau-publications-list-of-resolutions-aspx
+    url: https://www.iau.org/Iau/Iau/Publications/List-of-Resolutions.aspx
+    title: List-of-Resolutions.aspx
     publisher: www.iau.org
     license_text: null
     source_class: secondary_reference
@@ -10216,9 +10439,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Sun-Jupiter Distance
     source_trace:
+      conversion_note: Convert millions of kilometers to meters. The catalog figure is rounded.
       method: derived
       original_value_text: '778500000000.0'
+      source_basis: Semimajor axis of Jupiter’s orbit used as its characteristic separation from the Sun.
+      source_locator: NASA Planetary Fact Sheet, Jupiter, Orbital Parameters, semimajor axis
+      source_unit: million km
       source_url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html
+      source_value_text: '778.570'
   source: https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html
   source_count: 2
   sources:
@@ -10242,7 +10470,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Approximate heliocentric orbital semimajor axis of Jupiter
 - id: obs:length:scenario-length-betelgeuse-diameter
   name: Betelgeuse Diameter
   value: 1063029600000.0
@@ -10261,10 +10490,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Betelgeuse Diameter
     source_trace:
-      derivation_note: 2*radius_solar*solar_radius_m
+      derivation_note: Multiply by the IAU nominal solar radius of 695,700,000 m and double.
       method: derived
       original_value_text: '1063029600000'
+      source_basis: Twice the model-inferred photospheric radius of the variable star.
+      source_locator: Joyce et al. (2020), abstract, joint stellar modeling; IAU 2015 Resolution B3 nominal solar conversion constants
+      source_unit: nominal solar radii
       source_url: https://arxiv.org/abs/2006.09837v5
+      source_value_text: 764 (+116, −62)
   source: https://arxiv.org/abs/2006.09837v5
   source_count: 2
   sources:
@@ -10317,9 +10550,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Sun-Neptune Distance
     source_trace:
+      conversion_note: Convert millions of kilometers to meters. The catalog figure is rounded.
       method: derived
       original_value_text: '4514953000000.0'
+      source_basis: Semimajor axis of Neptune’s orbit used as its characteristic separation from the Sun.
+      source_locator: NASA Planetary Fact Sheet, Neptune, Orbital Parameters, semimajor axis
+      source_unit: million km
       source_url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html
+      source_value_text: '4514.953'
   source: https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html
   source_count: 2
   sources:
@@ -10343,7 +10581,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Approximate heliocentric orbital semimajor axis of Neptune
 - id: obs:length:scenario-length-halley-s-comet-orbit
   name: Halley's Comet Orbit
   value: 5364171255646.696
@@ -10861,7 +11100,11 @@ items:
       derivation_note: 2 * 100000 au * 149597870700 m/au
       method: derived
       original_value_text: 2.991957414e16
+      source_basis: Representative diameter using the upper end of the estimated outer radius of the hypothesized cloud.
+      source_locator: NASA Oort Cloud Facts, structure, estimated outer edge between 10,000 and 100,000 au from the Sun
+      source_unit: au
       source_url: https://science.nasa.gov/solar-system/oort-cloud/facts/
+      source_value_text: '100000'
   source: https://science.nasa.gov/solar-system/oort-cloud/facts/
   source_count: 2
   sources:
@@ -10960,7 +11203,11 @@ items:
     source_trace:
       method: derived
       original_value_text: '4.7303652362904e+16'
+      source_basis: Approximate projected long-axis extent of the tallest of the pictured pillars.
+      source_locator: NASA Goddard Scientific Visualization Studio, Pillars in the Eagle Nebula from Hubble, full pillar height
+      source_unit: light-years
       source_url: https://svs.gsfc.nasa.gov/30774
+      source_value_text: about 5
   source: https://svs.gsfc.nasa.gov/30774
   source_count: 2
   sources:
@@ -10984,7 +11231,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Approximate projected height of the tallest pillar
 - id: obs:length:scenario-length-barnard-s-star-distance
   name: Barnard's Star Distance
   value: 5.6413389734952056e+16
@@ -11153,7 +11401,11 @@ items:
       derivation_note: diameter_light_years*9460730472580800 m/light-year
       method: derived
       original_value_text: '227057531341939200'
+      source_basis: Representative extent of the bright optical nebula.
+      source_locator: 'NASA Night Sky Network, A Flame in the Sky: The Orion Nebula, span of the bright nebula'
+      source_unit: light-years
       source_url: https://science.nasa.gov/solar-system/skywatching/night-sky-network/a-flame-in-the-sky-the-orion-nebula/
+      source_value_text: about 24
   source: https://science.nasa.gov/solar-system/skywatching/night-sky-network/a-flame-in-the-sky-the-orion-nebula/
   source_count: 2
   sources:
@@ -11181,7 +11433,7 @@ items:
     boundary: representative nebular span; diffuse, irregular region
     derivation: diameter_light_years*9460730472580800 m/light-year
     diameter_light_years: '24'
-    measurement: representative diameter
+    measurement: Approximate width of the bright Orion Nebula
     unit_source_url: https://ssd.jpl.nasa.gov/astro_par.html
 - id: obs:length:scenario-length-pleiades
   name: Pleiades
@@ -11283,10 +11535,10 @@ items:
 - id: obs:length:scenario-length-carina-nebula
   name: Carina Nebula
   value: 2.83821914177424e+18
-  description: The roughly 300-light-year span of the Carina Nebula, a massive stellar factory containing some of the most massive and luminous stars in our galaxy. This nebula is home to Eta Carinae, a binary star system that's 5 million times brighter than the Sun and may explode as a supernova within the next million years. The nebula's complex structures include dark dust lanes, bright star clusters, and vast regions of ionized gas sculpted by stellar winds.
+  description: In a wide-field image, the Carina Nebula stretches across a scene about 300 light-years wide. Young massive stars light up cavities in the surrounding cloud, and dark dust columns mark material that has resisted their radiation and winds. A [Hubble mosaic](https://science.nasa.gov/asset/hubble/the-carina-nebula-star-birth-in-the-extreme/) covers only about 50 light-years at the center, giving a closer look at the same nursery.
   description_format: markdown
-  summary_short: The roughly 300-light-year span of the Carina Nebula, a massive stellar factory containing some of the most massive and luminous stars in our galaxy.
-  description_medium: The roughly 300-light-year span of the Carina Nebula, a massive stellar factory containing some of the most massive and luminous stars in our galaxy. This nebula is home to Eta Carinae, a binary star system that's 5 million times brighter than the Sun and may explode as a supernova within the next million years. The nebula's complex structures include dark dust lanes, bright star clusters, and vast regions of ionized gas sculpted by stellar winds.
+  summary_short: In a wide-field image, the Carina Nebula stretches across a scene about 300 light-years wide.
+  description_medium: In a wide-field image, the Carina Nebula stretches across a scene about 300 light-years wide. Young massive stars light up cavities in the surrounding cloud, and dark dust columns mark material that has resisted their radiation and winds. A [Hubble mosaic](https://science.nasa.gov/asset/hubble/the-carina-nebula-star-birth-in-the-extreme/) covers only about 50 light-years at the center, giving a closer look at the same nursery.
   description_long: null
   hook: null
   caveats: null
@@ -11298,17 +11550,20 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Carina Nebula
     source_trace:
-      derivation_note: 300 light-years * 9.4607304725808e15 m/light-year
+      derivation_note: Convert 132.38 arcmin to radians and multiply by 7,500 light-years to estimate a 289-light-year projected image span. Round to about 300 light-years.
       method: derived
       original_value_text: 2.83821914177424e18
-      source_url: https://science.nasa.gov/missions/hubble/hubbles-sparkling-new-view-of-the-carina-nebula/
-  source: https://science.nasa.gov/missions/hubble/hubbles-sparkling-new-view-of-the-carina-nebula/
+      source_basis: Rounded long-axis width of the selected whole-nebula image at the adopted distance.
+      source_locator: CTIO Curtis Schmidt emission-line mosaic, field of view 79.95 × 132.38 arcmin. NASA Hubble team gives ~7,500 light-years distance.
+      source_url: https://noirlab.edu/public/images/noao0136a/
+      source_value_text: 132.38 arcmin; about 7,500 light-years
+  source: https://noirlab.edu/public/images/noao0136a/
   source_count: 2
   sources:
-  - id: src:https-science-nasa-gov-missions-hubble-hubbles-sparkling-new-view-of-the-carina-nebula
-    url: https://science.nasa.gov/missions/hubble/hubbles-sparkling-new-view-of-the-carina-nebula/
-    title: hubbles-sparkling-new-view-of-the-carina-nebula
-    publisher: NASA
+  - id: src:https-noirlab-edu-public-images-noao0136a
+    url: https://noirlab.edu/public/images/noao0136a/
+    title: noao0136a
+    publisher: noirlab.edu
     license_text: null
     source_class: secondary_reference
     source_type: web_page
@@ -11328,7 +11583,7 @@ items:
   qualifiers:
     derivation: 300 light-years * 9.4607304725808e15 m/light-year
     extent: diffuse region, not a sharp physical boundary
-    measurement: approximate whole-nebula span
+    measurement: Approximate projected span of the Curtis Schmidt whole-nebula field
 - id: obs:length:scenario-length-tarantula-nebula
   name: Tarantula Nebula
   value: 9.0e+18
@@ -11447,7 +11702,11 @@ items:
     source_trace:
       method: derived
       original_value_text: '47303652362904000000'
+      source_basis: Projected length of the visible jet in the cited Hubble release.
+      source_locator: NASA/ESA Hubble, Galaxy M87 Jet Annotated, estimated length of the visible jet
+      source_unit: light-years
       source_url: https://science.nasa.gov/asset/hubble/galaxy-m87-jet-annotated/
+      source_value_text: about 5000
   source: https://science.nasa.gov/asset/hubble/galaxy-m87-jet-annotated/
   source_count: 2
   sources:
@@ -11471,7 +11730,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Apparent projected length of the optical jet in M87
 - id: obs:length:scenario-length-radcliffe-wave
   name: Radcliffe Wave
   value: 8.325442815871104e+19
@@ -11539,15 +11799,20 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Sun-Galactic Center Distance
     source_trace:
+      conversion_note: Multiply by 3.085677581491367e16 m/pc.
       method: derived
       original_value_text: '2.5234671261436402e+20'
-      source_url: https://arxiv.org/abs/1904.05721
-  source: https://arxiv.org/abs/1904.05721
+      source_basis: Geometric distance inferred by jointly fitting angular astrometry and line-of-sight velocities of the star S2.
+      source_locator: GRAVITY Collaboration (2019), Table 1, noise-model distance fit
+      source_unit: pc
+      source_url: https://arxiv.org/html/1904.05721v1#S3.T1
+      source_value_text: 8178 ± 13 statistical ± 22 systematic
+  source: https://arxiv.org/html/1904.05721v1#S3.T1
   source_count: 2
   sources:
-  - id: src:https-arxiv-org-abs-1904-05721
-    url: https://arxiv.org/abs/1904.05721
-    title: '1904.05721'
+  - id: src:https-arxiv-org-html-1904-05721v1-s3-t1
+    url: https://arxiv.org/html/1904.05721v1#S3.T1
+    title: 1904.05721v1
     publisher: arxiv.org
     license_text: null
     source_class: secondary_reference
@@ -11565,7 +11830,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Distance from the Sun to the central black hole inferred from the orbit of S2
 - id: obs:length:scenario-length-large-magellanic-cloud
   name: Large Magellanic Cloud
   value: 3.042478095350488e+20
@@ -11632,9 +11898,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Milky Way Central Bar
     source_trace:
+      derivation_note: Double the half-length and convert from kpc to meters.
       method: derived
       original_value_text: '3.0856775814913674e+20'
+      source_basis: Twice the long bar’s inferred half-length along its major axis.
+      source_locator: Wegg, Gerhard and Portail (2015), two-component long-bar models and abstract
+      source_unit: kpc
       source_url: https://arxiv.org/abs/1504.01401
+      source_value_text: 5.0 ± 0.2
   source: https://arxiv.org/abs/1504.01401
   source_count: 2
   sources:
@@ -11658,14 +11929,15 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Approximate major-axis length of the central stellar bar
 - id: obs:length:scenario-length-fermi-bubbles
   name: Fermi Bubbles
   value: 4.7303652362904e+20
-  description: The Milky Way has two enormous lobes of gamma-ray emission, one above the disk and one below. Together they extend about 50,000 light-years from end to end, roughly half the width of the stellar disk. The [Fermi telescope](https://fermi.gsfc.nasa.gov/overview.html) revealed their shape after researchers separated their glow from other gamma rays across the sky.
+  description: Two vast lobes of [gamma-ray emission](https://arxiv.org/abs/1005.5480) reach above and below the center of the Milky Way. Together they span roughly 50,000 light-years from tip to tip, about half the width often quoted for the Galaxy's stellar disk. Their sharp edges helped astronomers distinguish them from other gamma-ray emission. The lobes may record an earlier outburst from the Galactic Center.
   description_format: markdown
-  summary_short: The Milky Way has two enormous lobes of gamma-ray emission, one above the disk and one below.
-  description_medium: The Milky Way has two enormous lobes of gamma-ray emission, one above the disk and one below. Together they extend about 50,000 light-years from end to end, roughly half the width of the stellar disk. The [Fermi telescope](https://fermi.gsfc.nasa.gov/overview.html) revealed their shape after researchers separated their glow from other gamma rays across the sky.
+  summary_short: Two vast lobes of [gamma-ray emission](https://arxiv.org/abs/1005.5480) reach above and below the center of the Milky Way.
+  description_medium: Two vast lobes of [gamma-ray emission](https://arxiv.org/abs/1005.5480) reach above and below the center of the Milky Way. Together they span roughly 50,000 light-years from tip to tip, about half the width often quoted for the Galaxy's stellar disk. Their sharp edges helped astronomers distinguish them from other gamma-ray emission. The lobes may record an earlier outburst from the Galactic Center.
   description_long: null
   hook: null
   caveats: null
@@ -11680,7 +11952,8 @@ items:
       derivation_note: Add the representative heights of both lobes and convert light-years to meters.
       method: derived
       original_value_text: '473036523629040000000'
-      source_locator: NASA Fermi discovery announcement, characteristic height of each lobe above or below the Galactic Center
+      source_basis: Approximate combined north-to-south span of the gamma-ray lobes, about 25,000 light-years on each side.
+      source_locator: NASA discovery announcement and Su, Slatyer and Finkbeiner (2010), Fig. 1 and angular extent
       source_unit: ly
       source_url: https://www.nasa.gov/universe/nasas-fermi-telescope-finds-giant-structure-in-our-galaxy/
       source_value_text: about 25000
@@ -11867,10 +12140,10 @@ items:
 - id: obs:length:scenario-length-ic-1101
   name: IC 1101
   value: 1.604552342375511e+22
-  description: Deep imaging places a characteristic outer stellar edge of IC 1101 about 260 kiloparsecs from its center, implying a diameter near 1.7 million light-years. This giant galaxy sits at the center of the Abell 2029 cluster, where its faint outskirts blend gradually into surrounding light. The marker follows a particular observational definition of the stellar extent, not a sharp surface or a boundary to all its matter.
+  description: Astronomers traced the main stellar body of IC 1101 to about 1.7 million light-years across. In deep images, its light changes color and fades at a different rate near that boundary. Still fainter stars spread farther into the surrounding cluster. Where the galaxy ends depends on how astronomers distinguish its outer stars from the [intracluster light](https://science.nasa.gov/missions/hubble/hubble-finds-that-ghost-light-among-galaxies-stretches-far-back-in-time/).
   description_format: markdown
-  summary_short: Deep imaging places a characteristic outer stellar edge of IC 1101 about 260 kiloparsecs from its center, implying a diameter near 1.7 million light-years.
-  description_medium: Deep imaging places a characteristic outer stellar edge of IC 1101 about 260 kiloparsecs from its center, implying a diameter near 1.7 million light-years. This giant galaxy sits at the center of the Abell 2029 cluster, where its faint outskirts blend gradually into surrounding light. The marker follows a particular observational definition of the stellar extent, not a sharp surface or a boundary to all its matter.
+  summary_short: Astronomers traced the main stellar body of IC 1101 to about 1.7 million light-years across.
+  description_medium: Astronomers traced the main stellar body of IC 1101 to about 1.7 million light-years across. In deep images, its light changes color and fades at a different rate near that boundary. Still fainter stars spread farther into the surrounding cluster. Where the galaxy ends depends on how astronomers distinguish its outer stars from the [intracluster light](https://science.nasa.gov/missions/hubble/hubble-finds-that-ghost-light-among-galaxies-stretches-far-back-in-time/).
   description_long: null
   hook: null
   caveats: null
@@ -11882,15 +12155,20 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: IC 1101
     source_trace:
+      derivation_note: Double the fiducial edge radius and convert 520 kpc to meters.
       method: derived
       original_value_text: '1.604552342375511e+22'
-      source_url: https://arxiv.org/abs/2607.15340
-  source: https://arxiv.org/abs/2607.15340
+      source_basis: Twice the major-axis radius at the strongest joint change in color, surface brightness and stellar mass density.
+      source_locator: Marrero-de la Rosa et al. (2026 preprint), §§4–5, main-body edge radius from deep imaging of Abell 2029
+      source_unit: kpc
+      source_url: https://arxiv.org/html/2607.15340v1
+      source_value_text: about 260
+  source: https://arxiv.org/html/2607.15340v1
   source_count: 2
   sources:
-  - id: src:https-arxiv-org-abs-2607-15340
-    url: https://arxiv.org/abs/2607.15340
-    title: '2607.15340'
+  - id: src:https-arxiv-org-html-2607-15340v1
+    url: https://arxiv.org/html/2607.15340v1
+    title: 2607.15340v1
     publisher: arxiv.org
     license_text: null
     source_class: secondary_reference
@@ -11908,7 +12186,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Major-axis diameter of the main stellar body at the authors’ chosen profile break
 - id: obs:length:scenario-length-andromeda-distance
   name: Andromeda Distance
   value: 2.37e+22
@@ -11977,16 +12256,21 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Andromeda Gas Halo
     source_trace:
+      derivation_note: Double the representative radius and convert light-years to meters.
       method: derived
       original_value_text: '2.459789922871008e+22'
-      source_url: https://www.stsci.edu/contents/news-releases/2020/news-2020-46
-  source: https://www.stsci.edu/contents/news-releases/2020/news-2020-46
+      source_basis: Twice the 1.3-million-light-year characteristic radius quoted by the observing team. The halo extends farther in some directions.
+      source_locator: Hubble Project AMIGA mission release, 27 August 2020, and Lehner et al. (2020), along different quasar sightlines
+      source_unit: light-years
+      source_url: https://science.nasa.gov/missions/hubble/hubble-maps-giant-halo-around-andromeda-galaxy/
+      source_value_text: about 1.3 million
+  source: https://science.nasa.gov/missions/hubble/hubble-maps-giant-halo-around-andromeda-galaxy/
   source_count: 2
   sources:
-  - id: src:https-www-stsci-edu-contents-news-releases-2020-news-2020-46
-    url: https://www.stsci.edu/contents/news-releases/2020/news-2020-46
-    title: news-2020-46
-    publisher: www.stsci.edu
+  - id: src:https-science-nasa-gov-missions-hubble-hubble-maps-giant-halo-around-andromeda-galaxy
+    url: https://science.nasa.gov/missions/hubble/hubble-maps-giant-halo-around-andromeda-galaxy/
+    title: hubble-maps-giant-halo-around-andromeda-galaxy
+    publisher: NASA
     license_text: null
     source_class: secondary_reference
     source_type: web_page
@@ -12003,14 +12287,15 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Representative full span of Andromeda’s observed circumgalactic gas halo
 - id: obs:length:scenario-length-local-group
   name: Local Group
   value: 9.4607304725808e+22
-  description: The diameter of the Local Group, our galactic neighborhood containing about 50 galaxies bound together by gravity. This group is dominated by the Milky Way and Andromeda galaxies, which together contain 90% of the group's mass. The Local Group is falling toward the Virgo Cluster at 600 km/s due to dark matter's gravitational pull. Despite its name, this group spans millions of light-years and represents our cosmic backyard in the vast universe.
+  description: The Local Group stretches across roughly ten million light-years. The Milky Way and Andromeda anchor it, and much smaller satellite galaxies gather around each. Beyond those dense neighborhoods the galaxies are more widely spaced. Estimates of the group's size depend on which members and outskirts are included. The distance between its two largest galaxies covers about a quarter of this representative span.
   description_format: markdown
-  summary_short: The diameter of the Local Group, our galactic neighborhood containing about 50 galaxies bound together by gravity.
-  description_medium: The diameter of the Local Group, our galactic neighborhood containing about 50 galaxies bound together by gravity. This group is dominated by the Milky Way and Andromeda galaxies, which together contain 90% of the group's mass. The Local Group is falling toward the Virgo Cluster at 600 km/s due to dark matter's gravitational pull. Despite its name, this group spans millions of light-years and represents our cosmic backyard in the vast universe.
+  summary_short: The Local Group stretches across roughly ten million light-years.
+  description_medium: The Local Group stretches across roughly ten million light-years. The Milky Way and Andromeda anchor it, and much smaller satellite galaxies gather around each. Beyond those dense neighborhoods the galaxies are more widely spaced. Estimates of the group's size depend on which members and outskirts are included. The distance between its two largest galaxies covers about a quarter of this representative span.
   description_long: null
   hook: null
   caveats: null
@@ -12025,7 +12310,11 @@ items:
       derivation_note: diameter_light_years*9460730472580800 m/light-year
       method: derived
       original_value_text: '94607304725808000000000'
+      source_basis: Conventional span of the galaxy neighborhood around the Milky Way and Andromeda.
+      source_locator: NASA GSFC Imagine the Universe, Local Group, approximate extent
+      source_unit: light-years
       source_url: https://imagine.gsfc.nasa.gov/features/cosmic/local_group_info.html
+      source_value_text: about 10 million
   source: https://imagine.gsfc.nasa.gov/features/cosmic/local_group_info.html
   source_count: 2
   sources:
@@ -12058,10 +12347,10 @@ items:
 - id: obs:length:scenario-length-porphyrion
   name: Porphyrion
   value: 2.159974307043957e+23
-  description: Porphyrion's two black-hole jets have an estimated total extent of about seven megaparsecs, or twenty-three million light-years; their directly measured projected span is about 6.43 megaparsecs. They carry energy far outside their host galaxy and into the environment of the cosmic web. This measurement follows the extended radio-emitting structure rather than the galaxy's stars, making an outflow from one central engine wider than an entire small group of galaxies.
+  description: Porphyrion's two jets extend about seven megaparsecs from tip to tip after allowing for their likely tilt. On the sky their projected span is a little shorter, about 6.43 megaparsecs. [Radio emission](https://arxiv.org/abs/2409.09233) traces these narrow outflows from a galaxy's central black hole. Together they cover a distance more than twice the representative width of the Local Group.
   description_format: markdown
-  summary_short: Porphyrion's two black-hole jets have an estimated total extent of about seven megaparsecs, or twenty-three million light-years; their directly measured projected span is about 6.43 megaparsecs.
-  description_medium: Porphyrion's two black-hole jets have an estimated total extent of about seven megaparsecs, or twenty-three million light-years; their directly measured projected span is about 6.43 megaparsecs. They carry energy far outside their host galaxy and into the environment of the cosmic web. This measurement follows the extended radio-emitting structure rather than the galaxy's stars, making an outflow from one central engine wider than an entire small group of galaxies.
+  summary_short: Porphyrion's two jets extend about seven megaparsecs from tip to tip after allowing for their likely tilt.
+  description_medium: Porphyrion's two jets extend about seven megaparsecs from tip to tip after allowing for their likely tilt. On the sky their projected span is a little shorter, about 6.43 megaparsecs. [Radio emission](https://arxiv.org/abs/2409.09233) traces these narrow outflows from a galaxy's central black hole. Together they cover a distance more than twice the representative width of the Local Group.
   description_long: null
   hook: null
   caveats: null
@@ -12073,9 +12362,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Porphyrion
     source_trace:
+      conversion_note: Multiply by 3.085677581491367e22 m/Mpc.
       method: derived
       original_value_text: '2.159974307043957e+23'
+      source_basis: Reported characteristic deprojected extent of the two radio jets combined.
+      source_locator: Oei et al. (2024), discovery paper, projected end-to-end radio extent and representative deprojection
+      source_unit: Mpc
       source_url: https://www.nature.com/articles/s41586-024-07879-y
+      source_value_text: about 7
   source: https://www.nature.com/articles/s41586-024-07879-y
   source_count: 2
   sources:
@@ -12099,7 +12393,8 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Approximate deprojected end-to-end extent of the two jets
 - id: obs:length:scenario-length-distance-to-the-virgo-cluster
   name: Distance to the Virgo Cluster
   value: 5.091368009460756e+23
@@ -12153,10 +12448,10 @@ items:
 - id: obs:length:scenario-length-virgo-supercluster
   name: Virgo Supercluster
   value: 9.46e+23
-  description: The approximate 100-million-light-year span of the Virgo (Local) Supercluster, a massive collection of galaxy groups containing thousands of galaxies. This structure contains about 100 galaxy groups and clusters with a total mass of 10^15 solar masses. The Virgo Supercluster is falling toward the Great Attractor, a mysterious region of space that's pulling galaxies toward it. Its irregular disk and halo of galaxy clouds are a large-scale neighborhood, not one gravitationally bound object with a sharply defined surface.
+  description: The Virgo Supercluster is the broad concentration of galaxies around the Virgo Cluster, stretching across roughly one hundred million light-years. The Local Group sits out in its more sparsely populated surroundings. Astronomers can also map the region using how galaxies move. That approach outlines [Laniakea](https://doi.org/10.1038/nature13674), a larger basin that contains our neighborhood.
   description_format: markdown
-  summary_short: The approximate 100-million-light-year span of the Virgo (Local) Supercluster, a massive collection of galaxy groups containing thousands of galaxies.
-  description_medium: The approximate 100-million-light-year span of the Virgo (Local) Supercluster, a massive collection of galaxy groups containing thousands of galaxies. This structure contains about 100 galaxy groups and clusters with a total mass of 10^15 solar masses. The Virgo Supercluster is falling toward the Great Attractor, a mysterious region of space that's pulling galaxies toward it. Its irregular disk and halo of galaxy clouds are a large-scale neighborhood, not one gravitationally bound object with a sharply defined surface.
+  summary_short: The Virgo Supercluster is the broad concentration of galaxies around the Virgo Cluster, stretching across roughly one hundred million light-years.
+  description_medium: The Virgo Supercluster is the broad concentration of galaxies around the Virgo Cluster, stretching across roughly one hundred million light-years. The Local Group sits out in its more sparsely populated surroundings. Astronomers can also map the region using how galaxies move. That approach outlines [Laniakea](https://doi.org/10.1038/nature13674), a larger basin that contains our neighborhood.
   description_long: null
   hook: null
   caveats: null
@@ -12170,14 +12465,18 @@ items:
     source_trace:
       method: derived
       original_value_text: 9.46e23
-      source_url: https://imagine.gsfc.nasa.gov/features/cosmic/local_supercluster_info.html
-  source: https://imagine.gsfc.nasa.gov/features/cosmic/local_supercluster_info.html
+      source_basis: Approximate span of the local concentration of galaxies around Virgo, sensitive to smoothing and membership.
+      source_locator: Tully and Fisher, Nearby Galaxies Atlas, The Virgo Supercluster and Figs. 12–14, approximate characteristic extent
+      source_unit: light-years
+      source_url: https://ned.ipac.caltech.edu/level5/March04/Virgo_cluster/Tully2.html
+      source_value_text: roughly 100 million
+  source: https://ned.ipac.caltech.edu/level5/March04/Virgo_cluster/Tully2.html
   source_count: 2
   sources:
-  - id: src:https-imagine-gsfc-nasa-gov-features-cosmic-local-supercluster-info-html
-    url: https://imagine.gsfc.nasa.gov/features/cosmic/local_supercluster_info.html
-    title: local supercluster info.html
-    publisher: NASA
+  - id: src:https-ned-ipac-caltech-edu-level5-march04-virgo-cluster-tully2-html
+    url: https://ned.ipac.caltech.edu/level5/March04/Virgo_cluster/Tully2.html
+    title: Tully2.html
+    publisher: ned.ipac.caltech.edu
     license_text: null
     source_class: secondary_reference
     source_type: web_page
@@ -12315,9 +12614,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Baryon Acoustic Oscillation Scale
     source_trace:
+      conversion_note: Multiply by 3.085677581491367e22 m/Mpc.
       method: derived
       original_value_text: '4.538723154615652e+24'
+      source_basis: Present-epoch comoving sound-horizon scale at the baryon drag epoch in the Planck baseline cosmology.
+      source_locator: Planck Collaboration VI (2018 release; published 2020), base ΛCDM, sound horizon at the baryon drag epoch, r_drag
+      source_unit: Mpc
       source_url: https://doi.org/10.1051/0004-6361/201833910
+      source_value_text: 147.09 ± 0.26
   source: https://doi.org/10.1051/0004-6361/201833910
   source_count: 2
   sources:
@@ -12341,14 +12645,15 @@ items:
     note: dataset/raw/legacy_yaml/length.yaml
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: Comoving sound horizon at the baryon drag epoch
 - id: obs:length:scenario-length-laniakea-supercluster
   name: Laniakea Supercluster
   value: 4.937084130386188e+24
-  description: The approximate 160-megaparsec diameter of the Laniakea Supercluster, our cosmic home that contains 100,000 galaxies including our Milky Way. This Hawaiian-named structure means 'immeasurable heaven' and is defined by a basin of peculiar galaxy velocities, not by a gravitationally bound boundary. Laniakea contains a mass of 10^17 solar masses and shows how galaxies flow toward its center like water flowing downhill. This supercluster is part of an even larger cosmic web that spans the observable universe.
+  description: Laniakea is a roughly 160-megaparsec-wide region drawn from the motions of nearby galaxies. Astronomers subtract the general expansion of space and reconstruct the remaining flows. A boundary marks where those flows separate, much like a [watershed](https://www.usgs.gov/special-topics/water-science-school/science/watersheds-and-drainage-basins) divides streams headed into different valleys. The Milky Way lies near the edge of this velocity-defined basin.
   description_format: markdown
-  summary_short: The approximate 160-megaparsec diameter of the Laniakea Supercluster, our cosmic home that contains 100,000 galaxies including our Milky Way.
-  description_medium: The approximate 160-megaparsec diameter of the Laniakea Supercluster, our cosmic home that contains 100,000 galaxies including our Milky Way. This Hawaiian-named structure means 'immeasurable heaven' and is defined by a basin of peculiar galaxy velocities, not by a gravitationally bound boundary. Laniakea contains a mass of 10^17 solar masses and shows how galaxies flow toward its center like water flowing downhill. This supercluster is part of an even larger cosmic web that spans the observable universe.
+  summary_short: Laniakea is a roughly 160-megaparsec-wide region drawn from the motions of nearby galaxies.
+  description_medium: Laniakea is a roughly 160-megaparsec-wide region drawn from the motions of nearby galaxies. Astronomers subtract the general expansion of space and reconstruct the remaining flows. A boundary marks where those flows separate, much like a [watershed](https://www.usgs.gov/special-topics/water-science-school/science/watersheds-and-drainage-basins) divides streams headed into different valleys. The Milky Way lies near the edge of this velocity-defined basin.
   description_long: null
   hook: null
   caveats: null
@@ -12363,7 +12668,11 @@ items:
       derivation_note: 160 Mpc * 3.085677581491367e22 m/Mpc
       method: derived
       original_value_text: 4.937084130386187e24
+      source_basis: Approximate width of the region whose reconstructed galaxy flows converge toward a common destination.
+      source_locator: Tully et al. (2014), Nature 513, 71–73, size of the reconstructed basin
+      source_unit: Mpc
       source_url: https://doi.org/10.1038/nature13674
+      source_value_text: about 160
   source: https://doi.org/10.1038/nature13674
   source_count: 2
   sources:
@@ -12394,10 +12703,10 @@ items:
 - id: obs:length:scenario-length-sloan-great-wall
   name: Sloan Great Wall
   value: 1.388554911671115e+25
-  description: The length of the Sloan Great Wall, one of the largest structures in the observable universe. This massive filament contains thousands of galaxies arranged in a wall-like formation. Gott and colleagues estimated its curved length as 450 megaparsecs in present-epoch comoving coordinates, about 1.47 billion light-years. At the epoch seen in its light, the same estimate is about 419 Mpc. Such walls also occur in simulations of standard cosmology; their connected extent depends on how the structure is defined. This structure represents the cosmic web's filamentary nature, where galaxies cluster along vast interconnected threads.
+  description: The Sloan Great Wall stretches about 450 megaparsecs along its curved path on today's [comoving scale](https://arxiv.org/abs/astro-ph/9905116). It emerged when astronomers plotted galaxies from the Sloan Digital Sky Survey using their redshifts to estimate distances. The wall is part of a web of dense regions separated by voids. Its measured length depends on how the survey links neighboring concentrations together.
   description_format: markdown
-  summary_short: The length of the Sloan Great Wall, one of the largest structures in the observable universe.
-  description_medium: The length of the Sloan Great Wall, one of the largest structures in the observable universe. This massive filament contains thousands of galaxies arranged in a wall-like formation. Gott and colleagues estimated its curved length as 450 megaparsecs in present-epoch comoving coordinates, about 1.47 billion light-years. At the epoch seen in its light, the same estimate is about 419 Mpc. Such walls also occur in simulations of standard cosmology; their connected extent depends on how the structure is defined. This structure represents the cosmic web's filamentary nature, where galaxies cluster along vast interconnected threads.
+  summary_short: The Sloan Great Wall stretches about 450 megaparsecs along its curved path on today's [comoving scale](https://arxiv.org/abs/astro-ph/9905116).
+  description_medium: The Sloan Great Wall stretches about 450 megaparsecs along its curved path on today's [comoving scale](https://arxiv.org/abs/astro-ph/9905116). It emerged when astronomers plotted galaxies from the Sloan Digital Sky Survey using their redshifts to estimate distances. The wall is part of a web of dense regions separated by voids. Its measured length depends on how the survey links neighboring concentrations together.
   description_long: null
   hook: null
   caveats: null
@@ -12412,7 +12721,11 @@ items:
       derivation_note: 450 Mpc * 3.085677581491367e22 m/Mpc
       method: derived
       original_value_text: 1.3885549116711151e25
+      source_basis: Approximate curved length on the present-epoch comoving scale inferred from the Sloan redshift survey.
+      source_locator: Gott et al. (2005), A Map of the Universe, Sloan Great Wall curved total length
+      source_unit: Mpc
       source_url: https://arxiv.org/html/astro-ph/0310571v2
+      source_value_text: about 450
   source: https://arxiv.org/html/astro-ph/0310571v2
   source_count: 2
   sources:
@@ -12495,10 +12808,10 @@ items:
 - id: obs:length:scenario-length-hercules-corona-borealis-great-wall
   name: Hercules-Corona Borealis Great Wall
   value: 9.4607304725808e+25
-  description: A reported gamma-ray-burst concentration nicknamed the Hercules-Corona Borealis Great Wall, with a proposed extent of roughly 2,000-3,000 megaparsecs. The marker uses the upper end, about 10 billion light-years; it is not a measured edge of a mapped galaxy wall. Bursts can act as distant tracers of stellar populations, but their rarity and uneven detection make this an intriguing, disputed inference. Studies disagree about whether selection effects can explain the clustering. The question is not whether a visible wall fills this span, but whether sparse flashes reveal an unusually large structure.
+  description: An early study found a concentration of [gamma-ray bursts](https://science.nasa.gov/universe/gamma-ray-bursts/) in the direction of Hercules and Corona Borealis. If the concentration traces one structure, its estimated span could approach ten billion light-years. Each burst is a brief signal from a distant source, so a sparse clustering of flashes supplies the evidence. The existence and extent of a single wall remain disputed.
   description_format: markdown
-  summary_short: A reported gamma-ray-burst concentration nicknamed the Hercules-Corona Borealis Great Wall, with a proposed extent of roughly 2,000-3,000 megaparsecs.
-  description_medium: A reported gamma-ray-burst concentration nicknamed the Hercules-Corona Borealis Great Wall, with a proposed extent of roughly 2,000-3,000 megaparsecs. The marker uses the upper end, about 10 billion light-years; it is not a measured edge of a mapped galaxy wall. Bursts can act as distant tracers of stellar populations, but their rarity and uneven detection make this an intriguing, disputed inference. Studies disagree about whether selection effects can explain the clustering. The question is not whether a visible wall fills this span, but whether sparse flashes reveal an unusually large structure.
+  summary_short: An early study found a concentration of [gamma-ray bursts](https://science.nasa.gov/universe/gamma-ray-bursts/) in the direction of Hercules and Corona Borealis.
+  description_medium: An early study found a concentration of [gamma-ray bursts](https://science.nasa.gov/universe/gamma-ray-bursts/) in the direction of Hercules and Corona Borealis. If the concentration traces one structure, its estimated span could approach ten billion light-years. Each burst is a brief signal from a distant source, so a sparse clustering of flashes supplies the evidence. The existence and extent of a single wall remain disputed.
   description_long: null
   hook: null
   caveats: null
@@ -12511,9 +12824,14 @@ items:
     ingest_source: dataset/raw/legacy_yaml/length.yaml
     legacy_item_name: Hercules-Corona Borealis Great Wall
     source_trace:
+      derivation_note: 3000 Mpc is about 9.8 billion light-years, rounded to 10 billion for the reference.
       method: derived
       original_value_text: 9.4607304725808e25
+      source_basis: Upper end of the originally reported approximate span for a statistical concentration of gamma-ray bursts.
+      source_locator: Horváth et al. (2014), §4 and discussion of spatial clustering of gamma-ray bursts
+      source_unit: Mpc
       source_url: https://arxiv.org/abs/1401.0533
+      source_value_text: 2000–3000
   source: https://arxiv.org/abs/1401.0533
   source_count: 2
   sources:
@@ -12546,10 +12864,10 @@ items:
 - id: obs:length:scenario-length-hubble-radius
   name: Hubble Radius
   value: 1.3623451880516352e+26
-  description: In an expanding universe, distant galaxies generally recede faster than nearby ones. At about 14.4 billion light-years, the present rate of expansion gives a recession speed equal to the speed of light. The [Hubble constant](https://doi.org/10.1051/0004-6361/201833910) sets this radius. Light from beyond that distance can still reach us because the expansion rate has changed while it traveled.
+  description: The Hubble radius is about 14.4 billion light-years for the expansion rate used here. At this distance, the recession speed from [cosmic expansion](https://map.gsfc.nasa.gov/universe/bb_tests_exp.html) equals the speed of light. The radius changes over time. Light we see today can have started beyond it, which is why the observable universe extends much farther than this distance in every direction.
   description_format: markdown
-  summary_short: In an expanding universe, distant galaxies generally recede faster than nearby ones.
-  description_medium: In an expanding universe, distant galaxies generally recede faster than nearby ones. At about 14.4 billion light-years, the present rate of expansion gives a recession speed equal to the speed of light. The [Hubble constant](https://doi.org/10.1051/0004-6361/201833910) sets this radius. Light from beyond that distance can still reach us because the expansion rate has changed while it traveled.
+  summary_short: The Hubble radius is about 14.4 billion light-years for the expansion rate used here.
+  description_medium: The Hubble radius is about 14.4 billion light-years for the expansion rate used here. At this distance, the recession speed from [cosmic expansion](https://map.gsfc.nasa.gov/universe/bb_tests_exp.html) equals the speed of light. The radius changes over time. Light we see today can have started beyond it, which is why the observable universe extends much farther than this distance in every direction.
   description_long: null
   hook: null
   caveats: null
@@ -12564,7 +12882,8 @@ items:
       derivation_note: Divide the exact speed of light by H₀ after converting H₀ to reciprocal seconds.
       method: derived
       original_value_text: '1.3623451880516352e+26'
-      source_locator: Representative expansion rate adopted by the explorer; Planck 2018 reports 67.4 ± 0.5 km/s/Mpc for its baseline model.
+      source_basis: Present radius where recession due to expansion equals the speed of light for the adopted Hubble constant.
+      source_locator: Davis and Lineweaver (2004), §2 and Fig. 1, Hubble sphere. Representative H0 of 68 km/s/Mpc.
       source_unit: km/s/Mpc
       source_url: https://doi.org/10.1071/AS03040
       source_value_text: '68'
@@ -12596,10 +12915,10 @@ items:
 - id: obs:length:scenario-length-jades-gs-z14-0
   name: JADES-GS-z14-0
   value: 3.2018896211402456e+26
-  description: We see JADES-GS-z14-0 as it was about 300 million years after the Big Bang. Its light traveled for roughly 13.5 billion years while space expanded, so the location it came from is now about 34 billion light-years away in the standard expansion model. An [oxygen emission line](https://doi.org/10.3847/1538-4357/adbf1b) has since pinned down how far the light's wavelengths stretched.
+  description: The light from JADES-GS-z14-0 left the galaxy roughly 300 million years after the Big Bang. On today's cosmic distance scale, the original Webb measurement places it about 33.8 billion light-years away. [Follow-up observations with ALMA](https://arxiv.org/abs/2409.20549) sharpened the galaxy's redshift. The distance is much greater than the light's travel time measured in years because space expanded during the journey.
   description_format: markdown
-  summary_short: We see JADES-GS-z14-0 as it was about 300 million years after the Big Bang.
-  description_medium: We see JADES-GS-z14-0 as it was about 300 million years after the Big Bang. Its light traveled for roughly 13.5 billion years while space expanded, so the location it came from is now about 34 billion light-years away in the standard expansion model. An [oxygen emission line](https://doi.org/10.3847/1538-4357/adbf1b) has since pinned down how far the light's wavelengths stretched.
+  summary_short: The light from JADES-GS-z14-0 left the galaxy roughly 300 million years after the Big Bang.
+  description_medium: The light from JADES-GS-z14-0 left the galaxy roughly 300 million years after the Big Bang. On today's cosmic distance scale, the original Webb measurement places it about 33.8 billion light-years away. [Follow-up observations with ALMA](https://arxiv.org/abs/2409.20549) sharpened the galaxy's redshift. The distance is much greater than the light's travel time measured in years because space expanded during the journey.
   description_long: null
   hook: null
   caveats: null
@@ -12614,6 +12933,7 @@ items:
       derivation_note: Integrate c/H(z) from z = 0 to 14.32 using a flat matter-plus-dark-energy model with Planck 2018 parameters H₀ = 67.66 km/s/Mpc and Ωm = 0.311.
       method: derived
       original_value_text: '3.2018896211402456e+26'
+      source_basis: Comoving distance in Planck 2018 cosmology at the original spectroscopic JWST redshift, for comparison with the discovery result.
       source_locator: Carniani et al. (2024), original JWST redshift used for the catalog ruler. Schouws et al. (2025) measured 14.1793 ± 0.0007 with ALMA.
       source_unit: redshift
       source_url: https://www.nature.com/articles/s41586-024-07860-9
@@ -12664,8 +12984,9 @@ items:
       derivation_note: Twice the illustrative present-day particle-horizon radius, then convert to meters and round.
       method: derived
       original_value_text: 8.8e26
+      source_basis: Present proper diameter of the particle horizon in a standard expanding-universe model.
       source_locator: Davis and Lineweaver, particle horizon definition; Planck 2018 parameters for scale
-      source_unit: ly
+      source_unit: light-years
       source_url: https://doi.org/10.1071/AS03040
       source_value_text: about 46.5 billion
   source: https://doi.org/10.1071/AS03040

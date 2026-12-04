@@ -1,10 +1,10 @@
 # Saturn's Rings — model source and limitations
 
-NASA VTAD’s original Saturn globe and ring meshes, retaining their textures and relative proportions. Calibration uses the catalog 280,360 km span to the F ring in the source’s 120,536 km equatorial-diameter units. The model’s outer edge is within 1% of that span. This is a main-ring view; the diffuse E ring and individual particles are not represented.
+NASA VTAD’s original Saturn globe and ring meshes, retaining their textures and relative proportions. Calibration uses the catalog 280,448 km span across the F ring’s dense core in the source’s 120,536 km equatorial-diameter units. The model’s outer edge is within 1% of that span. This is a main-ring view; the diffuse E ring and individual particles are not represented.
 
 ## Scientific and geometric basis
 
-The ringed source spans 2,330.901 source units. The catalog 280,360 km reference is retained as an approximate F-ring span; source physical span is about 280,958 km. [PDS ring statistics](https://pds-rings.seti.org/saturn/saturn_rings_table.html) show that the F ring has a finite, variable radial range; this is not a precision outer boundary. Main rings and globe preserve the source scale. Diffuse distant rings are absent.
+The ringed source spans 2,330.901 source units. The new 280,448 km reference is twice the dense core’s nominal semimajor axis. The source asset’s outer geometry spans about 280,958 km. [PDS ring statistics](https://pds-rings.seti.org/saturn/saturn_rings_table.html) show that the F ring has a finite, variable radial range; this is not a precision outer boundary. Main rings and globe preserve the source scale. Diffuse distant rings are absent.
 
 ## Source, credit and rights
 
