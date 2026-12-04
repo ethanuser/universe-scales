@@ -4,4 +4,4 @@ item_name: Whirlpool Galaxy
 content_status: curated
 ---
 
-The Whirlpool Galaxy (M51) is a grand-design spiral whose companion's gravity helps organize its prominent arms. Its total mass is inferred from orbital speeds, which trace both luminous stars and an extended dark-matter halo. A stellar-only estimate is smaller than this total, so the measurement basis is essential when comparing it with other galaxies.
+The Whirlpool's main spiral, NGC 5194, contains about 54 billion Suns' worth of stars in this estimate. Astronomers used the galaxy's infrared light to infer how much mass belongs to its stellar population. Its smaller companion helps shape the spiral arms so prominent in [Hubble images](https://esahubble.org/images/heic0506a/). The companion has its own stars and mass.

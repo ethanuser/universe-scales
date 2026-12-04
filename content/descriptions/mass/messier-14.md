@@ -4,4 +4,4 @@ item_name: Messier 14
 content_status: curated
 ---
 
-Messier 14 is a globular cluster: a gravitationally bound, roughly spherical swarm of old stars orbiting the Milky Way. Its total mass is estimated from the number and motions of its stars, and depends on the faint stellar population as well as the luminous members. Unlike a galaxy, this cluster contains no comparable dark-matter halo in the usual mass accounting.
+Messier 14 is a [globular cluster](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-14/), a swarm of old stars held together by gravity. Models fit to its stellar motions and density give it about 740,000 times the Sun's mass. The cluster's light comes from its brighter stars, while its gravity also reflects faint stars and stellar remnants.
