@@ -5,4 +5,4 @@ summary_short: One ISDN bearer channel carries voice or data at 64 kbit/s.
 content_status: curated
 ---
 
-An [ISDN](https://en.wikipedia.org/wiki/Integrated_Services_Digital_Network) bearer channel carries 64 kilobits per second, enough for one uncompressed digital telephone call. A basic-rate connection provides two of these channels, so one can carry a phone call while the other carries computer data at the same time. A separate channel handles call setup, leaving the bearer channel's rate available for the call itself.
+An ISDN bearer channel carries 64 kilobits per second, enough for one telephone call encoded with [G.711](https://www.itu.int/rec/T-REC-G.711/en). A basic-rate connection provides two bearer channels, so one can carry a call while the other carries computer data. A separate signaling channel handles call setup and teardown, leaving both bearer channels available for the calls or data they carry.
