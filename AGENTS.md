@@ -88,6 +88,23 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
 - Browser lab checked Markdown-backed entries, both GLBs, their rotations, and the ruler at desktop
   and phone widths. See `handoff/area-volume-1126/REPORT.md` for source and verification details.
 
+## 2026-12-04 fifth Codex round merged (Claude; 11 Codex jobs)
+
+- Every displayed item is now at least a Draft: 2,388 of 2,399 -> 2,401 of 2,401. Drafts finished
+  cell-count, scoville, jerk, current (railgun stub hidden, NSTX 1 MA added), precision and volume.
+  Audits: Length (Challenger Deep, Deimos, LHC, F ring and Sgr A* values plus three unit
+  conversions; model `reference_size` values follow), Mass (17 values, Wikipedia sources
+  replaced), Energy and Information Rate. `new-item-images-1130` added image pairs for the 63
+  items that had none (24 credited, 39 CC0 diagrams). Details per job in `handoff/<job-id>/`.
+- Everest's volume is now Steven Fry's 79 km³ above a 5,170 m base (`draft-volume-1202`). The
+  older model branch that redefined it as rock above 8,000 m (0.83 km³) was dropped; any new
+  Everest model must enclose the 79 km³ footprint.
+- Held back: `codex/draft-speed-1203` (30 Speed drafts, six value changes) overlaps uncommitted
+  Speed race-world work in 32 description files. Reconcile it after that work is committed.
+- Removed the October and November manual Codex worktrees (area2, rigor1, rigor2, deepsky3d,
+  earth3d4, terrain3d2, retry3d, upgrade3d, length3d3, volume3d) and their `briefs/`, `logs/` and
+  run scripts; all of their work had already landed. The pacer is the only Codex runner now.
+
 ## 2026-11-30 fourth Codex round merged (Claude; 19 Codex jobs)
 
 - Drafted 2,048 -> 2,388 of 2,399 (the owner's own 2026-11-26/27 commits had already drafted much
