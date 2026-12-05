@@ -100,7 +100,7 @@
     /* The app's plain sans (like a micrograph's scale label) with tabular figures: every digit
        is the same width, so the number does not jitter, and letters keep their natural shapes. */
     font-family: Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-    font-size: 16px; font-weight: 500; line-height: 1.2;
+    font-size: 18px; font-weight: 500; line-height: 1.2;
     font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1;
     white-space: nowrap;
     border-radius: var(--radius-sm, 4px);
@@ -554,9 +554,20 @@
 /* Closed folds keep their links out of the tab order once they have finished closing. */
 .evidence-fold:not([data-open='true']) > div { visibility: hidden; transition: visibility 0s 300ms; }
 .evidence-box {
-    margin: 6px 0 10px; padding: 10px 12px; border: 0; border-radius: 0;
-    background: color-mix(in srgb, var(--ev) 10%, transparent); font-size: 0.86em; line-height: 1.5;
+    margin: 6px 0 10px; padding: 12px 12px 14px; border: 0; border-radius: 0;
+    /* An opaque tint of the card's own colour: clean on a glass card, not a grey wash. */
+    background: color-mix(in srgb, var(--ev) 8%, var(--bg-primary)); font-size: 0.88em; line-height: 1.55;
 }
+/* The bar's boxes stack as touching bands under the bar, each headed by its icon and name. */
+.evidence-fold[data-group='bar'] > div > .evidence-box { margin: 0; }
+.evidence-box-head {
+    display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
+    color: var(--ev); font-size: 0.78em; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.evidence-box-head svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* While a bar box is open the card drops its bottom padding, so the shading reaches the bottom. */
+:is(.experience-detail, .panel-window__detail) { transition: padding-bottom 300ms ease; }
+:is(.experience-detail, .panel-window__detail):has(> .evidence-fold[data-group='bar'][data-open='true']) { padding-bottom: 0; }
 /* In the card the boxes (and the other-units list) run edge to edge; their text stays in line
    with the prose. --detail-pad-x is the card's side padding; it uses only px, vw and rem, so it
    resolves the same inside a box with a smaller font. */
@@ -586,12 +597,14 @@
     background: color-mix(in srgb, var(--ev) 16%, transparent);
 }
 .evidence-link { display: inline-flex; align-items: center; gap: 3px; color: var(--text-primary); font-weight: 500; text-decoration: none; }
-a.evidence-link:hover { color: var(--accent-color); }
+/* Links in a box take its colour, a little darker than the icon. */
+.evidence-box a.evidence-link, .evidence-box a:not(.evidence-cite) { color: color-mix(in srgb, var(--ev) 78%, var(--text-primary)); text-decoration: none; }
+.evidence-box a.evidence-link:hover, .evidence-box a:not(.evidence-cite):hover { text-decoration: underline; text-underline-offset: 2px; }
 .evidence-where, .evidence-title { color: var(--text-secondary); }
 .evidence-quote, .evidence-figure { display: block; margin-top: 2px; color: var(--text-secondary); }
 .evidence-quote { font-style: italic; }
 .evidence-derivation { overflow-x: auto; }
-.evidence-bar { display: flex; gap: 2px; margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--border-color); }
+.evidence-bar { display: flex; gap: 2px; margin-top: 14px; padding: 8px 0; border-top: 1px solid var(--border-color); }
 .evidence-toggle {
     display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0;
     border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ev); cursor: pointer;
@@ -602,10 +615,20 @@ a.evidence-link:hover { color: var(--accent-color); }
 .evidence-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* Inside the 3D model's box: its note, sources, steps, then source notes and code on demand. */
 .evidence-model-note { margin: 0 0 8px; }
-.evidence-section { margin: 8px 0; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--ev) 25%, transparent); }
+.evidence-section { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--ev) 18%, transparent); }
+/* A model's credits read as one line each: the linked name, then who made it and the licence. */
+.evidence-section .evidence-entry { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.evidence-section .evidence-entry + .evidence-entry { margin-top: 4px; padding-top: 0; border-top: 0; }
+.evidence-section .evidence-title { font-size: 0.94em; }
 .evidence-steps { margin: 8px 0 0; padding-left: 1.3em; color: var(--text-secondary); }
 .evidence-steps li + li { margin-top: 2px; }
-.evidence-subbar { display: flex; gap: 2px; margin-top: 8px; }
+.evidence-subbar { display: flex; gap: 6px; margin-top: 12px; }
+.evidence-toggle.has-label {
+    width: auto; height: 26px; padding: 0 9px 0 7px; gap: 5px; font: inherit; font-size: 0.92em; font-weight: 500;
+    background: color-mix(in srgb, var(--ev) 12%, transparent);
+}
+.evidence-toggle.has-label svg { width: 14px; height: 14px; }
+.evidence-toggle.has-label[aria-expanded='true'] { background: color-mix(in srgb, var(--ev) 24%, transparent); }
 .evidence-loading { color: var(--text-secondary); }
 .evidence-notes { max-height: 320px; overflow: auto; }
 .evidence-notes :is(h1, h2, h3) { font-size: 1em; margin: 8px 0 4px; }
