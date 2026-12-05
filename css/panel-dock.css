@@ -130,7 +130,7 @@
         display: block; position: relative; z-index: 3; height: 0;
     }
     .panel-dock-closer .panel-dock-button {
-        position: absolute; top: 8px; right: -8px; width: 28px; height: 28px; border-radius: 50%;
+        position: absolute; top: -6px; right: -10px; width: 28px; height: 28px; border-radius: 50%;
         background: color-mix(in srgb, var(--bg-elevated) 88%, transparent); color: var(--text-primary);
         box-shadow: var(--shadow-sm); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     }
@@ -139,7 +139,7 @@
     /* --- Dock preview while a card is dragged to a side edge ------------------------------ */
     body.is-panel-dragging .panel-dock-preview[data-side='left'],
     body.is-panel-dragging .panel-dock-preview[data-side='right'] {
-        display: block; position: fixed; z-index: 2290; top: var(--app-bar-height); bottom: 0; width: var(--app-panel-width);
+        display: block; position: fixed; z-index: 2290; top: 0; bottom: 0; width: var(--app-panel-width);
         background: color-mix(in srgb, var(--accent-color) 12%, transparent); border: 2px dashed var(--accent-color);
         box-sizing: border-box; pointer-events: none;
     }
@@ -159,7 +159,8 @@
 body[data-panel-mode='float'] .app-main > .experience .experience-detail {
     padding-left: max(20px, calc((var(--panel-card-w) - 75ch) / 2)); padding-right: max(20px, calc((var(--panel-card-w) - 75ch) / 2));
 }
-.panel-window__detail { padding-left: max(20px, calc((100vw - 75ch) / 2)); padding-right: max(20px, calc((100vw - 75ch) / 2)); }
+/* Percent padding is a share of the window's width, scrollbar left out. */
+.panel-window__detail { padding-left: max(20px, calc((100% - 75ch) / 2)); padding-right: max(20px, calc((100% - 75ch) / 2)); }
 body[data-panel-mode='float'] .app-main > .experience .experience-detail :is(p, li), .panel-window__detail :is(p, li) { max-width: none; }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -178,7 +179,7 @@ body.panel-window { margin: 0; height: 100%; overflow: auto; background: var(--b
     border-bottom: 1px solid var(--border-color); background: var(--bg-elevated);
 }
 .panel-window__name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-weight: 500; font-size: var(--text-sm); }
-.panel-window__detail { box-sizing: border-box; max-height: none; padding: 20px; border: 0; }
+.panel-window__detail { box-sizing: border-box; max-height: none; padding-top: 20px; padding-bottom: 20px; border: 0; }
 .panel-window .panel-dock-button {
     display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0;
     border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); cursor: pointer;

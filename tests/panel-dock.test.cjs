@@ -42,7 +42,7 @@ function load(stored = {}, width = 1280, extra = {}) {
     const context = {
         window, document, JSON, timers,
         MutationObserver: class { observe() {} },
-        requestAnimationFrame: fn => fn(),
+        requestAnimationFrame: fn => fn(), queueMicrotask: fn => fn(),
         setInterval: fn => { timers.push(fn); return timers.length; }, clearInterval() {},
         localStorage: { getItem: k => storage[k] ?? null, setItem: (k, v) => { storage[k] = String(v); } },
         getComputedStyle: () => ({ getPropertyValue: () => '56px' })
@@ -84,7 +84,7 @@ test('closing a pinned panel unpins it, and it reopens as auto-hide', () => {
     assert.equal(dock.mode, 'auto');
 });
 
-test('auto-hide opens on a selection and closes while the view moves', () => {
+test('auto-hide opens on a selection and closes when the explorer lets go of it', () => {
     const { dock, body } = load();
     dock.reveal();
     assert.ok(dock.open);
@@ -93,14 +93,15 @@ test('auto-hide opens on a selection and closes while the view moves', () => {
     assert.ok(!dock.open);
 });
 
-test('a hidden card stays hidden until asked for, and docking returns to the last docked mode', () => {
+test('closing a card hands over to a closed side panel, which the next selection opens', () => {
     const { dock } = load({ 'scale-panel-mode': 'pinned' });
     dock.setMode('float');
     assert.ok(dock.open);
     dock.toggle();
+    assert.equal(dock.mode, 'auto');
     assert.ok(!dock.open);
     dock.reveal();
-    assert.ok(!dock.open);
+    assert.ok(dock.open);
     dock.setSide('right');
     assert.equal(dock.side, 'right');
 });
@@ -111,7 +112,7 @@ test('phones keep their sheet: selections do not slide a panel in', () => {
     assert.ok(!dock.open);
 });
 
-test('a popped-out window hides the panel in the page and gives it back when closed', () => {
+test('a popped-out window hides the panel in the page; closing it leaves a closed side panel', () => {
     const { dock, window, timers, storage } = load({ 'scale-panel-mode': 'pinned' });
     dock.setMode('window');
     assert.equal(dock.mode, 'window');
@@ -119,22 +120,19 @@ test('a popped-out window hides the panel in the page and gives it back when clo
     assert.equal(storage['scale-panel-mode'], 'pinned');
     window.opened[0].close();
     timers.forEach(fn => fn());
-    assert.equal(dock.mode, 'pinned');
+    assert.equal(dock.mode, 'auto');
+    assert.ok(!dock.open);
+    dock.reveal();
+    assert.ok(dock.open);
 });
 
-test('where Picture-in-Picture windows exist, the panel gets an always-on-top one', async () => {
-    const head = { append() {} };
-    const pip = { closed: false, document: { head, createElement: () => ({}) }, addEventListener() {}, close() { this.closed = true; } };
-    let setUp = null;
+test('the window is a plain pop-up, even where Picture-in-Picture windows exist (they cap the size)', () => {
     const { dock, window } = load({ 'scale-panel-mode': 'auto' }, 1280, {
-        documentPictureInPicture: { requestWindow: async () => pip },
-        PanelWindowSetup: (win, host) => { setUp = [win, host]; win.PanelWindow = { show() {} }; }
+        documentPictureInPicture: { requestWindow: async () => { throw new Error('not used'); } }
     });
     dock.setMode('window');
-    await new Promise(resolve => setImmediate(resolve));
     assert.equal(dock.mode, 'window');
-    assert.equal(setUp[0], pip);
-    assert.equal(window.opened.length, 0);
+    assert.equal(window.opened.length, 1);
 });
 
 test('the panel carries its own controls, so Options has no panel section', () => {
