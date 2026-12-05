@@ -58,15 +58,28 @@ test('new visitors start in auto-hide; an older shown panel becomes pinned', () 
     assert.equal(load({ 'scale-panel-mode': 'float' }).dock.mode, 'float');
 });
 
-test('the panel button swaps pinned and auto-hide, and remembers it', () => {
+test('the pin in the panel swaps pinned and auto-hide, and remembers it', () => {
     const { dock, body, storage } = load({ 'scale-panel-mode': 'pinned' });
-    dock.toggle();
+    dock.setPinned(false);
     assert.equal(dock.mode, 'auto');
     assert.equal(body.dataset.panelMode, 'auto');
     assert.equal(storage['scale-panel-mode'], 'auto');
-    dock.toggle();
+    assert.ok(dock.open);
+    dock.setPinned(true);
     assert.equal(dock.mode, 'pinned');
     assert.equal(storage['scale-panel-hidden'], 'false');
+});
+
+test('P and the edge tab close and reopen a pinned panel without unpinning it', () => {
+    const { dock } = load({ 'scale-panel-mode': 'pinned' });
+    assert.ok(dock.open);
+    dock.toggle();
+    assert.equal(dock.mode, 'pinned');
+    assert.ok(!dock.open);
+    dock.toggle();
+    assert.ok(dock.open);
+    dock.setMode('side');
+    assert.equal(dock.mode, 'pinned');
 });
 
 test('auto-hide opens on a selection and closes while the view moves', () => {
@@ -124,6 +137,6 @@ test('where Picture-in-Picture windows exist, the panel gets an always-on-top on
 
 test('Options lists every panel mode and both sides', () => {
     const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-    for (const value of ['pinned', 'auto', 'float', 'window']) assert.match(html, new RegExp(`id="panel-mode-toggle"[\\s\\S]*data-value="${value}"`));
+    for (const value of ['side', 'float', 'window']) assert.match(html, new RegExp(`id="panel-mode-toggle"[\\s\\S]*data-value="${value}"`));
     for (const value of ['left', 'right']) assert.match(html, new RegExp(`id="panel-side-toggle"[\\s\\S]*data-value="${value}"`));
 });
