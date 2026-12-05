@@ -278,6 +278,8 @@
     }
     function moveDrag(event) {
         if (!drag) return;
+        // The button came up somewhere the release was not reported (outside the window, say).
+        if (event.buttons === 0) { endDrag(); return; }
         if (!drag.moved) {
             if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < 4) return;
             drag.moved = true;
@@ -321,6 +323,12 @@
     bar.addEventListener('pointermove', moveDrag);
     bar.addEventListener('pointerup', endDrag);
     bar.addEventListener('pointercancel', endDrag);
+    // A release must always end the drag: the pointer may be let go at or past the window's edge
+    // (exactly where a card is docked), or lose its capture, and the bar then never hears it.
+    bar.addEventListener('lostpointercapture', endDrag);
+    window.addEventListener('pointerup', endDrag, true);
+    window.addEventListener('pointercancel', endDrag, true);
+    window.addEventListener('blur', endDrag);
     bar.addEventListener('click', event => {
         const act = event.target.closest('button')?.dataset.act;
         if (act === 'float') setMode('float');
@@ -360,9 +368,10 @@
             body.classList.add('is-resizing', 'is-panel-dragging');
             event.preventDefault();
         });
-        edge.addEventListener('pointermove', event => { if (resize) resizeTo(event); });
+        edge.addEventListener('pointermove', event => { if (resize) { if (event.buttons === 0) endResize(); else resizeTo(event); } });
         edge.addEventListener('pointerup', endResize);
         edge.addEventListener('pointercancel', endResize);
+        edge.addEventListener('lostpointercapture', endResize);
     }
     // A double click on the bottom-right corner returns the card to its usual size.
     edges.find(edge => edge.dataset.dir === 'se').addEventListener('dblclick', () => { rect = { x: rect.x, y: rect.y }; placeCard(); write(KEYS.rect, JSON.stringify(rect)); });

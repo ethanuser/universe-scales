@@ -93,8 +93,7 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
 - `js/panel-dock.js` and `css/panel-dock.css` (rebuilt 2026-12-05): the description is one card
   over the view, never a grid column. It is docked against the left or right edge (`mode` 'auto':
   the same card with the same header, flush against its side from the toolbar or top to the
-  bottom, square with no border on the window side (owner, 2026-12-05), its width the panel
-  resizer on its inner edge) or floating where it was left ('float'),
+  bottom, with no border on the window side, its width the panel resizer on its inner edge) or floating where it was left ('float'),
   or popped out ('window'). There is no separate side-panel look any more. Pin is a
   flag, not a mode (`scale-panel-pinned`, default off): unpinned, the card hides when the explorer
   lets go of the item (a docked card slides to its side over 520 ms, a floating one fades);
@@ -136,7 +135,11 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
 - Card controls live in the card's header, docked or floating: Pin, then Move to the other side and
   Float (docked) or Dock (floating, icon showing the side), Pop out and Close. The header drags:
   pull a docked card off to float it, drop a floating one on a window side to dock it; a double
-  click swaps the two. `PanelDock.tools()` and `closer()` now return null. The edge tabs are gone. The chart view keeps its own toolbar
+  click swaps the two. `PanelDock.tools()` and `closer()` now return null. The card is square in
+  both modes (owner, 2026-12-05; rounded corners also let square ones show through the blur while
+  it faded). A drag ends on any release: the bar's pointerup, a window-level pointerup or cancel,
+  lost capture, window blur, or a move with no button down, since a release at or past the window
+  edge (where docking happens) often never reached the bar. The edge tabs are gone. The chart view keeps its own toolbar
   panel button. Tooltips are short (one to three words, key in brackets); keep new ones that way.
 - Units list (`formatValueInUnit`): each value stays in its listed unit. In SI notation it shows
   plain digits from 0.001 to under a million and scientific notation otherwise, never a prefix
