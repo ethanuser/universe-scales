@@ -32,14 +32,21 @@ function load(stored = {}, width = 1280) {
         querySelector: () => null, querySelectorAll: () => [],
         getElementById: () => null, addEventListener() {}
     };
-    const window = { innerWidth: width, innerHeight: 800, addEventListener() {} };
+    const timers = [];
+    const window = {
+        innerWidth: width, innerHeight: 800, addEventListener() {}, opened: [],
+        open(url) { const popup = { url, closed: false, close() { this.closed = true; }, addEventListener() {} }; this.opened.push(popup); return popup; }
+    };
     const context = {
-        window, document, JSON,
+        window, document, JSON, timers,
+        MutationObserver: class { observe() {} },
+        requestAnimationFrame: fn => fn(),
+        setInterval: fn => { timers.push(fn); return timers.length; }, clearInterval() {},
         localStorage: { getItem: k => storage[k] ?? null, setItem: (k, v) => { storage[k] = String(v); } },
         getComputedStyle: () => ({ getPropertyValue: () => '56px' })
     };
     vm.runInNewContext(source, context);
-    return { dock: window.PanelDock, body, storage };
+    return { dock: window.PanelDock, body, storage, window, timers };
 }
 
 test('new visitors start in auto-hide; an older shown panel becomes pinned', () => {
@@ -87,8 +94,19 @@ test('phones keep their sheet: selections do not slide a panel in', () => {
     assert.ok(!dock.open);
 });
 
+test('a popped-out window hides the panel in the page and gives it back when closed', () => {
+    const { dock, window, timers, storage } = load({ 'scale-panel-mode': 'pinned' });
+    dock.setMode('window');
+    assert.equal(dock.mode, 'window');
+    assert.equal(window.opened[0].url, 'panel.html');
+    assert.equal(storage['scale-panel-mode'], 'pinned');
+    window.opened[0].close();
+    timers.forEach(fn => fn());
+    assert.equal(dock.mode, 'pinned');
+});
+
 test('Options lists every panel mode and both sides', () => {
     const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-    for (const value of ['pinned', 'auto', 'float']) assert.match(html, new RegExp(`id="panel-mode-toggle"[\\s\\S]*data-value="${value}"`));
+    for (const value of ['pinned', 'auto', 'float', 'window']) assert.match(html, new RegExp(`id="panel-mode-toggle"[\\s\\S]*data-value="${value}"`));
     for (const value of ['left', 'right']) assert.match(html, new RegExp(`id="panel-side-toggle"[\\s\\S]*data-value="${value}"`));
 });
