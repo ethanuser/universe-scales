@@ -93,11 +93,24 @@
             holder.textContent = `\\(${tex}\\)`;
             entry.holder = holder;
             stage.append(holder);
-            return root.MathJax.typesetPromise([holder]).then(() => {
+            return batch(holder).then(() => {
                 entry.node = holder.querySelector('mjx-container');
             });
         }).catch(() => {});
         return entry;
+    }
+    // Everything asked for in one task is typeset in one MathJax pass, not one pass each.
+    let pending = null;
+    function batch(holder) {
+        if (!pending) {
+            const holders = [];
+            pending = { holders, done: Promise.resolve().then(() => {
+                pending = null;
+                return root.MathJax.typesetPromise(holders);
+            }) };
+        }
+        pending.holders.push(holder);
+        return pending.done;
     }
 
     function fill(span, entry) {
@@ -119,23 +132,50 @@
             else entry.ready?.then(() => fill(span, entry));
         }
     }
-    // For a label redrawn often (the scale bar): show the value typeset at once if cached; else
-    // keep the last typeset value until this one is ready (plain text only the first time).
+    // For a label redrawn often (the scale bar). Typesetting a new value every zoom frame is too
+    // slow, so the leading number is set as text in MathJax's own font, and only the rest (the
+    // ×10ⁿ part and the unit, which change rarely) is typeset and cached. Until a new rest is
+    // ready the last one stays (plain text only the very first time). Other shapes of TeX (roots)
+    // are typeset whole, at most a few times a second.
+    const LEAD = /^(-?\d[\d.]*(?:\{,\}\d+)*)(?![\d^])/;
+    let throttleAt = 0;
     function show(el, tex, fallbackHTML) {
         if (el.dataset.tex === tex) return;
         el.dataset.tex = tex;
-        const entry = typeset(tex);
-        const put = () => {
+        const lead = tex.match(LEAD);
+        const rest = lead ? tex.slice(lead[0].length) : tex;
+        const restTex = lead ? (/^\\times/.test(rest) ? `{}${rest}` : rest) : tex;
+        const put = entry => {
             if (el.dataset.tex !== tex || !entry.node) return;
             const clone = entry.node.cloneNode(true);
             clone.removeAttribute('tabindex');
             clone.removeAttribute('ctxtmenu_counter');
-            el.replaceChildren(clone);
+            if (lead) {
+                const num = document.createElement('span');
+                num.className = 'unit-math-num';
+                num.style.fontSize = entry.node.style.fontSize || '123.5%';
+                num.textContent = lead[1].replace(/\{,\}/g, ',').replace(/^-/, '\u2212');
+                el.replaceChildren(num, clone);
+            } else el.replaceChildren(clone);
             el.dataset.typeset = 'true';
         };
-        if (entry.node) return put();
+        const cached = cache.get(restTex);
+        if (cached?.node) return put(cached);
         if (!el.dataset.typeset) el.innerHTML = fallbackHTML;
-        entry.ready?.then(put);
+        if (!lead) {
+            // Whole-value TeX: wait out a burst of zoom frames, then typeset the latest one.
+            clearTimeout(el._unitMathTimer);
+            const wait = Math.max(0, throttleAt - performance.now());
+            el._unitMathTimer = setTimeout(() => {
+                if (el.dataset.tex !== tex) return;
+                throttleAt = performance.now() + 150;
+                const entry = typeset(restTex);
+                entry.ready?.then(() => put(entry));
+            }, wait);
+            return;
+        }
+        const entry = typeset(restTex);
+        entry.ready?.then(() => put(entry));
     }
 
     // Unit symbols written after a number in prose ("27,000 N", "200 m^2", "15 °C"). Symbols that

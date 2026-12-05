@@ -851,7 +851,6 @@ class UniversalScales {
             `<span class="unit-list__value">${this.formatValueInUnitHTML(baseValue, unit)}</span>` +
             `<span class="unit-list__name">${this.escapeHtml(unit.name)}</span>`).join('');
         globalThis.UnitMath?.hydrate(anchor);
-        globalThis.UnitMath?.hydrate(list);
         const toggle = document.createElement('button');
         toggle.type = 'button';
         toggle.className = 'unit-toggle';
@@ -863,6 +862,8 @@ class UniversalScales {
         anchor.unitList = list;
         const sync = () => {
             list.hidden = !this.unitListOpen;
+            // Typeset only once shown, so a closed list costs nothing per item.
+            if (!list.hidden) globalThis.UnitMath?.hydrate(list);
             toggle.setAttribute('aria-expanded', String(this.unitListOpen));
             toggle.title = this.unitListOpen ? 'Hide units' : 'Other units';
             toggle.setAttribute('aria-label', toggle.title);
