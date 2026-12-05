@@ -88,6 +88,22 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
 - Browser lab checked Markdown-backed entries, both GLBs, their rotations, and the ruler at desktop
   and phone widths. See `handoff/area-volume-1126/REPORT.md` for source and verification details.
 
+## 2026-12-04 description panel modes (Claude)
+
+- `js/panel-dock.js` and `css/panel-dock.css`: the description panel is Pinned (beside the view,
+  as before), Auto-hide (slides over the view on an explicit selection, hides on wheel, drag or
+  pinch on the stage, and leaves an edge handle with the item's name) or Card (fixed, dragged by
+  its header bar, resized from its corner). Options has segmented choices for the mode and for the
+  docked side (left or right). The toolbar button and P swap Pinned and Auto-hide, or show and
+  hide a Card. Dragging a docked panel's top strip tears it off as a card; dropping a card on a
+  side edge docks it there in the last docked mode. Keys: `scale-panel-mode`, `scale-panel-side`,
+  `scale-panel-dock`, `scale-panel-card`; an old `scale-panel-hidden=false` migrates to Pinned and
+  new visitors start in Auto-hide. Phones (700 px and narrower) keep their sheet.
+- The controller asks `PanelDock` for `is-panel-hidden` (every mode but Pinned drops the grid
+  column) and reveals the panel only for selections made after the explorer opens
+  (`panelReady`). The chart view uses its docked panel when Pinned and its floating tooltip
+  otherwise, on either side. Tests: `tests/panel-dock.test.cjs`. Pop-out window is next.
+
 ## 2026-12-04 fifth Codex round merged (Claude; 11 Codex jobs)
 
 - Every displayed item is now at least a Draft: 2,388 of 2,399 -> 2,401 of 2,401. Drafts finished

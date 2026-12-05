@@ -457,6 +457,7 @@
                 if (this.fullscreenButton?.id !== 'fullscreen-toggle') this.fullscreenButton = null;
             };
             this.clock.reset();
+            this.panelReady = false;
             this.renderer = ScaleRenderers[this.config[1]](this);
             // A linked item opens selected; otherwise radial explorers open unlocked around it.
             if (this.renderer.overview && !this.openLinked && !this.explicitSelection) {
@@ -464,11 +465,21 @@
                 this.renderer.overview(this.index);
             } else this.focus(this.index);
             this.openLinked = false;
+            // Selections from here on are the visitor's: they bring an auto-hidden panel back.
+            this.panelReady = true;
+            window.PanelDock?.sync();
         }
         panelHidden() {
+            if (window.PanelDock) return window.PanelDock.mode !== 'pinned';
             try { return localStorage.getItem('scale-panel-hidden') === 'true'; } catch { return false; }
         }
         togglePanel(force) {
+            // Pinned and auto-hide swap, or a floating card shows and hides (js/panel-dock.js).
+            if (window.PanelDock && force === undefined) {
+                window.PanelDock.toggle();
+                requestAnimationFrame(() => this.renderer?.render(this.clock.time));
+                return;
+            }
             const hidden = force ?? !this.host.classList.contains('is-panel-hidden');
             this.host.classList.toggle('is-panel-hidden', hidden);
             this.panelButton?.setAttribute('aria-pressed', String(!hidden));
@@ -627,6 +638,8 @@
                 } catch {}
             }
             this.select.value = this.index;
+            window.PanelDock?.setItem(this.item.name);
+            if (frame && this.panelReady) window.PanelDock?.reveal();
             if (this.pickerCurrent) this.pickerCurrent.textContent = this.item.name;
             this.pickerToggle?.setAttribute('aria-label', `Choose item, currently ${this.item.name}`);
             this.pickerButtons?.forEach((option, optionIndex) => {
