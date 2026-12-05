@@ -1,7 +1,7 @@
 /* Description panel modes (js/panel-dock.js): pinned beside the view on either side, auto-hidden
    over it, or a floating card. Panels on a window edge stay square; the floating card is rounded.
    Phones keep their own sheet, so everything here is for wider windows. */
-.panel-dock-bar, .panel-dock-edge, .panel-dock-handle, .panel-dock-preview { display: none; }
+.panel-dock-bar, .panel-dock-edge, .panel-dock-preview { display: none; }
 
 @media (min-width: 701px) {
     /* --- Pinned on the right ------------------------------------------------------------- */
@@ -30,7 +30,8 @@
         width: var(--app-panel-width); min-width: 0; height: auto;
         background: var(--bg-primary); box-shadow: var(--shadow-lg);
         transform: translateX(-100%); visibility: hidden;
-        transition: transform var(--motion) var(--ease), visibility 0s var(--motion), padding-top var(--motion) var(--ease);
+        /* Closing glides out slowly, so the panel leaving does not startle; opening stays quick. */
+        transition: transform 520ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 520ms, padding-top var(--motion) var(--ease);
     }
     body[data-panel-mode='auto'][data-panel-side='right'] .app-main > .experience .experience-detail {
         left: auto; right: 0; transform: translateX(100%); border-right: 0; border-left: 1px solid var(--border-color);
@@ -122,41 +123,18 @@
     body:not([data-panel-mode='float']) .app.is-bar-hidden .app-main > .experience.experience--spatial .experience-detail { padding-top: 20px; }
     .app-main > .experience.experience--spatial .experience-detail { transition: padding-top var(--motion) var(--ease); }
 
-    /* --- The edge tab: flush under the toolbar (or the window top), it opens a closed side panel or
-       card and, on an open side panel, rides the panel's edge pointing back to close it. It glides
-       with the toolbar. ------------------------------------------------------------------------ */
-    body:not([data-experience='log'])[data-panel-mode='auto'] .panel-dock-handle,
-    body:not([data-experience='log'])[data-panel-mode='pinned'] .panel-dock-handle,
-    body:not([data-experience='log']):not(.is-panel-open)[data-panel-mode='float'] .panel-dock-handle {
-        display: inline-flex; position: fixed; z-index: 2300; top: var(--app-bar-height); left: 0;
-        align-items: center; gap: 6px; max-width: 220px; height: 32px; padding: 0 12px 0 8px; box-sizing: border-box;
-        border: solid var(--border-color); border-width: 0 1px 1px 0; border-radius: 0 0 var(--radius-md) 0;
-        background: var(--bg-elevated); color: var(--text-secondary); box-shadow: var(--shadow-sm); outline: none;
-        font: inherit; font-size: var(--text-sm); cursor: pointer;
-        transition: top var(--motion) var(--ease), left var(--motion) var(--ease), right var(--motion) var(--ease),
-            color var(--motion-fast) var(--ease), background var(--motion-fast) var(--ease);
+    /* --- Close: a round button in the side panel's top corner, over the image. P and selecting
+       an item bring the panel back. ------------------------------------------------------------ */
+    .panel-dock-closer { display: none; }
+    body:not([data-experience='log']):is([data-panel-mode='auto'], [data-panel-mode='pinned']) .panel-dock-closer {
+        display: block; position: relative; z-index: 3; height: 0;
     }
-    body:has(.app.is-bar-hidden) .panel-dock-handle { top: 0 !important; }
-    body.is-resizing .panel-dock-handle, body.is-bar-dragging .panel-dock-handle { transition: none !important; }
-    body.is-panel-open:is([data-panel-mode='auto'], [data-panel-mode='pinned']) .panel-dock-handle { left: var(--app-panel-width); padding: 0 8px; }
-    body.is-panel-open .panel-dock-handle__name { display: none; }
-    .panel-dock-handle svg { transition: rotate var(--motion) var(--ease); }
-    body.is-panel-open .panel-dock-handle svg { rotate: 180deg; }
-    /* On the right the tab mirrors: open towards the left, its free corner at the bottom left.
-       (html raises it above the per-mode rules that place the tab.) */
-    html body[data-panel-side='right'][data-panel-mode] .panel-dock-handle {
-        left: auto !important; right: 0; flex-direction: row-reverse; padding: 0 8px 0 12px;
-        border-width: 0 0 1px 1px; border-radius: 0 0 0 var(--radius-md);
+    .panel-dock-closer .panel-dock-button {
+        position: absolute; top: 8px; right: -8px; width: 28px; height: 28px; border-radius: 50%;
+        background: color-mix(in srgb, var(--bg-elevated) 88%, transparent); color: var(--text-primary);
+        box-shadow: var(--shadow-sm); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     }
-    body[data-panel-side='right'] .panel-dock-handle svg { rotate: 180deg; }
-    html body.is-panel-open[data-panel-side='right']:is([data-panel-mode='auto'], [data-panel-mode='pinned']) .panel-dock-handle { right: var(--app-panel-width); padding: 0 8px; }
-    body.is-panel-open[data-panel-side='right'] .panel-dock-handle svg { rotate: 0deg; }
-    /* Hover tints the tab, and the keyboard ring sits inside it, so both keep the tab's own shape:
-       square where it meets the toolbar and the window or panel edge, one rounded free corner. */
-    .panel-dock-handle:hover { color: var(--text-primary); background: var(--bg-secondary); }
-    .panel-dock-handle:focus-visible { box-shadow: inset 0 0 0 2px var(--accent-color); }
-    .panel-dock-handle svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .panel-dock-handle__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .panel-dock-closer .panel-dock-button:hover { background: var(--bg-elevated); }
 
     /* --- Dock preview while a card is dragged to a side edge ------------------------------ */
     body.is-panel-dragging .panel-dock-preview[data-side='left'],
@@ -190,7 +168,7 @@ body[data-panel-mode='float'] .app-main > .experience .experience-detail :is(p, 
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .app-main > .experience .experience-detail, .panel-dock-handle { transition: none !important; }
+    .app-main > .experience .experience-detail { transition: none !important; }
 }
 
 /* --- The panel in its own window (panel.html) ------------------------------------------------ */

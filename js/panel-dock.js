@@ -44,11 +44,11 @@
     // the same controls in their status row instead (PanelDock.tools), under the image.
     const bar = document.createElement('div');
     bar.className = 'panel-dock-bar';
-    bar.title = 'Drag to move, or onto a side edge to dock';
-    bar.innerHTML = `${button('dock', 'Move to the side panel', ICONS.left)}${button('window', 'Open in its own window', ICONS.window)}${button('close', 'Hide the card (P)', ICONS.close)}`;
+    bar.title = 'Drag to move';
+    bar.innerHTML = `${button('dock', 'Side panel', ICONS.left)}${button('window', 'Pop out', ICONS.window)}${button('close', 'Hide (P)', ICONS.close)}`;
     const tools = document.createElement('span');
     tools.className = 'panel-dock-tools';
-    tools.innerHTML = `${button('pin', 'Pin the panel open', ICONS.pin)}${button('side', 'Move the panel to the right', ICONS.right)}${button('float', 'Float as a card', ICONS.float)}${button('window', 'Open in its own window', ICONS.window)}`;
+    tools.innerHTML = `${button('pin', 'Pin', ICONS.pin)}${button('side', 'Move right', ICONS.right)}${button('float', 'Float', ICONS.float)}${button('window', 'Pop out', ICONS.window)}`;
     // The card resizes from every edge and corner.
     const edges = ['n', 'e', 's', 'w', 'ne', 'se', 'sw', 'nw'].map(dir => {
         const el = document.createElement('div');
@@ -56,13 +56,13 @@
         el.dataset.dir = dir;
         return el;
     });
-    const handle = document.createElement('button');
-    handle.type = 'button';
-    handle.className = 'panel-dock-handle';
-    handle.innerHTML = `${ICONS.chevron}<span class="panel-dock-handle__name"></span>`;
+    // A side panel's close button, in its top corner (placed by the explorer, like the tools).
+    const closer = document.createElement('div');
+    closer.className = 'panel-dock-closer';
+    closer.innerHTML = button('close', 'Close (P)', ICONS.close);
     const preview = document.createElement('div');
     preview.className = 'panel-dock-preview';
-    body.append(bar, ...edges, handle, preview);
+    body.append(bar, ...edges, preview);
 
     const host = () => document.querySelector('.app-main > .experience');
     const detail = () => document.querySelector('.app-main > .experience .experience-detail');
@@ -103,17 +103,12 @@
         host()?.classList.toggle('is-panel-hidden', !column);
         body.classList.toggle('chart-panel-hidden', !column);
         if (mode === 'float') placeCard();
-        handle.querySelector('.panel-dock-handle__name').textContent = itemName || 'Description';
-        const label = mode === 'float' ? 'Show the card' : open ? 'Close the panel' : 'Show the description';
-        handle.title = `${label} (P)`;
-        handle.setAttribute('aria-label', open ? label : `${label}: ${itemName}`);
-        handle.setAttribute('aria-expanded', String(open));
         // The card's dock button points at the side the panel goes to.
         const toSide = bar.querySelector('[data-act="dock"]');
         if (toSide.dataset.side !== side) { toSide.dataset.side = side; toSide.innerHTML = ICONS[side]; }
         const pin = tools.querySelector('[data-act="pin"]');
         pin.setAttribute('aria-pressed', String(mode === 'pinned'));
-        pin.title = mode === 'pinned' ? 'Pinned: unpin to hide it while you zoom or pan' : 'Pin the panel open';
+        pin.title = mode === 'pinned' ? 'Unpin' : 'Pin';
         pin.setAttribute('aria-label', pin.title);
         // The side button shows where the panel would go.
         const move = tools.querySelector('[data-act="side"]');
@@ -121,15 +116,13 @@
         if (move.dataset.to !== other) {
             move.dataset.to = other;
             move.innerHTML = ICONS[other];
-            move.title = `Move the panel to the ${other}`;
+            move.title = `Move ${other}`;
             move.setAttribute('aria-label', move.title);
         }
         document.querySelectorAll('.experience-panel-button').forEach(el => {
             el.setAttribute('aria-pressed', String(mode === 'pinned' || mode === 'window' || (mode === 'float' && open)));
-            el.title = mode === 'pinned' ? 'Panel pinned: switch to auto-hide (P)'
-                : mode === 'auto' ? 'Panel auto-hides: pin it open (P)'
-                : mode === 'window' ? 'Panel is in its own window: bring it back (P)'
-                : (open ? 'Hide the card (P)' : 'Show the card (P)');
+            el.title = mode === 'pinned' ? 'Unpin (P)' : mode === 'auto' ? 'Pin (P)'
+                : mode === 'window' ? 'Bring back (P)' : (open ? 'Hide (P)' : 'Show (P)');
         });
         mirror();
         listeners.forEach(fn => fn());
@@ -235,21 +228,11 @@
     new MutationObserver(() => mirror()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     window.addEventListener('beforeunload', () => { if (popup && !popup.closed) popup.close(); });
 
-    // --- Auto-hide: zooming or panning the view puts the panel away ------------------------
-    const onStage = target => target?.closest?.('.experience-stage-frame, .plot-container');
-    let press = null;
-    document.addEventListener('wheel', event => { if (onStage(event.target)) conceal(); }, { capture: true, passive: true });
-    document.addEventListener('pointerdown', event => {
-        press = onStage(event.target) && event.button === 0 ? { x: event.clientX, y: event.clientY } : null;
-    }, true);
-    document.addEventListener('pointermove', event => {
-        if (press && event.buttons && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 6) { press = null; conceal(); }
-    }, true);
-    document.addEventListener('pointerup', () => { press = null; }, true);
-    document.addEventListener('touchmove', event => { if (event.touches.length === 2 && onStage(event.target)) conceal(); }, { capture: true, passive: true });
+    // --- Auto-hide: the explorer conceals the panel when it lets go of the selected object
+    // (js/experiences/spatial.js), not while the view is merely zoomed or panned.
 
-    // The edge tab: it rides the panel's outer edge, opening a closed panel and closing an open one.
-    handle.addEventListener('click', toggle);
+    // The close button in the panel's corner; closing a pinned panel unpins it.
+    closer.addEventListener('click', event => { if (event.target.closest('button')) toggle(); });
 
     // --- Moving and docking ---------------------------------------------------------------
     // Drag the card's header to move it; let go with the pointer on a window side to dock it there.
@@ -374,7 +357,8 @@
         setMode, setSide, setPinned, toggle, reveal, conceal,
         // The docked panel's controls, placed in its status row by the explorer on every rebuild.
         tools() { return tools; },
-        setItem(name) { itemName = name || ''; handle.querySelector('.panel-dock-handle__name').textContent = itemName || 'Description'; },
+        closer() { return closer; },
+        setItem(name) { itemName = name || ''; },
         sync: apply,
         onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }
     };

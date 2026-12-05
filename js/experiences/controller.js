@@ -738,7 +738,8 @@
             // The panel's float and pop-out controls sit at the end of this row (js/panel-dock.js).
             const panelTools = window.PanelDock?.tools();
             if (panelTools) status.append(panelTools);
-            this.detail.replaceChildren(title, value, ...(value.unitList ? [value.unitList] : []), status, ...(modelNote ? [modelNote] : []), prose);
+            const panelCloser = window.PanelDock?.closer?.();
+            this.detail.replaceChildren(...(panelCloser ? [panelCloser] : []), title, value, ...(value.unitList ? [value.unitList] : []), status, ...(modelNote ? [modelNote] : []), prose);
             // A new item rises in, so the change registers; refreshes of the same item stay still.
             if (this.enteredItem !== item) {
                 this.enteredItem = item;
@@ -748,6 +749,8 @@
             // same image element so it does not reload and push the text down again.
             if (this.detailImage?.item !== item) this.detailImage = this.detailThumbnail(item);
             if (!this.detailImage.missing) this.detail.prepend(this.detailImage.button);
+            // The side panel's close button stays first, in the corner over the image.
+            if (panelCloser) this.detail.prepend(panelCloser);
             const sources = dom('div', 'experience-detail-sources');
             const addSource = (label, href) => {
                 if (!/^https?:\/\//.test(href || '')) return;

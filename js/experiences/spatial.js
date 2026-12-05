@@ -385,12 +385,16 @@
                         if (lockActive) anchor = null;
                         pinnedFocus = pinnedExponent = null;
                         lockActive = false;
+                        // Letting go of the selection puts an auto-hide panel away.
+                        window.PanelDock?.conceal();
                     }
                     if (pinnedFocus == null) {
                         // Otherwise describe the on-screen object nearest the camera's scale,
                         // or nothing when no object is in view.
                         const best = observed.reduce((a, b) => (!a || b.distance < a.distance ? b : a), null);
                         if (!best || best.distance > 1) {
+                            // Nothing in view to describe: an auto-hide panel goes away too.
+                            window.PanelDock?.conceal();
                             // Items are sorted by size; name the nearest on each side of the camera.
                             const larger = ctx.items.findIndex((_, i) => ScaleJourney.frameExponent(ctx.items, i, order) > camera.value);
                             ctx.clearFocus({ smaller: larger === -1 ? ctx.items.length - 1 : larger - 1,
@@ -644,18 +648,88 @@
         });
         ctx.host.classList.add('experience--spatial');
         ctx.live.hidden = true;
-        // The scale bar, bottom right on a solid backing: a fixed-length bracket with the length
-        // it spans over it. The bracket is also the scroller: across it lies the whole range, a
-        // small accent mark shows where the camera is, and dragging or clicking along it moves the
-        // camera there (the zoom range input, restyled to fill the bracket).
+        // The scale bar, bottom right with a halo in the sky's colour: a fixed-length bracket with
+        // the length it spans over it. The bracket is also the scroller: across it lies the whole
+        // range, a small accent mark shows where the camera is, and dragging or clicking along it
+        // moves the camera there (the zoom range input, restyled to fill the bracket). A click on
+        // the length lets the visitor type one (2 km, 5e-9 m, 300 ly), and the camera goes there.
         const ruler = dom('div', 'experience-corner-ruler experience-scalebar');
+        ruler.dataset.order = order;
         const rulerLabel = dom('span', 'experience-corner-ruler__label');
-        rulerLabel.title = order === 3 ? 'Side of a cube enclosing the shown volume'
-            : order === 2 ? 'Side of a square with the shown area' : 'Length of the scale bar';
+        rulerLabel.tabIndex = 0;
+        rulerLabel.setAttribute('role', 'button');
+        rulerLabel.title = order === 3 ? 'Cube side: click to type a volume'
+            : order === 2 ? 'Square side: click to type an area' : 'Click to type a length';
         const rulerBar = dom('span', 'experience-scalebar__bar');
-        rulerBar.title = 'Drag along the bar to travel through the scales';
+        rulerBar.title = 'Drag to zoom';
         rulerBar.append(zoom.input);
         ruler.append(rulerLabel, rulerBar);
+        let rulerBase = 0, rulerEdit = null;
+        // A typed size: a number (1.5, 2e-9, 3×10^8) and an optional unit (a symbol or name from
+        // this dimension, or an SI prefix on one); no unit means the unit in use.
+        const parseSize = text => {
+            const clean = text.trim().replace(/^[√∛]\s*\(?|\)$/g, '').replace(/[−–]/g, '-').replace(/,/g, '')
+                .replace(/\s*[x×*]\s*10\s*\^?\s*/i, 'e');
+            const match = clean.match(/^([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)\s*(.*)$/i);
+            const value = match && Number(match[1]);
+            if (!(value > 0)) return null;
+            const units = ctx.app.getAvailableUnits?.() || [];
+            const norm = t => t.replace(/²/g, '^2').replace(/³/g, '^3').replace(/μ/g, 'µ').replace(/\s+/g, '');
+            const wanted = norm(match[2]);
+            const find = w => units.find(u => norm(u.symbol || '') === w)
+                || units.find(u => norm(u.symbol || '').toLowerCase() === w.toLowerCase())
+                || units.find(u => [u.name, u.name?.replace(/s$/, '')].some(n => n && norm(n).toLowerCase() === w.toLowerCase()));
+            let unit = wanted ? find(wanted) : ctx.app.getCurrentUnitDefinition?.();
+            let scale = 1;
+            if (!unit && wanted) {
+                const prefixes = { p: -12, n: -9, u: -6, 'µ': -6, m: -3, c: -2, d: -1, k: 3, M: 6, G: 9, T: 12 };
+                const base = find(wanted.slice(1));
+                if (base && prefixes[wanted[0]] != null) {
+                    const power = Number((norm(base.symbol || '').match(/\^([23])/) || [])[1] || 1);
+                    unit = base; scale = 10 ** (prefixes[wanted[0]] * power);
+                }
+            }
+            if (!unit) return null;
+            const factor = Number(unit.conversion_factor ?? 1);
+            return factor > 0 ? value * scale / factor : null;
+        };
+        const endRulerEdit = () => {
+            if (!rulerEdit) return;
+            rulerEdit.remove();
+            rulerEdit = null;
+            rulerLabel.hidden = false;
+        };
+        const startRulerEdit = () => {
+            if (rulerEdit) return;
+            const field = dom('input', 'experience-scalebar__input');
+            field.type = 'text';
+            field.value = rulerLabel.textContent.trim();
+            field.setAttribute('aria-label', 'Type a size, then Enter');
+            field.spellcheck = false;
+            rulerLabel.hidden = true;
+            ruler.insertBefore(field, rulerBar);
+            rulerEdit = field;
+            field.focus();
+            field.select();
+            field.addEventListener('keydown', event => {
+                event.stopPropagation();
+                if (event.key === 'Escape') { endRulerEdit(); rulerLabel.focus(); }
+                if (event.key !== 'Enter') return;
+                const target = parseSize(field.value);
+                if (!target || !(rulerBase > 0)) {
+                    field.classList.remove('is-invalid'); void field.offsetWidth; field.classList.add('is-invalid');
+                    return;
+                }
+                // The bar keeps its length, so the camera moves by the ratio of the lengths.
+                navigationControl.zoomBy(Math.log10(target / rulerBase) / order);
+                endRulerEdit();
+            });
+            field.addEventListener('blur', () => setTimeout(endRulerEdit, 0));
+        };
+        rulerLabel.addEventListener('click', startRulerEdit);
+        rulerLabel.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); startRulerEdit(); }
+        });
         // No zoom buttons: the wheel, pinch, keys and the bar zoom.
         zoom.output.hidden = true;
         zoom.element.remove();
@@ -834,8 +908,15 @@
             const formattedRuler = ctx.app.formatTooltipValueHTML(
                 ctx.app.formatValueForCurrentUnit(rulerValue ** order, 2, true),
                 ctx.app.getCurrentUnitDefinition()?.symbol || 'm');
-            const nextRulerHTML = order === 1 ? formattedRuler
+            rulerBase = rulerValue ** order;
+            const shownRuler = order === 1 ? formattedRuler
                 : `${order === 3 ? '&#8731;' : '&radic;'}(${formattedRuler})`;
+            // The number and the rest (exponent, unit) sit in fixed slots, the number right-aligned
+            // and the rest left-aligned, so the label holds still while the digits change.
+            const parts = shownRuler.match(/^((?:&[#\w]+;|[^\d<-])*?)(-?[\d.,]+)([\s\S]*)$/);
+            const nextRulerHTML = parts
+                ? `<span class="experience-scalebar__num">${parts[1]}${parts[2]}</span><span class="experience-scalebar__rest">${parts[3]}</span>`
+                : shownRuler;
             if (nextRulerHTML !== rulerHTML) rulerLabel.innerHTML = rulerHTML = nextRulerHTML;
             navigationControl.update();
             const current = ctx.modelEntry(ctx.item);
