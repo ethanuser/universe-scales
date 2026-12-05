@@ -55,7 +55,8 @@
                 .replace(/(\d)e([+-]?)(\d+)/g, (_, d, sign, exp) => `${d}\\mathrm{e}{${sign}}${exp}`)
                 .replace(/[×x](?=10)/g, '\\times ')
                 .replace(/,/g, '{,}')
-                .replace(/(?<![\\A-Za-z])([A-Za-z]{2,})/g, '\\text{$1}');
+                // Letters after a number (M, K, B in Words notation) are upright, never italic math.
+                .replace(/(?<![\\A-Za-z{])([A-Za-z]+)/g, '\\mathrm{$1}');
         });
         return pieces.join('');
     }

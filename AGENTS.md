@@ -139,6 +139,13 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   the CSS variable `--detail-pad-x` (px, vw and rem only, never ch or em, since it resolves inside
   boxes with a smaller font), and the boxes take `margin-inline: -pad` with the same padding
   inside, so their text stays in line with the prose. The chart's details panel does the same.
+  The fold (not the box inside it) takes the negative margin: the fold's inner wrapper has
+  overflow hidden for the slide, and clipped a widened box back to the text column, which
+  bounding-rect checks do not show. Check such layouts with a screenshot.
+- Powers notation keeps trailing zeros (1.80×10⁷, three figures; 9.999e7 carries to 1.00×10⁸).
+  Letters after a number (M, K, B in Words) are typeset upright, and the scale bar rounds Words to
+  three figures. The scale bar's digits sit in a right-aligned slot as wide as "8.88", so the unit
+  holds still from 1.22 to 122.
 - The pop-out window rebuilds one style element from the page's runtime style sheets each time it
   shows, because MathJax adds its glyph rules through the CSSOM, not as text.
 

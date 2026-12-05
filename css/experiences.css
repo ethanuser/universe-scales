@@ -120,6 +120,8 @@
 .unit-math-stage { position: absolute; left: -10000px; top: 0; visibility: hidden; pointer-events: none; contain: content; }
 /* The scale bar's digits, set as text in MathJax's own font so they match the typeset unit. */
 .unit-math-num { font-family: MJXZERO, MJXTEX, serif; font-style: normal; font-weight: normal; letter-spacing: 0; }
+/* A fixed slot as wide as "8.88", right-aligned, so the unit holds still when 1.22 becomes 122. */
+.experience-corner-ruler__label .unit-math-num { display: inline-block; min-width: 1.78em; text-align: right; }
 .unit-math mjx-container { margin: 0 !important; }
 .experience-scalebar__input {
     box-sizing: border-box; width: 11ch; height: 24px; padding: 0 6px; margin-bottom: -2px;
@@ -558,7 +560,15 @@
 /* In the card the boxes (and the other-units list) run edge to edge; their text stays in line
    with the prose. --detail-pad-x is the card's side padding; it uses only px, vw and rem, so it
    resolves the same inside a box with a smaller font. */
-:is(.experience-detail, .panel-window__detail, #tooltip.tooltip--panel) :is(.evidence-box, .unit-list) {
+/* The fold itself is widened, not the box: the fold's inner wrapper clips (overflow: hidden, for
+   the slide), so a box with negative margins inside it would be cut back to the text column. */
+:is(.experience-detail, .panel-window__detail, #tooltip.tooltip--panel) .evidence-fold:not(.is-nested) {
+    margin-inline: calc(-1 * var(--detail-pad-x, 20px));
+}
+:is(.experience-detail, .panel-window__detail, #tooltip.tooltip--panel) .evidence-fold:not(.is-nested) > div > .evidence-box {
+    margin-inline: 0; padding-inline: var(--detail-pad-x, 20px); border-radius: 0;
+}
+:is(.experience-detail, .panel-window__detail, #tooltip.tooltip--panel) .unit-list {
     margin-inline: calc(-1 * var(--detail-pad-x, 20px)); padding-inline: var(--detail-pad-x, 20px); border-radius: 0;
 }
 #tooltip.tooltip--panel { --detail-pad-x: 20px; }
