@@ -83,6 +83,10 @@
         transform: none; visibility: visible;
         transition: transform var(--motion) var(--ease), top var(--motion) var(--ease), height var(--motion) var(--ease);
     }
+    /* Changing side, it slides out quickly first (js/panel-dock.js, SWITCH_MS). */
+    body.is-panel-switching[data-panel-mode='auto'] :is(.app-main > .experience .experience-detail, .panel-dock-bar) {
+        transition: transform 200ms cubic-bezier(0.4, 0, 1, 1), visibility 0s 200ms !important;
+    }
     /* Moving or resizing, the card and its header and edges follow the pointer with no easing. */
     body.is-panel-dragging :is(.app-main > .experience .experience-detail, .panel-dock-bar, .panel-dock-edge) { transition: none !important; }
 

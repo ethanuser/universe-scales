@@ -326,6 +326,30 @@
             const scale = Math.min(box.width / viewWidth, box.height / 500) || 1;
             return 10 ** (exponent * (layoutOptions().exponentFactor ?? 1)) / ScaleJourney.RADIAL_SIZE / scale;
         };
+        // A docked, open card moves the whole view's centre (where zooming converges) to the
+        // middle of the space beside it; viewShift eases there and back as the card comes and goes.
+        let viewShift = { x: 0, y: 0 };
+        const shiftTarget = () => {
+            const dock = window.PanelDock;
+            if (!layoutOptions().radial || !dock || dock.mode !== 'auto' || !dock.open) return { x: 0, y: 0 };
+            const card = dock.frameRect?.();
+            return card ? { x: (dock.side === 'left' ? 1 : -1) * card.width / 2, y: 0 } : { x: 0, y: 0 };
+        };
+        const stepShift = dt => {
+            const target = shiftTarget(), dx = target.x - viewShift.x;
+            if (Math.abs(dx) < 0.5 || reduceMotion.matches) { viewShift = target; return false; }
+            // Quick as the card slides in, slower as it slides away (matching css/panel-dock.css).
+            const tau = Math.abs(target.x) > Math.abs(viewShift.x) ? 0.07 : 0.14;
+            viewShift = { x: viewShift.x + dx * (1 - Math.exp(-Math.min(dt, 0.05) / tau)), y: 0 };
+            return true;
+        };
+        // What the renderer draws: the pan, moved by viewShift.
+        const drawnPan = exponent => {
+            const point = panAt(exponent);
+            if (!viewShift.x && !viewShift.y) return point;
+            const u = unitsPerPixel(exponent);
+            return { x: point.x - viewShift.x * u, y: point.y + viewShift.y * u };
+        };
         // The view centre that shows a world point at the shifted spot.
         const shifted = (point, exponent) => {
             if (!point || (!frameShift.x && !frameShift.y)) return point;
@@ -425,7 +449,10 @@
                     // An explicit selection holds while its object stays near the size it was
                     // framed at; zooming further away deselects it.
                     const delta = pinnedExponent == null ? 0 : (camera.value - pinnedExponent) * (options.exponentFactor ?? 1);
-                    if (pinnedFocus != null && delta > 0.5) {
+                    // Zooming in from a panned view heads back to the shared centre, away from the
+                    // item, so that lets it go too.
+                    const inward = anchor?.manual && !lockActive ? (anchor.exponent - camera.value) * (options.exponentFactor ?? 1) : 0;
+                    if (pinnedFocus != null && (delta > 0.5 || inward > 0.15)) {
                         // A locked view has already eased back to the center (see panAt); a
                         // panned view keeps its frozen point.
                         if (lockActive) anchor = null;
@@ -470,9 +497,10 @@
             const dt = Math.max(0, (now - (previousTime ?? now - 16)) / 1000);
             const moving = camera.step(camera.glideTime != null ? dt : Math.min(0.05, dt));
             const focusing = focusTransition.step(dt);
+            const shifting = stepShift(dt);
             previousTime = now;
             apply();
-            frame = moving || focusing || panGlide ? requestAnimationFrame(animate) : null;
+            frame = moving || focusing || panGlide || shifting ? requestAnimationFrame(animate) : null;
             if (!frame) previousTime = null;
         };
         // While a selection is locked, zooming in stops LOCK_ZOOM_IN decades past its framing.
@@ -645,7 +673,12 @@
             zoom.set(camera.value);
             render();
         };
-        return { update: () => { ctx.updateComparison(); }, frameTo: hop, radialPan: panAt, zoomBy: move, releaseLock, overview,
+        // The card coming, going or changing side moves the view's centre (viewShift).
+        const stopWatchingCard = window.PanelDock?.onChange(() => {
+            if (!disposed && !frame && shiftTarget().x !== viewShift.x) frame = requestAnimationFrame(animate);
+        });
+        return { update: () => { ctx.updateComparison(); }, frameTo: hop, radialPan: drawnPan, zoomBy: move, releaseLock, overview,
+            viewShiftTarget: shiftTarget,
             target: () => camera.target,
             // The renderer reports which objects it actually drew on screen, and how far each
             // is (in decades) from the camera's ring size; apply() chooses among them.
@@ -653,6 +686,7 @@
             focusOptions: () => focusTransition.options(),
             dispose: () => {
                 disposed = true;
+                stopWatchingCard?.();
                 cancelAnimationFrame(frame);
                 input.dispose();
                 zoom.input.removeEventListener('input', sliderInput, true);
@@ -1027,7 +1061,9 @@
                 lastFree = freeFrame(ctx);
                 const exponent = ScaleJourney.frameExponent(ctx.items,ctx.index,order,{widthFactor}) - frameZoom(ctx, lastFree) +
                     Math.log10(presentation.focus_scale_factor || 1);
-                navigationControl.frameTo(exponent, ctx.index, presentation.focus_scale_factor ? 1 : 0.3, { x: lastFree.x, y: lastFree.y });
+                // Relative to the view's centre, which a docked card already moves.
+                const centre = navigationControl.viewShiftTarget();
+                navigationControl.frameTo(exponent, ctx.index, presentation.focus_scale_factor ? 1 : 0.3, { x: lastFree.x - centre.x, y: lastFree.y - centre.y });
             }
         },
             dispose: () => { disposed=true; delete ctx.modelEntry; ctx.host.classList.remove('experience--spatial'); modelStage?.dispose(); window.removeEventListener('scale-models-ready',attachModels); navigationControl.dispose(); } };
@@ -1112,6 +1148,6 @@
             ctx.caption.textContent='Each total is a square of image tiles whose side grows with the square root of the count, arranged so totals near the current scale ring the center and smaller ones gather toward it. The tiles identify what is counted, using illustrative photographs rather than measured outlines. A tile represents one object only when its multiplier is 1; otherwise it represents the explicit cluster size shown. All items share that multiplier. Totals below one cluster shrink in dot area; large totals are truncated at 12,000 tiles. Count alternatives (such as Go positions) are not physically coexisting objects. The four Go boards are valid illustrative positions, not a uniform random sample.';
             nav.update();
         }
-        return {render,zoomBy:amount=>nav.zoomBy(amount*2),overview:index=>nav.overview(2*ScaleJourney.frameExponent(ctx.items,index,2)),focus:frame=>{if(frame){const free=freeFrame(ctx);nav.frameTo(2*(ScaleJourney.frameExponent(ctx.items,ctx.index,2)-frameZoom(ctx,free)),ctx.index,undefined,{x:free.x,y:free.y});}},dispose:()=>{disposed=true;ctx.host.classList.remove('experience--spatial');nav.dispose();}};
+        return {render,zoomBy:amount=>nav.zoomBy(amount*2),overview:index=>nav.overview(2*ScaleJourney.frameExponent(ctx.items,index,2)),focus:frame=>{if(frame){const free=freeFrame(ctx),centre=nav.viewShiftTarget();nav.frameTo(2*(ScaleJourney.frameExponent(ctx.items,ctx.index,2)-frameZoom(ctx,free)),ctx.index,undefined,{x:free.x-centre.x,y:free.y-centre.y});}},dispose:()=>{disposed=true;ctx.host.classList.remove('experience--spatial');nav.dispose();}};
     };
 })(globalThis);

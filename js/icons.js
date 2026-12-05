@@ -49,14 +49,20 @@
         value: (name, cls = '') => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="${name}">${Icons[name] || ''}</svg>`
     });
     root.Icons = Icons;
-    // css/icon-motion.css plays an icon's click motion while its button has .is-clicked.
-    root.document?.addEventListener('click', event => {
+    // css/icon-motion.css plays an icon's click motion while its button has .is-clicked. It starts
+    // on the press itself (pointerdown), not the release, so it never lags the finger; keyboard
+    // presses arrive as clicks with no pointer (detail 0).
+    const clicked = event => {
+        if (event.type === 'pointerdown' && event.button !== 0) return;
+        if (event.type === 'click' && event.detail !== 0) return;
         const target = event.target.closest?.('button, a, [role="button"], [role="radio"]');
-        if (!target || !target.querySelector('svg[data-lucide]')) return;
+        if (!target || target.disabled || !target.querySelector('svg[data-lucide]')) return;
         target.classList.remove('is-clicked');
         void target.offsetWidth;
         target.classList.add('is-clicked');
         clearTimeout(target.iconClickTimer);
         target.iconClickTimer = setTimeout(() => target.classList.remove('is-clicked'), 700);
-    }, true);
+    };
+    root.document?.addEventListener('pointerdown', clicked, true);
+    root.document?.addEventListener('click', clicked, true);
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -68,6 +68,7 @@
     // The card may go anywhere in the window, edges included. While the toolbar shows, CSS
     // eases a card under it down below it (css/panel-dock.css, --panel-card-top).
     const MIN_W = 260, MIN_H = 200;
+    const SWITCH_MS = 200; // a docked card's slide out when it changes side (css/panel-dock.css)
     function clampRect(r) {
         const w = window.innerWidth, h = window.innerHeight;
         const width = Math.min(Math.max(r?.w || 380, MIN_W), w);
@@ -143,10 +144,32 @@
         write(KEYS.glass, String(glass));
         apply();
     }
+    // An open docked card changing side slides out past its edge, then in from the other one.
+    let switching = 0;
     function setSide(next) {
-        side = next === 'right' ? 'right' : 'left';
-        write(KEYS.side, side);
+        next = next === 'right' ? 'right' : 'left';
+        const slide = mode === 'auto' && open && desktop() && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!slide || next === side) {
+            side = next;
+            write(KEYS.side, side);
+            apply();
+            return;
+        }
+        clearTimeout(switching);
+        body.classList.add('is-panel-switching');
+        open = false;
         apply();
+        switching = setTimeout(() => {
+            // Move it to the far side while hidden, with no transition, then slide it in.
+            body.classList.add('is-panel-dragging');
+            side = next;
+            write(KEYS.side, side);
+            apply();
+            void body.offsetWidth;
+            body.classList.remove('is-panel-dragging', 'is-panel-switching');
+            open = true;
+            apply();
+        }, SWITCH_MS);
     }
     // P or the close button: the card shows or hides, and a popped-out window comes back.
     function toggle() {
