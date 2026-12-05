@@ -1160,10 +1160,13 @@ export class ModelStage {
                         < (labelAxis.minPixelLength ?? 10)) continue;
                 }
                 if (node.userData.labelLayout === 'orbit') {
+                    // Callouts are authored for 12 px text, so they shrink with the text
+                    // and keep pointing at the same part of the model.
+                    const unit = fontPixels / 12 / scale;
                     stableLabels.push({ x: at.x, y: at.y, text: node.userData.label, size: fontPixels / scale,
-                        priority: node.userData.labelPriority, offset: radius + 4 / scale,
-                        callout: node.userData.labelOffset && { x: node.userData.labelOffset.x / scale,
-                            y: node.userData.labelOffset.y / scale } });
+                        priority: node.userData.labelPriority, offset: radius + 4 * unit,
+                        callout: node.userData.labelOffset && { x: node.userData.labelOffset.x * unit,
+                            y: node.userData.labelOffset.y * unit } });
                     continue;
                 }
                 const offset = node.userData.labelOffset || { x: 0, y: 0 };
@@ -1194,6 +1197,7 @@ export class ModelStage {
                     y2: label.labelY + 3, class: 'journey-model-leader', opacity: opacity * 0.55 }));
             const text = svgNode('text', { x: label.labelX, y: label.labelY,
                 class: 'journey-model-label', 'text-anchor': 'middle' });
+            text.style.fontSize = `${label.size}px`;
             text.textContent = label.text;
             group.append(text);
         }
