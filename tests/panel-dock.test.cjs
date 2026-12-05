@@ -23,7 +23,7 @@ function element() {
     };
 }
 
-function load(stored = {}, width = 1280) {
+function load(stored = {}, width = 1280, extra = {}) {
     const storage = { ...stored };
     const body = element();
     const document = {
@@ -36,6 +36,7 @@ function load(stored = {}, width = 1280) {
     const window = {
         innerWidth: width, innerHeight: 800, addEventListener() {}, opened: [],
         Icons: { svg: name => `<svg>${name}</svg>` },
+        ...extra,
         open(url) { const popup = { url, closed: false, close() { this.closed = true; }, addEventListener() {} }; this.opened.push(popup); return popup; }
     };
     const context = {
@@ -104,6 +105,21 @@ test('a popped-out window hides the panel in the page and gives it back when clo
     window.opened[0].close();
     timers.forEach(fn => fn());
     assert.equal(dock.mode, 'pinned');
+});
+
+test('where Picture-in-Picture windows exist, the panel gets an always-on-top one', async () => {
+    const head = { append() {} };
+    const pip = { closed: false, document: { head, createElement: () => ({}) }, addEventListener() {}, close() { this.closed = true; } };
+    let setUp = null;
+    const { dock, window } = load({ 'scale-panel-mode': 'auto' }, 1280, {
+        documentPictureInPicture: { requestWindow: async () => pip },
+        PanelWindowSetup: (win, host) => { setUp = [win, host]; win.PanelWindow = { show() {} }; }
+    });
+    dock.setMode('window');
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(dock.mode, 'window');
+    assert.equal(setUp[0], pip);
+    assert.equal(window.opened.length, 0);
 });
 
 test('Options lists every panel mode and both sides', () => {

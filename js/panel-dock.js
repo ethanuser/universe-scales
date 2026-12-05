@@ -36,38 +36,45 @@
     const button = (act, label, svg) =>
         `<button type="button" class="panel-dock-button" data-act="${act}" aria-label="${label}" title="${label}">${svg}</button>`;
 
-    // The card's header. Docked panels carry the same controls in their status row instead
-    // (PanelDock.tools), under the image, so nothing floats in the panel's top corner.
+    // The card's header, which drags the card (onto a side edge to dock it). Docked panels carry
+    // the same controls in their status row instead (PanelDock.tools), under the image.
     const bar = document.createElement('div');
     bar.className = 'panel-dock-bar';
-    bar.innerHTML = `<span class="panel-dock-grip" title="Drag to move, or onto a side edge to dock">${ICONS.grip}</span>
-        ${button('dock', 'Dock to the side', ICONS.dock)}${button('window', 'Open in its own window', ICONS.window)}${button('close', 'Hide the card (P)', ICONS.close)}`;
+    bar.title = 'Drag to move, or onto a side edge to dock';
+    bar.innerHTML = `${button('dock', 'Dock to the side', ICONS.dock)}${button('window', 'Open in its own window', ICONS.window)}${button('close', 'Hide the card (P)', ICONS.close)}`;
     const tools = document.createElement('span');
     tools.className = 'panel-dock-tools';
     tools.innerHTML = `<span class="panel-dock-grip" title="Drag out to float as a card">${ICONS.grip}</span>
         ${button('float', 'Float as a card', ICONS.float)}${button('window', 'Open in its own window', ICONS.window)}`;
-    const corner = document.createElement('div');
-    corner.className = 'panel-dock-corner';
-    corner.title = 'Drag to resize';
+    // The card resizes from every edge and corner.
+    const edges = ['n', 'e', 's', 'w', 'ne', 'se', 'sw', 'nw'].map(dir => {
+        const el = document.createElement('div');
+        el.className = `panel-dock-edge panel-dock-edge--${dir}`;
+        el.dataset.dir = dir;
+        return el;
+    });
     const handle = document.createElement('button');
     handle.type = 'button';
     handle.className = 'panel-dock-handle';
     handle.innerHTML = `${ICONS.chevron}<span class="panel-dock-handle__name"></span>`;
     const preview = document.createElement('div');
     preview.className = 'panel-dock-preview';
-    body.append(bar, corner, handle, preview);
+    body.append(bar, ...edges, handle, preview);
 
     const host = () => document.querySelector('.app-main > .experience');
     const detail = () => document.querySelector('.app-main > .experience .experience-detail');
     const chart = () => body.dataset.experience === 'log';
     const barHeight = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--app-bar-height')) || 56;
 
+    // The card may go anywhere in the window, edges included. While the toolbar shows, CSS
+    // eases a card under it down below it (css/panel-dock.css, --panel-card-top).
+    const MIN_W = 260, MIN_H = 200;
     function clampRect(r) {
-        const top = barHeight() + 8, w = window.innerWidth, h = window.innerHeight;
-        const width = Math.min(Math.max(r?.w || 340, 260), w - 16);
-        const height = Math.min(Math.max(r?.h || 420, 200), h - top - 8);
-        const x = Math.min(Math.max(r?.x ?? (side === 'left' ? 16 : w - width - 16), 8), w - width - 8);
-        const y = Math.min(Math.max(r?.y ?? top + 8, top), h - height - 8);
+        const w = window.innerWidth, h = window.innerHeight;
+        const width = Math.min(Math.max(r?.w || 380, MIN_W), w);
+        const height = Math.min(Math.max(r?.h || 480, MIN_H), h);
+        const x = Math.min(Math.max(r?.x ?? (side === 'left' ? 16 : w - width - 16), 0), w - width);
+        const y = Math.min(Math.max(r?.y ?? barHeight() + 16, 0), h - height);
         return { x, y, w: width, h: height };
     }
     function placeCard() {
@@ -142,23 +149,53 @@
         apply();
     }
 
-    // --- Pop-out window -------------------------------------------------------------------------
-    // panel.html mirrors the panel's content from this page (same origin) and steps through items
-    // with this page's own controls, so both windows always show the same item.
-    function openWindow() {
-        const width = Math.round(rect?.w || 380), height = Math.min(820, window.screen?.availHeight || 820);
-        const win = window.open('panel.html', 'universe-scales-panel', `popup,width=${width},height=${height}`);
-        if (!win) { window.AppFeedback?.toast?.('Your browser blocked the window. Allow pop-ups for this site and try again.'); return; }
+    // --- Own window ------------------------------------------------------------------------------
+    // Chrome and Edge give the panel an always-on-top Picture-in-Picture window; other browsers get a
+    // plain pop-up (panel.html). Either way js/panel-window.js builds it, this page mirrors the
+    // panel's content into it, and its arrows use this page's controls.
+    function adopt(win, pip = false) {
         popup = win;
         if (mode !== 'window') resting = mode;
         mode = 'window';
         open = false;
         apply();
+        const back = () => {
+            if (popup !== win) return;
+            clearInterval(watch); popup = null;
+            setMode(resting === 'float' ? 'float' : dock, { reveal: true });
+        };
+        const watch = setInterval(() => { if (popup !== win) clearInterval(watch); else if (win.closed) back(); }, 500);
+        // A pop-up's first blank page also fires pagehide when panel.html loads, so only the
+        // Picture-in-Picture window listens for it; the check above covers both.
+        if (pip) win.addEventListener('pagehide', back);
+    }
+    function openWindow() {
+        const width = Math.round(rect?.w || 380), height = Math.min(760, window.screen?.availHeight || 760);
+        const pip = window.documentPictureInPicture;
+        if (pip?.requestWindow && window.PanelWindowSetup) {
+            pip.requestWindow({ width, height }).then(win => {
+                // The new window starts empty: it takes this page's stylesheets, then the panel.
+                document.querySelectorAll('link[rel="stylesheet"], style').forEach(node => {
+                    if (node.tagName === 'LINK') {
+                        const link = win.document.createElement('link');
+                        link.rel = 'stylesheet';
+                        link.href = node.href;
+                        win.document.head.append(link);
+                    } else win.document.head.append(node.cloneNode(true));
+                });
+                window.PanelWindowSetup(win, window);
+                adopt(win, true);
+                mirror();
+            }).catch(() => openPopup(width, height));
+            return;
+        }
+        openPopup(width, height);
+    }
+    function openPopup(width, height) {
+        const win = window.open('panel.html', 'universe-scales-panel', `popup,width=${width},height=${height}`);
+        if (!win) { window.AppFeedback?.toast?.('Your browser blocked the window. Allow pop-ups for this site and try again.'); return; }
+        adopt(win);
         win.addEventListener?.('load', mirror);
-        const watch = setInterval(() => {
-            if (popup !== win) { clearInterval(watch); return; }
-            if (win.closed) { clearInterval(watch); popup = null; setMode(resting === 'float' ? 'float' : dock, { reveal: true }); }
-        }, 500);
     }
     let mirrorQueued = false;
     function mirror() {
@@ -253,27 +290,37 @@
     bar.addEventListener('dblclick', event => { if (!event.target.closest('button') && mode === 'float') setMode(dock, { reveal: true }); });
 
     let resize = null;
-    corner.addEventListener('pointerdown', event => {
-        if (event.button !== 0) return;
-        resize = { x: event.clientX, y: event.clientY, w: rect.w, h: rect.h };
-        corner.setPointerCapture(event.pointerId);
-        body.classList.add('is-resizing');
-        event.preventDefault();
-    });
-    corner.addEventListener('pointermove', event => {
-        if (!resize) return;
-        rect = { ...rect, w: resize.w + event.clientX - resize.x, h: resize.h + event.clientY - resize.y };
+    function resizeTo(event) {
+        const { dir, x, y, start } = resize, W = window.innerWidth, H = window.innerHeight;
+        const dx = event.clientX - x, dy = event.clientY - y;
+        let { x: left, y: top, w, h } = start;
+        if (dir.includes('e')) w = Math.min(Math.max(start.w + dx, MIN_W), W - start.x);
+        if (dir.includes('s')) h = Math.min(Math.max(start.h + dy, MIN_H), H - start.y);
+        if (dir.includes('w')) { w = Math.min(Math.max(start.w - dx, MIN_W), start.x + start.w); left = start.x + start.w - w; }
+        if (dir.includes('n')) { h = Math.min(Math.max(start.h - dy, MIN_H), start.y + start.h); top = start.y + start.h - h; }
+        rect = { x: left, y: top, w, h };
         placeCard();
-    });
+    }
     const endResize = () => {
         if (!resize) return;
         resize = null;
-        body.classList.remove('is-resizing');
+        body.classList.remove('is-resizing', 'is-panel-dragging');
         write(KEYS.rect, JSON.stringify(rect));
     };
-    corner.addEventListener('pointerup', endResize);
-    corner.addEventListener('pointercancel', endResize);
-    corner.addEventListener('dblclick', () => { rect = { x: rect.x, y: rect.y }; placeCard(); write(KEYS.rect, JSON.stringify(rect)); });
+    for (const edge of edges) {
+        edge.addEventListener('pointerdown', event => {
+            if (event.button !== 0) return;
+            resize = { dir: edge.dataset.dir, x: event.clientX, y: event.clientY, start: { ...rect } };
+            edge.setPointerCapture(event.pointerId);
+            body.classList.add('is-resizing', 'is-panel-dragging');
+            event.preventDefault();
+        });
+        edge.addEventListener('pointermove', event => { if (resize) resizeTo(event); });
+        edge.addEventListener('pointerup', endResize);
+        edge.addEventListener('pointercancel', endResize);
+    }
+    // A double click on the bottom-right corner returns the card to its usual size.
+    edges.find(edge => edge.dataset.dir === 'se').addEventListener('dblclick', () => { rect = { x: rect.x, y: rect.y }; placeCard(); write(KEYS.rect, JSON.stringify(rect)); });
     window.addEventListener('resize', () => { if (mode === 'float') placeCard(); });
 
     // --- Options -----------------------------------------------------------------------------

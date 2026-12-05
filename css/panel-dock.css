@@ -1,7 +1,7 @@
 /* Description panel modes (js/panel-dock.js): pinned beside the view on either side, auto-hidden
    over it, or a floating card. Panels on a window edge stay square; the floating card is rounded.
    Phones keep their own sheet, so everything here is for wider windows. */
-.panel-dock-bar, .panel-dock-corner, .panel-dock-handle, .panel-dock-preview { display: none; }
+.panel-dock-bar, .panel-dock-edge, .panel-dock-handle, .panel-dock-preview { display: none; }
 
 @media (min-width: 701px) {
     /* --- Pinned on the right ------------------------------------------------------------- */
@@ -28,30 +28,41 @@
         width: var(--app-panel-width); min-width: 0; height: auto;
         background: var(--bg-primary); box-shadow: var(--shadow-lg);
         transform: translateX(-100%); visibility: hidden;
-        transition: transform var(--motion) var(--ease), visibility 0s var(--motion);
+        transition: transform var(--motion) var(--ease), visibility 0s var(--motion), padding-top var(--motion) var(--ease);
     }
     body[data-panel-mode='auto'][data-panel-side='right'] .app-main > .experience .experience-detail {
         left: auto; right: 0; transform: translateX(100%); border-right: 0; border-left: 1px solid var(--border-color);
     }
     body.is-panel-open[data-panel-mode='auto'] .app-main > .experience .experience-detail {
-        transform: none; visibility: visible; transition: transform var(--motion) var(--ease);
+        transform: none; visibility: visible; transition: transform var(--motion) var(--ease), padding-top var(--motion) var(--ease);
     }
+    /* The scale bar and camera slider step aside for an auto-hide panel on their side. */
+    .app-main > .experience .experience-corner-ruler, .app-main > .experience .experience-camera-slider { transition: translate var(--motion) var(--ease); }
+    body.is-panel-open[data-panel-mode='auto']:not([data-panel-side='right']) .app-main > .experience .experience-corner-ruler { translate: var(--app-panel-width) 0; }
+    body.is-panel-open[data-panel-mode='auto'][data-panel-side='right'] .app-main > .experience .experience-camera-slider { translate: calc(-1 * var(--app-panel-width)) 0; }
     body.is-panel-open[data-panel-mode='auto'] .app-resizer--panel { display: block; }
 
-    /* The card floats where it was left and keeps its size. */
+    /* The card floats where it was left and keeps its size. It may sit anywhere, edges included;
+       while the toolbar shows, a card under it eases down below it (and shortens to fit). */
+    body[data-panel-mode='float'] { --panel-card-top: max(var(--panel-card-y), var(--panel-card-floor, 0px)); }
+    body[data-panel-mode='float']:has(.app:not(.is-bar-hidden)) { --panel-card-floor: var(--app-bar-height); }
     body[data-panel-mode='float'] .app-main > .experience .experience-detail {
-        position: fixed; z-index: 2300;
-        left: var(--panel-card-x); top: var(--panel-card-y); width: var(--panel-card-w); height: var(--panel-card-h);
-        min-width: 0; max-height: none; padding-top: 40px; overflow-y: auto;
+        position: fixed; z-index: 2300; box-sizing: border-box;
+        left: var(--panel-card-x); top: var(--panel-card-top); width: var(--panel-card-w);
+        height: min(var(--panel-card-h), calc(100vh - var(--panel-card-top)));
+        min-width: 0; max-height: none; overflow-y: auto;
         border: 1px solid var(--border-color); border-radius: var(--radius-lg);
         background: var(--bg-elevated); box-shadow: var(--shadow-lg);
         opacity: 0; transform: scale(0.98); visibility: hidden;
-        transition: opacity var(--motion-fast) var(--ease), transform var(--motion-fast) var(--ease), visibility 0s var(--motion-fast);
+        transition: opacity var(--motion-fast) var(--ease), transform var(--motion-fast) var(--ease), visibility 0s var(--motion-fast),
+            top var(--motion) var(--ease), height var(--motion) var(--ease);
     }
     body.is-panel-open[data-panel-mode='float'] .app-main > .experience .experience-detail {
         opacity: 1; transform: none; visibility: visible;
-        transition: opacity var(--motion-fast) var(--ease), transform var(--motion-fast) var(--ease);
+        transition: opacity var(--motion-fast) var(--ease), transform var(--motion-fast) var(--ease), top var(--motion) var(--ease), height var(--motion) var(--ease);
     }
+    /* Its content starts under its own header, whatever the toolbar does. */
+    body[data-panel-mode='float'] .app-main > .experience.experience--spatial .experience-detail { padding-top: 48px; }
     body.is-panel-dragging .app-main > .experience .experience-detail { transition: none; }
 
     /* --- Controls: a grip and icon buttons. Docked panels show them at the end of the status
@@ -72,26 +83,36 @@
     .panel-dock-button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
     /* Card: the bar is the card's header, and the whole header drags. */
-    .panel-dock-bar { position: fixed; z-index: 2310; align-items: center; gap: 2px; box-sizing: border-box; padding: 0 6px; cursor: grab; touch-action: none; }
+    .panel-dock-bar { position: fixed; z-index: 2310; align-items: center; justify-content: flex-end; gap: 2px; box-sizing: border-box; padding: 0 6px; cursor: grab; touch-action: none; }
     .panel-dock-bar:active { cursor: grabbing; }
-    .panel-dock-bar .panel-dock-grip { flex: 1 1 auto; justify-content: flex-start; padding-left: 4px; }
-    .panel-dock-bar .panel-dock-grip svg { rotate: 90deg; }
     body:not([data-experience='log']).is-panel-open[data-panel-mode='float'] .panel-dock-bar {
-        display: flex; left: var(--panel-card-x); top: var(--panel-card-y); width: var(--panel-card-w); height: 36px;
+        display: flex; left: var(--panel-card-x); top: var(--panel-card-top); width: var(--panel-card-w); height: 36px;
+        transition: top var(--motion) var(--ease);
         border-bottom: 1px solid var(--border-color); border-radius: var(--radius-lg) var(--radius-lg) 0 0;
         background: var(--bg-elevated);
     }
-    body:not([data-experience='log']).is-panel-open[data-panel-mode='float'] .panel-dock-corner {
-        display: block; position: fixed; z-index: 2310; width: 18px; height: 18px; cursor: nwse-resize; touch-action: none;
-        left: calc(var(--panel-card-x) + var(--panel-card-w) - 18px); top: calc(var(--panel-card-y) + var(--panel-card-h) - 18px);
-        background: linear-gradient(135deg, transparent 55%, var(--text-secondary) 55%, var(--text-secondary) 62%, transparent 62%, transparent 74%, var(--text-secondary) 74%, var(--text-secondary) 81%, transparent 81%);
-        opacity: 0.5; border-bottom-right-radius: var(--radius-lg);
+    /* Resize from any edge or corner: thin strips just inside the card's border. */
+    body:not([data-experience='log']).is-panel-open[data-panel-mode='float'] .panel-dock-edge {
+        display: block; position: fixed; z-index: 2320; touch-action: none;
+        --x: var(--panel-card-x); --y: var(--panel-card-top); --w: var(--panel-card-w);
+        --h: min(var(--panel-card-h), calc(100vh - var(--panel-card-top)));
+        left: var(--x); top: var(--y); width: var(--w); height: var(--h);
+        transition: top var(--motion) var(--ease), height var(--motion) var(--ease);
     }
-    .panel-dock-corner:hover { opacity: 1; }
+    body.is-panel-dragging .panel-dock-edge { transition: none !important; }
+    .panel-dock-edge--n, .panel-dock-edge--s { height: 6px !important; cursor: ns-resize; }
+    .panel-dock-edge--s { top: calc(var(--y) + var(--h) - 6px) !important; }
+    .panel-dock-edge--e, .panel-dock-edge--w { width: 6px !important; cursor: ew-resize; }
+    .panel-dock-edge--e { left: calc(var(--x) + var(--w) - 6px) !important; }
+    .panel-dock-edge--ne, .panel-dock-edge--se, .panel-dock-edge--sw, .panel-dock-edge--nw { width: 14px !important; height: 14px !important; z-index: 2321 !important; }
+    .panel-dock-edge--ne, .panel-dock-edge--se { left: calc(var(--x) + var(--w) - 14px) !important; }
+    .panel-dock-edge--se, .panel-dock-edge--sw { top: calc(var(--y) + var(--h) - 14px) !important; }
+    .panel-dock-edge--nw, .panel-dock-edge--se { cursor: nwse-resize; }
+    .panel-dock-edge--ne, .panel-dock-edge--sw { cursor: nesw-resize; }
 
     /* A docked panel's content starts below the toolbar while it is shown and rises into its
        place when it slides away, so the panel has no empty band at the top. */
-    .app.is-bar-hidden .app-main > .experience.experience--spatial .experience-detail { padding-top: 20px; }
+    body:not([data-panel-mode='float']) .app.is-bar-hidden .app-main > .experience.experience--spatial .experience-detail { padding-top: 20px; }
     .app-main > .experience.experience--spatial .experience-detail { transition: padding-top var(--motion) var(--ease); }
     body:has(.app.is-bar-hidden) .panel-dock-handle { top: 12px !important; }
 
@@ -132,6 +153,14 @@
         left: auto !important; right: 0; border-right: 0; border-left: 1px solid var(--border-color);
     }
 }
+
+/* A wide card or window keeps one readable column, centred, a little wider than a docked panel's:
+   side padding grows once the card or window is wider than the column. */
+body[data-panel-mode='float'] .app-main > .experience .experience-detail {
+    padding-left: max(20px, calc((var(--panel-card-w) - 75ch) / 2)); padding-right: max(20px, calc((var(--panel-card-w) - 75ch) / 2));
+}
+.panel-window__detail { padding-left: max(20px, calc((100vw - 75ch) / 2)); padding-right: max(20px, calc((100vw - 75ch) / 2)); }
+body[data-panel-mode='float'] .app-main > .experience .experience-detail :is(p, li), .panel-window__detail :is(p, li) { max-width: none; }
 
 @media (prefers-reduced-motion: reduce) {
     .app-main > .experience .experience-detail, .panel-dock-handle { transition: none !important; }

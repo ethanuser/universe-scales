@@ -1,44 +1,62 @@
-// The description panel's own window (panel.html). The opening page pushes the panel's content
-// here through PanelWindow.show; the arrows and the dock button use that page's controls.
+// The description panel in its own window. js/panel-dock.js opens either an always-on-top
+// Picture-in-Picture window (Chrome and Edge) or a plain pop-up (panel.html), and both are set up
+// here: the page pushes the panel's content in through PanelWindow.show, and the arrows and the
+// dock button use the page's own controls, so both windows always show the same item.
 (function () {
     'use strict';
-    const opener = window.opener;
-    const detail = document.getElementById('panel-window-detail');
-    const name = document.getElementById('panel-window-name');
-    // MathJax and other styles the opening page adds at run time.
-    let stylesCopied = false;
-    function copyStyles() {
-        if (stylesCopied || !opener) return;
-        try {
-            opener.document.querySelectorAll('head style').forEach(style => document.head.append(style.cloneNode(true)));
-            stylesCopied = true;
-        } catch {}
+    function setup(win, host) {
+        const doc = win.document;
+        const icon = name => host?.Icons?.svg(name) || win.Icons?.svg(name) || '';
+        const button = (attrs, label, name) =>
+            `<button type="button" class="panel-dock-button" ${attrs} aria-label="${label}" title="${label}">${icon(name)}</button>`;
+        doc.body.className = 'panel-window';
+        doc.body.innerHTML = `<header class="panel-window__bar">
+                ${button('data-step="-1"', 'Previous item (←)', 'chevron-left')}
+                <span class="panel-window__name">Description</span>
+                ${button('data-step="1"', 'Next item (→)', 'chevron-right')}
+                ${button('data-act="return"', 'Back into the page', 'panel-left')}
+            </header>
+            <article class="experience-detail panel-window__detail" aria-live="polite"></article>`;
+        const detail = doc.querySelector('.panel-window__detail');
+        const name = doc.querySelector('.panel-window__name');
+        // MathJax and other styles the page adds at run time.
+        let stylesCopied = false;
+        const copyStyles = () => {
+            if (stylesCopied || !host || host === win) return;
+            try { host.document.querySelectorAll('head style').forEach(style => doc.head.append(style.cloneNode(true))); stylesCopied = true; } catch {}
+        };
+        const step = delta => {
+            try { host?.document.querySelector(`.app-bar [aria-label="${delta < 0 ? 'Previous item' : 'Next item'}"]`)?.click(); } catch {}
+        };
+        doc.querySelectorAll('[data-step]').forEach(el => el.addEventListener('click', () => step(Number(el.dataset.step))));
+        doc.querySelector('[data-act="return"]').addEventListener('click', () => {
+            try { host?.PanelDock?.toggle(); } catch {}
+            if (!win.closed) win.close();
+        });
+        doc.addEventListener('keydown', event => {
+            if (event.altKey || event.ctrlKey || event.metaKey) return;
+            if (event.key === 'ArrowLeft') step(-1);
+            else if (event.key === 'ArrowRight') step(1);
+        });
+        win.PanelWindow = {
+            show(html, item, theme) {
+                copyStyles();
+                detail.innerHTML = html;
+                // Controls that only work in the page itself are left out here.
+                detail.querySelectorAll('.panel-dock-tools').forEach(el => el.remove());
+                name.textContent = item || 'Description';
+                doc.title = item ? `${item}: Universe Scales` : 'Universe Scales: description';
+                if (theme) doc.documentElement.dataset.theme = theme;
+                else delete doc.documentElement.dataset.theme;
+            }
+        };
+        if (!host) detail.textContent = 'Open this panel from the explorer.';
+        return win.PanelWindow;
     }
-    window.PanelWindow = {
-        show(html, item, theme) {
-            copyStyles();
-            detail.innerHTML = html;
-            // Controls that only work in the page itself are left out here.
-            detail.querySelectorAll('.panel-dock-tools').forEach(el => el.remove());
-            name.textContent = item || 'Description';
-            document.title = item ? `${item}: Universe Scales` : 'Universe Scales: description';
-            if (theme) document.documentElement.dataset.theme = theme;
-            else delete document.documentElement.dataset.theme;
-        }
-    };
-    const step = delta => {
-        try { opener?.document.querySelector(`.app-bar [aria-label="${delta < 0 ? 'Previous item' : 'Next item'}"]`)?.click(); } catch {}
-    };
-    document.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => step(Number(button.dataset.step))));
-    document.querySelector('[data-act="return"]').addEventListener('click', () => {
-        try { opener?.PanelDock?.toggle(); } catch {}
-        window.close();
-    });
-    document.addEventListener('keydown', event => {
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        if (event.key === 'ArrowLeft') step(-1);
-        else if (event.key === 'ArrowRight') step(1);
-    });
-    if (!opener) detail.textContent = 'Open this panel from the explorer.';
-    else try { opener.PanelDock?.sync(); } catch {}
+    window.PanelWindowSetup = setup;
+    // panel.html: the plain pop-up sets itself up for the page that opened it.
+    if (document.body?.classList.contains('panel-window-page')) {
+        setup(window, window.opener);
+        try { window.opener?.PanelDock?.sync(); } catch {}
+    }
 })();
