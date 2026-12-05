@@ -784,7 +784,7 @@
         const main = document.querySelector('.app-main'), barHandle = $('app-bar-handle');
         const barChoice = $('toolbar-toggle');
         let barHidden = false, barDrag = null, zoomTravel = 0, zoomIdle = 0;
-        let lastWheel = 0, lastDelta = 0, wheelPaused = false, momentumGuard = false, peekTimer = 0;
+        let lastWheel = 0, lastDelta = 0, wheelPaused = false, momentumGuard = false;
         let barAuto = true;
         try { barAuto = localStorage.getItem('scale-bar-auto') !== 'false'; } catch {}
         // The bar floats over the view, so its height is the same whether it is shown or hidden:
@@ -860,15 +860,18 @@
             if (momentumGuard) return;
             if (surface && (!surface.matches('.plot-container') || event.ctrlKey || event.metaKey)) zooming(Math.abs(event.deltaY));
         }, { capture: true, passive: true });
-        // A hidden bar comes back when the mouse rests against the window's top edge, like a
-        // full-screen menu bar, so hovering near the top of the panel or view never summons it.
+        // A hidden bar comes back with a click or tap anywhere along the window's top edge (where
+        // it slid away), never on hover, so moving the mouse near the top never summons it. The
+        // press is the bar's, not the view's below. Controls that sit at the edge keep their clicks.
         // Once back it stays until the next zoom gesture, so it never slides out from under the mouse.
-        document.addEventListener('pointermove', event => {
-            if (event.pointerType !== 'mouse' || barDrag) return;
-            const atEdge = event.clientY <= 4;
-            if (barHidden && atEdge && !peekTimer) peekTimer = setTimeout(() => { peekTimer = 0; setBarHidden(false); }, 300);
-            else if (!atEdge && peekTimer) { clearTimeout(peekTimer); peekTimer = 0; }
-        }, { passive: true });
+        const TOP_EDGE = 8;
+        document.addEventListener('pointerdown', event => {
+            if (!barHidden || barDrag || event.button || event.clientY > TOP_EDGE) return;
+            if (event.target.closest?.('button, a, input, select, textarea, [role="button"], .panel-dock-bar, .panel-dock-edge')) return;
+            event.preventDefault();
+            event.stopPropagation();
+            setBarHidden(false);
+        }, true);
         main.addEventListener('touchmove', event => { if (event.touches.length === 2 && onZoomSurface(event.target)) zooming(40); }, { capture: true, passive: true });
         main.addEventListener('click', event => { if (event.target.closest?.('.experience-zoom-button')) zooming(40); }, true);
         main.addEventListener('input', event => { if (event.target.closest?.('.experience-camera-slider')) zooming(40); }, true);

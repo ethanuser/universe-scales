@@ -121,8 +121,9 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
 - Side panel controls live in the panel, not the toolbar: the status row has a pin toggle
   (pinned takes a column; unpinned slides over and hides while the view moves), Card and Window.
   An edge tab flush under the toolbar opens a closed panel and, on an open one, rides the panel's
-  edge pointing back to close it; a pinned panel can be closed without unpinning (`open` applies
-  to every mode). Options offers Side panel, Card and Window. P shows or hides. The card header
+  edge pointing back to close it. Closing a pinned panel (tab or P) unpins it, so it reopens as
+  auto-hide. The status row also has a side button (its icon shows where the panel would move);
+  Options has no panel section any more. P shows or hides. The card header
   has Pin to the side, Window and Close; the window has Back to the side panel and Back as a card.
   The card is frosted glass (backdrop blur), solid under prefers-reduced-transparency. The chart
   view keeps its own toolbar panel button, since it has no edge tab.
@@ -130,8 +131,17 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   `scripts/vendor_icons.py` (edit its NAMES, then run it; `--check` in CI-style checks). JS uses
   `window.Icons.svg(name)`; static HTML marks each icon `data-lucide="name"` and the script
   refreshes it. Shapes are rewritten as `<path>` so existing icon CSS (written for paths) styles
-  them. The logo, notation glyph and dimension symbols stay hand-drawn. The Options panel-mode
-  row is stacked so its four choices fit.
+  them. The logo, notation glyph and dimension symbols stay hand-drawn.
+- Card dragging follows the pointer one move per frame with every card, header and edge
+  transition off (`is-panel-dragging`), starts from the card's drawn top (`shownRect`), stops at the
+  toolbar while it shows (`cardFloor`), and docks only when the pointer reaches a window side (6 px).
+- The status row (with the panel's tools and meter) does not rise in with a new item, so its icons
+  stay still. The value's other units open in place: `enableUnitConversions` adds a chevron to the
+  value and a `.unit-list` under it (value and unit name in two columns); a click toggles it and
+  the open state (`scale-units-open`) carries over to every item, in the panel and chart tooltip.
+  The pop-out window forwards clicks on the value to the page. The hover popover is gone.
+- A hidden toolbar comes back with a click in the top 8 px of the window (not on hover); controls
+  sitting there keep their clicks.
 - Icon motion (`css/icon-motion.css`): each Lucide icon has a hover hint (mouse only) and, where a
   click changes something, a click motion. `js/icons.js` marks a clicked control `.is-clicked` for
   700 ms; rules key on `svg[data-lucide="name"]` and pick parts by their order in the icon (paths

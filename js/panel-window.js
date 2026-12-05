@@ -34,6 +34,11 @@
             try { host?.PanelDock?.setMode(el.dataset.back, { reveal: true }); } catch {}
             if (!win.closed) win.close();
         }));
+        // The value's other units open and close in the page, which mirrors them back here.
+        detail.addEventListener('click', event => {
+            if (!event.target.closest('.unit-value-trigger')) return;
+            try { host?.document.querySelector('.app-main > .experience .experience-detail .unit-value-trigger')?.click(); } catch {}
+        });
         doc.addEventListener('keydown', event => {
             if (event.altKey || event.ctrlKey || event.metaKey) return;
             if (event.key === 'ArrowLeft') step(-1);
