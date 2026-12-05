@@ -864,6 +864,7 @@ class UniversalScales {
             list.hidden = !this.unitListOpen;
             // Typeset only once shown, so a closed list costs nothing per item.
             if (!list.hidden) globalThis.UnitMath?.hydrate(list);
+            if (!list.hidden) globalThis.ItemEvidence?.fitBox(list);
             toggle.setAttribute('aria-expanded', String(this.unitListOpen));
             toggle.title = this.unitListOpen ? 'Hide units' : 'Other units';
             toggle.setAttribute('aria-label', toggle.title);
