@@ -749,6 +749,9 @@
             // The side panel's close button stays first, in the corner over the image.
             if (panelCloser) this.detail.prepend(panelCloser);
             // The 3D model's note, sources, steps and code are one of the bar's folds.
+            // An interactive figure (js/item-interactives.js) sits between the prose and the bar.
+            const interactive = root.ItemInteractives?.figure(item, this.app);
+            if (interactive) this.detail.append(interactive);
             const bar = evidence?.bar(item, this.app, model);
             if (bar) {
                 this.detail.append(bar.row, ...bar.folds);

@@ -211,7 +211,8 @@
         });
         if (sourceBody.length) entries.push({ key: 'sources', kind: 'sources', label: 'Sources', icon: 'library', body: sourceBody });
 
-        const assumed = [trace.source_basis, item?.qualifiers?.assumption]
+        const listed = Array.isArray(item?.facts?.assumptions) ? item.facts.assumptions : [];
+        const assumed = (listed.length ? listed : [trace.source_basis, item?.qualifiers?.assumption])
             .filter(Boolean).map(text => app.formatTracePlainText(text));
         if (assumed.length) {
             const text = el('div', 'evidence-assumptions');
