@@ -694,6 +694,7 @@
                 const text = dom('span', 'experience-neighbor-text');
                 const value = dom('span', 'experience-neighbor-value');
                 value.innerHTML = this.app.formatTooltipValueHTML(this.app.formatValueForCurrentUnit(item.value, 2, true), unit);
+                root.UnitMath?.hydrate(value);
                 text.append(dom('span', 'experience-neighbor-name', item.name), value);
                 button.append(thumb, text);
                 button.addEventListener('click', () => this.focus(index));
@@ -726,20 +727,8 @@
                 item.description || item.description_long || item.description_medium || '',
                 evidence?.citationsOf(item).length ? null : item.source));
             evidence?.linkCitations(prose, item);
-            const modelNote = model?.note ? dom('section', 'experience-model-note') : null;
-            if (modelNote) {
-                // The model's basis sits beside its heading.
-                const head = dom('div', 'experience-model-head');
-                head.append(dom('h3', '', model.note_heading || 'What this 3D model shows'));
-                const basis = model.basis_url || (model.procedural ? model.source : null);
-                if (/^https?:\/\//.test(basis || '')) {
-                    const link = dom('a', 'experience-model-basis', 'Basis');
-                    Object.assign(link, { href: basis, target: '_blank', rel: 'noopener noreferrer', title: model.basis_label || 'Model basis' });
-                    link.insertAdjacentHTML('beforeend', window.Icons?.svg?.('external-link') || '');
-                    head.append(link);
-                }
-                modelNote.append(head, dom('p', '', model.note));
-            }
+            root.UnitMath?.markProse(prose);
+            root.UnitMath?.hydrate(value);
             const status = dom('div', 'item-status');
             const level = ScaleStatus.forItem(item, this.dimension);
             status.append(ScaleStatus.meter(level), dom('span', '', ScaleStatus.ITEM_LEVELS[level].label));
@@ -747,7 +736,7 @@
             const panelTools = window.PanelDock?.tools();
             if (panelTools) status.append(panelTools);
             const panelCloser = window.PanelDock?.closer?.();
-            this.detail.replaceChildren(...(panelCloser ? [panelCloser] : []), title, value, ...(value.unitList ? [value.unitList] : []), status, ...(modelNote ? [modelNote] : []), prose);
+            this.detail.replaceChildren(...(panelCloser ? [panelCloser] : []), title, value, ...(value.unitList ? [value.unitList] : []), status, prose);
             // A new item rises in, so the change registers; refreshes of the same item stay still.
             if (this.enteredItem !== item) {
                 this.enteredItem = item;
@@ -759,16 +748,8 @@
             if (!this.detailImage.missing) this.detail.prepend(this.detailImage.button);
             // The side panel's close button stays first, in the corner over the image.
             if (panelCloser) this.detail.prepend(panelCloser);
-            // The model's own credits join the item's sources in the bar's Sources fold.
-            const modelSources = [];
-            const modelSource = model?.source || model?.basis_url;
-            if (modelSource && modelSource !== item.source)
-                modelSources.push({ label: model?.link_label || (model?.procedural ? 'Model basis' : '3D model'), url: modelSource });
-            if (model?.basis_url && model.basis_url !== modelSource && model.basis_url !== item.source)
-                modelSources.push({ label: model.basis_label || 'Model basis', url: model.basis_url });
-            for (const source of model?.additional_sources || [])
-                modelSources.push({ label: source.label || 'Model source', url: source.url });
-            const bar = evidence?.bar(item, this.app, modelSources);
+            // The 3D model's note, sources, steps and code are one of the bar's folds.
+            const bar = evidence?.bar(item, this.app, model);
             if (bar) {
                 this.detail.append(bar.row, ...bar.folds);
                 for (const fold of bar.folds) this.app.typesetMathIfReady(fold);

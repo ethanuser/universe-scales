@@ -4,6 +4,7 @@
     'use strict';
     const Icons = {
         "arrow-left-right": "<path d=\"M8 3 4 7l4 4\" pathLength=\"1\"/><path d=\"M4 7h16\" pathLength=\"1\"/><path d=\"m16 21 4-4-4-4\" pathLength=\"1\"/><path d=\"M20 17H4\" pathLength=\"1\"/>",
+        "box": "<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\" pathLength=\"1\"/><path d=\"m3.3 7 8.7 5 8.7-5\" pathLength=\"1\"/><path d=\"M12 22V12\" pathLength=\"1\"/>",
         "chart-line": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" pathLength=\"1\"/><path d=\"m19 9-5 5-4-4-3 3\" pathLength=\"1\"/>",
         "check": "<path d=\"M20 6 9 17l-5-5\" pathLength=\"1\"/>",
         "chevron-left": "<path d=\"m15 18-6-6 6-6\" pathLength=\"1\"/>",
@@ -14,6 +15,7 @@
         "code": "<path d=\"m16 18 6-6-6-6\" pathLength=\"1\"/><path d=\"m8 6-6 6 6 6\" pathLength=\"1\"/>",
         "coffee": "<path d=\"M10 2v2\" pathLength=\"1\"/><path d=\"M14 2v2\" pathLength=\"1\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\" pathLength=\"1\"/><path d=\"M6 2v2\" pathLength=\"1\"/>",
         "external-link": "<path d=\"M15 3h6v6\" pathLength=\"1\"/><path d=\"M10 14 21 3\" pathLength=\"1\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" pathLength=\"1\"/>",
+        "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" pathLength=\"1\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" pathLength=\"1\"/><path d=\"M10 9H8\" pathLength=\"1\"/><path d=\"M16 13H8\" pathLength=\"1\"/><path d=\"M16 17H8\" pathLength=\"1\"/>",
         "grip-vertical": "<path d=\"M8 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\" pathLength=\"1\"/><path d=\"M8 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\" pathLength=\"1\"/><path d=\"M8 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\" pathLength=\"1\"/><path d=\"M14 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\" pathLength=\"1\"/><path d=\"M14 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\" pathLength=\"1\"/><path d=\"M14 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\" pathLength=\"1\"/>",
         "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" pathLength=\"1\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" pathLength=\"1\"/>",
         "info": "<path d=\"M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z\" pathLength=\"1\"/><path d=\"M12 16v-4\" pathLength=\"1\"/><path d=\"M12 8h.01\" pathLength=\"1\"/>",

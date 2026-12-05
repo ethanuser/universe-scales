@@ -848,6 +848,8 @@ class UniversalScales {
         list.innerHTML = units.map(unit =>
             `<span class="unit-list__value">${this.formatValueInUnitHTML(baseValue, unit)}</span>` +
             `<span class="unit-list__name">${this.escapeHtml(unit.name)}</span>`).join('');
+        globalThis.UnitMath?.hydrate(anchor);
+        globalThis.UnitMath?.hydrate(list);
         const toggle = document.createElement('button');
         toggle.type = 'button';
         toggle.className = 'unit-toggle';
@@ -1426,6 +1428,8 @@ class UniversalScales {
         if (proseText) this.setRichText(descriptionElement, proseText);
         else descriptionElement.textContent = '';
         if (showSourceText) evidence?.linkCitations(descriptionElement, item);
+        globalThis.UnitMath?.markProse(descriptionElement);
+        globalThis.UnitMath?.hydrate(tooltipValueElement);
         if (evidenceBar) {
             descriptionElement.append(evidenceBar.row, ...evidenceBar.folds);
             for (const fold of evidenceBar.folds) this.typesetMathIfReady(fold);
@@ -2115,6 +2119,8 @@ class UniversalScales {
 
     formatUnitSymbolHTML(symbol) {
         if (!symbol) return '';
+        // Drawn as LaTeX once UnitMath.hydrate runs on the element (js/unit-math.js).
+        if (globalThis.UnitMath) return globalThis.UnitMath.html(symbol);
         let html = this.escapeHtml(symbol);
         // Support both compact forms (m^2, l_P) and braced forms (m^{2}, l_{P}).
         html = html.replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>');
@@ -2136,6 +2142,7 @@ class UniversalScales {
 
     unitSymbolToLatex(symbol) {
         if (!symbol) return '';
+        if (globalThis.UnitMath) return globalThis.UnitMath.latex(symbol);
         let latex = String(symbol).trim();
         if (/\\[A-Za-z]/.test(latex)) {
             return latex;

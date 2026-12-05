@@ -116,6 +116,9 @@
 .experience-scalebar__num { display: inline-block; min-width: 3.4ch; text-align: right; }
 .experience-scalebar:is([data-order='2'], [data-order='3']) .experience-scalebar__num { min-width: 5.4ch; }
 .experience-scalebar__rest { display: inline-block; white-space: pre; }
+/* Unit symbols typeset as LaTeX (js/unit-math.js): typeset once off screen, then cloned in place. */
+.unit-math-stage { position: absolute; left: -10000px; top: 0; visibility: hidden; pointer-events: none; }
+.unit-math mjx-container { margin: 0 !important; }
 .experience-scalebar__input {
     box-sizing: border-box; width: 11ch; height: 24px; padding: 0 6px; margin-bottom: -2px;
     border: 1px solid var(--accent-color); border-radius: var(--radius-sm, 4px); outline: none;
@@ -517,15 +520,20 @@
 .experience-model-note h3 { margin: 0 0 6px; color: var(--text-primary); }
 .experience-model-note p { margin: 0; line-height: 1.5; }
 .experience-detail-sources { margin-top: 18px; }
-/* The model's basis link sits on its heading's line. */
-.experience-model-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 6px; }
-.experience-model-head h3 { margin: 0; }
-.experience-model-basis { display: inline-flex; align-items: center; gap: 3px; font-size: 0.82em; color: var(--accent-color); text-decoration: none; white-space: nowrap; }
-.experience-model-basis:hover { text-decoration: underline; }
-.experience-model-basis svg, .evidence-link svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.evidence-link svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Evidence (js/item-evidence.js): numbered citation links, folds that open under their paragraph,
-   and the derivation / sources / assumptions bar. A fold eases open by its grid row. */
+   and the derivation / sources / assumptions / 3D model bar. A fold eases open by its grid row.
+   Each kind has one colour (--ev), shared by its button's icon and its shaded box. */
+[data-kind] { --ev: var(--accent-color); }
+[data-kind='derivation'] { --ev: #7a5bd0; }
+[data-kind='sources'] { --ev: #2f72cc; }
+[data-kind='assumptions'] { --ev: #b9770e; }
+[data-kind='model'] { --ev: #138a78; }
+[data-theme='dark'] [data-kind='derivation'] { --ev: #a48cf0; }
+[data-theme='dark'] [data-kind='sources'] { --ev: #6aa3f0; }
+[data-theme='dark'] [data-kind='assumptions'] { --ev: #e0a548; }
+[data-theme='dark'] [data-kind='model'] { --ev: #3cc4ad; }
 .evidence-cite {
     font-size: 0.7em; line-height: 0; vertical-align: super; padding: 0 1px; margin-left: 1px;
     color: var(--accent-color); text-decoration: none; font-variant-numeric: tabular-nums;
@@ -540,9 +548,10 @@
 /* Closed folds keep their links out of the tab order once they have finished closing. */
 .evidence-fold:not([data-open='true']) > div { visibility: hidden; transition: visibility 0s 300ms; }
 .evidence-box {
-    margin: 4px 0 10px; padding: 8px 10px; border-left: 2px solid var(--accent-color);
-    background: color-mix(in srgb, var(--text-primary) 4%, transparent); font-size: 0.86em; line-height: 1.5;
+    margin: 6px 0 10px; padding: 10px 12px; border: 0; border-radius: 0;
+    background: color-mix(in srgb, var(--ev) 10%, transparent); font-size: 0.86em; line-height: 1.5;
 }
+.evidence-fold.is-nested .evidence-box { margin: 8px 0 0; background: color-mix(in srgb, var(--bg-primary) 65%, transparent); }
 /* A paragraph split under an open citation keeps its two halves touching. */
 [data-evidence-split='true'] { margin-bottom: 0 !important; }
 [data-evidence-tail='true'] { margin-top: 0 !important; }
@@ -552,8 +561,8 @@
 .evidence-source { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
 .evidence-number { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 .evidence-tier {
-    padding: 0 6px; font-size: 0.86em; color: var(--accent-color);
-    background: color-mix(in srgb, var(--accent-color) 12%, transparent);
+    padding: 0 6px; font-size: 0.86em; color: var(--ev);
+    background: color-mix(in srgb, var(--ev) 16%, transparent);
 }
 .evidence-link { display: inline-flex; align-items: center; gap: 3px; color: var(--text-primary); font-weight: 500; text-decoration: none; }
 a.evidence-link:hover { color: var(--accent-color); }
@@ -564,11 +573,25 @@ a.evidence-link:hover { color: var(--accent-color); }
 .evidence-bar { display: flex; gap: 2px; margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--border-color); }
 .evidence-toggle {
     display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0;
-    border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); cursor: pointer;
+    border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ev); cursor: pointer;
+    transition: background var(--motion-fast, 120ms) ease;
 }
-.evidence-toggle:hover { background: var(--bg-secondary); color: var(--text-primary); }
-.evidence-toggle[aria-expanded='true'] { color: var(--accent-color); background: color-mix(in srgb, var(--accent-color) 14%, transparent); }
+.evidence-toggle:hover { background: color-mix(in srgb, var(--ev) 12%, transparent); }
+.evidence-toggle[aria-expanded='true'] { background: color-mix(in srgb, var(--ev) 20%, transparent); }
 .evidence-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Inside the 3D model's box: its note, sources, steps, then source notes and code on demand. */
+.evidence-model-note { margin: 0 0 8px; }
+.evidence-section { margin: 8px 0; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--ev) 25%, transparent); }
+.evidence-steps { margin: 8px 0 0; padding-left: 1.3em; color: var(--text-secondary); }
+.evidence-steps li + li { margin-top: 2px; }
+.evidence-subbar { display: flex; gap: 2px; margin-top: 8px; }
+.evidence-loading { color: var(--text-secondary); }
+.evidence-notes { max-height: 320px; overflow: auto; }
+.evidence-notes :is(h1, h2, h3) { font-size: 1em; margin: 8px 0 4px; }
+.evidence-code-head { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; color: var(--text-secondary); overflow-wrap: anywhere; }
+.evidence-code-lines { flex: none; }
+.evidence-code { max-height: 360px; overflow: auto; margin: 0; padding: 8px; background: color-mix(in srgb, var(--text-primary) 5%, transparent); font-size: 0.86em; line-height: 1.45; tab-size: 4; }
+.evidence-code code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; }
 @media (prefers-reduced-motion: reduce) { .evidence-fold { transition: none; } }
 .experience-detail-image-button {
     display: block;

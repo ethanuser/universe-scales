@@ -16,11 +16,21 @@
             </nav>
             <article class="experience-detail panel-window__detail" aria-live="polite"></article>`;
         const detail = doc.querySelector('.panel-window__detail');
-        // MathJax and other styles the page adds at run time.
-        let stylesCopied = false;
+        // MathJax and other styles the page adds at run time. MathJax adds glyph rules through the
+        // style sheet API as new symbols appear, so the copy is rebuilt from the live rules whenever
+        // their count changes.
+        let copiedRules = -1;
+        const runtime = doc.createElement('style');
+        doc.head.append(runtime);
         const copyStyles = () => {
-            if (stylesCopied || !host || host === win) return;
-            try { host.document.querySelectorAll('head style').forEach(style => doc.head.append(style.cloneNode(true))); stylesCopied = true; } catch {}
+            if (!host || host === win) return;
+            try {
+                const sheets = [...host.document.querySelectorAll('head style')].map(style => style.sheet).filter(Boolean);
+                const count = sheets.reduce((sum, sheet) => sum + sheet.cssRules.length, 0);
+                if (count === copiedRules) return;
+                runtime.textContent = sheets.map(sheet => [...sheet.cssRules].map(rule => rule.cssText).join('\n')).join('\n');
+                copiedRules = count;
+            } catch {}
         };
         // The arrow keys still step through items, using the page's own buttons.
         const step = delta => {
