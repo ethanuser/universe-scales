@@ -141,6 +141,14 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   value and a `.unit-list` under it (value and unit name in two columns); a click toggles it and
   the open state (`scale-units-open`) carries over to every item, in the panel and chart tooltip.
   The pop-out window forwards clicks on the value to the page. The hover popover is gone.
+- Scale bar (`js/experiences/spatial.js`, `.experience-scalebar` in `css/experiences.css`): a solid
+  micrograph bar with end caps and a round 1, 2 or 5 label (metres use SI prefixes from pm to km,
+  other units the chosen notation; areas and volumes show a small square or cube mark instead of
+  a root sign). Dragging the bar zooms with the bar's end under the pointer (`hold`/`snapTo` on the
+  navigation, no glide); the label holds during the drag and the bar eases to a new round length
+  on release. Above it a frosted track shows while the camera moves, on hover or focus: six
+  landmark items (thumbnails, click to fly there) over the camera's range input, moved here from
+  the old bottom-right slider, which now keeps only the + and − buttons. Counts keep their slider.
 - A hidden toolbar comes back with a click in the top 8 px of the window (not on hover); controls
   sitting there keep their clicks.
 - Icon motion (`css/icon-motion.css`): each Lucide icon has a hover hint (mouse only) and, where a
