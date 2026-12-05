@@ -88,6 +88,26 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
 - Browser lab checked Markdown-backed entries, both GLBs, their rotations, and the ruler at desktop
   and phone widths. See `handoff/area-volume-1126/REPORT.md` for source and verification details.
 
+## 2026-12-05 item evidence: citations and the Σ bar (Claude)
+
+- Descriptions can cite inline: `[^n]` markers in the body and `facts.citations` /
+  `facts.derivation` in the front matter (format in `content/descriptions/README.md`). The item
+  panel and the chart's pinned or docked tooltip render the prose with numbered citation links; a
+  citation opens its source (tier, publisher and year linked, locator, title, quote or figure)
+  under its sentence by splitting the paragraph there, and the paragraph rejoins once it closes.
+  A bar under the prose opens one fold at a time: Σ derivation, Sources (citations, or the item's
+  source and trace, plus model credits) and Assumptions. Folds ease open by grid rows. This
+  replaces the panel's "How It Was Estimated" section and its row of source links; the chart's
+  hover tooltip shows the prose alone. Code: `js/item-evidence.js`; styles in css/experiences.css.
+- Pop-out window: clicks on citations and the bar are forwarded to the page's panel
+  (`ItemEvidence.setOpen`), which the window mirrors (`data-open` is in the mirror's filter).
+- The model note's heading carries its Basis link on the same line.
+- Example: Jet Flight (per passenger) in Energy has two citations and a two-line derivation. Its
+  citations use only what the trace already recorded (no verbatim quotes or page numbers): the
+  ICCT and IPCC PDFs refuse automated fetches (HTTP 403), which the fact-sheet jobs must expect.
+- The card's header, edges and dock preview move into the fullscreen element on
+  `fullscreenchange`, so the header shows in real fullscreen. A docked card has no Pop out button.
+
 ## 2026-12-04 description panel modes (Claude)
 
 - `js/panel-dock.js` and `css/panel-dock.css` (rebuilt 2026-12-05): the description is one card

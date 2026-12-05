@@ -33,6 +33,13 @@
         doc.querySelector('[data-back]').addEventListener('click', back);
         // The value's other units open and close in the page, which mirrors them back here.
         detail.addEventListener('click', event => {
+            // Citations and the evidence bar open in the page, which mirrors the fold back here.
+            const evidence = event.target.closest('[data-evidence]');
+            if (evidence) {
+                event.preventDefault();
+                try { host?.ItemEvidence?.setOpen(host.document.querySelector('.app-main > .experience .experience-detail'), evidence.dataset.evidence); } catch {}
+                return;
+            }
             if (!event.target.closest('.unit-value-trigger')) return;
             try { host?.document.querySelector('.app-main > .experience .experience-detail .unit-value-trigger')?.click(); } catch {}
         });

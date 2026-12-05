@@ -62,6 +62,11 @@
     const preview = document.createElement('div');
     preview.className = 'panel-dock-preview';
     body.append(bar, ...edges, preview);
+    // Fullscreen shows only the fullscreen element, so the header and edges move into it and back.
+    document.addEventListener('fullscreenchange', () => {
+        const full = document.fullscreenElement;
+        (full && full !== document.documentElement ? full : body).append(bar, ...edges, preview);
+    });
 
     const host = () => document.querySelector('.app-main > .experience');
     const detail = () => document.querySelector('.app-main > .experience .experience-detail');
@@ -260,7 +265,7 @@
         });
     }
     // Follow the panel's content as the explorer rebuilds it.
-    new MutationObserver(() => mirror()).observe(document.querySelector('.app-main') || body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'aria-expanded'] });
+    new MutationObserver(() => mirror()).observe(document.querySelector('.app-main') || body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'aria-expanded', 'data-open'] });
     new MutationObserver(() => mirror()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     window.addEventListener('beforeunload', () => { if (popup && !popup.closed) popup.close(); });
 

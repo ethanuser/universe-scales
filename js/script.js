@@ -1413,17 +1413,27 @@ class UniversalScales {
 
         const descriptionElement = this.tooltip.querySelector('.tooltip-description');
         const descriptionText = item.description || item.description_long || item.description_medium || item.summary_short || '';
-        const tooltipMarkdown = this.buildTooltipDescriptionMarkdown(item, descriptionText);
-        if (tooltipMarkdown) {
-            this.setRichText(descriptionElement, tooltipMarkdown);
-        } else {
-            descriptionElement.textContent = '';
+        // isTouchPrimary is already defined above
+        const showSourceText = isTouchPrimary || pinned || panelMode; // Show source on mobile, when pinned, or in the panel
+        // An interactive tooltip (pinned, docked or touch) shows the prose with its citations and the
+        // derivation / sources / assumptions bar (js/item-evidence.js); a passing hover shows the prose.
+        const evidence = window.ItemEvidence;
+        const evidenceBar = evidence && showSourceText ? evidence.bar(item, this) : null;
+        const cited = evidence?.citationsOf(item).length > 0;
+        const proseText = this.stripSelfSourceLinks(
+            showSourceText ? descriptionText : String(descriptionText).replace(/\[\^\d+\]/g, ''),
+            cited ? null : item.source);
+        if (proseText) this.setRichText(descriptionElement, proseText);
+        else descriptionElement.textContent = '';
+        if (showSourceText) evidence?.linkCitations(descriptionElement, item);
+        if (evidenceBar) {
+            descriptionElement.append(evidenceBar.row, ...evidenceBar.folds);
+            for (const fold of evidenceBar.folds) this.typesetMathIfReady(fold);
+            evidence.install(this.tooltip);
         }
         this.experiences?.addTooltip(item, descriptionElement);
         const sourceLink = this.tooltip.querySelector('.tooltip-source');
-        // isTouchPrimary is already defined above
-        const showSourceText = isTouchPrimary || pinned || panelMode; // Show source on mobile, when pinned, or in the panel
-        if (item.source) {
+        if (item.source && !evidenceBar) {
             sourceLink.href = item.source;
             sourceLink.textContent = showSourceText ? 'Source' : '';
             sourceLink.style.display = showSourceText ? 'inline' : 'none';
@@ -2033,7 +2043,8 @@ class UniversalScales {
     buildTooltipDescriptionMarkdown(item, baseText) {
         const sections = [];
         if (baseText) {
-            sections.push(this.stripSelfSourceLinks(baseText, item?.source));
+            // Citation markers belong to the item panel; the chart's tooltip drops them.
+            sections.push(this.stripSelfSourceLinks(String(baseText).replace(/\[\^\d+\]/g, ''), item?.source));
         }
 
         const trace = item?.facts?.source_trace || null;

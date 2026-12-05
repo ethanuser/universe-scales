@@ -718,20 +718,28 @@
             if (!photometry || photometry.kind === 'luminance')
                 this.app.enableUnitConversions(value, this.item.value);
             this.app.typesetMathIfReady(value);
-            const prose = dom('div');
-            this.app.setRichText(
-                prose,
-                this.app.buildTooltipDescriptionMarkdown(
-                    this.item,
-                    this.item.description ||
-                        this.item.description_long ||
-                        this.item.description_medium ||
-                        ''
-                )
-            );
+            // The prose alone: its numbered citations open their source under the paragraph, and
+            // the derivation, sources and assumptions sit behind the bar below it (js/item-evidence.js).
+            const prose = dom('div', 'experience-prose');
+            const evidence = root.ItemEvidence;
+            this.app.setRichText(prose, this.app.stripSelfSourceLinks(
+                item.description || item.description_long || item.description_medium || '',
+                evidence?.citationsOf(item).length ? null : item.source));
+            evidence?.linkCitations(prose, item);
             const modelNote = model?.note ? dom('section', 'experience-model-note') : null;
-            if (modelNote) modelNote.append(dom('h3', '', model.note_heading || 'What this 3D model shows'),
-                dom('p', '', model.note));
+            if (modelNote) {
+                // The model's basis sits beside its heading.
+                const head = dom('div', 'experience-model-head');
+                head.append(dom('h3', '', model.note_heading || 'What this 3D model shows'));
+                const basis = model.basis_url || (model.procedural ? model.source : null);
+                if (/^https?:\/\//.test(basis || '')) {
+                    const link = dom('a', 'experience-model-basis', 'Basis');
+                    Object.assign(link, { href: basis, target: '_blank', rel: 'noopener noreferrer', title: model.basis_label || 'Model basis' });
+                    link.insertAdjacentHTML('beforeend', window.Icons?.svg?.('external-link') || '');
+                    head.append(link);
+                }
+                modelNote.append(head, dom('p', '', model.note));
+            }
             const status = dom('div', 'item-status');
             const level = ScaleStatus.forItem(item, this.dimension);
             status.append(ScaleStatus.meter(level), dom('span', '', ScaleStatus.ITEM_LEVELS[level].label));
@@ -751,22 +759,21 @@
             if (!this.detailImage.missing) this.detail.prepend(this.detailImage.button);
             // The side panel's close button stays first, in the corner over the image.
             if (panelCloser) this.detail.prepend(panelCloser);
-            const sources = dom('div', 'experience-detail-sources');
-            const addSource = (label, href) => {
-                if (!/^https?:\/\//.test(href || '')) return;
-                const link = dom('a', '', label);
-                Object.assign(link, { href, target: '_blank', rel: 'noopener noreferrer' });
-                sources.append(link);
-            };
-            addSource('Source', item.source);
+            // The model's own credits join the item's sources in the bar's Sources fold.
+            const modelSources = [];
             const modelSource = model?.source || model?.basis_url;
-            if (modelSource !== item.source)
-                addSource(model?.link_label || (model?.procedural ? 'Model basis' : '3D model'), modelSource);
+            if (modelSource && modelSource !== item.source)
+                modelSources.push({ label: model?.link_label || (model?.procedural ? 'Model basis' : '3D model'), url: modelSource });
             if (model?.basis_url && model.basis_url !== modelSource && model.basis_url !== item.source)
-                addSource('Model basis', model.basis_url);
+                modelSources.push({ label: model.basis_label || 'Model basis', url: model.basis_url });
             for (const source of model?.additional_sources || [])
-                addSource(source.label || 'Model source', source.url);
-            if (sources.childNodes.length) this.detail.append(sources);
+                modelSources.push({ label: source.label || 'Model source', url: source.url });
+            const bar = evidence?.bar(item, this.app, modelSources);
+            if (bar) {
+                this.detail.append(bar.row, ...bar.folds);
+                for (const fold of bar.folds) this.app.typesetMathIfReady(fold);
+            }
+            evidence?.install(this.detail);
             this.detail.scrollTop = 0;
         }
         detailThumbnail(item) {
