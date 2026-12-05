@@ -87,7 +87,7 @@
         // pinch: two touch points; their spread ratio zooms (onPinch) until either lifts.
         let active = null, dragged = 0, pinch = null;
         const spread = () => Math.hypot(pinch.points[0].x - pinch.points[1].x, pinch.points[0].y - pinch.points[1].y);
-        const controls = 'button,input,select,textarea,option,a,[contenteditable="true"],[role="button"],.experience-camera-slider,.experience-scalebar__scroller';
+        const controls = 'button,input,select,textarea,option,a,[contenteditable="true"],[role="button"],.experience-camera-slider,.experience-scalebar';
         element.style.touchAction = 'none';
         element.style.userSelect = 'none';
         const isControl = target => Boolean(target.closest?.(controls));
@@ -644,41 +644,19 @@
         });
         ctx.host.classList.add('experience--spatial');
         ctx.live.hidden = true;
-        // The scale bar, bottom right: a fixed-length bar with the length it spans over it. The bar
-        // itself is a button: it opens the scroller, a longer bar of the same kind spanning the
-        // whole range, with a tick for the camera that drags (the zoom input, restyled).
+        // The scale bar, bottom right on a solid backing: a fixed-length bracket with the length
+        // it spans over it. The bracket is also the scroller: across it lies the whole range, a
+        // small accent mark shows where the camera is, and dragging or clicking along it moves the
+        // camera there (the zoom range input, restyled to fill the bracket).
         const ruler = dom('div', 'experience-corner-ruler experience-scalebar');
         const rulerLabel = dom('span', 'experience-corner-ruler__label');
-        const rulerMeaning = order === 3 ? 'Side of a cube enclosing the shown volume'
+        rulerLabel.title = order === 3 ? 'Side of a cube enclosing the shown volume'
             : order === 2 ? 'Side of a square with the shown area' : 'Length of the scale bar';
         const rulerBar = dom('span', 'experience-scalebar__bar');
-        const scrollToggle = dom('button', 'experience-scalebar__measure');
-        scrollToggle.type = 'button';
-        scrollToggle.append(rulerLabel, rulerBar);
-        const scroller = dom('div', 'experience-scalebar__scroller');
-        {
-            // A tick for every power of a thousand (each SI prefix) along the range.
-            const min = Number(zoom.input.min), max = Number(zoom.input.max);
-            for (let e = Math.ceil(min / 3) * 3; e <= max; e += 3) {
-                const tick = dom('span', `experience-scalebar__tick${e % 9 === 0 ? ' is-major' : ''}`);
-                tick.style.setProperty('--at', (e - min) / ((max - min) || 1));
-                scroller.append(tick);
-            }
-        }
-        scroller.append(zoom.input);
-        ruler.append(scroller, scrollToggle);
-        const setScroller = open => {
-            ruler.classList.toggle('is-scrolling', open);
-            scrollToggle.setAttribute('aria-expanded', String(open));
-            scrollToggle.title = `${rulerMeaning}. ${open ? 'Click to hide the scroller' : 'Click to scroll through the scales'}`;
-            scrollToggle.setAttribute('aria-label', scrollToggle.title);
-            try { localStorage.setItem('scale-scroller-open', String(open)); } catch {}
-        };
-        let scrollerOpen = false;
-        try { scrollerOpen = localStorage.getItem('scale-scroller-open') === 'true'; } catch {}
-        setScroller(scrollerOpen);
-        scrollToggle.addEventListener('click', () => setScroller(!ruler.classList.contains('is-scrolling')));
-        // The zoom buttons are gone; the slider lives in the scroller.
+        rulerBar.title = 'Drag along the bar to travel through the scales';
+        rulerBar.append(zoom.input);
+        ruler.append(rulerLabel, rulerBar);
+        // No zoom buttons: the wheel, pinch, keys and the bar zoom.
         zoom.output.hidden = true;
         zoom.element.remove();
         ctx.stageFrame.append(ruler);
@@ -767,7 +745,6 @@
             ctx.stage.style.color = `rgb(${fg.join(',')})`;
             ctx.stageFrame.style.setProperty('--journey-ink', ctx.stage.style.color);
             ctx.stageFrame.style.setProperty('--journey-label-halo', `rgb(${sky.join(',')})`);
-            ruler.style.color = ctx.stage.style.color;
             // Keep nearby offscreen objects mounted so the SVG viewport, rather than
             // JavaScript culling, controls the exact moment they cross an edge.
             const ready = order === 2 ? `${areaMaps?.entries.size}|${Boolean(modelStage?.registryReady)}` : modelStage?.registryReady;
@@ -851,7 +828,7 @@
             fadeLabels(labels);
             modelStage?.finish(zoom.value);
             // A fixed-length bar; its label gives the length it spans to three significant figures.
-            const rulerWidth = 120;
+            const rulerWidth = 160;
             const rulerValue = power(zoom.value) * rulerWidth / ((radial ? ScaleJourney.RADIAL_SIZE : ScaleJourney.BASE_SIZE) * view.scale);
             rulerBar.style.width = `${rulerWidth}px`;
             const formattedRuler = ctx.app.formatTooltipValueHTML(
