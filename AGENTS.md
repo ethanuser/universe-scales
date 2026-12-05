@@ -114,7 +114,15 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
 - Zooming in more than 0.15 decade from a panned view (which heads back to the shared centre)
   lets the selection go, so an unpinned card hides, as zooming out half a decade already did.
 - An open docked card changing side glides straight across (`left`, 480 ms), with the scale bar
-  and view centre following.
+  and view centre following. The stage grid is one column with no transition in every card mode
+  (a transitioning second column briefly collapsed the stage and flashed white on a side
+  switch); in Window mode the detail element stays in the DOM but absolute and hidden.
+- The scale bar and camera slider move out of the card's way on the card's own timing: the
+  theme `--motion` when it opens, 520 ms when it closes, 480 ms while `is-panel-moving` (a side
+  switch, set by `setSide` for 500 ms).
+- A selection's glide (`glidePan`) folds any change in the view centre into its start point and
+  sets `viewShift` at once, so an item picked while the docked card is hidden zooms on one
+  straight path to its spot beside the card instead of sliding sideways first.
 - The controller asks `PanelDock` for `is-panel-hidden` (every mode but Pinned drops the grid
   column) and reveals the panel only for selections made after the explorer opens
   (`panelReady`). The chart view uses its docked panel when Pinned and its floating tooltip
