@@ -51,59 +51,65 @@ function load(stored = {}, width = 1280, extra = {}) {
     return { dock: window.PanelDock, body, storage, window, timers };
 }
 
-test('new visitors start in auto-hide; an older shown panel becomes pinned', () => {
-    assert.equal(load().dock.mode, 'auto');
-    assert.equal(load({ 'scale-panel-hidden': 'false' }).dock.mode, 'pinned');
-    assert.equal(load({ 'scale-panel-hidden': 'true' }).dock.mode, 'auto');
+test('new visitors get an unpinned docked card; the old Pinned mode becomes a pinned docked card', () => {
+    const fresh = load().dock;
+    assert.equal(fresh.mode, 'auto');
+    assert.ok(!fresh.pinned);
+    assert.ok(!fresh.open);
+    const old = load({ 'scale-panel-mode': 'pinned' }).dock;
+    assert.equal(old.mode, 'auto');
+    assert.ok(old.pinned);
+    assert.ok(old.open);
+    assert.ok(load({ 'scale-panel-hidden': 'false' }).dock.pinned);
     assert.equal(load({ 'scale-panel-mode': 'float' }).dock.mode, 'float');
 });
 
-test('the pin in the panel swaps pinned and auto-hide, and remembers it', () => {
-    const { dock, body, storage } = load({ 'scale-panel-mode': 'pinned' });
-    dock.setPinned(false);
-    assert.equal(dock.mode, 'auto');
-    assert.equal(body.dataset.panelMode, 'auto');
-    assert.equal(storage['scale-panel-mode'], 'auto');
-    assert.ok(dock.open);
+test('the pin is a flag on the card, docked or floating, and is remembered', () => {
+    const { dock, body, storage } = load();
     dock.setPinned(true);
-    assert.equal(dock.mode, 'pinned');
-    assert.equal(storage['scale-panel-hidden'], 'false');
-});
-
-test('closing a pinned panel unpins it, and it reopens as auto-hide', () => {
-    const { dock, storage } = load({ 'scale-panel-mode': 'pinned' });
-    assert.ok(dock.open);
-    dock.toggle();
-    assert.equal(dock.mode, 'auto');
-    assert.ok(!dock.open);
-    assert.equal(storage['scale-panel-mode'], 'auto');
-    dock.toggle();
-    assert.ok(dock.open);
-    assert.equal(dock.mode, 'auto');
-    dock.setMode('side');
-    assert.equal(dock.mode, 'auto');
-});
-
-test('auto-hide opens on a selection and closes when the explorer lets go of it', () => {
-    const { dock, body } = load();
-    dock.reveal();
-    assert.ok(dock.open);
-    assert.ok(body.classList.contains('is-panel-open'));
-    dock.conceal();
-    assert.ok(!dock.open);
-});
-
-test('closing a card hands over to a closed side panel, which the next selection opens', () => {
-    const { dock } = load({ 'scale-panel-mode': 'pinned' });
+    assert.ok(dock.pinned);
+    assert.ok(body.classList.contains('is-panel-pinned'));
+    assert.equal(storage['scale-panel-pinned'], 'true');
     dock.setMode('float');
+    assert.ok(dock.pinned);
+    dock.setPinned(false);
+    assert.equal(storage['scale-panel-pinned'], 'false');
+});
+
+test('an unpinned card hides when the explorer lets go; a pinned one stays', () => {
+    for (const mode of ['auto', 'float']) {
+        const { dock, body } = load({ 'scale-panel-mode': mode });
+        dock.reveal();
+        assert.ok(dock.open);
+        assert.ok(body.classList.contains('is-panel-open'));
+        dock.conceal();
+        assert.ok(!dock.open);
+        dock.setPinned(true);
+        dock.conceal();
+        assert.ok(dock.open);
+    }
+});
+
+test('closing the card keeps where it is, and the next selection opens it again', () => {
+    const { dock } = load({ 'scale-panel-mode': 'float', 'scale-panel-pinned': 'true' });
     assert.ok(dock.open);
     dock.toggle();
-    assert.equal(dock.mode, 'auto');
+    assert.equal(dock.mode, 'float');
     assert.ok(!dock.open);
     dock.reveal();
     assert.ok(dock.open);
     dock.setSide('right');
     assert.equal(dock.side, 'right');
+});
+
+test('the card can be glass or solid, remembered', () => {
+    const { dock, body, storage } = load();
+    assert.ok(dock.glass);
+    assert.equal(body.dataset.panelGlass, 'on');
+    dock.setGlass(false);
+    assert.equal(body.dataset.panelGlass, 'off');
+    assert.equal(storage['scale-panel-glass'], 'false');
+    assert.ok(!load({ 'scale-panel-glass': 'false' }).dock.glass);
 });
 
 test('phones keep their sheet: selections do not slide a panel in', () => {
@@ -112,27 +118,33 @@ test('phones keep their sheet: selections do not slide a panel in', () => {
     assert.ok(!dock.open);
 });
 
-test('a popped-out window hides the panel in the page; closing it leaves a closed side panel', () => {
-    const { dock, window, timers, storage } = load({ 'scale-panel-mode': 'pinned' });
+test('a popped-out window hides the card in the page; closing it leaves the card closed where it was', () => {
+    const { dock, window, timers, storage } = load({ 'scale-panel-mode': 'float' });
     dock.setMode('window');
     assert.equal(dock.mode, 'window');
     assert.equal(window.opened[0].url, 'panel.html');
-    assert.equal(storage['scale-panel-mode'], 'pinned');
+    assert.equal(storage['scale-panel-mode'], 'float');
     window.opened[0].close();
     timers.forEach(fn => fn());
-    assert.equal(dock.mode, 'auto');
+    assert.equal(dock.mode, 'float');
     assert.ok(!dock.open);
     dock.reveal();
     assert.ok(dock.open);
 });
 
-test('the window is a plain pop-up, even where Picture-in-Picture windows exist (they cap the size)', () => {
-    const { dock, window } = load({ 'scale-panel-mode': 'auto' }, 1280, {
-        documentPictureInPicture: { requestWindow: async () => { throw new Error('not used'); } }
+test('where Picture-in-Picture windows exist, the panel gets an always-on-top one', async () => {
+    const head = { append() {} };
+    const pip = { closed: false, document: { head, createElement: () => ({}) }, addEventListener() {}, close() { this.closed = true; } };
+    let setUp = null;
+    const { dock, window } = load({}, 1280, {
+        documentPictureInPicture: { requestWindow: async () => pip },
+        PanelWindowSetup: (win, host) => { setUp = [win, host]; win.PanelWindow = { show() {} }; }
     });
     dock.setMode('window');
+    await new Promise(resolve => setImmediate(resolve));
     assert.equal(dock.mode, 'window');
-    assert.equal(window.opened.length, 1);
+    assert.equal(setUp[0], pip);
+    assert.equal(window.opened.length, 0);
 });
 
 test('the panel carries its own controls, so Options has no panel section', () => {

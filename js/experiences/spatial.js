@@ -6,14 +6,43 @@
     const MIN_DRAWN_PX = 0.5;
     const MIN_MODEL_PX = 4;
     const IN_VIEW_PX = 14;
-    // A selected object is framed to about 55% of the stage's smaller side (in decades above
-    // the ring size), so it and its in-model labels read clearly on any window shape.
-    function frameZoom(ctx) {
+    // A selected object is framed to about 55% of the smaller side of the space it is shown in
+    // (in decades above the ring size), so it and its in-model labels read clearly on any window
+    // shape. `free` is that space (freeFrame); without it, the whole stage.
+    function frameZoom(ctx, free = null) {
         const box = stageSize(ctx.stage);
         const viewWidth = box.width < 600 ? 560 : 1000;
         const scale = Math.min(box.width / viewWidth, box.height / 500) || 1;
-        const wanted = 0.55 * Math.min(box.width, box.height) / (ScaleJourney.RADIAL_SIZE * scale);
+        const side = Math.min(free?.width ?? box.width, free?.height ?? box.height);
+        const wanted = 0.55 * side / (ScaleJourney.RADIAL_SIZE * scale);
         return Math.log10(clamp(wanted || 1.8, 1.2, 4));
+    }
+    // The largest part of the stage that the toolbar (while shown) and the description card leave
+    // free, measured when an item is selected: its size, and how far its centre is from the
+    // stage's centre in pixels. Among the spaces beside, above and below the card, the one with
+    // the largest smaller side wins, since that is what limits how large the item can be framed.
+    function freeFrame(ctx) {
+        const stage = ctx.stage.getBoundingClientRect();
+        let { left, top, right, bottom } = stage;
+        const bar = document.querySelector('.app:not(.is-bar-hidden) > .app-bar, .app:not(.is-bar-hidden) .app-bar');
+        if (bar) top = Math.max(top, bar.getBoundingClientRect().bottom);
+        const card = window.PanelDock?.frameRect?.();
+        if (card) {
+            const c = { left: card.left, top: card.top, right: card.left + card.width, bottom: card.top + card.height };
+            if (c.left < right && c.right > left && c.top < bottom && c.bottom > top) {
+                const side = r => Math.min(r.right - r.left, r.bottom - r.top);
+                ({ left, top, right, bottom } = [
+                    { left, top, right: Math.min(right, c.left), bottom },
+                    { left: Math.max(left, c.right), top, right, bottom },
+                    { left, top, right, bottom: Math.min(bottom, c.top) },
+                    { left, top: Math.max(top, c.bottom), right, bottom }
+                ].reduce((a, b) => side(b) > side(a) ? b : a));
+            }
+        }
+        return {
+            width: Math.max(1, right - left), height: Math.max(1, bottom - top),
+            x: (left + right) / 2 - (stage.left + stage.right) / 2, y: (top + bottom) / 2 - (stage.top + stage.bottom) / 2
+        };
     }      // an object this large on screen counts as "in view"
     // Item names live in their own SVG layer above the stage. The stage is rebuilt every frame,
     // and rebuilding about 25 text nodes each time was most of the layout work while zooming, so
@@ -288,6 +317,21 @@
         // moves along a straight line. Inward zoom then returns to the shared origin;
         // only interrupting a glide freezes a new reference, not every wheel event.
         let anchor = null, panGlide = null;
+        // A selection is centred in the free part of the stage (freeFrame), not the stage's
+        // centre: frameShift is that offset in pixels, fixed when the item is selected.
+        let frameShift = { x: 0, y: 0 };
+        const unitsPerPixel = exponent => {
+            const box = ScaleRenderers.stageSize(ctx.stage);
+            const viewWidth = box.width < 600 ? 560 : 1000;
+            const scale = Math.min(box.width / viewWidth, box.height / 500) || 1;
+            return 10 ** (exponent * (layoutOptions().exponentFactor ?? 1)) / ScaleJourney.RADIAL_SIZE / scale;
+        };
+        // The view centre that shows a world point at the shifted spot.
+        const shifted = (point, exponent) => {
+            if (!point || (!frameShift.x && !frameShift.y)) return point;
+            const u = unitsPerPixel(exponent);
+            return { x: point.x - frameShift.x * u, y: point.y + frameShift.y * u };
+        };
         const panAt = exponent => {
             if (panGlide) {
                 const { from, to, start, end, startTime, seconds } = panGlide;
@@ -310,13 +354,15 @@
             if (!anchor) return { x: 0, y: 0 };
             // A settled selection follows its item (the layout may still be refining);
             // a frozen manual pan keeps its world point.
-            const point = anchor.index != null ? layoutOptions().radialWorld?.(anchor.index) : anchor;
+            const locked = anchor.index != null && anchor.index === pinnedFocus && lockActive;
+            const point = anchor.index != null
+                ? shifted(layoutOptions().radialWorld?.(anchor.index), locked ? exponent : anchor.exponent) : anchor;
             if (!point) return { x: 0, y: 0 };
             const f = layoutOptions().exponentFactor ?? 1;
             // A selected object stays centered while zooming into it. Zooming out from it eases
             // the view back to the shared center over half a decade, by which point the lock
             // releases, so coming back toward its size never re-centers on it.
-            if (anchor.index != null && anchor.index === pinnedFocus && lockActive) {
+            if (locked) {
                 const out = pinnedExponent == null ? 0 : (exponent - pinnedExponent) * f;
                 const u = clamp(out / 0.5, 0, 1), weight = 1 - u * u * (3 - 2 * u);
                 return { x: point.x * weight, y: point.y * weight };
@@ -352,7 +398,7 @@
             panGlide = null;
         };
         const glidePan = (index, exponent, seconds) => {
-            const to = layoutOptions().radialWorld?.(index);
+            const to = shifted(layoutOptions().radialWorld?.(index), exponent);
             const from = panAt(camera.value);
             if (to && seconds > 0)
                 panGlide = { index, from, to, start: camera.value, end: exponent, startTime: performance.now(), seconds };
@@ -462,9 +508,10 @@
         // Item hops glide for a fixed time that grows with how far the scene
         // must slide (in pixels at the current zoom), so a hop between two
         // near-identical sizes still reads as a deliberate camera move.
-        const hop = (value, focusIndex, focusWindow = 0.3) => {
+        const hop = (value, focusIndex, focusWindow = 0.3, shift) => {
             // A manual selection must survive equal/near-equal size neighbors.
             // Only direct scale input resumes automatic nearest-size selection.
+            if (shift !== undefined) frameShift = shift || { x: 0, y: 0 };
             pinnedFocus = focusIndex ?? null;
             value = clamp(value, camera.min, camera.max);
             pinnedExponent = focusIndex == null ? null : value;
@@ -494,8 +541,17 @@
             if (camera.target + amount < camera.min || camera.target + amount > camera.max) bump();
             aim(camera.target + amount);
         };
+        // The scale bar zooms about the middle of the view, not the selected item: the view lets
+        // go of the item (as a pan would) and keeps what is on screen now. The item stays selected.
+        const releaseLock = () => {
+            if (!layoutOptions().radial || !lockActive) return;
+            freezePan();
+            anchor = { ...panAt(camera.value), exponent: camera.value, manual: true };
+            lockActive = false;
+        };
         const sliderInput = e => {
             e.stopImmediatePropagation();
+            releaseLock();
             aim(Number(zoom.input.value));
         };
         const wheel = e => {
@@ -580,6 +636,7 @@
         // controller has already described the item there (not as a selection); the
         // explorer's own nearest-object choice resumes with the first zoom or pan.
         const overview = value => {
+            frameShift = { x: 0, y: 0 };
             pinnedFocus = pinnedExponent = null;
             lockActive = false;
             anchor = panGlide = null;
@@ -588,7 +645,7 @@
             zoom.set(camera.value);
             render();
         };
-        return { update: () => { ctx.updateComparison(); }, frameTo: hop, radialPan: panAt, zoomBy: move, overview,
+        return { update: () => { ctx.updateComparison(); }, frameTo: hop, radialPan: panAt, zoomBy: move, releaseLock, overview,
             target: () => camera.target,
             // The renderer reports which objects it actually drew on screen, and how far each
             // is (in decades) from the camera's ring size; apply() chooses among them.
@@ -693,7 +750,10 @@
             const factor = Number(unit.conversion_factor ?? 1);
             return factor > 0 ? value * scale / factor : null;
         };
+        let rulerOutside = null;
         const endRulerEdit = () => {
+            if (rulerOutside) document.removeEventListener('pointerdown', rulerOutside, true);
+            rulerOutside = null;
             if (!rulerEdit) return;
             rulerEdit.remove();
             rulerEdit = null;
@@ -713,18 +773,28 @@
             field.select();
             field.addEventListener('keydown', event => {
                 event.stopPropagation();
-                if (event.key === 'Escape') { endRulerEdit(); rulerLabel.focus(); }
+                // Escape cancels and lets go of the bar entirely (no focus left on the label).
+                if (event.key === 'Escape') { field.blur(); endRulerEdit(); return; }
                 if (event.key !== 'Enter') return;
                 const target = parseSize(field.value);
                 if (!target || !(rulerBase > 0)) {
                     field.classList.remove('is-invalid'); void field.offsetWidth; field.classList.add('is-invalid');
                     return;
                 }
-                // The bar keeps its length, so the camera moves by the ratio of the lengths.
+                // The bar keeps its length, so the camera moves by the ratio of the lengths, about
+                // the middle of the view like the bar's own scroller.
+                navigationControl.releaseLock();
                 navigationControl.zoomBy(Math.log10(target / rulerBase) / order);
                 endRulerEdit();
             });
             field.addEventListener('blur', () => setTimeout(endRulerEdit, 0));
+            // A click anywhere else cancels, even on the stage, which keeps focus from moving.
+            rulerOutside = event => {
+                if (event.target === field) return;
+                field.blur();
+                endRulerEdit();
+            };
+            document.addEventListener('pointerdown', rulerOutside, true);
         };
         rulerLabel.addEventListener('click', startRulerEdit);
         rulerLabel.addEventListener('keydown', event => {
@@ -739,12 +809,15 @@
             : order === 2
             ? 'Equal Earth maps preserve relative area: each full colored footprint, not its rectangular frame, equals the listed area. Planet maps unfold the whole globe under the listed spherical convention. Geographic outlines retain their source shapes, uniformly calibrated to the catalog area. Other disks/squares show equivalent area; their photos only identify the subject. Source and boundary conventions appear in each map note.'
             : 'Spherical models use diameter = (6V/pi)^(1/3). Explicitly volume-calibrated closed meshes enclose the listed representative volume; see each model note. Other models and photos use an equivalent-volume span V^(1/3), not a measured outline or mesh volume. Container capacity is not the volume of its material. Spacing is editorial.';
+        // The free space the current selection was framed in (freeFrame), reused when a model's
+        // own framing arrives later.
+        let lastFree = null;
         ctx.modelEntry = item => order === 2 ? areaMaps?.entry(item) || areaModel(item) : modelStage?.entry(item);
         const attachModels = () => {
             if (disposed || modelStage || !root.ScaleModels) return;
             modelStage = new ScaleModels.ModelStage(ctx, render, () => {
                 const factor = modelStage?.entry(ctx.item)?.presentation?.focus_scale_factor;
-                const exponent = ScaleJourney.frameExponent(ctx.items, ctx.index, order) - frameZoom(ctx);
+                const exponent = ScaleJourney.frameExponent(ctx.items, ctx.index, order) - frameZoom(ctx, lastFree);
                 // Compare with where the camera is headed: a linked item is often still gliding
                 // to its first frame when the registry arrives.
                 if (factor && Math.abs(navigationControl.target() - exponent) < 0.05)
@@ -758,7 +831,7 @@
         if (order === 2) areaMaps = new ScaleAreaMaps.Catalog(() => {
             if (!disposed) {
                 ctx.updateDetail();
-                const exponent = ScaleJourney.frameExponent(ctx.items, ctx.index, order) - frameZoom(ctx);
+                const exponent = ScaleJourney.frameExponent(ctx.items, ctx.index, order) - frameZoom(ctx, lastFree);
                 const factor = areaMaps.entry(ctx.item)?.presentation.focus_scale_factor || 1;
                 if (Math.abs(navigationControl.target() - exponent) < 0.05)
                     navigationControl.frameTo(exponent + Math.log10(factor), ctx.index, 1);
@@ -951,9 +1024,10 @@
             focus: frame => {
             if (frame) {
                 const presentation = ctx.modelEntry(ctx.item)?.presentation || {};
-                const exponent = ScaleJourney.frameExponent(ctx.items,ctx.index,order,{widthFactor}) - frameZoom(ctx) +
+                lastFree = freeFrame(ctx);
+                const exponent = ScaleJourney.frameExponent(ctx.items,ctx.index,order,{widthFactor}) - frameZoom(ctx, lastFree) +
                     Math.log10(presentation.focus_scale_factor || 1);
-                navigationControl.frameTo(exponent, ctx.index, presentation.focus_scale_factor ? 1 : 0.3);
+                navigationControl.frameTo(exponent, ctx.index, presentation.focus_scale_factor ? 1 : 0.3, { x: lastFree.x, y: lastFree.y });
             }
         },
             dispose: () => { disposed=true; delete ctx.modelEntry; ctx.host.classList.remove('experience--spatial'); modelStage?.dispose(); window.removeEventListener('scale-models-ready',attachModels); navigationControl.dispose(); } };
@@ -1038,6 +1112,6 @@
             ctx.caption.textContent='Each total is a square of image tiles whose side grows with the square root of the count, arranged so totals near the current scale ring the center and smaller ones gather toward it. The tiles identify what is counted, using illustrative photographs rather than measured outlines. A tile represents one object only when its multiplier is 1; otherwise it represents the explicit cluster size shown. All items share that multiplier. Totals below one cluster shrink in dot area; large totals are truncated at 12,000 tiles. Count alternatives (such as Go positions) are not physically coexisting objects. The four Go boards are valid illustrative positions, not a uniform random sample.';
             nav.update();
         }
-        return {render,zoomBy:amount=>nav.zoomBy(amount*2),overview:index=>nav.overview(2*ScaleJourney.frameExponent(ctx.items,index,2)),focus:frame=>{if(frame)nav.frameTo(2*(ScaleJourney.frameExponent(ctx.items,ctx.index,2)-frameZoom(ctx)),ctx.index);},dispose:()=>{disposed=true;ctx.host.classList.remove('experience--spatial');nav.dispose();}};
+        return {render,zoomBy:amount=>nav.zoomBy(amount*2),overview:index=>nav.overview(2*ScaleJourney.frameExponent(ctx.items,index,2)),focus:frame=>{if(frame){const free=freeFrame(ctx);nav.frameTo(2*(ScaleJourney.frameExponent(ctx.items,ctx.index,2)-frameZoom(ctx,free)),ctx.index,undefined,{x:free.x,y:free.y});}},dispose:()=>{disposed=true;ctx.host.classList.remove('experience--spatial');nav.dispose();}};
     };
 })(globalThis);

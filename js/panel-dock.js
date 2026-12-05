@@ -1,26 +1,28 @@
-// Where the description panel lives: pinned beside the explorer, auto-hidden over it, a floating
-// card, or its own browser window. The mode and the docked side are kept per browser (a window
-// cannot reopen itself after a reload, so that one lasts for the visit). Phones keep their sheet.
+// Where the description panel lives: one card over the explorer, docked against the left or right
+// edge (mode 'auto', full height) or floating where it was left ('float'), or in its own window.
+// Unpinned (the default), the card hides when the explorer lets go of the item: a docked card
+// slides to its side, a floating one fades. Pinned, it stays until closed. Selecting an item
+// always brings it back. Kept per browser; phones keep their sheet.
 (function () {
     'use strict';
-    const KEYS = { mode: 'scale-panel-mode', side: 'scale-panel-side', dock: 'scale-panel-dock', rect: 'scale-panel-card' };
-    const MODES = ['pinned', 'auto', 'float', 'window'];
+    const KEYS = { mode: 'scale-panel-mode', side: 'scale-panel-side', pinned: 'scale-panel-pinned', glass: 'scale-panel-glass', rect: 'scale-panel-card' };
+    const MODES = ['auto', 'float', 'window'];
     const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
     const write = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
     const desktop = () => window.innerWidth > 700;
     const body = document.body;
     const listeners = new Set();
 
-    // Older browsers stored only "hidden": a hidden panel becomes auto-hide, a shown one pinned.
-    // New visitors start in auto-hide so the explorer has the whole window.
+    // The old Pinned mode (a column beside the view) becomes a pinned docked card.
     let mode = read(KEYS.mode);
-    if (!['pinned', 'auto', 'float'].includes(mode)) mode = read('scale-panel-hidden') === 'false' ? 'pinned' : 'auto';
+    let pinned = read(KEYS.pinned) === 'true';
+    if (mode === 'pinned' || (!mode && read('scale-panel-hidden') === 'false')) { mode = 'auto'; pinned = true; }
+    if (!['auto', 'float'].includes(mode)) mode = 'auto';
     let side = read(KEYS.side) === 'right' ? 'right' : 'left';
-    let dock = read(KEYS.dock) === 'pinned' ? 'pinned' : (mode === 'pinned' ? 'pinned' : 'auto');
-    let resting = mode; // the mode to return to when a popped-out window closes
-    // A side panel is either pinned (it takes a column) or auto-hiding (it slides over the view
-    // and hides while the view moves); either can be closed to its edge tab.
-    let open = mode === 'float' || mode === 'pinned';
+    let glass = read(KEYS.glass) !== 'false';
+    const dock = 'auto';
+    let resting = mode; // where the card goes back to when a popped-out window closes
+    let open = pinned;
     let itemName = '';
     let rect = null;
     let popup = null;
@@ -45,7 +47,7 @@
     const bar = document.createElement('div');
     bar.className = 'panel-dock-bar';
     bar.title = 'Drag to move';
-    bar.innerHTML = `${button('dock', 'Side panel', ICONS.left)}${button('window', 'Pop out', ICONS.window)}${button('close', 'Hide (P)', ICONS.close)}`;
+    bar.innerHTML = `${button('pin', 'Pin', ICONS.pin)}${button('dock', 'Dock', ICONS.left)}${button('window', 'Pop out', ICONS.window)}${button('close', 'Close (P)', ICONS.close)}`;
     const tools = document.createElement('span');
     tools.className = 'panel-dock-tools';
     tools.innerHTML = `${button('pin', 'Pin', ICONS.pin)}${button('side', 'Move right', ICONS.right)}${button('float', 'Float', ICONS.float)}${button('window', 'Pop out', ICONS.window)}`;
@@ -96,20 +98,24 @@
     function apply() {
         body.dataset.panelMode = mode;
         body.dataset.panelSide = side;
+        body.dataset.panelGlass = glass ? 'on' : 'off';
         body.classList.toggle('is-panel-open', open);
-        // The grid keeps a panel column only for an open pinned panel; the other modes draw over
-        // the stage or elsewhere.
-        const column = mode === 'pinned' && open;
-        host()?.classList.toggle('is-panel-hidden', !column);
-        body.classList.toggle('chart-panel-hidden', !column);
+        body.classList.toggle('is-panel-pinned', pinned);
+        // The card always draws over the view, so the explorer's grid never keeps a panel column.
+        // The chart keeps its docked details panel for a pinned docked card.
+        host()?.classList.add('is-panel-hidden');
+        body.classList.toggle('chart-panel-hidden', !(mode === 'auto' && pinned && open));
         if (mode === 'float') placeCard();
         // The card's dock button points at the side the panel goes to.
         const toSide = bar.querySelector('[data-act="dock"]');
         if (toSide.dataset.side !== side) { toSide.dataset.side = side; toSide.innerHTML = ICONS[side]; }
-        const pin = tools.querySelector('[data-act="pin"]');
-        pin.setAttribute('aria-pressed', String(mode === 'pinned'));
-        pin.title = mode === 'pinned' ? 'Unpin' : 'Pin';
-        pin.setAttribute('aria-label', pin.title);
+        for (const pin of [tools, bar].map(el => el.querySelector('[data-act="pin"]'))) {
+            pin.setAttribute('aria-pressed', String(pinned));
+            pin.title = pinned ? 'Unpin' : 'Pin';
+            pin.setAttribute('aria-label', pin.title);
+        }
+        toSide.title = `Dock ${side}`;
+        toSide.setAttribute('aria-label', toSide.title);
         // The side button shows where the panel would go.
         const move = tools.querySelector('[data-act="side"]');
         const other = side === 'left' ? 'right' : 'left';
@@ -120,24 +126,28 @@
             move.setAttribute('aria-label', move.title);
         }
         document.querySelectorAll('.experience-panel-button').forEach(el => {
-            el.setAttribute('aria-pressed', String(mode === 'pinned' || mode === 'window' || (mode === 'float' && open)));
-            el.title = mode === 'pinned' ? 'Unpin (P)' : mode === 'auto' ? 'Pin (P)'
-                : mode === 'window' ? 'Bring back (P)' : (open ? 'Hide (P)' : 'Show (P)');
+            el.setAttribute('aria-pressed', String(mode === 'window' || open));
+            el.title = mode === 'window' ? 'Bring back (P)' : (open ? 'Hide (P)' : 'Show (P)');
         });
         mirror();
         listeners.forEach(fn => fn());
     }
 
-    function setMode(next, { reveal = false } = {}) {
-        if (next === 'side') next = dock;
+    // Modes: 'auto' docks the card on its side, 'float' lets it float, 'window' pops it out.
+    // Moving the card shows it.
+    function setMode(next, { reveal = true } = {}) {
+        if (next === 'side' || next === 'pinned') next = 'auto';
         if (!MODES.includes(next)) return;
         if (next === 'window') { openWindow(); return; }
         if (mode === 'window' && popup && !popup.closed) { const p = popup; popup = null; p.close(); }
         mode = resting = next;
-        if (mode !== 'float') { dock = mode; write(KEYS.dock, dock); }
-        open = mode === 'float' || mode === 'pinned' ? true : reveal;
+        open = reveal;
         write(KEYS.mode, mode);
-        write('scale-panel-hidden', String(mode !== 'pinned'));
+        apply();
+    }
+    function setGlass(on) {
+        glass = Boolean(on);
+        write(KEYS.glass, String(glass));
         apply();
     }
     function setSide(next) {
@@ -145,23 +155,38 @@
         write(KEYS.side, side);
         apply();
     }
-    // P: a side panel or card shows or hides, and a popped-out window comes back into the page.
-    // Closing a pinned panel or a card leaves an auto-hide side panel, which the next selection opens.
+    // P or the close button: the card shows or hides, and a popped-out window comes back.
     function toggle() {
-        if (mode === 'window') { setMode(resting === 'float' ? 'float' : dock, { reveal: true }); return; }
-        if ((mode === 'pinned' || mode === 'float') && open) { setMode('auto'); return; }
+        if (mode === 'window') { setMode(resting); return; }
         open = !open;
         apply();
     }
-    function setPinned(pinned) { setMode(pinned ? 'pinned' : 'auto', { reveal: true }); }
-    function reveal() {
-        // Only auto-hide slides in on its own (closing a card or window switches to it).
-        if (!desktop() || mode !== 'auto' || open) return;
+    function setPinned(next) {
+        pinned = Boolean(next);
+        write(KEYS.pinned, String(pinned));
         open = true;
         apply();
     }
+    // Where the card is, or will be once shown, in window coordinates: the explorer frames a
+    // newly selected item in the space the card leaves free.
+    function frameRect() {
+        if (!desktop() || mode === 'window' || chart()) return null;
+        if (mode === 'float') {
+            const r = clampRect(rect), top = Math.max(r.y, cardFloor());
+            return { left: r.x, top, width: r.w, height: Math.min(r.h, window.innerHeight - top) };
+        }
+        const width = parseFloat(getComputedStyle(detail() || body).getPropertyValue('--app-panel-width')) || 340;
+        return { left: side === 'left' ? 0 : window.innerWidth - width, top: 0, width, height: window.innerHeight };
+    }
+    // An explicit selection shows the card, wherever it is.
+    function reveal() {
+        if (!desktop() || mode === 'window' || open) return;
+        open = true;
+        apply();
+    }
+    // The explorer let go of the item: an unpinned card hides.
     function conceal() {
-        if (mode !== 'auto' || !open) return;
+        if (pinned || mode === 'window' || !open) return;
         open = false;
         apply();
     }
@@ -178,17 +203,36 @@
         const back = () => {
             if (popup !== win) return;
             clearInterval(watch); popup = null;
-            // Closed by the visitor: the side panel takes over, closed, and the next selection
-            // opens it. (The window's own Side panel and Float buttons set their mode directly.)
-            setMode('auto');
+            // Closed by the visitor: the card goes back where it was, closed, and the next
+            // selection opens it. (The window's own button brings the card back open.)
+            setMode(resting, { reveal: false });
         };
         // A pop-up's first blank page fires pagehide when panel.html loads, so poll for closed.
         const watch = setInterval(() => { if (popup !== win) clearInterval(watch); else if (win.closed) back(); }, 500);
     }
-    // A plain pop-up rather than an always-on-top Picture-in-Picture window: browsers cap how large
-    // Picture-in-Picture windows may grow, and the owner wants to size this one freely (2026-12-05).
+    // Chrome and Edge give the panel an always-on-top Picture-in-Picture window (no address bar;
+    // the browser caps its size); other browsers get the plain pop-up.
     function openWindow() {
-        openPopup(Math.round(rect?.w || 380), Math.min(760, window.screen?.availHeight || 760));
+        const width = Math.round(rect?.w || 420), height = Math.min(760, window.screen?.availHeight || 760);
+        const pip = window.documentPictureInPicture;
+        if (pip?.requestWindow && window.PanelWindowSetup) {
+            pip.requestWindow({ width, height }).then(win => {
+                // The new window starts empty: it takes this page's stylesheets, then the panel.
+                document.querySelectorAll('link[rel="stylesheet"], style').forEach(node => {
+                    if (node.tagName === 'LINK') {
+                        const link = win.document.createElement('link');
+                        link.rel = 'stylesheet';
+                        link.href = node.href;
+                        win.document.head.append(link);
+                    } else win.document.head.append(node.cloneNode(true));
+                });
+                window.PanelWindowSetup(win, window);
+                adopt(win);
+                mirror();
+            }).catch(() => openPopup(width, height));
+            return;
+        }
+        openPopup(width, height);
     }
     function openPopup(width, height) {
         const win = window.open('panel.html', 'universe-scales-panel', `popup,width=${width},height=${height}`);
@@ -215,7 +259,7 @@
     // --- Auto-hide: the explorer conceals the panel when it lets go of the selected object
     // (js/experiences/spatial.js), not while the view is merely zoomed or panned.
 
-    // The close button in the panel's corner; closing a pinned panel unpins it.
+    // The close button in the docked card's corner.
     closer.addEventListener('click', event => { if (event.target.closest('button')) toggle(); });
 
     // --- Moving and docking ---------------------------------------------------------------
@@ -257,7 +301,7 @@
         if (!drag.torn) {
             drag.torn = true;
             rect = { x: px - drag.dx, y: py - drag.dy, w: Math.min(drag.w, 380), h: rect?.h || 440 };
-            mode = resting = 'float'; open = true;
+            mode = resting = 'float'; open = true; write(KEYS.mode, mode);
             apply();
         }
         rect = { ...rect, x: px - drag.dx, y: Math.max(py - drag.dy, cardFloor()) };
@@ -275,7 +319,7 @@
         if (target) {
             // Docking by drag keeps the card's last resting place for the next time it floats.
             try { rect = JSON.parse(read(KEYS.rect) || 'null'); } catch { rect = null; }
-            side = target; write(KEYS.side, side); setMode(dock, { reveal: true }); return;
+            side = target; write(KEYS.side, side); setMode('auto'); return;
         }
         if (mode === 'float') { write(KEYS.rect, JSON.stringify(rect)); write(KEYS.mode, 'float'); }
         apply();
@@ -289,13 +333,13 @@
             const act = event.target.closest('button')?.dataset.act;
             if (act === 'float') setMode('float');
             else if (act === 'window') setMode('window');
-            else if (act === 'dock') setMode(dock, { reveal: true });
-            else if (act === 'pin') setPinned(mode !== 'pinned');
+            else if (act === 'dock') setMode('auto');
+            else if (act === 'pin') setPinned(!pinned);
             else if (act === 'side') setSide(side === 'left' ? 'right' : 'left');
-            else if (act === 'close') setMode('auto'); // a closed card hands over to the side panel
+            else if (act === 'close') toggle();
         });
     }
-    bar.addEventListener('dblclick', event => { if (!event.target.closest('button') && mode === 'float') setMode(dock, { reveal: true }); });
+    bar.addEventListener('dblclick', event => { if (!event.target.closest('button') && mode === 'float') setMode('auto'); });
 
     let resize = null;
     function resizeTo(event) {
@@ -332,13 +376,25 @@
     edges.find(edge => edge.dataset.dir === 'se').addEventListener('dblclick', () => { rect = { x: rect.x, y: rect.y }; placeCard(); write(KEYS.rect, JSON.stringify(rect)); });
     window.addEventListener('resize', () => { if (mode === 'float') placeCard(); });
 
+    // Options: the card's background, glass or solid.
+    const glassChoice = document.getElementById('card-glass-toggle');
+    const markGlass = () => glassChoice?.querySelectorAll('button').forEach(option =>
+        option.setAttribute('aria-checked', String((option.dataset.value === 'on') === glass)));
+    glassChoice?.addEventListener('click', event => {
+        const option = event.target.closest('button');
+        if (option) { setGlass(option.dataset.value === 'on'); markGlass(); }
+    });
+    markGlass();
+
     window.PanelDock = {
         get mode() { return mode; },
         get side() { return side; },
         get open() { return open; },
         get popup() { return popup; },
         get dock() { return dock; },
-        setMode, setSide, setPinned, toggle, reveal, conceal,
+        get pinned() { return pinned; },
+        get glass() { return glass; },
+        setMode, setSide, setPinned, setGlass, toggle, reveal, conceal, frameRect,
         // The docked panel's controls, placed in its status row by the explorer on every rebuild.
         tools() { return tools; },
         closer() { return closer; },

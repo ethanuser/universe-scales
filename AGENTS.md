@@ -90,16 +90,21 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
 
 ## 2026-12-04 description panel modes (Claude)
 
-- `js/panel-dock.js` and `css/panel-dock.css`: the description panel is Pinned (beside the view,
-  as before), Auto-hide (slides over the view on an explicit selection and slides away, over 520 ms,
-  only when the explorer deselects the item: a far zoom-out or nothing in view) or Card (fixed, dragged by
-  its header bar, resized from its corner). Options has segmented choices for the mode and for the
-  docked side (left or right). The toolbar button and P swap Pinned and Auto-hide, or show and
-  hide a Card. Dragging the grip at the end of a docked panel's status row (under the image, next
-  to the float and pop-out buttons) tears it off as a card; dropping a card on a
-  side edge docks it there in the last docked mode. Keys: `scale-panel-mode`, `scale-panel-side`,
-  `scale-panel-dock`, `scale-panel-card`; an old `scale-panel-hidden=false` migrates to Pinned and
-  new visitors start in Auto-hide. Phones (700 px and narrower) keep their sheet.
+- `js/panel-dock.js` and `css/panel-dock.css` (rebuilt 2026-12-05): the description is one card
+  over the view, never a grid column. It is docked full height against the left or right edge
+  (`mode` 'auto') or floating where it was left ('float'), or popped out ('window'). Pin is a
+  flag, not a mode (`scale-panel-pinned`, default off): unpinned, the card hides when the explorer
+  lets go of the item (a docked card slides to its side over 520 ms, a floating one fades);
+  pinned, it stays until closed. Any explicit selection opens it; closing (its X or P) keeps
+  where it is. Options > Card picks Glass or Solid (`scale-panel-glass`, `data-panel-glass`).
+  The old Pinned mode migrates to a pinned docked card. Keys: `scale-panel-mode`,
+  `scale-panel-side`, `scale-panel-pinned`, `scale-panel-glass`, `scale-panel-card`. The chart
+  keeps its docked details panel only for a pinned docked card. Phones keep their sheet.
+- Framing a selection (`freeFrame` in js/experiences/spatial.js): at the moment an item is
+  selected, the explorer takes the largest part of the stage left free by the toolbar (if shown)
+  and the card (`PanelDock.frameRect()`, where it will be once shown), sizes the item to 55% of
+  that space's smaller side and centres it there (`frameShift`, pixels, applied in `panAt` while
+  the selection holds). It is not re-done when the card or toolbar later moves.
 - The controller asks `PanelDock` for `is-panel-hidden` (every mode but Pinned drops the grid
   column) and reveals the panel only for selections made after the explorer opens
   (`panelReady`). The chart view uses its docked panel when Pinned and its floating tooltip
@@ -110,30 +115,31 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   Window is never stored, so a reload starts docked. The in-app preview browser opens popups in
   the same tab, so test it in a real browser or with an iframe standing in for `window.open`.
 - A docked panel's content starts below the toolbar while it is shown and rises when it hides.
-- Window mode is a plain pop-up (panel.html, built by `PanelWindowSetup` in js/panel-window.js),
-  not Document Picture-in-Picture: browsers cap a PiP window's size and the owner wants to size
-  it freely (2026-12-05). It gets the page's styled tooltips (`window.AppTooltips.install(doc)`
-  from js/app-shell.js), centres the same 75ch column as the card, and mirrors the page's panel
-  on a microtask (animation frames pause while the page is covered), including the units list's
-  `hidden` attribute. Closing the window, or a card, leaves a closed auto-hide side panel that the
-  next selection opens. The in-app preview has no real pop-ups; test with an iframe of panel.html
-  set up via `PanelWindowSetup(frame.contentWindow, window)` and `window.open` stubbed to return it.
+- Window mode prefers an always-on-top Document Picture-in-Picture window (Chrome, Edge; no
+  address bar, but the browser caps its size), else the plain pop-up panel.html; both are built
+  by `PanelWindowSetup` in js/panel-window.js. No header bar: a small floating cluster in the top
+  corner has Previous, Next and Back to the page (P). It gets the page's styled tooltips
+  (`window.AppTooltips.install(doc)` from js/app-shell.js), centres the same 75ch column as the
+  card, keeps the image the phone layout drops below 700 px, and is mirrored on a microtask
+  (animation frames pause while the page is covered), including the units list's `hidden`.
+  Closing it leaves the card closed where it was. The in-app preview has no real pop-ups; test
+  with an iframe of panel.html set up via `PanelWindowSetup(frame.contentWindow, window)` and
+  `window.open` stubbed to return it (and `documentPictureInPicture` removed).
 - The card has no grip (its header drags), resizes from every edge and corner, and may sit at the
   window's edges. `--panel-card-top` eases a card under the toolbar down below it while the toolbar
   shows. Wide cards and windows centre a 75ch column by side padding. An open auto-hide panel moves
   the scale bar (left side) or camera slider (right side) out from under it.
-- Side panel controls live in the panel, not the toolbar: the status row has a pin toggle
-  (pinned takes a column; unpinned slides over and hides when the item is deselected), Card and
-  Window. The edge tabs are gone (2026-12-05): a round close button (`.panel-dock-closer`, from
-  `PanelDock.closer()`, placed first in the detail by the controller) sits in the panel's top
-  corner over the image. Closing a pinned panel (closer or P) unpins it, so it reopens as
-  auto-hide; selecting an item or P opens it again. The status row also has a side button (its icon shows where the panel would move);
-  Options has no panel section any more. P shows or hides. The card header
-  has Move to the side panel (the last docked mode, icon showing the side), Window and Close; the
-  window has Move to the side panel and Back as a card.
-  The card is frosted glass (backdrop blur), solid under prefers-reduced-transparency. The chart
-  view keeps its own toolbar panel button. Tooltips are short (one to three words, key in
-  brackets); keep new ones that way.
+- Card controls live on the card, not the toolbar. Docked: the status row under the image has Pin,
+  Move to the other side, Float and Pop out, and a round close button (`.panel-dock-closer`,
+  `PanelDock.closer()`, placed first in the detail by the controller) sits in the top corner.
+  Floating: its header has Pin, Dock (icon showing the side), Pop out and Close, and drags; drop it
+  on a window side to dock it there. The edge tabs are gone. The chart view keeps its own toolbar
+  panel button. Tooltips are short (one to three words, key in brackets); keep new ones that way.
+- Tab cannot scroll the explorer away: `.app-main` around a spatial explorer is `overflow: clip`,
+  and hidden chart tooltips are `visibility: hidden` so their links take no focus.
+- The scale bar's scroller (and a typed size) zooms about the middle of the view: it releases the
+  selection's lock as a pan would (`releaseLock`), keeping the item selected. Clicking outside the
+  size field or Escape cancels it and leaves nothing focused.
 - Interface icons are Lucide (ISC), kept in `js/icons.js` and generated by
   `scripts/vendor_icons.py` (edit its NAMES, then run it; `--check` in CI-style checks). JS uses
   `window.Icons.svg(name)`; static HTML marks each icon `data-lucide="name"` and the script
