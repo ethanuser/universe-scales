@@ -31,6 +31,41 @@ The Markdown body becomes `description_medium` in the generated SQLite, JSON, an
 exports. Keep formulas, source figures, assumptions, and conversion notes in structured dataset
 fields rather than in the body text.
 
+## Citations and Derivations
+
+A description can cite its sources inline and carry its own derivation. Both go in the front
+matter under `facts:` (which merges into the item's `facts`), and the body marks each cited claim
+with `[^n]` right after the sentence's closing punctuation:
+
+```markdown
+---
+dimension: energy
+item_name: Jet Flight (per passenger)
+content_status: curated
+facts:
+  citations:
+    - id: 1
+      tier: report        # standard | review | primary | report | reference | encyclopedia | news
+      publisher: ICCT
+      year: 2020
+      title: "CO2 emissions from commercial aviation: 2013, 2018, and 2019"
+      url: https://example.org/report.pdf#page=12   # the exact place: #page=N or #:~:text=
+      locator: Table 6
+      quote: "Exact words from the source"          # verbatim only; otherwise use figure
+      figure: 96 g CO2 per revenue passenger-km     # the figure taken, in our words
+  derivation:
+    - 'E = 121.5\,\text{kg} \times 44.1^{[2]}\,\text{MJ/kg} \approx 5.4\,\text{GJ}'
+---
+
+The share comes to about 5.4 gigajoules.[^1]
+```
+
+In the item panel each `[^n]` becomes a numbered link that opens that source under its sentence.
+A bar under the prose opens the derivation (Σ: `derivation` lines as display LaTeX, marking each
+input with its citation number like `0.096^{[1]}`), the sources, and the assumptions. Items without
+`citations` or `derivation` fall back to `item.source` and the stored source trace, so the bar
+works for every item. The chart's hover tooltip drops the markers. See `js/item-evidence.js`.
+
 ## Current Role
 
 These files are loaded by `scripts/dataset/raw_loader.py` after any legacy JSON content files,

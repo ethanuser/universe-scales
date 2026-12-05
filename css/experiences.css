@@ -517,6 +517,59 @@
 .experience-model-note h3 { margin: 0 0 6px; color: var(--text-primary); }
 .experience-model-note p { margin: 0; line-height: 1.5; }
 .experience-detail-sources { margin-top: 18px; }
+/* The model's basis link sits on its heading's line. */
+.experience-model-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 6px; }
+.experience-model-head h3 { margin: 0; }
+.experience-model-basis { display: inline-flex; align-items: center; gap: 3px; font-size: 0.82em; color: var(--accent-color); text-decoration: none; white-space: nowrap; }
+.experience-model-basis:hover { text-decoration: underline; }
+.experience-model-basis svg, .evidence-link svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Evidence (js/item-evidence.js): numbered citation links, folds that open under their paragraph,
+   and the derivation / sources / assumptions bar. A fold eases open by its grid row. */
+.evidence-cite {
+    font-size: 0.7em; line-height: 0; vertical-align: super; padding: 0 1px; margin-left: 1px;
+    color: var(--accent-color); text-decoration: none; font-variant-numeric: tabular-nums;
+}
+.evidence-cite:hover, .evidence-cite[aria-expanded='true'] { text-decoration: underline; }
+.evidence-fold {
+    display: grid; grid-template-rows: 0fr; opacity: 0;
+    transition: grid-template-rows 300ms cubic-bezier(0.2, 0, 0, 1), opacity 220ms ease;
+}
+.evidence-fold[data-open='true'] { grid-template-rows: 1fr; opacity: 1; }
+.evidence-fold > div { min-height: 0; overflow: hidden; }
+/* Closed folds keep their links out of the tab order once they have finished closing. */
+.evidence-fold:not([data-open='true']) > div { visibility: hidden; transition: visibility 0s 300ms; }
+.evidence-box {
+    margin: 4px 0 10px; padding: 8px 10px; border-left: 2px solid var(--accent-color);
+    background: color-mix(in srgb, var(--text-primary) 4%, transparent); font-size: 0.86em; line-height: 1.5;
+}
+/* A paragraph split under an open citation keeps its two halves touching. */
+[data-evidence-split='true'] { margin-bottom: 0 !important; }
+[data-evidence-tail='true'] { margin-top: 0 !important; }
+.evidence-box p { margin: 0 0 6px; }
+.evidence-box p:last-child { margin-bottom: 0; }
+.evidence-entry + .evidence-entry { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-color); }
+.evidence-source { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.evidence-number { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.evidence-tier {
+    padding: 0 6px; font-size: 0.86em; color: var(--accent-color);
+    background: color-mix(in srgb, var(--accent-color) 12%, transparent);
+}
+.evidence-link { display: inline-flex; align-items: center; gap: 3px; color: var(--text-primary); font-weight: 500; text-decoration: none; }
+a.evidence-link:hover { color: var(--accent-color); }
+.evidence-where, .evidence-title { color: var(--text-secondary); }
+.evidence-quote, .evidence-figure { display: block; margin-top: 2px; color: var(--text-secondary); }
+.evidence-quote { font-style: italic; }
+.evidence-derivation { overflow-x: auto; }
+.evidence-bar { display: flex; gap: 2px; margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--border-color); }
+.evidence-toggle {
+    display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0;
+    border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); cursor: pointer;
+}
+.evidence-toggle:hover { background: var(--bg-secondary); color: var(--text-primary); }
+.evidence-toggle[aria-expanded='true'] { color: var(--accent-color); background: color-mix(in srgb, var(--accent-color) 14%, transparent); }
+.evidence-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .evidence-fold { transition: none; } }
 .experience-detail-image-button {
     display: block;
     width: 100%;
