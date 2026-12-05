@@ -1,5 +1,7 @@
-// The description panel in its own window. js/panel-dock.js opens a plain pop-up (panel.html),
-// set up here: the page pushes the panel's content in through PanelWindow.show, and the arrows and the
+// The description panel in its own window. js/panel-dock.js opens an always-on-top
+// Picture-in-Picture window where the browser has them, or a plain pop-up (panel.html); both are
+// set up here. No header bar: a small floating cluster in the top corner holds the controls, so
+// the description has the whole height. the page pushes the panel's content in through PanelWindow.show, and the arrows and the
 // dock button use the page's own controls, so both windows always show the same item.
 (function () {
     'use strict';
@@ -9,16 +11,13 @@
         const button = (attrs, label, name) =>
             `<button type="button" class="panel-dock-button" ${attrs} aria-label="${label}" title="${label}">${icon(name)}</button>`;
         doc.body.className = 'panel-window';
-        doc.body.innerHTML = `<header class="panel-window__bar">
+        doc.body.innerHTML = `<nav class="panel-window__bar" aria-label="Description window">
                 ${button('data-step="-1"', 'Previous (←)', 'chevron-left')}
-                <span class="panel-window__name">Description</span>
                 ${button('data-step="1"', 'Next (→)', 'chevron-right')}
-                ${button('data-back="side"', 'Side panel', host?.PanelDock?.side === 'right' ? 'panel-right' : 'panel-left')}
-                ${button('data-back="float"', 'Float', 'picture-in-picture-2')}
-            </header>
+                ${button('data-back', 'Back to the page (P)', 'picture-in-picture-2')}
+            </nav>
             <article class="experience-detail panel-window__detail" aria-live="polite"></article>`;
         const detail = doc.querySelector('.panel-window__detail');
-        const name = doc.querySelector('.panel-window__name');
         // MathJax and other styles the page adds at run time.
         let stylesCopied = false;
         const copyStyles = () => {
@@ -29,10 +28,11 @@
             try { host?.document.querySelector(`.app-bar [aria-label="${delta < 0 ? 'Previous item' : 'Next item'}"]`)?.click(); } catch {}
         };
         doc.querySelectorAll('[data-step]').forEach(el => el.addEventListener('click', () => step(Number(el.dataset.step))));
-        doc.querySelectorAll('[data-back]').forEach(el => el.addEventListener('click', () => {
-            try { host?.PanelDock?.setMode(el.dataset.back, { reveal: true }); } catch {}
+        const back = () => {
+            try { host?.PanelDock?.toggle(); } catch {}
             if (!win.closed) win.close();
-        }));
+        };
+        doc.querySelector('[data-back]').addEventListener('click', back);
         // The value's other units open and close in the page, which mirrors them back here.
         detail.addEventListener('click', event => {
             if (!event.target.closest('.unit-value-trigger')) return;
@@ -42,6 +42,7 @@
             if (event.altKey || event.ctrlKey || event.metaKey) return;
             if (event.key === 'ArrowLeft') step(-1);
             else if (event.key === 'ArrowRight') step(1);
+            else if (event.key === 'p' || event.key === 'P') back();
         });
         win.PanelWindow = {
             show(html, item, theme) {
@@ -49,7 +50,6 @@
                 detail.innerHTML = html;
                 // Controls that only work in the page itself are left out here.
                 detail.querySelectorAll('.panel-dock-tools, .panel-dock-closer').forEach(el => el.remove());
-                name.textContent = item || 'Description';
                 doc.title = item ? `${item}: Universe Scales` : 'Universe Scales: description';
                 if (theme) doc.documentElement.dataset.theme = theme;
                 else delete doc.documentElement.dataset.theme;

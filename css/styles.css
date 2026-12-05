@@ -1878,7 +1878,9 @@ select:focus {
     pointer-events: none;
     opacity: 0;
     transform: translateY(-10px);
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    /* Hidden tooltips are also invisible to Tab, so their links cannot take focus unseen. */
+    visibility: hidden;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s;
     z-index: var(--z-tooltip);
     max-width: 400px;
 }
@@ -1886,6 +1888,8 @@ select:focus {
 .tooltip.visible {
     opacity: 1;
     transform: translateY(0);
+    visibility: visible;
+    transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .tooltip-title {
@@ -2076,7 +2080,8 @@ select:focus {
     margin: 4px 0 12px;
     padding: 10px 12px;
     border-radius: var(--radius-md);
-    background: var(--bg-secondary);
+    /* A light tint, so a glass card's backdrop still shows through. */
+    background: color-mix(in srgb, var(--bg-secondary) 55%, transparent);
     font-size: var(--text-sm);
     line-height: 1.35;
     user-select: text;

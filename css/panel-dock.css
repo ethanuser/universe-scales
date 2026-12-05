@@ -1,6 +1,7 @@
-/* Description panel modes (js/panel-dock.js): pinned beside the view on either side, auto-hidden
-   over it, or a floating card. Panels on a window edge stay square; the floating card is rounded.
-   Phones keep their own sheet, so everything here is for wider windows. */
+/* The description card (js/panel-dock.js): docked full height against the left or right edge
+   (data-panel-mode='auto') or floating ('float'), always over the view. Glass or solid follows
+   data-panel-glass. A docked card stays square; the floating card is rounded. Phones keep their
+   own sheet, so everything here is for wider windows. */
 .panel-dock-bar, .panel-dock-edge, .panel-dock-preview { display: none; }
 
 @media (min-width: 701px) {
@@ -24,7 +25,7 @@
     body[data-panel-mode='auto'][data-panel-side='right'] .app-main > .experience .experience-visual,
     body[data-panel-mode='float'][data-panel-side='right'] .app-main > .experience .experience-visual { grid-column: 1; }
 
-    /* Auto-hide slides over the view from its side. */
+    /* The docked card slides over the view from its side. */
     body[data-panel-mode='auto'] .app-main > .experience .experience-detail {
         position: absolute; top: 0; bottom: 0; left: 0; z-index: 5;
         width: var(--app-panel-width); min-width: 0; height: auto;
@@ -44,6 +45,13 @@
     body.is-panel-open[data-panel-mode='auto'][data-panel-side='right'] .app-main > .experience :is(.experience-corner-ruler, .experience-camera-slider) { translate: calc(-1 * var(--app-panel-width)) 0; }
     body.is-panel-open[data-panel-mode='auto'] .app-resizer--panel { display: block; }
 
+    /* Glass: the view shows through, blurred, behind solid text and images. Solid on request
+       (Options) or when the system asks for less transparency. */
+    body[data-panel-glass='on'][data-panel-mode='auto'] .app-main > .experience .experience-detail {
+        background: color-mix(in srgb, var(--bg-elevated) 76%, transparent);
+        -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
+    }
+
     /* The card floats where it was left and keeps its size. It may sit anywhere, edges included;
        while the toolbar shows, a card under it eases down below it (and shortens to fit). */
     body[data-panel-mode='float'] { --panel-card-top: max(var(--panel-card-y), var(--panel-card-floor, 0px)); }
@@ -59,7 +67,8 @@
         -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
         box-shadow: var(--shadow-lg);
         opacity: 0; transform: scale(0.98); visibility: hidden;
-        transition: opacity var(--motion-fast) var(--ease), transform var(--motion-fast) var(--ease), visibility 0s var(--motion-fast),
+        /* Hiding fades slowly, like the docked card's slide; showing stays quick. */
+        transition: opacity 520ms var(--ease), transform 520ms var(--ease), visibility 0s 520ms,
             top var(--motion) var(--ease), height var(--motion) var(--ease);
     }
     body.is-panel-open[data-panel-mode='float'] .app-main > .experience .experience-detail {
@@ -126,7 +135,7 @@
     /* --- Close: a round button in the side panel's top corner, over the image. P and selecting
        an item bring the panel back. ------------------------------------------------------------ */
     .panel-dock-closer { display: none; }
-    body:not([data-experience='log']):is([data-panel-mode='auto'], [data-panel-mode='pinned']) .panel-dock-closer {
+    body:not([data-experience='log'])[data-panel-mode='auto'] .panel-dock-closer {
         display: block; position: relative; z-index: 3; height: 0;
     }
     .panel-dock-closer .panel-dock-button {
@@ -163,8 +172,10 @@ body[data-panel-mode='float'] .app-main > .experience .experience-detail {
 .panel-window__detail { padding-left: max(20px, calc((100% - 75ch) / 2)); padding-right: max(20px, calc((100% - 75ch) / 2)); }
 body[data-panel-mode='float'] .app-main > .experience .experience-detail :is(p, li), .panel-window__detail :is(p, li) { max-width: none; }
 
+body[data-panel-glass='off'][data-panel-mode='float'] .app-main > .experience .experience-detail { background: var(--bg-elevated); -webkit-backdrop-filter: none; backdrop-filter: none; }
+body[data-panel-glass='off'] .panel-dock-bar { background: var(--bg-elevated) !important; }
 @media (prefers-reduced-transparency: reduce) {
-    body[data-panel-mode='float'] .app-main > .experience .experience-detail { background: var(--bg-elevated); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    body[data-panel-mode] .app-main > .experience .experience-detail { background: var(--bg-elevated) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
     .panel-dock-bar { background: var(--bg-elevated) !important; }
 }
 
@@ -174,12 +185,15 @@ body[data-panel-mode='float'] .app-main > .experience .experience-detail :is(p, 
 
 /* --- The panel in its own window (panel.html) ------------------------------------------------ */
 body.panel-window { margin: 0; height: 100%; overflow: auto; background: var(--bg-primary); color: var(--text-primary); }
+/* The controls float in the top corner over the content, so the description has the whole height. */
 .panel-window__bar {
-    position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 4px; height: 44px; padding: 0 8px;
-    border-bottom: 1px solid var(--border-color); background: var(--bg-elevated);
+    position: fixed; top: 8px; right: 8px; z-index: 2; display: flex; align-items: center; gap: 2px; padding: 2px;
+    border-radius: var(--radius-md); background: color-mix(in srgb, var(--bg-elevated) 82%, transparent);
+    box-shadow: var(--shadow-sm); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 }
-.panel-window__name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-weight: 500; font-size: var(--text-sm); }
-.panel-window__detail { box-sizing: border-box; max-height: none; padding-top: 20px; padding-bottom: 20px; border: 0; }
+.panel-window__detail { box-sizing: border-box; max-height: none; padding-top: 16px; padding-bottom: 20px; border: 0; }
+/* A narrow window is not a phone: keep the image the phone layout drops. */
+.panel-window .experience-detail-image-button { display: block; }
 .panel-window .panel-dock-button {
     display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0;
     border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); cursor: pointer;
