@@ -740,6 +740,9 @@
             const status = dom('div', 'item-status');
             const level = ScaleStatus.forItem(item, this.dimension);
             status.append(ScaleStatus.meter(level), dom('span', '', ScaleStatus.ITEM_LEVELS[level].label));
+            // The panel's float and pop-out controls sit at the end of this row (js/panel-dock.js).
+            const panelTools = window.PanelDock?.tools();
+            if (panelTools) status.append(panelTools);
             this.detail.replaceChildren(title, value, status, ...(modelNote ? [modelNote] : []), prose);
             // A new item rises in, so the change registers; refreshes of the same item stay still.
             if (this.enteredItem !== item) {

@@ -95,14 +95,21 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   pinch on the stage, and leaves an edge handle with the item's name) or Card (fixed, dragged by
   its header bar, resized from its corner). Options has segmented choices for the mode and for the
   docked side (left or right). The toolbar button and P swap Pinned and Auto-hide, or show and
-  hide a Card. Dragging a docked panel's top strip tears it off as a card; dropping a card on a
+  hide a Card. Dragging the grip at the end of a docked panel's status row (under the image, next
+  to the float and pop-out buttons) tears it off as a card; dropping a card on a
   side edge docks it there in the last docked mode. Keys: `scale-panel-mode`, `scale-panel-side`,
   `scale-panel-dock`, `scale-panel-card`; an old `scale-panel-hidden=false` migrates to Pinned and
   new visitors start in Auto-hide. Phones (700 px and narrower) keep their sheet.
 - The controller asks `PanelDock` for `is-panel-hidden` (every mode but Pinned drops the grid
   column) and reveals the panel only for selections made after the explorer opens
   (`panelReady`). The chart view uses its docked panel when Pinned and its floating tooltip
-  otherwise, on either side. Tests: `tests/panel-dock.test.cjs`. Pop-out window is next.
+  otherwise, on either side. Tests: `tests/panel-dock.test.cjs`.
+- Window mode (`panel.html`, `js/panel-window.js`): the page opens a popup and pushes the panel's
+  HTML, item name and theme into it through `PanelWindow.show` on every change (MutationObserver);
+  the popup's arrows click the page's Previous/Next, and closing it returns to the last mode.
+  Window is never stored, so a reload starts docked. The in-app preview browser opens popups in
+  the same tab, so test it in a real browser or with an iframe standing in for `window.open`.
+- A docked panel's content starts below the toolbar while it is shown and rises when it hides.
 - Top bar is an overlay (`.app-bar` fixed; `--app-bar-height` is always its height): spatial
   explorers run under it, the chart and other views and the docked panel start below it, so
   hiding or showing it never resizes or moves anything. A hidden bar comes back only when the
