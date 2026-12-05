@@ -142,6 +142,11 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   The fold (not the box inside it) takes the negative margin: the fold's inner wrapper has
   overflow hidden for the slide, and clipped a widened box back to the text column, which
   bounding-rect checks do not show. Check such layouts with a screenshot.
+- Bar buttons toggle independently; a box opened later moves below the open ones (`data-group`
+  'bar'). Open boxes are touching bands, each headed by its icon and name, tinted opaquely from
+  the card colour; links in a box take its colour. While one is open the card drops its bottom
+  padding (CSS `:has`), so the shading reaches the bottom. The model box lists credits one per
+  line and opens Notes and Code from labelled chips. Scale bar label is 18px.
 - Powers notation keeps trailing zeros (1.80×10⁷, three figures; 9.999e7 carries to 1.00×10⁸).
   Letters after a number (M, K, B in Words) are typeset upright, and the scale bar rounds Words to
   three figures. The scale bar's digits sit in a right-aligned slot as wide as "8.88", so the unit

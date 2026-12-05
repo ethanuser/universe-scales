@@ -162,14 +162,17 @@
         const notes = [processing.provenance, model.reference].find(path => /\.md$/.test(path || '') && !isUrl(path));
         const script = processing.script || processing.generator;
         const extras = [];
-        if (notes) extras.push({ key: 'model-notes', label: 'Source notes', icon: 'file-text', load: notes, as: 'markdown' });
+        if (notes) extras.push({ key: 'model-notes', label: 'Source notes', short: 'Notes', icon: 'file-text', load: notes, as: 'markdown' });
         if (typeof script === 'string' && /^[\w./-]+\.(py|mjs|js|cjs)\b/.test(script))
-            extras.push({ key: 'model-code', label: 'Code that built it', icon: 'code', load: script.split(/\s+/)[0], as: 'code', command: script });
+            extras.push({ key: 'model-code', label: 'Code that built it', short: 'Code', icon: 'code', load: script.split(/\s+/)[0], as: 'code', command: script });
         if (extras.length) {
             const row = el('div', 'evidence-subbar');
             const folds = [];
             for (const extra of extras) {
-                row.append(toggleButton(extra.key, 'model', extra.label, extra.icon, 'model-sub'));
+                const chip = toggleButton(extra.key, 'model', extra.label, extra.icon, 'model-sub');
+                chip.classList.add('has-label');
+                chip.append(el('span', '', extra.short));
+                row.append(chip);
                 const sub = fold(extra.key, 'model', el('div', 'evidence-loading', 'Loading'));
                 Object.assign(sub.dataset, { load: extra.load, loadAs: extra.as, command: extra.command || extra.load });
                 sub.classList.add('is-nested');
@@ -216,14 +219,20 @@
             entries.push({ key: 'assumptions', kind: 'assumptions', label: 'Assumptions', icon: 'sliders-horizontal', body: [text] });
         }
         if (model && (model.note || model.source || model.processing))
-            entries.push({ key: 'model', kind: 'model', label: model.note_heading || 'What this 3D model shows', icon: 'box', body: modelBody(model) });
+            entries.push({ key: 'model', kind: 'model', label: model.note_heading || 'What this 3D model shows', head: '3D model', icon: 'box', body: modelBody(model) });
         if (!entries.length) return null;
 
         const row = el('div', 'evidence-bar');
         const folds = [];
         for (const entry of entries) {
             row.append(toggleButton(entry.key, entry.kind, entry.label, entry.icon, 'bar'));
-            folds.push(fold(entry.key, entry.kind, ...entry.body));
+            // Several boxes can be open at once, so each names itself.
+            const head = el('div', 'evidence-box-head');
+            head.innerHTML = icon(entry.icon);
+            head.append(el('span', '', entry.head || entry.label));
+            const box = fold(entry.key, entry.kind, head, ...entry.body);
+            box.dataset.group = 'bar';
+            folds.push(box);
         }
         return { row, folds };
     }
@@ -244,12 +253,13 @@
         const target = container.querySelector(`[data-evidence-fold="${key}"]`);
         if (!toggle || !target) return;
         const open = target.dataset.open !== 'true';
-        if (toggle.dataset.evidenceGroup)
-            for (const other of container.querySelectorAll(`[data-evidence-group="${toggle.dataset.evidenceGroup}"]`)) {
-                other.setAttribute('aria-expanded', 'false');
-                const otherFold = container.querySelector(`[data-evidence-fold="${other.dataset.evidence}"]`);
-                if (otherFold) otherFold.dataset.open = 'false';
-            }
+        // Buttons toggle on their own; a box opened later goes below the ones already open.
+        if (open && target.dataset.group) {
+            const peers = [...target.parentElement.children].filter(node => node.dataset?.group === target.dataset.group);
+            const lastOpen = peers.filter(node => node !== target && node.dataset.open === 'true').pop();
+            if (lastOpen) lastOpen.after(target);
+            else if (peers[0] !== target) peers[0].before(target);
+        }
         if (target.dataset.cite === 'true') {
             if (open) splitAt(toggle, target);
             else afterClose(target, () => rejoin(target));
