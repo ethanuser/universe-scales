@@ -68,7 +68,6 @@
     // The card may go anywhere in the window, edges included. While the toolbar shows, CSS
     // eases a card under it down below it (css/panel-dock.css, --panel-card-top).
     const MIN_W = 260, MIN_H = 200;
-    const DOCK_GAP = 8; // a docked card's inset from the window's edges (css/panel-dock.css)
     function clampRect(r) {
         const w = window.innerWidth, h = window.innerHeight;
         const width = Math.min(Math.max(r?.w || 380, MIN_W), w);
@@ -169,10 +168,10 @@
             const r = clampRect(rect), top = Math.max(r.y, cardFloor());
             return { left: r.x, top, width: r.w, height: Math.min(r.h, window.innerHeight - top) };
         }
-        // Docked: the card's width, inset DOCK_GAP from its side, the bottom and the toolbar or top.
+        // Docked: the card's width against its side, from the toolbar (or top) to the bottom.
         const width = parseFloat(getComputedStyle(detail() || body).getPropertyValue('--app-panel-width')) || 340;
-        const top = cardFloor() + DOCK_GAP;
-        return { left: side === 'left' ? DOCK_GAP : window.innerWidth - width - DOCK_GAP, top, width, height: window.innerHeight - top - DOCK_GAP };
+        const top = cardFloor();
+        return { left: side === 'left' ? 0 : window.innerWidth - width, top, width, height: window.innerHeight - top };
     }
     // An explicit selection shows the card, wherever it is.
     function reveal() {
