@@ -70,16 +70,18 @@ test('the pin in the panel swaps pinned and auto-hide, and remembers it', () => 
     assert.equal(storage['scale-panel-hidden'], 'false');
 });
 
-test('P and the edge tab close and reopen a pinned panel without unpinning it', () => {
-    const { dock } = load({ 'scale-panel-mode': 'pinned' });
+test('closing a pinned panel unpins it, and it reopens as auto-hide', () => {
+    const { dock, storage } = load({ 'scale-panel-mode': 'pinned' });
     assert.ok(dock.open);
     dock.toggle();
-    assert.equal(dock.mode, 'pinned');
+    assert.equal(dock.mode, 'auto');
     assert.ok(!dock.open);
+    assert.equal(storage['scale-panel-mode'], 'auto');
     dock.toggle();
     assert.ok(dock.open);
+    assert.equal(dock.mode, 'auto');
     dock.setMode('side');
-    assert.equal(dock.mode, 'pinned');
+    assert.equal(dock.mode, 'auto');
 });
 
 test('auto-hide opens on a selection and closes while the view moves', () => {
@@ -135,8 +137,8 @@ test('where Picture-in-Picture windows exist, the panel gets an always-on-top on
     assert.equal(window.opened.length, 0);
 });
 
-test('Options lists every panel mode and both sides', () => {
+test('the panel carries its own controls, so Options has no panel section', () => {
     const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-    for (const value of ['side', 'float', 'window']) assert.match(html, new RegExp(`id="panel-mode-toggle"[\\s\\S]*data-value="${value}"`));
-    for (const value of ['left', 'right']) assert.match(html, new RegExp(`id="panel-side-toggle"[\\s\\S]*data-value="${value}"`));
+    assert.doesNotMatch(html, /panel-mode-toggle|panel-side-toggle/);
+    for (const act of ['pin', 'side', 'float', 'window']) assert.match(source, new RegExp(`button\\('${act}'`));
 });

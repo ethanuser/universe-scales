@@ -738,7 +738,7 @@
             // The panel's float and pop-out controls sit at the end of this row (js/panel-dock.js).
             const panelTools = window.PanelDock?.tools();
             if (panelTools) status.append(panelTools);
-            this.detail.replaceChildren(title, value, status, ...(modelNote ? [modelNote] : []), prose);
+            this.detail.replaceChildren(title, value, ...(value.unitList ? [value.unitList] : []), status, ...(modelNote ? [modelNote] : []), prose);
             // A new item rises in, so the change registers; refreshes of the same item stay still.
             if (this.enteredItem !== item) {
                 this.enteredItem = item;

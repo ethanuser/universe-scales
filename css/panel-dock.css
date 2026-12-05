@@ -6,6 +6,8 @@
 @media (min-width: 701px) {
     /* --- Pinned on the right ------------------------------------------------------------- */
     body[data-panel-side='right'] .app-main > .experience > .experience-body { grid-template-columns: minmax(0, 1fr) var(--app-panel-width); }
+    /* Closing it gives the view the whole width again (the panel column shrinks on the right). */
+    body[data-panel-side='right'] .app-main > .experience.is-panel-hidden > .experience-body { grid-template-columns: minmax(0, 1fr) 0px; }
     body[data-panel-side='right'] .app-main > .experience .experience-detail {
         grid-column: 2; grid-row: 1; border-right: 0; border-left: 1px solid var(--border-color);
     }
@@ -66,7 +68,8 @@
     }
     /* Its content starts under its own header, whatever the toolbar does. */
     body[data-panel-mode='float'] .app-main > .experience.experience--spatial .experience-detail { padding-top: 48px; }
-    body.is-panel-dragging .app-main > .experience .experience-detail { transition: none; }
+    /* Moving or resizing, the card and its header and edges follow the pointer with no easing. */
+    body.is-panel-dragging :is(.app-main > .experience .experience-detail, .panel-dock-bar, .panel-dock-edge) { transition: none !important; }
 
     /* --- Controls: a grip and icon buttons. Docked panels show them at the end of the status
        row under the image; the card shows them in its header. ------------------------------ */
@@ -78,7 +81,10 @@
         transition: background var(--motion-fast) var(--ease), color var(--motion-fast) var(--ease);
     }
     .panel-dock-button:hover { background: var(--bg-secondary); color: var(--text-primary); }
-    .panel-dock-button[aria-pressed='true'] { color: var(--accent-color); }
+    /* Pinned: the pin shows in the accent colour on a tint, like a pressed toggle. */
+    .panel-dock-button[aria-pressed='true'], .panel-dock-button[aria-pressed='true']:hover {
+        color: var(--accent-color); background: color-mix(in srgb, var(--accent-color) 14%, transparent);
+    }
     /* Unpinned, the pin lies tilted; pinned, it stands upright in the accent colour. */
     .panel-dock-button[aria-pressed='false'] svg[data-lucide='pin'] { rotate: 40deg; transition: rotate var(--motion) var(--ease); }
     .panel-dock-button:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 1px; }
@@ -102,7 +108,6 @@
         left: var(--x); top: var(--y); width: var(--w); height: var(--h);
         transition: top var(--motion) var(--ease), height var(--motion) var(--ease);
     }
-    body.is-panel-dragging .panel-dock-edge { transition: none !important; }
     .panel-dock-edge--n, .panel-dock-edge--s { height: 6px !important; cursor: ns-resize; }
     .panel-dock-edge--s { top: calc(var(--y) + var(--h) - 6px) !important; }
     .panel-dock-edge--e, .panel-dock-edge--w { width: 6px !important; cursor: ew-resize; }
@@ -127,10 +132,10 @@
         display: inline-flex; position: fixed; z-index: 2300; top: var(--app-bar-height); left: 0;
         align-items: center; gap: 6px; max-width: 220px; height: 32px; padding: 0 12px 0 8px; box-sizing: border-box;
         border: solid var(--border-color); border-width: 0 1px 1px 0; border-radius: 0 0 var(--radius-md) 0;
-        background: var(--bg-elevated); color: var(--text-secondary); box-shadow: var(--shadow-sm);
+        background: var(--bg-elevated); color: var(--text-secondary); box-shadow: var(--shadow-sm); outline: none;
         font: inherit; font-size: var(--text-sm); cursor: pointer;
         transition: top var(--motion) var(--ease), left var(--motion) var(--ease), right var(--motion) var(--ease),
-            color var(--motion-fast) var(--ease), border-color var(--motion-fast) var(--ease);
+            color var(--motion-fast) var(--ease), background var(--motion-fast) var(--ease);
     }
     body:has(.app.is-bar-hidden) .panel-dock-handle { top: 0 !important; }
     body.is-resizing .panel-dock-handle, body.is-bar-dragging .panel-dock-handle { transition: none !important; }
@@ -138,15 +143,19 @@
     body.is-panel-open .panel-dock-handle__name { display: none; }
     .panel-dock-handle svg { transition: rotate var(--motion) var(--ease); }
     body.is-panel-open .panel-dock-handle svg { rotate: 180deg; }
-    body[data-panel-side='right'] .panel-dock-handle {
+    /* On the right the tab mirrors: open towards the left, its free corner at the bottom left.
+       (html raises it above the per-mode rules that place the tab.) */
+    html body[data-panel-side='right'][data-panel-mode] .panel-dock-handle {
         left: auto !important; right: 0; flex-direction: row-reverse; padding: 0 8px 0 12px;
         border-width: 0 0 1px 1px; border-radius: 0 0 0 var(--radius-md);
     }
     body[data-panel-side='right'] .panel-dock-handle svg { rotate: 180deg; }
-    body.is-panel-open[data-panel-side='right']:is([data-panel-mode='auto'], [data-panel-mode='pinned']) .panel-dock-handle { right: var(--app-panel-width); padding: 0 8px; }
+    html body.is-panel-open[data-panel-side='right']:is([data-panel-mode='auto'], [data-panel-mode='pinned']) .panel-dock-handle { right: var(--app-panel-width); padding: 0 8px; }
     body.is-panel-open[data-panel-side='right'] .panel-dock-handle svg { rotate: 0deg; }
-    .panel-dock-handle:hover { color: var(--text-primary); border-color: var(--accent-color); }
-    .panel-dock-handle:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+    /* Hover tints the tab, and the keyboard ring sits inside it, so both keep the tab's own shape:
+       square where it meets the toolbar and the window or panel edge, one rounded free corner. */
+    .panel-dock-handle:hover { color: var(--text-primary); background: var(--bg-secondary); }
+    .panel-dock-handle:focus-visible { box-shadow: inset 0 0 0 2px var(--accent-color); }
     .panel-dock-handle svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .panel-dock-handle__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 

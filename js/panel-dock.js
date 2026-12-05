@@ -33,7 +33,9 @@
         window: icon('external-link'),
         dock: icon('panel-left'),
         close: icon('x'),
-        chevron: icon('chevron-right')
+        chevron: icon('chevron-right'),
+        left: icon('panel-left'),
+        right: icon('panel-right')
     };
     const button = (act, label, svg) =>
         `<button type="button" class="panel-dock-button" data-act="${act}" aria-label="${label}" title="${label}">${svg}</button>`;
@@ -46,7 +48,7 @@
     bar.innerHTML = `${button('pin', 'Pin to the side', ICONS.pin)}${button('window', 'Open in its own window', ICONS.window)}${button('close', 'Hide the card (P)', ICONS.close)}`;
     const tools = document.createElement('span');
     tools.className = 'panel-dock-tools';
-    tools.innerHTML = `${button('pin', 'Pin the panel open', ICONS.pin)}${button('float', 'Float as a card', ICONS.float)}${button('window', 'Open in its own window', ICONS.window)}`;
+    tools.innerHTML = `${button('pin', 'Pin the panel open', ICONS.pin)}${button('side', 'Move the panel to the right', ICONS.right)}${button('float', 'Float as a card', ICONS.float)}${button('window', 'Open in its own window', ICONS.window)}`;
     // The card resizes from every edge and corner.
     const edges = ['n', 'e', 's', 'w', 'ne', 'se', 'sw', 'nw'].map(dir => {
         const el = document.createElement('div');
@@ -78,6 +80,10 @@
         const y = Math.min(Math.max(r?.y ?? barHeight() + 16, 0), h - height);
         return { x, y, w: width, h: height };
     }
+    // While the toolbar shows, the card sits no higher than its bottom edge (the CSS floor).
+    const cardFloor = () => document.querySelector('.app:not(.is-bar-hidden)') ? barHeight() : 0;
+    // Where the card is drawn: its stored top, or the floor when the toolbar holds it lower.
+    const shownRect = () => ({ ...rect, y: Math.max(rect.y, cardFloor()) });
     function placeCard() {
         rect = clampRect(rect);
         const root = document.documentElement.style;
@@ -106,6 +112,15 @@
         pin.setAttribute('aria-pressed', String(mode === 'pinned'));
         pin.title = mode === 'pinned' ? 'Pinned: unpin to hide it while you zoom or pan' : 'Pin the panel open';
         pin.setAttribute('aria-label', pin.title);
+        // The side button shows where the panel would go.
+        const move = tools.querySelector('[data-act="side"]');
+        const other = side === 'left' ? 'right' : 'left';
+        if (move.dataset.to !== other) {
+            move.dataset.to = other;
+            move.innerHTML = ICONS[other];
+            move.title = `Move the panel to the ${other}`;
+            move.setAttribute('aria-label', move.title);
+        }
         document.querySelectorAll('.experience-panel-button').forEach(el => {
             el.setAttribute('aria-pressed', String(mode === 'pinned' || mode === 'window' || (mode === 'float' && open)));
             el.title = mode === 'pinned' ? 'Panel pinned: switch to auto-hide (P)'
@@ -113,10 +128,6 @@
                 : mode === 'window' ? 'Panel is in its own window: bring it back (P)'
                 : (open ? 'Hide the card (P)' : 'Show the card (P)');
         });
-        document.querySelectorAll('#panel-mode-toggle button').forEach(el =>
-            el.setAttribute('aria-checked', String(el.dataset.value === (mode === 'pinned' || mode === 'auto' ? 'side' : mode))));
-        document.querySelectorAll('#panel-side-toggle button').forEach(el =>
-            el.setAttribute('aria-checked', String(el.dataset.value === side)));
         mirror();
         listeners.forEach(fn => fn());
     }
@@ -139,8 +150,10 @@
         apply();
     }
     // P: a side panel or card shows or hides, and a popped-out window comes back into the page.
+    // Closing a pinned panel unpins it, so it comes back as an auto-hide panel.
     function toggle() {
         if (mode === 'window') { setMode(resting === 'float' ? 'float' : dock, { reveal: true }); return; }
+        if (mode === 'pinned' && open) { setMode('auto'); return; }
         open = !open;
         apply();
     }
@@ -233,15 +246,18 @@
     document.addEventListener('touchmove', event => { if (event.touches.length === 2 && onStage(event.target)) conceal(); }, { capture: true, passive: true });
 
     // The edge tab: it rides the panel's outer edge, opening a closed panel and closing an open one.
-    handle.addEventListener('click', () => { open = !open; apply(); });
+    handle.addEventListener('click', toggle);
 
     // --- Moving and docking ---------------------------------------------------------------
-    // Drag a grip: a docked panel tears off into a card; a card dropped on a side edge docks there.
-    const EDGE = 32;
-    let drag = null;
+    // Drag the card's header to move it; let go with the pointer on a window side to dock it there.
+    // The card follows the pointer exactly (no easing while it moves) and stops at the toolbar.
+    // Docking needs the pointer at the very edge, so a card moved against a side stays a card.
+    const EDGE = 6;
+    let drag = null, dragFrame = 0, dragPoint = null;
     function startDrag(event, from) {
         if (event.button !== 0 || event.target.closest('button') || !desktop()) return;
         const panel = detail();
+        if (mode === 'float' && rect) rect = shownRect();
         const box = mode === 'float' ? rect : panel?.getBoundingClientRect();
         if (!box) return;
         const x = box.x ?? box.left, y = box.y ?? box.top;
@@ -255,23 +271,35 @@
     }
     function moveDrag(event) {
         if (!drag) return;
+        if (!drag.moved) {
+            if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < 4) return;
+            drag.moved = true;
+            body.classList.add('is-panel-dragging');
+        }
+        dragPoint = { x: event.clientX, y: event.clientY };
+        // One move per frame, however fast the pointer reports.
+        if (!dragFrame) dragFrame = requestAnimationFrame(dragStep);
+    }
+    function dragStep() {
+        dragFrame = 0;
+        if (!drag || !dragPoint) return;
+        const { x: px, y: py } = dragPoint;
         if (!drag.torn) {
-            if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < 8) return;
             drag.torn = true;
-            rect = { x: event.clientX - drag.dx, y: event.clientY - drag.dy, w: Math.min(drag.w, 380), h: rect?.h || 440 };
+            rect = { x: px - drag.dx, y: py - drag.dy, w: Math.min(drag.w, 380), h: rect?.h || 440 };
             mode = resting = 'float'; open = true;
             apply();
         }
-        rect = { ...rect, x: event.clientX - drag.dx, y: event.clientY - drag.dy };
+        rect = { ...rect, x: px - drag.dx, y: Math.max(py - drag.dy, cardFloor()) };
         placeCard();
-        const target = event.clientX < EDGE ? 'left' : event.clientX > window.innerWidth - EDGE ? 'right' : null;
+        const target = px < EDGE ? 'left' : px > window.innerWidth - EDGE ? 'right' : null;
         preview.dataset.side = target || '';
-        body.classList.add('is-panel-dragging');
     }
     function endDrag() {
         if (!drag) return;
-        const target = preview.dataset.side;
-        drag = null;
+        if (dragFrame) { cancelAnimationFrame(dragFrame); dragStep(); }
+        const target = drag.moved ? preview.dataset.side : '';
+        drag = null; dragPoint = null;
         preview.dataset.side = '';
         body.classList.remove('is-panel-dragging');
         if (target) {
@@ -292,6 +320,7 @@
             if (act === 'float') setMode('float');
             else if (act === 'window') setMode('window');
             else if (act === 'pin') setPinned(el === bar || mode !== 'pinned');
+            else if (act === 'side') setSide(side === 'left' ? 'right' : 'left');
             else if (act === 'close') { open = false; apply(); }
         });
     }
@@ -305,7 +334,7 @@
         if (dir.includes('e')) w = Math.min(Math.max(start.w + dx, MIN_W), W - start.x);
         if (dir.includes('s')) h = Math.min(Math.max(start.h + dy, MIN_H), H - start.y);
         if (dir.includes('w')) { w = Math.min(Math.max(start.w - dx, MIN_W), start.x + start.w); left = start.x + start.w - w; }
-        if (dir.includes('n')) { h = Math.min(Math.max(start.h - dy, MIN_H), start.y + start.h); top = start.y + start.h - h; }
+        if (dir.includes('n')) { h = Math.min(Math.max(start.h - dy, MIN_H), start.y + start.h - cardFloor()); top = start.y + start.h - h; }
         rect = { x: left, y: top, w, h };
         placeCard();
     }
@@ -318,6 +347,7 @@
     for (const edge of edges) {
         edge.addEventListener('pointerdown', event => {
             if (event.button !== 0) return;
+            rect = shownRect();
             resize = { dir: edge.dataset.dir, x: event.clientX, y: event.clientY, start: { ...rect } };
             edge.setPointerCapture(event.pointerId);
             body.classList.add('is-resizing', 'is-panel-dragging');
@@ -330,16 +360,6 @@
     // A double click on the bottom-right corner returns the card to its usual size.
     edges.find(edge => edge.dataset.dir === 'se').addEventListener('dblclick', () => { rect = { x: rect.x, y: rect.y }; placeCard(); write(KEYS.rect, JSON.stringify(rect)); });
     window.addEventListener('resize', () => { if (mode === 'float') placeCard(); });
-
-    // --- Options -----------------------------------------------------------------------------
-    document.getElementById('panel-mode-toggle')?.addEventListener('click', event => {
-        const value = event.target.closest('button')?.dataset.value;
-        if (value) setMode(value, { reveal: value !== 'pinned' });
-    });
-    document.getElementById('panel-side-toggle')?.addEventListener('click', event => {
-        const value = event.target.closest('button')?.dataset.value;
-        if (value) setSide(value);
-    });
 
     window.PanelDock = {
         get mode() { return mode; },

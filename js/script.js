@@ -577,7 +577,7 @@ class UniversalScales {
         document.addEventListener('click', (e) => {
             if (!e.target.closest('.plot-item') && !e.target.closest('.label-hover-area') &&
                 !e.target.closest('.tooltip') && !e.target.closest('.image-modal') &&
-                !e.target.closest('.unit-value-trigger') && !e.target.closest('.unit-conversions-popover')) {
+                !e.target.closest('.unit-value-trigger') && !e.target.closest('.unit-list')) {
                 this.hideTooltip();
             }
         });
@@ -817,124 +817,60 @@ class UniversalScales {
     scheduleTooltipHide() {
         this.cancelTooltipHide();
         this.tooltipHideTimer = setTimeout(() => {
-            if (!this.tooltipPinned && !this.unitPopoverSelecting && !this.isNearUnitConversions())
-                this.hideTooltip();
+            if (!this.tooltipPinned) this.hideTooltip();
         }, 220);
     }
 
-    isNearUnitConversions() {
-        if (!this.unitPopover) return false;
-        if (this.unitPopoverSelecting || document.activeElement === this.unitPopoverTrigger) return true;
-        const pointer = this.unitPopoverPointer;
-        if (!pointer) return false;
-        const near = element => {
-            if (!element?.isConnected) return false;
-            const rect = element.getBoundingClientRect();
-            return pointer.x >= rect.left - 24 && pointer.x <= rect.right + 24 &&
-                pointer.y >= rect.top - 24 && pointer.y <= rect.bottom + 24;
-        };
-        return near(this.unitPopover) || near(this.unitPopoverTrigger);
-    }
+    // Older code closes the units popover; the units now open in place (enableUnitConversions).
+    hideUnitConversions() {}
 
-    hideUnitConversions() {
-        clearTimeout(this.unitPopoverTimer);
-        this.unitPopoverTimer = null;
-        if (this.unitPopoverPointerMove) document.removeEventListener('pointermove', this.unitPopoverPointerMove);
-        if (this.unitPopoverPointerUp) document.removeEventListener('pointerup', this.unitPopoverPointerUp);
-        this.unitPopoverPointerMove = this.unitPopoverPointerUp = null;
-        this.unitPopoverSelecting = false;
-        this.unitPopover?.remove();
-        this.unitPopover = null;
-        this.unitPopoverTrigger = null;
-    }
-
-    scheduleUnitConversionsHide() {
-        clearTimeout(this.unitPopoverTimer);
-        this.unitPopoverTimer = setTimeout(() => {
-            if (!this.isNearUnitConversions()) this.hideUnitConversions();
-        }, 450);
-    }
-
-    showUnitConversions(anchor, baseValue) {
-        const units = this.getAvailableUnits().filter(unit => unit.name !== this.currentUnit);
-        if (!units.length || !anchor.isConnected) return;
-        this.hideUnitConversions();
-        this.cancelTooltipHide();
-        const popover = document.createElement('div');
-        popover.className = 'unit-conversions-popover';
-        popover.setAttribute('role', 'tooltip');
-        popover.innerHTML = `<strong>Other units</strong><div class="unit-conversions-popover__list">${units.map(unit =>
-            `<div class="unit-conversions-popover__row"><span>${this.escapeHtml(unit.name)}</span>` +
-            `<span>${this.formatValueInUnitHTML(baseValue, unit)}</span></div>`
-        ).join('')}</div>`;
-        popover.addEventListener('pointerenter', () => {
-            clearTimeout(this.unitPopoverTimer);
-            this.cancelTooltipHide();
-        });
-        popover.addEventListener('pointerleave', () => {
-            this.scheduleUnitConversionsHide();
-            if (!this.tooltipPinned && this.tooltip.contains(anchor)) this.scheduleTooltipHide();
-        });
-        document.body.append(popover);
-        this.unitPopover = popover;
-        this.unitPopoverTrigger = anchor;
-        this.unitPopoverPointerMove = event => {
-            this.unitPopoverPointer = { x: event.clientX, y: event.clientY };
-            if (this.isNearUnitConversions()) {
-                clearTimeout(this.unitPopoverTimer);
-                this.cancelTooltipHide();
-            } else this.scheduleUnitConversionsHide();
-        };
-        this.unitPopoverPointerUp = () => {
-            this.unitPopoverSelecting = false;
-            if (!this.isNearUnitConversions()) this.scheduleUnitConversionsHide();
-        };
-        popover.addEventListener('pointerdown', () => {
-            this.unitPopoverSelecting = true;
-            clearTimeout(this.unitPopoverTimer);
-            this.cancelTooltipHide();
-        });
-        document.addEventListener('pointermove', this.unitPopoverPointerMove, { passive: true });
-        document.addEventListener('pointerup', this.unitPopoverPointerUp);
-        const rect = anchor.getBoundingClientRect();
-        const width = popover.getBoundingClientRect().width;
-        popover.style.left = `${Math.max(8, Math.min(rect.left, innerWidth - width - 8))}px`;
-        const height = popover.getBoundingClientRect().height;
-        popover.style.top = `${rect.bottom + height + 8 < innerHeight ? rect.bottom + 6 :
-            Math.max(8, rect.top - height - 6)}px`;
-        this.typesetMathIfReady(popover);
-    }
-
+    // The value's other units. A small chevron beside the value (or a click on the value) opens a
+    // list right under it, in the panel or tooltip itself; it stays open, for every item, until
+    // closed again. The list is placed after the value when the value is already in the page;
+    // otherwise the caller places anchor.unitList.
     enableUnitConversions(anchor, baseValue) {
+        anchor.unitList?.remove();
+        anchor.unitList = null;
+        anchor.querySelector(':scope > .unit-toggle')?.remove();
         anchor.classList.remove('unit-value-trigger');
-        anchor.removeAttribute('role');
-        anchor.removeAttribute('aria-label');
-        anchor.removeAttribute('tabindex');
-        anchor.onpointerenter = anchor.onpointerleave = anchor.onfocus = anchor.onblur = null;
-        anchor.onkeydown = anchor.onclick = null;
-        if (this.getAvailableUnits().length < 2) return;
+        anchor.onclick = null;
+        const units = this.getAvailableUnits().filter(unit => unit.name !== this.currentUnit);
+        if (!units.length) return null;
+        if (this.unitListOpen === undefined) {
+            try { this.unitListOpen = localStorage.getItem('scale-units-open') === 'true'; } catch { this.unitListOpen = false; }
+        }
+        const list = document.createElement('div');
+        list.className = 'unit-list';
+        list.id = `unit-list-${this.unitListCount = (this.unitListCount || 0) + 1}`;
+        list.innerHTML = units.map(unit =>
+            `<span class="unit-list__value">${this.formatValueInUnitHTML(baseValue, unit)}</span>` +
+            `<span class="unit-list__name">${this.escapeHtml(unit.name)}</span>`).join('');
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'unit-toggle';
+        toggle.setAttribute('aria-controls', list.id);
+        toggle.innerHTML = window.Icons?.svg('chevron-right') || '';
         anchor.classList.add('unit-value-trigger');
-        anchor.tabIndex = 0;
-        anchor.setAttribute('role', 'button');
-        anchor.setAttribute('aria-label', 'Show this value in other units');
-        anchor.onpointerenter = event => {
-            this.unitPopoverPointer = { x: event.clientX, y: event.clientY };
-            this.showUnitConversions(anchor, baseValue);
+        anchor.append(toggle);
+        if (anchor.parentNode) anchor.after(list);
+        anchor.unitList = list;
+        const sync = () => {
+            list.hidden = !this.unitListOpen;
+            toggle.setAttribute('aria-expanded', String(this.unitListOpen));
+            toggle.title = this.unitListOpen ? 'Hide the other units' : `Show in ${units.length} other unit${units.length === 1 ? '' : 's'}`;
+            toggle.setAttribute('aria-label', toggle.title);
+            if (this.unitListOpen) this.typesetMathIfReady(list);
         };
-        anchor.onpointerleave = () => this.scheduleUnitConversionsHide();
-        anchor.onfocus = () => this.showUnitConversions(anchor, baseValue);
-        anchor.onblur = () => this.scheduleUnitConversionsHide();
-        anchor.onkeydown = event => {
-            if (event.key === 'Escape') this.hideUnitConversions();
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                this.showUnitConversions(anchor, baseValue);
-            }
-        };
+        sync();
         anchor.onclick = event => {
+            // Selecting the value's text is not a click on it.
+            if (event.target !== toggle && !toggle.contains(event.target) && window.getSelection?.()?.toString()) return;
             event.stopPropagation();
-            this.showUnitConversions(anchor, baseValue);
+            this.unitListOpen = !this.unitListOpen;
+            try { localStorage.setItem('scale-units-open', String(this.unitListOpen)); } catch {}
+            sync();
         };
+        return list;
     }
 
     convertBaseValueToUnit(valueBase, unit) {
