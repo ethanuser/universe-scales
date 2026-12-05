@@ -107,6 +107,14 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   and the card (`PanelDock.frameRect()`, where it will be once shown), sizes the item to 55% of
   that space's smaller side and centres it there (`frameShift`, pixels, applied in `panAt` while
   the selection holds). It is not re-done when the card or toolbar later moves.
+- A docked, open card moves the whole view's centre (where zooming converges) to the middle of
+  the space beside it: `viewShift` in `navigation()` eases there and back (quick in, slower out)
+  and is applied only to what is drawn (`drawnPan`, exported as `radialPan`); the stored pans stay
+  raw. A selection's `frameShift` is measured from that centre (`viewShiftTarget`).
+- Zooming in more than 0.15 decade from a panned view (which heads back to the shared centre)
+  lets the selection go, so an unpinned card hides, as zooming out half a decade already did.
+- An open docked card changing side slides out (200 ms, `is-panel-switching`) and back in from
+  the other side.
 - The controller asks `PanelDock` for `is-panel-hidden` (every mode but Pinned drops the grid
   column) and reveals the panel only for selections made after the explorer opens
   (`panelReady`). The chart view uses its docked panel when Pinned and its floating tooltip
@@ -178,8 +186,10 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
 - A hidden toolbar comes back with a click in the top 8 px of the window (not on hover); controls
   sitting there keep their clicks.
 - Icon motion (`css/icon-motion.css`): each Lucide icon has a hover hint (mouse only) and, where a
-  click changes something, a click motion. `js/icons.js` marks a clicked control `.is-clicked` for
-  700 ms; rules key on `svg[data-lucide="name"]` and pick parts by their order in the icon (paths
+  click changes something, a click motion. `js/icons.js` marks a control `.is-clicked` for 700 ms
+  from the press itself (pointerdown; keyboard clicks too), so the motion never lags; while it is
+  set, icons skip their hover easing (one motion per click). The pin has no hover or click motion,
+  only its tilt as it pins (owner found it too busy); rules key on `svg[data-lucide="name"]` and pick parts by their order in the icon (paths
   carry `pathLength="1"` for draw-ins). Reduced motion stills it. Flipped icons (toolbar handle) use the `rotate` property so hover transforms compose with the flip.
 - Top bar is an overlay (`.app-bar` fixed; `--app-bar-height` is always its height): spatial
   explorers run under it, the chart and other views and the docked panel start below it, so

@@ -24,7 +24,6 @@ svg[data-lucide] { --motion-in: 420ms cubic-bezier(0.34, 1.56, 0.64, 1); }
         & svg[data-lucide="panel-left"] > :nth-child(2) { transform: translateX(2px); }
         & svg[data-lucide="panel-right"] > :nth-child(2) { transform: translateX(-2px); }
         & svg[data-lucide="panel-left-dashed"] > :not(:first-child) { opacity: 0.35; }
-        & svg[data-lucide="pin"] { transform: rotate(-14deg); }
         & svg[data-lucide="picture-in-picture-2"] > :nth-child(2) { transform: translate(-1.5px, -1.5px); }
         & svg[data-lucide="external-link"] > :is(:nth-child(1), :nth-child(2)) { transform: translate(2px, -2px); }
 
@@ -70,13 +69,17 @@ svg[data-lucide] { --motion-in: 420ms cubic-bezier(0.34, 1.56, 0.64, 1); }
     }
 }
 
+/* A pressed button's icon does not also ease into its hover pose (an icon swapped by the click
+   would otherwise play its hover motion as well): one motion per click. */
+.is-clicked svg[data-lucide], .is-clicked svg[data-lucide] > * { transition: none; }
+
 @media (prefers-reduced-motion: no-preference) {
     /* Clicks: what changed. A new icon (fullscreen) arrives with its own motion. */
     .is-clicked svg[data-lucide="chevron-left"] { animation: icon-push-left 360ms ease-out; }
     .is-clicked svg[data-lucide="chevron-right"] { animation: icon-push-right 360ms ease-out; }
     .is-clicked svg[data-lucide="panel-left"] > :nth-child(2) { animation: icon-divider 460ms var(--motion-in); }
     .is-clicked svg[data-lucide="panel-right"] > :nth-child(2) { animation: icon-divider-right 460ms var(--motion-in); }
-    .is-clicked svg[data-lucide="pin"] { animation: icon-drop 460ms var(--motion-in); }
+    /* The pin has no hover or click motion of its own: tilting upright as it pins is enough. */
     .is-clicked svg[data-lucide="picture-in-picture-2"] > :nth-child(2) { animation: icon-pop 420ms var(--motion-in); }
     .is-clicked svg[data-lucide="external-link"] > :is(:nth-child(1), :nth-child(2)) { animation: icon-launch 480ms ease-out; }
     .is-clicked svg:is([data-lucide="maximize"], [data-lucide="minimize"]) { animation: icon-swap 420ms var(--motion-in); }
@@ -97,7 +100,6 @@ svg[data-lucide] { --motion-in: 420ms cubic-bezier(0.34, 1.56, 0.64, 1); }
 @keyframes icon-push-right { 40% { transform: translateX(4px); } }
 @keyframes icon-divider { from { transform: translateX(-5px); } }
 @keyframes icon-divider-right { from { transform: translateX(5px); } }
-@keyframes icon-drop { from { transform: translateY(-6px) rotate(-14deg); opacity: 0.4; } }
 @keyframes icon-pop { from { transform: scale(0.6); } }
 @keyframes icon-launch { 45% { transform: translate(4px, -4px); opacity: 0; } 46% { transform: translate(-3px, 3px); opacity: 0; } }
 @keyframes icon-swap { from { transform: scale(0.5) rotate(-90deg); opacity: 0; } }
