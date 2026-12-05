@@ -1,0 +1,143 @@
+/* Description panel modes (js/panel-dock.js): pinned beside the view on either side, auto-hidden
+   over it, or a floating card. Panels on a window edge stay square; the floating card is rounded.
+   Phones keep their own sheet, so everything here is for wider windows. */
+.panel-dock-bar, .panel-dock-corner, .panel-dock-handle, .panel-dock-preview { display: none; }
+
+@media (min-width: 701px) {
+    /* --- Pinned on the right ------------------------------------------------------------- */
+    body[data-panel-side='right'] .app-main > .experience > .experience-body { grid-template-columns: minmax(0, 1fr) var(--app-panel-width); }
+    body[data-panel-side='right'] .app-main > .experience .experience-detail {
+        grid-column: 2; grid-row: 1; border-right: 0; border-left: 1px solid var(--border-color);
+    }
+    body[data-panel-side='right'] .app-main > .experience .experience-visual { grid-column: 1; grid-row: 1; }
+    body[data-panel-side='right'] .app-resizer--panel { left: auto; right: calc(var(--app-panel-width) - 4px); }
+
+    /* --- Auto-hide and card: the view keeps the whole width -------------------------------- */
+    body[data-panel-mode='auto'] .app-main > .experience > .experience-body,
+    body[data-panel-mode='float'] .app-main > .experience > .experience-body { grid-template-columns: 0px minmax(0, 1fr); position: relative; }
+    body[data-panel-mode='auto'] .app-main > .experience .experience-visual,
+    body[data-panel-mode='float'] .app-main > .experience .experience-visual { grid-column: 2; grid-row: 1; }
+    body[data-panel-mode='auto'][data-panel-side='right'] .app-main > .experience > .experience-body,
+    body[data-panel-mode='float'][data-panel-side='right'] .app-main > .experience > .experience-body { grid-template-columns: minmax(0, 1fr) 0px; }
+    body[data-panel-mode='auto'][data-panel-side='right'] .app-main > .experience .experience-visual,
+    body[data-panel-mode='float'][data-panel-side='right'] .app-main > .experience .experience-visual { grid-column: 1; }
+
+    /* Auto-hide slides over the view from its side. */
+    body[data-panel-mode='auto'] .app-main > .experience .experience-detail {
+        position: absolute; top: 0; bottom: 0; left: 0; z-index: 5;
+        width: var(--app-panel-width); min-width: 0; height: auto;
+        background: var(--bg-primary); box-shadow: var(--shadow-lg);
+        transform: translateX(-100%); visibility: hidden;
+        transition: transform var(--motion) var(--ease), visibility 0s var(--motion);
+    }
+    body[data-panel-mode='auto'][data-panel-side='right'] .app-main > .experience .experience-detail {
+        left: auto; right: 0; transform: translateX(100%); border-right: 0; border-left: 1px solid var(--border-color);
+    }
+    body.is-panel-open[data-panel-mode='auto'] .app-main > .experience .experience-detail {
+        transform: none; visibility: visible; transition: transform var(--motion) var(--ease);
+    }
+    body.is-panel-open[data-panel-mode='auto'] .app-resizer--panel { display: block; }
+
+    /* The card floats where it was left and keeps its size. */
+    body[data-panel-mode='float'] .app-main > .experience .experience-detail {
+        position: fixed; z-index: 2300;
+        left: var(--panel-card-x); top: var(--panel-card-y); width: var(--panel-card-w); height: var(--panel-card-h);
+        min-width: 0; max-height: none; padding-top: 40px; overflow-y: auto;
+        border: 1px solid var(--border-color); border-radius: var(--radius-lg);
+        background: var(--bg-elevated); box-shadow: var(--shadow-lg);
+        opacity: 0; transform: scale(0.98); visibility: hidden;
+        transition: opacity var(--motion-fast) var(--ease), transform var(--motion-fast) var(--ease), visibility 0s var(--motion-fast);
+    }
+    body.is-panel-open[data-panel-mode='float'] .app-main > .experience .experience-detail {
+        opacity: 1; transform: none; visibility: visible;
+        transition: opacity var(--motion-fast) var(--ease), transform var(--motion-fast) var(--ease);
+    }
+    body.is-panel-dragging .app-main > .experience .experience-detail { transition: none; }
+
+    /* --- The bar: drag to move or tear off, buttons to float, dock or hide ------------------ */
+    .panel-dock-bar {
+        position: fixed; z-index: 2310; align-items: center; gap: 2px; box-sizing: border-box;
+        padding: 0 6px; cursor: grab; touch-action: none; color: var(--text-secondary);
+    }
+    .panel-dock-bar:active { cursor: grabbing; }
+    .panel-dock-bar__grip { display: inline-flex; flex: 1 1 auto; justify-content: center; }
+    .panel-dock-bar__grip svg { width: 16px; height: 16px; transform: rotate(90deg); fill: currentColor; stroke: none; }
+    .panel-dock-bar__button {
+        display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0;
+        border: 0; border-radius: var(--radius-sm); background: transparent; color: inherit; cursor: pointer;
+        transition: background var(--motion-fast) var(--ease), color var(--motion-fast) var(--ease);
+    }
+    .panel-dock-bar__button:hover { background: var(--bg-secondary); color: var(--text-primary); }
+    .panel-dock-bar__button:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 1px; }
+    .panel-dock-bar svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Docked: a quiet strip along the panel's top edge that wakes on hover. */
+    body:not([data-experience='log'])[data-panel-mode='pinned'] .panel-dock-bar,
+    body:not([data-experience='log']).is-panel-open[data-panel-mode='auto'] .panel-dock-bar {
+        display: flex; top: var(--app-bar-height); left: 0; width: var(--app-panel-width); height: 22px;
+        opacity: 0.35; transition: opacity var(--motion-fast) var(--ease);
+    }
+    body:not([data-experience='log'])[data-panel-mode='pinned'][data-panel-side='right'] .panel-dock-bar,
+    body:not([data-experience='log']).is-panel-open[data-panel-mode='auto'][data-panel-side='right'] .panel-dock-bar { left: auto; right: 0; }
+    body[data-panel-mode='pinned'] .panel-dock-bar:hover, body[data-panel-mode='auto'] .panel-dock-bar:hover,
+    body[data-panel-mode='pinned'] .panel-dock-bar:focus-within, body[data-panel-mode='auto'] .panel-dock-bar:focus-within { opacity: 1; }
+    body[data-panel-mode='pinned'] .panel-dock-bar__button:not([data-act='float']),
+    body[data-panel-mode='auto'] .panel-dock-bar__button:not([data-act='float']) { display: none; }
+    body[data-panel-mode='pinned'] .panel-dock-bar__button, body[data-panel-mode='auto'] .panel-dock-bar__button { width: 20px; height: 20px; }
+
+    /* Card: the bar is the card's header. */
+    body:not([data-experience='log']).is-panel-open[data-panel-mode='float'] .panel-dock-bar {
+        display: flex; left: var(--panel-card-x); top: var(--panel-card-y); width: var(--panel-card-w); height: 36px;
+        border-bottom: 1px solid var(--border-color); border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        background: var(--bg-elevated);
+    }
+    body[data-panel-mode='float'] .panel-dock-bar__button[data-act='float'] { display: none; }
+    body:not([data-experience='log']).is-panel-open[data-panel-mode='float'] .panel-dock-corner {
+        display: block; position: fixed; z-index: 2310; width: 18px; height: 18px; cursor: nwse-resize; touch-action: none;
+        left: calc(var(--panel-card-x) + var(--panel-card-w) - 18px); top: calc(var(--panel-card-y) + var(--panel-card-h) - 18px);
+        background: linear-gradient(135deg, transparent 55%, var(--text-tertiary, var(--text-secondary)) 55%, var(--text-tertiary, var(--text-secondary)) 62%, transparent 62%, transparent 74%, var(--text-tertiary, var(--text-secondary)) 74%, var(--text-tertiary, var(--text-secondary)) 81%, transparent 81%);
+        opacity: 0.5; border-bottom-right-radius: var(--radius-lg);
+    }
+    .panel-dock-corner:hover { opacity: 1; }
+
+    /* --- The handle brings a hidden panel or card back ------------------------------------ */
+    body:not([data-experience='log']):not(.is-panel-open)[data-panel-mode='auto'] .panel-dock-handle,
+    body:not([data-experience='log']):not(.is-panel-open)[data-panel-mode='float'] .panel-dock-handle {
+        display: inline-flex; position: fixed; z-index: 2300; top: calc(var(--app-bar-height) + 12px); left: 0;
+        align-items: center; gap: 6px; max-width: 220px; height: 32px; padding: 0 12px 0 8px;
+        border: 1px solid var(--border-color); border-left: 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        background: var(--bg-elevated); color: var(--text-secondary); box-shadow: var(--shadow-sm);
+        font: inherit; font-size: var(--text-sm); cursor: pointer;
+        transition: color var(--motion-fast) var(--ease), border-color var(--motion-fast) var(--ease), transform var(--motion-fast) var(--ease);
+    }
+    body[data-panel-side='right'] .panel-dock-handle {
+        left: auto !important; right: 0; flex-direction: row-reverse; padding: 0 8px 0 12px !important;
+        border-left: 1px solid var(--border-color) !important; border-right: 0 !important; border-radius: var(--radius-md) 0 0 var(--radius-md) !important;
+    }
+    body[data-panel-side='right'] .panel-dock-handle svg { transform: rotate(180deg); }
+    .panel-dock-handle:hover { color: var(--text-primary); border-color: var(--accent-color); }
+    .panel-dock-handle:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+    .panel-dock-handle svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .panel-dock-handle__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* --- Dock preview while a card is dragged to a side edge ------------------------------ */
+    body.is-panel-dragging .panel-dock-preview[data-side='left'],
+    body.is-panel-dragging .panel-dock-preview[data-side='right'] {
+        display: block; position: fixed; z-index: 2290; top: var(--app-bar-height); bottom: 0; width: var(--app-panel-width);
+        background: color-mix(in srgb, var(--accent-color) 12%, transparent); border: 2px dashed var(--accent-color);
+        box-sizing: border-box; pointer-events: none;
+    }
+    .panel-dock-preview[data-side='left'] { left: 0; }
+    .panel-dock-preview[data-side='right'] { right: 0; }
+
+    /* --- Chart view: a pinned panel docks on the chosen side ------------------------------ */
+    body[data-panel-side='right'][data-experience='log'] .app-main > .plot-container { margin-left: 12px !important; margin-right: var(--app-panel-width) !important; }
+    body.chart-panel-hidden[data-panel-side='right'][data-experience='log'] .app-main > .plot-container { margin-right: 12px !important; }
+    body[data-panel-side='right'][data-experience='log'] #tooltip.tooltip--panel {
+        left: auto !important; right: 0; border-right: 0; border-left: 1px solid var(--border-color);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-main > .experience .experience-detail, .panel-dock-handle { transition: none !important; }
+}

@@ -912,8 +912,10 @@
         // CSS variable on the root, kept per browser. Left panels start at the window's left edge
         // and the Options drawer ends at its right, so the pointer position is the width.
         const clampWidth = (value, low, high) => Math.min(high, Math.max(low, value));
-        const makeResizer = (handle, { variable, key, label, min, max, fromRight = false, apply = () => {} }) => {
+        const makeResizer = (handle, { variable, key, label, min, max, fromRight: rightEdge = false, apply = () => {} }) => {
             if (!handle) return;
+            // fromRight may be a function: the description panel can dock on either side.
+            const fromRight = () => (typeof rightEdge === 'function' ? rightEdge() : rightEdge);
             const root = document.documentElement;
             const limit = () => max(window.innerWidth);
             const set = (width, save) => {
@@ -939,7 +941,7 @@
                 event.preventDefault();
             });
             handle.addEventListener('pointermove', event => {
-                if (dragging) set(fromRight ? window.innerWidth - event.clientX : event.clientX);
+                if (dragging) set(fromRight() ? window.innerWidth - event.clientX : event.clientX);
             });
             const end = () => {
                 if (!dragging) return;
@@ -958,11 +960,11 @@
                 if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
                 event.preventDefault();
                 event.stopPropagation();
-                set(current() + (event.key === 'ArrowRight' ? 16 : -16) * (fromRight ? -1 : 1), true);
+                set(current() + (event.key === 'ArrowRight' ? 16 : -16) * (fromRight() ? -1 : 1), true);
             });
         };
         makeResizer($('panel-resizer'), { variable: '--app-panel-width', key: 'scale-panel-width', label: 'Description panel width',
-            min: 240, max: width => Math.min(640, width * 0.5) });
+            min: 240, max: width => Math.min(640, width * 0.5), fromRight: () => document.body.dataset.panelSide === 'right' });
         makeResizerLater();
         makeResizer($('drawer-resizer'), { variable: '--app-drawer-width', key: 'scale-drawer-width', label: 'Options panel width',
             min: 360, max: width => Math.min(760, width), fromRight: true });
@@ -1136,14 +1138,21 @@
             wrap.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => step(Number(button.dataset.step))));
             // The chart's details panel shows or hides with the same preference as the explorer's.
             const panelButton = wrap.querySelector('.experience-panel-button');
+            // Pinned shows the docked panel; auto-hide and card fall back to the floating tooltip.
             const setPanel = hidden => {
                 document.body.classList.toggle('chart-panel-hidden', hidden);
                 panelButton.setAttribute('aria-pressed', String(!hidden));
                 storage.set('scale-panel-hidden', String(hidden));
             };
-            setPanel(storage.get('scale-panel-hidden') === 'true');
-            panelButton.addEventListener('click', () => setPanel(!document.body.classList.contains('chart-panel-hidden')));
-            chartPanelToggle = () => setPanel(!document.body.classList.contains('chart-panel-hidden'));
+            if (window.PanelDock) {
+                window.PanelDock.sync();
+                panelButton.addEventListener('click', () => window.PanelDock.toggle());
+                chartPanelToggle = () => window.PanelDock.toggle();
+            } else {
+                setPanel(storage.get('scale-panel-hidden') === 'true');
+                panelButton.addEventListener('click', () => setPanel(!document.body.classList.contains('chart-panel-hidden')));
+                chartPanelToggle = () => setPanel(!document.body.classList.contains('chart-panel-hidden'));
+            }
             document.addEventListener('pointerdown', event => { if (!panel.hidden && !wrap.contains(event.target)) close(); });
             document.addEventListener('chart-selection', event => { label.textContent = event.detail?.name || 'Choose an item'; });
             document.addEventListener('keydown', event => {
