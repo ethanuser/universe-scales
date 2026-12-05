@@ -14,7 +14,8 @@
                 ${button('data-step="-1"', 'Previous item (←)', 'chevron-left')}
                 <span class="panel-window__name">Description</span>
                 ${button('data-step="1"', 'Next item (→)', 'chevron-right')}
-                ${button('data-act="return"', 'Back into the page', 'panel-left')}
+                ${button('data-back="side"', 'Back to the side panel', 'panel-left')}
+                ${button('data-back="float"', 'Back as a card', 'picture-in-picture-2')}
             </header>
             <article class="experience-detail panel-window__detail" aria-live="polite"></article>`;
         const detail = doc.querySelector('.panel-window__detail');
@@ -29,10 +30,10 @@
             try { host?.document.querySelector(`.app-bar [aria-label="${delta < 0 ? 'Previous item' : 'Next item'}"]`)?.click(); } catch {}
         };
         doc.querySelectorAll('[data-step]').forEach(el => el.addEventListener('click', () => step(Number(el.dataset.step))));
-        doc.querySelector('[data-act="return"]').addEventListener('click', () => {
-            try { host?.PanelDock?.toggle(); } catch {}
+        doc.querySelectorAll('[data-back]').forEach(el => el.addEventListener('click', () => {
+            try { host?.PanelDock?.setMode(el.dataset.back, { reveal: true }); } catch {}
             if (!win.closed) win.close();
-        });
+        }));
         doc.addEventListener('keydown', event => {
             if (event.altKey || event.ctrlKey || event.metaKey) return;
             if (event.key === 'ArrowLeft') step(-1);

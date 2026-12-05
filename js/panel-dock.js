@@ -18,7 +18,9 @@
     let side = read(KEYS.side) === 'right' ? 'right' : 'left';
     let dock = read(KEYS.dock) === 'pinned' ? 'pinned' : (mode === 'pinned' ? 'pinned' : 'auto');
     let resting = mode; // the mode to return to when a popped-out window closes
-    let open = mode === 'float';
+    // A side panel is either pinned (it takes a column) or auto-hiding (it slides over the view
+    // and hides while the view moves); either can be closed to its edge tab.
+    let open = mode === 'float' || mode === 'pinned';
     let itemName = '';
     let rect = null;
     let popup = null;
@@ -26,7 +28,7 @@
 
     const icon = name => window.Icons.svg(name);
     const ICONS = {
-        grip: icon('grip-vertical'),
+        pin: icon('pin'),
         float: icon('picture-in-picture-2'),
         window: icon('external-link'),
         dock: icon('panel-left'),
@@ -41,11 +43,10 @@
     const bar = document.createElement('div');
     bar.className = 'panel-dock-bar';
     bar.title = 'Drag to move, or onto a side edge to dock';
-    bar.innerHTML = `${button('dock', 'Dock to the side', ICONS.dock)}${button('window', 'Open in its own window', ICONS.window)}${button('close', 'Hide the card (P)', ICONS.close)}`;
+    bar.innerHTML = `${button('pin', 'Pin to the side', ICONS.pin)}${button('window', 'Open in its own window', ICONS.window)}${button('close', 'Hide the card (P)', ICONS.close)}`;
     const tools = document.createElement('span');
     tools.className = 'panel-dock-tools';
-    tools.innerHTML = `<span class="panel-dock-grip" title="Drag out to float as a card">${ICONS.grip}</span>
-        ${button('float', 'Float as a card', ICONS.float)}${button('window', 'Open in its own window', ICONS.window)}`;
+    tools.innerHTML = `${button('pin', 'Pin the panel open', ICONS.pin)}${button('float', 'Float as a card', ICONS.float)}${button('window', 'Open in its own window', ICONS.window)}`;
     // The card resizes from every edge and corner.
     const edges = ['n', 'e', 's', 'w', 'ne', 'se', 'sw', 'nw'].map(dir => {
         const el = document.createElement('div');
@@ -90,15 +91,21 @@
         body.dataset.panelMode = mode;
         body.dataset.panelSide = side;
         body.classList.toggle('is-panel-open', open);
-        // The grid keeps a panel column only when pinned; the other modes draw over the stage
-        // or elsewhere.
-        host()?.classList.toggle('is-panel-hidden', mode !== 'pinned');
-        body.classList.toggle('chart-panel-hidden', mode !== 'pinned');
+        // The grid keeps a panel column only for an open pinned panel; the other modes draw over
+        // the stage or elsewhere.
+        const column = mode === 'pinned' && open;
+        host()?.classList.toggle('is-panel-hidden', !column);
+        body.classList.toggle('chart-panel-hidden', !column);
         if (mode === 'float') placeCard();
         handle.querySelector('.panel-dock-handle__name').textContent = itemName || 'Description';
-        const label = mode === 'float' ? 'Show the card' : 'Show the description';
+        const label = mode === 'float' ? 'Show the card' : open ? 'Close the panel' : 'Show the description';
         handle.title = `${label} (P)`;
-        handle.setAttribute('aria-label', `${label}: ${itemName}`);
+        handle.setAttribute('aria-label', open ? label : `${label}: ${itemName}`);
+        handle.setAttribute('aria-expanded', String(open));
+        const pin = tools.querySelector('[data-act="pin"]');
+        pin.setAttribute('aria-pressed', String(mode === 'pinned'));
+        pin.title = mode === 'pinned' ? 'Pinned: unpin to hide it while you zoom or pan' : 'Pin the panel open';
+        pin.setAttribute('aria-label', pin.title);
         document.querySelectorAll('.experience-panel-button').forEach(el => {
             el.setAttribute('aria-pressed', String(mode === 'pinned' || mode === 'window' || (mode === 'float' && open)));
             el.title = mode === 'pinned' ? 'Panel pinned: switch to auto-hide (P)'
@@ -107,7 +114,7 @@
                 : (open ? 'Hide the card (P)' : 'Show the card (P)');
         });
         document.querySelectorAll('#panel-mode-toggle button').forEach(el =>
-            el.setAttribute('aria-checked', String(el.dataset.value === mode)));
+            el.setAttribute('aria-checked', String(el.dataset.value === (mode === 'pinned' || mode === 'auto' ? 'side' : mode))));
         document.querySelectorAll('#panel-side-toggle button').forEach(el =>
             el.setAttribute('aria-checked', String(el.dataset.value === side)));
         mirror();
@@ -115,12 +122,13 @@
     }
 
     function setMode(next, { reveal = false } = {}) {
+        if (next === 'side') next = dock;
         if (!MODES.includes(next)) return;
         if (next === 'window') { openWindow(); return; }
         if (mode === 'window' && popup && !popup.closed) { const p = popup; popup = null; p.close(); }
         mode = resting = next;
         if (mode !== 'float') { dock = mode; write(KEYS.dock, dock); }
-        open = mode === 'float' ? true : reveal;
+        open = mode === 'float' || mode === 'pinned' ? true : reveal;
         write(KEYS.mode, mode);
         write('scale-panel-hidden', String(mode !== 'pinned'));
         apply();
@@ -130,13 +138,13 @@
         write(KEYS.side, side);
         apply();
     }
-    // The toolbar button and P: pinned and auto-hide swap, a card shows or hides, and a
-    // popped-out window comes back into the page.
+    // P: a side panel or card shows or hides, and a popped-out window comes back into the page.
     function toggle() {
         if (mode === 'window') { setMode(resting === 'float' ? 'float' : dock, { reveal: true }); return; }
-        if (mode === 'float') { open = !open; apply(); return; }
-        setMode(mode === 'pinned' ? 'auto' : 'pinned');
+        open = !open;
+        apply();
     }
+    function setPinned(pinned) { setMode(pinned ? 'pinned' : 'auto', { reveal: true }); }
     function reveal() {
         // Only auto-hide slides in on its own; a card the visitor hid stays hidden until asked for.
         if (!desktop() || mode !== 'auto' || open) return;
@@ -224,7 +232,8 @@
     document.addEventListener('pointerup', () => { press = null; }, true);
     document.addEventListener('touchmove', event => { if (event.touches.length === 2 && onStage(event.target)) conceal(); }, { capture: true, passive: true });
 
-    handle.addEventListener('click', () => { open = true; apply(); });
+    // The edge tab: it rides the panel's outer edge, opening a closed panel and closing an open one.
+    handle.addEventListener('click', () => { open = !open; apply(); });
 
     // --- Moving and docking ---------------------------------------------------------------
     // Drag a grip: a docked panel tears off into a card; a card dropped on a side edge docks there.
@@ -273,17 +282,16 @@
         if (mode === 'float') { write(KEYS.rect, JSON.stringify(rect)); write(KEYS.mode, 'float'); }
         apply();
     }
+    bar.addEventListener('pointerdown', event => startDrag(event, bar));
+    bar.addEventListener('pointermove', moveDrag);
+    bar.addEventListener('pointerup', endDrag);
+    bar.addEventListener('pointercancel', endDrag);
     for (const el of [bar, tools]) {
-        const grip = el === bar ? bar : tools.querySelector('.panel-dock-grip');
-        grip.addEventListener('pointerdown', event => startDrag(event, grip));
-        grip.addEventListener('pointermove', moveDrag);
-        grip.addEventListener('pointerup', endDrag);
-        grip.addEventListener('pointercancel', endDrag);
         el.addEventListener('click', event => {
             const act = event.target.closest('button')?.dataset.act;
             if (act === 'float') setMode('float');
             else if (act === 'window') setMode('window');
-            else if (act === 'dock') setMode(dock, { reveal: true });
+            else if (act === 'pin') setPinned(el === bar || mode !== 'pinned');
             else if (act === 'close') { open = false; apply(); }
         });
     }
@@ -338,7 +346,8 @@
         get side() { return side; },
         get open() { return open; },
         get popup() { return popup; },
-        setMode, setSide, toggle, reveal, conceal,
+        get dock() { return dock; },
+        setMode, setSide, setPinned, toggle, reveal, conceal,
         // The docked panel's controls, placed in its status row by the explorer on every rebuild.
         tools() { return tools; },
         setItem(name) { itemName = name || ''; handle.querySelector('.panel-dock-handle__name').textContent = itemName || 'Description'; },

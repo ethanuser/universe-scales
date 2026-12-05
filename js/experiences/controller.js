@@ -379,13 +379,8 @@
             infoButton.textContent = '';
             infoButton.title = 'How this visualization works';
             infoButton.innerHTML = window.Icons.svg('circle-question-mark');
-            this.panelButton = dom('button', 'experience-panel-button');
-            this.panelButton.type = 'button';
-            this.panelButton.title = 'Show or hide the description panel (P)';
-            this.panelButton.setAttribute('aria-label', 'Description panel');
-            this.panelButton.innerHTML = window.Icons.svg('panel-left');
-            this.panelButton.addEventListener('click', () => this.togglePanel());
-            toolbarMain.prepend(this.panelButton);
+            // The panel's own controls (pin, card, window, and the edge tab) live with the panel
+            // (js/panel-dock.js); P still shows or hides it.
             // In the app shell, "how this view works" and model credits join the dimension
             // and unit descriptions in the top bar's info popover, instead of a second "i".
             const viewInfo = document.getElementById('view-info');

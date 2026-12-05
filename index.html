@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="css/perception-experience.css?v=df53354866">
     <link rel="stylesheet" href="css/app.css?v=02abf50fb5">
     <link rel="stylesheet" href="css/icon-motion.css?v=6bfb957f6d">
-    <link rel="stylesheet" href="css/panel-dock.css?v=c972a0667e">
+    <link rel="stylesheet" href="css/panel-dock.css?v=675c5162b1">
     <script src="https://d3js.org/d3.v7.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
@@ -229,11 +229,10 @@
             </section>
             <section class="app-drawer__section">
                 <h3>Description panel</h3>
-                <div class="app-setting app-setting--stacked">
+                <div class="app-setting">
                     <span class="app-setting__label" id="panel-mode-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="panel-left"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2Z" pathLength="1"/><path d="M9 3v18" pathLength="1"/></svg>Panel</span>
-                    <div id="panel-mode-toggle" class="app-choice app-choice--wide" role="radiogroup" aria-labelledby="panel-mode-label">
-                        <button type="button" role="radio" data-value="pinned" title="Keep the panel beside the view (P switches pinned and auto-hide)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="pin"><path d="M12 17v5" pathLength="1"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" pathLength="1"/></svg><span>Pinned</span></button>
-                        <button type="button" role="radio" data-value="auto" title="Show the panel when you pick an item, hide it while you zoom or pan"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="panel-left-dashed"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2Z" pathLength="1"/><path d="M9 14v1" pathLength="1"/><path d="M9 19v2" pathLength="1"/><path d="M9 3v2" pathLength="1"/><path d="M9 9v1" pathLength="1"/></svg><span>Auto-hide</span></button>
+                    <div id="panel-mode-toggle" class="app-choice" role="radiogroup" aria-labelledby="panel-mode-label">
+                        <button type="button" role="radio" data-value="side" title="A panel beside the view: pin it open, or let it hide while you zoom or pan"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="panel-left"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2Z" pathLength="1"/><path d="M9 3v18" pathLength="1"/></svg><span>Side panel</span></button>
                         <button type="button" role="radio" data-value="float" title="A card you can drag anywhere and resize"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="picture-in-picture-2"><path d="M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4" pathLength="1"/><path d="M14 13h6a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-3a2 2 0 0 1 2 -2Z" pathLength="1"/></svg><span>Card</span></button>
                         <button type="button" role="radio" data-value="window" title="Open the panel in its own window, for a second screen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-lucide="external-link"><path d="M15 3h6v6" pathLength="1"/><path d="M10 14 21 3" pathLength="1"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" pathLength="1"/></svg><span>Window</span></button>
                     </div>
@@ -453,7 +452,7 @@
                     <section>
                         <h3>View</h3>
                         <dl class="app-keys">
-                            <dt><kbd>P</kbd></dt><dd>Pin or auto-hide the description panel (shows or hides a card)</dd>
+                            <dt><kbd>P</kbd></dt><dd>Show or hide the description panel</dd>
                             <dt><kbd>F</kbd></dt><dd>Full screen</dd>
                             <dt><kbd>B</kbd></dt><dd>Show or hide the toolbar</dd>
                             <dt><kbd>T</kbd></dt><dd>Light or dark theme</dd>
@@ -490,9 +489,9 @@
     <script src="js/experiences/journey.js?v=3906cf20c0" defer></script>
     <script src="js/experiences/audio-math.js?v=f55f282587" defer></script>
     <script src="js/experiences/audio.js?v=8743d57c45" defer></script>
-    <script src="js/panel-window.js?v=21998a16b9" defer></script>
-    <script src="js/panel-dock.js?v=68428e7056" defer></script>
-    <script src="js/experiences/controller.js?v=d0502972a1" defer></script>
+    <script src="js/panel-window.js?v=64d9a92879" defer></script>
+    <script src="js/panel-dock.js?v=eefdc1aa97" defer></script>
+    <script src="js/experiences/controller.js?v=c79acc09eb" defer></script>
     <script src="js/script.js?v=ece093ae81" defer></script>
     <script src="js/mobile.js?v=9b915523c0" defer></script>
     <script src="js/app-shell.js?v=d47a931f74" defer></script>
