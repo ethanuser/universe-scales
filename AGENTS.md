@@ -126,15 +126,19 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   `js/unit-math.js` (`UnitMath`) typesets each TeX string once off screen (cache of 600) and clones
   it into `.unit-math` placeholders (`quantity`/`html` plus `hydrate`). `numberLatex` turns every
   notation into TeX: `×10<sup>n</sup>` to `\times 10^{n}`, `6.12e+9` to `6.12\mathrm{e}{+}9` (sign
-  kept tight), `27,000` to `27{,}000`, words to `\text{}`. The scale bar uses `UnitMath.show`,
-  which keeps the last typeset value until the next one is ready, so it never flashes plain text;
-  square and cube sides are `\sqrt{}` / `\sqrt[3]{}`. `markProse` wraps a number and the unit
+  kept tight), `27,000` to `27{,}000`, words to `\text{}`. Requests made in one task share one
+  MathJax pass, and a closed other-units list is typeset only when opened. The scale bar uses
+  `UnitMath.show`: typesetting every zoom frame's value made zooming lag, so its leading digits
+  are plain text in MathJax's font (`.unit-math-num`, MJXTEX) and only the rest (×10ⁿ part and
+  unit) is typeset and cached. Square and cube sides (`\sqrt{}` / `\sqrt[3]{}`) are typeset
+  whole, throttled to one every 150 ms, keeping the last value meanwhile. `markProse` wraps a number and the unit
   after it in description prose and folds (it skips links, quotes, code and pending `$...$` math,
   and symbols that are also words: in, A, a, at, T). script.js reaches it as `globalThis.UnitMath`
   so the vm tests keep the plain HTML path.
 - Shaded boxes and the other-units list run edge to edge in the card: the card's side padding is
-  the registered CSS property `--detail-pad-x`, and the boxes take `margin-inline: -pad` with the
-  same padding inside, so their text stays in line with the prose.
+  the CSS variable `--detail-pad-x` (px, vw and rem only, never ch or em, since it resolves inside
+  boxes with a smaller font), and the boxes take `margin-inline: -pad` with the same padding
+  inside, so their text stays in line with the prose. The chart's details panel does the same.
 - The pop-out window rebuilds one style element from the page's runtime style sheets each time it
   shows, because MathJax adds its glyph rules through the CSSOM, not as text.
 
