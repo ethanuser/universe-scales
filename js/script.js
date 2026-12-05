@@ -808,6 +808,8 @@ class UniversalScales {
         const valueHtml = !this.isLinearScale() && this.notationMode === 'mathematical' &&
             unit.special_conversion !== 'sound_intensity_db'
             ? formatted : this.escapeHtml(formatted);
+        // Number and unit drawn together as LaTeX (js/unit-math.js) once hydrated.
+        if (globalThis.UnitMath) return globalThis.UnitMath.quantity(valueHtml, unit.symbol);
         const symbolHtml = this.formatUnitSymbolHTML(unit.symbol);
         return symbolHtml ? `${valueHtml} ${symbolHtml}` : valueHtml;
     }
@@ -2181,6 +2183,7 @@ class UniversalScales {
         const valueHtml = (!this.usesLinearDisplayValues() && this.notationMode === 'mathematical')
             ? formattedValue
             : this.escapeHtml(formattedValue);
+        if (globalThis.UnitMath) return globalThis.UnitMath.quantity(valueHtml, unitSymbol);
         const unitHtml = this.formatUnitSymbolHTML(unitSymbol);
         return unitHtml ? `${valueHtml} ${unitHtml}` : valueHtml;
     }
@@ -2188,6 +2191,9 @@ class UniversalScales {
     formatSIValueHTML(formattedValue) {
         const space = String(formattedValue).indexOf(' ');
         if (space < 0) return this.escapeHtml(formattedValue);
+        if (globalThis.UnitMath) {
+            return globalThis.UnitMath.quantity(this.escapeHtml(formattedValue.slice(0, space)), formattedValue.slice(space + 1));
+        }
         return `${this.escapeHtml(formattedValue.slice(0, space))} ${this.formatUnitSymbolHTML(formattedValue.slice(space + 1))}`;
     }
 

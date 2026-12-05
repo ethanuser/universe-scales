@@ -40,13 +40,48 @@
         return `<span class="unit-math" data-unit="${escape(symbol)}">${plainHTML(symbol)}</span>`;
     }
 
+    const decode = text => String(text).replace(/&nbsp;/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n))
+        .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+    // A formatted number, as text or the app's HTML, in LaTeX: '1.62×10<sup>-35</sup>' ->
+    // 1.62\times 10^{-35}; '6.12e+9' -> 6.12\mathrm{e}{+}9 (the sign stays tight, never a
+    // binary +); '27,000' -> 27{,}000; '1.5 billion' -> 1.5\ \text{billion}.
+    function numberLatex(value) {
+        let text = String(value).replace(/<sup>([\s\S]*?)<\/sup>/g, '^{$1}').replace(/<[^>]+>/g, '');
+        text = decode(text).trim().replace(/[\u2212\u2013]/g, '-');
+        const pieces = text.split(/(\s+)/).map(piece => {
+            if (/^\s+$/.test(piece)) return '\\ ';
+            if (/^[A-Za-z]+$/.test(piece)) return `\\text{${piece}}`;
+            return piece
+                .replace(/(\d)e([+-]?)(\d+)/g, (_, d, sign, exp) => `${d}\\mathrm{e}{${sign}}${exp}`)
+                .replace(/[×x](?=10)/g, '\\times ')
+                .replace(/,/g, '{,}')
+                .replace(/(?<![\\A-Za-z])([A-Za-z]{2,})/g, '\\text{$1}');
+        });
+        return pieces.join('');
+    }
+    function quantityLatex(value, symbol) {
+        const number = numberLatex(value);
+        return symbol ? `${number}\\ ${latex(symbol)}` : number;
+    }
+    // A whole value (number and unit) as one placeholder; the fallback is shown until typeset.
+    function quantity(valueHTML, symbol, fallbackHTML) {
+        const fallback = fallbackHTML ?? (symbol ? `${valueHTML} ${plainHTML(symbol)}` : valueHTML);
+        return `<span class="unit-math" data-tex="${escape(quantityLatex(valueHTML, symbol))}">${fallback}</span>`;
+    }
+
     const cache = new Map();
     let stage = null;
-    function typeset(symbol) {
-        let entry = cache.get(symbol);
+    // Keyed by the TeX; the scale bar adds a value per zoom step, so the oldest are dropped.
+    function typeset(tex) {
+        let entry = cache.get(tex);
         if (entry) return entry;
         entry = { node: null, ready: null };
-        cache.set(symbol, entry);
+        cache.set(tex, entry);
+        if (cache.size > 600) {
+            const [oldest, old] = cache.entries().next().value;
+            cache.delete(oldest);
+            old.holder?.remove();
+        }
         const mj = root.MathJax;
         const startup = mj?.startup?.promise || (mj?.typesetPromise ? Promise.resolve() : null);
         if (!startup) { entry.ready = Promise.resolve(); return entry; }
@@ -55,7 +90,8 @@
                 className: 'unit-math-stage', ariaHidden: 'true'
             });
             const holder = document.createElement('span');
-            holder.textContent = `\\(${latex(symbol)}\\)`;
+            holder.textContent = `\\(${tex}\\)`;
+            entry.holder = holder;
             stage.append(holder);
             return root.MathJax.typesetPromise([holder]).then(() => {
                 entry.node = holder.querySelector('mjx-container');
@@ -74,13 +110,32 @@
         span.dataset.typeset = 'true';
     }
     // Swap every placeholder under root for its typeset unit, now if cached, else once ready.
+    const texOf = span => span.dataset.tex ?? latex(span.dataset.unit);
     function hydrate(rootEl) {
         if (!rootEl?.querySelectorAll) return;
         for (const span of rootEl.querySelectorAll('.unit-math:not([data-typeset])')) {
-            const entry = typeset(span.dataset.unit);
+            const entry = typeset(texOf(span));
             if (entry.node) fill(span, entry);
             else entry.ready?.then(() => fill(span, entry));
         }
+    }
+    // For a label redrawn often (the scale bar): show the value typeset at once if cached; else
+    // keep the last typeset value until this one is ready (plain text only the first time).
+    function show(el, tex, fallbackHTML) {
+        if (el.dataset.tex === tex) return;
+        el.dataset.tex = tex;
+        const entry = typeset(tex);
+        const put = () => {
+            if (el.dataset.tex !== tex || !entry.node) return;
+            const clone = entry.node.cloneNode(true);
+            clone.removeAttribute('tabindex');
+            clone.removeAttribute('ctxtmenu_counter');
+            el.replaceChildren(clone);
+            el.dataset.typeset = 'true';
+        };
+        if (entry.node) return put();
+        if (!el.dataset.typeset) el.innerHTML = fallbackHTML;
+        entry.ready?.then(put);
     }
 
     // Unit symbols written after a number in prose ("27,000 N", "200 m^2", "15 °C"). Symbols that
@@ -94,7 +149,7 @@
         'mGy', 'Gy', 'mSv', 'µSv', 'Sv', 'dB', 'ppm', 'ppb', 'mL', 'L', 'mol', 'AU', 'ly', 'pc', 'kpc', 'Mpc',
         'rpm', 'mph', 'psi', 'lb', 'oz', 'ft', 'mi', 'kcal', 'cal'
     ];
-    const proseUnit = new RegExp(`(\\d)([ \\u00a0])(${PROSE_UNITS.map(u => u.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'))
+    const proseUnit = new RegExp(`((?<![\\w.,])[-\u2212]?\\d[\\d,]*(?:\\.\\d+)?)([ \\u00a0])(${PROSE_UNITS.map(u => u.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'))
         .join('|')})(?![\\w/^])`, 'g');
     const SKIP = 'a, code, pre, q, mjx-container, .unit-math, .evidence-quote, .MathJax';
     function markProse(rootEl) {
@@ -113,14 +168,14 @@
             let last = 0;
             proseUnit.lastIndex = 0;
             for (let m = proseUnit.exec(node.nodeValue); m; m = proseUnit.exec(node.nodeValue)) {
-                const unitStart = m.index + m[1].length + m[2].length;
-                frag.append(node.nodeValue.slice(last, unitStart));
+                // The number and its unit are typeset together, so both are in the math font.
+                frag.append(node.nodeValue.slice(last, m.index));
                 const span = document.createElement('span');
                 span.className = 'unit-math';
-                span.dataset.unit = m[3];
-                span.innerHTML = plainHTML(m[3]);
+                span.dataset.tex = quantityLatex(m[1], m[3]);
+                span.innerHTML = `${escape(m[1])} ${plainHTML(m[3])}`;
                 frag.append(span);
-                last = unitStart + m[3].length;
+                last = m.index + m[0].length;
             }
             frag.append(node.nodeValue.slice(last));
             node.replaceWith(frag);
@@ -128,5 +183,5 @@
         hydrate(rootEl);
     }
 
-    root.UnitMath = { latex, html, plainHTML, hydrate, markProse };
+    root.UnitMath = { latex, html, plainHTML, numberLatex, quantityLatex, quantity, hydrate, show, markProse };
 })(typeof window !== 'undefined' ? window : globalThis);

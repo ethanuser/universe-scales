@@ -62,7 +62,7 @@
         -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
     }
     body[data-panel-mode='float'] .panel-dock-bar :is([data-act='side'], [data-act='float']),
-    body[data-panel-mode='auto'] .panel-dock-bar :is([data-act='dock'], [data-act='window']) { display: none; }
+    body[data-panel-mode='auto'] .panel-dock-bar :is([data-act='dock'], [data-act='float']) { display: none; }
 
     /* Floating: fades. Hiding is slow, so the card leaving does not startle; showing is quick. */
     body[data-panel-mode='float'] :is(.app-main > .experience .experience-detail, .panel-dock-bar) {
@@ -155,10 +155,11 @@
 /* A wide card or window keeps one readable column, centred: side padding grows once the card or
    window is wider than the column. */
 body:is([data-panel-mode='auto'], [data-panel-mode='float']) .app-main > .experience .experience-detail {
-    padding-left: max(20px, calc((var(--panel-card-w) - 75ch) / 2)); padding-right: max(20px, calc((var(--panel-card-w) - 75ch) / 2));
+    --detail-pad-x: max(20px, calc((var(--panel-card-w) - 75ch) / 2));
+    padding-left: var(--detail-pad-x); padding-right: var(--detail-pad-x);
 }
 /* Percent padding is a share of the window's width, scrollbar left out. */
-.panel-window__detail { padding-left: max(20px, calc((100% - 75ch) / 2)); padding-right: max(20px, calc((100% - 75ch) / 2)); }
+.panel-window__detail { --detail-pad-x: max(20px, calc((100vw - 75ch) / 2)); padding-left: var(--detail-pad-x); padding-right: var(--detail-pad-x); }
 body:is([data-panel-mode='auto'], [data-panel-mode='float']) .app-main > .experience .experience-detail :is(p, li), .panel-window__detail :is(p, li) { max-width: none; }
 
 body[data-panel-glass='off'] .panel-dock-bar { background: var(--bg-elevated) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
