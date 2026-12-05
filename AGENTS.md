@@ -144,8 +144,8 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
 - Scale bar (`js/experiences/spatial.js`, `.experience-scalebar` in `css/experiences.css`): bottom
   right, a fixed 120 px ruler (end ticks and base line) with the length it spans to three
   significant figures over it, as the owner wants (round 1, 2, 5 bars, a landmark track and
-  drag-to-zoom were tried and dropped on 2026-12-05). A small round button beside it opens the
-  scroller: a longer ruler of the same look over the whole range, a tick per SI prefix, and a blue
+  drag-to-zoom were tried and dropped on 2026-12-05). The bar and label are one button (no
+  separate control) that opens the scroller: a longer ruler of the same look over the whole range, a tick per SI prefix, and a blue
   tick for the camera that drags (the zoom range input, restyled; open state in
   `scale-scroller-open`). The + and − zoom buttons are gone everywhere (`.experience-zoom-buttons`
   hidden); wheel, pinch, keys and the scroller zoom.
