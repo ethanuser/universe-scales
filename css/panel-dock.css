@@ -8,14 +8,15 @@
 .panel-dock-bar, .panel-dock-edge, .panel-dock-preview { display: none; }
 
 @media (min-width: 701px) {
-    /* --- The view keeps the whole width (the card draws over it) ---------------------------- */
-    body[data-panel-side='right'] .app-main > .experience > .experience-body { grid-template-columns: minmax(0, 1fr) var(--app-panel-width); }
-    body[data-panel-side='right'] .app-main > .experience.is-panel-hidden > .experience-body { grid-template-columns: minmax(0, 1fr) 0px; }
-    body[data-panel-side='right'] .app-main > .experience .experience-visual { grid-column: 1; grid-row: 1; }
-    body:is([data-panel-mode='auto'], [data-panel-mode='float']) .app-main > .experience > .experience-body { grid-template-columns: 0px minmax(0, 1fr); position: relative; }
-    body:is([data-panel-mode='auto'], [data-panel-mode='float']) .app-main > .experience .experience-visual { grid-column: 2; grid-row: 1; }
-    body:is([data-panel-mode='auto'], [data-panel-mode='float'])[data-panel-side='right'] .app-main > .experience > .experience-body { grid-template-columns: minmax(0, 1fr) 0px; }
-    body:is([data-panel-mode='auto'], [data-panel-mode='float'])[data-panel-side='right'] .app-main > .experience .experience-visual { grid-column: 1; }
+    /* --- The view keeps the whole width (the card draws over it, position: fixed): one column
+       on either side, with no column transition. Changing the layout here when the card changed
+       side used to collapse the stage for a moment and flash its background. ---------------- */
+    body:is([data-panel-mode='auto'], [data-panel-mode='float'], [data-panel-mode='window']) .app-main > .experience > .experience-body {
+        grid-template-columns: minmax(0, 1fr); position: relative; transition: none;
+    }
+    body:is([data-panel-mode='auto'], [data-panel-mode='float'], [data-panel-mode='window']) .app-main > .experience .experience-visual { grid-column: 1; grid-row: 1; }
+    /* Popped out, the page keeps the description only to mirror it into the window: out of the flow. */
+    body[data-panel-mode='window'] .app-main > .experience .experience-detail { position: absolute; top: 0; left: 0; visibility: hidden; pointer-events: none; }
 
     /* --- Where the card is: one set of variables. A floating card's come from the script (on the
        root); a docked card's are set here. While the toolbar shows, a card stays below it. ---- */
@@ -92,7 +93,11 @@
     body.is-panel-open[data-panel-mode='auto'] .app-resizer--panel { display: block; top: var(--panel-card-top); bottom: 0; left: calc(var(--app-panel-width) - 4px); }
     body.is-panel-open[data-panel-mode='auto'][data-panel-side='right'] .app-resizer--panel { left: auto; right: calc(var(--app-panel-width) - 4px); }
     /* The scale bar (bottom right) steps aside for a docked card on the right. */
-    .app-main > .experience .experience-corner-ruler, .app-main > .experience .experience-camera-slider { transition: translate 480ms cubic-bezier(0.4, 0, 0.2, 1); }
+    /* It moves exactly as the card does: the card's slow slide away, its quick slide in, and its
+       glide across when it changes side (is-panel-moving, js/panel-dock.js). */
+    .app-main > .experience :is(.experience-corner-ruler, .experience-camera-slider) { transition: translate 520ms cubic-bezier(0.4, 0, 0.2, 1); }
+    body.is-panel-open .app-main > .experience :is(.experience-corner-ruler, .experience-camera-slider) { transition: translate var(--motion) var(--ease); }
+    body.is-panel-moving .app-main > .experience :is(.experience-corner-ruler, .experience-camera-slider) { transition: translate 480ms cubic-bezier(0.4, 0, 0.2, 1); }
     body.is-panel-open[data-panel-mode='auto'][data-panel-side='right'] .app-main > .experience :is(.experience-corner-ruler, .experience-camera-slider) { translate: calc(-1 * var(--app-panel-width)) 0; }
 
     /* --- Buttons -------------------------------------------------------------------------------- */

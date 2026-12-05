@@ -423,7 +423,18 @@
         };
         const glidePan = (index, exponent, seconds) => {
             const to = shifted(layoutOptions().radialWorld?.(index), exponent);
-            const from = panAt(camera.value);
+            const from = { ...panAt(camera.value) };
+            // A selection that brings the docked card in would otherwise slide the view sideways
+            // (viewShift easing) and then zoom. Instead the view centre moves at once and the
+            // glide's start absorbs it, so nothing jumps and the item zooms along one straight
+            // path to where it sits beside the card.
+            const target = shiftTarget();
+            if (seconds > 0 && (target.x !== viewShift.x || target.y !== viewShift.y)) {
+                const u = unitsPerPixel(camera.value);
+                from.x += (target.x - viewShift.x) * u;
+                from.y -= (target.y - viewShift.y) * u;
+                viewShift = target;
+            }
             if (to && seconds > 0)
                 panGlide = { index, from, to, start: camera.value, end: exponent, startTime: performance.now(), seconds };
             else { anchor = { index, exponent }; panGlide = null; }

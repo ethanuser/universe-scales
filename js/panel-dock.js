@@ -146,9 +146,17 @@
         write(KEYS.glass, String(glass));
         apply();
     }
-    // An open docked card changing side glides straight across (css/panel-dock.css, `left`).
+    // An open docked card changing side glides straight across (css/panel-dock.css, `left`);
+    // is-panel-moving lets the scale bar glide with it for that long.
+    let moving = 0;
     function setSide(next) {
-        side = next === 'right' ? 'right' : 'left';
+        next = next === 'right' ? 'right' : 'left';
+        if (next !== side && mode === 'auto' && open) {
+            body.classList.add('is-panel-moving');
+            clearTimeout(moving);
+            moving = setTimeout(() => body.classList.remove('is-panel-moving'), 500);
+        }
+        side = next;
         write(KEYS.side, side);
         apply();
     }
