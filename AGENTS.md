@@ -143,8 +143,8 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   overflow hidden for the slide, and clipped a widened box back to the text column, which
   bounding-rect checks do not show. Check such layouts with a screenshot.
 - Bar buttons toggle independently; a box opened later moves below the open ones (`data-group`
-  'bar'). Open boxes are touching bands, each headed by its icon and name, tinted opaquely from
-  the card colour; links in a box take its colour. While one is open the card drops its bottom
+  'bar'). Open boxes are touching bands, each headed by its icon and name, tinted translucently
+  from the kind colour over a thin layer of the card colour; links in a box take its colour. While one is open the card drops its bottom
   padding (CSS `:has`), so the shading reaches the bottom. The model box lists credits one per
   line and opens Notes and Code from labelled chips. Scale bar label is 18px.
 - Powers notation keeps trailing zeros (1.80×10⁷, three figures; 9.999e7 carries to 1.00×10⁸).
@@ -153,6 +153,16 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   holds still from 1.22 to 122.
 - The pop-out window rebuilds one style element from the page's runtime style sheets each time it
   shows, because MathJax adds its glyph rules through the CSSOM, not as text.
+- Length pilot (five smallest items: Planck length, quark radius limit, weak force range, tau
+  Compton wavelength, proton radius) ran the rewrite pipeline end to end: Codex fact sheets with
+  citations and derivations, Gemini (agy) prose then a shortening edit pass and a claim review,
+  Claude interactives. Everything is in `handoff/pilot-length-5/`; `assemble.py` writes
+  `content/descriptions/length/<slug>.md`, refusing a prose marker with no citation or a "·", "•"
+  or "—", then `rebuild_dimension length` merges the facts. New facts fields: `interactive`,
+  `interactive_sources`, `assumptions`, `measurements` (see content/descriptions/README.md).
+  Figures live in `js/interactives/length-pilot.js` on the helpers in `js/item-interactives.js`;
+  `controller.updateDetail` inserts one between the prose and the bar. Long derivation lines
+  scroll sideways inside their box (MathJax CHTML does not wrap).
 
 ## 2026-12-04 description panel modes (Claude)
 

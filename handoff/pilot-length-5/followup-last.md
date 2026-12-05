@@ -1,0 +1,4 @@
+- [Proton measurements](/Users/ethan/Documents/GitHub/universe-scales-ui/handoff/pilot-length-5/extra/proton-measurements.json) contains 19 determinations and recommendations, including all four requested CODATA values. The CODATA labels retain the adjustment years, and `year` records the cited report’s publication year.
+- [Interactive sources](/Users/ethan/Documents/GitHub/universe-scales-ui/handoff/pilot-length-5/extra/interactive-sources.json) audits all 14 claims in the supplied Planck-length and weak-force captions. The tau, quark, and proton captions were missing from `captions.txt`. The file includes verified background sources for those three, and their wording still needs review.
+
+Both JSON files were validated. Source access failures are recorded in `unreachable`.

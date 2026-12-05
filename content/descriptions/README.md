@@ -66,6 +66,21 @@ input with its citation number like `0.096^{[1]}`), the sources, and the assumpt
 `citations` or `derivation` fall back to `item.source` and the stored source trace, so the bar
 works for every item. The chart's hover tooltip drops the markers. See `js/item-evidence.js`.
 
+More `facts:` fields used by the rewritten items:
+
+- `assumptions: ['Sentence.', ...]` fills the Assumptions fold (otherwise the source trace's basis).
+- `interactive: <key>` mounts a small figure between the prose and the bar. Keys are registered
+  in `js/item-interactives.js` or `js/interactives/*.js` (the length pilot is in
+  `js/interactives/length-pilot.js`). A figure shows meaning, mechanism or variation, never the
+  size the explorer already shows.
+- `interactive_sources:` the sources behind the figure and its caption, same fields as
+  `citations`, shown as a row of links under the figure.
+- `measurements:` data a figure plots, for example the proton radius determinations (`label`,
+  `year`, `value_fm`, `sigma_fm`, ...).
+
+The pilot that rewrote the five smallest length items (prompts, Codex fact sheets, Gemini drafts
+and the `assemble.py` that writes these files) is kept in `handoff/pilot-length-5/`.
+
 ## Current Role
 
 These files are loaded by `scripts/dataset/raw_loader.py` after any legacy JSON content files,

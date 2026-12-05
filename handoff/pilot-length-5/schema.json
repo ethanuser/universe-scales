@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "required": ["review", "prose", "summary_short"],
+  "properties": {
+    "review": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["target", "verdict", "note"],
+        "properties": {
+          "target": { "type": "string", "description": "value_check, citation N, fact N, or derivation line N" },
+          "verdict": { "type": "string", "enum": ["ok", "wrong", "unclear"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "prose": { "type": "string", "description": "Markdown description with [^n] markers using the fact sheet's citation ids" },
+    "summary_short": { "type": "string", "description": "One plain sentence, no markers" },
+    "facts_used": { "type": "array", "items": { "type": "integer" } }
+  }
+}

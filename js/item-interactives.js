@@ -20,6 +20,20 @@
         fig.className = 'item-interactive';
         fig.dataset.interactive = key;
         try { mount(fig, { item, app, ...helpers }); } catch (error) { console.error(error); return null; }
+        // The sources behind the figure's caption: facts.interactive_sources, same fields as citations.
+        const sources = (item.facts?.interactive_sources || []).filter(c => /^https?:/.test(c.url || ''));
+        if (sources.length) {
+            const row = document.createElement('div');
+            row.className = 'item-interactive__sources';
+            for (const c of sources) {
+                const a = document.createElement('a');
+                a.href = c.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+                a.textContent = [c.author || c.publisher, c.year].filter(Boolean).join(' ');
+                a.title = [c.title, c.locator].filter(Boolean).join(', ');
+                row.append(a);
+            }
+            fig.append(row);
+        }
         return fig;
     }
 
