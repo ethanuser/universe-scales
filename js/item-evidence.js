@@ -1,6 +1,9 @@
 // Evidence for an item's description: numbered citations in the prose that open their source
-// right under the paragraph, and a bar under the prose that opens the derivation (Σ), the
-// sources and the assumptions. One fold is open at a time in the bar; citations open freely.
+// right under their sentence, and a bar under the prose that opens the derivation (Σ), the
+// sources, the assumptions and the 3D model (its note, sources, steps, source notes and the code
+// that generated it). One bar fold is open at a time; citations open freely. Each kind has its own
+// colour (data-kind), shared by its button and its shaded box. Opening scrolls the panel so the
+// new content shows.
 //
 // Data (from the description file's front matter, which merges into item.facts):
 //   facts.citations = [{ id, tier, publisher, year, title, url, locator, quote, figure }]
@@ -26,15 +29,17 @@
     const icon = name => root.Icons?.svg?.(name) || '';
     const isUrl = href => /^https?:\/\//.test(href || '');
 
-    function fold(key, ...children) {
+    function fold(key, kind, ...children) {
         const outer = el('div', 'evidence-fold');
         outer.dataset.evidenceFold = key;
+        outer.dataset.kind = kind;
         outer.dataset.open = 'false';
         const inner = el('div');
         const box = el('div', 'evidence-box');
         box.append(...children);
         inner.append(box);
         outer.append(inner);
+        root.UnitMath?.markProse(box);
         return outer;
     }
 
@@ -101,7 +106,7 @@
                 frag.append(link);
                 // Folds stack under the paragraph in the order their links appear.
                 if (block) {
-                    const box = fold(key, ...sourceRows(source));
+                    const box = fold(key, 'sources', ...sourceRows(source));
                     box.dataset.cite = 'true';
                     (lastFold.get(block) || block).after(box);
                     lastFold.set(block, box);
@@ -111,8 +116,72 @@
         }
     }
 
-    // The Σ / sources / assumptions bar and its folds, or null when the item has none of them.
-    function bar(item, app, extraSources = []) {
+    // A small button that opens a fold (the bar's, or one nested in the model's box).
+    function toggleButton(key, kind, label, iconName, group) {
+        const button = el('button', 'evidence-toggle');
+        button.type = 'button';
+        button.dataset.evidence = key;
+        button.dataset.kind = kind;
+        if (group) button.dataset.evidenceGroup = group;
+        button.setAttribute('aria-expanded', 'false');
+        button.setAttribute('aria-label', label);
+        button.title = label;
+        button.innerHTML = icon(iconName);
+        return button;
+    }
+
+    // The 3D model: what it shows, what it was made from, how, and (loaded when opened) its source
+    // notes and the code that generated it.
+    function modelBody(model) {
+        const body = [];
+        if (model.note) body.push(el('p', 'evidence-model-note', model.note));
+        const sources = [];
+        if (isUrl(model.source)) sources.push({ label: model.link_label || (model.procedural ? 'Model basis' : '3D model'),
+            url: model.source, title: [model.author, model.license].filter(Boolean).join(', ') });
+        if (isUrl(model.basis_url) && model.basis_url !== model.source)
+            sources.push({ label: 'Basis', url: model.basis_url, title: model.basis_label });
+        if (isUrl(model.reference)) sources.push({ label: model.reference_label || 'Reference', url: model.reference });
+        for (const extra of model.additional_sources || [])
+            if (isUrl(extra.url)) sources.push({ label: extra.label || 'Model source', url: extra.url });
+        if (sources.length) {
+            const list = el('div', 'evidence-section');
+            for (const source of sources) {
+                const wrap = el('div', 'evidence-entry');
+                wrap.append(...sourceRows(source));
+                list.append(wrap);
+            }
+            body.push(list);
+        }
+        const processing = model.processing || {};
+        const steps = Array.isArray(processing.operations) ? processing.operations : [];
+        if (steps.length) {
+            const list = el('ol', 'evidence-steps');
+            for (const step of steps) list.append(el('li', '', step));
+            body.push(list);
+        }
+        const notes = [processing.provenance, model.reference].find(path => /\.md$/.test(path || '') && !isUrl(path));
+        const script = processing.script || processing.generator;
+        const extras = [];
+        if (notes) extras.push({ key: 'model-notes', label: 'Source notes', icon: 'file-text', load: notes, as: 'markdown' });
+        if (typeof script === 'string' && /^[\w./-]+\.(py|mjs|js|cjs)\b/.test(script))
+            extras.push({ key: 'model-code', label: 'Code that built it', icon: 'code', load: script.split(/\s+/)[0], as: 'code', command: script });
+        if (extras.length) {
+            const row = el('div', 'evidence-subbar');
+            const folds = [];
+            for (const extra of extras) {
+                row.append(toggleButton(extra.key, 'model', extra.label, extra.icon, 'model-sub'));
+                const sub = fold(extra.key, 'model', el('div', 'evidence-loading', 'Loading'));
+                Object.assign(sub.dataset, { load: extra.load, loadAs: extra.as, command: extra.command || extra.load });
+                sub.classList.add('is-nested');
+                folds.push(sub);
+            }
+            body.push(row, ...folds);
+        }
+        return body;
+    }
+
+    // The bar and its folds, or null when the item has none of them.
+    function bar(item, app, model = null) {
         const trace = item?.facts?.source_trace || {};
         const entries = [];
 
@@ -127,7 +196,7 @@
         if (lines.length) {
             const math = el('div', 'evidence-derivation');
             math.innerHTML = app.renderMarkdown(lines.join('\n\n'));
-            entries.push({ key: 'derivation', label: 'Derivation', icon: 'sigma', body: [math] });
+            entries.push({ key: 'derivation', kind: 'derivation', label: 'Derivation', icon: 'sigma', body: [math] });
         }
 
         const sources = sourcesOf(item, app);
@@ -137,36 +206,24 @@
             wrap.append(...sourceRows(source, cited ? source.id : (sources.length > 1 ? index + 1 : null)));
             return wrap;
         });
-        for (const extra of extraSources) {
-            if (!isUrl(extra.url)) continue;
-            const wrap = el('div', 'evidence-entry');
-            wrap.append(...sourceRows({ label: extra.label, url: extra.url }));
-            sourceBody.push(wrap);
-        }
-        if (sourceBody.length) entries.push({ key: 'sources', label: 'Sources', icon: 'library', body: sourceBody });
+        if (sourceBody.length) entries.push({ key: 'sources', kind: 'sources', label: 'Sources', icon: 'library', body: sourceBody });
 
         const assumed = [trace.source_basis, item?.qualifiers?.assumption]
             .filter(Boolean).map(text => app.formatTracePlainText(text));
         if (assumed.length) {
             const text = el('div', 'evidence-assumptions');
             text.innerHTML = app.renderMarkdown(assumed.join('\n\n'));
-            entries.push({ key: 'assumptions', label: 'Assumptions', icon: 'sliders-horizontal', body: [text] });
+            entries.push({ key: 'assumptions', kind: 'assumptions', label: 'Assumptions', icon: 'sliders-horizontal', body: [text] });
         }
+        if (model && (model.note || model.source || model.processing))
+            entries.push({ key: 'model', kind: 'model', label: model.note_heading || 'What this 3D model shows', icon: 'box', body: modelBody(model) });
         if (!entries.length) return null;
 
         const row = el('div', 'evidence-bar');
         const folds = [];
         for (const entry of entries) {
-            const button = el('button', 'evidence-toggle');
-            button.type = 'button';
-            button.dataset.evidence = entry.key;
-            button.dataset.evidenceGroup = 'bar';
-            button.setAttribute('aria-expanded', 'false');
-            button.setAttribute('aria-label', entry.label);
-            button.title = entry.label;
-            button.innerHTML = icon(entry.icon);
-            row.append(button);
-            folds.push(fold(entry.key, ...entry.body));
+            row.append(toggleButton(entry.key, entry.kind, entry.label, entry.icon, 'bar'));
+            folds.push(fold(entry.key, entry.kind, ...entry.body));
         }
         return { row, folds };
     }
@@ -199,6 +256,64 @@
         }
         target.dataset.open = String(open);
         toggle.setAttribute('aria-expanded', String(open));
+        if (open) {
+            if (target.dataset.load && !target.dataset.loaded) load(target);
+            reveal(target);
+        }
+    }
+
+    // Source notes and generator code load the first time they are opened.
+    function load(target) {
+        target.dataset.loaded = 'loading';
+        const box = target.querySelector('.evidence-box');
+        const path = target.dataset.load;
+        fetch(path, { cache: 'no-cache' })
+            .then(response => response.ok ? response.text() : Promise.reject(new Error(response.status)))
+            .then(text => {
+                if (target.dataset.loadAs === 'markdown') {
+                    const notes = el('div', 'evidence-notes');
+                    const body = text.replace(/^---\n[\s\S]*?\n---\n/, '');
+                    notes.innerHTML = root.app?.renderMarkdown?.(body) ?? '';
+                    if (!notes.innerHTML) notes.textContent = body;
+                    box.replaceChildren(notes);
+                    root.app?.typesetMathIfReady?.(notes);
+                } else {
+                    const head = el('div', 'evidence-code-head', target.dataset.command);
+                    head.append(el('span', 'evidence-code-lines', `${text.split('\n').length} lines`));
+                    const pre = el('pre', 'evidence-code');
+                    pre.append(el('code', '', text));
+                    box.replaceChildren(head, pre);
+                }
+                target.dataset.loaded = 'true';
+                reveal(target);
+            })
+            .catch(() => {
+                box.replaceChildren(el('div', 'evidence-loading', `Could not load ${path}`));
+                target.dataset.loaded = '';
+            });
+    }
+
+    // Scroll the panel while a fold opens so what just appeared comes into view, without pushing
+    // the fold's own top out of sight.
+    function scrollerOf(node) {
+        for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+            const overflow = getComputedStyle(parent).overflowY;
+            if ((overflow === 'auto' || overflow === 'scroll') && parent.scrollHeight > parent.clientHeight + 1) return parent;
+        }
+        return null;
+    }
+    function reveal(target, ms = 420) {
+        const start = performance.now();
+        const step = now => {
+            const scroller = scrollerOf(target);
+            if (scroller) {
+                const view = scroller.getBoundingClientRect(), box = target.getBoundingClientRect();
+                const below = box.bottom - (view.bottom - 12), room = box.top - (view.top + 8);
+                if (below > 0 && room > 0) scroller.scrollTop += Math.min(below, room);
+            }
+            if (now - start < ms) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
     }
     // A citation opens right under its sentence: its paragraph splits after the link while the
     // fold is open (the halves touch, so nothing else moves), and joins again once it has closed.

@@ -808,7 +808,7 @@
             if (rulerEdit) return;
             const field = dom('input', 'experience-scalebar__input');
             field.type = 'text';
-            field.value = rulerLabel.textContent.trim();
+            field.value = rulerLabel.dataset.plain || rulerLabel.textContent.trim();
             field.setAttribute('aria-label', 'Type a size, then Enter');
             field.spellcheck = false;
             rulerLabel.hidden = true;
@@ -1035,7 +1035,12 @@
             const nextRulerHTML = parts
                 ? `<span class="experience-scalebar__num">${parts[1]}${parts[2]}</span><span class="experience-scalebar__rest">${parts[3]}</span>`
                 : shownRuler;
-            if (nextRulerHTML !== rulerHTML) rulerLabel.innerHTML = rulerHTML = nextRulerHTML;
+            if (nextRulerHTML !== rulerHTML) {
+                rulerLabel.innerHTML = rulerHTML = nextRulerHTML;
+                // The unit is drawn as LaTeX; typing starts from the plain text.
+                rulerLabel.dataset.plain = rulerLabel.textContent.trim();
+                window.UnitMath?.hydrate(rulerLabel);
+            }
             navigationControl.update();
             const current = ctx.modelEntry(ctx.item);
             if (current === attributedModel) return;

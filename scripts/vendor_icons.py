@@ -27,7 +27,7 @@ NAMES = sorted({
     'panel-left', 'panel-right', 'panel-left-dashed', 'pin', 'picture-in-picture-2', 'external-link',
     'grip-vertical', 'arrow-left-right', 'panel-top',
     # item evidence: derivation, sources, assumptions
-    'sigma', 'library',
+    'sigma', 'library', 'box', 'file-text',
     # options and links
     'sun', 'moon', 'monitor', 'music', 'volume-2', 'volume-x', 'keyboard', 'pencil', 'link',
     'message-square', 'code', 'coffee',
