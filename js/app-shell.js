@@ -1153,71 +1153,77 @@
         // --- Tooltips ---------------------------------------------------------------------
         // Styled tooltips replace the browser's: a short label, with the keyboard shortcut (the
         // trailing "(X)" in a title) shown as a key cap. After one shows, neighbors show at once.
-        const tip = document.createElement('div');
-        tip.className = 'app-tooltip';
-        tip.setAttribute('role', 'tooltip');
-        tip.hidden = true;
-        (document.querySelector('.app') || document.body).append(tip);
-        let tipTarget = null, tipTimer = 0, tipLinger = 0, warmUntil = 0;
-        const hideTip = () => {
-            clearTimeout(tipTimer);
-            clearTimeout(tipLinger);
-            if (!tip.hidden) warmUntil = performance.now() + 600;
+        // installTooltips also serves the popped-out description window (js/panel-window.js).
+        const installTooltips = doc => {
+            const win = doc.defaultView;
+            const tip = doc.createElement('div');
+            tip.className = 'app-tooltip';
+            tip.setAttribute('role', 'tooltip');
             tip.hidden = true;
-            tipTarget = null;
-        };
-        // Text cut off with an ellipsis: the tooltip shows it in full.
-        const clippedFrom = node => {
-            for (let depth = 0; node?.nodeType === 1 && depth < 3; node = node.parentElement, depth++)
-                if (node.scrollWidth > node.clientWidth + 1 && getComputedStyle(node).textOverflow === 'ellipsis' &&
-                    !node.matches('input, textarea, select')) return node;
-            return null;
-        };
-        const showTip = target => {
-            if (!target.isConnected) return;
-            const full = target.dataset.tipClipped != null;
-            const text = target.dataset.tip;
-            if (!full && !text) return;
-            const match = full ? null : text.match(/^(.*?)\s*\(([^()]{1,24})\)$/);
-            tip.classList.toggle('app-tooltip--text', full);
-            if (full) tip.replaceChildren(...target.cloneNode(true).childNodes);
-            else tip.replaceChildren(document.createTextNode(match ? match[1] : text));
-            if (match) tip.append(Object.assign(document.createElement('kbd'), { textContent: match[2] }));
-            // Measure at the left edge so the box keeps its natural width, then place it.
-            Object.assign(tip.style, { left: '0px', top: '0px' });
-            tip.hidden = false;
-            const rect = target.getBoundingClientRect(), box = tip.getBoundingClientRect();
-            let top = rect.bottom + 8;
-            if (top + box.height > innerHeight - 4) top = rect.top - box.height - 8;
-            const left = Math.max(4, Math.min(innerWidth - box.width - 4, rect.left + rect.width / 2 - box.width / 2));
-            tip.style.left = `${left}px`;
-            tip.style.top = `${top}px`;
-        };
-        document.addEventListener('pointerover', event => {
-            if (event.pointerType === 'touch') return;
-            const clipped = clippedFrom(event.target);
-            if (clipped) clipped.dataset.tipClipped = '';
-            const target = clipped || event.target.closest?.('[title], [data-tip]');
-            if (!target || target === tipTarget || target.closest('svg') && !target.matches('svg')) {
-                if (target === tipTarget) clearTimeout(tipLinger);
-                return;
-            }
-            if (target.hasAttribute('title')) {
-                target.dataset.tip = target.getAttribute('title');
-                if (!target.hasAttribute('aria-label')) target.setAttribute('aria-label', target.dataset.tip);
-                target.removeAttribute('title');
-            }
-            hideTip();
-            tipTarget = target;
-            tipTimer = setTimeout(() => showTip(target), performance.now() < warmUntil ? 0 : 450);
-        });
-        document.addEventListener('pointerout', event => {
-            if (tipTarget && !tipTarget.contains(event.relatedTarget)) {
+            (doc.querySelector('.app') || doc.body).append(tip);
+            let tipTarget = null, tipTimer = 0, tipLinger = 0, warmUntil = 0;
+            const hideTip = () => {
+                clearTimeout(tipTimer);
                 clearTimeout(tipLinger);
-                tipLinger = setTimeout(hideTip, tip.hidden ? 0 : 220);
-            }
-        });
-        for (const type of ['pointerdown', 'keydown', 'wheel']) document.addEventListener(type, hideTip, { capture: true, passive: true });
+                if (!tip.hidden) warmUntil = win.performance.now() + 600;
+                tip.hidden = true;
+                tipTarget = null;
+            };
+            // Text cut off with an ellipsis: the tooltip shows it in full.
+            const clippedFrom = node => {
+                for (let depth = 0; node?.nodeType === 1 && depth < 3; node = node.parentElement, depth++)
+                    if (node.scrollWidth > node.clientWidth + 1 && win.getComputedStyle(node).textOverflow === 'ellipsis' &&
+                        !node.matches('input, textarea, select')) return node;
+                return null;
+            };
+            const showTip = target => {
+                if (!target.isConnected) return;
+                const full = target.dataset.tipClipped != null;
+                const text = target.dataset.tip;
+                if (!full && !text) return;
+                const match = full ? null : text.match(/^(.*?)\s*\(([^()]{1,24})\)$/);
+                tip.classList.toggle('app-tooltip--text', full);
+                if (full) tip.replaceChildren(...target.cloneNode(true).childNodes);
+                else tip.replaceChildren(doc.createTextNode(match ? match[1] : text));
+                if (match) tip.append(Object.assign(doc.createElement('kbd'), { textContent: match[2] }));
+                // Measure at the left edge so the box keeps its natural width, then place it.
+                Object.assign(tip.style, { left: '0px', top: '0px' });
+                tip.hidden = false;
+                const rect = target.getBoundingClientRect(), box = tip.getBoundingClientRect();
+                let top = rect.bottom + 8;
+                if (top + box.height > win.innerHeight - 4) top = rect.top - box.height - 8;
+                const left = Math.max(4, Math.min(win.innerWidth - box.width - 4, rect.left + rect.width / 2 - box.width / 2));
+                tip.style.left = `${left}px`;
+                tip.style.top = `${top}px`;
+            };
+            doc.addEventListener('pointerover', event => {
+                if (event.pointerType === 'touch') return;
+                const clipped = clippedFrom(event.target);
+                if (clipped) clipped.dataset.tipClipped = '';
+                const target = clipped || event.target.closest?.('[title], [data-tip]');
+                if (!target || target === tipTarget || target.closest('svg') && !target.matches('svg')) {
+                    if (target === tipTarget) clearTimeout(tipLinger);
+                    return;
+                }
+                if (target.hasAttribute('title')) {
+                    target.dataset.tip = target.getAttribute('title');
+                    if (!target.hasAttribute('aria-label')) target.setAttribute('aria-label', target.dataset.tip);
+                    target.removeAttribute('title');
+                }
+                hideTip();
+                tipTarget = target;
+                tipTimer = setTimeout(() => showTip(target), win.performance.now() < warmUntil ? 0 : 450);
+            });
+            doc.addEventListener('pointerout', event => {
+                if (tipTarget && !tipTarget.contains(event.relatedTarget)) {
+                    clearTimeout(tipLinger);
+                    tipLinger = setTimeout(hideTip, tip.hidden ? 0 : 220);
+                }
+            });
+            for (const type of ['pointerdown', 'keydown', 'wheel']) doc.addEventListener(type, hideTip, { capture: true, passive: true });
+        };
+        installTooltips(document);
+        window.AppTooltips = { install: installTooltips };
 
         // --- One-time controls hint ----------------------------------------------------
         // First visit only: a short strip over the explorer naming the three gestures and

@@ -146,16 +146,16 @@
         apply();
     }
     // P: a side panel or card shows or hides, and a popped-out window comes back into the page.
-    // Closing a pinned panel unpins it, so it comes back as an auto-hide panel.
+    // Closing a pinned panel or a card leaves an auto-hide side panel, which the next selection opens.
     function toggle() {
         if (mode === 'window') { setMode(resting === 'float' ? 'float' : dock, { reveal: true }); return; }
-        if (mode === 'pinned' && open) { setMode('auto'); return; }
+        if ((mode === 'pinned' || mode === 'float') && open) { setMode('auto'); return; }
         open = !open;
         apply();
     }
     function setPinned(pinned) { setMode(pinned ? 'pinned' : 'auto', { reveal: true }); }
     function reveal() {
-        // Only auto-hide slides in on its own; a card the visitor hid stays hidden until asked for.
+        // Only auto-hide slides in on its own (closing a card or window switches to it).
         if (!desktop() || mode !== 'auto' || open) return;
         open = true;
         apply();
@@ -167,10 +167,9 @@
     }
 
     // --- Own window ------------------------------------------------------------------------------
-    // Chrome and Edge give the panel an always-on-top Picture-in-Picture window; other browsers get a
-    // plain pop-up (panel.html). Either way js/panel-window.js builds it, this page mirrors the
-    // panel's content into it, and its arrows use this page's controls.
-    function adopt(win, pip = false) {
+    // A plain pop-up (panel.html) that js/panel-window.js builds; this page mirrors the panel's
+    // content into it, and its arrows use this page's controls.
+    function adopt(win) {
         popup = win;
         if (mode !== 'window') resting = mode;
         mode = 'window';
@@ -179,34 +178,17 @@
         const back = () => {
             if (popup !== win) return;
             clearInterval(watch); popup = null;
-            setMode(resting === 'float' ? 'float' : dock, { reveal: true });
+            // Closed by the visitor: the side panel takes over, closed, and the next selection
+            // opens it. (The window's own Side panel and Float buttons set their mode directly.)
+            setMode('auto');
         };
+        // A pop-up's first blank page fires pagehide when panel.html loads, so poll for closed.
         const watch = setInterval(() => { if (popup !== win) clearInterval(watch); else if (win.closed) back(); }, 500);
-        // A pop-up's first blank page also fires pagehide when panel.html loads, so only the
-        // Picture-in-Picture window listens for it; the check above covers both.
-        if (pip) win.addEventListener('pagehide', back);
     }
+    // A plain pop-up rather than an always-on-top Picture-in-Picture window: browsers cap how large
+    // Picture-in-Picture windows may grow, and the owner wants to size this one freely (2026-12-05).
     function openWindow() {
-        const width = Math.round(rect?.w || 380), height = Math.min(760, window.screen?.availHeight || 760);
-        const pip = window.documentPictureInPicture;
-        if (pip?.requestWindow && window.PanelWindowSetup) {
-            pip.requestWindow({ width, height }).then(win => {
-                // The new window starts empty: it takes this page's stylesheets, then the panel.
-                document.querySelectorAll('link[rel="stylesheet"], style').forEach(node => {
-                    if (node.tagName === 'LINK') {
-                        const link = win.document.createElement('link');
-                        link.rel = 'stylesheet';
-                        link.href = node.href;
-                        win.document.head.append(link);
-                    } else win.document.head.append(node.cloneNode(true));
-                });
-                window.PanelWindowSetup(win, window);
-                adopt(win, true);
-                mirror();
-            }).catch(() => openPopup(width, height));
-            return;
-        }
-        openPopup(width, height);
+        openPopup(Math.round(rect?.w || 380), Math.min(760, window.screen?.availHeight || 760));
     }
     function openPopup(width, height) {
         const win = window.open('panel.html', 'universe-scales-panel', `popup,width=${width},height=${height}`);
@@ -218,13 +200,15 @@
     function mirror() {
         if (mode !== 'window' || !popup || popup.closed || mirrorQueued) return;
         mirrorQueued = true;
-        requestAnimationFrame(() => {
+        // A microtask, not an animation frame: frames pause while this page is covered or hidden,
+        // which is exactly when the window is in use.
+        queueMicrotask(() => {
             mirrorQueued = false;
             try { popup.PanelWindow?.show(detail()?.innerHTML || '', itemName, document.documentElement.dataset.theme || ''); } catch {}
         });
     }
     // Follow the panel's content as the explorer rebuilds it.
-    new MutationObserver(() => mirror()).observe(document.querySelector('.app-main') || body, { childList: true, subtree: true, characterData: true });
+    new MutationObserver(() => mirror()).observe(document.querySelector('.app-main') || body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'aria-expanded'] });
     new MutationObserver(() => mirror()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     window.addEventListener('beforeunload', () => { if (popup && !popup.closed) popup.close(); });
 
@@ -308,7 +292,7 @@
             else if (act === 'dock') setMode(dock, { reveal: true });
             else if (act === 'pin') setPinned(mode !== 'pinned');
             else if (act === 'side') setSide(side === 'left' ? 'right' : 'left');
-            else if (act === 'close') { open = false; apply(); }
+            else if (act === 'close') setMode('auto'); // a closed card hands over to the side panel
         });
     }
     bar.addEventListener('dblclick', event => { if (!event.target.closest('button') && mode === 'float') setMode(dock, { reveal: true }); });

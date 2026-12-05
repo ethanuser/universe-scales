@@ -911,8 +911,8 @@
             rulerBase = rulerValue ** order;
             const shownRuler = order === 1 ? formattedRuler
                 : `${order === 3 ? '&#8731;' : '&radic;'}(${formattedRuler})`;
-            // The number and the rest (exponent, unit) sit in fixed slots, the number right-aligned
-            // and the rest left-aligned, so the label holds still while the digits change.
+            // The number sits in a fixed right-aligned slot (CSS) and the label is monospaced, so it
+            // holds still while the digits change.
             const parts = shownRuler.match(/^((?:&[#\w]+;|[^\d<-])*?)(-?[\d.,]+)([\s\S]*)$/);
             const nextRulerHTML = parts
                 ? `<span class="experience-scalebar__num">${parts[1]}${parts[2]}</span><span class="experience-scalebar__rest">${parts[3]}</span>`

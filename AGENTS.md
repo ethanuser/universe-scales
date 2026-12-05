@@ -110,10 +110,14 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   Window is never stored, so a reload starts docked. The in-app preview browser opens popups in
   the same tab, so test it in a real browser or with an iframe standing in for `window.open`.
 - A docked panel's content starts below the toolbar while it is shown and rises when it hides.
-- Window mode prefers an always-on-top Document Picture-in-Picture window (Chrome, Edge): the page
-  copies its stylesheets in and `PanelWindowSetup` (js/panel-window.js) builds it. Other browsers
-  get the plain pop-up, panel.html, which the same setup builds. The in-app preview has neither
-  real pop-ups nor PiP; test with a frame standing in for the window.
+- Window mode is a plain pop-up (panel.html, built by `PanelWindowSetup` in js/panel-window.js),
+  not Document Picture-in-Picture: browsers cap a PiP window's size and the owner wants to size
+  it freely (2026-12-05). It gets the page's styled tooltips (`window.AppTooltips.install(doc)`
+  from js/app-shell.js), centres the same 75ch column as the card, and mirrors the page's panel
+  on a microtask (animation frames pause while the page is covered), including the units list's
+  `hidden` attribute. Closing the window, or a card, leaves a closed auto-hide side panel that the
+  next selection opens. The in-app preview has no real pop-ups; test with an iframe of panel.html
+  set up via `PanelWindowSetup(frame.contentWindow, window)` and `window.open` stubbed to return it.
 - The card has no grip (its header drags), resizes from every edge and corner, and may sit at the
   window's edges. `--panel-card-top` eases a card under the toolbar down below it while the toolbar
   shows. Wide cards and windows centre a 75ch column by side padding. An open auto-hide panel moves
@@ -153,8 +157,9 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   Clicking the label (or Enter or Space on it) opens a field: type a size such as `5 km`, `3e8 m`,
   `2 ly` or `1 mm`, with any unit symbol or name and SI prefixes (`parseSize`); Enter zooms so
   the bar spans it, a bad entry shakes, Escape cancels. Areas and volumes take the area or volume.
-  The label sits in two fixed slots (number right-aligned, exponent and unit left-aligned) with
-  tabular figures, so the decimal point and the bar do not shift as the value changes.
+  The label is monospaced; the number keeps a 4 ch right-aligned slot (1.23, 12.3, 103 all fit)
+  and the whole label is centred over the bar, so it moves only by half a character when the
+  exponent or unit changes length.
 - A hidden toolbar comes back with a click in the top 8 px of the window (not on hover); controls
   sitting there keep their clicks.
 - Icon motion (`css/icon-motion.css`): each Lucide icon has a hover hint (mouse only) and, where a

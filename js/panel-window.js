@@ -1,6 +1,5 @@
-// The description panel in its own window. js/panel-dock.js opens either an always-on-top
-// Picture-in-Picture window (Chrome and Edge) or a plain pop-up (panel.html), and both are set up
-// here: the page pushes the panel's content in through PanelWindow.show, and the arrows and the
+// The description panel in its own window. js/panel-dock.js opens a plain pop-up (panel.html),
+// set up here: the page pushes the panel's content in through PanelWindow.show, and the arrows and the
 // dock button use the page's own controls, so both windows always show the same item.
 (function () {
     'use strict';
@@ -56,6 +55,8 @@
                 else delete doc.documentElement.dataset.theme;
             }
         };
+        // The page's styled tooltips, in this window too.
+        try { host?.AppTooltips?.install(doc); } catch {}
         if (!host) detail.textContent = 'Open this panel from the explorer.';
         return win.PanelWindow;
     }
