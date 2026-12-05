@@ -79,9 +79,10 @@
                 ]);
             }
         });
-        caption(fig, 'A shorter wave resolves finer detail but carries more energy, and enough energy in a small enough region forms a black hole. '
-            + 'Near the Planck length the black hole would be as large as the wave itself, so a sharper look is not possible. '
-            + 'This is a heuristic argument: no experiment reaches these energies.');
+        caption(fig, 'A shorter-wavelength photon resolves finer detail and carries more energy. '
+            + 'In a well-known thought experiment, packing enough energy into a small enough region forms a black hole. '
+            + 'Near the Planck scale the horizon\'s estimated radius becomes comparable to the probe\'s wavelength, so it would hide the very region the probe is meant to resolve. '
+            + 'This is a heuristic argument: no experiment comes close to these energies.');
     });
 
     // Weak force range: a force carried by a massive particle (the W boson) dies off
@@ -125,9 +126,9 @@
                 ]);
             }
         });
-        caption(fig, 'Both lines start together because, at very short distances, the weak and electromagnetic forces have similar strength. '
-            + 'The weak force is carried by the heavy W boson, so on top of spreading out it fades as e<sup>−r/λ</sup>, with λ = ħ/(m<sub>W</sub>c). '
-            + 'The photon has no mass, so the electromagnetic line never bends.');
+        caption(fig, 'Both curves share one strength at the shortest distances, where the weak and electromagnetic couplings are comparable. '
+            + 'W boson exchange, which carries the charged weak force (the Z carries the neutral one), gives a potential proportional to e<sup>−r/λ</sup>/r with λ = ħ/(m<sub>W</sub>c), so it fades away beyond a few λ. '
+            + 'The massless photon gives a Coulomb potential that keeps falling as 1/r, a straight line on these log axes.');
     });
 
     // Tau Compton wavelength: confine a tau in a box; below about its reduced Compton
@@ -183,9 +184,9 @@
                 ]);
             }
         });
-        caption(fig, 'Pinning a particle into a box of width L gives it momentum of at least about ħ/L. '
-            + 'At the tau\'s reduced Compton wavelength, ħ/(mc), that energy equals the tau\'s own rest energy; squeeze to half of it and there is enough to make a new tau and antitau, '
-            + 'so a lone tau cannot be located more sharply. The stored length is the full Compton wavelength, h/(mc), 2π times larger.');
+        caption(fig, 'Locating a particle within a width L takes probes with momentum of about ħ/L. '
+            + 'Around the tau\'s reduced Compton wavelength, ħ/(mc), that energy becomes comparable to the tau\'s rest energy; squeezing further supplies enough energy to make new tau and antitau pairs, '
+            + 'so pinning down a single tau more tightly stops making sense. The stored length is the full Compton wavelength, h/(mc), 2π times larger.');
     });
 
     // Quark: how finely a collision can look. A probe with momentum transfer Q resolves about
@@ -242,8 +243,8 @@
             }
         });
         caption(fig, 'A collision with momentum transfer Q resolves details down to about ħc/Q. '
-            + 'Gentle probes see the proton as a smooth ball; harder ones reveal three pointlike quarks. '
-            + 'HERA\'s hardest collisions still showed no quark size, which caps an effective quark radius near 0.43 attometers (the dashed circle).');
+            + 'Gentle probes see the proton as a smooth ball; harder ones reveal pointlike quarks. '
+            + 'ZEUS found no sign of quark size in HERA\'s hardest collisions and, within the model it used, set an upper limit of 0.43 attometers on an effective quark radius (the dashed circle).');
     });
 
     // Proton radius: the puzzle as it unfolded. Each measurement (facts.measurements: label, year,
@@ -298,6 +299,7 @@
                 ]);
             }
         });
-        caption(fig, item?.facts?.measurements_caption || 'Drag back in time: electron-based results and the muonic hydrogen result disagreed, until newer measurements and the recommended value moved to the smaller radius.');
+        caption(fig, 'Drag back in time. Muonic hydrogen gave a smaller radius than the electron-based results of its day, opening the proton radius puzzle. '
+            + 'Most later hydrogen and scattering results agree with the smaller value, and the recommended value (shaded band) moved to it with CODATA 2018.');
     });
 })(typeof window !== 'undefined' ? window : globalThis);
