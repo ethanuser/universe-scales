@@ -112,7 +112,8 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
 - Adjacent citations ("...fuel.[^2][^3]") split together after the run, open sources stack in
   the order opened, and the paragraph rejoins only once all of them have closed.
 - The card's header, edges and dock preview move into the fullscreen element on
-  `fullscreenchange`, so the header shows in real fullscreen. A docked card has no Pop out button.
+  `fullscreenchange`, so the header shows in real fullscreen. A docked card has no Float button (drag it off the
+  edge to float it); Pop out stays.
 - Later the same day: every fold is a full-width, lightly shaded box (no side rule), tinted by its
   kind (`data-kind`, CSS var `--ev`): derivation violet, sources blue, assumptions amber, model
   teal. The bar buttons take the same color. "What this 3D model shows" is no longer at the top of
@@ -121,12 +122,19 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   first open: Source notes (`processing.provenance` markdown) and Code (`processing.script` or
   `generator`, shown with its command and line count). Opening any fold scrolls the panel just
   enough to show it (`reveal` in item-evidence.js).
-- Units are drawn as LaTeX everywhere, as in the unit selector: `js/unit-math.js` (`UnitMath`)
-  typesets each symbol once off screen and clones it into `.unit-math` placeholders (`html`,
-  `hydrate`), so the scale bar, redrawn every frame, never flashes raw TeX. `markProse` wraps unit
-  symbols that follow a number in description prose and folds (it skips links, quotes, code and
-  pending `$...$` math, and symbols that are also words: in, A, a, at, T). script.js reaches it as
-  `globalThis.UnitMath` so the vm tests still run without it.
+- Values (number and unit together) are drawn as LaTeX everywhere, as in the unit selector:
+  `js/unit-math.js` (`UnitMath`) typesets each TeX string once off screen (cache of 600) and clones
+  it into `.unit-math` placeholders (`quantity`/`html` plus `hydrate`). `numberLatex` turns every
+  notation into TeX: `×10<sup>n</sup>` to `\times 10^{n}`, `6.12e+9` to `6.12\mathrm{e}{+}9` (sign
+  kept tight), `27,000` to `27{,}000`, words to `\text{}`. The scale bar uses `UnitMath.show`,
+  which keeps the last typeset value until the next one is ready, so it never flashes plain text;
+  square and cube sides are `\sqrt{}` / `\sqrt[3]{}`. `markProse` wraps a number and the unit
+  after it in description prose and folds (it skips links, quotes, code and pending `$...$` math,
+  and symbols that are also words: in, A, a, at, T). script.js reaches it as `globalThis.UnitMath`
+  so the vm tests keep the plain HTML path.
+- Shaded boxes and the other-units list run edge to edge in the card: the card's side padding is
+  the registered CSS property `--detail-pad-x`, and the boxes take `margin-inline: -pad` with the
+  same padding inside, so their text stays in line with the prose.
 - The pop-out window rebuilds one style element from the page's runtime style sheets each time it
   shows, because MathJax adds its glyph rules through the CSSOM, not as text.
 

@@ -1023,6 +1023,26 @@
             const rulerWidth = 160;
             const rulerValue = power(zoom.value) * rulerWidth / ((radial ? ScaleJourney.RADIAL_SIZE : ScaleJourney.BASE_SIZE) * view.scale);
             rulerBar.style.width = `${rulerWidth}px`;
+            const unitMath = window.UnitMath;
+            if (unitMath) {
+                // Drawn as LaTeX like every other value; a cube or square side as a root of it.
+                const unitSymbol = ctx.app.getCurrentUnitDefinition()?.symbol || 'm';
+                let shown = ctx.app.formatValueForCurrentUnit(rulerValue ** order, 2, true);
+                let tex;
+                if (ctx.app.notationMode === 'si' && !ctx.app.isLinearScale?.() && String(shown).includes(' ')) {
+                    const space = String(shown).indexOf(' ');
+                    tex = unitMath.quantityLatex(shown.slice(0, space), shown.slice(space + 1));
+                } else tex = unitMath.quantityLatex(shown, unitSymbol);
+                if (order > 1) tex = `${order === 3 ? '\\sqrt[3]' : '\\sqrt'}{${tex}}`;
+                rulerBase = rulerValue ** order;
+                if (rulerLabel.dataset.tex !== tex) {
+                    const plain = ctx.app.formatTooltipValueHTML(shown, unitSymbol);
+                    const holder = document.createElement('span');
+                    holder.innerHTML = plain;
+                    rulerLabel.dataset.plain = holder.textContent.trim();
+                    unitMath.show(rulerLabel, tex, plain);
+                }
+            } else {
             const formattedRuler = ctx.app.formatTooltipValueHTML(
                 ctx.app.formatValueForCurrentUnit(rulerValue ** order, 2, true),
                 ctx.app.getCurrentUnitDefinition()?.symbol || 'm');
@@ -1037,9 +1057,8 @@
                 : shownRuler;
             if (nextRulerHTML !== rulerHTML) {
                 rulerLabel.innerHTML = rulerHTML = nextRulerHTML;
-                // The unit is drawn as LaTeX; typing starts from the plain text.
                 rulerLabel.dataset.plain = rulerLabel.textContent.trim();
-                window.UnitMath?.hydrate(rulerLabel);
+            }
             }
             navigationControl.update();
             const current = ctx.modelEntry(ctx.item);
