@@ -74,18 +74,16 @@
         transition: opacity var(--motion-fast) var(--ease), transform var(--motion-fast) var(--ease), top var(--motion) var(--ease), height var(--motion) var(--ease);
     }
     /* Docked: slides off past its side, header and all. */
+    /* Changing side, it glides straight across the window (left). */
     body[data-panel-mode='auto'] :is(.app-main > .experience .experience-detail, .panel-dock-bar) {
         transform: translateX(calc(-100% - 12px));
-        transition: transform 520ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 520ms, top var(--motion) var(--ease), height var(--motion) var(--ease);
+        transition: transform 520ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 520ms, left 480ms cubic-bezier(0.4, 0, 0.2, 1),
+            top var(--motion) var(--ease), height var(--motion) var(--ease);
     }
     body[data-panel-mode='auto'][data-panel-side='right'] :is(.app-main > .experience .experience-detail, .panel-dock-bar) { transform: translateX(calc(100% + 12px)); }
     body.is-panel-open[data-panel-mode='auto'] :is(.app-main > .experience .experience-detail, .panel-dock-bar) {
         transform: none; visibility: visible;
-        transition: transform var(--motion) var(--ease), top var(--motion) var(--ease), height var(--motion) var(--ease);
-    }
-    /* Changing side, it slides out quickly first (js/panel-dock.js, SWITCH_MS). */
-    body.is-panel-switching[data-panel-mode='auto'] :is(.app-main > .experience .experience-detail, .panel-dock-bar) {
-        transition: transform 200ms cubic-bezier(0.4, 0, 1, 1), visibility 0s 200ms !important;
+        transition: transform var(--motion) var(--ease), left 480ms cubic-bezier(0.4, 0, 0.2, 1), top var(--motion) var(--ease), height var(--motion) var(--ease);
     }
     /* Moving or resizing, the card and its header and edges follow the pointer with no easing. */
     body.is-panel-dragging :is(.app-main > .experience .experience-detail, .panel-dock-bar, .panel-dock-edge) { transition: none !important; }
@@ -94,7 +92,7 @@
     body.is-panel-open[data-panel-mode='auto'] .app-resizer--panel { display: block; top: var(--panel-card-top); bottom: 0; left: calc(var(--app-panel-width) - 4px); }
     body.is-panel-open[data-panel-mode='auto'][data-panel-side='right'] .app-resizer--panel { left: auto; right: calc(var(--app-panel-width) - 4px); }
     /* The scale bar (bottom right) steps aside for a docked card on the right. */
-    .app-main > .experience .experience-corner-ruler, .app-main > .experience .experience-camera-slider { transition: translate var(--motion) var(--ease); }
+    .app-main > .experience .experience-corner-ruler, .app-main > .experience .experience-camera-slider { transition: translate 480ms cubic-bezier(0.4, 0, 0.2, 1); }
     body.is-panel-open[data-panel-mode='auto'][data-panel-side='right'] .app-main > .experience :is(.experience-corner-ruler, .experience-camera-slider) { translate: calc(-1 * var(--app-panel-width)) 0; }
 
     /* --- Buttons -------------------------------------------------------------------------------- */

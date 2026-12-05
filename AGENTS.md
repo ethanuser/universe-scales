@@ -113,8 +113,8 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   raw. A selection's `frameShift` is measured from that centre (`viewShiftTarget`).
 - Zooming in more than 0.15 decade from a panned view (which heads back to the shared centre)
   lets the selection go, so an unpinned card hides, as zooming out half a decade already did.
-- An open docked card changing side slides out (200 ms, `is-panel-switching`) and back in from
-  the other side.
+- An open docked card changing side glides straight across (`left`, 480 ms), with the scale bar
+  and view centre following.
 - The controller asks `PanelDock` for `is-panel-hidden` (every mode but Pinned drops the grid
   column) and reveals the panel only for selections made after the explorer opens
   (`panelReady`). The chart view uses its docked panel when Pinned and its floating tooltip
@@ -125,8 +125,10 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   Window is never stored, so a reload starts docked. The in-app preview browser opens popups in
   the same tab, so test it in a real browser or with an iframe standing in for `window.open`.
 - A docked panel's content starts below the toolbar while it is shown and rises when it hides.
-- Window mode prefers an always-on-top Document Picture-in-Picture window (Chrome, Edge; no
-  address bar, but the browser caps its size), else the plain pop-up panel.html; both are built
+- Window mode: Options > Card > Pop-out chooses On top (Document Picture-in-Picture in Chrome
+  and Edge: no address bar, always on top, but the browser caps its size and no page can raise
+  that) or Any size (the plain pop-up panel.html, resizable without limit); key
+  `scale-panel-window` ('pip' or 'popup'). Other browsers always get the pop-up; both are built
   by `PanelWindowSetup` in js/panel-window.js. No header bar: one small floating button in the top
   corner takes the card back into the page (P); the arrow keys still step items (owner did not
   want arrow buttons there). It gets the page's styled tooltips
@@ -180,9 +182,10 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   Clicking the label (or Enter or Space on it) opens a field: type a size such as `5 km`, `3e8 m`,
   `2 ly` or `1 mm`, with any unit symbol or name and SI prefixes (`parseSize`); Enter zooms so
   the bar spans it, a bad entry shakes, Escape cancels. Areas and volumes take the area or volume.
-  The label is monospaced; the number keeps a 4 ch right-aligned slot (1.23, 12.3, 103 all fit)
-  and the whole label is centred over the bar, so it moves only by half a character when the
-  exponent or unit changes length.
+  The label is the app's sans (Inter) with tabular figures, so digits are monospaced while letters
+  keep their shapes (owner found a monospace font plain). The number keeps a 3.4 ch right-aligned
+  slot (1.23, 12.3, 103 all fit), the unit follows after a space (the rest span is
+  `white-space: pre`, since an inline block drops a leading space), and the label is centred.
 - A hidden toolbar comes back with a click in the top 8 px of the window (not on hover); controls
   sitting there keep their clicks.
 - Icon motion (`css/icon-motion.css`): each Lucide icon has a hover hint (mouse only) and, where a

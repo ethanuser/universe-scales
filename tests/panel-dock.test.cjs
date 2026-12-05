@@ -147,6 +147,15 @@ test('where Picture-in-Picture windows exist, the panel gets an always-on-top on
     assert.equal(window.opened.length, 0);
 });
 
+test('with Any size chosen, the window is a plain pop-up even where Picture-in-Picture exists', () => {
+    const { dock, window } = load({ 'scale-panel-window': 'popup' }, 1280, {
+        documentPictureInPicture: { requestWindow: async () => { throw new Error('not used'); } }
+    });
+    dock.setMode('window');
+    assert.equal(dock.mode, 'window');
+    assert.equal(window.opened.length, 1);
+});
+
 test('the panel carries its own controls, so Options has no panel section', () => {
     const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
     assert.doesNotMatch(html, /panel-mode-toggle|panel-side-toggle/);

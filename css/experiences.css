@@ -97,8 +97,11 @@
 .experience-corner-ruler__label {
     display: flex; align-items: baseline;
     line-height: 1.2;
-    font: 600 15px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    letter-spacing: -0.02em;
+    /* The app's plain sans (like a micrograph's scale label) with tabular figures: every digit
+       is the same width, so the number does not jitter, and letters keep their natural shapes. */
+    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px; font-weight: 500; line-height: 1.2;
+    font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1;
     white-space: nowrap;
     border-radius: var(--radius-sm, 4px);
     cursor: text;
@@ -106,18 +109,18 @@
 .experience-corner-ruler__label:hover { text-decoration: underline dotted; text-underline-offset: 3px; }
 .experience-corner-ruler__label:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
 .experience-corner-ruler__label sup { font-size: 0.65em; line-height: 0; vertical-align: 0.5em; }
-/* Monospaced, so every digit is one ch wide. The number keeps a fixed slot as wide as its
-   longest form (1.23, 12.3, 103 are all at most 4 ch), right-aligned; the exponent and unit
-   follow at their own width, and the whole label is centred over the bar. The label only moves,
-   by half a character, when the exponent or unit changes length. */
-.experience-scalebar__num { display: inline-block; min-width: 4ch; text-align: right; }
-.experience-scalebar:is([data-order='2'], [data-order='3']) .experience-scalebar__num { min-width: 6ch; }
-.experience-scalebar__rest { display: inline-block; }
+/* Every digit is one ch wide (tabular figures). The number keeps a fixed slot as wide as its
+   longest form (1.23, 12.3, 103 all fit 3.4 ch), right-aligned; the unit follows after a space
+   (kept: white-space pre, since an inline block drops a leading space), and the whole label is
+   centred over the bar. It moves only when the exponent or unit changes length. */
+.experience-scalebar__num { display: inline-block; min-width: 3.4ch; text-align: right; }
+.experience-scalebar:is([data-order='2'], [data-order='3']) .experience-scalebar__num { min-width: 5.4ch; }
+.experience-scalebar__rest { display: inline-block; white-space: pre; }
 .experience-scalebar__input {
     box-sizing: border-box; width: 11ch; height: 24px; padding: 0 6px; margin-bottom: -2px;
     border: 1px solid var(--accent-color); border-radius: var(--radius-sm, 4px); outline: none;
     background: var(--bg-primary); color: var(--text-primary);
-    font: 600 14px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-align: center;
+    font: 500 15px/1 Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; font-variant-numeric: tabular-nums; text-align: center;
 }
 .experience-scalebar__input.is-invalid { border-color: #d64545; animation: app-shake 320ms ease; }
 .experience-scalebar__bar {
