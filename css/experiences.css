@@ -555,8 +555,9 @@
 .evidence-fold:not([data-open='true']) > div { visibility: hidden; transition: visibility 0s 300ms; }
 .evidence-box {
     margin: 6px 0 10px; padding: 12px 12px 14px; border: 0; border-radius: 0;
-    /* An opaque tint of the card's own colour: clean on a glass card, not a grey wash. */
-    background: color-mix(in srgb, var(--ev) 8%, var(--bg-primary)); font-size: 0.88em; line-height: 1.55;
+    /* A tint over a thin veil of the card colour: the glass still shows through, without the
+       grey wash a bare tint gives. */
+    background: color-mix(in srgb, var(--ev) 11%, color-mix(in srgb, var(--bg-primary) 30%, transparent)); font-size: 0.88em; line-height: 1.55;
 }
 /* The bar's boxes stack as touching bands under the bar, each headed by its icon and name. */
 .evidence-fold[data-group='bar'] > div > .evidence-box { margin: 0; }
@@ -1092,3 +1093,60 @@ body[data-experience='interactive'] .experience-live { margin: 0; padding: 8px 1
         flex: 1 1 auto;
     }
 }
+
+/* Item interactives (js/item-interactives.js): a dark instrument panel under the prose, edge to
+   edge like the evidence boxes, in the palette of the item illustrations (navy, teal, amber). */
+.item-interactive {
+    --ix-bg: #0e1729; --ix-ink: #dbe4f0; --ix-dim: #8593ab; --ix-teal: #4fd1c0; --ix-amber: #f2b35b; --ix-line: #2a3955;
+    margin: 14px calc(-1 * var(--detail-pad-x, 20px)) 4px; padding: 12px var(--detail-pad-x, 20px) 12px;
+    background: var(--ix-bg); color: var(--ix-ink); font-size: 0.84em; line-height: 1.45;
+}
+.item-interactive__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.item-interactive__svg text { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
+.ix-axis { stroke: var(--ix-dim); stroke-width: 1; }
+.ix-tick { fill: var(--ix-dim); font-size: 10.5px; }
+.ix-tag { font-size: 11.5px; font-weight: 600; fill: currentColor; }
+.ix-teal { color: var(--ix-teal); fill: var(--ix-teal); }
+.ix-amber { color: var(--ix-amber); fill: var(--ix-amber); }
+.ix-mark { stroke: var(--ix-dim); stroke-width: 1; stroke-dasharray: 3 3; }
+.ix-cursor { stroke: var(--ix-ink); stroke-width: 1; opacity: 0.5; }
+.ix-ring { fill: none; stroke: var(--ix-line); stroke-width: 1.5; }
+.ix-wave { fill: none; stroke: var(--ix-teal); stroke-width: 1.6; }
+.ix-hole { fill: #000; stroke: var(--ix-amber); stroke-width: 1.5; transition: r 120ms linear; }
+.ix-line { fill: none; stroke-width: 2; }
+.ix-teal-line { stroke: var(--ix-teal); }
+.ix-amber-line { stroke: var(--ix-amber); }
+.ix-amber-dot { fill: var(--ix-amber); }
+.ix-bound { fill: none; stroke: var(--ix-amber); stroke-width: 1.4; stroke-dasharray: 3 2; }
+.ix-res { fill: color-mix(in srgb, var(--ix-teal) 18%, transparent); stroke: var(--ix-teal); stroke-width: 1.2; transition: r 80ms linear; }
+.ix-wall { fill: var(--ix-dim); }
+.ix-meter { fill: none; stroke: var(--ix-line); }
+.ix-meter-fill { fill: var(--ix-teal); }
+.item-interactive.is-past .ix-meter-fill { fill: var(--ix-amber); }
+.ix-pairs { opacity: 0; transform-origin: 110px 76px; transform: scale(0.6); transition: opacity 220ms ease, transform 220ms ease; }
+.item-interactive.is-past .ix-pairs { opacity: 1; transform: scale(1); }
+.ix-pair-plus { fill: color-mix(in srgb, var(--ix-amber) 30%, var(--ix-bg)); stroke: var(--ix-amber); }
+.ix-pair-minus { fill: color-mix(in srgb, var(--ix-teal) 25%, var(--ix-bg)); stroke: var(--ix-teal); }
+.ix-pair-label { fill: var(--ix-ink); font-size: 9px; font-weight: 600; }
+.item-interactive__readout { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.ix-k { color: var(--ix-dim); }
+.ix-v { text-align: right; font-weight: 600; white-space: nowrap; }
+.item-interactive__control { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 10px; margin-top: 12px; }
+.item-interactive__control input[type='range'] { grid-column: 1 / -1; }
+.item-interactive__label { color: var(--ix-dim); }
+.item-interactive__control input[type='range'] { width: 100%; margin: 0; accent-color: var(--ix-teal); }
+.item-interactive__value { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.item-interactive__caption { margin-top: 10px; color: var(--ix-dim); }
+.ix-band { fill: color-mix(in srgb, var(--ix-ink) 24%, transparent); transition: x 200ms ease, width 200ms ease, opacity 200ms ease; }
+.ix-meas { transition: opacity 200ms ease; }
+.ix-err { stroke: currentColor; stroke-width: 1.4; }
+.ix-meas circle { fill: currentColor; }
+.ix-electron { color: var(--ix-amber); }
+.ix-hydrogen { color: var(--ix-ink); }
+.ix-muonic { color: var(--ix-teal); }
+.ix-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; }
+.ix-key { display: inline-flex; align-items: center; gap: 6px; color: var(--ix-dim); }
+.ix-key::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.ix-key.ix-electron::before { background: var(--ix-amber); } .ix-key.ix-hydrogen::before { background: var(--ix-ink); } .ix-key.ix-muonic::before { background: var(--ix-teal); }
+.ix-key { color: var(--ix-dim) !important; }
+.item-interactive__caption sup, .item-interactive__caption sub { line-height: 0; }
