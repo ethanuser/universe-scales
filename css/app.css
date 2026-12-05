@@ -1786,12 +1786,18 @@ html.fade-root::view-transition-old(root), html.fade-root::view-transition-new(r
     }
 }
 
-/* The top bar slides away. A resting transform would capture the fixed menus inside it, so it
-   only has one while hidden or dragged. Collapsed takes it out of the layout. */
-.app-bar { transition: transform var(--motion) var(--ease); }
+/* The top bar floats over the view and slides away without moving anything else. A resting
+   transform would capture the fixed menus inside it, so it only has one while hidden or dragged.
+   Spatial explorers run under it; every other view and the description panel start below it. */
+.app-bar { position: fixed; top: 0; left: 0; right: 0; transition: transform var(--motion) var(--ease); }
 .app.is-bar-hidden .app-bar { transform: translateY(-100%); }
 .app.is-bar-dragging .app-bar { transition: none; }
-.app.is-bar-collapsed .app-bar { position: fixed; top: 0; left: 0; right: 0; }
+.app-main { padding-top: var(--app-bar-height); }
+.app-main:has(> .experience.experience--spatial:not([hidden])) { padding-top: 0; }
+@media (min-width: 701px) {
+    .app-main > .experience.experience--spatial .experience-detail { padding-top: calc(var(--app-bar-height) + 20px); }
+}
+.app-hint { top: calc(var(--app-bar-height) + 12px); }
 .app-bar-handle {
     position: absolute; top: 100%; left: 50%; display: flex; align-items: center; justify-content: center;
     width: 56px; height: 18px; margin: 1px 0 0 -28px; padding: 0; border: 1px solid var(--border-color); border-top: 0;

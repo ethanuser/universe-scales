@@ -103,6 +103,11 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   column) and reveals the panel only for selections made after the explorer opens
   (`panelReady`). The chart view uses its docked panel when Pinned and its floating tooltip
   otherwise, on either side. Tests: `tests/panel-dock.test.cjs`. Pop-out window is next.
+- Top bar is an overlay (`.app-bar` fixed; `--app-bar-height` is always its height): spatial
+  explorers run under it, the chart and other views and the docked panel start below it, so
+  hiding or showing it never resizes or moves anything. A hidden bar comes back only when the
+  mouse rests on the window's top 4 px for 300 ms (or via its tab, B, or Tab focus), and once back
+  it stays until the next zoom gesture instead of leaving when the mouse moves away.
 
 ## 2026-12-04 fifth Codex round merged (Claude; 11 Codex jobs)
 

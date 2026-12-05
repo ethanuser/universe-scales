@@ -783,47 +783,29 @@
         const shell = document.querySelector('.app'), bar = document.querySelector('.app-bar');
         const main = document.querySelector('.app-main'), barHandle = $('app-bar-handle');
         const barChoice = $('toolbar-toggle');
-        let barHidden = false, barSettle = null, barDrag = null, zoomTravel = 0, zoomIdle = 0;
-        let lastWheel = 0, lastDelta = 0, wheelPaused = false, momentumGuard = false, peekTimer = 0, peeking = false;
+        let barHidden = false, barDrag = null, zoomTravel = 0, zoomIdle = 0;
+        let lastWheel = 0, lastDelta = 0, wheelPaused = false, momentumGuard = false, peekTimer = 0;
         let barAuto = true;
         try { barAuto = localStorage.getItem('scale-bar-auto') !== 'false'; } catch {}
-        const publishBarHeight = () => document.documentElement.style.setProperty('--app-bar-height',
-            `${shell.classList.contains('is-bar-collapsed') ? 0 : bar.offsetHeight}px`);
+        // The bar floats over the view, so its height is the same whether it is shown or hidden:
+        // nothing below it resizes or moves when it slides.
+        const publishBarHeight = () => document.documentElement.style.setProperty('--app-bar-height', `${bar.offsetHeight}px`);
         publishBarHeight();
         new ResizeObserver(publishBarHeight).observe(bar);
         const setBarHidden = hidden => {
             if (hidden === barHidden) return;
             barHidden = hidden;
             if (!hidden) { momentumGuard = true; wheelPaused = false; zoomTravel = 0; }
-            peeking = false;
-            barSettle?.cancel();
-            const shift = `translateY(${bar.offsetHeight / 2}px)`;
-            const motion = {
-                duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 200,
-                easing: 'cubic-bezier(0.2, 0, 0, 1)'
-            };
             const label = hidden ? 'Show toolbar' : 'Hide toolbar';
             barHandle.title = `${label} (B)`;
             barHandle.setAttribute('aria-label', label);
             shell.classList.toggle('is-bar-hidden', hidden);
-            if (hidden) {
-                shell.classList.add('is-bar-collapsed');
-                publishBarHeight();
-                barSettle = main.animate([{ transform: shift }, { transform: 'none' }], motion);
-            } else {
-                barSettle = main.animate([{ transform: 'none' }, { transform: shift }], { ...motion, fill: 'forwards' });
-                barSettle.onfinish = () => {
-                    shell.classList.remove('is-bar-collapsed');
-                    publishBarHeight();
-                    barSettle.cancel();
-                };
-            }
         };
         revealBar = () => setBarHidden(false);
         globalThis.AppBar = { setHidden: setBarHidden };
         // Anything that needs the bar brings it back: a shortcut that opens a menu, or Tab.
         for (const type of ['click', 'focusin']) bar.addEventListener(type, event => {
-            if (!event.target.closest('#app-bar-handle')) { revealBar(); peeking = false; }
+            if (!event.target.closest('#app-bar-handle')) revealBar();
         }, true);
         barHandle.addEventListener('click', event => { if (!event.detail) setBarHidden(!barHidden); });
         barHandle.addEventListener('pointerdown', event => {
@@ -878,20 +860,14 @@
             if (momentumGuard) return;
             if (surface && (!surface.matches('.plot-container') || event.ctrlKey || event.metaKey)) zooming(Math.abs(event.deltaY));
         }, { capture: true, passive: true });
-        // A hidden bar peeks back while the mouse rests over its area, and slides away again when
-        // the mouse leaves, unless it was brought back for good or is in use.
+        // A hidden bar comes back when the mouse rests against the window's top edge, like a
+        // full-screen menu bar, so hovering near the top of the panel or view never summons it.
+        // Once back it stays until the next zoom gesture, so it never slides out from under the mouse.
         document.addEventListener('pointermove', event => {
             if (event.pointerType !== 'mouse' || barDrag) return;
-            const overBar = event.clientY <= bar.offsetHeight;
-            if (barHidden && overBar && !peekTimer) {
-                peekTimer = setTimeout(() => { peekTimer = 0; setBarHidden(false); peeking = true; }, 140);
-            } else if (!overBar) {
-                clearTimeout(peekTimer); peekTimer = 0;
-                if (peeking && !barHidden && event.clientY > bar.offsetHeight + 24 && !barInUse()) {
-                    peeking = false;
-                    setBarHidden(true);
-                }
-            }
+            const atEdge = event.clientY <= 4;
+            if (barHidden && atEdge && !peekTimer) peekTimer = setTimeout(() => { peekTimer = 0; setBarHidden(false); }, 300);
+            else if (!atEdge && peekTimer) { clearTimeout(peekTimer); peekTimer = 0; }
         }, { passive: true });
         main.addEventListener('touchmove', event => { if (event.touches.length === 2 && onZoomSurface(event.target)) zooming(40); }, { capture: true, passive: true });
         main.addEventListener('click', event => { if (event.target.closest?.('.experience-zoom-button')) zooming(40); }, true);
