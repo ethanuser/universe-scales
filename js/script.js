@@ -677,10 +677,9 @@ class UniversalScales {
     }
 
     updateDarkModeButton(theme) {
-        // The favicon and logo follow the site theme.
+        // The favicon (favicon.svg) follows the system's light or dark setting by itself, like the
+        // browser's tab strip it sits in, not the site theme.
         this.markChoice(this.darkModeToggle, this.themeChoice || theme);
-        const favicon = document.getElementById('favicon');
-        if (favicon) favicon.href = theme === 'dark' ? 'favicon-dark.svg' : 'favicon-light.svg';
     }
 
     updateMusicButton(playing) {
@@ -857,7 +856,7 @@ class UniversalScales {
         const sync = () => {
             list.hidden = !this.unitListOpen;
             toggle.setAttribute('aria-expanded', String(this.unitListOpen));
-            toggle.title = this.unitListOpen ? 'Hide the other units' : `Show in ${units.length} other unit${units.length === 1 ? '' : 's'}`;
+            toggle.title = this.unitListOpen ? 'Hide units' : 'Other units';
             toggle.setAttribute('aria-label', toggle.title);
             if (this.unitListOpen) this.typesetMathIfReady(list);
         };

@@ -11,11 +11,11 @@
             `<button type="button" class="panel-dock-button" ${attrs} aria-label="${label}" title="${label}">${icon(name)}</button>`;
         doc.body.className = 'panel-window';
         doc.body.innerHTML = `<header class="panel-window__bar">
-                ${button('data-step="-1"', 'Previous item (←)', 'chevron-left')}
+                ${button('data-step="-1"', 'Previous (←)', 'chevron-left')}
                 <span class="panel-window__name">Description</span>
-                ${button('data-step="1"', 'Next item (→)', 'chevron-right')}
-                ${button('data-back="side"', 'Move to the side panel', host?.PanelDock?.side === 'right' ? 'panel-right' : 'panel-left')}
-                ${button('data-back="float"', 'Back as a card', 'picture-in-picture-2')}
+                ${button('data-step="1"', 'Next (→)', 'chevron-right')}
+                ${button('data-back="side"', 'Side panel', host?.PanelDock?.side === 'right' ? 'panel-right' : 'panel-left')}
+                ${button('data-back="float"', 'Float', 'picture-in-picture-2')}
             </header>
             <article class="experience-detail panel-window__detail" aria-live="polite"></article>`;
         const detail = doc.querySelector('.panel-window__detail');
@@ -49,7 +49,7 @@
                 copyStyles();
                 detail.innerHTML = html;
                 // Controls that only work in the page itself are left out here.
-                detail.querySelectorAll('.panel-dock-tools').forEach(el => el.remove());
+                detail.querySelectorAll('.panel-dock-tools, .panel-dock-closer').forEach(el => el.remove());
                 name.textContent = item || 'Description';
                 doc.title = item ? `${item}: Universe Scales` : 'Universe Scales: description';
                 if (theme) doc.documentElement.dataset.theme = theme;
