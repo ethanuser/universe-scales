@@ -45,7 +45,7 @@
     const bar = document.createElement('div');
     bar.className = 'panel-dock-bar';
     bar.title = 'Drag to move, or onto a side edge to dock';
-    bar.innerHTML = `${button('pin', 'Pin to the side', ICONS.pin)}${button('window', 'Open in its own window', ICONS.window)}${button('close', 'Hide the card (P)', ICONS.close)}`;
+    bar.innerHTML = `${button('dock', 'Move to the side panel', ICONS.left)}${button('window', 'Open in its own window', ICONS.window)}${button('close', 'Hide the card (P)', ICONS.close)}`;
     const tools = document.createElement('span');
     tools.className = 'panel-dock-tools';
     tools.innerHTML = `${button('pin', 'Pin the panel open', ICONS.pin)}${button('side', 'Move the panel to the right', ICONS.right)}${button('float', 'Float as a card', ICONS.float)}${button('window', 'Open in its own window', ICONS.window)}`;
@@ -108,6 +108,9 @@
         handle.title = `${label} (P)`;
         handle.setAttribute('aria-label', open ? label : `${label}: ${itemName}`);
         handle.setAttribute('aria-expanded', String(open));
+        // The card's dock button points at the side the panel goes to.
+        const toSide = bar.querySelector('[data-act="dock"]');
+        if (toSide.dataset.side !== side) { toSide.dataset.side = side; toSide.innerHTML = ICONS[side]; }
         const pin = tools.querySelector('[data-act="pin"]');
         pin.setAttribute('aria-pressed', String(mode === 'pinned'));
         pin.title = mode === 'pinned' ? 'Pinned: unpin to hide it while you zoom or pan' : 'Pin the panel open';
@@ -319,7 +322,8 @@
             const act = event.target.closest('button')?.dataset.act;
             if (act === 'float') setMode('float');
             else if (act === 'window') setMode('window');
-            else if (act === 'pin') setPinned(el === bar || mode !== 'pinned');
+            else if (act === 'dock') setMode(dock, { reveal: true });
+            else if (act === 'pin') setPinned(mode !== 'pinned');
             else if (act === 'side') setSide(side === 'left' ? 'right' : 'left');
             else if (act === 'close') { open = false; apply(); }
         });

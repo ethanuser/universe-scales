@@ -14,7 +14,7 @@
                 ${button('data-step="-1"', 'Previous item (←)', 'chevron-left')}
                 <span class="panel-window__name">Description</span>
                 ${button('data-step="1"', 'Next item (→)', 'chevron-right')}
-                ${button('data-back="side"', 'Back to the side panel', 'panel-left')}
+                ${button('data-back="side"', 'Move to the side panel', host?.PanelDock?.side === 'right' ? 'panel-right' : 'panel-left')}
                 ${button('data-back="float"', 'Back as a card', 'picture-in-picture-2')}
             </header>
             <article class="experience-detail panel-window__detail" aria-live="polite"></article>`;
