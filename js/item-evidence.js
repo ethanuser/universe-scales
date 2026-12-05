@@ -258,7 +258,6 @@
         toggle.setAttribute('aria-expanded', String(open));
         if (open) {
             if (target.dataset.load && !target.dataset.loaded) load(target);
-            fitBox(target.querySelector(':scope > div > .evidence-box'));
             reveal(target);
         }
     }
@@ -302,22 +301,6 @@
             if ((overflow === 'auto' || overflow === 'scroll') && parent.scrollHeight > parent.clientHeight + 1) return parent;
         }
         return null;
-    }
-    // The CSS runs a box edge to edge with --detail-pad-x; where that did not take (a browser or
-    // window that resolved the variable to nothing), the box is measured against its card and
-    // its edges set inline.
-    function fitBox(box) {
-        const card = box?.closest('.experience-detail, .panel-window__detail, #tooltip.tooltip--panel');
-        const host = box?.parentElement;
-        if (!card || !host) return;
-        box.style.removeProperty('margin-left'); box.style.removeProperty('margin-right');
-        box.style.removeProperty('padding-left'); box.style.removeProperty('padding-right');
-        const c = card.getBoundingClientRect(), b = box.getBoundingClientRect(), h = host.getBoundingClientRect();
-        const innerLeft = c.left + card.clientLeft, innerRight = innerLeft + card.clientWidth;
-        if (Math.abs(b.left - innerLeft) < 1.5 && Math.abs(b.right - innerRight) < 1.5) return;
-        const left = Math.max(0, h.left - innerLeft), right = Math.max(0, innerRight - h.right);
-        box.style.marginLeft = `${-left}px`; box.style.paddingLeft = `${left}px`;
-        box.style.marginRight = `${-right}px`; box.style.paddingRight = `${right}px`;
     }
     function reveal(target, ms = 420) {
         const start = performance.now();
@@ -384,5 +367,5 @@
         target.addEventListener('transitionend', onEnd);
     }
 
-    root.ItemEvidence = { linkCitations, bar, install, setOpen, fitBox, citationsOf, TIERS };
+    root.ItemEvidence = { linkCitations, bar, install, setOpen, citationsOf, TIERS };
 })(typeof window !== 'undefined' ? window : globalThis);

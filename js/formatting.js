@@ -34,15 +34,17 @@ class NumberFormatter {
             
             case 'mathematical':
                 // Format as 1×10^10 or 1×10⁻¹⁰
-                const exponent = Math.floor(Math.log10(absValue));
-                const mantissa = absValue / Math.pow(10, exponent);
+                let exponent = Math.floor(Math.log10(absValue));
+                let mantissa = absValue / Math.pow(10, exponent);
                 
                 // Round mantissa to appropriate precision
-                const roundedMantissa = Math.round(mantissa * Math.pow(10, precision)) / Math.pow(10, precision);
+                let roundedMantissa = Math.round(mantissa * Math.pow(10, precision)) / Math.pow(10, precision);
+                if (roundedMantissa >= 10) { roundedMantissa /= 10; exponent += 1; }
                 
                 if (forTooltip) {
-                    // For tooltips and buttons, return HTML with superscripts
-                    return this.formatMathematicalHTML(sign, roundedMantissa, exponent);
+                    // For tooltips and buttons, return HTML with superscripts. Trailing zeros stay,
+                    // so a value always shows precision + 1 significant figures (1.80, not 1.8).
+                    return this.formatMathematicalHTML(sign, roundedMantissa.toFixed(precision), exponent);
                 } else {
                     // For axes, return a special format that we'll process into SVG tspan elements
                     // Format: "mantissa×10|exponent" where | is a delimiter

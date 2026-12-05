@@ -1028,6 +1028,10 @@
                 // Drawn as LaTeX like every other value; a cube or square side as a root of it.
                 const unitSymbol = ctx.app.getCurrentUnitDefinition()?.symbol || 'm';
                 let shown = ctx.app.formatValueForCurrentUnit(rulerValue ** order, 2, true);
+                // Words notation rounds to two decimals (192.24M); the bar shows three figures.
+                if (ctx.app.notationMode === 'human') {
+                    shown = String(shown).replace(/^(-?)(\d+(?:\.\d+)?)(?=[A-Za-z]|$)/, (_, sign, n) => `${sign}${Number(Number(n).toPrecision(3))}`);
+                }
                 let tex;
                 if (ctx.app.notationMode === 'si' && !ctx.app.isLinearScale?.() && String(shown).includes(' ')) {
                     const space = String(shown).indexOf(' ');
