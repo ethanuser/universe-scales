@@ -5,7 +5,7 @@
 // always brings it back. Kept per browser; phones keep their sheet.
 (function () {
     'use strict';
-    const KEYS = { mode: 'scale-panel-mode', side: 'scale-panel-side', pinned: 'scale-panel-pinned', glass: 'scale-panel-glass', rect: 'scale-panel-card' };
+    const KEYS = { mode: 'scale-panel-mode', side: 'scale-panel-side', pinned: 'scale-panel-pinned', glass: 'scale-panel-glass', rect: 'scale-panel-card', window: 'scale-panel-window' };
     const MODES = ['auto', 'float', 'window'];
     const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
     const write = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
@@ -20,6 +20,9 @@
     if (!['auto', 'float'].includes(mode)) mode = 'auto';
     let side = read(KEYS.side) === 'right' ? 'right' : 'left';
     let glass = read(KEYS.glass) !== 'false';
+    // The pop-out: always on top (Picture-in-Picture, whose size the browser caps) or a normal
+    // window of any size (Options).
+    let onTop = read(KEYS.window) !== 'popup';
     const dock = 'auto';
     let resting = mode; // where the card goes back to when a popped-out window closes
     let open = pinned;
@@ -68,7 +71,6 @@
     // The card may go anywhere in the window, edges included. While the toolbar shows, CSS
     // eases a card under it down below it (css/panel-dock.css, --panel-card-top).
     const MIN_W = 260, MIN_H = 200;
-    const SWITCH_MS = 200; // a docked card's slide out when it changes side (css/panel-dock.css)
     function clampRect(r) {
         const w = window.innerWidth, h = window.innerHeight;
         const width = Math.min(Math.max(r?.w || 380, MIN_W), w);
@@ -144,32 +146,11 @@
         write(KEYS.glass, String(glass));
         apply();
     }
-    // An open docked card changing side slides out past its edge, then in from the other one.
-    let switching = 0;
+    // An open docked card changing side glides straight across (css/panel-dock.css, `left`).
     function setSide(next) {
-        next = next === 'right' ? 'right' : 'left';
-        const slide = mode === 'auto' && open && desktop() && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!slide || next === side) {
-            side = next;
-            write(KEYS.side, side);
-            apply();
-            return;
-        }
-        clearTimeout(switching);
-        body.classList.add('is-panel-switching');
-        open = false;
+        side = next === 'right' ? 'right' : 'left';
+        write(KEYS.side, side);
         apply();
-        switching = setTimeout(() => {
-            // Move it to the far side while hidden, with no transition, then slide it in.
-            body.classList.add('is-panel-dragging');
-            side = next;
-            write(KEYS.side, side);
-            apply();
-            void body.offsetWidth;
-            body.classList.remove('is-panel-dragging', 'is-panel-switching');
-            open = true;
-            apply();
-        }, SWITCH_MS);
     }
     // P or the close button: the card shows or hides, and a popped-out window comes back.
     function toggle() {
@@ -228,12 +209,13 @@
         // A pop-up's first blank page fires pagehide when panel.html loads, so poll for closed.
         const watch = setInterval(() => { if (popup !== win) clearInterval(watch); else if (win.closed) back(); }, 500);
     }
-    // Chrome and Edge give the panel an always-on-top Picture-in-Picture window (no address bar;
-    // the browser caps its size); other browsers get the plain pop-up.
+    // On top: Chrome and Edge give the panel an always-on-top Picture-in-Picture window (no address
+    // bar; the browser caps its size, and no page can raise that). Any size, or other browsers: the
+    // plain pop-up.
     function openWindow() {
         const width = Math.round(rect?.w || 420), height = Math.min(760, window.screen?.availHeight || 760);
         const pip = window.documentPictureInPicture;
-        if (pip?.requestWindow && window.PanelWindowSetup) {
+        if (onTop && pip?.requestWindow && window.PanelWindowSetup) {
             pip.requestWindow({ width, height }).then(win => {
                 // The new window starts empty: it takes this page's stylesheets, then the panel.
                 document.querySelectorAll('link[rel="stylesheet"], style').forEach(node => {
@@ -409,6 +391,17 @@
         if (option) { setGlass(option.dataset.value === 'on'); markGlass(); }
     });
     markGlass();
+    const windowChoice = document.getElementById('card-window-toggle');
+    const markWindow = () => windowChoice?.querySelectorAll('button').forEach(option =>
+        option.setAttribute('aria-checked', String((option.dataset.value === 'pip') === onTop)));
+    windowChoice?.addEventListener('click', event => {
+        const option = event.target.closest('button');
+        if (!option) return;
+        onTop = option.dataset.value === 'pip';
+        write(KEYS.window, onTop ? 'pip' : 'popup');
+        markWindow();
+    });
+    markWindow();
 
     window.PanelDock = {
         get mode() { return mode; },
