@@ -24,14 +24,14 @@
     let popup = null;
     try { rect = JSON.parse(read(KEYS.rect) || 'null'); } catch {}
 
-    const icon = path => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${path}</svg>`;
+    const icon = name => window.Icons.svg(name);
     const ICONS = {
-        grip: icon('<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>'),
-        float: icon('<rect x="3" y="4" width="18" height="16" rx="2"/><rect x="12" y="11" width="6" height="5" rx="1"/>'),
-        window: icon('<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'),
-        dock: icon('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>'),
-        close: icon('<path d="M6 6l12 12M18 6 6 18"/>'),
-        chevron: icon('<path d="M9 6l6 6-6 6"/>')
+        grip: icon('grip-vertical'),
+        float: icon('picture-in-picture-2'),
+        window: icon('external-link'),
+        dock: icon('panel-left'),
+        close: icon('x'),
+        chevron: icon('chevron-right')
     };
     const button = (act, label, svg) =>
         `<button type="button" class="panel-dock-button" data-act="${act}" aria-label="${label}" title="${label}">${svg}</button>`;

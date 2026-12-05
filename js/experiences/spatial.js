@@ -561,12 +561,12 @@
         // Zoom buttons beside the camera slider, and the hook keyboard shortcuts use.
         // Positive amounts zoom out (toward larger scales).
         const zoomButtons = dom('div', 'experience-zoom-buttons');
-        for (const [label, amount, path] of [['Zoom in (+)', -0.25, 'M6 12h12M12 6v12'], ['Zoom out (\u2212)', 0.25, 'M6 12h12']]) {
+        for (const [label, amount, path] of [['Zoom in (+)', -0.25, 'plus'], ['Zoom out (\u2212)', 0.25, 'minus']]) {
             const control = dom('button', 'experience-zoom-button');
             control.type = 'button';
             control.title = label;
             control.setAttribute('aria-label', label.replace(/ \(.*\)$/, ''));
-            control.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${path}" /></svg>`;
+            control.innerHTML = window.Icons.svg(path);
             control.addEventListener('click', () => move(amount));
             zoomButtons.append(control);
         }

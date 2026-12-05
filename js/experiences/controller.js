@@ -148,14 +148,14 @@
                     () => AppFeedback.crossfade(() => this.setMode('log'))
                 );
                 // Symbols with short labels; the full names stay in the tooltip and for screen readers.
-                const icon = (control, path, label) => {
-                    const name = control.textContent;
-                    control.title = `${name} (L)`;
-                    control.setAttribute('aria-label', name);
-                    control.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${path}</svg><span>${label}</span>`;
+                const icon = (control, name, label) => {
+                    const title = control.textContent;
+                    control.title = `${title} (L)`;
+                    control.setAttribute('aria-label', title);
+                    control.innerHTML = `${window.Icons.svg(name)}<span>${label}</span>`;
                 };
-                icon(this.interactiveButton, '<circle cx="12" cy="12" r="2" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="10" />', 'Explore');
-                icon(this.logButton, '<path d="M4 4v16h16" /><path d="M7 16l4-5 3 3 5-7" />', 'Chart');
+                icon(this.interactiveButton, 'target', 'Explore');
+                icon(this.logButton, 'chart-line', 'Chart');
             }
             this.setMode(
                 this.config && this.items.length && this.preference() !== 'log'
@@ -236,8 +236,8 @@
             this.pickerCurrent.setAttribute('aria-live', 'polite');
             this.pickerToggle.setAttribute('aria-label', `Choose item, currently ${this.item.name}`);
             this.pickerToggle.append(this.pickerCurrent, dom('span', 'dimension-browser-toggle__chevron', '▾'));
-            this.previous = this.createNavigationButton('previous', 'Previous item', 'M15 5 8 12l7 7');
-            this.next = this.createNavigationButton('next', 'Next item', 'M9 5l7 7-7 7');
+            this.previous = this.createNavigationButton('previous', 'Previous item', 'chevron-left');
+            this.next = this.createNavigationButton('next', 'Next item', 'chevron-right');
             this.pickerPanel = dom('div', 'experience-picker-panel');
             this.pickerPanel.id = 'experience-picker-panel';
             this.pickerPanel.hidden = true;
@@ -357,7 +357,7 @@
             this.fullscreenButton.title = 'Enter fullscreen';
             this.fullscreenButton.setAttribute('aria-label', 'Enter fullscreen');
             this.fullscreenButton.setAttribute('aria-pressed', 'false');
-            this.fullscreenButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>';
+            this.fullscreenButton.innerHTML = window.Icons.svg('maximize');
             this.fullscreenButton.addEventListener('click', () => this.toggleFullscreen());
             this.reset = button(toolbarActions, 'Frame item', () =>
                 this.focus(this.index)
@@ -378,12 +378,12 @@
             infoPanel.append(this.caption, this.attribution);
             infoButton.textContent = '';
             infoButton.title = 'How this visualization works';
-            infoButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6M12 17v.5" /></svg>';
+            infoButton.innerHTML = window.Icons.svg('circle-question-mark');
             this.panelButton = dom('button', 'experience-panel-button');
             this.panelButton.type = 'button';
             this.panelButton.title = 'Show or hide the description panel (P)';
             this.panelButton.setAttribute('aria-label', 'Description panel');
-            this.panelButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" /><path d="M9 4v16" /></svg>';
+            this.panelButton.innerHTML = window.Icons.svg('panel-left');
             this.panelButton.addEventListener('click', () => this.togglePanel());
             toolbarMain.prepend(this.panelButton);
             // In the app shell, "how this view works" and model credits join the dimension
@@ -402,7 +402,7 @@
             this.reset.title = 'Center on the selected item (C)';
             this.reset.setAttribute('aria-label', 'Center on the selected item');
             this.reset.classList.add('experience-center-button');
-            this.reset.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="6" /><path d="M12 2v5M12 17v5M2 12h5M17 12h5" /></svg>';
+            this.reset.innerHTML = window.Icons.svg('locate-fixed');
             this.stageFrame = dom('div', 'experience-stage-frame');
             this.stageFrame.append(this.stage);
             visual.append(
@@ -599,15 +599,15 @@
             this.fullscreenButton.setAttribute('aria-label', label);
             this.fullscreenButton.setAttribute('aria-pressed', String(active));
             this.fullscreenButton.innerHTML = active
-                ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" /></svg>'
-                : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>';
+                ? window.Icons.svg('minimize')
+                : window.Icons.svg('maximize');
         }
-        createNavigationButton(direction, label, path) {
+        createNavigationButton(direction, label, iconName) {
             const control = dom('button', `experience-nav-button experience-nav-button--${direction}`);
             control.type = 'button';
             control.title = label;
             control.setAttribute('aria-label', label);
-            control.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${path}" /></svg>`;
+            control.innerHTML = window.Icons.svg(iconName);
             control.addEventListener('click', () =>
                 this.focus(this.index + (direction === 'next' ? 1 : -1))
             );
@@ -688,7 +688,7 @@
                 const button = dom('button', `experience-neighbor is-${direction}`);
                 button.type = 'button';
                 button.title = `${direction === 'smaller' ? 'Zoom in' : 'Zoom out'} to ${item.name}`;
-                button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21M7.5 10.5h6${direction === 'smaller' ? 'M10.5 7.5v6' : ''}" /></svg>`;
+                button.innerHTML = window.Icons.svg(direction === 'smaller' ? 'zoom-in' : 'zoom-out');
                 // Only an image already known to exist: guessing paths requests missing files.
                 const override = this.explorerImages?.[this.dimension]?.[item.name] || this.assets.images?.[this.dimension]?.[item.name];
                 const known = override?.src || this.images.get(item);
