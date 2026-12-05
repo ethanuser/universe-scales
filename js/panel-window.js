@@ -1,7 +1,7 @@
 // The description panel in its own window. js/panel-dock.js opens an always-on-top
 // Picture-in-Picture window where the browser has them, or a plain pop-up (panel.html); both are
-// set up here. No header bar: a small floating cluster in the top corner holds the controls, so
-// the description has the whole height. the page pushes the panel's content in through PanelWindow.show, and the arrows and the
+// set up here. No header bar: one small floating button in the top corner takes the card back
+// into the page, so the description has the whole height. the page pushes the panel's content in through PanelWindow.show, and the arrows and the
 // dock button use the page's own controls, so both windows always show the same item.
 (function () {
     'use strict';
@@ -12,8 +12,6 @@
             `<button type="button" class="panel-dock-button" ${attrs} aria-label="${label}" title="${label}">${icon(name)}</button>`;
         doc.body.className = 'panel-window';
         doc.body.innerHTML = `<nav class="panel-window__bar" aria-label="Description window">
-                ${button('data-step="-1"', 'Previous (←)', 'chevron-left')}
-                ${button('data-step="1"', 'Next (→)', 'chevron-right')}
                 ${button('data-back', 'Back to the page (P)', 'picture-in-picture-2')}
             </nav>
             <article class="experience-detail panel-window__detail" aria-live="polite"></article>`;
@@ -24,10 +22,10 @@
             if (stylesCopied || !host || host === win) return;
             try { host.document.querySelectorAll('head style').forEach(style => doc.head.append(style.cloneNode(true))); stylesCopied = true; } catch {}
         };
+        // The arrow keys still step through items, using the page's own buttons.
         const step = delta => {
             try { host?.document.querySelector(`.app-bar [aria-label="${delta < 0 ? 'Previous item' : 'Next item'}"]`)?.click(); } catch {}
         };
-        doc.querySelectorAll('[data-step]').forEach(el => el.addEventListener('click', () => step(Number(el.dataset.step))));
         const back = () => {
             try { host?.PanelDock?.toggle(); } catch {}
             if (!win.closed) win.close();

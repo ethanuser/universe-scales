@@ -91,8 +91,10 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
 ## 2026-12-04 description panel modes (Claude)
 
 - `js/panel-dock.js` and `css/panel-dock.css` (rebuilt 2026-12-05): the description is one card
-  over the view, never a grid column. It is docked full height against the left or right edge
-  (`mode` 'auto') or floating where it was left ('float'), or popped out ('window'). Pin is a
+  over the view, never a grid column. It is docked against the left or right edge (`mode` 'auto':
+  the same rounded card with the same header, inset 8 px from its side, the bottom and the toolbar
+  or top, its width the panel resizer on its inner edge) or floating where it was left ('float'),
+  or popped out ('window'). There is no separate side-panel look any more. Pin is a
   flag, not a mode (`scale-panel-pinned`, default off): unpinned, the card hides when the explorer
   lets go of the item (a docked card slides to its side over 520 ms, a floating one fades);
   pinned, it stays until closed. Any explicit selection opens it; closing (its X or P) keeps
@@ -117,8 +119,9 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
 - A docked panel's content starts below the toolbar while it is shown and rises when it hides.
 - Window mode prefers an always-on-top Document Picture-in-Picture window (Chrome, Edge; no
   address bar, but the browser caps its size), else the plain pop-up panel.html; both are built
-  by `PanelWindowSetup` in js/panel-window.js. No header bar: a small floating cluster in the top
-  corner has Previous, Next and Back to the page (P). It gets the page's styled tooltips
+  by `PanelWindowSetup` in js/panel-window.js. No header bar: one small floating button in the top
+  corner takes the card back into the page (P); the arrow keys still step items (owner did not
+  want arrow buttons there). It gets the page's styled tooltips
   (`window.AppTooltips.install(doc)` from js/app-shell.js), centres the same 75ch column as the
   card, keeps the image the phone layout drops below 700 px, and is mirrored on a microtask
   (animation frames pause while the page is covered), including the units list's `hidden`.
@@ -129,12 +132,14 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   window's edges. `--panel-card-top` eases a card under the toolbar down below it while the toolbar
   shows. Wide cards and windows centre a 75ch column by side padding. An open auto-hide panel moves
   the scale bar (left side) or camera slider (right side) out from under it.
-- Card controls live on the card, not the toolbar. Docked: the status row under the image has Pin,
-  Move to the other side, Float and Pop out, and a round close button (`.panel-dock-closer`,
-  `PanelDock.closer()`, placed first in the detail by the controller) sits in the top corner.
-  Floating: its header has Pin, Dock (icon showing the side), Pop out and Close, and drags; drop it
-  on a window side to dock it there. The edge tabs are gone. The chart view keeps its own toolbar
+- Card controls live in the card's header, docked or floating: Pin, then Move to the other side and
+  Float (docked) or Dock (floating, icon showing the side), Pop out and Close. The header drags:
+  pull a docked card off to float it, drop a floating one on a window side to dock it; a double
+  click swaps the two. `PanelDock.tools()` and `closer()` now return null. The edge tabs are gone. The chart view keeps its own toolbar
   panel button. Tooltips are short (one to three words, key in brackets); keep new ones that way.
+- Units list (`formatValueInUnit`): each value stays in its listed unit. In SI notation it shows
+  plain digits from 0.001 to under a million and scientific notation otherwise, never a prefix
+  (which had turned kilometers into "1.39 Gm" and miles into "kmi").
 - Tab cannot scroll the explorer away: `.app-main` around a spatial explorer is `overflow: clip`,
   and hidden chart tooltips are `visibility: hidden` so their links take no focus.
 - The scale bar's scroller (and a typed size) zooms about the middle of the view: it releases the

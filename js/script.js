@@ -791,20 +791,24 @@ class UniversalScales {
         if (unit.special_conversion === 'sound_intensity_db') {
             return this.formatter.formatLinearNumber(converted, 2);
         }
-        return this.notationMode === 'si' && !this.isLinearScale()
-            ? this.formatter.formatSIValue(converted, unit.symbol, 2)
-            : this.formatNumber(converted, 2, true);
+        // The list names each unit, so the value stays in that unit: SI notation's prefixes would
+        // turn kilometers back into Gm and miles into kmi. Everyday magnitudes read as plain
+        // digits; the rest in scientific notation.
+        if (this.notationMode === 'si' && !this.isLinearScale()) {
+            const size = Math.abs(converted);
+            return size >= 1e-3 && size < 1e6
+                ? Number(converted.toPrecision(3)).toLocaleString('en-US', { maximumSignificantDigits: 3 })
+                : this.formatter.formatScientific(converted, 2);
+        }
+        return this.formatNumber(converted, 2, true);
     }
 
     formatValueInUnitHTML(value, unit) {
         const formatted = this.formatValueInUnit(value, unit);
-        if (this.notationMode === 'si' && !this.isLinearScale() && unit.special_conversion !== 'sound_intensity_db')
-            return this.formatSIValueHTML(formatted);
         const valueHtml = !this.isLinearScale() && this.notationMode === 'mathematical' &&
             unit.special_conversion !== 'sound_intensity_db'
             ? formatted : this.escapeHtml(formatted);
-        const symbolHtml = this.notationMode === 'si' && !this.isLinearScale() && unit.special_conversion !== 'sound_intensity_db'
-            ? '' : this.formatUnitSymbolHTML(unit.symbol);
+        const symbolHtml = this.formatUnitSymbolHTML(unit.symbol);
         return symbolHtml ? `${valueHtml} ${symbolHtml}` : valueHtml;
     }
 
