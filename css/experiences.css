@@ -83,90 +83,31 @@
 .experience-stage-frame[tabindex] { cursor: grab; }
 .experience-stage-frame.is-model-hovered { cursor: pointer; }
 .experience-stage-frame.is-dragging { cursor: grabbing; }
+/* The scale bar (js/experiences/spatial.js), as on a micrograph: bottom right, a solid bar with
+   its round length centred over it. */
 .experience-corner-ruler {
-    position: absolute; left: 0; bottom: 0; z-index: 4;
-    display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
-    padding: 0 0 14px 16px; line-height: 1.25;
-    transition: color 90ms linear;
+    position: absolute; right: 18px; bottom: 16px; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    pointer-events: none; transition: color 90ms linear;
 }
 .experience-corner-ruler__label {
     display: block;
-    height: 1.4em;
-    line-height: 1.4;
-    font-size: 15px;
+    line-height: 1.2;
+    font-size: 20px;
     font-weight: 600;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
 }
-.experience-corner-ruler__label sup { font-size: 0.7em; line-height: 0; vertical-align: 0.45em; }
+.experience-corner-ruler__label sup { font-size: 0.65em; line-height: 0; vertical-align: 0.5em; }
 .experience-scalebar:is([data-order='2'], [data-order='3']) .experience-corner-ruler__label::before {
-    content: ''; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.4em; vertical-align: -0.02em;
-    border: 1.5px solid currentColor; box-sizing: border-box;
+    content: ''; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.35em; vertical-align: 0;
+    border: 2px solid currentColor; box-sizing: border-box;
 }
 .experience-scalebar[data-order='3'] .experience-corner-ruler__label::before { margin-left: 0.15em; box-shadow: 0.15em -0.15em 0 -1px currentColor; }
-/* The bar: solid, with end caps; the right cap is the handle (js/experiences/spatial.js). */
-.experience-scalebar__bar {
-    position: relative; display: block; height: 5px; background: currentColor;
-    cursor: ew-resize; touch-action: none;
-}
-.experience-scalebar__bar::before { content: ''; position: absolute; inset: -12px -14px -12px -6px; }
-.experience-scalebar__bar::after {
-    content: ''; position: absolute; left: 0; top: 50%; width: 2px; height: 15px; translate: 0 -50%; background: currentColor;
-}
-.experience-scalebar__grip {
-    position: absolute; right: -3px; top: 50%; width: 6px; height: 17px; translate: 0 -50%;
-    border-radius: 3px; background: currentColor;
-    transition: scale var(--motion-fast, 150ms) ease, width var(--motion-fast, 150ms) ease;
-}
-.experience-scalebar__bar:hover .experience-scalebar__grip, .experience-scalebar.is-dragging .experience-scalebar__grip { scale: 1 1.25; width: 8px; right: -4px; }
-.experience-scalebar.is-dragging, .experience-scalebar.is-dragging * { cursor: ew-resize !important; }
-.experience-scalebar.is-settling .experience-scalebar__bar { transition: width 240ms ease; }
-/* The range track: landmarks over the camera slider, on a frosted backing so it reads on any sky.
-   It shows while the camera moves, on hover and with keyboard focus. */
-.experience-scalebar__track {
-    position: absolute; left: 6px; bottom: 100%; box-sizing: border-box; width: min(280px, calc(100vw - 32px));
-    display: flex; flex-direction: column; gap: 4px; padding: 8px 12px 6px;
-    border-radius: var(--radius-md, 10px); color: var(--text-primary);
-    background: color-mix(in srgb, var(--bg-elevated, var(--bg-primary)) 78%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
-    box-shadow: var(--shadow-sm, none);
-    opacity: 0; translate: 0 6px; visibility: hidden; pointer-events: none;
-    transition: opacity 180ms ease, translate 180ms ease, visibility 0s 180ms;
-}
-.experience-scalebar:is(:hover, :focus-within, .is-active, .is-dragging) .experience-scalebar__track {
-    opacity: 1; translate: none; visibility: visible; pointer-events: auto; transition: opacity 180ms ease, translate 180ms ease;
-}
-.experience-scalebar__marks { position: relative; height: 24px; }
-.experience-scalebar__mark {
-    position: absolute; bottom: 0; left: calc(6px + var(--at) * (100% - 12px)); translate: -50% 0;
-    display: grid; place-items: center; width: 22px; height: 22px; padding: 0; overflow: hidden;
-    border: 1.5px solid var(--border-color); border-radius: 50%; background: var(--bg-secondary);
-    color: var(--text-secondary); font: 600 10px/1 inherit; cursor: pointer;
-    transition: scale 150ms ease, border-color 150ms ease;
-}
-.experience-scalebar__mark img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.experience-scalebar__mark:hover, .experience-scalebar__mark:focus-visible { z-index: 1; scale: 1.25; border-color: var(--accent-color); outline: none; }
-.experience-scalebar input[type='range'] {
-    -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 16px; margin: 0; padding: 0;
-    background: transparent; color: inherit; cursor: pointer; touch-action: none;
-}
-.experience-scalebar input[type='range']::-webkit-slider-runnable-track { height: 2px; border: 0; border-radius: 1px; background: color-mix(in srgb, currentColor 35%, transparent); }
-.experience-scalebar input[type='range']::-moz-range-track { height: 2px; border: 0; border-radius: 1px; background: color-mix(in srgb, currentColor 35%, transparent); }
-.experience-scalebar input[type='range']::-webkit-slider-thumb {
-    -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 12px; height: 12px; margin-top: -5px;
-    border: 2px solid var(--bg-primary); border-radius: 50%; background: var(--accent-color);
-}
-.experience-scalebar input[type='range']::-moz-range-thumb {
-    box-sizing: border-box; width: 12px; height: 12px; border: 2px solid var(--bg-primary); border-radius: 50%; background: var(--accent-color);
-}
-.experience-scalebar input[type='range']:focus-visible { outline: none; }
-.experience-scalebar input[type='range']:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--accent-color); }
-.experience-scalebar input[type='range']:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--accent-color); }
-/* With the slider in the scale bar, the camera control keeps only its zoom buttons. */
-.experience-camera-slider.is-buttons-only { width: auto; }
-@media (prefers-reduced-motion: reduce) {
-    .experience-scalebar__track, .experience-scalebar__grip, .experience-scalebar__mark { transition: none; }
-}
+.experience-scalebar__bar { display: block; height: 8px; background: currentColor; }
+/* The zoom buttons sit just above the scale bar, in the same corner. */
+.experience-camera-slider.is-buttons-only { width: auto; right: 18px; bottom: 72px; }
+.experience-camera-slider.is-buttons-only input { display: none; }
 .experience-model-stage { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
 .experience-journey-strip { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; }
 .experience-journey-strip button { white-space: nowrap; font-size: 0.78rem; padding: 6px 10px; }
