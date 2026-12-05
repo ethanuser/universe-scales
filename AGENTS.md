@@ -147,7 +147,8 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   with an iframe of panel.html set up via `PanelWindowSetup(frame.contentWindow, window)` and
   `window.open` stubbed to return it (and `documentPictureInPicture` removed).
 - The card has no grip (its header drags), resizes from every edge and corner, and may sit at the
-  window's edges. `--panel-card-top` eases a card under the toolbar down below it while the toolbar
+  window's edges. Dragging docks it to a side when the pointer reaches that side, or when the card
+  is already against it and the pointer pushes 24 px further (`PUSH` in js/panel-dock.js). `--panel-card-top` eases a card under the toolbar down below it while the toolbar
   shows. Wide cards and windows centre a 75ch column by side padding. An open auto-hide panel moves
   the scale bar (left side) or camera slider (right side) out from under it.
 - Card controls live in the card's header, docked or floating: Pin, then Move to the other side and

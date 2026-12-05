@@ -271,8 +271,9 @@
     // --- Moving and docking ---------------------------------------------------------------
     // Drag the card's header to move it; let go with the pointer on a window side to dock it there.
     // The card follows the pointer exactly (no easing while it moves) and stops at the toolbar.
-    // Docking needs the pointer at the very edge, so a card moved against a side stays a card.
-    const EDGE = 6;
+    // A side docks when the pointer reaches it, or when the card is already against it and the
+    // pointer keeps pushing (PUSH px past where the card stopped). Merely touching a side stays a card.
+    const EDGE = 6, PUSH = 24;
     let drag = null, dragFrame = 0, dragPoint = null;
     function startDrag(event, from) {
         if (event.button !== 0 || event.target.closest('button') || !desktop()) return;
@@ -312,9 +313,12 @@
             mode = resting = 'float'; open = true; write(KEYS.mode, mode);
             apply();
         }
-        rect = { ...rect, x: px - drag.dx, y: Math.max(py - drag.dy, cardFloor()) };
+        const wantX = px - drag.dx;
+        rect = { ...rect, x: wantX, y: Math.max(py - drag.dy, cardFloor()) };
         placeCard();
-        const target = px < EDGE ? 'left' : px > window.innerWidth - EDGE ? 'right' : null;
+        const pushLeft = rect.x - wantX, pushRight = wantX - rect.x;
+        const target = px < EDGE || pushLeft > PUSH ? 'left'
+            : px > window.innerWidth - EDGE || pushRight > PUSH ? 'right' : null;
         preview.dataset.side = target || '';
     }
     function endDrag() {
