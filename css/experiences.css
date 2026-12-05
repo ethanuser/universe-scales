@@ -90,8 +90,14 @@
     display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
     pointer-events: none; transition: color 90ms linear;
 }
-.experience-scalebar__row { display: flex; align-items: flex-end; gap: 8px; }
-.experience-scalebar__measure { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+/* The bar and its label are one button that opens the scroller; a faint wash shows it on hover. */
+.experience-scalebar__measure {
+    display: flex; flex-direction: column; align-items: center; gap: 4px; margin: -6px -8px; padding: 6px 8px;
+    border: 0; border-radius: var(--radius-md, 8px); background: transparent; color: inherit; font: inherit;
+    cursor: pointer; pointer-events: auto; transition: background 150ms ease;
+}
+.experience-scalebar__measure:hover, .experience-scalebar__measure[aria-expanded='true'] { background: color-mix(in srgb, currentColor 10%, transparent); }
+.experience-scalebar__measure:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 0; }
 .experience-corner-ruler__label {
     display: block;
     line-height: 1.2;
@@ -99,22 +105,9 @@
     font-weight: 600;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
-    pointer-events: auto;
 }
 .experience-corner-ruler__label sup { font-size: 0.65em; line-height: 0; vertical-align: 0.5em; }
 .experience-scalebar__bar { display: block; box-sizing: border-box; height: 9px; border: solid currentColor; border-width: 0 2px 2px; }
-/* The toggle: a small round button level with the bar. */
-.experience-scalebar__toggle {
-    display: grid; place-items: center; width: 22px; height: 22px; padding: 0; margin-bottom: -6px;
-    border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: 50%;
-    background: transparent; color: inherit; cursor: pointer; pointer-events: auto;
-    transition: border-color 150ms ease, background 150ms ease;
-}
-.experience-scalebar__toggle:hover, .experience-scalebar__toggle[aria-expanded='true'] {
-    border-color: currentColor; background: color-mix(in srgb, currentColor 12%, transparent);
-}
-.experience-scalebar__toggle:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
-.experience-scalebar__toggle svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
 /* The scroller: the same ruler drawn longer, over the whole range, with a tick per SI prefix and a
    taller tick for the camera that drags. */
 .experience-scalebar__scroller {

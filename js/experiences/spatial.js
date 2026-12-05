@@ -644,19 +644,17 @@
         });
         ctx.host.classList.add('experience--spatial');
         ctx.live.hidden = true;
-        // The scale bar, bottom right: a fixed-length bar with the length it spans over it. The
-        // small button beside it opens the scroller, a longer bar of the same kind spanning the
+        // The scale bar, bottom right: a fixed-length bar with the length it spans over it. The bar
+        // itself is a button: it opens the scroller, a longer bar of the same kind spanning the
         // whole range, with a tick for the camera that drags (the zoom input, restyled).
         const ruler = dom('div', 'experience-corner-ruler experience-scalebar');
         const rulerLabel = dom('span', 'experience-corner-ruler__label');
-        rulerLabel.title = order === 3 ? 'Side of a cube enclosing the shown volume'
+        const rulerMeaning = order === 3 ? 'Side of a cube enclosing the shown volume'
             : order === 2 ? 'Side of a square with the shown area' : 'Length of the scale bar';
         const rulerBar = dom('span', 'experience-scalebar__bar');
-        const measure = dom('div', 'experience-scalebar__measure');
-        measure.append(rulerLabel, rulerBar);
-        const scrollToggle = dom('button', 'experience-scalebar__toggle');
+        const scrollToggle = dom('button', 'experience-scalebar__measure');
         scrollToggle.type = 'button';
-        scrollToggle.innerHTML = window.Icons.svg('arrow-left-right');
+        scrollToggle.append(rulerLabel, rulerBar);
         const scroller = dom('div', 'experience-scalebar__scroller');
         {
             // A tick for every power of a thousand (each SI prefix) along the range.
@@ -668,13 +666,11 @@
             }
         }
         scroller.append(zoom.input);
-        const row = dom('div', 'experience-scalebar__row');
-        row.append(scrollToggle, measure);
-        ruler.append(scroller, row);
+        ruler.append(scroller, scrollToggle);
         const setScroller = open => {
             ruler.classList.toggle('is-scrolling', open);
             scrollToggle.setAttribute('aria-expanded', String(open));
-            scrollToggle.title = open ? 'Hide the scale scroller' : 'Scroll through the scales';
+            scrollToggle.title = `${rulerMeaning}. ${open ? 'Click to hide the scroller' : 'Click to scroll through the scales'}`;
             scrollToggle.setAttribute('aria-label', scrollToggle.title);
             try { localStorage.setItem('scale-scroller-open', String(open)); } catch {}
         };
