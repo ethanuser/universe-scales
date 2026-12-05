@@ -42,15 +42,13 @@
     const button = (act, label, svg) =>
         `<button type="button" class="panel-dock-button" data-act="${act}" aria-label="${label}" title="${label}">${svg}</button>`;
 
-    // The card's header, which drags the card (onto a side edge to dock it). Docked panels carry
-    // the same controls in their status row instead (PanelDock.tools), under the image.
+    // The card's header, docked or floating: it drags the card (off a side to float it, onto a side
+    // to dock it) and holds its controls. Side and Float show on a docked card, Dock on a floating one.
     const bar = document.createElement('div');
     bar.className = 'panel-dock-bar';
     bar.title = 'Drag to move';
-    bar.innerHTML = `${button('pin', 'Pin', ICONS.pin)}${button('dock', 'Dock', ICONS.left)}${button('window', 'Pop out', ICONS.window)}${button('close', 'Close (P)', ICONS.close)}`;
-    const tools = document.createElement('span');
-    tools.className = 'panel-dock-tools';
-    tools.innerHTML = `${button('pin', 'Pin', ICONS.pin)}${button('side', 'Move right', ICONS.right)}${button('float', 'Float', ICONS.float)}${button('window', 'Pop out', ICONS.window)}`;
+    bar.innerHTML = `${button('pin', 'Pin', ICONS.pin)}${button('side', 'Move right', ICONS.right)}${button('float', 'Float', ICONS.float)}` +
+        `${button('dock', 'Dock', ICONS.left)}${button('window', 'Pop out', ICONS.window)}${button('close', 'Close (P)', ICONS.close)}`;
     // The card resizes from every edge and corner.
     const edges = ['n', 'e', 's', 'w', 'ne', 'se', 'sw', 'nw'].map(dir => {
         const el = document.createElement('div');
@@ -58,10 +56,6 @@
         el.dataset.dir = dir;
         return el;
     });
-    // A side panel's close button, in its top corner (placed by the explorer, like the tools).
-    const closer = document.createElement('div');
-    closer.className = 'panel-dock-closer';
-    closer.innerHTML = button('close', 'Close (P)', ICONS.close);
     const preview = document.createElement('div');
     preview.className = 'panel-dock-preview';
     body.append(bar, ...edges, preview);
@@ -74,6 +68,7 @@
     // The card may go anywhere in the window, edges included. While the toolbar shows, CSS
     // eases a card under it down below it (css/panel-dock.css, --panel-card-top).
     const MIN_W = 260, MIN_H = 200;
+    const DOCK_GAP = 8; // a docked card's inset from the window's edges (css/panel-dock.css)
     function clampRect(r) {
         const w = window.innerWidth, h = window.innerHeight;
         const width = Math.min(Math.max(r?.w || 380, MIN_W), w);
@@ -109,15 +104,14 @@
         // The card's dock button points at the side the panel goes to.
         const toSide = bar.querySelector('[data-act="dock"]');
         if (toSide.dataset.side !== side) { toSide.dataset.side = side; toSide.innerHTML = ICONS[side]; }
-        for (const pin of [tools, bar].map(el => el.querySelector('[data-act="pin"]'))) {
-            pin.setAttribute('aria-pressed', String(pinned));
-            pin.title = pinned ? 'Unpin' : 'Pin';
-            pin.setAttribute('aria-label', pin.title);
-        }
+        const pin = bar.querySelector('[data-act="pin"]');
+        pin.setAttribute('aria-pressed', String(pinned));
+        pin.title = pinned ? 'Unpin' : 'Pin';
+        pin.setAttribute('aria-label', pin.title);
         toSide.title = `Dock ${side}`;
         toSide.setAttribute('aria-label', toSide.title);
         // The side button shows where the panel would go.
-        const move = tools.querySelector('[data-act="side"]');
+        const move = bar.querySelector('[data-act="side"]');
         const other = side === 'left' ? 'right' : 'left';
         if (move.dataset.to !== other) {
             move.dataset.to = other;
@@ -175,8 +169,10 @@
             const r = clampRect(rect), top = Math.max(r.y, cardFloor());
             return { left: r.x, top, width: r.w, height: Math.min(r.h, window.innerHeight - top) };
         }
+        // Docked: the card's width, inset DOCK_GAP from its side, the bottom and the toolbar or top.
         const width = parseFloat(getComputedStyle(detail() || body).getPropertyValue('--app-panel-width')) || 340;
-        return { left: side === 'left' ? 0 : window.innerWidth - width, top: 0, width, height: window.innerHeight };
+        const top = cardFloor() + DOCK_GAP;
+        return { left: side === 'left' ? DOCK_GAP : window.innerWidth - width - DOCK_GAP, top, width, height: window.innerHeight - top - DOCK_GAP };
     }
     // An explicit selection shows the card, wherever it is.
     function reveal() {
@@ -259,8 +255,6 @@
     // --- Auto-hide: the explorer conceals the panel when it lets go of the selected object
     // (js/experiences/spatial.js), not while the view is merely zoomed or panned.
 
-    // The close button in the docked card's corner.
-    closer.addEventListener('click', event => { if (event.target.closest('button')) toggle(); });
 
     // --- Moving and docking ---------------------------------------------------------------
     // Drag the card's header to move it; let go with the pointer on a window side to dock it there.
@@ -328,18 +322,17 @@
     bar.addEventListener('pointermove', moveDrag);
     bar.addEventListener('pointerup', endDrag);
     bar.addEventListener('pointercancel', endDrag);
-    for (const el of [bar, tools]) {
-        el.addEventListener('click', event => {
-            const act = event.target.closest('button')?.dataset.act;
-            if (act === 'float') setMode('float');
-            else if (act === 'window') setMode('window');
-            else if (act === 'dock') setMode('auto');
-            else if (act === 'pin') setPinned(!pinned);
-            else if (act === 'side') setSide(side === 'left' ? 'right' : 'left');
-            else if (act === 'close') toggle();
-        });
-    }
-    bar.addEventListener('dblclick', event => { if (!event.target.closest('button') && mode === 'float') setMode('auto'); });
+    bar.addEventListener('click', event => {
+        const act = event.target.closest('button')?.dataset.act;
+        if (act === 'float') setMode('float');
+        else if (act === 'window') setMode('window');
+        else if (act === 'dock') setMode('auto');
+        else if (act === 'pin') setPinned(!pinned);
+        else if (act === 'side') setSide(side === 'left' ? 'right' : 'left');
+        else if (act === 'close') toggle();
+    });
+    // A double click on the header docks a floating card, or floats a docked one.
+    bar.addEventListener('dblclick', event => { if (!event.target.closest('button')) setMode(mode === 'float' ? 'auto' : 'float'); });
 
     let resize = null;
     function resizeTo(event) {
@@ -395,9 +388,9 @@
         get pinned() { return pinned; },
         get glass() { return glass; },
         setMode, setSide, setPinned, setGlass, toggle, reveal, conceal, frameRect,
-        // The docked panel's controls, placed in its status row by the explorer on every rebuild.
-        tools() { return tools; },
-        closer() { return closer; },
+        // The controls live in the card's header now; the explorer still asks for these.
+        tools() { return null; },
+        closer() { return null; },
         setItem(name) { itemName = name || ''; },
         sync: apply,
         onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }

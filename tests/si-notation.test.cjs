@@ -61,7 +61,11 @@ test('main values, alternate units, and axis ticks use selected-unit SI expressi
     app.formatUnitSymbolHTML = value => value;
 
     assert.equal(app.formatValueForCurrentUnit(1500, 2, true), '1.5 km');
-    assert.equal(app.formatValueInUnit(1500, app.dimensionData.units[1]), '1.5 km');
+    // The units list keeps each value in its own unit rather than re-prefixing it.
+    assert.equal(app.formatValueInUnitHTML(1500, app.dimensionData.units[1]), '1.5 km');
+    assert.equal(app.formatValueInUnitHTML(1.39e9, app.dimensionData.units[1]), '1.39e+6 km');
+    assert.equal(app.formatValueInUnitHTML(864000, app.dimensionData.units[1]), '864 km');
+    assert.equal(app.formatValueInUnitHTML(250, app.dimensionData.units[0]), '250 m');
     assert.equal(app.formatAxisValue(1500, 0), '2 km');
     assert.equal(app.formatTooltipValueHTML('1.5 km', 'm'), '1.5 km');
 });
