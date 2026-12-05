@@ -83,31 +83,77 @@
 .experience-stage-frame[tabindex] { cursor: grab; }
 .experience-stage-frame.is-model-hovered { cursor: pointer; }
 .experience-stage-frame.is-dragging { cursor: grabbing; }
-/* The scale bar (js/experiences/spatial.js), as on a micrograph: bottom right, a solid bar with
-   its round length centred over it. */
+/* The scale bar (js/experiences/spatial.js): bottom right, a fixed-length bar drawn as a
+   micrograph ruler (end ticks and a base line) with the length it spans over it. */
 .experience-corner-ruler {
     position: absolute; right: 18px; bottom: 16px; z-index: 2;
-    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
     pointer-events: none; transition: color 90ms linear;
 }
+.experience-scalebar__row { display: flex; align-items: flex-end; gap: 8px; }
+.experience-scalebar__measure { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .experience-corner-ruler__label {
     display: block;
     line-height: 1.2;
-    font-size: 20px;
+    font-size: 17px;
     font-weight: 600;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
+    pointer-events: auto;
 }
 .experience-corner-ruler__label sup { font-size: 0.65em; line-height: 0; vertical-align: 0.5em; }
-.experience-scalebar:is([data-order='2'], [data-order='3']) .experience-corner-ruler__label::before {
-    content: ''; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.35em; vertical-align: 0;
-    border: 2px solid currentColor; box-sizing: border-box;
+.experience-scalebar__bar { display: block; box-sizing: border-box; height: 9px; border: solid currentColor; border-width: 0 2px 2px; }
+/* The toggle: a small round button level with the bar. */
+.experience-scalebar__toggle {
+    display: grid; place-items: center; width: 22px; height: 22px; padding: 0; margin-bottom: -6px;
+    border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: 50%;
+    background: transparent; color: inherit; cursor: pointer; pointer-events: auto;
+    transition: border-color 150ms ease, background 150ms ease;
 }
-.experience-scalebar[data-order='3'] .experience-corner-ruler__label::before { margin-left: 0.15em; box-shadow: 0.15em -0.15em 0 -1px currentColor; }
-.experience-scalebar__bar { display: block; height: 8px; background: currentColor; }
-/* The zoom buttons sit just above the scale bar, in the same corner. */
-.experience-camera-slider.is-buttons-only { width: auto; right: 18px; bottom: 72px; }
-.experience-camera-slider.is-buttons-only input { display: none; }
+.experience-scalebar__toggle:hover, .experience-scalebar__toggle[aria-expanded='true'] {
+    border-color: currentColor; background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.experience-scalebar__toggle:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.experience-scalebar__toggle svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+/* The scroller: the same ruler drawn longer, over the whole range, with a tick per SI prefix and a
+   taller tick for the camera that drags. */
+.experience-scalebar__scroller {
+    position: relative; width: min(260px, calc(100vw - 48px)); height: 22px;
+    opacity: 0; translate: 0 6px; visibility: hidden; pointer-events: none;
+    transition: opacity 160ms ease, translate 160ms ease, visibility 0s 160ms;
+}
+.experience-scalebar.is-scrolling .experience-scalebar__scroller {
+    opacity: 1; translate: none; visibility: visible; pointer-events: auto; transition: opacity 160ms ease, translate 160ms ease;
+}
+.experience-scalebar__scroller::before {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; box-sizing: border-box;
+    border: solid currentColor; border-width: 0 2px 2px; pointer-events: none;
+}
+.experience-scalebar__tick {
+    position: absolute; bottom: 0; left: calc(var(--at) * 100%); width: 1px; height: 4px; translate: -50% 0;
+    background: currentColor; opacity: 0.7; pointer-events: none;
+}
+.experience-scalebar__tick.is-major { height: 6px; opacity: 1; }
+.experience-scalebar__scroller input[type='range'] {
+    -webkit-appearance: none; appearance: none; position: absolute; inset: 0 -7px; width: calc(100% + 14px); height: 100%;
+    margin: 0; padding: 0; background: transparent; color: inherit; cursor: ew-resize; touch-action: none;
+}
+.experience-scalebar__scroller input[type='range']::-webkit-slider-runnable-track { height: 100%; background: transparent; border: 0; }
+.experience-scalebar__scroller input[type='range']::-moz-range-track { height: 100%; background: transparent; border: 0; }
+.experience-scalebar__scroller input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 14px; height: 22px; border: 0; border-radius: 0;
+    background: linear-gradient(var(--accent-color), var(--accent-color)) center / 3px 100% no-repeat;
+}
+.experience-scalebar__scroller input[type='range']::-moz-range-thumb {
+    width: 14px; height: 22px; border: 0; border-radius: 0;
+    background: linear-gradient(var(--accent-color), var(--accent-color)) center / 3px 100% no-repeat;
+}
+.experience-scalebar__scroller input[type='range']:focus-visible { outline: none; }
+.experience-scalebar__scroller input[type='range']:focus-visible::-webkit-slider-thumb { background-size: 5px 100%; }
+.experience-scalebar__scroller input[type='range']:focus-visible::-moz-range-thumb { background-size: 5px 100%; }
+/* No zoom buttons: the wheel, pinch, keys and the scroller zoom. */
+.experience-zoom-buttons { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .experience-scalebar__scroller { transition: none; } }
 .experience-model-stage { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
 .experience-journey-strip { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; }
 .experience-journey-strip button { white-space: nowrap; font-size: 0.78rem; padding: 6px 10px; }

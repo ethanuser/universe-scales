@@ -87,7 +87,7 @@
         // pinch: two touch points; their spread ratio zooms (onPinch) until either lifts.
         let active = null, dragged = 0, pinch = null;
         const spread = () => Math.hypot(pinch.points[0].x - pinch.points[1].x, pinch.points[0].y - pinch.points[1].y);
-        const controls = 'button,input,select,textarea,option,a,[contenteditable="true"],[role="button"],.experience-camera-slider';
+        const controls = 'button,input,select,textarea,option,a,[contenteditable="true"],[role="button"],.experience-camera-slider,.experience-scalebar__scroller';
         element.style.touchAction = 'none';
         element.style.userSelect = 'none';
         const isControl = target => Boolean(target.closest?.(controls));
@@ -607,7 +607,7 @@
         zoom.input.max = ScaleJourney.frameExponent(ctx.items, ctx.items.length - 1, order);
         zoom.set(clamp(zoom.value, Number(zoom.input.min), Number(zoom.input.max)));
         zoom.input.setAttribute('aria-label', 'Scale camera');
-        let areaMaps, modelStage, disposed = false, rulerHTML, attributedModel = null, rulerNice = 1;
+        let areaMaps, modelStage, disposed = false, rulerHTML, attributedModel = null;
         let placement, placementWidth, placementReady;
         // Area items without an equal-area map can show a 3D model, calibrated in the registry so
         // its drawn cross-section (or, for a surface area, the object at true size) fits the area.
@@ -644,18 +644,48 @@
         });
         ctx.host.classList.add('experience--spatial');
         ctx.live.hidden = true;
-        // The scale bar, as on a micrograph: a solid bar with a round 1, 2 or 5 label, in the
-        // bottom-right corner, large enough to read at a glance.
+        // The scale bar, bottom right: a fixed-length bar with the length it spans over it. The
+        // small button beside it opens the scroller, a longer bar of the same kind spanning the
+        // whole range, with a tick for the camera that drags (the zoom input, restyled).
         const ruler = dom('div', 'experience-corner-ruler experience-scalebar');
-        ruler.dataset.order = order;
         const rulerLabel = dom('span', 'experience-corner-ruler__label');
-        ruler.title = order === 3 ? 'Side of a cube with this volume'
-            : order === 2 ? 'Side of a square with this area' : 'Length of the scale bar';
+        rulerLabel.title = order === 3 ? 'Side of a cube enclosing the shown volume'
+            : order === 2 ? 'Side of a square with the shown area' : 'Length of the scale bar';
         const rulerBar = dom('span', 'experience-scalebar__bar');
-        ruler.append(rulerLabel, rulerBar);
-        zoom.element.classList.add('experience-camera-slider', 'is-buttons-only');
+        const measure = dom('div', 'experience-scalebar__measure');
+        measure.append(rulerLabel, rulerBar);
+        const scrollToggle = dom('button', 'experience-scalebar__toggle');
+        scrollToggle.type = 'button';
+        scrollToggle.innerHTML = window.Icons.svg('arrow-left-right');
+        const scroller = dom('div', 'experience-scalebar__scroller');
+        {
+            // A tick for every power of a thousand (each SI prefix) along the range.
+            const min = Number(zoom.input.min), max = Number(zoom.input.max);
+            for (let e = Math.ceil(min / 3) * 3; e <= max; e += 3) {
+                const tick = dom('span', `experience-scalebar__tick${e % 9 === 0 ? ' is-major' : ''}`);
+                tick.style.setProperty('--at', (e - min) / ((max - min) || 1));
+                scroller.append(tick);
+            }
+        }
+        scroller.append(zoom.input);
+        const row = dom('div', 'experience-scalebar__row');
+        row.append(scrollToggle, measure);
+        ruler.append(scroller, row);
+        const setScroller = open => {
+            ruler.classList.toggle('is-scrolling', open);
+            scrollToggle.setAttribute('aria-expanded', String(open));
+            scrollToggle.title = open ? 'Hide the scale scroller' : 'Scroll through the scales';
+            scrollToggle.setAttribute('aria-label', scrollToggle.title);
+            try { localStorage.setItem('scale-scroller-open', String(open)); } catch {}
+        };
+        let scrollerOpen = false;
+        try { scrollerOpen = localStorage.getItem('scale-scroller-open') === 'true'; } catch {}
+        setScroller(scrollerOpen);
+        scrollToggle.addEventListener('click', () => setScroller(!ruler.classList.contains('is-scrolling')));
+        // The zoom buttons are gone; the slider lives in the scroller.
         zoom.output.hidden = true;
-        ctx.stageFrame.append(ruler, zoom.element);
+        zoom.element.remove();
+        ctx.stageFrame.append(ruler);
         ctx.caption.textContent = order === 1
             ? 'All objects share one camera that only zooms. Each sits at a distance from the center proportional to its own size, so objects at the current scale ring the center and smaller ones gather toward it; the arrangement is for reading, not physical distance. The ruler uses the listed length; photo framing is approximate. Distances, radii and object diameters retain their dataset definitions. Models are hidden when too small to read or still loading, rather than replaced with photos.'
             : order === 2
@@ -824,30 +854,15 @@
             // The selected item's name wins, then larger objects' names.
             fadeLabels(labels);
             modelStage?.finish(zoom.value);
-            // The bar shows a round value (1, 2 or 5 times a power of ten, in the chosen unit) and
-            // takes whatever length that is, up to MAX_BAR px.
-            const REF = 100, MAX_BAR = 200;
-            const refLength = power(zoom.value) * REF / ((radial ? ScaleJourney.RADIAL_SIZE : ScaleJourney.BASE_SIZE) * view.scale);
-            const refShown = ctx.app.convertValue(refLength ** order);
-            if (refShown > 0 && Number.isFinite(refShown)) {
-                const most = refShown * (MAX_BAR / REF) ** order;
-                const decade = 10 ** Math.floor(Math.log10(most));
-                rulerNice = Number(([5, 2, 1].map(m => m * decade).find(n => n <= most * (1 + 1e-9)) ?? decade).toPrecision(1));
-            }
-            rulerBar.style.width = `${Math.max(2, REF * (rulerNice / refShown) ** (1 / order))}px`;
-            // In metres the bar reads as on a micrograph (500 µm, 2 km), within the familiar
-            // prefixes (pm to km); otherwise in the chosen notation, plainly when the number is short.
-            const rulerSymbol = ctx.app.getCurrentUnitDefinition()?.symbol || 'm';
-            const metres = rulerSymbol.match(/^m(?:\^([23])|([²³]))?$/);
-            const unitPower = metres ? Number(metres[1] || { '²': 2, '³': 3 }[metres[2]] || 1) : 1;
-            const metric = Boolean(metres) && rulerNice >= 1e-12 ** unitPower && rulerNice < 1e6 ** unitPower;
-            const plain = rulerNice >= 0.01 && rulerNice < 1e4;
-            const formattedRuler = metric
-                ? ctx.app.formatSIValueHTML(ctx.app.formatter.formatSIValue(rulerNice, rulerSymbol, 0))
-                : ctx.app.formatTooltipValueHTML(plain && ctx.app.notationMode !== 'si' ? rulerNice.toLocaleString() : ctx.app.formatAxisValue(rulerNice, 0), rulerSymbol);
-            // Areas and volumes read as themselves; a small square or cube before the value shows
-            // the bar is that shape's side.
-            const nextRulerHTML = formattedRuler;
+            // A fixed-length bar; its label gives the length it spans to three significant figures.
+            const rulerWidth = 120;
+            const rulerValue = power(zoom.value) * rulerWidth / ((radial ? ScaleJourney.RADIAL_SIZE : ScaleJourney.BASE_SIZE) * view.scale);
+            rulerBar.style.width = `${rulerWidth}px`;
+            const formattedRuler = ctx.app.formatTooltipValueHTML(
+                ctx.app.formatValueForCurrentUnit(rulerValue ** order, 2, true),
+                ctx.app.getCurrentUnitDefinition()?.symbol || 'm');
+            const nextRulerHTML = order === 1 ? formattedRuler
+                : `${order === 3 ? '&#8731;' : '&radic;'}(${formattedRuler})`;
             if (nextRulerHTML !== rulerHTML) rulerLabel.innerHTML = rulerHTML = nextRulerHTML;
             navigationControl.update();
             const current = ctx.modelEntry(ctx.item);
