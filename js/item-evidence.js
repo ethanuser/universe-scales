@@ -205,29 +205,45 @@
     function splitAt(link, target) {
         const block = link.closest('p, li, blockquote');
         if (!block) return;
+        // Split after the whole run of adjacent citations ("...flight.[2][3]"), not inside it.
+        let last = link;
+        for (let node = link.nextSibling; node; node = node.nextSibling) {
+            if (node.nodeType === 3 && !node.nodeValue.trim()) continue;
+            if (node.nodeType === 1 && node.classList.contains('evidence-cite')) { last = node; continue; }
+            break;
+        }
         const range = document.createRange();
-        range.setStartAfter(link);
+        range.setStartAfter(last);
         range.setEndAfter(block.lastChild);
         const rest = range.extractContents();
+        // Below any source already open at this split, so they read in the order opened.
+        let anchor = block;
+        while (anchor.nextElementSibling?.classList.contains('evidence-fold') &&
+            anchor.nextElementSibling.dataset.open === 'true' && anchor.nextElementSibling !== target)
+            anchor = anchor.nextElementSibling;
         if (rest.textContent.trim()) {
             const tail = block.cloneNode(false);
             tail.append(rest);
             tail.dataset.evidenceTail = 'true';
             block.dataset.evidenceSplit = 'true';
-            block.after(target, tail);
+            anchor.after(target, tail);
         } else {
             block.append(rest);
-            block.after(target);
+            anchor.after(target);
         }
     }
     function rejoin(target) {
         if (target.dataset.open === 'true') return;
-        const head = target.previousElementSibling, tail = target.nextElementSibling;
-        if (tail?.dataset.evidenceTail === 'true' && head?.dataset.evidenceSplit === 'true') {
-            head.append(...tail.childNodes);
-            tail.remove();
-            delete head.dataset.evidenceSplit;
-        }
+        let head = target.previousElementSibling, tail = target.nextElementSibling;
+        while (head?.classList.contains('evidence-fold')) head = head.previousElementSibling;
+        while (tail?.classList.contains('evidence-fold')) tail = tail.nextElementSibling;
+        if (tail?.dataset.evidenceTail !== 'true' || head?.dataset.evidenceSplit !== 'true') return;
+        // Another source still open at this split keeps it.
+        for (let node = head.nextElementSibling; node && node !== tail; node = node.nextElementSibling)
+            if (node.dataset.open === 'true') return;
+        head.append(...tail.childNodes);
+        tail.remove();
+        delete head.dataset.evidenceSplit;
     }
     function afterClose(target, done) {
         const finish = () => { clearTimeout(timer); target.removeEventListener('transitionend', onEnd); done(); };

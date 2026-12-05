@@ -102,9 +102,15 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
 - Pop-out window: clicks on citations and the bar are forwarded to the page's panel
   (`ItemEvidence.setOpen`), which the window mirrors (`data-open` is in the mirror's filter).
 - The model note's heading carries its Basis link on the same line.
-- Example: Jet Flight (per passenger) in Energy has two citations and a two-line derivation. Its
-  citations use only what the trace already recorded (no verbatim quotes or page numbers): the
-  ICCT and IPCC PDFs refuse automated fetches (HTTP 403), which the fact-sheet jobs must expect.
+- Example: Jet Flight (per passenger) in Energy has three citations and a two-line derivation.
+  The ICCT ones were checked against the PDF (2026-12-05): Table 6 on PDF page 21 (printed 14)
+  gives U.S. domestic 2019 at 96 g CO2/RPK, and the conversion factors on PDF page 6 (printed iv)
+  say "1 kilogram of jet fuel consumed = 3.16 kilograms of carbon dioxide emissions". The IPCC
+  44.1 MJ/kg is still only as the trace recorded it: ipcc-nggip.iges.or.jp answers 403 to
+  automated requests. ICCT also answers 403 to WebFetch but serves plain curl. Fact-sheet jobs
+  should expect such refusals and must not disguise their client to get past them.
+- Adjacent citations ("...fuel.[^2][^3]") split together after the run, open sources stack in
+  the order opened, and the paragraph rejoins only once all of them have closed.
 - The card's header, edges and dock preview move into the fullscreen element on
   `fullscreenchange`, so the header shows in real fullscreen. A docked card has no Pop out button.
 
