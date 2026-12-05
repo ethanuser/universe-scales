@@ -92,8 +92,9 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
 
 - `js/panel-dock.js` and `css/panel-dock.css` (rebuilt 2026-12-05): the description is one card
   over the view, never a grid column. It is docked against the left or right edge (`mode` 'auto':
-  the same rounded card with the same header, inset 8 px from its side, the bottom and the toolbar
-  or top, its width the panel resizer on its inner edge) or floating where it was left ('float'),
+  the same card with the same header, flush against its side from the toolbar or top to the
+  bottom, square with no border on the window side (owner, 2026-12-05), its width the panel
+  resizer on its inner edge) or floating where it was left ('float'),
   or popped out ('window'). There is no separate side-panel look any more. Pin is a
   flag, not a mode (`scale-panel-pinned`, default off): unpinned, the card hides when the explorer
   lets go of the item (a docked card slides to its side over 520 ms, a floating one fades);
