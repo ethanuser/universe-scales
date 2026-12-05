@@ -87,7 +87,7 @@
         // pinch: two touch points; their spread ratio zooms (onPinch) until either lifts.
         let active = null, dragged = 0, pinch = null;
         const spread = () => Math.hypot(pinch.points[0].x - pinch.points[1].x, pinch.points[0].y - pinch.points[1].y);
-        const controls = 'button,input,select,textarea,option,a,[contenteditable="true"],[role="button"],.experience-camera-slider,.experience-scalebar';
+        const controls = 'button,input,select,textarea,option,a,[contenteditable="true"],[role="button"],.experience-camera-slider';
         element.style.touchAction = 'none';
         element.style.userSelect = 'none';
         const isControl = target => Boolean(target.closest?.(controls));
@@ -584,20 +584,7 @@
             zoom.set(camera.value);
             render();
         };
-        // Direct manipulation (the scale bar's handle): hold stops any glide, then snapTo sets the
-        // camera at once, so the view follows the pointer with no easing.
-        const hold = () => {
-            freezePan();
-            if (frame) cancelAnimationFrame(frame);
-            frame = null; previousTime = null;
-            focusTransition.stop(currentPose());
-            camera.snap(camera.value);
-        };
-        const snapTo = value => {
-            camera.snap(lockLimit(clamp(value, camera.min, camera.max)));
-            apply();
-        };
-        return { update: () => { ctx.updateComparison(); }, frameTo: hop, radialPan: panAt, zoomBy: move, overview, hold, snapTo,
+        return { update: () => { ctx.updateComparison(); }, frameTo: hop, radialPan: panAt, zoomBy: move, overview,
             target: () => camera.target,
             // The renderer reports which objects it actually drew on screen, and how far each
             // is (in decades) from the camera's ring size; apply() chooses among them.
@@ -620,7 +607,7 @@
         zoom.input.max = ScaleJourney.frameExponent(ctx.items, ctx.items.length - 1, order);
         zoom.set(clamp(zoom.value, Number(zoom.input.min), Number(zoom.input.max)));
         zoom.input.setAttribute('aria-label', 'Scale camera');
-        let areaMaps, modelStage, disposed = false, rulerHTML, attributedModel = null, rulerNice = 1, scaleDrag = null;
+        let areaMaps, modelStage, disposed = false, rulerHTML, attributedModel = null, rulerNice = 1;
         let placement, placementWidth, placementReady;
         // Area items without an equal-area map can show a 3D model, calibrated in the registry so
         // its drawn cross-section (or, for a surface area, the object at true size) fits the area.
@@ -657,89 +644,18 @@
         });
         ctx.host.classList.add('experience--spatial');
         ctx.live.hidden = true;
-        // The scale bar, as on a micrograph: a solid bar with a round 1, 2 or 5 label. Dragging
-        // the bar zooms (pull it longer to zoom in), the way its own length would change. Above it,
-        // while zooming, on hover or with keyboard focus, a track of the whole range shows a few
-        // landmark items to jump to and the camera slider (the zoom input, moved here).
+        // The scale bar, as on a micrograph: a solid bar with a round 1, 2 or 5 label, in the
+        // bottom-right corner, large enough to read at a glance.
         const ruler = dom('div', 'experience-corner-ruler experience-scalebar');
         ruler.dataset.order = order;
         const rulerLabel = dom('span', 'experience-corner-ruler__label');
-        rulerLabel.title = order === 3 ? 'Side of a cube with this volume'
+        ruler.title = order === 3 ? 'Side of a cube with this volume'
             : order === 2 ? 'Side of a square with this area' : 'Length of the scale bar';
         const rulerBar = dom('span', 'experience-scalebar__bar');
-        rulerBar.title = 'Drag to zoom: longer zooms in';
-        rulerBar.append(dom('span', 'experience-scalebar__grip'));
-        const track = dom('div', 'experience-scalebar__track');
-        const marks = dom('div', 'experience-scalebar__marks');
-        track.append(marks, zoom.input);
-        ruler.append(track, rulerLabel, rulerBar);
+        ruler.append(rulerLabel, rulerBar);
         zoom.element.classList.add('experience-camera-slider', 'is-buttons-only');
         zoom.output.hidden = true;
         ctx.stageFrame.append(ruler, zoom.element);
-        // Landmarks: about six items spread evenly over the range; a click flies to one.
-        {
-            const min = Number(zoom.input.min), max = Number(zoom.input.max);
-            const at = ctx.items.map((_, i) => (ScaleJourney.frameExponent(ctx.items, i, order) - min) / ((max - min) || 1));
-            const picked = new Set();
-            const COUNT = Math.min(6, ctx.items.length);
-            for (let k = 0; k < COUNT; k++) {
-                const target = (k + 0.5) / COUNT;
-                let best = -1;
-                at.forEach((x, i) => { if (!picked.has(i) && (best < 0 || Math.abs(x - target) < Math.abs(at[best] - target))) best = i; });
-                if (best >= 0) picked.add(best);
-            }
-            for (const i of [...picked].sort((a, b) => a - b)) {
-                const item = ctx.items[i];
-                const mark = dom('button', 'experience-scalebar__mark', item.name.trim().charAt(0));
-                mark.type = 'button';
-                mark.title = item.name;
-                mark.setAttribute('aria-label', `Go to ${item.name}`);
-                mark.style.setProperty('--at', Math.min(1, Math.max(0, at[i])));
-                const path = ctx.app.getImagePath?.(item.name);
-                if (path) {
-                    const img = dom('img');
-                    Object.assign(img, { alt: '', loading: 'lazy', decoding: 'async', draggable: false });
-                    img.src = path.startsWith('data:') ? path : `${path.replace(/^images\//, 'images/thumbs/')}.jpg`;
-                    img.onerror = () => img.remove();
-                    mark.append(img);
-                }
-                mark.addEventListener('click', () => ctx.focus(i));
-                marks.append(mark);
-            }
-        }
-        // The track shows for a moment whenever the camera moves.
-        let rulerZoom = zoom.value, rulerQuiet = 0;
-        const wakeRuler = () => {
-            ruler.classList.add('is-active');
-            clearTimeout(rulerQuiet);
-            rulerQuiet = setTimeout(() => ruler.classList.remove('is-active'), 1400);
-        };
-        rulerBar.addEventListener('pointerdown', event => {
-            if (event.button) return;
-            event.preventDefault();
-            event.stopPropagation();
-            rulerBar.setPointerCapture(event.pointerId);
-            navigationControl.hold();
-            scaleDrag = { x: event.clientX, width: rulerBar.getBoundingClientRect().width, value: zoom.value, nice: rulerNice };
-            ruler.classList.add('is-dragging');
-        });
-        rulerBar.addEventListener('pointermove', event => {
-            if (!scaleDrag) return;
-            // The bar's end stays under the pointer: its length sets the zoom.
-            const width = Math.max(6, scaleDrag.width + event.clientX - scaleDrag.x);
-            navigationControl.snapTo(scaleDrag.value - Math.log10(width / scaleDrag.width));
-        });
-        const endScaleDrag = () => {
-            if (!scaleDrag) return;
-            scaleDrag = null;
-            ruler.classList.remove('is-dragging');
-            // Let go, the bar eases to its new round length instead of jumping.
-            ruler.classList.add('is-settling');
-            render();
-            setTimeout(() => ruler.classList.remove('is-settling'), 260);
-        };
-        rulerBar.addEventListener('pointerup', endScaleDrag);
-        rulerBar.addEventListener('pointercancel', endScaleDrag);
         ctx.caption.textContent = order === 1
             ? 'All objects share one camera that only zooms. Each sits at a distance from the center proportional to its own size, so objects at the current scale ring the center and smaller ones gather toward it; the arrangement is for reading, not physical distance. The ruler uses the listed length; photo framing is approximate. Distances, radii and object diameters retain their dataset definitions. Models are hidden when too small to read or still loading, rather than replaced with photos.'
             : order === 2
@@ -909,19 +825,16 @@
             fadeLabels(labels);
             modelStage?.finish(zoom.value);
             // The bar shows a round value (1, 2 or 5 times a power of ten, in the chosen unit) and
-            // takes whatever length that is, up to MAX_BAR px; while it is dragged the value holds
-            // and the bar's length follows the pointer.
-            const REF = 100, MAX_BAR = 170;
+            // takes whatever length that is, up to MAX_BAR px.
+            const REF = 100, MAX_BAR = 200;
             const refLength = power(zoom.value) * REF / ((radial ? ScaleJourney.RADIAL_SIZE : ScaleJourney.BASE_SIZE) * view.scale);
             const refShown = ctx.app.convertValue(refLength ** order);
-            if (scaleDrag) rulerNice = scaleDrag.nice;
-            else if (refShown > 0 && Number.isFinite(refShown)) {
+            if (refShown > 0 && Number.isFinite(refShown)) {
                 const most = refShown * (MAX_BAR / REF) ** order;
                 const decade = 10 ** Math.floor(Math.log10(most));
                 rulerNice = Number(([5, 2, 1].map(m => m * decade).find(n => n <= most * (1 + 1e-9)) ?? decade).toPrecision(1));
             }
             rulerBar.style.width = `${Math.max(2, REF * (rulerNice / refShown) ** (1 / order))}px`;
-            if (Math.abs(zoom.value - rulerZoom) > 1e-4) { rulerZoom = zoom.value; wakeRuler(); }
             // In metres the bar reads as on a micrograph (500 µm, 2 km), within the familiar
             // prefixes (pm to km); otherwise in the chosen notation, plainly when the number is short.
             const rulerSymbol = ctx.app.getCurrentUnitDefinition()?.symbol || 'm';
