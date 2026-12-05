@@ -142,11 +142,13 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   the open state (`scale-units-open`) carries over to every item, in the panel and chart tooltip.
   The pop-out window forwards clicks on the value to the page. The hover popover is gone.
 - Scale bar (`js/experiences/spatial.js`, `.experience-scalebar` in `css/experiences.css`): bottom
-  right, as on a micrograph, a solid 8 px bar with its round 1, 2 or 5 length (20 px label) centred
-  over it, up to 200 px long. Metres use SI prefixes from pm to km, other units the chosen notation;
-  areas and volumes show a small square or cube mark. The camera's range input is hidden; the zoom
-  buttons sit just above the bar. A landmark track and drag-to-zoom were tried and dropped as hard
-  to use (owner, 2026-12-05).
+  right, a fixed 120 px ruler (end ticks and base line) with the length it spans to three
+  significant figures over it, as the owner wants (round 1, 2, 5 bars, a landmark track and
+  drag-to-zoom were tried and dropped on 2026-12-05). A small round button beside it opens the
+  scroller: a longer ruler of the same look over the whole range, a tick per SI prefix, and a blue
+  tick for the camera that drags (the zoom range input, restyled; open state in
+  `scale-scroller-open`). The + and − zoom buttons are gone everywhere (`.experience-zoom-buttons`
+  hidden); wheel, pinch, keys and the scroller zoom.
 - A hidden toolbar comes back with a click in the top 8 px of the window (not on hover); controls
   sitting there keep their clicks.
 - Icon motion (`css/icon-motion.css`): each Lucide icon has a hover hint (mouse only) and, where a
