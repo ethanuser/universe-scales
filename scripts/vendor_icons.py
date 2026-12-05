@@ -20,8 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 HTML = ['index.html', 'panel.html']
 NAMES = sorted({
     # toolbar, view and navigation
-    'info', 'circle-question-mark', 'maximize', 'minimize', 'sliders-horizontal', 'panel-top-close',
-    'chevron-left', 'chevron-right', 'locate-fixed', 'plus', 'minus', 'zoom-in', 'zoom-out', 'house',
+    'info', 'circle-question-mark', 'maximize', 'minimize', 'sliders-horizontal',
+    'chevron-left', 'chevron-right', 'chevron-up', 'locate-fixed', 'plus', 'minus', 'zoom-in', 'zoom-out', 'house',
     'target', 'chart-line', 'x',
     # description panel
     'panel-left', 'panel-right', 'panel-left-dashed', 'pin', 'picture-in-picture-2', 'external-link',
@@ -43,7 +43,7 @@ def as_path(match):
     tag, attrs = match.group(1), dict(re.findall(r'([\w-]+)="([^"]*)"', match.group(2)))
     a = {k: float(v) for k, v in attrs.items() if re.fullmatch(r'-?[\d.]+', v)}
     if tag == 'path':
-        return f'<path d="{attrs["d"]}"/>'
+        return f'<path d="{attrs["d"]}" pathLength="1"/>'
     if tag == 'line':
         d = f'M{num(a["x1"])} {num(a["y1"])}L{num(a["x2"])} {num(a["y2"])}'
     elif tag in ('polyline', 'polygon'):
@@ -66,7 +66,7 @@ def as_path(match):
             d = f'M{num(x)} {num(y)}h{num(w)}v{num(h)}h{num(-w)}Z'
     else:
         raise ValueError(f'unhandled shape <{tag}>')
-    return f'<path d="{d}"/>'
+    return f'<path d="{d}" pathLength="1"/>'
 
 
 def fetch(name):
@@ -101,9 +101,19 @@ def main():
 {body}
     }};
     Object.defineProperty(Icons, 'svg', {{
-        value: (name, cls = '') => `<svg${{cls ? ` class="${{cls}}"` : ''}} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${{Icons[name] || ''}}</svg>`
+        value: (name, cls = '') => `<svg${{cls ? ` class="${{cls}}"` : ''}} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="${{name}}">${{Icons[name] || ''}}</svg>`
     }});
     root.Icons = Icons;
+    // css/icon-motion.css plays an icon's click motion while its button has .is-clicked.
+    root.document?.addEventListener('click', event => {{
+        const target = event.target.closest?.('button, a, [role="button"], [role="radio"]');
+        if (!target || !target.querySelector('svg[data-lucide]')) return;
+        target.classList.remove('is-clicked');
+        void target.offsetWidth;
+        target.classList.add('is-clicked');
+        clearTimeout(target.iconClickTimer);
+        target.iconClickTimer = setTimeout(() => target.classList.remove('is-clicked'), 700);
+    }}, true);
 }})(typeof window !== 'undefined' ? window : globalThis);
 """)
     for page in HTML:

@@ -3,50 +3,60 @@
 (function (root) {
     'use strict';
     const Icons = {
-        "arrow-left-right": "<path d=\"M8 3 4 7l4 4\"/><path d=\"M4 7h16\"/><path d=\"m16 21 4-4-4-4\"/><path d=\"M20 17H4\"/>",
-        "chart-line": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"m19 9-5 5-4-4-3 3\"/>",
-        "check": "<path d=\"M20 6 9 17l-5-5\"/>",
-        "chevron-left": "<path d=\"m15 18-6-6 6-6\"/>",
-        "chevron-right": "<path d=\"m9 18 6-6-6-6\"/>",
-        "circle-alert": "<path d=\"M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z\"/><path d=\"M12 8L12 12\"/><path d=\"M12 16L12.01 16\"/>",
-        "circle-question-mark": "<path d=\"M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z\"/><path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\"/><path d=\"M12 17h.01\"/>",
-        "code": "<path d=\"m16 18 6-6-6-6\"/><path d=\"m8 6-6 6 6 6\"/>",
-        "coffee": "<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>",
-        "external-link": "<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>",
-        "grip-vertical": "<path d=\"M8 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\"/><path d=\"M8 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\"/><path d=\"M8 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\"/><path d=\"M14 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\"/><path d=\"M14 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\"/><path d=\"M14 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\"/>",
-        "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>",
-        "info": "<path d=\"M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>",
-        "keyboard": "<path d=\"M10 8h.01\"/><path d=\"M12 12h.01\"/><path d=\"M14 8h.01\"/><path d=\"M16 12h.01\"/><path d=\"M18 8h.01\"/><path d=\"M6 8h.01\"/><path d=\"M7 16h10\"/><path d=\"M8 12h.01\"/><path d=\"M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2Z\"/>",
-        "link": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\"/><path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\"/><path d=\"m9 15 6-6\"/>",
-        "locate-fixed": "<path d=\"M2 12L5 12\"/><path d=\"M19 12L22 12\"/><path d=\"M12 2L12 5\"/><path d=\"M12 19L12 22\"/><path d=\"M5 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z\"/><path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"/>",
-        "maximize": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3\"/><path d=\"M21 8V5a2 2 0 0 0-2-2h-3\"/><path d=\"M3 16v3a2 2 0 0 0 2 2h3\"/><path d=\"M16 21h3a2 2 0 0 0 2-2v-3\"/>",
-        "message-square": "<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"/>",
-        "minimize": "<path d=\"M8 3v3a2 2 0 0 1-2 2H3\"/><path d=\"M21 8h-3a2 2 0 0 1-2-2V3\"/><path d=\"M3 16h3a2 2 0 0 1 2 2v3\"/><path d=\"M16 21v-3a2 2 0 0 1 2-2h3\"/>",
-        "minus": "<path d=\"M5 12h14\"/>",
-        "monitor": "<path d=\"M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2Z\"/><path d=\"M8 21L16 21\"/><path d=\"M12 17L12 21\"/>",
-        "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>",
-        "music": "<path d=\"M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19\"/><path d=\"M15 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"/><path d=\"M3 19a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"/>",
-        "panel-left": "<path d=\"M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2Z\"/><path d=\"M9 3v18\"/>",
-        "panel-left-dashed": "<path d=\"M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2Z\"/><path d=\"M9 14v1\"/><path d=\"M9 19v2\"/><path d=\"M9 3v2\"/><path d=\"M9 9v1\"/>",
-        "panel-right": "<path d=\"M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2Z\"/><path d=\"M15 3v18\"/>",
-        "panel-top": "<path d=\"M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2Z\"/><path d=\"M3 9h18\"/>",
-        "panel-top-close": "<path d=\"M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2Z\"/><path d=\"M3 9h18\"/><path d=\"m9 16 3-3 3 3\"/>",
-        "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>",
-        "picture-in-picture-2": "<path d=\"M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4\"/><path d=\"M14 13h6a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-3a2 2 0 0 1 2 -2Z\"/>",
-        "pin": "<path d=\"M12 17v5\"/><path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\"/>",
-        "plus": "<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>",
-        "sliders-horizontal": "<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>",
-        "sun": "<path d=\"M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>",
-        "target": "<path d=\"M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z\"/><path d=\"M6 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><path d=\"M10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z\"/>",
-        "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>",
-        "volume-2": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"/><path d=\"M16 9a5 5 0 0 1 0 6\"/><path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\"/>",
-        "volume-x": "<path d=\"M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z\"/><path d=\"m16.5 14.5 5-5\"/><path d=\"m16.5 9.5 5 5\"/>",
-        "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>",
-        "zoom-in": "<path d=\"M3 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\"/><path d=\"M21 21L16.65 16.65\"/><path d=\"M11 8L11 14\"/><path d=\"M8 11L14 11\"/>",
-        "zoom-out": "<path d=\"M3 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\"/><path d=\"M21 21L16.65 16.65\"/><path d=\"M8 11L14 11\"/>"
+        "arrow-left-right": "<path d=\"M8 3 4 7l4 4\" pathLength=\"1\"/><path d=\"M4 7h16\" pathLength=\"1\"/><path d=\"m16 21 4-4-4-4\" pathLength=\"1\"/><path d=\"M20 17H4\" pathLength=\"1\"/>",
+        "chart-line": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" pathLength=\"1\"/><path d=\"m19 9-5 5-4-4-3 3\" pathLength=\"1\"/>",
+        "check": "<path d=\"M20 6 9 17l-5-5\" pathLength=\"1\"/>",
+        "chevron-left": "<path d=\"m15 18-6-6 6-6\" pathLength=\"1\"/>",
+        "chevron-right": "<path d=\"m9 18 6-6-6-6\" pathLength=\"1\"/>",
+        "chevron-up": "<path d=\"m18 15-6-6-6 6\" pathLength=\"1\"/>",
+        "circle-alert": "<path d=\"M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z\" pathLength=\"1\"/><path d=\"M12 8L12 12\" pathLength=\"1\"/><path d=\"M12 16L12.01 16\" pathLength=\"1\"/>",
+        "circle-question-mark": "<path d=\"M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z\" pathLength=\"1\"/><path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" pathLength=\"1\"/><path d=\"M12 17h.01\" pathLength=\"1\"/>",
+        "code": "<path d=\"m16 18 6-6-6-6\" pathLength=\"1\"/><path d=\"m8 6-6 6 6 6\" pathLength=\"1\"/>",
+        "coffee": "<path d=\"M10 2v2\" pathLength=\"1\"/><path d=\"M14 2v2\" pathLength=\"1\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\" pathLength=\"1\"/><path d=\"M6 2v2\" pathLength=\"1\"/>",
+        "external-link": "<path d=\"M15 3h6v6\" pathLength=\"1\"/><path d=\"M10 14 21 3\" pathLength=\"1\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" pathLength=\"1\"/>",
+        "grip-vertical": "<path d=\"M8 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\" pathLength=\"1\"/><path d=\"M8 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\" pathLength=\"1\"/><path d=\"M8 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\" pathLength=\"1\"/><path d=\"M14 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\" pathLength=\"1\"/><path d=\"M14 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\" pathLength=\"1\"/><path d=\"M14 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\" pathLength=\"1\"/>",
+        "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" pathLength=\"1\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" pathLength=\"1\"/>",
+        "info": "<path d=\"M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z\" pathLength=\"1\"/><path d=\"M12 16v-4\" pathLength=\"1\"/><path d=\"M12 8h.01\" pathLength=\"1\"/>",
+        "keyboard": "<path d=\"M10 8h.01\" pathLength=\"1\"/><path d=\"M12 12h.01\" pathLength=\"1\"/><path d=\"M14 8h.01\" pathLength=\"1\"/><path d=\"M16 12h.01\" pathLength=\"1\"/><path d=\"M18 8h.01\" pathLength=\"1\"/><path d=\"M6 8h.01\" pathLength=\"1\"/><path d=\"M7 16h10\" pathLength=\"1\"/><path d=\"M8 12h.01\" pathLength=\"1\"/><path d=\"M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2Z\" pathLength=\"1\"/>",
+        "link": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\" pathLength=\"1\"/><path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\" pathLength=\"1\"/><path d=\"m9 15 6-6\" pathLength=\"1\"/>",
+        "locate-fixed": "<path d=\"M2 12L5 12\" pathLength=\"1\"/><path d=\"M19 12L22 12\" pathLength=\"1\"/><path d=\"M12 2L12 5\" pathLength=\"1\"/><path d=\"M12 19L12 22\" pathLength=\"1\"/><path d=\"M5 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z\" pathLength=\"1\"/><path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\" pathLength=\"1\"/>",
+        "maximize": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3\" pathLength=\"1\"/><path d=\"M21 8V5a2 2 0 0 0-2-2h-3\" pathLength=\"1\"/><path d=\"M3 16v3a2 2 0 0 0 2 2h3\" pathLength=\"1\"/><path d=\"M16 21h3a2 2 0 0 0 2-2v-3\" pathLength=\"1\"/>",
+        "message-square": "<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\" pathLength=\"1\"/>",
+        "minimize": "<path d=\"M8 3v3a2 2 0 0 1-2 2H3\" pathLength=\"1\"/><path d=\"M21 8h-3a2 2 0 0 1-2-2V3\" pathLength=\"1\"/><path d=\"M3 16h3a2 2 0 0 1 2 2v3\" pathLength=\"1\"/><path d=\"M16 21v-3a2 2 0 0 1 2-2h3\" pathLength=\"1\"/>",
+        "minus": "<path d=\"M5 12h14\" pathLength=\"1\"/>",
+        "monitor": "<path d=\"M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2Z\" pathLength=\"1\"/><path d=\"M8 21L16 21\" pathLength=\"1\"/><path d=\"M12 17L12 21\" pathLength=\"1\"/>",
+        "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" pathLength=\"1\"/>",
+        "music": "<path d=\"M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19\" pathLength=\"1\"/><path d=\"M15 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\" pathLength=\"1\"/><path d=\"M3 19a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\" pathLength=\"1\"/>",
+        "panel-left": "<path d=\"M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2Z\" pathLength=\"1\"/><path d=\"M9 3v18\" pathLength=\"1\"/>",
+        "panel-left-dashed": "<path d=\"M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2Z\" pathLength=\"1\"/><path d=\"M9 14v1\" pathLength=\"1\"/><path d=\"M9 19v2\" pathLength=\"1\"/><path d=\"M9 3v2\" pathLength=\"1\"/><path d=\"M9 9v1\" pathLength=\"1\"/>",
+        "panel-right": "<path d=\"M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2Z\" pathLength=\"1\"/><path d=\"M15 3v18\" pathLength=\"1\"/>",
+        "panel-top": "<path d=\"M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2Z\" pathLength=\"1\"/><path d=\"M3 9h18\" pathLength=\"1\"/>",
+        "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" pathLength=\"1\"/><path d=\"m15 5 4 4\" pathLength=\"1\"/>",
+        "picture-in-picture-2": "<path d=\"M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4\" pathLength=\"1\"/><path d=\"M14 13h6a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-3a2 2 0 0 1 2 -2Z\" pathLength=\"1\"/>",
+        "pin": "<path d=\"M12 17v5\" pathLength=\"1\"/><path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\" pathLength=\"1\"/>",
+        "plus": "<path d=\"M5 12h14\" pathLength=\"1\"/><path d=\"M12 5v14\" pathLength=\"1\"/>",
+        "sliders-horizontal": "<path d=\"M10 5H3\" pathLength=\"1\"/><path d=\"M12 19H3\" pathLength=\"1\"/><path d=\"M14 3v4\" pathLength=\"1\"/><path d=\"M16 17v4\" pathLength=\"1\"/><path d=\"M21 12h-9\" pathLength=\"1\"/><path d=\"M21 19h-5\" pathLength=\"1\"/><path d=\"M21 5h-7\" pathLength=\"1\"/><path d=\"M8 10v4\" pathLength=\"1\"/><path d=\"M8 12H3\" pathLength=\"1\"/>",
+        "sun": "<path d=\"M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z\" pathLength=\"1\"/><path d=\"M12 2v2\" pathLength=\"1\"/><path d=\"M12 20v2\" pathLength=\"1\"/><path d=\"m4.93 4.93 1.41 1.41\" pathLength=\"1\"/><path d=\"m17.66 17.66 1.41 1.41\" pathLength=\"1\"/><path d=\"M2 12h2\" pathLength=\"1\"/><path d=\"M20 12h2\" pathLength=\"1\"/><path d=\"m6.34 17.66-1.41 1.41\" pathLength=\"1\"/><path d=\"m19.07 4.93-1.41 1.41\" pathLength=\"1\"/>",
+        "target": "<path d=\"M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z\" pathLength=\"1\"/><path d=\"M6 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\" pathLength=\"1\"/><path d=\"M10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z\" pathLength=\"1\"/>",
+        "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" pathLength=\"1\"/><path d=\"M12 9v4\" pathLength=\"1\"/><path d=\"M12 17h.01\" pathLength=\"1\"/>",
+        "volume-2": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\" pathLength=\"1\"/><path d=\"M16 9a5 5 0 0 1 0 6\" pathLength=\"1\"/><path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\" pathLength=\"1\"/>",
+        "volume-x": "<path d=\"M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z\" pathLength=\"1\"/><path d=\"m16.5 14.5 5-5\" pathLength=\"1\"/><path d=\"m16.5 9.5 5 5\" pathLength=\"1\"/>",
+        "x": "<path d=\"M18 6 6 18\" pathLength=\"1\"/><path d=\"m6 6 12 12\" pathLength=\"1\"/>",
+        "zoom-in": "<path d=\"M3 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\" pathLength=\"1\"/><path d=\"M21 21L16.65 16.65\" pathLength=\"1\"/><path d=\"M11 8L11 14\" pathLength=\"1\"/><path d=\"M8 11L14 11\" pathLength=\"1\"/>",
+        "zoom-out": "<path d=\"M3 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\" pathLength=\"1\"/><path d=\"M21 21L16.65 16.65\" pathLength=\"1\"/><path d=\"M8 11L14 11\" pathLength=\"1\"/>"
     };
     Object.defineProperty(Icons, 'svg', {
-        value: (name, cls = '') => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${Icons[name] || ''}</svg>`
+        value: (name, cls = '') => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-lucide="${name}">${Icons[name] || ''}</svg>`
     });
     root.Icons = Icons;
+    // css/icon-motion.css plays an icon's click motion while its button has .is-clicked.
+    root.document?.addEventListener('click', event => {
+        const target = event.target.closest?.('button, a, [role="button"], [role="radio"]');
+        if (!target || !target.querySelector('svg[data-lucide]')) return;
+        target.classList.remove('is-clicked');
+        void target.offsetWidth;
+        target.classList.add('is-clicked');
+        clearTimeout(target.iconClickTimer);
+        target.iconClickTimer = setTimeout(() => target.classList.remove('is-clicked'), 700);
+    }, true);
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -116,6 +116,11 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   refreshes it. Shapes are rewritten as `<path>` so existing icon CSS (written for paths) styles
   them. The logo, notation glyph and dimension symbols stay hand-drawn. The Options panel-mode
   row is stacked so its four choices fit.
+- Icon motion (`css/icon-motion.css`): each Lucide icon has a hover hint (mouse only) and, where a
+  click changes something, a click motion. `js/icons.js` marks a clicked control `.is-clicked` for
+  700 ms; rules key on `svg[data-lucide="name"]` and pick parts by their order in the icon (paths
+  carry `pathLength="1"` for draw-ins). Reduced motion stills it. Flipped icons (toolbar handle,
+  right-side panel handle) use the `rotate` property so hover transforms compose with the flip.
 - Top bar is an overlay (`.app-bar` fixed; `--app-bar-height` is always its height): spatial
   explorers run under it, the chart and other views and the docked panel start below it, so
   hiding or showing it never resizes or moves anything. A hidden bar comes back only when the
