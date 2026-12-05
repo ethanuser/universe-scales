@@ -31,6 +31,7 @@ function fixture() {
         scrollX: 11,
         scrollY: 29,
         restored: null,
+        Icons: { svg: name => `<svg>${name}</svg>` },
         scrollTo(x, y) { this.restored = [x, y]; }
     };
     const host = { classList: new Classes() };

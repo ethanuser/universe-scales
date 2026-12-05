@@ -60,17 +60,17 @@
 
         // Chart controls: the same stroke symbols as the rest of the toolbar.
         const chartIcons = {
-            'pan-left': ['Pan left', '<path d="M15 5 8 12l7 7"/>'],
-            'pan-right': ['Pan right', '<path d="M9 5l7 7-7 7"/>'],
-            'zoom-out': ['Zoom out (Ctrl + scroll)', '<path d="M6 12h12"/>'],
-            'zoom-in': ['Zoom in (Ctrl + scroll)', '<path d="M6 12h12M12 6v12"/>'],
-            reset: ['Reset view', '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>']
+            'pan-left': ['Pan left', 'chevron-left'],
+            'pan-right': ['Pan right', 'chevron-right'],
+            'zoom-out': ['Zoom out (Ctrl + scroll)', 'minus'],
+            'zoom-in': ['Zoom in (Ctrl + scroll)', 'plus'],
+            reset: ['Reset view', 'house']
         };
         document.querySelectorAll('.zoom-btn[data-action]').forEach(button => {
-            const [label, path] = chartIcons[button.dataset.action] || [];
+            const [label, name] = chartIcons[button.dataset.action] || [];
             if (!label) return;
             button.title = label;
-            button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${path}</svg>`;
+            button.innerHTML = window.Icons.svg(name);
         });
         $('options-close')?.addEventListener('click', () => setDrawer(false));
         backdrop.addEventListener('click', () => setDrawer(false));
@@ -1007,16 +1007,15 @@
         let chartPanelToggle = null;
         const chartSearch = (() => {
             const chevron = '<span class="dimension-browser-toggle__chevron" aria-hidden="true"></span>';
-            const arrow = path => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${path}" /></svg>`;
             const wrap = document.createElement('div');
             wrap.className = 'experience-toolbar chart-toolbar';
             wrap.innerHTML = `<div class="experience-toolbar__main">
                 <button type="button" class="experience-panel-button" title="Show or hide the description panel (P)" aria-label="Description panel" aria-pressed="true">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" /><path d="M9 4v16" /></svg></button>
+                    ${window.Icons.svg('panel-left')}</button>
                 <div class="experience-picker">
                 <button type="button" class="experience-picker-toggle" aria-expanded="false" title="Search items (/)"><span>Choose an item</span>${chevron}</button>
-                <button type="button" class="experience-nav-button" data-step="-1" title="Previous item (←)">${arrow('M15 5 8 12l7 7')}</button>
-                <button type="button" class="experience-nav-button" data-step="1" title="Next item (→)">${arrow('M9 5l7 7-7 7')}</button>
+                <button type="button" class="experience-nav-button" data-step="-1" title="Previous item (←)">${window.Icons.svg('chevron-left')}</button>
+                <button type="button" class="experience-nav-button" data-step="1" title="Next item (→)">${window.Icons.svg('chevron-right')}</button>
                 <div class="experience-picker-panel" hidden>
                     <input class="experience-picker-search" type="search" placeholder="Search by name, initials or keyword" aria-label="Search items" autocomplete="off" spellcheck="false">
                     <div class="status-legend"></div>
@@ -1231,7 +1230,7 @@
             hint.innerHTML = (touch
                 ? '<span><b>Pinch</b> to zoom</span><span><b>Drag</b> to pan</span><span><b>Tap</b> to select</span>'
                 : '<span><b>Scroll</b> to zoom</span><span><b>Drag</b> to pan</span><span><b>Click</b> to select</span><span><kbd>?</kbd> shortcuts</span>') +
-                '<button type="button" aria-label="Dismiss" title="Dismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>';
+                '<button type="button" aria-label="Dismiss" title="Dismiss">' + window.Icons.svg('x') + '</button>';
             const dismiss = () => {
                 storage.set('scale-hint-seen', '1');
                 hint.remove();

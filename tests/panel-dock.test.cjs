@@ -35,6 +35,7 @@ function load(stored = {}, width = 1280) {
     const timers = [];
     const window = {
         innerWidth: width, innerHeight: 800, addEventListener() {}, opened: [],
+        Icons: { svg: name => `<svg>${name}</svg>` },
         open(url) { const popup = { url, closed: false, close() { this.closed = true; }, addEventListener() {} }; this.opened.push(popup); return popup; }
     };
     const context = {
