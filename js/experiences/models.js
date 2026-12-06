@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from '../vendor/three/addons/libs/meshopt_decoder.module.js';
 import { mergeGeometries } from '../vendor/three/addons/utils/BufferGeometryUtils.js';
 import { clone } from '../vendor/three/addons/utils/SkeletonUtils.js';
 import { RoomEnvironment } from '../vendor/three/addons/environments/RoomEnvironment.js';
@@ -23,28 +24,50 @@ const models = new ModelCache({ maxEntries: 64, maxBytes: 192 * MIB,
     measure: modelBytes, dispose: releaseModelResources });
 const sourceQueue = [];
 let sourceLoads = 0;
+// The focused item's model (ModelStage.focus, ModelPreview.show) jumps the queue and may
+// start in one slot beyond the usual four, so neighbours and prefetches never delay it.
+let focusedSource = null;
+const SOURCE_SLOTS = 4;
+function pumpSources() {
+    while (sourceQueue.length && sourceLoads < SOURCE_SLOTS + (sourceQueue[0].key === focusedSource ? 1 : 0)) {
+        const task = sourceQueue.shift();
+        if (!models.records.get(task.key)?.pins) { task.resolve(null); continue; }
+        sourceLoads++;
+        Promise.resolve().then(task.create).then(task.resolve, task.reject).finally(() => {
+            sourceLoads--; pumpSources();
+        });
+    }
+}
 function queueSource(key, create) {
-    const pump = () => {
-        while (sourceLoads < 4 && sourceQueue.length) {
-            const task = sourceQueue.shift();
-            if (!models.records.get(task.key)?.pins) { task.resolve(null); continue; }
-            sourceLoads++;
-            Promise.resolve().then(task.create).then(task.resolve, task.reject).finally(() => {
-                sourceLoads--; pump();
-            });
-        }
-    };
     return new Promise((resolve, reject) => {
-        sourceQueue.push({ key, create, resolve, reject });
+        const task = { key, create, resolve, reject };
+        if (key === focusedSource) sourceQueue.unshift(task); else sourceQueue.push(task);
         // acquire() installs the lease pin before a queued load can start.
-        Promise.resolve().then(pump);
+        Promise.resolve().then(pumpSources);
     });
 }
-const registry = fetch('content/visualizations/models.json', { cache: 'no-cache' })
-    .then(r => r.ok ? r.json() : { models: [] }).catch(() => ({ models: [] }));
+function focusSource(key) {
+    if (key === focusedSource) return;
+    focusedSource = key;
+    const index = sourceQueue.findIndex(task => task.key === key);
+    if (index > 0) sourceQueue.unshift(...sourceQueue.splice(index, 1));
+    if (index >= 0) Promise.resolve().then(pumpSources);
+}
+const fetchJson = (url, fallback) => fetch(url, { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : fallback).catch(() => fallback);
+// Compressed copies (scripts/compress_web_models.mjs) join their entries as `web` while they
+// were built from the current source GLB; otherwise the entry loads its source.
+const registry = Promise.all([fetchJson('content/visualizations/models.json', { models: [] }),
+    fetchJson('content/visualizations/models-web.json', { models: {} })]).then(([data, copies]) => {
+    for (const entry of data.models || []) {
+        const web = copies.models?.[entry.src];
+        if (web && entry.sha256 && web.source_sha256 === entry.sha256) entry.web = web;
+    }
+    return data;
+});
 const moleculeData = fetch('content/visualizations/molecules.json', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : null).catch(() => null);
-const loader = new GLTFLoader();
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const cross2D = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
 function convexHull(points) {
     if (points.length < 3) return points;
@@ -199,16 +222,23 @@ function cheapenMaterials(root) {
         }
     });
 }
+// The compressed copy when there is a current one, else the source GLB. The content hash
+// busts browser caches whenever a file changes.
+function modelUrl(entry) {
+    const web = entry.sha256 && entry.web?.source_sha256 === entry.sha256 ? entry.web : null;
+    if (web) return `${web.src}?v=${web.sha256.slice(0, 12)}`;
+    return entry.sha256 ? `${entry.src}?v=${entry.sha256.slice(0, 12)}` : entry.src;
+}
+// Entries may share a GLB but differ in presentation (e.g. a recolored Sun).
+const sourceKey = entry => entry.id || entry.src;
 function acquireModel(entry) {
-    // Entries may share a GLB but differ in presentation (e.g. a recolored Sun).
-    const key = entry.id || entry.src;
+    const key = sourceKey(entry);
     return models.acquire(key, () => queueSource(key, () => (entry.procedural === 'molecule'
         ? moleculeData.then(data => data?.models?.[entry.molecule]
             ? { scene: moleculeScene(data.models[entry.molecule]) } : null)
         : entry.procedural ? Promise.resolve({ scene: entry.procedural === 'angular-machine'
             ? angularScene(entry.angular_kind) : proceduralScene(entry.procedural, entry) })
-            // The content hash busts browser caches whenever a model file changes.
-            : loader.loadAsync(entry.sha256 ? `${entry.src}?v=${entry.sha256.slice(0, 12)}` : entry.src)).then(gltf => {
+            : loader.loadAsync(modelUrl(entry))).then(gltf => {
         if (!gltf) return null;
         let scene = gltf.scene;
         const original = retainModelResources(scene);
@@ -383,6 +413,7 @@ export class ModelPreview {
         if (token !== this.token) return null;
         this.entry = overrideEntry(dimension, name, this.baseEntry);
         if (!this.entry) { this.setStatus('No 3D model for this item. The explorer shows its photo.'); this.render(); return null; }
+        focusSource(sourceKey(this.entry));
         const lease = acquireModel(this.entry);
         this.lease = lease;
         const model = await lease.promise.catch(() => null);
@@ -753,6 +784,11 @@ export class ModelStage {
         this.scene.environment = studio ? this.environment() : null;
         this.scene.environmentIntensity = 0.3;
         this.renderer.toneMapping = studio ? THREE.NeutralToneMapping : THREE.NoToneMapping;
+    }
+    // The item the explorer is centred on: its model loads ahead of neighbours and prefetches.
+    focus(item) {
+        const entry = item && !this.unavailable ? this.entry(item) : null;
+        if (entry) focusSource(sourceKey(entry));
     }
     // Start loading an item's model without drawing it, so it is parsed, on the GPU and
     // ready by the time it scrolls or zooms into view. Returns true once it is ready.

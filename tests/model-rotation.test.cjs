@@ -21,7 +21,8 @@ const context = {
             fromBufferAttribute(attribute, index) { return this.set(...attribute.vertices[index]); }
         }
     },
-    GLTFLoader: class {},
+    GLTFLoader: class { setMeshoptDecoder() { return this; } },
+    MeshoptDecoder: {},
     // Imports are stripped; no procedural scenes in these registry tests.
     proceduralModels: {},
     clone: value => value,

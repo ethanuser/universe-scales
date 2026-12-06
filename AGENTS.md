@@ -1,5 +1,28 @@
 # Agent Handoff Guide
 
+## 2026-12-05 Compressed web copies of the models (Claude)
+
+- GitHub Pages serves GLBs at roughly 100-500 KB/s, so a view's ~8 neighbouring models took 9-20 s each.
+  `scripts/compress_web_models.mjs` writes a copy of every registered GLB to
+  `content/visualizations/models-web/` (gltf-transform 4.5.1: textures resized to at most 2048 px and
+  WebP q88, geometry quantized and `EXT_meshopt_compression`). 265 sources: 179.1 MB, served 56.1 MB.
+  Six small or already-dense models keep no copy (null in the manifest); a copy must save 10%.
+- The sources in `content/visualizations/models/` and `models.json` are unchanged; the sources stay
+  decoder-free for their builders, `fetch_model_assets.py --verify`, the geometry audits and the Python
+  tests (which also compare registry entries to handoff entries exactly, so copies are not recorded
+  there). `content/visualizations/models-web.json` maps each source path to
+  `{ src, bytes, sha256, source_sha256 }`. `models.js` joins a copy to its entry only while
+  `source_sha256` equals the entry's `sha256`, so a rebuilt model whose copy was not refreshed falls
+  back to its source. After changing a GLB run `node scripts/compress_web_models.mjs` (only stale copies
+  are rebuilt; `--check` lists them).
+- `GLTFLoader` gets the vendored three r180 `MeshoptDecoder` (`js/vendor/three/addons/libs/`).
+- Load order: `queueSource` still runs four loads, but the focused item's model (`ModelStage.focus`, called
+  from spatial.js and motion.js `render`, and `ModelPreview.show`) goes to the front of the queue and may
+  start in a fifth slot.
+- Checked: all 259 copies render beside their sources with the same bounds (within 8e-5 of the extent)
+  and a mean pixel difference of at most 3.8/255; transmission (wine bottle, housefly), skins, the
+  animated shuttle and the point clouds survive. `tests/web-models.test.cjs` checks the copies' hashes.
+
 ## 2026-12-05 Depth look for the radial explorers (Claude)
 
 - Owner's chosen default for Length, Area and Volume (`js/experiences/depth-lab.js`): mild lens (camera 700
@@ -1559,6 +1582,7 @@ node --test tests/*.test.cjs tests/*.test.mjs
 ./venv/bin/python -m unittest discover -s tests -p "test_*.py"   # venv deps: requirements.txt
 python3 scripts/fetch_model_assets.py --verify
 python3 scripts/bump_versions.py --check
+node scripts/compress_web_models.mjs --check
 node scripts/model_lab.cjs audit
 ```
 

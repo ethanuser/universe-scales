@@ -922,6 +922,7 @@
             // The radial layout's center in viewBox units: it moves with a pan.
             const radialOrigin = radialPan && { x: 500 - radialPan.x * radialUnit, y: ScaleJourney.RADIAL_CENTER_Y + radialPan.y * radialUnit };
             ctx.stage.replaceChildren(); modelStage?.begin(zoom.value, radial ? 500 - ScaleJourney.RADIAL_CENTER_Y : undefined, radialOrigin);
+            if (modelStage?.registryReady) modelStage.focus(ctx.item);
             const view = viewport(ctx);
             const sky = ramp(zoom.value, [
                 [-4, [255, 255, 255]],
