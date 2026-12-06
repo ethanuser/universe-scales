@@ -28,94 +28,88 @@
     const sup = n => String(n).split('').map(c => SUP[c]).join('');
     const cells = pairs => pairs.map(([k, v]) => `<span class="ix-k">${k}</span><span class="ix-v">${v}</span>`).join('');
 
-    // Planck length: why a shorter probe stops helping. Seeing a distance λ takes a photon of
-    // wavelength λ, energy hc/λ; that energy has a black-hole radius 2G(hc/λ)/c⁴, which grows as λ
-    // shrinks. On a log-log graph the two are straight lines that cross near the Planck length.
-    // Styled after the Nature figure guide: theme ink, neutral axes, two accents for the two
-    // quantities, every element labelled in place.
-    IX.register('planck-probe', (fig, { svg, s, slider, caption, readout, sci }) => {
-        const W = 260, H = 206;
-        const view = svg(W, H, 'Log-log graph: probe wavelength falls and the black-hole radius of its energy rises until they cross near the Planck length');
-        fig.append(view);
-        const L = 40, R = 252, T = 8, B = 160, from = -40, to = -16;
-        const X = e => L + (e - from) / (to - from) * (R - L);
-        const Y = e => B - (e - from) / (to - from) * (B - T);
-        const k = log10(2 * C.G * C.h / C.c ** 3);            // log rₛ = k − log λ
-        const cross = k / 2;                                    // where rₛ = λ
+    // Planck length: why looking closer stops working. Seeing a size takes light whose wave is
+    // that short, and shorter waves carry more energy. The black hole that energy would make grows
+    // as the wave shrinks; the two sizes meet near the Planck length. The figure uses only the
+    // words the prose has just introduced (wave, energy, black hole) and sits inside the prose.
+    IX.register('planck-probe', (fig, { svg, s, slider, readout, math, tex, sciTex, sci }) => {
+        const W = 260, H = 150;
+        const stage = document.createElement('div');
+        stage.className = 'ix-stage';
+        const view = svg(W, H, 'A light wave in a window, and a number line where the wave and the black hole its energy would make meet near the Planck length');
+        stage.append(view);
+        fig.append(stage);
+
+        // a. The window: one wave of the light, drawn the same size at every step, so the black
+        // hole is shown at its true size relative to the wave (invisible until the last steps).
+        const fx = 70, fy = 4, fw = 120, fh = 54;
         const id = `ix-clip-${Math.random().toString(36).slice(2, 8)}`;
-        const clip = s(s(view, 'defs'), 'clipPath', { id });
-        s(clip, 'rect', { x: L, y: T, width: R - L, height: B - T });
-
-        // The region where the horizon is larger than the wavelength.
-        s(view, 'rect', { x: L, y: T, width: X(cross) - L, height: B - T, class: 'ix-zone' });
-        s(view, 'text', { x: L + 5, y: T + 14, class: 'ix-zone-label' }, 'probe');
-        s(view, 'text', { x: L + 5, y: T + 26, class: 'ix-zone-label' }, 'collapses');
-
-        // Axes, ticks every 2 decades, labels every 6.
-        s(view, 'path', { d: `M${L} ${T}V${B}H${R}`, class: 'ix-axis' });
-        for (let e = from; e <= to; e += 2) {
-            const major = (e - from) % 6 === 0;
-            s(view, 'line', { x1: X(e), x2: X(e), y1: B, y2: B + (major ? 4 : 2.5), class: 'ix-axis' });
-            s(view, 'line', { x1: L, x2: L - (major ? 4 : 2.5), y1: Y(e), y2: Y(e), class: 'ix-axis' });
-            if (!major) continue;
-            s(view, 'text', { x: X(e), y: B + 16, class: 'ix-tick', 'text-anchor': 'middle' }, `10${sup(e)}`);
-            s(view, 'text', { x: L - 6, y: Y(e) + 3.5, class: 'ix-tick', 'text-anchor': 'end' }, `10${sup(e)}`);
+        s(s(s(view, 'defs'), 'clipPath', { id }), 'rect', { x: fx, y: fy, width: fw, height: fh });
+        s(view, 'rect', { x: fx, y: fy, width: fw, height: fh, class: 'ix-window' });
+        const inner = s(view, 'g', { 'clip-path': `url(#${id})` });
+        let d = '';
+        for (let i = 0; i <= 80; i += 1) {
+            const t = i / 80;
+            d += `${i ? 'L' : 'M'}${(fx + t * fw).toFixed(1)} ${(fy + fh / 2 - Math.sin(t * 2 * Math.PI) * fh * 0.3).toFixed(1)}`;
         }
-        const xl = s(view, 'text', { x: (L + R) / 2, y: B + 36, class: 'ix-axis-label', 'text-anchor': 'middle' }, 'Probe wavelength, ');
-        s(xl, 'tspan', { 'font-style': 'italic' }, 'λ');
-        s(xl, 'tspan', {}, ' (m)');
-        s(view, 'text', { x: 0, y: 0, class: 'ix-axis-label', 'text-anchor': 'middle', transform: `translate(10 ${(T + B) / 2}) rotate(-90)` }, 'Length (m)');
+        s(inner, 'path', { d, class: 'ix-wave-line' });
+        const hole = s(inner, 'circle', { cx: fx + fw / 2, cy: fy + fh / 2, r: 0, class: 'ix-hole' });
+        // A bracket under the window: it is one wave long.
+        s(view, 'path', { d: `M${fx} ${fy + fh + 4}v4H${fx + fw}v-4`, class: 'ix-bracket' });
+        const windowLabel = s(view, 'text', { x: fx + fw / 2, y: fy + fh + 19, class: 'ix-note ix-window-label', 'text-anchor': 'middle' }, 'one wave of the light');
 
-        // The two lines, clipped to the plot.
-        const lines = s(view, 'g', { 'clip-path': `url(#${id})` });
-        s(lines, 'line', { x1: X(from), y1: Y(from), x2: X(to), y2: Y(to), class: 'ix-line ix-line--wave' });
-        s(lines, 'line', { x1: X(from), y1: Y(k - from), x2: X(k - from), y2: Y(from), class: 'ix-line ix-line--hole' });
-        const wl = s(view, 'text', { x: X(-24) - 6, y: Y(-24) - 6, class: 'ix-line-label ix-line-label--wave', 'text-anchor': 'end' });
-        s(wl, 'tspan', {}, 'wavelength ');
-        s(wl, 'tspan', { 'font-style': 'italic' }, 'λ');
-        const hl = s(view, 'text', { x: X(-31.6) + 4, y: Y(k + 31.6) - 6, class: 'ix-line-label ix-line-label--hole' });
-        s(hl, 'tspan', {}, 'horizon radius ');
-        s(hl, 'tspan', { 'font-style': 'italic' }, 'r');
-        s(hl, 'tspan', { 'baseline-shift': 'sub', 'font-size': '75%' }, 's');
-
-        // Where they meet, and where the LHC sits for scale.
-        s(view, 'line', { x1: X(cross), x2: X(cross), y1: T + 18, y2: Y(cross), class: 'ix-guide' });
-        s(view, 'circle', { cx: X(cross), cy: Y(cross), r: 2.6, class: 'ix-meet' });
-        s(view, 'text', { x: X(cross) + 4, y: T + 12, class: 'ix-note' }, 'Planck scale');
+        // b. The number line, in metres; each labelled step is ten billion times smaller.
+        const from = -55, to = -15, L = 14, R = W - 14, ay = 112;
+        const X = e => L + (e - from) / (to - from) * (R - L);
+        s(view, 'line', { x1: L, x2: R, y1: ay, y2: ay, class: 'ix-axis' });
+        const ticks = document.createElement('div');
+        ticks.className = 'ix-ticks';
+        for (let e = -50; e <= to; e += 5) {
+            const major = e % 10 === 0;
+            s(view, 'line', { x1: X(e), x2: X(e), y1: ay, y2: ay + (major ? 5 : 3), class: 'ix-axis' });
+            if (!major) continue;
+            const t = document.createElement('span');
+            t.style.left = `${(X(e) / W * 100).toFixed(2)}%`;
+            t.style.top = `${((ay + 7) / H * 100).toFixed(2)}%`;
+            t.innerHTML = tex(`10^{${e}}`, `10^${e}`);
+            ticks.append(t);
+        }
+        stage.append(ticks);
+        const unit = s(view, 'text', { x: R, y: ay + 34, class: 'ix-note', 'text-anchor': 'end' }, 'meters');
+        // Fixed landmarks above the line.
+        const lP = log10(Math.sqrt(C.hbar * C.G / C.c ** 3));
         const lhc = log10(C.h * C.c / (13.6e3 * C.GeV));
-        s(view, 'line', { x1: X(lhc), x2: X(lhc), y1: B, y2: B - 6, class: 'ix-axis' });
-        s(view, 'text', { x: X(lhc), y: B - 9, class: 'ix-note', 'text-anchor': 'middle' }, 'LHC');
-
-        // The cursor for the chosen wavelength.
-        const cursor = s(view, 'line', { y1: T, y2: B, class: 'ix-cursor' });
-        const dotWave = s(view, 'circle', { r: 3.2, class: 'ix-dot ix-dot--wave' });
-        const dotHole = s(view, 'circle', { r: 3.2, class: 'ix-dot ix-dot--hole' });
+        for (const [e, label] of [[lP, 'Planck length'], [lhc, 'LHC']]) {
+            s(view, 'line', { x1: X(e), x2: X(e), y1: ay - 6, y2: ay, class: 'ix-landmark' });
+            s(view, 'text', { x: X(e), y: ay - 10, class: 'ix-note', 'text-anchor': 'middle' }, label);
+        }
+        const dotWave = s(view, 'circle', { cy: ay, r: 4, class: 'ix-dot ix-dot--wave' });
+        const dotHole = s(view, 'circle', { cy: ay, r: 4, class: 'ix-dot ix-dot--hole' });
 
         const out = readout(fig);
+        // The blue size is the slider's own value; the readout gives the red one.
+        out.innerHTML = '<span class="ix-k"><i class="ix-swatch ix-swatch--hole"></i>Black hole it would make</span><span class="ix-v"></span>';
+        const holeOut = out.querySelector('.ix-v');
+        out.removeAttribute('aria-live');
+
         slider(fig, {
-            label: 'Probe wavelength', min: 16, max: 40, step: 0.05, value: 19,
-            format: v => `${sci(10 ** -v, 2)} m`,
+            label: 'Size you want to see', min: 15, max: 36, step: 0.05, value: 19,
+            texFormat: v => [`${sciTex(10 ** -v, 2)}\\ \\mathrm{m}`, `${sci(10 ** -v, 2)} m`],
             onInput: v => {
                 const e = -v, lambda = 10 ** e;
-                const energy = C.h * C.c / lambda;
-                const rs = 2 * C.G * energy / C.c ** 4;
-                const cx = X(e).toFixed(1);
-                cursor.setAttribute('x1', cx); cursor.setAttribute('x2', cx);
-                dotWave.setAttribute('cx', cx); dotWave.setAttribute('cy', Y(e).toFixed(1));
-                const yh = Y(k - e);
-                dotHole.setAttribute('cx', cx); dotHole.setAttribute('cy', yh.toFixed(1));
-                dotHole.style.opacity = yh > B + 0.5 || yh < T - 0.5 ? 0 : 1;
-                fig.classList.toggle('is-past', rs >= lambda);
-                out.innerHTML = cells([
-                    ['Photon energy', `${sci(energy / C.GeV)} GeV`],
-                    ['<i class="ix-swatch ix-swatch--hole"></i>Horizon radius', `${sci(rs)} m`],
-                    ['Horizon ÷ <i>λ</i>', sci(rs / lambda)]
-                ]);
+                const rs = 2 * C.G * (C.h * C.c / lambda) / C.c ** 4;
+                const ratio = rs / lambda;
+                hole.setAttribute('r', Math.min(ratio * fw, fw).toFixed(2));
+                const past = ratio >= 0.5;
+                fig.classList.toggle('is-past', past);
+                windowLabel.textContent = past ? 'swallowed by its own black hole' : 'one wave of the light';
+                dotWave.setAttribute('cx', X(e).toFixed(1));
+                const eh = log10(rs);
+                dotHole.setAttribute('cx', X(Math.max(from, eh)).toFixed(1));
+                dotHole.style.opacity = eh < from ? 0.35 : 1;
+                math(holeOut, `${sciTex(rs, 2)}\\ \\mathrm{m}`, `${sci(rs, 2)} m`);
             }
         });
-        caption(fig, 'Seeing a smaller distance takes a shorter, more energetic photon. Near the Planck length that '
-            + 'energy would make a black hole as wide as the wavelength, hiding what it was meant to show. '
-            + 'A thought experiment, far beyond any collider.');
     });
 
     // Weak force range: a force carried by a massive particle (the W boson) dies off

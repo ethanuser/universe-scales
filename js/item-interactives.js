@@ -20,6 +20,7 @@
         fig.className = 'item-interactive';
         fig.dataset.interactive = key;
         try { mount(fig, { item, app, ...helpers }); } catch (error) { console.error(error); return null; }
+        root.UnitMath?.hydrate(fig);
         // The sources behind the figure's caption: facts.interactive_sources, same fields as citations.
         const sources = (item.facts?.interactive_sources || []).filter(c => /^https?:/.test(c.url || ''));
         if (sources.length) {
@@ -73,7 +74,7 @@
         return node;
     }
     // A labelled slider row; returns the input.
-    function slider(fig, { label, min, max, step, value, onInput, format }) {
+    function slider(fig, { label, min, max, step, value, onInput, format, texFormat }) {
         // The name and current value on one line, the slider full width under them.
         const row = document.createElement('label');
         row.className = 'item-interactive__control';
@@ -87,7 +88,13 @@
         out.className = 'item-interactive__value';
         row.append(name, out, input);
         fig.append(row);
-        const update = () => { const v = Number(input.value); out.textContent = format ? format(v) : v; onInput(v); };
+        // texFormat(v) gives [tex, plain]: the value is typeset like the card's other numbers.
+        const update = () => {
+            const v = Number(input.value);
+            if (texFormat) math(out, ...texFormat(v));
+            else out.textContent = format ? format(v) : v;
+            onInput(v);
+        };
         input.addEventListener('input', update);
         requestAnimationFrame(update);
         return input;
@@ -106,7 +113,25 @@
         fig.append(node);
         return node;
     }
-    const helpers = { sci, svg, s, slider, caption, readout };
+    // Math in the figure, in MathJax like the rest of the card. math() is for values that change
+    // (only the ×10ⁿ part and unit are typeset; digits are set in the math font); tex() is a
+    // placeholder for fixed labels, typeset once by hydrate(fig).
+    const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+    function math(el, texString, plain) {
+        if (root.UnitMath) root.UnitMath.show(el, texString, esc(plain ?? texString));
+        else el.textContent = plain ?? texString;
+    }
+    const tex = (texString, plain) => `<span class="unit-math" data-tex="${esc(texString)}">${esc(plain ?? texString)}</span>`;
+    // 1.23 × 10⁻²⁰ as TeX, three figures.
+    function sciTex(value, digits = 3) {
+        if (!Number.isFinite(value) || value === 0) return String(value);
+        let e = Math.floor(Math.log10(Math.abs(value)));
+        let mant = value / 10 ** e;
+        if (Math.abs(Number(mant.toFixed(digits - 1))) >= 10) { mant /= 10; e += 1; }
+        if (e >= -2 && e <= 4) return String(Number(value.toPrecision(digits)));
+        return `${mant.toFixed(digits - 1)}\\times 10^{${e}}`;
+    }
+    const helpers = { sci, sciTex, svg, s, slider, caption, readout, math, tex };
 
     root.ItemInteractives = { register, figure, keyOf, helpers };
 })(typeof window !== 'undefined' ? window : globalThis);

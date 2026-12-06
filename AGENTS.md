@@ -172,6 +172,14 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   horizon radius. The other four pilot figures keep the old dark panel through a CSS
   `:not([data-interactive='planck-probe'])` block until they are redrawn the same way; remove the
   block when the last one is done.
+- Lay-reader rewrite of Planck length (owner, 2026-12-05): the prose explains in plain words and
+  leads into the figure, which sits inside the prose (`[^figure]` paragraph) and uses only the
+  words the text has introduced; every number in the figure is MathJax (`math()` for changing
+  values via UnitMath.show, `tex()` placeholders for fixed labels, `sciTex`). The derivation is
+  worked steps (`{say, tex, cite}`) rendered as a numbered list, equations in display style,
+  broken onto `aligned` rows so nothing scrolls sideways. Prose stays HTML text with inline math,
+  not all-LaTeX (links, citation chips, wrapping and screen readers depend on it). This prose
+  was written by Claude, not the Gemini step; the other pilot items still need the same pass.
 
 ## 2026-12-04 description panel modes (Claude)
 

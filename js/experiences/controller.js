@@ -750,8 +750,14 @@
             if (panelCloser) this.detail.prepend(panelCloser);
             // The 3D model's note, sources, steps and code are one of the bar's folds.
             // An interactive figure (js/item-interactives.js) sits between the prose and the bar.
+            // The prose places it with a paragraph of just [^figure]; otherwise it follows the prose.
             const interactive = root.ItemInteractives?.figure(item, this.app);
-            if (interactive) this.detail.append(interactive);
+            const slot = [...prose.querySelectorAll('p')].find(p => p.textContent.trim() === '[^figure]');
+            if (interactive && slot) slot.replaceWith(interactive);
+            else {
+                slot?.remove();
+                if (interactive) this.detail.append(interactive);
+            }
             const bar = evidence?.bar(item, this.app, model);
             if (bar) {
                 this.detail.append(bar.row, ...bar.folds);
