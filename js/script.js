@@ -920,15 +920,19 @@ class UniversalScales {
         const symbol = base?.symbol || '';
         const standard = Number(item?.facts?.uncertainty?.standard);
         const full = this.fullDecimal(baseValue, standard);
+        // The source of the uncertainty, as a superscript that jumps to it in Sources.
+        const citeId = item?.facts?.uncertainty?.cite;
+        const source = citeId != null && window.ItemEvidence?.citationsOf(item).find(c => String(c.id) === String(citeId));
+        const cite = source ? window.ItemEvidence.sourceRef(source).outerHTML : '';
         const rows = [];
         if (full) {
             const note = standard > 0 ? 'The number in brackets is the standard uncertainty in the last digits.' : 'The value as stored, every digit.';
-            rows.push(`<span class="unit-precision__full" title="${note}"><span class="unit-list__name">${standard > 0 ? 'Every digit, with uncertainty' : 'Every digit'}</span>` +
+            rows.push(`<span class="unit-precision__full" title="${note}"><span class="unit-list__name">${standard > 0 ? 'Every digit, with uncertainty' : 'Every digit'}${standard > 0 ? cite : ''}</span>` +
                 `<span class="unit-precision__digits">${full}${symbol ? `\u2009${this.escapeHtml(symbol)}` : ''}</span></span>`);
         }
         if (standard > 0) {
             rows.push(`<span class="unit-list__value">${this.formatQuantity(standard, symbol, 1).html}</span>` +
-                '<span class="unit-list__name">standard uncertainty</span>');
+                `<span class="unit-list__name">standard uncertainty${cite}</span>`);
             const relative = standard / Math.abs(Number(baseValue));
             // Prefixes notation has no prefix for a pure number, so it reads in parts per million.
             const relativeQ = this.notationMode === 'si' ? this.formatQuantity(relative * 1e6, 'ppm', 1) : this.formatQuantity(relative, '', 1);
@@ -1540,8 +1544,9 @@ class UniversalScales {
         globalThis.UnitMath?.hydrate(tooltipValueElement);
         if (evidenceBar) {
             descriptionElement.append(evidenceBar.row, ...evidenceBar.folds);
-            for (const fold of evidenceBar.folds) this.typesetMathIfReady(fold);
+            this.typesetMathIfReady(evidenceBar.row);
             evidence.install(this.tooltip);
+            evidence.restoreOpen?.(descriptionElement);
         }
         this.experiences?.addTooltip(item, descriptionElement);
         const sourceLink = this.tooltip.querySelector('.tooltip-source');

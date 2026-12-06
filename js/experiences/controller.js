@@ -762,7 +762,7 @@
             const bar = evidence?.bar(item, this.app, model);
             if (bar) {
                 this.detail.append(bar.row, ...bar.folds);
-                for (const fold of bar.folds) this.app.typesetMathIfReady(fold);
+                this.app.typesetMathIfReady(bar.row);
             }
             evidence?.install(this.detail);
             evidence?.restoreOpen?.(this.detail);
