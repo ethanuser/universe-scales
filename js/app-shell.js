@@ -885,6 +885,21 @@
             try { localStorage.setItem('scale-bar-auto', String(barAuto)); } catch {}
         });
         markBarChoice();
+        // 3D quality (read by the 3D explorers): auto, high or low, kept per browser.
+        const qualityChoice = $('quality-toggle');
+        let qualityMode = 'auto';
+        try { qualityMode = localStorage.getItem('scale-quality') || 'auto'; } catch {}
+        const markQuality = () => qualityChoice?.querySelectorAll('button').forEach(option =>
+            option.setAttribute('aria-checked', String(option.dataset.value === qualityMode)));
+        qualityChoice?.addEventListener('click', event => {
+            const option = event.target.closest('button');
+            if (!option) return;
+            qualityMode = option.dataset.value;
+            markQuality();
+            try { localStorage.setItem('scale-quality', qualityMode); } catch {}
+            window.dispatchEvent(new CustomEvent('scale-quality', { detail: qualityMode }));
+        });
+        markQuality();
 
         // --- Resizable panels -------------------------------------------------------------
         // Drag a panel's edge to set its width; double-click restores the default. The width is a

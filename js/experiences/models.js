@@ -527,8 +527,20 @@ export class ModelStage {
                 this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
                 this.renderer.toneMappingExposure = 0.85;
             }
-            this.maxPixelRatio = Math.min(devicePixelRatio, this.coarsePointer ? 1.5 : 2);
+            // Options > 3D quality: high keeps full sharpness, low renders at 1x, auto drops
+            // the resolution while motion is slow (adaptResolution).
+            this.quality = 'auto';
+            try { this.quality = localStorage.getItem('scale-quality') || 'auto'; } catch {}
+            this.fullPixelRatio = Math.min(devicePixelRatio, this.coarsePointer ? 1.5 : 2);
+            this.maxPixelRatio = this.quality === 'low' ? Math.min(1, this.fullPixelRatio) : this.fullPixelRatio;
             this.pixelRatio = this.maxPixelRatio;
+            this.onQuality = event => {
+                this.quality = ['high', 'low'].includes(event.detail) ? event.detail : 'auto';
+                this.maxPixelRatio = this.quality === 'low' ? Math.min(1, this.fullPixelRatio) : this.fullPixelRatio;
+                if (this.viewportWidth) this.setResolution(this.maxPixelRatio); else this.pixelRatio = this.maxPixelRatio;
+                this.redraw();
+            };
+            window.addEventListener('scale-quality', this.onQuality);
             this.frameIntervals = [];
             this.renderer.setPixelRatio(this.pixelRatio);
             this.renderer.domElement.className = 'experience-model-stage';
@@ -704,7 +716,7 @@ export class ModelStage {
         if (pending) this.returnFrame = requestAnimationFrame(next => this.returnToPose(next));
         else this.lastReturnFrame = null;
     }
-    begin(exponent = 0, eyeY) {
+    begin(exponent = 0, eyeY, origin) {
         // A camera/input frame already includes any models that just loaded.
         cancelAnimationFrame(this.loadFrame);
         this.loadFrame = null;
@@ -712,7 +724,35 @@ export class ModelStage {
         // Radial layouts pass the screen center: objects sit above and below it.
         this.eyeY = eyeY ?? 500 - (globalThis.ScaleJourney?.BASELINE ?? 405)
             + 130 * THREE.MathUtils.clamp((exponent + 1) / 7, 0, 1);
+        this.eyeX = 500;
+        this.applyDepthLab(eyeY != null ? origin : null);
         for (const instance of this.instances.values()) if (instance) instance.visible = false;
+    }
+    // Depth lab (?depth): lens distance, eye position and lighting for the radial explorer.
+    // origin is the radial layout's center in viewBox units (y down), or null when not radial.
+    applyDepthLab(origin) {
+        const lab = globalThis.DepthLab;
+        if (!lab?.active || !this.camera || !origin) return;
+        const distance = lab.distance();
+        this.camera.position.z = distance;
+        const anchorX = lab.state.anchor === 'layout' ? origin.x : 500;
+        const anchorY = lab.state.anchor === 'layout' ? 500 - origin.y : this.eyeY;
+        this.eyeX = anchorX + lab.eye.x * lab.swing * distance;
+        this.eyeY = anchorY - lab.eye.y * lab.swing * distance;
+        const studio = lab.state.light === 'studio';
+        if (!this.studioLights) {
+            this.flatLights = this.scene.children.filter(child => child.isLight);
+            // Low fill and a strong key give the shading the flat rig lacks; the rim lights edges from behind.
+            const key = new THREE.DirectionalLight(0xffe8d0, 3.4), rim = new THREE.DirectionalLight(0xbcd4ff, 4);
+            key.position.set(-900, 700, 800); rim.position.set(700, 600, -1200);
+            this.studioLights = [new THREE.HemisphereLight(0xffffff, 0x50586a, 0.35), key, rim];
+            this.scene.add(...this.studioLights);
+        }
+        for (const light of this.flatLights) light.visible = !studio;
+        for (const light of this.studioLights) light.visible = studio;
+        this.scene.environment = studio ? this.environment() : null;
+        this.scene.environmentIntensity = 0.3;
+        this.renderer.toneMapping = studio ? THREE.NeutralToneMapping : THREE.NoToneMapping;
     }
     // Start loading an item's model without drawing it, so it is parsed, on the GPU and
     // ready by the time it scrolls or zooms into view. Returns true once it is ready.
@@ -850,6 +890,7 @@ export class ModelStage {
         const gap = now - (this.lastFrameAt ?? -Infinity);
         this.lastFrameAt = now;
         clearTimeout(this.sharpenTimer);
+        if (this.quality !== 'auto') return;
         if (this.pixelRatio < this.maxPixelRatio)
             this.sharpenTimer = setTimeout(() => this.restoreResolution(), 400);
         if (gap > 250) return;
@@ -865,6 +906,8 @@ export class ModelStage {
     }
     setResolution(ratio) {
         this.pixelRatio = ratio;
+        // Auto quality drops the drop shadows (a full-stage CSS filter) along with resolution.
+        document.documentElement.classList.toggle('scale-quality-reduced', ratio < this.maxPixelRatio);
         this.renderer.setPixelRatio(ratio);
         this.renderer.setSize(this.viewportWidth, this.viewportHeight, false);
     }
@@ -942,7 +985,7 @@ export class ModelStage {
         // orientation, never the model's center or its camera-depth offset.
         const depth = Math.min(5000, Math.max(0, instance.userData.anchorMaxZ * size));
         const baseline = 500 - y;
-        instance.position.set(x + (x - 500) * depth / this.camera.position.z,
+        instance.position.set(x + (x - this.eyeX) * depth / this.camera.position.z,
             baseline + (baseline - this.eyeY) * depth / this.camera.position.z -
                 instance.userData.anchorMinY * size, -depth);
         return true;
@@ -991,7 +1034,7 @@ export class ModelStage {
         const view = this.ctx.stage.viewBox.baseVal;
         const scale = Math.min(w / view.width, h / view.height);
         const cx = view.x + view.width / 2, cy = 500 - view.y - view.height / 2;
-        const eyeY = this.eyeY;
+        const eyeY = this.eyeY, eyeX = this.eyeX ?? cx;
         const distance = this.camera.position.z;
         let far = distance + 1000, nearest = Infinity;
         for (const instance of this.instances.values()) {
@@ -1007,8 +1050,8 @@ export class ModelStage {
         const near = Math.max(20, Math.min(nearest - 20, far / 4));
         this.camera.near = near;
         this.camera.far = far;
-        this.camera.position.set(cx,eyeY,distance);
-        this.camera.projectionMatrix.makePerspective(-w/scale/2*near/distance,w/scale/2*near/distance,
+        this.camera.position.set(eyeX,eyeY,distance);
+        this.camera.projectionMatrix.makePerspective((cx-w/scale/2-eyeX)*near/distance,(cx+w/scale/2-eyeX)*near/distance,
             (cy+h/scale/2-eyeY)*near/distance,(cy-h/scale/2-eyeY)*near/distance,near,far);
         this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert();
         this.camera.updateMatrixWorld(true);
@@ -1217,6 +1260,8 @@ export class ModelStage {
     dispose() {
         this.disposed = true;
         window.removeEventListener('scale-model-override', this.onOverride);
+        window.removeEventListener('scale-quality', this.onQuality);
+        document.documentElement.classList.remove('scale-quality-reduced');
         clearTimeout(this.sharpenTimer);
         cancelAnimationFrame(this.returnFrame);
         cancelAnimationFrame(this.waveFrame);
