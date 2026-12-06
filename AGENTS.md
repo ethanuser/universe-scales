@@ -167,11 +167,12 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   artworks with little or no text, never text cards; the ten pilot-era images are text cards and
   need replacing. Interactives follow the site theme and the Nature figure guide (neutral ground in
   the card's ink, grey axes, two muted accents for the quantities that matter, every element
-  labelled in place, short caption). Planck length is done: an original zoom diagram, atom to nucleus
-  to proton to a Planck-length span (scripts/build_planck_length_image.py; credits in
+  labelled in place, short caption). Planck length is done: original text-free artwork, four glass
+  spheres zooming atom to nucleus to proton to a Planck-length span (scripts/build_planck_length_image.py; credits in
   images/credits/length.json). The owner rejected a space-time foam illustration (a different idea
   from the length) and a portrait of Max Planck: an item image should show the physical thing, and
-  for a scale with no object, where it sits among real objects and a log-log graph of wavelength against
+  for a scale with no object, where it sits among real objects. Images carry no text or captions
+  inside them and should read as artwork (3D-looking renders are fine) and a log-log graph of wavelength against
   horizon radius. The other four pilot figures keep the old dark panel through a CSS
   `:not([data-interactive='planck-probe'])` block until they are redrawn the same way; remove the
   block when the last one is done.
@@ -212,6 +213,11 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   sources is blue (--accent-color), purple once visited, through one rule at the end of
   experiences.css. Figure sources sit centred under the figure: a library icon, then each work's
   name with its year quieter beside it.
+- Description parts as headers (owner, 2026-12-05): the derivation / assumptions / 3D model /
+  sources button bar is gone. Each part is a neutral header (icon, name, chevron) over its box,
+  all open by default, sources last; closed ones are remembered (localStorage 'evidence-closed').
+  Adjacent superscripts get a comma (1,6). The uncertainty rows carry a superscript to
+  facts.uncertainty.cite.
 
 ## 2026-12-04 description panel modes (Claude)
 

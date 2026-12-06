@@ -107,6 +107,18 @@
             }
             node.replaceWith(frag);
         }
+        separateCites(rootEl);
+    }
+
+    // Superscripts side by side read as a list: 1,6 rather than 16.
+    function separateCites(rootEl) {
+        for (const cite of rootEl.querySelectorAll('.evidence-cite')) {
+            let next = cite.nextSibling;
+            while (next && next.nodeType === 3 && !next.nodeValue.trim()) next = next.nextSibling;
+            if (next?.nodeType !== 1 || !next.classList.contains('evidence-cite')) continue;
+            while (cite.nextSibling !== next) cite.nextSibling.remove();
+            cite.after(el('span', 'evidence-cite-sep', ','));
+        }
     }
 
     // Replace [^n] in the rendered prose with numbered links; each opens a fold under its paragraph.
@@ -142,6 +154,7 @@
             }
             node.replaceWith(frag);
         }
+        separateCites(prose);
     }
 
     // A small button that opens a fold (the bar's, or one nested in the model's box).
@@ -244,6 +257,7 @@
                     const known = new Map(citationsOf(item).map(c => [String(c.id), c]));
                     const refs = [].concat(cite || []).map(id => known.get(String(id))).filter(Boolean);
                     for (const source of refs) (text.lastElementChild || text).append(sourceRef(source));
+                    separateCites(text);
                     li.append(text);
                 }
                 if (tex) {
@@ -268,7 +282,6 @@
             wrap.append(...sourceRows(source, cited ? source.id : (sources.length > 1 ? index + 1 : null)));
             return wrap;
         });
-        if (sourceBody.length) entries.push({ key: 'sources', kind: 'sources', label: 'Sources', icon: 'library', body: sourceBody });
 
         const listed = Array.isArray(item?.facts?.assumptions) ? item.facts.assumptions : [];
         const assumed = (listed.length ? listed : [trace.source_basis, item?.qualifiers?.assumption])
@@ -280,22 +293,29 @@
         }
         if (model && (model.note || model.source || model.processing))
             entries.push({ key: 'model', kind: 'model', label: model.note_heading || 'What this 3D model shows', head: '3D model', icon: 'box', body: modelBody(model) });
+        if (sourceBody.length) entries.push({ key: 'sources', kind: 'sources', label: 'Sources', icon: 'library', body: sourceBody });
         if (!entries.length) return null;
 
-        const row = el('div', 'evidence-bar');
-        const folds = [];
+        // Each part is a header (its icon and name) that opens and closes the box under it. All
+        // start open; the ones a reader closes stay closed (restoreOpen).
+        const row = el('div', 'evidence-sections');
         for (const entry of entries) {
-            row.append(toggleButton(entry.key, entry.kind, entry.label, entry.icon, 'bar'));
-            // Several boxes can be open at once, so each names itself.
-            const head = el('div', 'evidence-box-head');
+            const head = el('button', 'evidence-head');
+            head.type = 'button';
+            head.dataset.evidence = entry.key;
+            head.dataset.kind = entry.kind;
+            head.setAttribute('aria-expanded', 'true');
+            head.title = entry.label;
             head.innerHTML = icon(entry.icon);
             head.append(el('span', '', entry.head || entry.label));
-            const box = fold(entry.key, entry.kind, head, ...entry.body);
+            head.insertAdjacentHTML('beforeend', `<span class="evidence-head__chevron">${icon('chevron-right')}</span>`);
+            const box = fold(entry.key, entry.kind, ...entry.body);
             box.dataset.group = 'bar';
+            box.dataset.open = 'true';
             if (entry.kind !== 'sources') linkFoldCites(box, item);
-            folds.push(box);
+            row.append(head, box);
         }
-        return { row, folds };
+        return { row, folds: [] };
     }
 
     // A floating Back button returns to where a superscript was clicked. It leaves once used, once
@@ -326,35 +346,37 @@
         });
     }
 
-    // Which bar boxes are open is kept across items and visits (localStorage 'evidence-open').
-    const OPEN_KEY = 'evidence-open';
+    // Which parts a reader has closed is kept across items and visits (localStorage
+    // 'evidence-closed'); everything else starts open.
+    const CLOSED_KEY = 'evidence-closed';
+    function closedKeys() {
+        try {
+            const keys = JSON.parse(localStorage.getItem(CLOSED_KEY) || '[]');
+            return new Set(Array.isArray(keys) ? keys : []);
+        } catch { return new Set(); }
+    }
     function saveOpen(container) {
-        const keys = [...container.querySelectorAll('[data-evidence-fold][data-group="bar"][data-open="true"]')]
-            .map(node => node.dataset.evidenceFold);
-        try { localStorage.setItem(OPEN_KEY, JSON.stringify(keys)); } catch {}
+        const closed = closedKeys();
+        for (const node of container.querySelectorAll('[data-evidence-fold][data-group="bar"]')) {
+            if (node.dataset.open === 'true') closed.delete(node.dataset.evidenceFold);
+            else closed.add(node.dataset.evidenceFold);
+        }
+        try { localStorage.setItem(CLOSED_KEY, JSON.stringify([...closed])); } catch {}
     }
     function restoreOpen(container) {
-        let keys = [];
-        try { keys = JSON.parse(localStorage.getItem(OPEN_KEY) || '[]'); } catch {}
-        if (!Array.isArray(keys) || !keys.length) return;
-        let last = null;
-        for (const key of keys) {
+        for (const key of closedKeys()) {
             const target = container.querySelector(`[data-evidence-fold="${key}"][data-group="bar"]`);
             const toggle = container.querySelector(`[data-evidence="${key}"]`);
             if (!target || !toggle) continue;
-            // Open at once, without the slide, in the order they were opened.
+            // Closed at once, without the slide.
             target.style.transition = 'none';
-            if (last) last.after(target);
-            else {
-                const first = [...target.parentElement.children].find(node => node.dataset?.group === 'bar');
-                if (first && first !== target) first.before(target);
-            }
-            target.dataset.open = 'true';
-            toggle.setAttribute('aria-expanded', 'true');
-            if (target.dataset.load && !target.dataset.loaded) load(target);
-            last = target;
+            target.dataset.open = 'false';
+            toggle.setAttribute('aria-expanded', 'false');
             requestAnimationFrame(() => requestAnimationFrame(() => { target.style.transition = ''; }));
         }
+        // Open boxes with source notes or code load them now.
+        for (const target of container.querySelectorAll('[data-evidence-fold][data-group="bar"][data-open="true"][data-load]'))
+            if (!target.dataset.loaded) load(target);
     }
 
     // Toggle folds from one listener on the panel (it is rebuilt for every item).
@@ -390,7 +412,7 @@
         if (!toggle || !target) return;
         const open = target.dataset.open !== 'true';
         // Buttons toggle on their own; a box opened later goes below the ones already open.
-        if (open && target.dataset.group) {
+        if (open && target.dataset.group && target.dataset.group !== 'bar') {
             const peers = [...target.parentElement.children].filter(node => node.dataset?.group === target.dataset.group);
             const lastOpen = peers.filter(node => node !== target && node.dataset.open === 'true').pop();
             if (lastOpen) lastOpen.after(target);
@@ -405,7 +427,7 @@
         if (target.dataset.group === 'bar') saveOpen(container);
         if (open) {
             if (target.dataset.load && !target.dataset.loaded) load(target);
-            reveal(target);
+            if (target.dataset.group !== 'bar') reveal(target);
         }
     }
 
@@ -514,5 +536,5 @@
         target.addEventListener('transitionend', onEnd);
     }
 
-    root.ItemEvidence = { linkCitations, bar, install, setOpen, restoreOpen, citationsOf, TIERS };
+    root.ItemEvidence = { linkCitations, bar, install, setOpen, restoreOpen, citationsOf, sourceRef, separateCites, TIERS };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -532,15 +532,7 @@
    and the derivation / sources / assumptions / 3D model bar. A fold eases open by its grid row.
    Each kind has one colour (--ev), shared by its button's icon and its box's heading. A box is
    unshaded: a hairline rule over a small coloured heading, like a panel in a Nature figure. */
-[data-kind] { --ev: var(--accent-color); }
-[data-kind='derivation'] { --ev: #7a5bd0; }
-[data-kind='sources'] { --ev: #2f72cc; }
-[data-kind='assumptions'] { --ev: #b9770e; }
-[data-kind='model'] { --ev: #138a78; }
-[data-theme='dark'] [data-kind='derivation'] { --ev: #a48cf0; }
-[data-theme='dark'] [data-kind='sources'] { --ev: #6aa3f0; }
-[data-theme='dark'] [data-kind='assumptions'] { --ev: #e0a548; }
-[data-theme='dark'] [data-kind='model'] { --ev: #3cc4ad; }
+[data-kind] { --ev: var(--text-secondary); }
 .evidence-cite {
     font-size: 0.7em; line-height: 0; vertical-align: super; padding: 0 1px; margin-left: 1px;
     color: var(--accent-color); text-decoration: none; font-variant-numeric: tabular-nums;
@@ -608,7 +600,25 @@
 .evidence-step::before { content: counter(step); position: absolute; left: 0; top: 0.05em; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0.7; }
 .evidence-step__say p { margin: 0; }
 .evidence-step .evidence-derivation mjx-container[display="true"] { margin: 0.45em 0 0 !important; text-align: left !important; }
-.evidence-bar { display: flex; gap: 2px; margin-top: 14px; padding: 8px 0; border-top: 1px solid var(--border-color); }
+/* Derivation, assumptions, 3D model and sources: each a header over its box, all open at first.
+   The header is the toggle; its chevron turns as the box opens and closes. */
+.evidence-sections { margin-top: 18px; }
+.evidence-head {
+    display: flex; align-items: center; gap: 7px; width: 100%; margin: 0; padding: 11px 0 9px;
+    border: 0; border-top: 1px solid var(--border-color); border-radius: 0; background: none;
+    color: var(--text-secondary); font: inherit; font-size: 0.74rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase; text-align: left; cursor: pointer;
+    transition: color var(--motion-fast, 120ms) ease;
+}
+.evidence-head:hover, .evidence-head:focus-visible { color: var(--text-primary); }
+.evidence-head svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.evidence-head__chevron { display: inline-flex; margin-left: auto; transition: transform 220ms cubic-bezier(0.2, 0, 0, 1); }
+.evidence-head[aria-expanded='true'] .evidence-head__chevron { transform: rotate(90deg); }
+/* Under a header the box needs no rule of its own. */
+.evidence-sections > .evidence-fold > div > .evidence-box { border-top: 0; padding-top: 0; margin-top: 0; }
+:is(.experience-detail, .panel-window__detail, #tooltip.tooltip--panel) .evidence-sections > .evidence-fold > div > .evidence-box { padding-top: 0; }
+/* Superscripts side by side: 1,6. */
+.evidence-cite-sep { font-size: 0.7em; line-height: 0; vertical-align: super; color: var(--accent-color); }
 .evidence-toggle {
     display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0;
     border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ev); cursor: pointer;
