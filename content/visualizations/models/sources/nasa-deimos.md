@@ -11,7 +11,7 @@ NASA/JPL-Caltech's irregular Deimos mesh is retained. The mean-diameter item is 
 
 ## Processing and calibration
 
-- Calibration: `volume-equivalent-diameter`. The dataset's existing value supplies the physical length; no dataset files were edited.
+- Calibration: `volume-equivalent-diameter`. The catalog uses 12.4 km, twice the mean radius tabulated by [JPL Solar System Dynamics](https://ssd.jpl.nasa.gov/sats/phys_par/sep.html).
 - Retain original NASA geometry, node transforms, UVs and materials.
 - Textures resized to at most 1024 px, JPEG color / PNG alpha and normal maps; no runtime decoder is needed.
 - Rebuild: see `scripts/build_space3d_models.py` and `sources/space3d-manifest.json`. Prepared source cache hashes are pinned.

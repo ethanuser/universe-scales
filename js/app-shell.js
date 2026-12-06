@@ -60,17 +60,17 @@
 
         // Chart controls: the same stroke symbols as the rest of the toolbar.
         const chartIcons = {
-            'pan-left': ['Pan left', '<path d="M15 5 8 12l7 7"/>'],
-            'pan-right': ['Pan right', '<path d="M9 5l7 7-7 7"/>'],
-            'zoom-out': ['Zoom out (Ctrl + scroll)', '<path d="M6 12h12"/>'],
-            'zoom-in': ['Zoom in (Ctrl + scroll)', '<path d="M6 12h12M12 6v12"/>'],
-            reset: ['Reset view', '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>']
+            'pan-left': ['Pan left', 'chevron-left'],
+            'pan-right': ['Pan right', 'chevron-right'],
+            'zoom-out': ['Zoom out (Ctrl + scroll)', 'minus'],
+            'zoom-in': ['Zoom in (Ctrl + scroll)', 'plus'],
+            reset: ['Reset view', 'house']
         };
         document.querySelectorAll('.zoom-btn[data-action]').forEach(button => {
-            const [label, path] = chartIcons[button.dataset.action] || [];
+            const [label, name] = chartIcons[button.dataset.action] || [];
             if (!label) return;
             button.title = label;
-            button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${path}</svg>`;
+            button.innerHTML = window.Icons.svg(name);
         });
         $('options-close')?.addEventListener('click', () => setDrawer(false));
         backdrop.addEventListener('click', () => setDrawer(false));
@@ -228,7 +228,7 @@
             const checked = new Set(), bands = [];
             const cardKey = card => card.dataset.isCustom === 'true' ? `custom:${card.dataset.customId}` : `item:${card.dataset.itemIndex}`;
             const cardName = card => card.querySelector('input[name="name"]')?.value.trim() || '';
-            const cardValue = card => Number(card.querySelector('input[name="value"]')?.value);
+            const cardValue = card => card.querySelector('input[name="value"]')?.valueAsNumber ?? Number.NaN;
             const formatValue = value => {
                 if (!Number.isFinite(value)) return '';
                 if (value === 0 || (Math.abs(value) >= 0.01 && Math.abs(value) < 1e5)) return String(Number(value.toPrecision(3)));
@@ -783,47 +783,29 @@
         const shell = document.querySelector('.app'), bar = document.querySelector('.app-bar');
         const main = document.querySelector('.app-main'), barHandle = $('app-bar-handle');
         const barChoice = $('toolbar-toggle');
-        let barHidden = false, barSettle = null, barDrag = null, zoomTravel = 0, zoomIdle = 0;
-        let lastWheel = 0, lastDelta = 0, wheelPaused = false, momentumGuard = false, peekTimer = 0, peeking = false;
+        let barHidden = false, barDrag = null, zoomTravel = 0, zoomIdle = 0;
+        let lastWheel = 0, lastDelta = 0, wheelPaused = false, momentumGuard = false;
         let barAuto = true;
         try { barAuto = localStorage.getItem('scale-bar-auto') !== 'false'; } catch {}
-        const publishBarHeight = () => document.documentElement.style.setProperty('--app-bar-height',
-            `${shell.classList.contains('is-bar-collapsed') ? 0 : bar.offsetHeight}px`);
+        // The bar floats over the view, so its height is the same whether it is shown or hidden:
+        // nothing below it resizes or moves when it slides.
+        const publishBarHeight = () => document.documentElement.style.setProperty('--app-bar-height', `${bar.offsetHeight}px`);
         publishBarHeight();
         new ResizeObserver(publishBarHeight).observe(bar);
         const setBarHidden = hidden => {
             if (hidden === barHidden) return;
             barHidden = hidden;
             if (!hidden) { momentumGuard = true; wheelPaused = false; zoomTravel = 0; }
-            peeking = false;
-            barSettle?.cancel();
-            const shift = `translateY(${bar.offsetHeight / 2}px)`;
-            const motion = {
-                duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 200,
-                easing: 'cubic-bezier(0.2, 0, 0, 1)'
-            };
             const label = hidden ? 'Show toolbar' : 'Hide toolbar';
             barHandle.title = `${label} (B)`;
             barHandle.setAttribute('aria-label', label);
             shell.classList.toggle('is-bar-hidden', hidden);
-            if (hidden) {
-                shell.classList.add('is-bar-collapsed');
-                publishBarHeight();
-                barSettle = main.animate([{ transform: shift }, { transform: 'none' }], motion);
-            } else {
-                barSettle = main.animate([{ transform: 'none' }, { transform: shift }], { ...motion, fill: 'forwards' });
-                barSettle.onfinish = () => {
-                    shell.classList.remove('is-bar-collapsed');
-                    publishBarHeight();
-                    barSettle.cancel();
-                };
-            }
         };
         revealBar = () => setBarHidden(false);
         globalThis.AppBar = { setHidden: setBarHidden };
         // Anything that needs the bar brings it back: a shortcut that opens a menu, or Tab.
         for (const type of ['click', 'focusin']) bar.addEventListener(type, event => {
-            if (!event.target.closest('#app-bar-handle')) { revealBar(); peeking = false; }
+            if (!event.target.closest('#app-bar-handle')) revealBar();
         }, true);
         barHandle.addEventListener('click', event => { if (!event.detail) setBarHidden(!barHidden); });
         barHandle.addEventListener('pointerdown', event => {
@@ -878,21 +860,18 @@
             if (momentumGuard) return;
             if (surface && (!surface.matches('.plot-container') || event.ctrlKey || event.metaKey)) zooming(Math.abs(event.deltaY));
         }, { capture: true, passive: true });
-        // A hidden bar peeks back while the mouse rests over its area, and slides away again when
-        // the mouse leaves, unless it was brought back for good or is in use.
-        document.addEventListener('pointermove', event => {
-            if (event.pointerType !== 'mouse' || barDrag) return;
-            const overBar = event.clientY <= bar.offsetHeight;
-            if (barHidden && overBar && !peekTimer) {
-                peekTimer = setTimeout(() => { peekTimer = 0; setBarHidden(false); peeking = true; }, 140);
-            } else if (!overBar) {
-                clearTimeout(peekTimer); peekTimer = 0;
-                if (peeking && !barHidden && event.clientY > bar.offsetHeight + 24 && !barInUse()) {
-                    peeking = false;
-                    setBarHidden(true);
-                }
-            }
-        }, { passive: true });
+        // A hidden bar comes back with a click or tap anywhere along the window's top edge (where
+        // it slid away), never on hover, so moving the mouse near the top never summons it. The
+        // press is the bar's, not the view's below. Controls that sit at the edge keep their clicks.
+        // Once back it stays until the next zoom gesture, so it never slides out from under the mouse.
+        const TOP_EDGE = 8;
+        document.addEventListener('pointerdown', event => {
+            if (!barHidden || barDrag || event.button || event.clientY > TOP_EDGE) return;
+            if (event.target.closest?.('button, a, input, select, textarea, [role="button"], .panel-dock-bar, .panel-dock-edge')) return;
+            event.preventDefault();
+            event.stopPropagation();
+            setBarHidden(false);
+        }, true);
         main.addEventListener('touchmove', event => { if (event.touches.length === 2 && onZoomSurface(event.target)) zooming(40); }, { capture: true, passive: true });
         main.addEventListener('click', event => { if (event.target.closest?.('.experience-zoom-button')) zooming(40); }, true);
         main.addEventListener('input', event => { if (event.target.closest?.('.experience-camera-slider')) zooming(40); }, true);
@@ -912,8 +891,10 @@
         // CSS variable on the root, kept per browser. Left panels start at the window's left edge
         // and the Options drawer ends at its right, so the pointer position is the width.
         const clampWidth = (value, low, high) => Math.min(high, Math.max(low, value));
-        const makeResizer = (handle, { variable, key, label, min, max, fromRight = false, apply = () => {} }) => {
+        const makeResizer = (handle, { variable, key, label, min, max, fromRight: rightEdge = false, apply = () => {} }) => {
             if (!handle) return;
+            // fromRight may be a function: the description panel can dock on either side.
+            const fromRight = () => (typeof rightEdge === 'function' ? rightEdge() : rightEdge);
             const root = document.documentElement;
             const limit = () => max(window.innerWidth);
             const set = (width, save) => {
@@ -939,7 +920,7 @@
                 event.preventDefault();
             });
             handle.addEventListener('pointermove', event => {
-                if (dragging) set(fromRight ? window.innerWidth - event.clientX : event.clientX);
+                if (dragging) set(fromRight() ? window.innerWidth - event.clientX : event.clientX);
             });
             const end = () => {
                 if (!dragging) return;
@@ -958,11 +939,11 @@
                 if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
                 event.preventDefault();
                 event.stopPropagation();
-                set(current() + (event.key === 'ArrowRight' ? 16 : -16) * (fromRight ? -1 : 1), true);
+                set(current() + (event.key === 'ArrowRight' ? 16 : -16) * (fromRight() ? -1 : 1), true);
             });
         };
         makeResizer($('panel-resizer'), { variable: '--app-panel-width', key: 'scale-panel-width', label: 'Description panel width',
-            min: 240, max: width => Math.min(640, width * 0.5) });
+            min: 240, max: width => Math.min(640, width * 0.5), fromRight: () => document.body.dataset.panelSide === 'right' });
         makeResizerLater();
         makeResizer($('drawer-resizer'), { variable: '--app-drawer-width', key: 'scale-drawer-width', label: 'Options panel width',
             min: 360, max: width => Math.min(760, width), fromRight: true });
@@ -1029,16 +1010,15 @@
         let chartPanelToggle = null;
         const chartSearch = (() => {
             const chevron = '<span class="dimension-browser-toggle__chevron" aria-hidden="true"></span>';
-            const arrow = path => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${path}" /></svg>`;
             const wrap = document.createElement('div');
             wrap.className = 'experience-toolbar chart-toolbar';
             wrap.innerHTML = `<div class="experience-toolbar__main">
                 <button type="button" class="experience-panel-button" title="Show or hide the description panel (P)" aria-label="Description panel" aria-pressed="true">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" /><path d="M9 4v16" /></svg></button>
+                    ${window.Icons.svg('panel-left')}</button>
                 <div class="experience-picker">
                 <button type="button" class="experience-picker-toggle" aria-expanded="false" title="Search items (/)"><span>Choose an item</span>${chevron}</button>
-                <button type="button" class="experience-nav-button" data-step="-1" title="Previous item (←)">${arrow('M15 5 8 12l7 7')}</button>
-                <button type="button" class="experience-nav-button" data-step="1" title="Next item (→)">${arrow('M9 5l7 7-7 7')}</button>
+                <button type="button" class="experience-nav-button" data-step="-1" title="Previous item (←)">${window.Icons.svg('chevron-left')}</button>
+                <button type="button" class="experience-nav-button" data-step="1" title="Next item (→)">${window.Icons.svg('chevron-right')}</button>
                 <div class="experience-picker-panel" hidden>
                     <input class="experience-picker-search" type="search" placeholder="Search by name, initials or keyword" aria-label="Search items" autocomplete="off" spellcheck="false">
                     <div class="status-legend"></div>
@@ -1136,14 +1116,21 @@
             wrap.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => step(Number(button.dataset.step))));
             // The chart's details panel shows or hides with the same preference as the explorer's.
             const panelButton = wrap.querySelector('.experience-panel-button');
+            // Pinned shows the docked panel; auto-hide and card fall back to the floating tooltip.
             const setPanel = hidden => {
                 document.body.classList.toggle('chart-panel-hidden', hidden);
                 panelButton.setAttribute('aria-pressed', String(!hidden));
                 storage.set('scale-panel-hidden', String(hidden));
             };
-            setPanel(storage.get('scale-panel-hidden') === 'true');
-            panelButton.addEventListener('click', () => setPanel(!document.body.classList.contains('chart-panel-hidden')));
-            chartPanelToggle = () => setPanel(!document.body.classList.contains('chart-panel-hidden'));
+            if (window.PanelDock) {
+                window.PanelDock.sync();
+                panelButton.addEventListener('click', () => window.PanelDock.toggle());
+                chartPanelToggle = () => window.PanelDock.toggle();
+            } else {
+                setPanel(storage.get('scale-panel-hidden') === 'true');
+                panelButton.addEventListener('click', () => setPanel(!document.body.classList.contains('chart-panel-hidden')));
+                chartPanelToggle = () => setPanel(!document.body.classList.contains('chart-panel-hidden'));
+            }
             document.addEventListener('pointerdown', event => { if (!panel.hidden && !wrap.contains(event.target)) close(); });
             document.addEventListener('chart-selection', event => { label.textContent = event.detail?.name || 'Choose an item'; });
             document.addEventListener('keydown', event => {
@@ -1166,71 +1153,77 @@
         // --- Tooltips ---------------------------------------------------------------------
         // Styled tooltips replace the browser's: a short label, with the keyboard shortcut (the
         // trailing "(X)" in a title) shown as a key cap. After one shows, neighbors show at once.
-        const tip = document.createElement('div');
-        tip.className = 'app-tooltip';
-        tip.setAttribute('role', 'tooltip');
-        tip.hidden = true;
-        (document.querySelector('.app') || document.body).append(tip);
-        let tipTarget = null, tipTimer = 0, tipLinger = 0, warmUntil = 0;
-        const hideTip = () => {
-            clearTimeout(tipTimer);
-            clearTimeout(tipLinger);
-            if (!tip.hidden) warmUntil = performance.now() + 600;
+        // installTooltips also serves the popped-out description window (js/panel-window.js).
+        const installTooltips = doc => {
+            const win = doc.defaultView;
+            const tip = doc.createElement('div');
+            tip.className = 'app-tooltip';
+            tip.setAttribute('role', 'tooltip');
             tip.hidden = true;
-            tipTarget = null;
-        };
-        // Text cut off with an ellipsis: the tooltip shows it in full.
-        const clippedFrom = node => {
-            for (let depth = 0; node?.nodeType === 1 && depth < 3; node = node.parentElement, depth++)
-                if (node.scrollWidth > node.clientWidth + 1 && getComputedStyle(node).textOverflow === 'ellipsis' &&
-                    !node.matches('input, textarea, select')) return node;
-            return null;
-        };
-        const showTip = target => {
-            if (!target.isConnected) return;
-            const full = target.dataset.tipClipped != null;
-            const text = target.dataset.tip;
-            if (!full && !text) return;
-            const match = full ? null : text.match(/^(.*?)\s*\(([^()]{1,24})\)$/);
-            tip.classList.toggle('app-tooltip--text', full);
-            if (full) tip.replaceChildren(...target.cloneNode(true).childNodes);
-            else tip.replaceChildren(document.createTextNode(match ? match[1] : text));
-            if (match) tip.append(Object.assign(document.createElement('kbd'), { textContent: match[2] }));
-            // Measure at the left edge so the box keeps its natural width, then place it.
-            Object.assign(tip.style, { left: '0px', top: '0px' });
-            tip.hidden = false;
-            const rect = target.getBoundingClientRect(), box = tip.getBoundingClientRect();
-            let top = rect.bottom + 8;
-            if (top + box.height > innerHeight - 4) top = rect.top - box.height - 8;
-            const left = Math.max(4, Math.min(innerWidth - box.width - 4, rect.left + rect.width / 2 - box.width / 2));
-            tip.style.left = `${left}px`;
-            tip.style.top = `${top}px`;
-        };
-        document.addEventListener('pointerover', event => {
-            if (event.pointerType === 'touch') return;
-            const clipped = clippedFrom(event.target);
-            if (clipped) clipped.dataset.tipClipped = '';
-            const target = clipped || event.target.closest?.('[title], [data-tip]');
-            if (!target || target === tipTarget || target.closest('svg') && !target.matches('svg')) {
-                if (target === tipTarget) clearTimeout(tipLinger);
-                return;
-            }
-            if (target.hasAttribute('title')) {
-                target.dataset.tip = target.getAttribute('title');
-                if (!target.hasAttribute('aria-label')) target.setAttribute('aria-label', target.dataset.tip);
-                target.removeAttribute('title');
-            }
-            hideTip();
-            tipTarget = target;
-            tipTimer = setTimeout(() => showTip(target), performance.now() < warmUntil ? 0 : 450);
-        });
-        document.addEventListener('pointerout', event => {
-            if (tipTarget && !tipTarget.contains(event.relatedTarget)) {
+            (doc.querySelector('.app') || doc.body).append(tip);
+            let tipTarget = null, tipTimer = 0, tipLinger = 0, warmUntil = 0;
+            const hideTip = () => {
+                clearTimeout(tipTimer);
                 clearTimeout(tipLinger);
-                tipLinger = setTimeout(hideTip, tip.hidden ? 0 : 220);
-            }
-        });
-        for (const type of ['pointerdown', 'keydown', 'wheel']) document.addEventListener(type, hideTip, { capture: true, passive: true });
+                if (!tip.hidden) warmUntil = win.performance.now() + 600;
+                tip.hidden = true;
+                tipTarget = null;
+            };
+            // Text cut off with an ellipsis: the tooltip shows it in full.
+            const clippedFrom = node => {
+                for (let depth = 0; node?.nodeType === 1 && depth < 3; node = node.parentElement, depth++)
+                    if (node.scrollWidth > node.clientWidth + 1 && win.getComputedStyle(node).textOverflow === 'ellipsis' &&
+                        !node.matches('input, textarea, select')) return node;
+                return null;
+            };
+            const showTip = target => {
+                if (!target.isConnected) return;
+                const full = target.dataset.tipClipped != null;
+                const text = target.dataset.tip;
+                if (!full && !text) return;
+                const match = full ? null : text.match(/^(.*?)\s*\(([^()]{1,24})\)$/);
+                tip.classList.toggle('app-tooltip--text', full);
+                if (full) tip.replaceChildren(...target.cloneNode(true).childNodes);
+                else tip.replaceChildren(doc.createTextNode(match ? match[1] : text));
+                if (match) tip.append(Object.assign(doc.createElement('kbd'), { textContent: match[2] }));
+                // Measure at the left edge so the box keeps its natural width, then place it.
+                Object.assign(tip.style, { left: '0px', top: '0px' });
+                tip.hidden = false;
+                const rect = target.getBoundingClientRect(), box = tip.getBoundingClientRect();
+                let top = rect.bottom + 8;
+                if (top + box.height > win.innerHeight - 4) top = rect.top - box.height - 8;
+                const left = Math.max(4, Math.min(win.innerWidth - box.width - 4, rect.left + rect.width / 2 - box.width / 2));
+                tip.style.left = `${left}px`;
+                tip.style.top = `${top}px`;
+            };
+            doc.addEventListener('pointerover', event => {
+                if (event.pointerType === 'touch') return;
+                const clipped = clippedFrom(event.target);
+                if (clipped) clipped.dataset.tipClipped = '';
+                const target = clipped || event.target.closest?.('[title], [data-tip]');
+                if (!target || target === tipTarget || target.closest('svg') && !target.matches('svg')) {
+                    if (target === tipTarget) clearTimeout(tipLinger);
+                    return;
+                }
+                if (target.hasAttribute('title')) {
+                    target.dataset.tip = target.getAttribute('title');
+                    if (!target.hasAttribute('aria-label')) target.setAttribute('aria-label', target.dataset.tip);
+                    target.removeAttribute('title');
+                }
+                hideTip();
+                tipTarget = target;
+                tipTimer = setTimeout(() => showTip(target), win.performance.now() < warmUntil ? 0 : 450);
+            });
+            doc.addEventListener('pointerout', event => {
+                if (tipTarget && !tipTarget.contains(event.relatedTarget)) {
+                    clearTimeout(tipLinger);
+                    tipLinger = setTimeout(hideTip, tip.hidden ? 0 : 220);
+                }
+            });
+            for (const type of ['pointerdown', 'keydown', 'wheel']) doc.addEventListener(type, hideTip, { capture: true, passive: true });
+        };
+        installTooltips(document);
+        window.AppTooltips = { install: installTooltips };
 
         // --- One-time controls hint ----------------------------------------------------
         // First visit only: a short strip over the explorer naming the three gestures and
@@ -1246,7 +1239,7 @@
             hint.innerHTML = (touch
                 ? '<span><b>Pinch</b> to zoom</span><span><b>Drag</b> to pan</span><span><b>Tap</b> to select</span>'
                 : '<span><b>Scroll</b> to zoom</span><span><b>Drag</b> to pan</span><span><b>Click</b> to select</span><span><kbd>?</kbd> shortcuts</span>') +
-                '<button type="button" aria-label="Dismiss" title="Dismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>';
+                '<button type="button" aria-label="Dismiss" title="Dismiss">' + window.Icons.svg('x') + '</button>';
             const dismiss = () => {
                 storage.set('scale-hint-seen', '1');
                 hint.remove();

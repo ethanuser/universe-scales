@@ -32,39 +32,41 @@ frontend_group: society
 frontend_group_label: Society, Economy & Abstract Quantities
 frontend_order: 1040
 items:
-- id: obs:probability:scenario-probability-winning-the-powerball-jackpot
-  name: Winning the Powerball jackpot
-  value: 3.4222978130237033e-09
-  description: US jackpot odds are deep into the one-in-hundreds-of-millions range.
+- id: obs:probability:scenario-probability-fatal-shark-attack-in-one-year
+  name: Fatal unprovoked shark bite in one year
+  value: 1.0933458513496433e-09
+  description: The Florida Museum recorded nine fatal unprovoked shark bites worldwide in 2025. Spread across the [world population](https://population.un.org/wpp/), that comes to roughly one death per 915 million people in that year. Most of the recorded bites involved swimming, wading or board sports, so time and place in the water matter when considering an individual’s exposure.
   description_format: markdown
-  summary_short: US jackpot odds are deep into the one-in-hundreds-of-millions range.
-  description_medium: US jackpot odds are deep into the one-in-hundreds-of-millions range.
+  summary_short: In 2025, the global population rate of confirmed fatal unprovoked shark bites was about one per 915 million people.
+  description_medium: The Florida Museum recorded nine fatal unprovoked shark bites worldwide in 2025. Spread across the [world population](https://population.un.org/wpp/), that comes to roughly one death per 915 million people in that year. Most of the recorded bites involved swimming, wading or board sports, so time and place in the water matter when considering an individual’s exposure.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Winning the Powerball jackpot
+    canonical_name: Fatal unprovoked shark bite in one year
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
+      derivation_note: p ≈ 9 / 8,231,613,070, using the World row, 2025, TPopulation1July = 8,231,613.070 thousand in UN WPP 2024 (https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz).
       method: derived
-      original_value_text: '3.4222978130237033e-09'
-      source_basis: All five white balls and the Powerball must match.
-      source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Powerball
-      source_value_text: 1 in 292,201,338
-  source: https://en.wikipedia.org/wiki/Powerball
+      original_value_text: '1.0933458513496433e-09'
+      source_basis: Nine confirmed fatal unprovoked bites in 2025 and 8,231,613,070 people in the UN medium projection for mid-2025.
+      source_locator: Florida Museum release for the ISAF 2025 report, opening paragraph
+      source_unit: fatal cases
+      source_url: https://www.floridamuseum.ufl.edu/science/global-shark-bites-return-to-average-in-2025-with-smaller-proportion-in-the-united-states/
+      source_value_text: 9 confirmed fatal unprovoked bites worldwide
+  source: https://www.floridamuseum.ufl.edu/science/global-shark-bites-return-to-average-in-2025-with-smaller-proportion-in-the-united-states/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-powerball
-    url: https://en.wikipedia.org/wiki/Powerball
-    title: Powerball
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-floridamuseum-ufl-edu-science-global-shark-bites-return-to-average-in-2025-with-smaller-proportion-in-the-united-states
+    url: https://www.floridamuseum.ufl.edu/science/global-shark-bites-return-to-average-in-2025-with-smaller-proportion-in-the-united-states/
+    title: global-shark-bites-return-to-average-in-2025-with-smaller-proportion-in-the-united-states
+    publisher: www.floridamuseum.ufl.edu
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -79,39 +81,93 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
-- id: obs:probability:scenario-probability-a-random-mutation-hitting-one-specific-dna-base-in-one-generation
-  name: A random mutation hitting one specific DNA base in one generation
-  value: 1.0e-08
-  description: Mutation rates provide a biologically grounded tiny probability.
+  qualifiers:
+    context: world population-wide rate for confirmed unprovoked bites
+    year: '2025'
+- id: obs:probability:scenario-probability-winning-the-powerball-jackpot
+  name: Winning the Powerball jackpot
+  value: 3.4222978130237033e-09
+  description: A single Powerball play must match all five white balls and the red Powerball. Matching the white balls alone is already an event with only about one chance in 11.7 million. The red ball multiplies that hurdle by 26, so a rising jackpot can make the prize much larger while each set of numbers keeps the same chance of winning.
   description_format: markdown
-  summary_short: Mutation rates provide a biologically grounded tiny probability.
-  description_medium: Mutation rates provide a biologically grounded tiny probability.
+  summary_short: One Powerball play has a 1 in 292,201,338 chance of matching all six numbers.
+  description_medium: A single Powerball play must match all five white balls and the red Powerball. Matching the white balls alone is already an event with only about one chance in 11.7 million. The red ball multiplies that hurdle by 26, so a rising jackpot can make the prize much larger while each set of numbers keeps the same chance of winning.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: A random mutation hitting one specific DNA base in one generation
+    canonical_name: Winning the Powerball jackpot
+    ingest_source: dataset/raw/curated/probability.json
+    source_trace:
+      derivation_note: p = 1 / (C(69,5) × 26)
+      method: derived
+      original_value_text: '3.4222978130237033e-09'
+      source_basis: The main draw uses five unordered white numbers from 69 and a red Powerball from a separate pool of 26.
+      source_locator: Powerball Odds table, Grand Prize
+      source_unit: probability
+      source_url: https://www.powerball.com/powerball-prize-chart
+      source_value_text: 1 in 292,201,338
+  source: https://www.powerball.com/powerball-prize-chart
+  source_count: 2
+  sources:
+  - id: src:https-www-powerball-com-powerball-prize-chart
+    url: https://www.powerball.com/powerball-prize-chart
+    title: powerball-prize-chart
+    publisher: www.powerball.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-probability-json
+    url: repo://dataset/raw/curated/probability.json
+    title: dataset/raw/curated/probability.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    context: one play in one main Powerball draw
+- id: obs:probability:scenario-probability-a-random-mutation-hitting-one-specific-dna-base-in-one-generation
+  name: A new mutation at one human DNA base in one generation
+  value: 1.2e-08
+  description: A [de novo mutation](https://medlineplus.gov/genetics/understanding/mutationsanddisorders/genemutation/) is a DNA change that appears in a child and was absent from the parents’ sampled DNA. A study of Icelandic families put the average chance of a single-letter change at a given copy of a site at about one in 83 million per generation. Across billions of letters, many such changes can appear in the same child.
+  description_format: markdown
+  summary_short: A newly arising human DNA substitution is rare at any one site but routine across a whole genome.
+  description_medium: A [de novo mutation](https://medlineplus.gov/genetics/understanding/mutationsanddisorders/genemutation/) is a DNA change that appears in a child and was absent from the parents’ sampled DNA. A study of Icelandic families put the average chance of a single-letter change at a given copy of a site at about one in 83 million per generation. Across billions of letters, many such changes can appear in the same child.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: A new mutation at one human DNA base in one generation
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
       method: direct
-      original_value_text: 1e-08
-      source_basis: Per-base mutation probabilities are often on the order of 10^-8.
-      source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Mutation_rate
-      source_value_text: 1e-8
-  source: https://en.wikipedia.org/wiki/Mutation_rate
+      original_value_text: '1.2e-08'
+      source_basis: Genome-wide mean in 78 Icelandic parent-child trios, with mean paternal age 29.7 years. This is a mean per copy of a nucleotide site.
+      source_locator: Kong et al. (2012), abstract
+      source_unit: substitutions per nucleotide per generation
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3548427/
+      source_value_text: 1.20 × 10^-8 per nucleotide per generation
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC3548427/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-mutation-rate
-    url: https://en.wikipedia.org/wiki/Mutation_rate
-    title: Mutation rate
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc3548427
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3548427/
+    title: PMC3548427
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -128,39 +184,41 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    context: per base per generation
-- id: obs:probability:scenario-probability-fatal-shark-attack-in-one-year
-  name: Fatal shark attack in one year
-  value: 5.0e-08
-  description: Shark attacks are vivid but statistically tiny risks.
+    context: mean human germline single-nucleotide mutation rate across sites
+- id: obs:probability:scenario-probability-25-heads-in-25-fair-flips
+  name: 25 heads in 25 fair flips
+  value: 2.9802322387695312e-08
+  description: Start counting before the first toss and ask for heads on every one of the next 25 fair flips. Each additional toss halves the chance of completing that particular run, until the whole block is rarer than a 6/49 jackpot match. In a longer sequence, there are more starting places for a run, so the chance of seeing one somewhere rises.
   description_format: markdown
-  summary_short: Shark attacks are vivid but statistically tiny risks.
-  description_medium: Shark attacks are vivid but statistically tiny risks.
+  summary_short: A specified run of 25 independent fair coin flips is all heads about once in 33.6 million tries.
+  description_medium: Start counting before the first toss and ask for heads on every one of the next 25 fair flips. Each additional toss halves the chance of completing that particular run, until the whole block is rarer than a 6/49 jackpot match. In a longer sequence, there are more starting places for a run, so the chance of seeing one somewhere rises.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Fatal shark attack in one year
+    canonical_name: 25 heads in 25 fair flips
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
-      method: direct
-      original_value_text: 5e-08
-      source_basis: Worldwide fatal shark attacks are extremely rare relative to population.
+      derivation_note: p = (1/2)^25
+      method: derived
+      original_value_text: '2.9802322387695312e-08'
+      source_basis: All 25 independent outcomes must be heads in a single preselected block of flips.
+      source_locator: Multiplication rule for independent events
       source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Shark_attack
-      source_value_text: 5e-8
-  source: https://en.wikipedia.org/wiki/Shark_attack
+      source_url: https://online.stat.psu.edu/stat414/Lesson05
+      source_value_text: 1/33,554,432
+  source: https://online.stat.psu.edu/stat414/Lesson05
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-shark-attack
-    url: https://en.wikipedia.org/wiki/Shark_attack
-    title: Shark attack
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-online-stat-psu-edu-stat414-lesson05
+    url: https://online.stat.psu.edu/stat414/Lesson05
+    title: Lesson05
+    publisher: online.stat.psu.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -175,19 +233,20 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    context: one specified block of 25 independent fair flips
 - id: obs:probability:scenario-probability-winning-a-6-49-lottery-jackpot
   name: Winning a 6/49 lottery jackpot
   value: 7.151123842018516e-08
-  description: National-lottery odds are a useful one-in-tens-of-millions anchor.
+  description: To win the Classic Draw in Canada’s LOTTO 6/49, one selection has to match all six drawn numbers. Their order is irrelevant, so each set of six has the same chance. A Classic Draw jackpot match is about 21 times as likely as a Powerball jackpot match on one play, where a separate red number also has to line up.
   description_format: markdown
-  summary_short: National-lottery odds are a useful one-in-tens-of-millions anchor.
-  description_medium: National-lottery odds are a useful one-in-tens-of-millions anchor.
+  summary_short: One Classic Draw selection has a 1 in 13,983,816 chance of matching all six winning numbers.
+  description_medium: To win the Classic Draw in Canada’s LOTTO 6/49, one selection has to match all six drawn numbers. Their order is irrelevant, so each set of six has the same chance. A Classic Draw jackpot match is about 21 times as likely as a Powerball jackpot match on one play, where a separate red number also has to line up.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -198,19 +257,20 @@ items:
       derivation_note: p = 1 / C(49,6)
       method: derived
       original_value_text: '7.151123842018516e-08'
-      source_basis: Choose 6 numbers correctly from 49 without order.
+      source_basis: Canada LOTTO 6/49 Classic Draw matches one unordered six-number selection against six different numbers drawn from 49.
+      source_locator: Odds of Winning the LOTTO 6/49 Classic Draw, 6 of 6
       source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Lottery_mathematics
+      source_url: https://www.wclc.com/games/lotto-6-49.htm
       source_value_text: 1 in 13,983,816
-  source: https://en.wikipedia.org/wiki/Lottery_mathematics
+  source: https://www.wclc.com/games/lotto-6-49.htm
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-lottery-mathematics
-    url: https://en.wikipedia.org/wiki/Lottery_mathematics
-    title: Lottery mathematics
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-wclc-com-games-lotto-6-49-htm
+    url: https://www.wclc.com/games/lotto-6-49.htm
+    title: lotto-6-49.htm
+    publisher: www.wclc.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -225,39 +285,41 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    context: one Classic Draw selection, excluding the separate Gold Ball Draw
 - id: obs:probability:scenario-probability-dying-in-a-commercial-airline-crash-on-one-flight
-  name: Dying in a commercial airline crash on one flight
-  value: 1.0e-07
-  description: Modern commercial aviation lives deep in the low-probability tail.
+  name: Passenger death from a commercial flight accident
+  value: 7.299270072992701e-08
+  description: Across scheduled commercial flights worldwide from 2018 to 2022, researchers estimated one passenger death from an accident per 13.7 million boardings. A connecting trip counts as two boardings for each traveler, and one aircraft accident can affect many passengers at once. For one boarding, the historical global rate is close to the chance of matching all six numbers in a 6/49 lottery.
   description_format: markdown
-  summary_short: Modern commercial aviation lives deep in the low-probability tail.
-  description_medium: Modern commercial aviation lives deep in the low-probability tail.
+  summary_short: A study estimated one passenger death from an accident per 13.7 million scheduled commercial boardings worldwide in 2018–2022.
+  description_medium: Across scheduled commercial flights worldwide from 2018 to 2022, researchers estimated one passenger death from an accident per 13.7 million boardings. A connecting trip counts as two boardings for each traveler, and one aircraft accident can affect many passengers at once. For one boarding, the historical global rate is close to the chance of matching all six numbers in a 6/49 lottery.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Dying in a commercial airline crash on one flight
+    canonical_name: Passenger death from a commercial flight accident
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
       method: direct
-      original_value_text: 1e-07
-      source_basis: Commercial air travel fatality risk per flight is extremely low.
+      original_value_text: '7.299270072992701e-08'
+      source_basis: Barnett and Reig Torra report the worldwide accident-based passenger death risk per boarding for scheduled passenger flights in 2018–2022.
+      source_locator: Highlights and Methods, accident-based death risk per boarding
       source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Aviation_safety
-      source_value_text: 1e-7
-  source: https://en.wikipedia.org/wiki/Aviation_safety
+      source_url: https://doi.org/10.1016/j.jairtraman.2024.102641
+      source_value_text: 1 in 13.7 million passenger boardings
+  source: https://doi.org/10.1016/j.jairtraman.2024.102641
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-aviation-safety
-    url: https://en.wikipedia.org/wiki/Aviation_safety
-    title: Aviation safety
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-doi-org-10-1016-j-jairtraman-2024-102641
+    url: https://doi.org/10.1016/j.jairtraman.2024.102641
+    title: j.jairtraman.2024.102641
+    publisher: doi.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -274,18 +336,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    context: single commercial flight
+    context: scheduled commercial passenger flights worldwide, 2018–2022, accidents only
 - id: obs:probability:scenario-probability-being-struck-by-lightning-in-one-year-in-the-us
   name: Being struck by lightning in one year in the US
-  value: 1.2e-06
-  description: Lightning is the canonical natural-hazard long-tail event.
+  value: 8.183306055646482e-07
+  description: The National Weather Service estimated that lightning injures or kills roughly one person per 1.22 million Americans in a year. Reported deaths make up only about a tenth of the estimated total, so counting deaths alone misses most people who are struck and injured. This national average combines people who spend storms indoors with people whose work or recreation keeps them outdoors.
   description_format: markdown
-  summary_short: Lightning is the canonical natural-hazard long-tail event.
-  description_medium: Lightning is the canonical natural-hazard long-tail event.
+  summary_short: The National Weather Service put the annual U.S.
+  description_medium: The National Weather Service estimated that lightning injures or kills roughly one person per 1.22 million Americans in a year. Reported deaths make up only about a tenth of the estimated total, so counting deaths alone misses most people who are struck and injured. This national average combines people who spend storms indoors with people whose work or recreation keeps them outdoors.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -294,20 +356,21 @@ items:
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
       method: direct
-      original_value_text: '1.2e-06'
-      source_basis: US annual strike odds are on the order of one in a million.
+      original_value_text: '8.183306055646482e-07'
+      source_basis: The NWS annual estimate combines 27 reported deaths and 243 estimated injuries per year using 2009–2018 averages and a 2019 U.S. population of 330 million.
+      source_locator: Odds of Becoming a Lightning Victim, annual odds
       source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Lightning_strike
-      source_value_text: '1.2e-6'
-  source: https://en.wikipedia.org/wiki/Lightning_strike
+      source_url: https://www.weather.gov/safety/lightning-odds
+      source_value_text: 1 in 1,222,000 per year
+  source: https://www.weather.gov/safety/lightning-odds
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-lightning-strike
-    url: https://en.wikipedia.org/wiki/Lightning_strike
-    title: Lightning strike
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-weather-gov-safety-lightning-odds
+    url: https://www.weather.gov/safety/lightning-odds
+    title: lightning-odds
+    publisher: www.weather.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -322,18 +385,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    context: United States population average, fatal and nonfatal casualties, 2009–2018 basis
 - id: obs:probability:scenario-probability-royal-flush-in-five-card-poker
   name: Royal flush in five-card poker
   value: 1.53908e-06
-  description: A royal flush is the classic ultra-rare card event.
+  description: A royal flush uses the ten, jack, queen, king and ace of a single suit. Once the suit is fixed, every card is spoken for, leaving only four qualifying hands in a standard deck. That makes a royal about 156 times rarer than four of a kind on a five-card deal, where there is still room for a fifth card of any other rank.
   description_format: markdown
-  summary_short: A royal flush is the classic ultra-rare card event.
-  description_medium: A royal flush is the classic ultra-rare card event.
+  summary_short: Only four of the possible five-card hands are royal flushes.
+  description_medium: A royal flush uses the ten, jack, queen, king and ace of a single suit. Once the suit is fixed, every card is spoken for, leaving only four qualifying hands in a standard deck. That makes a royal about 156 times rarer than four of a kind on a five-card deal, where there is still room for a fifth card of any other rank.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -341,20 +405,22 @@ items:
     canonical_name: Royal flush in five-card poker
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
+      derivation_note: p = 4 / C(52,5); the 4 royal hands are a subset of the 40 straight flushes.
       method: derived
       original_value_text: '1.53908e-06'
-      source_basis: Exact five-card hand enumeration.
+      source_basis: One ace-high straight flush in each of four suits.
+      source_locator: Five-card hand count and summary table
       source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Poker_probability
-      source_value_text: '1.54e-6'
-  source: https://en.wikipedia.org/wiki/Poker_probability
+      source_url: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
+      source_value_text: 4 / 2,598,960
+  source: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-poker-probability
-    url: https://en.wikipedia.org/wiki/Poker_probability
-    title: Poker probability
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-math-hawaii-edu-ramsey-probability-pokerhands-html
+    url: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
+    title: PokerHands.html
+    publisher: math.hawaii.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -370,18 +436,70 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
-- id: obs:probability:scenario-probability-four-of-a-kind-in-five-card-poker
-  name: Four of a kind in five-card poker
-  value: 0.000240096
-  description: Four of a kind already lives deep in the long tail.
+  qualifiers:
+    context: one five-card deal from a uniformly shuffled 52-card deck, no jokers
+- id: obs:probability:scenario-probability-straight-flush-in-five-card-poker-excluding-royals
+  name: Straight flush in five-card poker, excluding royals
+  value: 1.3851694523963431e-05
+  description: A straight flush takes five consecutive ranks in the same suit, such as the four through eight of hearts. With the ace-high royal flush counted on its own, the other nine sequences in each suit give 36 possible hands. Together those hands are nine times as common as a royal flush, yet only about one in 72,200 initial five-card deals lands one.
   description_format: markdown
-  summary_short: Four of a kind already lives deep in the long tail.
-  description_medium: Four of a kind already lives deep in the long tail.
+  summary_short: There are 36 five-card straight flushes below the royal flush.
+  description_medium: A straight flush takes five consecutive ranks in the same suit, such as the four through eight of hearts. With the ace-high royal flush counted on its own, the other nine sequences in each suit give 36 possible hands. Together those hands are nine times as common as a royal flush, yet only about one in 72,200 initial five-card deals lands one.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Straight flush in five-card poker, excluding royals
+    ingest_source: dataset/raw/curated/probability.json
+    source_trace:
+      derivation_note: p = 4 × (10 − 1) / C(52,5)
+      method: derived
+      original_value_text: '1.3851694523963431e-05'
+      source_basis: Ten sequences of five consecutive ranks per suit include one royal sequence. Removing four royals leaves 36.
+      source_locator: Five-card hand table, Straight Flush (but not Royal)
+      source_unit: probability
+      source_url: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
+      source_value_text: 36 / 2,598,960
+  source: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
+  source_count: 2
+  sources:
+  - id: src:https-math-hawaii-edu-ramsey-probability-pokerhands-html
+    url: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
+    title: PokerHands.html
+    publisher: math.hawaii.edu
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-probability-json
+    url: repo://dataset/raw/curated/probability.json
+    title: dataset/raw/curated/probability.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    context: one five-card deal from a uniformly shuffled 52-card deck, no jokers
+- id: obs:probability:scenario-probability-four-of-a-kind-in-five-card-poker
+  name: Four of a kind in five-card poker
+  value: 0.000240096
+  description: For four of a kind, a five-card hand has to collect a whole rank, such as all four queens, one from each suit. The remaining card, called the kicker, can be any of the 48 outside that rank. Even with that freedom, an initial five-card deal produces roughly one such hand for every six full houses.
+  description_format: markdown
+  summary_short: One rank must appear in all four suits, with one card of another rank alongside it.
+  description_medium: For four of a kind, a five-card hand has to collect a whole rank, such as all four queens, one from each suit. The remaining card, called the kicker, can be any of the 48 outside that rank. Even with that freedom, an initial five-card deal produces roughly one such hand for every six full houses.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -389,20 +507,22 @@ items:
     canonical_name: Four of a kind in five-card poker
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
+      derivation_note: p = 13 × 48 / C(52,5)
       method: derived
       original_value_text: '0.000240096'
-      source_basis: Exact five-card hand enumeration.
+      source_basis: There are 13 ranks for the quartet and 48 cards outside that rank for the fifth card.
+      source_locator: Five-card hand count and summary table
       source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Poker_probability
-      source_value_text: '0.000240'
-  source: https://en.wikipedia.org/wiki/Poker_probability
+      source_url: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
+      source_value_text: 624 / 2,598,960
+  source: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-poker-probability
-    url: https://en.wikipedia.org/wiki/Poker_probability
-    title: Poker probability
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-math-hawaii-edu-ramsey-probability-pokerhands-html
+    url: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
+    title: PokerHands.html
+    publisher: math.hawaii.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -418,18 +538,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    context: one five-card deal from a uniformly shuffled 52-card deck, no jokers
 - id: obs:probability:scenario-probability-leap-day-birthday
   name: Leap-day birthday
-  value: 0.0006844626967830253
-  description: Being born on February 29 is a convenient real-world rare probability.
+  value: 0.000663942449194713
+  description: February 29 turns up about once per 1,506 calendar days when every day in a full Gregorian cycle is given equal weight. Most years divisible by four add a day, but century years skip it unless they are divisible by 400. That makes a leap-day birthday slightly rarer in this model than the familiar rule of one leap year in four would suggest.
   description_format: markdown
-  summary_short: Being born on February 29 is a convenient real-world rare probability.
-  description_medium: Being born on February 29 is a convenient real-world rare probability.
+  summary_short: In a uniform calendar-date model, only 97 of every 146,097 Gregorian days are February 29.
+  description_medium: February 29 turns up about once per 1,506 calendar days when every day in a full Gregorian cycle is given equal weight. Most years divisible by four add a day, but century years skip it unless they are divisible by 400. That makes a leap-day birthday slightly rarer in this model than the familiar rule of one leap year in four would suggest.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -437,22 +558,23 @@ items:
     canonical_name: Leap-day birthday
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
-      derivation_note: p = 1/1461 for a uniform day-of-cycle toy model
+      derivation_note: p = 97 / (400 × 365 + 97)
       method: derived
-      original_value_text: '0.0006844626967830253'
-      source_basis: One leap day occurs in a 1461-day Gregorian cycle.
+      original_value_text: '0.000663942449194713'
+      source_basis: The Gregorian leap-year rule inserts 97 leap days per 400 years. Use equal probability per calendar day.
+      source_locator: Gregorian calendar section, 97 leap days per 400 years
       source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Leap_year
-      source_value_text: 1/1461
-  source: https://en.wikipedia.org/wiki/Leap_year
+      source_url: https://aa.usno.navy.mil/faq/leap_years
+      source_value_text: 97 leap days per 400 years
+  source: https://aa.usno.navy.mil/faq/leap_years
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-leap-year
-    url: https://en.wikipedia.org/wiki/Leap_year
-    title: Leap year
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-aa-usno-navy-mil-faq-leap-years
+    url: https://aa.usno.navy.mil/faq/leap_years
+    title: leap years
+    publisher: aa.usno.navy.mil
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -467,18 +589,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    context: uniform draw over days in a 400-year Gregorian cycle
 - id: obs:probability:scenario-probability-full-house-in-five-card-poker
   name: Full house in five-card poker
   value: 0.00144058
-  description: A full house is rarer than a flush in five-card poker.
+  description: A full house is a three of a kind and a pair in the same hand, such as three kings and two fives. Those two ranks have to account for all five cards, which makes the deal even less likely than an ordinary flush. The rarer rank pattern is why a full house sits above a flush in the usual hand rankings.
   description_format: markdown
-  summary_short: A full house is rarer than a flush in five-card poker.
-  description_medium: A full house is rarer than a flush in five-card poker.
+  summary_short: Three cards share one rank and the other two share a different rank.
+  description_medium: A full house is a three of a kind and a pair in the same hand, such as three kings and two fives. Those two ranks have to account for all five cards, which makes the deal even less likely than an ordinary flush. The rarer rank pattern is why a full house sits above a flush in the usual hand rankings.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -486,20 +609,22 @@ items:
     canonical_name: Full house in five-card poker
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
+      derivation_note: p = 13 × 12 × C(4,3) × C(4,2) / C(52,5)
       method: derived
       original_value_text: '0.00144058'
-      source_basis: Exact five-card hand enumeration.
+      source_basis: Choose the two distinct ranks in order of their roles, then select three and two suits respectively.
+      source_locator: Five-card hand count and summary table
       source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Poker_probability
-      source_value_text: '0.00144'
-  source: https://en.wikipedia.org/wiki/Poker_probability
+      source_url: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
+      source_value_text: 3,744 / 2,598,960
+  source: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-poker-probability
-    url: https://en.wikipedia.org/wiki/Poker_probability
-    title: Poker probability
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-math-hawaii-edu-ramsey-probability-pokerhands-html
+    url: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
+    title: PokerHands.html
+    publisher: math.hawaii.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -515,18 +640,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    context: one five-card deal from a uniformly shuffled 52-card deck, no jokers
 - id: obs:probability:scenario-probability-flush-in-five-card-poker
   name: Flush in five-card poker
   value: 0.0019654
-  description: A flush is rare enough to feel special in normal play.
+  description: A flush can use any five ranks from a single suit. When those ranks also run in sequence, the hand moves into the straight flush category. Holding one suit across all five cards makes an ordinary flush about half as common as an ordinary straight, where the ranks are fixed in sequence but the suits can vary.
   description_format: markdown
-  summary_short: A flush is rare enough to feel special in normal play.
-  description_medium: A flush is rare enough to feel special in normal play.
+  summary_short: All five cards share a suit, with straight flushes counted separately.
+  description_medium: A flush can use any five ranks from a single suit. When those ranks also run in sequence, the hand moves into the straight flush category. Holding one suit across all five cards makes an ordinary flush about half as common as an ordinary straight, where the ranks are fixed in sequence but the suits can vary.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -534,20 +660,22 @@ items:
     canonical_name: Flush in five-card poker
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
+      derivation_note: p = 4 × (C(13,5) − 10) / C(52,5)
       method: derived
       original_value_text: '0.0019654'
-      source_basis: Exact five-card hand enumeration.
+      source_basis: There are C(13,5) five-rank sets per suit, of which 10 make a straight flush.
+      source_locator: Five-card hand count and summary table
       source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Poker_probability
-      source_value_text: '0.00197'
-  source: https://en.wikipedia.org/wiki/Poker_probability
+      source_url: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
+      source_value_text: 5,108 / 2,598,960
+  source: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-poker-probability
-    url: https://en.wikipedia.org/wiki/Poker_probability
-    title: Poker probability
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-math-hawaii-edu-ramsey-probability-pokerhands-html
+    url: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
+    title: PokerHands.html
+    publisher: math.hawaii.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -563,18 +691,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    context: one five-card deal from a uniformly shuffled 52-card deck, no jokers
 - id: obs:probability:scenario-probability-straight-in-five-card-poker
   name: Straight in five-card poker
   value: 0.00392465
-  description: A straight sits in the sub-percent part of the poker scale.
+  description: Five consecutive ranks make a straight, from ace through five at the low end to ten through ace at the high end. The suits can vary from card to card, giving each of the ten rank sequences many ways to appear. If those five consecutive ranks all come from the same suit, the hand ranks separately as a much rarer straight flush.
   description_format: markdown
-  summary_short: A straight sits in the sub-percent part of the poker scale.
-  description_medium: A straight sits in the sub-percent part of the poker scale.
+  summary_short: Five consecutive ranks form a straight when the cards span more than one suit.
+  description_medium: Five consecutive ranks make a straight, from ace through five at the low end to ten through ace at the high end. The suits can vary from card to card, giving each of the ten rank sequences many ways to appear. If those five consecutive ranks all come from the same suit, the hand ranks separately as a much rarer straight flush.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -582,20 +711,73 @@ items:
     canonical_name: Straight in five-card poker
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
+      derivation_note: p = 10 × (4^5 − 4) / C(52,5)
       method: derived
       original_value_text: '0.00392465'
-      source_basis: Exact five-card hand enumeration.
+      source_basis: Ten runs of five ranks, each with 4^5 suit assignments, less the four single-suit assignments per run.
+      source_locator: Five-card hand count and summary table
       source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Poker_probability
-      source_value_text: '0.00392'
-  source: https://en.wikipedia.org/wiki/Poker_probability
+      source_url: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
+      source_value_text: 10,200 / 2,598,960
+  source: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-poker-probability
-    url: https://en.wikipedia.org/wiki/Poker_probability
-    title: Poker probability
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-math-hawaii-edu-ramsey-probability-pokerhands-html
+    url: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
+    title: PokerHands.html
+    publisher: math.hawaii.edu
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-probability-json
+    url: repo://dataset/raw/curated/probability.json
+    title: dataset/raw/curated/probability.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    context: one five-card deal from a uniformly shuffled 52-card deck, no jokers
+- id: obs:probability:scenario-probability-specific-card-from-a-shuffled-deck
+  name: Specific card from a shuffled deck
+  value: 0.019230769230769232
+  description: Name the queen of hearts before turning over the first card of a uniformly shuffled deck with no jokers. Exactly one card has both the named rank and the named suit, so it has one chance in 52 of coming up first. Asking for a queen of any suit makes the event four times as likely.
+  description_format: markdown
+  summary_short: Only one card in a standard deck has a specified rank and suit.
+  description_medium: Name the queen of hearts before turning over the first card of a uniformly shuffled deck with no jokers. Exactly one card has both the named rank and the named suit, so it has one chance in 52 of coming up first. Asking for a queen of any suit makes the event four times as likely.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Specific card from a shuffled deck
+    ingest_source: dataset/raw/curated/probability.json
+    source_trace:
+      derivation_note: p = 1/52
+      method: derived
+      original_value_text: '0.019230769230769232'
+      source_basis: A uniform shuffle makes each of 52 distinct cards equally likely to be on top.
+      source_locator: Example 2.8, equally likely draws from a 52-card deck
+      source_unit: probability
+      source_url: https://online.stat.psu.edu/stat414/Lesson02
+      source_value_text: 1/52
+  source: https://online.stat.psu.edu/stat414/Lesson02
+  source_count: 2
+  sources:
+  - id: src:https-online-stat-psu-edu-stat414-lesson02
+    url: https://online.stat.psu.edu/stat414/Lesson02
+    title: Lesson02
+    publisher: online.stat.psu.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -612,38 +794,242 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers: {}
-- id: obs:probability:scenario-probability-specific-card-from-a-shuffled-deck
-  name: Specific card from a shuffled deck
-  value: 0.019230769230769232
-  description: The chance of drawing one particular card from a standard deck.
+- id: obs:probability:scenario-probability-snake-eyes-with-two-dice
+  name: Snake eyes with two dice
+  value: 0.027777777777777776
+  description: Snake eyes is the roll where each of two fair dice shows a single pip. With two [independent dice](https://online.stat.psu.edu/stat414/Lesson05), getting a one on either die still leaves just one chance in six that its partner matches. A total of seven can be made six ways on the same dice, so seven comes up six times as often.
   description_format: markdown
-  summary_short: The chance of drawing one particular card from a standard deck.
-  description_medium: The chance of drawing one particular card from a standard deck.
+  summary_short: Both fair six-sided dice must show one.
+  description_medium: Snake eyes is the roll where each of two fair dice shows a single pip. With two [independent dice](https://online.stat.psu.edu/stat414/Lesson05), getting a one on either die still leaves just one chance in six that its partner matches. A total of seven can be made six ways on the same dice, so seven comes up six times as often.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Specific card from a shuffled deck
+    canonical_name: Snake eyes with two dice
+    ingest_source: dataset/raw/curated/probability.json
+    source_trace:
+      derivation_note: p = (1/6)^2 = 1/36
+      method: derived
+      original_value_text: '0.027777777777777776'
+      source_basis: One of 36 equally likely ordered face pairs is (1,1).
+      source_locator: Two-dice sample spaces and equally likely outcomes
+      source_unit: probability
+      source_url: https://openstax.org/books/contemporary-mathematics/pages/7-5-basic-concepts-of-probability
+      source_value_text: 1/36
+  source: https://openstax.org/books/contemporary-mathematics/pages/7-5-basic-concepts-of-probability
+  source_count: 2
+  sources:
+  - id: src:https-openstax-org-books-contemporary-mathematics-pages-7-5-basic-concepts-of-probability
+    url: https://openstax.org/books/contemporary-mathematics/pages/7-5-basic-concepts-of-probability
+    title: 7-5-basic-concepts-of-probability
+    publisher: openstax.org
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-probability-json
+    url: repo://dataset/raw/curated/probability.json
+    title: dataset/raw/curated/probability.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    context: two independent fair six-sided dice
+- id: obs:probability:scenario-probability-two-pair-in-five-card-poker
+  name: Two pair in five-card poker
+  value: 0.047539
+  description: Two pair can look like two jacks, two fours and a lone seven. The fifth card has to come from a third rank because matching either pair would make a full house. Requiring a second repeated rank puts two pair at roughly one deal in 21, about nine times rarer than a hand with exactly one pair.
+  description_format: markdown
+  summary_short: Two different ranks each occur twice and the fifth card has a third rank.
+  description_medium: Two pair can look like two jacks, two fours and a lone seven. The fifth card has to come from a third rank because matching either pair would make a full house. Requiring a second repeated rank puts two pair at roughly one deal in 21, about nine times rarer than a hand with exactly one pair.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Two pair in five-card poker
+    ingest_source: dataset/raw/curated/probability.json
+    source_trace:
+      derivation_note: p = C(13,2) × C(4,2)^2 × 44 / C(52,5)
+      method: derived
+      original_value_text: '0.047539'
+      source_basis: Choose two pair ranks and two suits per pair, then choose a kicker from the other 44 cards.
+      source_locator: Five-card hand count and summary table
+      source_unit: probability
+      source_url: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
+      source_value_text: 123,552 / 2,598,960
+  source: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
+  source_count: 2
+  sources:
+  - id: src:https-math-hawaii-edu-ramsey-probability-pokerhands-html
+    url: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
+    title: PokerHands.html
+    publisher: math.hawaii.edu
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-probability-json
+    url: repo://dataset/raw/curated/probability.json
+    title: dataset/raw/curated/probability.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    context: one five-card deal from a uniformly shuffled 52-card deck, no jokers
+- id: obs:probability:scenario-probability-blackjack-natural
+  name: Blackjack natural
+  value: 0.0482655
+  description: A natural gives a blackjack player 21 immediately, with an ace and one card worth ten. Jacks, queens and kings count alongside the printed tens, giving the ace sixteen potential partners in a single deck. That makes the opening hand much more common than a particular two-card combination and nearly as likely as being dealt two pair in five-card poker.
+  description_format: markdown
+  summary_short: In a fresh single deck, an ace and a ten-valued card make a natural in about one opening hand out of 21.
+  description_medium: A natural gives a blackjack player 21 immediately, with an ace and one card worth ten. Jacks, queens and kings count alongside the printed tens, giving the ace sixteen potential partners in a single deck. That makes the opening hand much more common than a particular two-card combination and nearly as likely as being dealt two pair in five-card poker.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Blackjack natural
+    ingest_source: dataset/raw/curated/probability.json
+    source_trace:
+      derivation_note: p = 4 × 16 / C(52,2) for a fresh single deck.
+      method: derived
+      original_value_text: '0.0482655'
+      source_basis: N.J. blackjack rules define the natural and card values. One 52-card deck has 4 aces and 16 ten-valued cards.
+      source_locator: N.J. Admin. Code § 13:47-20.22, definitions, cards and card values
+      source_unit: probability
+      source_url: https://www.njconsumeraffairs.gov/regulations/Chapter-47-Rules-of-Legalized-Games-of-Chance.pdf
+      source_value_text: 64 qualifying two-card hands out of 1,326
+  source: https://www.njconsumeraffairs.gov/regulations/Chapter-47-Rules-of-Legalized-Games-of-Chance.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-njconsumeraffairs-gov-regulations-chapter-47-rules-of-legalized-games-of-chance-pdf
+    url: https://www.njconsumeraffairs.gov/regulations/Chapter-47-Rules-of-Legalized-Games-of-Chance.pdf
+    title: Chapter-47-Rules-of-Legalized-Games-of-Chance.pdf
+    publisher: www.njconsumeraffairs.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-probability-json
+    url: repo://dataset/raw/curated/probability.json
+    title: dataset/raw/curated/probability.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    context: one opening hand from a fresh, uniformly shuffled 52-card deck
+- id: obs:probability:scenario-probability-any-ace-from-a-deck
+  name: Any ace from a deck
+  value: 0.07692307692307693
+  description: Turn over the top card of a uniformly shuffled deck and any of the four suits can supply an ace. Each suit contributes one. The odds are the same for any other rank, from twos through kings. Naming the ace of spades instead cuts the chance to a quarter because the other three aces no longer count.
+  description_format: markdown
+  summary_short: Four possible aces give the first card from a standard deck a one-in-thirteen chance of being an ace.
+  description_medium: Turn over the top card of a uniformly shuffled deck and any of the four suits can supply an ace. Each suit contributes one. The odds are the same for any other rank, from twos through kings. Naming the ace of spades instead cuts the chance to a quarter because the other three aces no longer count.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Any ace from a deck
+    ingest_source: dataset/raw/curated/probability.json
+    source_trace:
+      derivation_note: p = 4/52 = 1/13
+      method: derived
+      original_value_text: '0.07692307692307693'
+      source_basis: A standard deck has four suits with one ace in each.
+      source_locator: Example 2.35, Aces and Hearts
+      source_unit: probability
+      source_url: https://online.stat.psu.edu/stat200/Lesson02
+      source_value_text: 4/52
+  source: https://online.stat.psu.edu/stat200/Lesson02
+  source_count: 2
+  sources:
+  - id: src:https-online-stat-psu-edu-stat200-lesson02
+    url: https://online.stat.psu.edu/stat200/Lesson02
+    title: Lesson02
+    publisher: online.stat.psu.edu
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-probability-json
+    url: repo://dataset/raw/curated/probability.json
+    title: dataset/raw/curated/probability.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
+- id: obs:probability:scenario-probability-passing-a-weakly-selective-interview-loop
+  name: Reaching a business-role offer after an interview
+  value: 0.104
+  description: About one in ten interviewed candidates for business roles reached an offer in Ashby’s early-2026 recruiting data. The count starts with people who got an interview, so this [conditional probability](https://online.stat.psu.edu/stat414/Lesson04) describes a later step in the hiring process. Technical roles in the same dataset came in lower, at around seven offers per hundred interviewed candidates.
+  description_format: markdown
+  summary_short: About one in ten interviewed candidates for business roles reached an offer in Ashby’s Q1 2026 benchmark.
+  description_medium: About one in ten interviewed candidates for business roles reached an offer in Ashby’s early-2026 recruiting data. The count starts with people who got an interview, so this [conditional probability](https://online.stat.psu.edu/stat414/Lesson04) describes a later step in the hiring process. Technical roles in the same dataset came in lower, at around seven offers per hundred interviewed candidates.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Reaching a business-role offer after an interview
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
       method: direct
-      original_value_text: '0.019230769230769232'
-      source_basis: One chosen card among 52 equally likely draws.
-      source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Playing_card
-      source_value_text: 1/52
-  source: https://en.wikipedia.org/wiki/Playing_card
+      original_value_text: '0.104'
+      source_basis: Ashby reported 10.4% of interviewed business-role candidates and 7.3% of interviewed technical-role candidates reached an offer in Q1 2026.
+      source_locator: Ashby Recruiter Productivity, “Once in the process, candidates are more likely to receive an offer”
+      source_unit: percent of interviewed candidates
+      source_url: https://www.ashbyhq.com/talent-trends-report/reports/2023-recruiter-productivity-trends-report
+      source_value_text: 10.4% of interviewed business-role candidates reached offer
+  source: https://www.ashbyhq.com/talent-trends-report/reports/2023-recruiter-productivity-trends-report
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-playing-card
-    url: https://en.wikipedia.org/wiki/Playing_card
-    title: Playing card
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-ashbyhq-com-talent-trends-report-reports-2023-recruiter-productivity-trends-report
+    url: https://www.ashbyhq.com/talent-trends-report/reports/2023-recruiter-productivity-trends-report
+    title: 2023-recruiter-productivity-trends-report
+    publisher: www.ashbyhq.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -659,40 +1045,41 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
-- id: obs:probability:scenario-probability-snake-eyes-with-two-dice
-  name: Snake eyes with two dice
-  value: 0.027777777777777776
-  description: Two fair dice both landing on one is already fairly rare.
+  qualifiers:
+    context: business-role candidates who reached an interview at Ashby customers, Q1 2026
+- id: obs:probability:scenario-probability-left-handedness
+  name: Left-handedness
+  value: 0.106
+  description: About one person in ten favors their left hand. A large [meta-analysis](https://methods.cochrane.org/ipdma/about-ipd-meta-analyses) found that the share depends on the task and how strongly someone has to prefer the left hand to count. Writing hand gives one answer, while asking which hand people choose across several everyday tasks can produce a different estimate.
   description_format: markdown
-  summary_short: Two fair dice both landing on one is already fairly rare.
-  description_medium: Two fair dice both landing on one is already fairly rare.
+  summary_short: A synthesis of handedness studies put the best overall estimate of left-handedness at 10.6%.
+  description_medium: About one person in ten favors their left hand. A large [meta-analysis](https://methods.cochrane.org/ipdma/about-ipd-meta-analyses) found that the share depends on the task and how strongly someone has to prefer the left hand to count. Writing hand gives one answer, while asking which hand people choose across several everyday tasks can produce a different estimate.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Snake eyes with two dice
+    canonical_name: Left-handedness
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
-      derivation_note: p = (1/6)^2
-      method: derived
-      original_value_text: '0.027777777777777776'
-      source_basis: Both dice must independently show one.
-      source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Dice
-      source_value_text: 1/36
-  source: https://en.wikipedia.org/wiki/Dice
+      method: direct
+      original_value_text: '0.106'
+      source_basis: Papadatou-Pastou et al. report 10.6% as their best overall estimate across five meta-analyses.
+      source_locator: Papadatou-Pastou et al. (2020), abstract and general discussion
+      source_unit: percent of people
+      source_url: https://pubmed.ncbi.nlm.nih.gov/32237881/
+      source_value_text: 10.6%
+  source: https://pubmed.ncbi.nlm.nih.gov/32237881/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-dice
-    url: https://en.wikipedia.org/wiki/Dice
-    title: Dice
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-32237881
+    url: https://pubmed.ncbi.nlm.nih.gov/32237881/
+    title: '32237881'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -707,138 +1094,43 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
-- id: obs:probability:scenario-probability-two-pair-in-five-card-poker
-  name: Two pair in five-card poker
-  value: 0.047539
-  description: Two pair is much rarer than a single pair.
+  value_type: measured
+  qualifiers:
+    context: best overall prevalence estimate from five meta-analyses
+- id: obs:probability:scenario-probability-rolling-a-six-on-a-fair-die
+  name: Rolling a six on a fair die
+  value: 0.16666666666666666
+  description: A fair six-sided die gives a six on one roll with the same chance as any other single face. The event becomes more likely when you allow several faces to count, as happens when a game asks for any even roll. That rule admits three outcomes and gives a player three times the chance of rolling a six specifically.
   description_format: markdown
-  summary_short: Two pair is much rarer than a single pair.
-  description_medium: Two pair is much rarer than a single pair.
+  summary_short: A six takes one of the six equally likely outcomes on a fair die.
+  description_medium: A fair six-sided die gives a six on one roll with the same chance as any other single face. The event becomes more likely when you allow several faces to count, as happens when a game asks for any even roll. That rule admits three outcomes and gives a player three times the chance of rolling a six specifically.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Two pair in five-card poker
+    canonical_name: Rolling a six on a fair die
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
+      derivation_note: p = 1/6
       method: derived
-      original_value_text: '0.047539'
-      source_basis: Exact five-card hand enumeration.
+      original_value_text: '0.16666666666666666'
+      source_basis: One winning face on a fair six-sided die labeled 1 through 6.
+      source_locator: Theoretical probability for equally likely die outcomes
       source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Poker_probability
-      source_value_text: '0.047539'
-  source: https://en.wikipedia.org/wiki/Poker_probability
+      source_url: https://openstax.org/books/contemporary-mathematics/pages/7-5-basic-concepts-of-probability
+      source_value_text: 1/6
+  source: https://openstax.org/books/contemporary-mathematics/pages/7-5-basic-concepts-of-probability
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-poker-probability
-    url: https://en.wikipedia.org/wiki/Poker_probability
-    title: Poker probability
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-probability-json
-    url: repo://dataset/raw/curated/probability.json
-    title: dataset/raw/curated/probability.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
-- id: obs:probability:scenario-probability-blackjack-natural
-  name: Blackjack natural
-  value: 0.0482655
-  description: A natural blackjack is a familiar few-percent event.
-  description_format: markdown
-  summary_short: A natural blackjack is a familiar few-percent event.
-  description_medium: A natural blackjack is a familiar few-percent event.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Blackjack natural
-    ingest_source: dataset/raw/curated/probability.json
-    source_trace:
-      derivation_note: Exact two-card blackjack probability
-      method: derived
-      original_value_text: '0.0482655'
-      source_basis: A natural is an ace plus a ten-value card in the first two cards.
-      source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Blackjack
-      source_value_text: '0.0483'
-  source: https://en.wikipedia.org/wiki/Blackjack
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-blackjack
-    url: https://en.wikipedia.org/wiki/Blackjack
-    title: Blackjack
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-probability-json
-    url: repo://dataset/raw/curated/probability.json
-    title: dataset/raw/curated/probability.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
-- id: obs:probability:scenario-probability-any-ace-from-a-deck
-  name: Any ace from a deck
-  value: 0.07692307692307693
-  description: Aces are uncommon but not especially rare in a single draw.
-  description_format: markdown
-  summary_short: Aces are uncommon but not especially rare in a single draw.
-  description_medium: Aces are uncommon but not especially rare in a single draw.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Any ace from a deck
-    ingest_source: dataset/raw/curated/probability.json
-    source_trace:
-      derivation_note: p = 4/52
-      method: derived
-      original_value_text: '0.07692307692307693'
-      source_basis: A standard deck contains four aces.
-      source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Playing_card
-      source_value_text: 4/52
-  source: https://en.wikipedia.org/wiki/Playing_card
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-playing-card
-    url: https://en.wikipedia.org/wiki/Playing_card
-    title: Playing card
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-openstax-org-books-contemporary-mathematics-pages-7-5-basic-concepts-of-probability
+    url: https://openstax.org/books/contemporary-mathematics/pages/7-5-basic-concepts-of-probability
+    title: 7-5-basic-concepts-of-probability
+    publisher: openstax.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -856,133 +1148,38 @@ items:
   value_type: derived
   qualifiers: {}
 - id: obs:probability:scenario-probability-blue-eyes-worldwide
-  name: Blue eyes worldwide
-  value: 0.08
-  description: A globally uncommon but everyday trait.
+  name: Blue eyes among sampled U.S. drivers
+  value: 0.237
+  description: Nearly one in four driver’s license holders in a large 31-state U.S. study listed blue as their eye color. The shade comes with relatively little [melanin in the iris](https://medlineplus.gov/genetics/understanding/traits/eyecolor/), the colored ring around the pupil. The number describes people in the participating states’ license records, where holders reported their own eye color.
   description_format: markdown
-  summary_short: A globally uncommon but everyday trait.
-  description_medium: A globally uncommon but everyday trait.
+  summary_short: About 24% of license holders in a 31-state U.S.
+  description_medium: Nearly one in four driver’s license holders in a large 31-state U.S. study listed blue as their eye color. The shade comes with relatively little [melanin in the iris](https://medlineplus.gov/genetics/understanding/traits/eyecolor/), the colored ring around the pupil. The number describes people in the participating states’ license records, where holders reported their own eye color.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Blue eyes worldwide
+    canonical_name: Blue eyes among sampled U.S. drivers
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
       method: direct
-      original_value_text: '0.08'
-      source_basis: Blue eyes are a minority eye-color phenotype globally.
-      source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Eye_color
-      source_value_text: '0.08'
-  source: https://en.wikipedia.org/wiki/Eye_color
+      original_value_text: '0.237'
+      source_basis: Hashem, Menicacci and Granet report 55,797,458 blue-eye entries among 235,423,085 license records from 31 participating states.
+      source_locator: Hashem et al. (2025), Results and Table 1
+      source_unit: percent of license-holder records
+      source_url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0312913
+      source_value_text: 23.7%
+  source: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0312913
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-eye-color
-    url: https://en.wikipedia.org/wiki/Eye_color
-    title: Eye color
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-probability-json
-    url: repo://dataset/raw/curated/probability.json
-    title: dataset/raw/curated/probability.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:probability:scenario-probability-left-handedness
-  name: Left-handedness
-  value: 0.1
-  description: Left-handedness is common enough to notice but uncommon enough to be distinctive.
-  description_format: markdown
-  summary_short: Left-handedness is common enough to notice but uncommon enough to be distinctive.
-  description_medium: Left-handedness is common enough to notice but uncommon enough to be distinctive.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Left-handedness
-    ingest_source: dataset/raw/curated/probability.json
-    source_trace:
-      method: direct
-      original_value_text: '0.1'
-      source_basis: About one in ten people is left-handed.
-      source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Handedness
-      source_value_text: '0.10'
-  source: https://en.wikipedia.org/wiki/Handedness
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-handedness
-    url: https://en.wikipedia.org/wiki/Handedness
-    title: Handedness
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-probability-json
-    url: repo://dataset/raw/curated/probability.json
-    title: dataset/raw/curated/probability.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:probability:scenario-probability-passing-a-weakly-selective-interview-loop
-  name: Passing a weakly selective interview loop
-  value: 0.1
-  description: Interview odds are an intuitive everyday low-probability event.
-  description_format: markdown
-  summary_short: Interview odds are an intuitive everyday low-probability event.
-  description_medium: Interview odds are an intuitive everyday low-probability event.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Passing a weakly selective interview loop
-    ingest_source: dataset/raw/curated/probability.json
-    source_trace:
-      method: direct
-      original_value_text: '0.1'
-      source_basis: Hiring pipelines often eliminate most applicants before the final offer.
-      source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Job_interview
-      source_value_text: 10%
-  source: https://en.wikipedia.org/wiki/Job_interview
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-job-interview
-    url: https://en.wikipedia.org/wiki/Job_interview
-    title: Job interview
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-journals-plos-org-plosone-article-id-10-1371-journal-pone-0312913
+    url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0312913
+    title: article
+    publisher: journals.plos.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -999,66 +1196,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    context: representative selective employer
-- id: obs:probability:scenario-probability-rolling-a-six-on-a-fair-die
-  name: Rolling a six on a fair die
-  value: 0.16666666666666666
-  description: The classic single-die one-in-six event.
-  description_format: markdown
-  summary_short: The classic single-die one-in-six event.
-  description_medium: The classic single-die one-in-six event.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Rolling a six on a fair die
-    ingest_source: dataset/raw/curated/probability.json
-    source_trace:
-      method: direct
-      original_value_text: '0.16666666666666666'
-      source_basis: One chosen face on a fair six-sided die.
-      source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Dice
-      source_value_text: 1/6
-  source: https://en.wikipedia.org/wiki/Dice
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-dice
-    url: https://en.wikipedia.org/wiki/Dice
-    title: Dice
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-probability-json
-    url: repo://dataset/raw/curated/probability.json
-    title: dataset/raw/curated/probability.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+    context: self-reported iris color in active driver’s license records from 31 U.S. states
 - id: obs:probability:scenario-probability-exactly-five-heads-in-ten-flips
   name: Exactly five heads in ten flips
   value: 0.24609375
-  description: Ten flips peak around the balanced five-head case.
+  description: Five is the most likely head count in ten independent fair flips, yet even that count shows up only about a quarter of the time. The [binomial distribution](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm) counts every order in which the five heads can appear. Taken together, all the runs with an imbalance between heads and tails are about three times as common as the perfectly balanced runs.
   description_format: markdown
-  summary_short: Ten flips peak around the balanced five-head case.
-  description_medium: Ten flips peak around the balanced five-head case.
+  summary_short: Exactly half heads is the most common single count in ten flips, occurring about one time in four.
+  description_medium: Five is the most likely head count in ten independent fair flips, yet even that count shows up only about a quarter of the time. The [binomial distribution](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm) counts every order in which the five heads can appear. Taken together, all the runs with an imbalance between heads and tails are about three times as common as the perfectly balanced runs.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1066,21 +1215,22 @@ items:
     canonical_name: Exactly five heads in ten flips
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
-      derivation_note: p = C(10,5)/2^10
+      derivation_note: p = C(10,5) / 2^10
       method: derived
       original_value_text: '0.24609375'
-      source_basis: Binomial probability for n=10 and k=5.
+      source_basis: There are C(10,5) sequences with five heads among 2^10 equally likely fair-flip sequences.
+      source_locator: The Binomial Formula
       source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Binomial_distribution
+      source_url: https://openstax.org/books/contemporary-mathematics/pages/7-10-the-binomial-distribution
       source_value_text: 252/1024
-  source: https://en.wikipedia.org/wiki/Binomial_distribution
+  source: https://openstax.org/books/contemporary-mathematics/pages/7-10-the-binomial-distribution
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-binomial-distribution
-    url: https://en.wikipedia.org/wiki/Binomial_distribution
-    title: Binomial distribution
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-openstax-org-books-contemporary-mathematics-pages-7-10-the-binomial-distribution
+    url: https://openstax.org/books/contemporary-mathematics/pages/7-10-the-binomial-distribution
+    title: 7-10-the-binomial-distribution
+    publisher: openstax.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1096,18 +1246,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    context: ten independent fair flips
 - id: obs:probability:scenario-probability-two-heads-in-two-fair-flips
   name: Two heads in two fair flips
   value: 0.25
-  description: The chance of two heads in a row.
+  description: Two independent fair flips land heads twice one time in four on average. Once a first head has landed, the second toss still has an even chance. Put another way, only one of the four equally likely [ordered outcomes](https://openstax.org/books/contemporary-mathematics/pages/7-5-basic-concepts-of-probability) gives both heads, while three of those four give at least one head.
   description_format: markdown
-  summary_short: The chance of two heads in a row.
-  description_medium: The chance of two heads in a row.
+  summary_short: Both independent flips come up heads in one of the four equally likely two-flip sequences.
+  description_medium: Two independent fair flips land heads twice one time in four on average. Once a first head has landed, the second toss still has an even chance. Put another way, only one of the four equally likely [ordered outcomes](https://openstax.org/books/contemporary-mathematics/pages/7-5-basic-concepts-of-probability) gives both heads, while three of those four give at least one head.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1118,18 +1269,19 @@ items:
       derivation_note: p = (1/2)^2
       method: derived
       original_value_text: '0.25'
-      source_basis: Both independent flips must be heads.
+      source_basis: The independent flips have probability 1/2 each, giving a joint probability of 1/4.
+      source_locator: Multiplication rule for independent events
       source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Coin_flipping
+      source_url: https://online.stat.psu.edu/stat414/Lesson05
       source_value_text: 1/4
-  source: https://en.wikipedia.org/wiki/Coin_flipping
+  source: https://online.stat.psu.edu/stat414/Lesson05
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-coin-flipping
-    url: https://en.wikipedia.org/wiki/Coin_flipping
-    title: Coin flipping
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-online-stat-psu-edu-stat414-lesson05
+    url: https://online.stat.psu.edu/stat414/Lesson05
+    title: Lesson05
+    publisher: online.stat.psu.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1147,38 +1299,39 @@ items:
   value_type: derived
   qualifiers: {}
 - id: obs:probability:scenario-probability-rain-tomorrow-in-a-typical-moderate-forecast
-  name: Rain tomorrow in a typical moderate forecast
+  name: Measurable rain in a 30% daytime forecast
   value: 0.3
-  description: A familiar real-world forecast probability.
+  description: In this daytime forecast example, a location has a three-in-ten chance of getting at least 0.01 inch of rain over the stated period. This [forecast probability](https://www.weather.gov/ppg/forecast_terms) is tied to both a place and a time window. Two towns shown on the same weather map can have different chances for the same afternoon.
   description_format: markdown
-  summary_short: A familiar real-world forecast probability.
-  description_medium: A familiar real-world forecast probability.
+  summary_short: A 30% daytime forecast gives a specific location a three-in-ten chance of receiving measurable precipitation.
+  description_medium: In this daytime forecast example, a location has a three-in-ten chance of getting at least 0.01 inch of rain over the stated period. This [forecast probability](https://www.weather.gov/ppg/forecast_terms) is tied to both a place and a time window. Two towns shown on the same weather map can have different chances for the same afternoon.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Rain tomorrow in a typical moderate forecast
+    canonical_name: Measurable rain in a 30% daytime forecast
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
       method: direct
       original_value_text: '0.3'
-      source_basis: Weather forecasts often quote rain probabilities around this range.
+      source_basis: NWS Louisville’s sample Tuesday forecast gives a 30% probability of at least 0.01 inch of precipitation at a point over the daytime forecast period.
+      source_locator: NWS Louisville, example Tuesday forecast
       source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Probability_of_precipitation
-      source_value_text: 30%
-  source: https://en.wikipedia.org/wiki/Probability_of_precipitation
+      source_url: https://www.weather.gov/lmk/pops
+      source_value_text: 30% chance
+  source: https://www.weather.gov/lmk/pops
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-probability-of-precipitation
-    url: https://en.wikipedia.org/wiki/Probability_of_precipitation
-    title: Probability of precipitation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-weather-gov-lmk-pops
+    url: https://www.weather.gov/lmk/pops
+    title: pops
+    publisher: www.weather.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1194,40 +1347,41 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    context: representative forecast
+    context: illustrative forecast for a point and daytime period, threshold 0.01 inch
 - id: obs:probability:scenario-probability-type-o-positive-blood-worldwide
-  name: Type O-positive blood worldwide
+  name: Type O-positive blood in the U.S.
   value: 0.38
-  description: Blood types give a nice everyday distributional probability example.
+  description: The American Red Cross puts O-positive blood at roughly four in ten people in the United States. Type O describes red cells that lack both A and B markers. The positive sign means the cells carry the [RhD antigen](https://www.redcrossblood.org/donate-blood/blood-types.html), a separate marker that matters when blood is matched for a transfusion.
   description_format: markdown
-  summary_short: Blood types give a nice everyday distributional probability example.
-  description_medium: Blood types give a nice everyday distributional probability example.
+  summary_short: The American Red Cross estimates that 38% of the U.S.
+  description_medium: The American Red Cross puts O-positive blood at roughly four in ten people in the United States. Type O describes red cells that lack both A and B markers. The positive sign means the cells carry the [RhD antigen](https://www.redcrossblood.org/donate-blood/blood-types.html), a separate marker that matters when blood is matched for a transfusion.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Type O-positive blood worldwide
+    canonical_name: Type O-positive blood in the U.S.
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
       method: direct
       original_value_text: '0.38'
-      source_basis: O-positive is the most common human blood type in many datasets.
-      source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Blood_type_distribution_by_country
-      source_value_text: '0.38'
-  source: https://en.wikipedia.org/wiki/Blood_type_distribution_by_country
+      source_basis: The American Red Cross gives 38% as the estimated U.S. population share with O-positive blood.
+      source_locator: Facts About O Positive Blood
+      source_unit: percent of U.S. population
+      source_url: https://www.redcrossblood.org/donate-blood/blood-types/o-blood-type.html
+      source_value_text: 38%
+  source: https://www.redcrossblood.org/donate-blood/blood-types/o-blood-type.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-blood-type-distribution-by-country
-    url: https://en.wikipedia.org/wiki/Blood_type_distribution_by_country
-    title: Blood type distribution by country
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-redcrossblood-org-donate-blood-blood-types-o-blood-type-html
+    url: https://www.redcrossblood.org/donate-blood/blood-types/o-blood-type.html
+    title: o-blood-type.html
+    publisher: www.redcrossblood.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1242,18 +1396,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    context: U.S. population estimate from the American Red Cross
 - id: obs:probability:scenario-probability-one-pair-in-five-card-poker
   name: One pair in five-card poker
   value: 0.422569
-  description: One pair is the most common named poker hand class.
+  description: A one-pair hand has two cards of the same rank and three other cards of distinct ranks, such as two nines alongside a jack, a seven and a three. A full deck offers many ways to pick the pair and fill the remaining slots. Only a high-card hand, with no pair or higher ranking pattern, appears more often.
   description_format: markdown
-  summary_short: One pair is the most common named poker hand class.
-  description_medium: One pair is the most common named poker hand class.
+  summary_short: Exactly one pair appears in about 42% of five-card deals.
+  description_medium: A one-pair hand has two cards of the same rank and three other cards of distinct ranks, such as two nines alongside a jack, a seven and a three. A full deck offers many ways to pick the pair and fill the remaining slots. Only a high-card hand, with no pair or higher ranking pattern, appears more often.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1261,20 +1416,22 @@ items:
     canonical_name: One pair in five-card poker
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
+      derivation_note: p = 13 × C(4,2) × C(12,3) × 4^3 / C(52,5)
       method: derived
       original_value_text: '0.422569'
-      source_basis: Exact five-card hand enumeration.
+      source_basis: Choose the pair rank and its suits, then choose three distinct remaining ranks and a suit for each.
+      source_locator: Five-card hand count and summary table
       source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Poker_probability
-      source_value_text: '0.422569'
-  source: https://en.wikipedia.org/wiki/Poker_probability
+      source_url: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
+      source_value_text: 1,098,240 / 2,598,960
+  source: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-poker-probability
-    url: https://en.wikipedia.org/wiki/Poker_probability
-    title: Poker probability
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-math-hawaii-edu-ramsey-probability-pokerhands-html
+    url: https://math.hawaii.edu/~ramsey/Probability/PokerHands.html
+    title: PokerHands.html
+    publisher: math.hawaii.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1290,18 +1447,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    context: one five-card deal from a uniformly shuffled 52-card deck, no jokers
 - id: obs:probability:scenario-probability-fair-coin-heads
   name: Fair coin heads
   value: 0.5
-  description: The chance a fair coin lands heads.
+  description: A fair coin gives heads and tails equal chances on a single toss. In a sequence of [independent tosses](https://online.stat.psu.edu/stat414/Lesson05), the earlier results have no bearing on the next one, even after a striking run of heads. The same one-half benchmark applies to a fair six-sided die when any of its three even faces counts.
   description_format: markdown
-  summary_short: The chance a fair coin lands heads.
-  description_medium: The chance a fair coin lands heads.
+  summary_short: One of the two equally likely outcomes of an ideal coin toss is heads.
+  description_medium: A fair coin gives heads and tails equal chances on a single toss. In a sequence of [independent tosses](https://online.stat.psu.edu/stat414/Lesson05), the earlier results have no bearing on the next one, even after a striking run of heads. The same one-half benchmark applies to a fair six-sided die when any of its three even faces counts.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1309,20 +1467,22 @@ items:
     canonical_name: Fair coin heads
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
-      method: direct
+      derivation_note: p = 1/2 for two equally likely outcomes
+      method: derived
       original_value_text: '0.5'
-      source_basis: A fair coin has two equally likely faces.
+      source_basis: The model has two mutually exclusive, equally likely outcomes and omits edge landings.
+      source_locator: Fair-coin examples and theoretical probability
       source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Coin_flipping
+      source_url: https://openstax.org/books/contemporary-mathematics/pages/7-5-basic-concepts-of-probability
       source_value_text: 1/2
-  source: https://en.wikipedia.org/wiki/Coin_flipping
+  source: https://openstax.org/books/contemporary-mathematics/pages/7-5-basic-concepts-of-probability
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-coin-flipping
-    url: https://en.wikipedia.org/wiki/Coin_flipping
-    title: Coin flipping
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-openstax-org-books-contemporary-mathematics-pages-7-5-basic-concepts-of-probability
+    url: https://openstax.org/books/contemporary-mathematics/pages/7-5-basic-concepts-of-probability
+    title: 7-5-basic-concepts-of-probability
+    publisher: openstax.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1337,19 +1497,19 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers: {}
 - id: obs:probability:scenario-probability-rolling-an-even-number-on-a-die
   name: Rolling an even number on a die
   value: 0.5
-  description: A fair die gives even and odd with equal probability.
+  description: On a standard fair die, the faces two, four and six count as successes in a roll for an even number. The equally likely faces split into two groups of three, giving the same chance as calling heads on a fair coin. If you roll repeatedly until the first even result, the wait averages two rolls, just as it averages two flips to see the first heads.
   description_format: markdown
-  summary_short: A fair die gives even and odd with equal probability.
-  description_medium: A fair die gives even and odd with equal probability.
+  summary_short: The faces 2, 4 and 6 give a fair six-sided die an even chance of rolling an even number.
+  description_medium: On a standard fair die, the faces two, four and six count as successes in a roll for an even number. The equally likely faces split into two groups of three, giving the same chance as calling heads on a fair coin. If you roll repeatedly until the first even result, the wait averages two rolls, just as it averages two flips to see the first heads.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1357,21 +1517,22 @@ items:
     canonical_name: Rolling an even number on a die
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
-      derivation_note: p = 3/6
+      derivation_note: p = 3/6 = 1/2
       method: derived
       original_value_text: '0.5'
-      source_basis: Three of the six faces are even.
+      source_basis: Three favorable faces among six equally likely outcomes.
+      source_locator: Theoretical probability for equally likely die outcomes
       source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Dice
+      source_url: https://openstax.org/books/contemporary-mathematics/pages/7-5-basic-concepts-of-probability
       source_value_text: 3/6
-  source: https://en.wikipedia.org/wiki/Dice
+  source: https://openstax.org/books/contemporary-mathematics/pages/7-5-basic-concepts-of-probability
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-dice
-    url: https://en.wikipedia.org/wiki/Dice
-    title: Dice
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-openstax-org-books-contemporary-mathematics-pages-7-5-basic-concepts-of-probability
+    url: https://openstax.org/books/contemporary-mathematics/pages/7-5-basic-concepts-of-probability
+    title: 7-5-basic-concepts-of-probability
+    publisher: openstax.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1387,18 +1548,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    context: one fair six-sided die numbered 1 through 6
 - id: obs:probability:scenario-probability-birthday-match-in-a-room-of-23-people
   name: Birthday match in a room of 23 people
   value: 0.507297
-  description: The birthday paradox crosses the 50 percent line at only 23 people.
+  description: In a room of 23 people, there are 253 different pairs that could share a birthday. The [birthday problem](https://www.stat.berkeley.edu/~mossel/teach/134f06/lectures/Chapter1%5B4-5%5D.pdf) counts a match anywhere in the room, which is why the chance is already slightly above one-half. If you pick one person in advance and ask who shares that person’s birthday, the same room gives only about a six percent chance.
   description_format: markdown
-  summary_short: The birthday paradox crosses the 50 percent line at only 23 people.
-  description_medium: The birthday paradox crosses the 50 percent line at only 23 people.
+  summary_short: With 23 people, at least two sharing a birthday is slightly more likely than every birthday being different in the standard model.
+  description_medium: In a room of 23 people, there are 253 different pairs that could share a birthday. The [birthday problem](https://www.stat.berkeley.edu/~mossel/teach/134f06/lectures/Chapter1%5B4-5%5D.pdf) counts a match anywhere in the room, which is why the chance is already slightly above one-half. If you pick one person in advance and ask who shares that person’s birthday, the same room gives only about a six percent chance.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1406,20 +1568,22 @@ items:
     canonical_name: Birthday match in a room of 23 people
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
+      derivation_note: p = 1 − ∏(1 − i/365), for i = 0 through 22.
       method: derived
       original_value_text: '0.507297'
-      source_basis: The complement of all birthdays being distinct among 23 people.
+      source_basis: Uniform and independent birthdays over 365 days, excluding February 29. Count one or more matching pairs.
+      source_locator: Chapter 3, Table 3.1 and birthday problem
       source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Birthday_problem
-      source_value_text: '0.507'
-  source: https://en.wikipedia.org/wiki/Birthday_problem
+      source_url: https://www.stat.berkeley.edu/~aldous/134/grinstead.pdf
+      source_value_text: 0.4927028 for all birthdays distinct
+  source: https://www.stat.berkeley.edu/~aldous/134/grinstead.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-birthday-problem
-    url: https://en.wikipedia.org/wiki/Birthday_problem
-    title: Birthday problem
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-stat-berkeley-edu-aldous-134-grinstead-pdf
+    url: https://www.stat.berkeley.edu/~aldous/134/grinstead.pdf
+    title: grinstead.pdf
+    publisher: www.stat.berkeley.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1435,18 +1599,19 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    context: 23 independent birthdays uniformly distributed over 365 dates
 - id: obs:probability:scenario-probability-male-birth
   name: Male birth
-  value: 0.512
-  description: The human birth sex ratio is close to but not exactly one half.
+  value: 0.5134
+  description: Just over half of live births worldwide in the United Nations’ 2023 estimate were male. The [sex ratio at birth](https://population.un.org/dataportal/data/indicators/58/locations/900/start/2023/end/2023) summarizes this small tilt across millions of births. It measures births in that year, while the balance at later ages can shift as the groups experience different survival rates over a lifetime.
   description_format: markdown
-  summary_short: The human birth sex ratio is close to but not exactly one half.
-  description_medium: The human birth sex ratio is close to but not exactly one half.
+  summary_short: An estimated 51.34% of live births worldwide in 2023 were male.
+  description_medium: Just over half of live births worldwide in the United Nations’ 2023 estimate were male. The [sex ratio at birth](https://population.un.org/dataportal/data/indicators/58/locations/900/start/2023/end/2023) summarizes this small tilt across millions of births. It measures births in that year, while the balance at later ages can shift as the groups experience different survival rates over a lifetime.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1454,21 +1619,23 @@ items:
     canonical_name: Male birth
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
-      method: direct
-      original_value_text: '0.512'
-      source_basis: Human sex ratio at birth is slightly male-biased.
-      source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Human_sex_ratio
-      source_value_text: '0.512'
-  source: https://en.wikipedia.org/wiki/Human_sex_ratio
+      derivation_note: 'p = 105.5 / (105.5 + 100), rounded to 0.5134. Source CSV: https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz'
+      method: derived
+      original_value_text: '0.5134'
+      source_basis: UN World Population Prospects 2024 gives 105.5 male live births per 100 female live births in the world estimate for 2023.
+      source_locator: World Population Prospects 2024, demographic indicators, World (900), 2023, SRB
+      source_unit: male live births per 100 female live births
+      source_url: https://population.un.org/wpp/
+      source_value_text: 105.5 male live births per 100 female live births
+  source: https://population.un.org/wpp/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-human-sex-ratio
-    url: https://en.wikipedia.org/wiki/Human_sex_ratio
-    title: Human sex ratio
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-population-un-org-wpp
+    url: https://population.un.org/wpp/
+    title: wpp
+    publisher: population.un.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1482,19 +1649,21 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    context: worldwide live births, United Nations 2023 estimate
+    year: '2023'
 - id: obs:probability:scenario-probability-at-least-one-head-in-two-fair-flips
   name: At least one head in two fair flips
   value: 0.75
-  description: Two fair flips already make heads more likely than not.
+  description: 'Flip two fair, independent coins and the only way to miss a head completely is for both flips to be tails. That happens one quarter of the time, so the other three quarters of the outcomes contain at least one head. The word at least matters: two heads qualify too. If you asked for exactly one head, the answer would instead be one half.'
   description_format: markdown
   summary_short: Two fair flips already make heads more likely than not.
-  description_medium: Two fair flips already make heads more likely than not.
+  description_medium: 'Flip two fair, independent coins and the only way to miss a head completely is for both flips to be tails. That happens one quarter of the time, so the other three quarters of the outcomes contain at least one head. The word at least matters: two heads qualify too. If you asked for exactly one head, the answer would instead be one half.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1502,21 +1671,21 @@ items:
     canonical_name: At least one head in two fair flips
     ingest_source: dataset/raw/curated/probability.json
     source_trace:
-      derivation_note: p = 1 - (1/2)^2
+      derivation_note: P(at least one head) = 1 - (1/2)^2 = 3/4
       method: derived
       original_value_text: '0.75'
-      source_basis: Only the double-tail outcome fails.
+      source_basis: Four equally likely ordered outcomes for two independent fair flips. Three have one or more heads.
       source_unit: probability
-      source_url: https://en.wikipedia.org/wiki/Coin_flipping
-      source_value_text: 3/4
-  source: https://en.wikipedia.org/wiki/Coin_flipping
+      source_url: https://openstax.org/books/introductory-statistics/pages/3-2-independent-and-mutually-exclusive-events
+      source_value_text: 3 of 4 equally likely outcomes
+  source: https://openstax.org/books/introductory-statistics/pages/3-2-independent-and-mutually-exclusive-events
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-coin-flipping
-    url: https://en.wikipedia.org/wiki/Coin_flipping
-    title: Coin flipping
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-openstax-org-books-introductory-statistics-pages-3-2-independent-and-mutually-exclusive-events
+    url: https://openstax.org/books/introductory-statistics/pages/3-2-independent-and-mutually-exclusive-events
+    title: 3-2-independent-and-mutually-exclusive-events
+    publisher: openstax.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1532,4 +1701,5 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
+  qualifiers:
+    measurement: probability under two independent fair flips

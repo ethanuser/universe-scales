@@ -254,7 +254,7 @@ export const particleScaleMetadata = Object.freeze({
         geometry: 'mesh', representation: 'measurement_diagram', presentation,
         basis_url: 'https://physics.nist.gov/cuu/Constants/Table/allascii.txt',
         basis_label: 'Planck length: 2022 CODATA',
-        note: 'A single, undivided span marks the Planck length, derived as sqrt(hbar G / c^3) = 1.616255e-35 m in 2022 CODATA. It is a scale constructed from constants, not an experimentally observed minimum length or a measured edge of spacetime.' }),
+        note: 'A single, undivided span marks the Planck length, $\\ell_{\\mathrm P} = \\sqrt{\\hbar G / c^{3}} \\approx 1.616\\times10^{-35}\\ \\mathrm{m}$.[^1] It is a scale built from constants, not an experimentally observed minimum length or an edge of space.' }),
     'Quark': Object.freeze({ id: 'hera-quark-radius-limit', procedural: 'hera-quark-radius-limit',
         display_label: 'Quark Radius Limit',
         name: 'Quark', dimension: 'length', value: QUARK_RADIUS_LIMIT_M, unit: 'm',

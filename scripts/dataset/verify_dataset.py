@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.dataset.build_dataset import DatasetBuilder  # noqa: E402
+from scripts.dataset.build_dataset import DISPLAY_ZERO_DIMENSIONS, DatasetBuilder  # noqa: E402
 from scripts.dataset.raw_loader import load_raw_catalog  # noqa: E402
 
 
@@ -119,7 +119,8 @@ def verify_sqlite(conn: sqlite3.Connection) -> None:
                AND o.rationale IS NOT NULL
                AND (
                     o.subject_id IS NULL
-                    OR o.value_base <= 0
+                    OR o.value_base < 0
+                    OR (o.value_base = 0 AND NOT ?)
                     OR o.value_type NOT IN ('measured', 'derived')
                     OR oc.observation_id IS NULL
                     OR COALESCE(oc.content_format, '') = ''
@@ -135,7 +136,7 @@ def verify_sqlite(conn: sqlite3.Connection) -> None:
                     )
                )
             """,
-            (dimension["id"],),
+            (dimension["id"], slug in DISPLAY_ZERO_DIMENSIONS),
         ).fetchone()["count"]
         assert broken_rows == 0, f"{slug} has malformed selected observations"
 

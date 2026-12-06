@@ -1,9 +1,11 @@
 dimension: salinity
 base_unit: mass_fraction
-dimension_description: This salinity scale stores dissolved-salt content as mass fraction. That makes freshwater, blood plasma, seawater, brines, and hypersaline lakes comparable on one axis. The exact chemical makeup varies, so these are representative total-salinity benchmarks rather than precise ionic analyses.
+dimension_description: This scale compares the mass of dissolved salts with the mass of the whole liquid. Where a direct salt mass is unavailable, a point can use dissolved solids, a sum of measured ions, or a salt-equivalent estimate. The source notes identify the basis for each estimate. Salinity can vary with location, season, and depth.
 related_resources:
-- name: Salinity
-  url: https://en.wikipedia.org/wiki/Salinity
+- name: TEOS-10 seawater salinity
+  url: https://www.teos-10.org/
+- name: USGS guide to saline water
+  url: https://www.usgs.gov/water-science-school/science/saline-water-and-salinity
 show_limitations: true
 units:
 - name: mass fraction
@@ -34,15 +36,15 @@ frontend_order: 480
 items:
 - id: obs:salinity:entity-ultrapure-water-salinity
   name: Ultrapure water
-  value: 1.0e-07
-  description: Ultrapure water is the low end of practical salinity.
+  value: 1.0e-10
+  description: Chipmakers rinse silicon wafers with water purified to keep residues from collecting on microscopic circuits. For one electronics grade, ASTM's guideline allows just a tenth of a microgram of [evaporation residue](https://www.usgs.gov/water-science-school/science/saline-water-and-salinity) per litre. This limit sets the scale for the trace solids that the rinse could leave behind, even when there's too little material to see.
   description_format: markdown
-  summary_short: Ultrapure water is the low end of practical salinity.
-  description_medium: Ultrapure water is the low end of practical salinity.
+  summary_short: A semiconductor-grade water benchmark of about 0.1 part per billion of evaporation residue.
+  description_medium: Chipmakers rinse silicon wafers with water purified to keep residues from collecting on microscopic circuits. For one electronics grade, ASTM's guideline allows just a tenth of a microgram of [evaporation residue](https://www.usgs.gov/water-science-school/science/saline-water-and-salinity) per litre. This limit sets the scale for the trace solids that the rinse could leave behind, even when there's too little material to see.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -50,21 +52,23 @@ items:
     canonical_name: Ultrapure water
     ingest_source: dataset/raw/curated/salinity.json
     source_trace:
-      method: direct
-      original_value_text: 1e-07
-      source_basis: Representative residual dissolved-solids fraction of ultrapure water.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Ultrapure_water
-      source_value_text: 1e-7 fraction
-  source: https://en.wikipedia.org/wiki/Ultrapure_water
+      derivation_note: Use the published residue limit as a benchmark. At approximately 1 kg/L, 0.1 µg/L corresponds to 1e-10 by mass. Residue can include material other than dissolved salts.
+      method: derived
+      original_value_text: 1e-10
+      source_basis: ASTM D5127-13 electronics-grade water guide
+      source_locator: Table 1, Type E-1.2, online residue after evaporation
+      source_unit: µg/L
+      source_url: https://store.astm.org/d5127-13.html
+      source_value_text: '0.1'
+  source: https://store.astm.org/d5127-13.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-ultrapure-water
-    url: https://en.wikipedia.org/wiki/Ultrapure_water
-    title: Ultrapure water
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-store-astm-org-d5127-13-html
+    url: https://store.astm.org/d5127-13.html
+    title: d5127-13.html
+    publisher: store.astm.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -78,19 +82,21 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    condition: ASTM Type E-1.2 water at the point of distribution
+    measurement: maximum recommended residue after evaporation, used as a trace-solids proxy
 - id: obs:salinity:entity-rainwater-salinity
   name: Rainwater
-  value: 1.0e-05
-  description: Rainwater is very low salinity compared with surface waters.
+  value: 8.6e-06
+  description: Rain collects traces of dissolved salts before it ever touches the ground. In samples from the Maolan karst forest in southwest China, [sulfate](https://www.epa.gov/so2-pollution/sulfur-dioxide-basics) and calcium were among the most abundant ions, yet all nine measured ions added up to less than nine milligrams per kilogram of rainwater. Dust and gases in the air help determine which ions a storm brings down.
   description_format: markdown
-  summary_short: Rainwater is very low salinity compared with surface waters.
-  description_medium: Rainwater is very low salinity compared with surface waters.
+  summary_short: About 8.6 mg of measured major ions per kilogram of rainwater in a southwest China forest survey.
+  description_medium: Rain collects traces of dissolved salts before it ever touches the ground. In samples from the Maolan karst forest in southwest China, [sulfate](https://www.epa.gov/so2-pollution/sulfur-dioxide-basics) and calcium were among the most abundant ions, yet all nine measured ions added up to less than nine milligrams per kilogram of rainwater. Dust and gases in the air help determine which ions a storm brings down.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -98,21 +104,23 @@ items:
     canonical_name: Rainwater
     ingest_source: dataset/raw/curated/salinity.json
     source_trace:
-      method: direct
-      original_value_text: 1e-05
-      source_basis: Representative rainwater salinity.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Rain
-      source_value_text: 1e-5 fraction
-  source: https://en.wikipedia.org/wiki/Rain
+      derivation_note: Multiply each reported concentration by its molar mass divided by charge magnitude and by 0.001 to obtain mg/L. The sum is 8.62 mg/L. At roughly 1 kg/L, convert to 8.6e-6 by mass. The sum covers the nine listed ions.
+      method: derived
+      original_value_text: '8.6e-06'
+      source_basis: Major ions in rainwater at Maolan National Karst Forest Park
+      source_locator: Section 3.2 and Table 1, MNKFP row
+      source_unit: µeq/L
+      source_url: https://www.mdpi.com/2073-4433/11/12/1315
+      source_value_text: F 5.0, Cl 25.7, NO3 18.1, SO4 79.9, Na 6.6, K 7.2, Mg 12.3, Ca 52.9, NH4 56.3
+  source: https://www.mdpi.com/2073-4433/11/12/1315
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-rain
-    url: https://en.wikipedia.org/wiki/Rain
-    title: Rain
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-mdpi-com-2073-4433-11-12-1315
+    url: https://www.mdpi.com/2073-4433/11/12/1315
+    title: '1315'
+    publisher: www.mdpi.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -126,67 +134,21 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:salinity:entity-desalinated-water-salinity
-  name: Desalinated water
-  value: 5.0e-05
-  description: Desalination moves seawater back toward the freshwater end of the scale.
-  description_format: markdown
-  summary_short: Desalination moves seawater back toward the freshwater end of the scale.
-  description_medium: Desalination moves seawater back toward the freshwater end of the scale.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Desalinated water
-    ingest_source: dataset/raw/curated/salinity.json
-    source_trace:
-      method: direct
-      original_value_text: 5e-05
-      source_basis: Representative desalinated-water salinity.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Desalination
-      source_value_text: 5e-5 fraction
-  source: https://en.wikipedia.org/wiki/Desalination
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-desalination
-    url: https://en.wikipedia.org/wiki/Desalination
-    title: Desalination
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-salinity-json
-    url: repo://dataset/raw/curated/salinity.json
-    title: dataset/raw/curated/salinity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    condition: rain sampled at Maolan National Karst Forest Park, southwest China
+    measurement: sum of nine measured major ions
 - id: obs:salinity:entity-mountain-stream-salinity
   name: Mountain stream freshwater
-  value: 5.0e-05
-  description: Fresh mountain water is a useful low-salinity natural benchmark.
+  value: 3.0e-05
+  description: A seven-year study of Colorado's alpine streams found very little dissolved material, with most concentrations below 30 milligrams per litre and some high-elevation samples below three. The water generally picked up more [dissolved solids](https://www.usgs.gov/water-science-school/science/saline-water-and-salinity) as it flowed down the valley. Even at the upper end of the study's usual range, it carried a fraction of the mineral load of many tap waters.
   description_format: markdown
-  summary_short: Fresh mountain water is a useful low-salinity natural benchmark.
-  description_medium: Fresh mountain water is a useful low-salinity natural benchmark.
+  summary_short: A 30 mg/kg benchmark at the upper edge of typical values in a Colorado alpine stream study.
+  description_medium: A seven-year study of Colorado's alpine streams found very little dissolved material, with most concentrations below 30 milligrams per litre and some high-elevation samples below three. The water generally picked up more [dissolved solids](https://www.usgs.gov/water-science-school/science/saline-water-and-salinity) as it flowed down the valley. Even at the upper end of the study's usual range, it carried a fraction of the mineral load of many tap waters.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -194,21 +156,23 @@ items:
     canonical_name: Mountain stream freshwater
     ingest_source: dataset/raw/curated/salinity.json
     source_trace:
-      method: direct
-      original_value_text: 5e-05
-      source_basis: Representative freshwater salinity.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Fresh_water
-      source_value_text: 5e-5 fraction
-  source: https://en.wikipedia.org/wiki/Fresh_water
+      derivation_note: Use 30 mg/L, the published upper benchmark for usual conditions rather than the maximum or an individual measurement. Use approximately 1 kg/L and multiply mg/kg by 1e-6.
+      method: derived
+      original_value_text: 3e-05
+      source_basis: Caine and Thurman (1990), seven-year Colorado Front Range stream record
+      source_locator: Abstract, dissolved-solids concentrations
+      source_unit: mg/L
+      source_url: https://pubs.usgs.gov/publication/70016012
+      source_value_text: generally below 30; occasionally below 3 at highest elevations
+  source: https://pubs.usgs.gov/publication/70016012
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-fresh-water
-    url: https://en.wikipedia.org/wiki/Fresh_water
-    title: Fresh water
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-pubs-usgs-gov-publication-70016012
+    url: https://pubs.usgs.gov/publication/70016012
+    title: '70016012'
+    publisher: pubs.usgs.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -222,19 +186,21 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    condition: Colorado Front Range alpine stream system
+    measurement: upper benchmark for typical total dissolved solids
 - id: obs:salinity:entity-great-lakes-salinity
   name: Great Lakes water
-  value: 0.0001
-  description: Large freshwater lakes are low but not zero on the salinity scale.
+  value: 6.0e-05
+  description: Lake Superior represents the dilute end of the Great Lakes. Much of its watershed lies on the [Canadian Shield](https://open.canada.ca/data/dataset/dcdd5e21-8893-11e0-8ea0-6cf049291510), where the rocks tend to supply fewer dissolved minerals than the sedimentary rocks around Lake Erie and Lake Ontario. In the same historical compilation, both of those lakes had more than twice Lake Superior's concentration of dissolved solids, while all three were still fresh water.
   description_format: markdown
-  summary_short: Large freshwater lakes are low but not zero on the salinity scale.
-  description_medium: Large freshwater lakes are low but not zero on the salinity scale.
+  summary_short: Lake Superior is the Great Lakes example, with historical dissolved solids of about 60 mg/kg.
+  description_medium: Lake Superior represents the dilute end of the Great Lakes. Much of its watershed lies on the [Canadian Shield](https://open.canada.ca/data/dataset/dcdd5e21-8893-11e0-8ea0-6cf049291510), where the rocks tend to supply fewer dissolved minerals than the sedimentary rocks around Lake Erie and Lake Ontario. In the same historical compilation, both of those lakes had more than twice Lake Superior's concentration of dissolved solids, while all three were still fresh water.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -242,20 +208,22 @@ items:
     canonical_name: Great Lakes water
     ingest_source: dataset/raw/curated/salinity.json
     source_trace:
-      method: direct
-      original_value_text: '0.0001'
-      source_basis: Representative freshwater salinity.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Great_Lakes
-      source_value_text: 1e-4 fraction
-  source: https://en.wikipedia.org/wiki/Great_Lakes
+      conversion_note: Approximate the density as 1 kg/L, so 60 mg/L is about 60 mg/kg, or 6e-5 by mass.
+      method: converted
+      original_value_text: 6e-05
+      source_basis: Environment Canada, Road Salts assessment, tabulating Hough (1958)
+      source_locator: Table 3.2, Lake Superior row, TDS column
+      source_unit: mg/L
+      source_url: https://publications.gc.ca/collections/collection_2019/eccc/En13-5-02-308-eng.pdf
+      source_value_text: '60'
+  source: https://publications.gc.ca/collections/collection_2019/eccc/En13-5-02-308-eng.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-great-lakes
-    url: https://en.wikipedia.org/wiki/Great_Lakes
-    title: Great Lakes
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-publications-gc-ca-collections-collection-2019-eccc-en13-5-02-308-eng-pdf
+    url: https://publications.gc.ca/collections/collection_2019/eccc/En13-5-02-308-eng.pdf
+    title: En13-5-02-308-eng.pdf
+    publisher: publications.gc.ca
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -271,18 +239,72 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
-- id: obs:salinity:entity-tap-water-salinity
-  name: Tap water
-  value: 0.0005
-  description: Ordinary drinking water contains enough dissolved solids to show up clearly on a log scale.
+  qualifiers:
+    condition: Lake Superior, mid-20th-century reference
+    measurement: historical total dissolved solids
+- id: obs:salinity:entity-desalinated-water-salinity
+  name: Desalinated water
+  value: 0.00025
+  description: Water that passes through a [reverse osmosis](https://www.epa.gov/sdwa/overview-drinking-water-treatment-technologies) membrane carries only a small share of the seawater's dissolved salts. At the Olympic Dam pilot plant, the water on the fresh side of the membrane landed in the same low-salinity range as many freshwater supplies. The salt left behind went into a separate stream of concentrated brine.
   description_format: markdown
-  summary_short: Ordinary drinking water contains enough dissolved solids to show up clearly on a log scale.
-  description_medium: Ordinary drinking water contains enough dissolved solids to show up clearly on a log scale.
+  summary_short: The pilot plant membrane product contained roughly 250 mg/kg of dissolved solids.
+  description_medium: Water that passes through a [reverse osmosis](https://www.epa.gov/sdwa/overview-drinking-water-treatment-technologies) membrane carries only a small share of the seawater's dissolved salts. At the Olympic Dam pilot plant, the water on the fresh side of the membrane landed in the same low-salinity range as many freshwater supplies. The salt left behind went into a separate stream of concentrated brine.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Desalinated water
+    ingest_source: dataset/raw/curated/salinity.json
+    source_trace:
+      derivation_note: Take the midpoint of the calculated dissolved-solids range, 248 mg/L. Use approximately 1 kg/L for the dilute stream and round to 2.5e-4 by mass. This is a range midpoint, not a reported mean.
+      method: derived
+      original_value_text: '0.00025'
+      source_basis: Olympic Dam pilot seawater desalination measurements
+      source_locator: Table H2.3.2, RO permeate, Total dissolved solids by calc
+      source_unit: mg/L
+      source_url: https://www.bhp.com/-/media/bhp/regulatory-information-media/copper/olympic-dam/0000/supplementary-eis-appendices/appendix-h2_water-and-sediment-quality.pdf
+      source_value_text: 208–288
+  source: https://www.bhp.com/-/media/bhp/regulatory-information-media/copper/olympic-dam/0000/supplementary-eis-appendices/appendix-h2_water-and-sediment-quality.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-bhp-com-media-bhp-regulatory-information-media-copper-olympic-dam-0000-supplementary-eis-appendices-appendix-h2-water-and-sediment-quality-pdf
+    url: https://www.bhp.com/-/media/bhp/regulatory-information-media/copper/olympic-dam/0000/supplementary-eis-appendices/appendix-h2_water-and-sediment-quality.pdf
+    title: appendix-h2 water-and-sediment-quality.pdf
+    publisher: www.bhp.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-salinity-json
+    url: repo://dataset/raw/curated/salinity.json
+    title: dataset/raw/curated/salinity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    condition: water exiting the reverse-osmosis membrane at the Olympic Dam pilot plant
+    measurement: midpoint of reported total dissolved solids range
+- id: obs:salinity:entity-tap-water-salinity
+  name: Tap water
+  value: 0.000511
+  description: The tap water in this East Los Angeles supply report carried about half a gram of [dissolved solids](https://www.usgs.gov/water-science-school/science/saline-water-and-salinity) per kilogram. Those solids include minerals picked up from soil and rock, and their levels depend on the water source. Even within this one supply system the measured concentrations spanned a wide range, so the average describes a local supply and period.
+  description_format: markdown
+  summary_short: East Los Angeles tap water averaged 511 ppm total dissolved solids in the utility report.
+  description_medium: The tap water in this East Los Angeles supply report carried about half a gram of [dissolved solids](https://www.usgs.gov/water-science-school/science/saline-water-and-salinity) per kilogram. Those solids include minerals picked up from soil and rock, and their levels depend on the water source. Even within this one supply system the measured concentrations spanned a wide range, so the average describes a local supply and period.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -290,21 +312,23 @@ items:
     canonical_name: Tap water
     ingest_source: dataset/raw/curated/salinity.json
     source_trace:
-      method: direct
-      original_value_text: '0.0005'
-      source_basis: Representative tap-water salinity.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Drinking_water
-      source_value_text: 5e-4 fraction
-  source: https://en.wikipedia.org/wiki/Drinking_water
+      conversion_note: Treat the report’s dilute-water ppm as approximately mg/kg and multiply by 1e-6.
+      method: converted
+      original_value_text: '0.000511'
+      source_basis: California Water Service East Los Angeles 2024 Water Quality Report
+      source_locator: East Los Angeles System water quality table, Total dissolved solids, Average
+      source_unit: ppm
+      source_url: https://www.calwater.com/ccrs/ela-ela-2024/
+      source_value_text: 511 (250–700 range)
+  source: https://www.calwater.com/ccrs/ela-ela-2024/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-drinking-water
-    url: https://en.wikipedia.org/wiki/Drinking_water
-    title: Drinking water
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-calwater-com-ccrs-ela-ela-2024
+    url: https://www.calwater.com/ccrs/ela-ela-2024/
+    title: ela-ela-2024
+    publisher: www.calwater.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -319,18 +343,20 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    condition: East Los Angeles System, reporting period 2022–2024
+    measurement: average reported total dissolved solids
 - id: obs:salinity:entity-freshwater-aquarium-salinity
   name: Freshwater aquarium
-  value: 0.001
-  description: A mineralized freshwater aquarium sits above raw tap water but well below brackish water.
+  value: 0.00069
+  description: The zebrafish tanks in this study used purified water with a small amount of synthetic sea salt added back. The added ions set the water's [electrical conductivity](https://www.usgs.gov/water-science-school/science/conductivity-electrical-conductance-and-water), a practical way to track dissolved minerals in a shared recirculating system. The resulting water was still fresh by the usual dissolved-solids convention and carried about one-fiftieth the salt content of seawater.
   description_format: markdown
-  summary_short: A mineralized freshwater aquarium sits above raw tap water but well below brackish water.
-  description_medium: A mineralized freshwater aquarium sits above raw tap water but well below brackish water.
+  summary_short: A zebrafish aquarium study kept the water near 0.69 parts per thousand salinity.
+  description_medium: The zebrafish tanks in this study used purified water with a small amount of synthetic sea salt added back. The added ions set the water's [electrical conductivity](https://www.usgs.gov/water-science-school/science/conductivity-electrical-conductance-and-water), a practical way to track dissolved minerals in a shared recirculating system. The resulting water was still fresh by the usual dissolved-solids convention and carried about one-fiftieth the salt content of seawater.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -338,21 +364,23 @@ items:
     canonical_name: Freshwater aquarium
     ingest_source: dataset/raw/curated/salinity.json
     source_trace:
-      method: direct
-      original_value_text: '0.001'
-      source_basis: Representative freshwater aquarium salinity.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Aquarium
-      source_value_text: 0.001 fraction
-  source: https://en.wikipedia.org/wiki/Aquarium
+      conversion_note: Use the reported ppt reading as an approximate g/kg for this dilute aquarium salt mixture and divide by 1000.
+      method: converted
+      original_value_text: '0.00069'
+      source_basis: Zebrafish feeding trial using recirculating aquarium water
+      source_locator: Water Quality Conditions During the Study Period, Salinity row
+      source_unit: ppt
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6916735/
+      source_value_text: 0.69 ± 0.01
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC6916735/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-aquarium
-    url: https://en.wikipedia.org/wiki/Aquarium
-    title: Aquarium
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc6916735
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6916735/
+    title: PMC6916735
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -367,403 +395,20 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
-- id: obs:salinity:entity-chesapeake-bay-upper-salinity
-  name: Upper Chesapeake Bay
-  value: 0.005
-  description: The upper Chesapeake is a classic mildly brackish estuary example.
-  description_format: markdown
-  summary_short: The upper Chesapeake is a classic mildly brackish estuary example.
-  description_medium: The upper Chesapeake is a classic mildly brackish estuary example.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Upper Chesapeake Bay
-    ingest_source: dataset/raw/curated/salinity.json
-    source_trace:
-      method: direct
-      original_value_text: '0.005'
-      source_basis: Representative upper-estuary salinity in Chesapeake Bay.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Chesapeake_Bay
-      source_value_text: 0.005 fraction
-  source: https://en.wikipedia.org/wiki/Chesapeake_Bay
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-chesapeake-bay
-    url: https://en.wikipedia.org/wiki/Chesapeake_Bay
-    title: Chesapeake Bay
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-salinity-json
-    url: repo://dataset/raw/curated/salinity.json
-    title: dataset/raw/curated/salinity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:salinity:entity-baltic-sea-salinity
-  name: Baltic Sea
-  value: 0.007
-  description: The Baltic is a classic brackish-water example.
-  description_format: markdown
-  summary_short: The Baltic is a classic brackish-water example.
-  description_medium: The Baltic is a classic brackish-water example.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Baltic Sea
-    ingest_source: dataset/raw/curated/salinity.json
-    source_trace:
-      method: direct
-      original_value_text: '0.007'
-      source_basis: Representative salinity.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Baltic_Sea
-      source_value_text: 0.007 fraction
-  source: https://en.wikipedia.org/wiki/Baltic_Sea
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-baltic-sea
-    url: https://en.wikipedia.org/wiki/Baltic_Sea
-    title: Baltic Sea
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-salinity-json
-    url: repo://dataset/raw/curated/salinity.json
-    title: dataset/raw/curated/salinity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:salinity:entity-greenland-fjord-salinity
-  name: Greenland fjord water
-  value: 0.008
-  description: Cold fjord water often stays fresher near river inflows and ice melt.
-  description_format: markdown
-  summary_short: Cold fjord water often stays fresher near river inflows and ice melt.
-  description_medium: Cold fjord water often stays fresher near river inflows and ice melt.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Greenland fjord water
-    ingest_source: dataset/raw/curated/salinity.json
-    source_trace:
-      method: direct
-      original_value_text: '0.008'
-      source_basis: Representative fjord salinity fraction.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Fjord
-      source_value_text: 0.008 fraction
-  source: https://en.wikipedia.org/wiki/Fjord
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-fjord
-    url: https://en.wikipedia.org/wiki/Fjord
-    title: Fjord
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-salinity-json
-    url: repo://dataset/raw/curated/salinity.json
-    title: dataset/raw/curated/salinity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:salinity:entity-blood-plasma-salinity
-  name: Blood plasma
-  value: 0.009
-  description: Human physiology depends on a salinity surprisingly close to normal saline.
-  description_format: markdown
-  summary_short: Human physiology depends on a salinity surprisingly close to normal saline.
-  description_medium: Human physiology depends on a salinity surprisingly close to normal saline.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Blood plasma
-    ingest_source: dataset/raw/curated/salinity.json
-    source_trace:
-      method: direct
-      original_value_text: '0.009'
-      source_basis: Representative dissolved-solids scale.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Blood_plasma
-      source_value_text: 0.009 fraction
-  source: https://en.wikipedia.org/wiki/Blood_plasma
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-blood-plasma
-    url: https://en.wikipedia.org/wiki/Blood_plasma
-    title: Blood plasma
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-salinity-json
-    url: repo://dataset/raw/curated/salinity.json
-    title: dataset/raw/curated/salinity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:salinity:entity-normal-saline-salinity
-  name: Normal saline
-  value: 0.009
-  description: Medical saline is a useful precise physiological benchmark.
-  description_format: markdown
-  summary_short: Medical saline is a useful precise physiological benchmark.
-  description_medium: Medical saline is a useful precise physiological benchmark.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Normal saline
-    ingest_source: dataset/raw/curated/salinity.json
-    source_trace:
-      conversion_note: Converted percent to fraction.
-      method: derived
-      original_value_text: '0.009'
-      source_basis: Definition of normal saline.
-      source_unit: percent
-      source_url: https://en.wikipedia.org/wiki/Saline_(medicine)
-      source_value_text: 0.9%
-  source: https://en.wikipedia.org/wiki/Saline_(medicine)
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-saline-medicine
-    url: https://en.wikipedia.org/wiki/Saline_(medicine)
-    title: Saline (medicine)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-salinity-json
-    url: repo://dataset/raw/curated/salinity.json
-    title: dataset/raw/curated/salinity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers: {}
-- id: obs:salinity:entity-tears-salinity
-  name: Human tears
-  value: 0.009
-  description: Tears are close to isotonic saline.
-  description_format: markdown
-  summary_short: Tears are close to isotonic saline.
-  description_medium: Tears are close to isotonic saline.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Human tears
-    ingest_source: dataset/raw/curated/salinity.json
-    source_trace:
-      method: direct
-      original_value_text: '0.009'
-      source_basis: Representative salinity.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Tears
-      source_value_text: 0.009 fraction
-  source: https://en.wikipedia.org/wiki/Tears
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-tears
-    url: https://en.wikipedia.org/wiki/Tears
-    title: Tears
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-salinity-json
-    url: repo://dataset/raw/curated/salinity.json
-    title: dataset/raw/curated/salinity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:salinity:entity-urine-salinity
-  name: Urine
-  value: 0.009
-  description: Urine is another familiar biological salty liquid.
-  description_format: markdown
-  summary_short: Urine is another familiar biological salty liquid.
-  description_medium: Urine is another familiar biological salty liquid.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Urine
-    ingest_source: dataset/raw/curated/salinity.json
-    source_trace:
-      method: direct
-      original_value_text: '0.009'
-      source_basis: Representative salinity.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Urine
-      source_value_text: 0.009 fraction
-  source: https://en.wikipedia.org/wiki/Urine
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-urine
-    url: https://en.wikipedia.org/wiki/Urine
-    title: Urine
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-salinity-json
-    url: repo://dataset/raw/curated/salinity.json
-    title: dataset/raw/curated/salinity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:salinity:entity-sweat-salinity
-  name: Human sweat
-  value: 0.01
-  description: Sweat is slightly saltier than blood plasma.
-  description_format: markdown
-  summary_short: Sweat is slightly saltier than blood plasma.
-  description_medium: Sweat is slightly saltier than blood plasma.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Human sweat
-    ingest_source: dataset/raw/curated/salinity.json
-    source_trace:
-      method: direct
-      original_value_text: '0.01'
-      source_basis: Representative salinity.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Sweat
-      source_value_text: 0.01 fraction
-  source: https://en.wikipedia.org/wiki/Sweat
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-sweat
-    url: https://en.wikipedia.org/wiki/Sweat
-    title: Sweat
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-salinity-json
-    url: repo://dataset/raw/curated/salinity.json
-    title: dataset/raw/curated/salinity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  qualifiers:
+    condition: recirculating experimental zebrafish tanks; synthetic sea salt added to treated water
+    measurement: salinity-meter reading expressed as an approximate mass fraction
 - id: obs:salinity:entity-brackish-estuary-salinity
   name: Brackish estuary
-  value: 0.015
-  description: Estuaries span the middle of the freshwater-to-seawater transition.
+  value: 0.002
+  description: In the San Francisco Estuary, scientists track a moving line called [X2](https://escholarship.org/uc/item/3pz7x1x8), where near-bottom water reaches a salinity of about two parts per thousand. Changes in river flow shift its average position, moving the habitat that certain fish depend on. The line gives researchers a way to follow the transition from river water to the saltier reaches of the estuary.
   description_format: markdown
-  summary_short: Estuaries span the middle of the freshwater-to-seawater transition.
-  description_medium: Estuaries span the middle of the freshwater-to-seawater transition.
+  summary_short: San Francisco Estuary’s X2 tracks the point where near-bottom water reaches two on the practical salinity scale.
+  description_medium: In the San Francisco Estuary, scientists track a moving line called [X2](https://escholarship.org/uc/item/3pz7x1x8), where near-bottom water reaches a salinity of about two parts per thousand. Changes in river flow shift its average position, moving the habitat that certain fish depend on. The line gives researchers a way to follow the transition from river water to the saltier reaches of the estuary.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -771,165 +416,334 @@ items:
     canonical_name: Brackish estuary
     ingest_source: dataset/raw/curated/salinity.json
     source_trace:
-      method: direct
-      original_value_text: '0.015'
-      source_basis: Representative brackish salinity.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Brackish_water
-      source_value_text: 0.015 fraction
-  source: https://en.wikipedia.org/wiki/Brackish_water
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-brackish-water
-    url: https://en.wikipedia.org/wiki/Brackish_water
-    title: Brackish water
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-salinity-json
-    url: repo://dataset/raw/curated/salinity.json
-    title: dataset/raw/curated/salinity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:salinity:entity-chesapeake-bay-salinity
-  name: Chesapeake Bay estuary
-  value: 0.015
-  description: An estuary like Chesapeake Bay sits between freshwater and the ocean in salinity.
-  description_format: markdown
-  summary_short: An estuary like Chesapeake Bay sits between freshwater and the ocean in salinity.
-  description_medium: An estuary like Chesapeake Bay sits between freshwater and the ocean in salinity.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Chesapeake Bay estuary
-    ingest_source: dataset/raw/curated/salinity.json
-    source_trace:
-      method: direct
-      original_value_text: '0.015'
-      source_basis: Representative estuarine salinity fraction.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Chesapeake_Bay
-      source_value_text: 0.015 fraction
-  source: https://en.wikipedia.org/wiki/Chesapeake_Bay
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-chesapeake-bay
-    url: https://en.wikipedia.org/wiki/Chesapeake_Bay
-    title: Chesapeake Bay
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-salinity-json
-    url: repo://dataset/raw/curated/salinity.json
-    title: dataset/raw/curated/salinity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:salinity:entity-black-sea-salinity
-  name: Black Sea
-  value: 0.018
-  description: The Black Sea is less saline than the open ocean.
-  description_format: markdown
-  summary_short: The Black Sea is less saline than the open ocean.
-  description_medium: The Black Sea is less saline than the open ocean.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Black Sea
-    ingest_source: dataset/raw/curated/salinity.json
-    source_trace:
-      method: direct
-      original_value_text: '0.018'
-      source_basis: Representative salinity fraction for the Black Sea.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Black_Sea
-      source_value_text: 0.018 fraction
-  source: https://en.wikipedia.org/wiki/Black_Sea
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-black-sea
-    url: https://en.wikipedia.org/wiki/Black_Sea
-    title: Black Sea
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-salinity-json
-    url: repo://dataset/raw/curated/salinity.json
-    title: dataset/raw/curated/salinity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:salinity:entity-seawater-salinity
-  name: Seawater
-  value: 0.035
-  description: Average seawater is the canonical ocean-salinity benchmark.
-  description_format: markdown
-  summary_short: Average seawater is the canonical ocean-salinity benchmark.
-  description_medium: Average seawater is the canonical ocean-salinity benchmark.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Seawater
-    ingest_source: dataset/raw/curated/salinity.json
-    source_trace:
-      conversion_note: Converted percent to fraction.
+      derivation_note: TEOS-10 Reference Salinity is the X2 threshold of 2 × (35.16504/35) g/kg, using the reference composition of seawater (https://www.teos-10.org/pubs/Getting_Started.pdf). Divide g/kg by 1000 and round to 0.002. This is a geographic threshold and approximate mass fraction.
       method: derived
-      original_value_text: '0.035'
-      source_basis: Average ocean salinity.
-      source_unit: percent
-      source_url: https://en.wikipedia.org/wiki/Seawater
-      source_value_text: 3.5%
-  source: https://en.wikipedia.org/wiki/Seawater
+      original_value_text: '0.002'
+      source_basis: USGS Physics to Fish report, San Francisco Estuary
+      source_locator: Figure 6 and text on the brackish zone and X2
+      source_unit: Practical Salinity
+      source_url: https://pubs.usgs.gov/publication/ofr20231087/full
+      source_value_text: '2'
+  source: https://pubs.usgs.gov/publication/ofr20231087/full
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-seawater
-    url: https://en.wikipedia.org/wiki/Seawater
-    title: Seawater
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pubs-usgs-gov-publication-ofr20231087-full
+    url: https://pubs.usgs.gov/publication/ofr20231087/full
+    title: full
+    publisher: pubs.usgs.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-salinity-json
+    url: repo://dataset/raw/curated/salinity.json
+    title: dataset/raw/curated/salinity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    condition: San Francisco Estuary, location known as X2
+    measurement: near-bottom threshold used to track the low-salinity zone
+- id: obs:salinity:entity-sweat-salinity
+  name: Human sweat
+  value: 0.0026
+  description: Sweat tastes salty because it carries sodium and chloride to the skin, along with smaller amounts of other ions. In one exercise study, those two ions and potassium together amounted to about a third of the salt concentration of blood plasma. The researchers washed sweat from the whole body and found that patches from some individual skin sites gave much saltier readings.
+  description_format: markdown
+  summary_short: Exercise sweat contained about 2.6 g/kg of sodium, chloride and potassium combined.
+  description_medium: Sweat tastes salty because it carries sodium and chloride to the skin, along with smaller amounts of other ions. In one exercise study, those two ions and potassium together amounted to about a third of the salt concentration of blood plasma. The researchers washed sweat from the whole body and found that patches from some individual skin sites gave much saltier readings.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Human sweat
+    ingest_source: dataset/raw/curated/salinity.json
+    source_trace:
+      derivation_note: Convert Na, Cl and K separately with molar masses of 22.99, 35.45 and 39.10 g/mol. Sum to obtain 2.55 g/L, use approximately 1 kg/L, and round to 0.0026. This is a major-ion subtotal.
+      method: derived
+      original_value_text: '0.0026'
+      source_basis: Baker et al. (2020), whole-body exercise sweat collection
+      source_locator: §3.3 and Table 1, whole-body cohort means
+      source_unit: mmol/L
+      source_url: https://physoc.onlinelibrary.wiley.com/doi/10.14814/phy2.14524
+      source_value_text: Na 41.1, Cl 40.4, K 4.5
+  source: https://physoc.onlinelibrary.wiley.com/doi/10.14814/phy2.14524
+  source_count: 2
+  sources:
+  - id: src:https-physoc-onlinelibrary-wiley-com-doi-10-14814-phy2-14524
+    url: https://physoc.onlinelibrary.wiley.com/doi/10.14814/phy2.14524
+    title: phy2.14524
+    publisher: physoc.onlinelibrary.wiley.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-salinity-json
+    url: repo://dataset/raw/curated/salinity.json
+    title: dataset/raw/curated/salinity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    condition: whole-body sweat collected during exercise in 49 participants
+    measurement: mass fraction estimated from three major measured ions
+- id: obs:salinity:entity-chesapeake-bay-upper-salinity
+  name: Upper Chesapeake Bay
+  value: 0.005
+  description: The [Susquehanna River](https://www.chesapeakebay.net/discover/ecosystem/physical-characteristics) feeds the northern end of Chesapeake Bay, keeping its surface water much fresher than the water farther south. Five parts per thousand marks the salty edge of one mapped band in the upper Bay. Closer to the river mouth, the long-term surface map grades into almost fresh water even though the bay still rises and falls with the tide.
+  description_format: markdown
+  summary_short: A five-part-per-thousand benchmark for the weakly brackish upper Chesapeake.
+  description_medium: The [Susquehanna River](https://www.chesapeakebay.net/discover/ecosystem/physical-characteristics) feeds the northern end of Chesapeake Bay, keeping its surface water much fresher than the water farther south. Five parts per thousand marks the salty edge of one mapped band in the upper Bay. Closer to the river mouth, the long-term surface map grades into almost fresh water even though the bay still rises and falls with the tide.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Upper Chesapeake Bay
+    ingest_source: dataset/raw/curated/salinity.json
+    source_trace:
+      derivation_note: Use the upper edge of the mapped 2.6–5.0 ppt class as a benchmark. Treat the mapped ppt as approximate g/kg, then divide by 1000.
+      method: derived
+      original_value_text: '0.005'
+      source_basis: Chesapeake Bay Program 1985–2018 mean surface salinity map
+      source_locator: Map and legend, upper main-stem 2.6–5.0 ppt band
+      source_unit: ppt
+      source_url: https://d18lev1ok5leia.cloudfront.net/chesapeakebay/documents/salinity_surface.pdf
+      source_value_text: 2.6–5.0
+  source: https://d18lev1ok5leia.cloudfront.net/chesapeakebay/documents/salinity_surface.pdf
+  source_count: 2
+  sources:
+  - id: src:https-d18lev1ok5leia-cloudfront-net-chesapeakebay-documents-salinity-surface-pdf
+    url: https://d18lev1ok5leia.cloudfront.net/chesapeakebay/documents/salinity_surface.pdf
+    title: salinity surface.pdf
+    publisher: d18lev1ok5leia.cloudfront.net
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-salinity-json
+    url: repo://dataset/raw/curated/salinity.json
+    title: dataset/raw/curated/salinity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    condition: upper main stem of Chesapeake Bay, 1985–2018 mean surface pattern
+    measurement: upper edge of a mapped surface salinity band
+- id: obs:salinity:entity-baltic-sea-salinity
+  name: Baltic Sea
+  value: 0.007
+  description: Freshwater pours into the Baltic from rivers, while salty water enters through the narrow Danish straits. The resulting [salinity gradient](https://oceanservice.noaa.gov/education/tutorial_estuaries/est05_circulation.html) stretches from the saltier entrance to nearly fresh water in the far north and east. The Baltic Proper, represented here, sits in the middle of that journey at roughly one-fifth the salinity of the open ocean.
+  description_format: markdown
+  summary_short: Surface water in the Baltic Proper is about one-fifth as salty as open-ocean seawater.
+  description_medium: Freshwater pours into the Baltic from rivers, while salty water enters through the narrow Danish straits. The resulting [salinity gradient](https://oceanservice.noaa.gov/education/tutorial_estuaries/est05_circulation.html) stretches from the saltier entrance to nearly fresh water in the far north and east. The Baltic Proper, represented here, sits in the middle of that journey at roughly one-fifth the salinity of the open ocean.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Baltic Sea
+    ingest_source: dataset/raw/curated/salinity.json
+    source_trace:
+      derivation_note: TEOS-10 Reference Salinity is 7, near the lower end of the HELCOM range × (35.16504/35) g/kg, using the reference composition of seawater (https://www.teos-10.org/pubs/Getting_Started.pdf). Divide g/kg by 1000 and round to 0.007. This is an approximate benchmark because the Baltic composition differs from reference seawater.
+      method: derived
+      original_value_text: '0.007'
+      source_basis: HELCOM third holistic assessment, Baltic surface salinity gradient
+      source_locator: About the Baltic Sea, surface salinity in the Baltic Proper
+      source_unit: Practical Salinity
+      source_url: https://stateofthebalticsea.helcom.fi/overview/about-the-baltic-sea/
+      source_value_text: 7–8
+  source: https://stateofthebalticsea.helcom.fi/overview/about-the-baltic-sea/
+  source_count: 2
+  sources:
+  - id: src:https-stateofthebalticsea-helcom-fi-overview-about-the-baltic-sea
+    url: https://stateofthebalticsea.helcom.fi/overview/about-the-baltic-sea/
+    title: about-the-baltic-sea
+    publisher: stateofthebalticsea.helcom.fi
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-salinity-json
+    url: repo://dataset/raw/curated/salinity.json
+    title: dataset/raw/curated/salinity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    condition: Baltic Proper surface water
+    measurement: representative surface salinity near the low end of the Baltic Proper range
+- id: obs:salinity:entity-greenland-fjord-salinity
+  name: Greenland fjord water
+  value: 0.0081
+  description: In summer, meltwater from the Greenland ice sheet dilutes the seawater in Godthåbsfjord near Nuuk. The freshest water sampled in the inner [fjord](https://coast.noaa.gov/estuaries/estuary-resources/glossary.html) had roughly a quarter of the salinity of water sampled near the mouth that summer. In spring, before strong melting began, the measured salinities were much closer to seawater throughout the fjord.
+  description_format: markdown
+  summary_short: A summer sample from inside Greenland’s Godthåbsfjord was strongly diluted by glacier melt.
+  description_medium: In summer, meltwater from the Greenland ice sheet dilutes the seawater in Godthåbsfjord near Nuuk. The freshest water sampled in the inner [fjord](https://coast.noaa.gov/estuaries/estuary-resources/glossary.html) had roughly a quarter of the salinity of water sampled near the mouth that summer. In spring, before strong melting began, the measured salinities were much closer to seawater throughout the fjord.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Greenland fjord water
+    ingest_source: dataset/raw/curated/salinity.json
+    source_trace:
+      conversion_note: Use the reported marine salinity as approximate g/kg at the precision of the field comparison. Divide by 1000. The sample’s exact salt mass depends on composition.
+      method: converted
+      original_value_text: '0.0081'
+      source_basis: Fries (2018) Godthåbsfjord field survey
+      source_locator: Chapter III, Table III-1 and §III.4.1, August inner-fjord minimum
+      source_unit: reported marine salinity
+      source_url: https://eprints.soton.ac.uk/427039/1/Fries_David_PhD_Thesis_Nov_2018.pdf
+      source_value_text: '8.1'
+  source: https://eprints.soton.ac.uk/427039/1/Fries_David_PhD_Thesis_Nov_2018.pdf
+  source_count: 2
+  sources:
+  - id: src:https-eprints-soton-ac-uk-427039-1-fries-david-phd-thesis-nov-2018-pdf
+    url: https://eprints.soton.ac.uk/427039/1/Fries_David_PhD_Thesis_Nov_2018.pdf
+    title: Fries David PhD Thesis Nov 2018.pdf
+    publisher: eprints.soton.ac.uk
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-salinity-json
+    url: repo://dataset/raw/curated/salinity.json
+    title: dataset/raw/curated/salinity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    condition: inner Godthåbsfjord (Nuup Kangerlua), southwest Greenland, August 2014
+    measurement: lowest observed summer salinity in the field dataset
+- id: obs:salinity:entity-urine-salinity
+  name: Urine
+  value: 0.0081
+  description: The kidneys vary how much water and dissolved material they send into urine, so its salt content can change from one trip to the bathroom to the next. In one set of field samples, sodium, chloride and three other mineral ions together amounted to about eight grams per kilogram. [Urea](https://www.ncbi.nlm.nih.gov/books/NBK305/) is another abundant dissolved substance in urine and is separate from this mineral-ion total.
+  description_format: markdown
+  summary_short: Five measured ions totaled about 8 g/kg in one field sample of fresh urine.
+  description_medium: The kidneys vary how much water and dissolved material they send into urine, so its salt content can change from one trip to the bathroom to the next. In one set of field samples, sodium, chloride and three other mineral ions together amounted to about eight grams per kilogram. [Urea](https://www.ncbi.nlm.nih.gov/books/NBK305/) is another abundant dissolved substance in urine and is separate from this mineral-ion total.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Urine
+    ingest_source: dataset/raw/curated/salinity.json
+    source_trace:
+      derivation_note: Sum measured means for Na, K, Ca, Mg and Cl to get 8125 mg/L. Use about 1 kg/L as a dilute-fluid approximation and round to 0.0081. This is the measured five-ion subtotal and excludes urea and uncounted ions.
+      method: derived
+      original_value_text: '0.0081'
+      source_basis: Finnish field study of source-separated urine
+      source_locator: Table 1, measured composition of fresh urine (n = 3)
+      source_unit: mg/L
+      source_url: https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2020.570637/full
+      source_value_text: Na 2533, K 1467, Ca 96, Mg 62, Cl 3967
+  source: https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2020.570637/full
+  source_count: 2
+  sources:
+  - id: src:https-www-frontiersin-org-journals-environmental-science-articles-10-3389-fenvs-2020-570637-full
+    url: https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2020.570637/full
+    title: full
+    publisher: www.frontiersin.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-salinity-json
+    url: repo://dataset/raw/curated/salinity.json
+    title: dataset/raw/curated/salinity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    condition: fresh urine from a Finnish field pilot, single sampling occasion
+    measurement: sum of five reported inorganic ions
+- id: obs:salinity:entity-blood-plasma-salinity
+  name: Blood plasma
+  value: 0.0083
+  description: Blood plasma, the liquid that carries blood cells, contains nearly as much dissolved salt by mass as normal saline. Sodium and chloride account for much of that salt, and [bicarbonate](https://openstax.org/books/anatomy-and-physiology/pages/26-4-acid-base-balance) helps buffer changes in blood acidity. The comparison counts major dissolved ions and leaves out plasma proteins, which by themselves make up several times as much mass.
+  description_format: markdown
+  summary_short: Major dissolved ions make up about 0.83% of plasma by mass.
+  description_medium: Blood plasma, the liquid that carries blood cells, contains nearly as much dissolved salt by mass as normal saline. Sodium and chloride account for much of that salt, and [bicarbonate](https://openstax.org/books/anatomy-and-physiology/pages/26-4-acid-base-balance) helps buffer changes in blood acidity. The comparison counts major dissolved ions and leaves out plasma proteins, which by themselves make up several times as much mass.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Blood plasma
+    ingest_source: dataset/raw/curated/salinity.json
+    source_trace:
+      derivation_note: Convert each molar concentration to mass using its ionic molar mass. Include 1.25 mmol/L of free calcium, giving 8.45 g/L summed major ions. Divide by approximate plasma density 1020 g/L, based on relative density 1.0205 at 37 °C (https://academic.oup.com/clinchem/article-abstract/20/5/615/5677011), and round to 0.0083. Minor ions and proteins are omitted.
+      method: derived
+      original_value_text: '0.0083'
+      source_basis: Physiology reference values for normal human plasma
+      source_locator: Table 3-1 and calcium binding footnote
+      source_unit: mmol/L
+      source_url: https://accessmedicine.mhmedical.com/content.aspx?bookid=1291&jumpsectionid=75576425&resultclick=2&sectionid=75576369
+      source_value_text: Na 140, K 4.5, Cl 100, HCO3 24, total Ca 2.5
+  source: https://accessmedicine.mhmedical.com/content.aspx?bookid=1291&jumpsectionid=75576425&resultclick=2&sectionid=75576369
+  source_count: 2
+  sources:
+  - id: src:https-accessmedicine-mhmedical-com-content-aspx-bookid-1291-jumpsectionid-75576425-resultclick-2-sectionid-75576369
+    url: https://accessmedicine.mhmedical.com/content.aspx?bookid=1291&jumpsectionid=75576425&resultclick=2&sectionid=75576369
+    title: content.aspx
+    publisher: accessmedicine.mhmedical.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -945,18 +759,280 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
-- id: obs:salinity:entity-mediterranean-sea-salinity
-  name: Mediterranean Sea
-  value: 0.038
-  description: The Mediterranean is slightly saltier than average open ocean water.
+  qualifiers:
+    condition: normal human plasma reference, using the free half of calcium
+    measurement: estimated mass fraction of five major ion species
+- id: obs:salinity:entity-normal-saline-salinity
+  name: Normal saline
+  value: 0.009
+  description: A litre of normal saline contains nine grams of sodium chloride. Dissolved salt separates into sodium and chloride ions, giving the fluid about the same effective concentration of dissolved particles as blood plasma. That makes it [isotonic](https://openstax.org/books/biology-2e/pages/5-2-passive-transport), so red blood cells in normal saline tend to keep their volume even though plasma carries a much wider mixture of dissolved substances.
   description_format: markdown
-  summary_short: The Mediterranean is slightly saltier than average open ocean water.
-  description_medium: The Mediterranean is slightly saltier than average open ocean water.
+  summary_short: The label specifies 9 g of sodium chloride per litre, or about 9 g per kilogram.
+  description_medium: A litre of normal saline contains nine grams of sodium chloride. Dissolved salt separates into sodium and chloride ions, giving the fluid about the same effective concentration of dissolved particles as blood plasma. That makes it [isotonic](https://openstax.org/books/biology-2e/pages/5-2-passive-transport), so red blood cells in normal saline tend to keep their volume even though plasma carries a much wider mixture of dissolved substances.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Normal saline
+    ingest_source: dataset/raw/curated/salinity.json
+    source_trace:
+      derivation_note: The 0.9% label is mass per volume. Divide 9 g/L by an approximate solution density of 1 kg/L. The small density correction does not change the plotted value at its stated precision.
+      method: derived
+      original_value_text: '0.009'
+      source_basis: B. Braun USP sodium chloride injection labeling
+      source_locator: Description, sodium chloride per 100 mL and isotonic designation
+      source_unit: g/100 mL
+      source_url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=47a0313f-36df-4fa6-a828-c9e1946ba9b0
+      source_value_text: '0.9'
+  source: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=47a0313f-36df-4fa6-a828-c9e1946ba9b0
+  source_count: 2
+  sources:
+  - id: src:https-dailymed-nlm-nih-gov-dailymed-lookup-cfm-setid-47a0313f-36df-4fa6-a828-c9e1946ba9b0
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=47a0313f-36df-4fa6-a828-c9e1946ba9b0
+    title: lookup.cfm
+    publisher: dailymed.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-salinity-json
+    url: repo://dataset/raw/curated/salinity.json
+    title: dataset/raw/curated/salinity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    condition: 0.9% Sodium Chloride Injection USP
+    measurement: formulated sodium chloride mass per volume expressed approximately by mass
+- id: obs:salinity:entity-tears-salinity
+  name: Human tears
+  value: 0.009
+  description: The thin film of tears that coats the eye has an [osmolarity](https://pmc.ncbi.nlm.nih.gov/articles/PMC6035753/) close to that of normal saline. Osmolarity counts dissolved particles, and the chart uses the amount of table salt that would give a similar count. As water evaporates between blinks, that thin film can become more concentrated, even while the rest of the body stays well hydrated.
+  description_format: markdown
+  summary_short: Healthy tear samples had about the osmotic concentration of a 0.9% table-salt solution.
+  description_medium: The thin film of tears that coats the eye has an [osmolarity](https://pmc.ncbi.nlm.nih.gov/articles/PMC6035753/) close to that of normal saline. Osmolarity counts dissolved particles, and the chart uses the amount of table salt that would give a similar count. As water evaporates between blinks, that thin film can become more concentrated, even while the rest of the body stays well hydrated.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Human tears
+    ingest_source: dataset/raw/curated/salinity.json
+    source_trace:
+      derivation_note: For an ideal dilute sodium chloride solution use two dissolved particles per formula unit. 302 mOsm/L corresponds to 0.151 mol NaCl/L, about 8.8 g/L. Use approximately 1 kg/L and round to 0.009. This is an osmotic equivalent, not a gravimetric assay.
+      method: derived
+      original_value_text: '0.009'
+      source_basis: Gilbard, Farris and Santamaria (1978), osmometry of human tear samples
+      source_locator: Abstract, mean for 36 samples from 31 normal eyes
+      source_unit: mOsm/L
+      source_url: https://pubmed.ncbi.nlm.nih.gov/646697/
+      source_value_text: 302 ± 6.3
+  source: https://pubmed.ncbi.nlm.nih.gov/646697/
+  source_count: 2
+  sources:
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-646697
+    url: https://pubmed.ncbi.nlm.nih.gov/646697/
+    title: '646697'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-salinity-json
+    url: repo://dataset/raw/curated/salinity.json
+    title: dataset/raw/curated/salinity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    condition: average tear film osmolarity in the study’s normal eyes
+    measurement: ideal sodium chloride equivalent from measured osmolarity
+- id: obs:salinity:entity-chesapeake-bay-salinity
+  name: Chesapeake Bay estuary
+  value: 0.015
+  description: In the middle of Chesapeake Bay, river water and Atlantic seawater make a [brackish](https://oceanservice.noaa.gov/education/tutorial_estuaries/est05_circulation.html) mixture. The long-term surface map puts much of the central Bay around 15 parts per thousand, several times saltier than the upper Bay. Water gets saltier still toward the ocean, so a north-to-south trip crosses several distinct salinity bands within the same estuary.
+  description_format: markdown
+  summary_short: The central Chesapeake surface lies near 15 parts per thousand salinity in the long-term map.
+  description_medium: In the middle of Chesapeake Bay, river water and Atlantic seawater make a [brackish](https://oceanservice.noaa.gov/education/tutorial_estuaries/est05_circulation.html) mixture. The long-term surface map puts much of the central Bay around 15 parts per thousand, several times saltier than the upper Bay. Water gets saltier still toward the ocean, so a north-to-south trip crosses several distinct salinity bands within the same estuary.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Chesapeake Bay estuary
+    ingest_source: dataset/raw/curated/salinity.json
+    source_trace:
+      derivation_note: Choose 15 ppt near the join of the mapped 12.6–15.0 and 15.1–18.0 central bands. Treat the mapped ppt as approximate g/kg and divide by 1000. This is a regional reference, not a whole-bay mean.
+      method: derived
+      original_value_text: '0.015'
+      source_basis: Chesapeake Bay Program 1985–2018 mean surface salinity map
+      source_locator: Map and legend, central Bay 12.6–15.0 and 15.1–18.0 ppt bands
+      source_unit: ppt
+      source_url: https://d18lev1ok5leia.cloudfront.net/chesapeakebay/documents/salinity_surface.pdf
+      source_value_text: 12.6–18.0 across two central surface bands
+  source: https://d18lev1ok5leia.cloudfront.net/chesapeakebay/documents/salinity_surface.pdf
+  source_count: 2
+  sources:
+  - id: src:https-d18lev1ok5leia-cloudfront-net-chesapeakebay-documents-salinity-surface-pdf
+    url: https://d18lev1ok5leia.cloudfront.net/chesapeakebay/documents/salinity_surface.pdf
+    title: salinity surface.pdf
+    publisher: d18lev1ok5leia.cloudfront.net
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-salinity-json
+    url: repo://dataset/raw/curated/salinity.json
+    title: dataset/raw/curated/salinity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    condition: central main stem of Chesapeake Bay, 1985–2018 mean surface pattern
+    measurement: rounded representative surface value
+- id: obs:salinity:entity-black-sea-salinity
+  name: Black Sea
+  value: 0.018
+  description: The Black Sea's river-fed surface water is only about half as salty as typical seawater. The saltier water that enters through the Bosporus can sink beneath it, helping maintain [stratification](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2022.998970/full), the layering of water by density. This benchmark comes from surface observations off the southeastern coast, in the part of the water column that mixes with the atmosphere.
+  description_format: markdown
+  summary_short: Surface water in a southeastern Black Sea summer survey was roughly half as salty as open ocean water.
+  description_medium: The Black Sea's river-fed surface water is only about half as salty as typical seawater. The saltier water that enters through the Bosporus can sink beneath it, helping maintain [stratification](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2022.998970/full), the layering of water by density. This benchmark comes from surface observations off the southeastern coast, in the part of the water column that mixes with the atmosphere.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Black Sea
+    ingest_source: dataset/raw/curated/salinity.json
+    source_trace:
+      conversion_note: Use the high end of the summer surface range (18.18 ‰), treat the reported value as approximate g/kg and round to 18 g/kg, or 0.018.
+      method: converted
+      original_value_text: '0.018'
+      source_basis: Seasonal field observations in the southeastern Black Sea
+      source_locator: Results, seasonal surface salinity range
+      source_unit: reported ‰
+      source_url: https://www.sciencedirect.com/science/article/pii/S0078323421000956
+      source_value_text: 16.13–18.18
+  source: https://www.sciencedirect.com/science/article/pii/S0078323421000956
+  source_count: 2
+  sources:
+  - id: src:https-www-sciencedirect-com-science-article-pii-s0078323421000956
+    url: https://www.sciencedirect.com/science/article/pii/S0078323421000956
+    title: S0078323421000956
+    publisher: www.sciencedirect.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-salinity-json
+    url: repo://dataset/raw/curated/salinity.json
+    title: dataset/raw/curated/salinity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    condition: southeastern Black Sea, summer 2015 high end of the sampled surface range
+    measurement: rounded summer surface salinity
+- id: obs:salinity:entity-seawater-salinity
+  name: Seawater
+  value: 0.035
+  description: A kilogram of typical seawater carries about 35 grams of dissolved salts. Sodium and chloride make up most of that mass, with magnesium, sulfate and other ions contributing the rest. Oceanographers commonly infer salt content from how well seawater conducts electricity, then use [Reference Salinity](https://vocab.nerc.ac.uk/collection/P07/current/DAFJHFJH/) to express the result as a mass per kilogram for a standard mixture.
+  description_format: markdown
+  summary_short: Reference seawater carries about 35 grams of dissolved salt per kilogram.
+  description_medium: A kilogram of typical seawater carries about 35 grams of dissolved salts. Sodium and chloride make up most of that mass, with magnesium, sulfate and other ions contributing the rest. Oceanographers commonly infer salt content from how well seawater conducts electricity, then use [Reference Salinity](https://vocab.nerc.ac.uk/collection/P07/current/DAFJHFJH/) to express the result as a mass per kilogram for a standard mixture.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Seawater
+    ingest_source: dataset/raw/curated/salinity.json
+    source_trace:
+      derivation_note: Round the TEOS-10 Reference Salinity for Practical Salinity 35 to 35 g/kg, or 0.035 by mass. Local sea salt content varies.
+      method: derived
+      original_value_text: '0.035'
+      source_basis: TEOS-10 Reference-Composition Salinity standard
+      source_locator: Section 2, Reference-Composition Salinity at Practical Salinity 35
+      source_unit: g/kg
+      source_url: https://www.teos-10.org/pubs/gsw/pdf/TEOS-10_Manual.pdf
+      source_value_text: '35.16504'
+  source: https://www.teos-10.org/pubs/gsw/pdf/TEOS-10_Manual.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-teos-10-org-pubs-gsw-pdf-teos-10-manual-pdf
+    url: https://www.teos-10.org/pubs/gsw/pdf/TEOS-10_Manual.pdf
+    title: TEOS-10 Manual.pdf
+    publisher: www.teos-10.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-salinity-json
+    url: repo://dataset/raw/curated/salinity.json
+    title: dataset/raw/curated/salinity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    condition: seawater of reference composition at Practical Salinity 35
+    measurement: rounded reference-composition salinity
+- id: obs:salinity:entity-mediterranean-sea-salinity
+  name: Mediterranean Sea
+  value: 0.0387
+  description: In the eastern Mediterranean, evaporation leaves surface water salty enough to form a dense layer that spreads west below the surface. [Argo floats](https://argo.ucsd.edu/about/) track this layer, called Levantine Intermediate Water, across the basin. It mixes with other waters along the way, yet in parts of the western Mediterranean it remains several grams of salt per kilogram above the open-ocean benchmark.
+  description_format: markdown
+  summary_short: Salt-rich intermediate water in the western Mediterranean carries about 39 g/kg on the reference scale.
+  description_medium: In the eastern Mediterranean, evaporation leaves surface water salty enough to form a dense layer that spreads west below the surface. [Argo floats](https://argo.ucsd.edu/about/) track this layer, called Levantine Intermediate Water, across the basin. It mixes with other waters along the way, yet in parts of the western Mediterranean it remains several grams of salt per kilogram above the open-ocean benchmark.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -964,21 +1040,23 @@ items:
     canonical_name: Mediterranean Sea
     ingest_source: dataset/raw/curated/salinity.json
     source_trace:
-      method: direct
-      original_value_text: '0.038'
-      source_basis: Representative salinity fraction for the Mediterranean Sea.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Mediterranean_Sea
-      source_value_text: 0.038 fraction
-  source: https://en.wikipedia.org/wiki/Mediterranean_Sea
+      conversion_note: TEOS-10 Reference Salinity is 38.5 × (35.16504/35) g/kg, using the reference composition of seawater (https://www.teos-10.org/pubs/Getting_Started.pdf). Divide g/kg by 1000 and round to 0.0387.
+      method: converted
+      original_value_text: '0.0387'
+      source_basis: Twenty years of Argo profiles of Mediterranean water masses
+      source_locator: §3.1, Figure 2e, Ligurian, Algerian and Catalan Levantine Intermediate Water
+      source_unit: Practical Salinity
+      source_url: https://os.copernicus.org/articles/18/129/2022/os-18-129-2022.html
+      source_value_text: about 38.5
+  source: https://os.copernicus.org/articles/18/129/2022/os-18-129-2022.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-mediterranean-sea
-    url: https://en.wikipedia.org/wiki/Mediterranean_Sea
-    title: Mediterranean Sea
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-os-copernicus-org-articles-18-129-2022-os-18-129-2022-html
+    url: https://os.copernicus.org/articles/18/129/2022/os-18-129-2022.html
+    title: os-18-129-2022.html
+    publisher: os.copernicus.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -993,18 +1071,20 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    condition: Levantine Intermediate Water in the western Mediterranean
+    measurement: regional intermediate-water salinity
 - id: obs:salinity:entity-red-sea-salinity
   name: Red Sea
   value: 0.04
-  description: The Red Sea is a warm, salt-rich basin.
+  description: The summer Red Sea gets saltier toward its northern end, where surface measurements reached about 40 parts per thousand. Evaporation removes water across the basin, while the narrow [Bab el Mandeb](https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/earth-from-space-the-gulf-of-aden-the-gateway-to-persian-oil) connects it to the Gulf of Aden. That strait allows a layered exchange, with water of different salinities flowing in different directions at different depths.
   description_format: markdown
-  summary_short: The Red Sea is a warm, salt-rich basin.
-  description_medium: The Red Sea is a warm, salt-rich basin.
+  summary_short: The northern Red Sea surface reaches about 40 g/kg on the reference scale in summer.
+  description_medium: The summer Red Sea gets saltier toward its northern end, where surface measurements reached about 40 parts per thousand. Evaporation removes water across the basin, while the narrow [Bab el Mandeb](https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/earth-from-space-the-gulf-of-aden-the-gateway-to-persian-oil) connects it to the Gulf of Aden. That strait allows a layered exchange, with water of different salinities flowing in different directions at different depths.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1012,21 +1092,23 @@ items:
     canonical_name: Red Sea
     ingest_source: dataset/raw/curated/salinity.json
     source_trace:
-      method: direct
+      conversion_note: TEOS-10 Reference Salinity is 40 × (35.16504/35) g/kg, using the reference composition of seawater (https://www.teos-10.org/pubs/Getting_Started.pdf). Divide g/kg by 1000 and round to 0.040.
+      method: converted
       original_value_text: '0.04'
-      source_basis: Representative salinity fraction for the Red Sea.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Red_Sea
-      source_value_text: 0.040 fraction
-  source: https://en.wikipedia.org/wiki/Red_Sea
+      source_basis: Sofianos and Johns (2007), observations of summer Red Sea circulation
+      source_locator: §3.1 and Figure 4, northern end of the summer surface transect
+      source_unit: Practical Salinity
+      source_url: https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2006JC003886
+      source_value_text: about 40
+  source: https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2006JC003886
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-red-sea
-    url: https://en.wikipedia.org/wiki/Red_Sea
-    title: Red Sea
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-agupubs-onlinelibrary-wiley-com-doi-10-1029-2006jc003886
+    url: https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2006JC003886
+    title: 2006JC003886
+    publisher: agupubs.onlinelibrary.wiley.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1041,18 +1123,20 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    condition: northern Red Sea, summer 2001 cruise
+    measurement: rounded northern surface salinity
 - id: obs:salinity:entity-pickle-brine-salinity
   name: Pickle brine
-  value: 0.05
-  description: Food brines sit well above seawater.
+  value: 0.066
+  description: The brine that goes into a commercial cucumber fermenting tank can contain almost twice the salt of seawater. Salt and water then move between the cucumbers and the surrounding liquid, changing the strength of the brine as they approach [equilibrium](https://openstax.org/books/biology-2e/pages/5-2-passive-transport). The plotted value is the starting brine in a USDA research procedure, before that exchange takes place.
   description_format: markdown
-  summary_short: Food brines sit well above seawater.
-  description_medium: Food brines sit well above seawater.
+  summary_short: One commercial cucumber brining procedure starts at 6.6% sodium chloride by weight.
+  description_medium: The brine that goes into a commercial cucumber fermenting tank can contain almost twice the salt of seawater. Salt and water then move between the cucumbers and the surrounding liquid, changing the strength of the brine as they approach [equilibrium](https://openstax.org/books/biology-2e/pages/5-2-passive-transport). The plotted value is the starting brine in a USDA research procedure, before that exchange takes place.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1060,21 +1144,23 @@ items:
     canonical_name: Pickle brine
     ingest_source: dataset/raw/curated/salinity.json
     source_trace:
-      method: direct
-      original_value_text: '0.05'
-      source_basis: Representative pickle-brine salinity.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Brine
-      source_value_text: 0.05 fraction
-  source: https://en.wikipedia.org/wiki/Brine
+      derivation_note: Divide the reported 6.6 percent by weight by 100.
+      method: derived
+      original_value_text: '0.066'
+      source_basis: USDA-affiliated cucumber brining research
+      source_locator: Brining procedure, 25° salometer starting brine
+      source_unit: '% by weight'
+      source_url: https://www.ars.usda.gov/ARSUserFiles/60701000/Pickle%20Pubs/p106.pdf
+      source_value_text: '6.6'
+  source: https://www.ars.usda.gov/ARSUserFiles/60701000/Pickle%20Pubs/p106.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-brine
-    url: https://en.wikipedia.org/wiki/Brine
-    title: Brine
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-ars-usda-gov-arsuserfiles-60701000-pickle-20pubs-p106-pdf
+    url: https://www.ars.usda.gov/ARSUserFiles/60701000/Pickle%20Pubs/p106.pdf
+    title: p106.pdf
+    publisher: www.ars.usda.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1088,67 +1174,21 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:salinity:entity-lake-urmia-salinity
-  name: Lake Urmia
-  value: 0.12
-  description: Lake Urmia was once dramatically saline, far beyond ordinary seawater.
-  description_format: markdown
-  summary_short: Lake Urmia was once dramatically saline, far beyond ordinary seawater.
-  description_medium: Lake Urmia was once dramatically saline, far beyond ordinary seawater.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Lake Urmia
-    ingest_source: dataset/raw/curated/salinity.json
-    source_trace:
-      method: direct
-      original_value_text: '0.12'
-      source_basis: Representative salinity fraction for Lake Urmia.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Lake_Urmia
-      source_value_text: 0.12 fraction
-  source: https://en.wikipedia.org/wiki/Lake_Urmia
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-lake-urmia
-    url: https://en.wikipedia.org/wiki/Lake_Urmia
-    title: Lake Urmia
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-salinity-json
-    url: repo://dataset/raw/curated/salinity.json
-    title: dataset/raw/curated/salinity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    condition: commercial cucumber fermentation, initial 25° salometer brine
+    measurement: sodium chloride mass fraction of starting cover brine
 - id: obs:salinity:entity-great-salt-lake-salinity
   name: Great Salt Lake
-  value: 0.14
-  description: The Great Salt Lake is much saltier than the open ocean.
+  value: 0.12
+  description: A railroad causeway divides Utah's Great Salt Lake into two arms that share the same basin but have very different salinities. Most rivers enter the south arm, and the causeway restricts the exchange of water. The [Gilbert Bay](https://pubs.usgs.gov/wri/wri994189/) average shown here is about half the north arm's historical average, where salt has accumulated as a crust on the lake floor.
   description_format: markdown
-  summary_short: The Great Salt Lake is much saltier than the open ocean.
-  description_medium: The Great Salt Lake is much saltier than the open ocean.
+  summary_short: The river-fed south arm of Great Salt Lake averaged about 12% salt.
+  description_medium: A railroad causeway divides Utah's Great Salt Lake into two arms that share the same basin but have very different salinities. Most rivers enter the south arm, and the causeway restricts the exchange of water. The [Gilbert Bay](https://pubs.usgs.gov/wri/wri994189/) average shown here is about half the north arm's historical average, where salt has accumulated as a crust on the lake floor.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1156,21 +1196,23 @@ items:
     canonical_name: Great Salt Lake
     ingest_source: dataset/raw/curated/salinity.json
     source_trace:
-      method: direct
-      original_value_text: '0.14'
-      source_basis: Representative salinity.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Great_Salt_Lake
-      source_value_text: 0.14 fraction
-  source: https://en.wikipedia.org/wiki/Great_Salt_Lake
+      conversion_note: Divide the UGS historical Gilbert Bay percentage by 100.
+      method: converted
+      original_value_text: '0.12'
+      source_basis: Utah Geological Survey long-term brine sampling
+      source_locator: Gilbert Bay and Gunnison Bay averages, based on nearly 50 years of data
+      source_unit: '%'
+      source_url: https://geology.utah.gov/map-pub/survey-notes/salt-crust-great-salt-lake/
+      source_value_text: 12 (Gilbert Bay); 25 (Gunnison Bay)
+  source: https://geology.utah.gov/map-pub/survey-notes/salt-crust-great-salt-lake/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-great-salt-lake
-    url: https://en.wikipedia.org/wiki/Great_Salt_Lake
-    title: Great Salt Lake
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-geology-utah-gov-map-pub-survey-notes-salt-crust-great-salt-lake
+    url: https://geology.utah.gov/map-pub/survey-notes/salt-crust-great-salt-lake/
+    title: salt-crust-great-salt-lake
+    publisher: geology.utah.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1185,18 +1227,20 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
+  qualifiers:
+    condition: Gilbert Bay south of the railroad causeway, nearly 50 years of UGS samples
+    measurement: historical mean salinity of the south arm
 - id: obs:salinity:entity-soy-sauce-salinity
   name: Soy sauce
-  value: 0.14
-  description: Soy sauce is an everyday hypersaline liquid.
+  value: 0.137
+  description: Kikkoman's standard brewed soy sauce contains almost four times the salt per kilogram of seawater. Brine is part of the [brewing process](https://www.kikkoman.com/en/culture/soysaucemuseum/making/), during which soybeans and wheat ferment and the sauce develops its savory flavor. The value is for sodium chloride in the finished sauce, which also contains dissolved compounds from the beans and wheat.
   description_format: markdown
-  summary_short: Soy sauce is an everyday hypersaline liquid.
-  description_medium: Soy sauce is an everyday hypersaline liquid.
+  summary_short: Kikkoman’s standard brewed soy sauce contains 13.7% sodium chloride by mass.
+  description_medium: Kikkoman's standard brewed soy sauce contains almost four times the salt per kilogram of seawater. Brine is part of the [brewing process](https://www.kikkoman.com/en/culture/soysaucemuseum/making/), during which soybeans and wheat ferment and the sauce develops its savory flavor. The value is for sodium chloride in the finished sauce, which also contains dissolved compounds from the beans and wheat.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1204,21 +1248,23 @@ items:
     canonical_name: Soy sauce
     ingest_source: dataset/raw/curated/salinity.json
     source_trace:
-      method: direct
-      original_value_text: '0.14'
-      source_basis: Representative soy-sauce salinity.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Soy_sauce
-      source_value_text: 0.14 fraction
-  source: https://en.wikipedia.org/wiki/Soy_sauce
+      conversion_note: Divide the manufacturer’s sodium chloride percentage by mass by 100.
+      method: converted
+      original_value_text: '0.137'
+      source_basis: Kikkoman Sales USA 2022 Industrial Product Catalog
+      source_locator: Kikkoman Soy Sauce Liquid table, standard traditionally brewed Soy Sauce row
+      source_unit: '% NaCl w/w'
+      source_url: https://klassingredients.com/wp-content/uploads/2023/06/Kikkoman-Industrial-Product-Catalog-2022.pdf
+      source_value_text: '13.7'
+  source: https://klassingredients.com/wp-content/uploads/2023/06/Kikkoman-Industrial-Product-Catalog-2022.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-soy-sauce
-    url: https://en.wikipedia.org/wiki/Soy_sauce
-    title: Soy sauce
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-klassingredients-com-wp-content-uploads-2023-06-kikkoman-industrial-product-catalog-2022-pdf
+    url: https://klassingredients.com/wp-content/uploads/2023/06/Kikkoman-Industrial-Product-Catalog-2022.pdf
+    title: Kikkoman-Industrial-Product-Catalog-2022.pdf
+    publisher: klassingredients.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1233,66 +1279,20 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
-- id: obs:salinity:entity-brine-pool-salinity
-  name: Brine pool
-  value: 0.2
-  description: Natural brine pools sit high on the salinity scale.
-  description_format: markdown
-  summary_short: Natural brine pools sit high on the salinity scale.
-  description_medium: Natural brine pools sit high on the salinity scale.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Brine pool
-    ingest_source: dataset/raw/curated/salinity.json
-    source_trace:
-      method: direct
-      original_value_text: '0.2'
-      source_basis: Representative salinity.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Brine_pool
-      source_value_text: 0.2 fraction
-  source: https://en.wikipedia.org/wiki/Brine_pool
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-brine-pool
-    url: https://en.wikipedia.org/wiki/Brine_pool
-    title: Brine pool
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-salinity-json
-    url: repo://dataset/raw/curated/salinity.json
-    title: dataset/raw/curated/salinity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  qualifiers:
+    condition: Kikkoman standard traditionally brewed soy sauce, industrial specification
+    measurement: sodium chloride mass fraction in finished sauce
 - id: obs:salinity:entity-salt-evaporation-pond-salinity
   name: Salt evaporation pond
-  value: 0.25
-  description: Evaporation ponds become hypersaline as water is concentrated by the sun.
+  value: 0.176
+  description: At Shark Bay in Western Australia, seawater flows through a series of shallow ponds and becomes saltier as it evaporates. The primary concentrating pond shown here had already developed a hard [gypsum](https://www.usgs.gov/centers/national-minerals-information-center/gypsum-statistics-and-information) floor. Farther along the works, still stronger brine reaches the crystallizing ponds where sodium chloride forms the salt that will be harvested.
   description_format: markdown
-  summary_short: Evaporation ponds become hypersaline as water is concentrated by the sun.
-  description_medium: Evaporation ponds become hypersaline as water is concentrated by the sun.
+  summary_short: A late primary pond at Shark Bay was already about five times as salty as open-ocean water.
+  description_medium: At Shark Bay in Western Australia, seawater flows through a series of shallow ponds and becomes saltier as it evaporates. The primary concentrating pond shown here had already developed a hard [gypsum](https://www.usgs.gov/centers/national-minerals-information-center/gypsum-statistics-and-information) floor. Farther along the works, still stronger brine reaches the crystallizing ponds where sodium chloride forms the salt that will be harvested.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1300,21 +1300,23 @@ items:
     canonical_name: Salt evaporation pond
     ingest_source: dataset/raw/curated/salinity.json
     source_trace:
-      method: direct
-      original_value_text: '0.25'
-      source_basis: Representative evaporation-pond salinity fraction.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Salt_evaporation_pond
-      source_value_text: 0.25 fraction
-  source: https://en.wikipedia.org/wiki/Salt_evaporation_pond
+      conversion_note: Divide the reported pond water salinity in g/kg by 1000.
+      method: converted
+      original_value_text: '0.176'
+      source_basis: Segal (2005) field study of the Useless Inlet solar salt ponds
+      source_locator: §3.2–3.3 and Table 3.1, primary concentrator pond P3F
+      source_unit: g/kg
+      source_url: https://research-repository.uwa.edu.au/files/3222191/Segal_Richard_Daniel_2005.pdf
+      source_value_text: '176'
+  source: https://research-repository.uwa.edu.au/files/3222191/Segal_Richard_Daniel_2005.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-salt-evaporation-pond
-    url: https://en.wikipedia.org/wiki/Salt_evaporation_pond
-    title: Salt evaporation pond
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-research-repository-uwa-edu-au-files-3222191-segal-richard-daniel-2005-pdf
+    url: https://research-repository.uwa.edu.au/files/3222191/Segal_Richard_Daniel_2005.pdf
+    title: Segal Richard Daniel 2005.pdf
+    publisher: research-repository.uwa.edu.au
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1329,39 +1331,43 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
-- id: obs:salinity:entity-saturated-brine-salinity
-  name: Saturated salt brine
-  value: 0.26
-  description: Saturated brine gives a clean upper everyday reference.
+  qualifiers:
+    condition: Useless Inlet, Shark Bay, Western Australia, 2002–2003 study
+    measurement: reported water salinity in a late primary evaporation pond
+- id: obs:salinity:entity-lake-urmia-salinity
+  name: Lake Urmia
+  value: 0.217
+  description: Lake Urmia in northwestern Iran is an [endorheic lake](https://science.nasa.gov/earth/drying-lake-urmia-iran/), where inflowing water has no river outlet. As water evaporates, the dissolved salts accumulate. A historical September measurement already put the lake at about six times the salt content of seawater by mass. The figure gives a historical anchor for a lake whose salinity rises in dry periods and falls when inflows dilute the brine.
   description_format: markdown
-  summary_short: Saturated brine gives a clean upper everyday reference.
-  description_medium: Saturated brine gives a clean upper everyday reference.
+  summary_short: Paired historical concentration and density measurements give about 22% salt by mass.
+  description_medium: Lake Urmia in northwestern Iran is an [endorheic lake](https://science.nasa.gov/earth/drying-lake-urmia-iran/), where inflowing water has no river outlet. As water evaporates, the dissolved salts accumulate. A historical September measurement already put the lake at about six times the salt content of seawater by mass. The figure gives a historical anchor for a lake whose salinity rises in dry periods and falls when inflows dilute the brine.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Saturated salt brine
+    canonical_name: Lake Urmia
     ingest_source: dataset/raw/curated/salinity.json
     source_trace:
-      method: direct
-      original_value_text: '0.26'
-      source_basis: Representative saturated brine salinity.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Brine
-      source_value_text: 0.26 fraction
-  source: https://en.wikipedia.org/wiki/Brine
+      derivation_note: Divide 251 g/L by the paired density of 1159 g/L (1159 kg/m³) to get 0.2166, rounded to 0.217.
+      method: derived
+      original_value_text: '0.217'
+      source_basis: Soudi thesis, compilation of historical measurements credited to Daneshvar and Ashassi
+      source_locator: Table 3.10, September 1991, All regions
+      source_unit: g/L and kg/m³
+      source_url: https://iris.unipv.it/retrieve/e1f104fc-3b5f-8c6e-e053-1005fe0aa0dd/Final%20version%20of%20PhD%20thesis-Mina%20Soudi.pdf
+      source_value_text: 251 g/L and 1159 kg/m³
+  source: https://iris.unipv.it/retrieve/e1f104fc-3b5f-8c6e-e053-1005fe0aa0dd/Final%20version%20of%20PhD%20thesis-Mina%20Soudi.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-brine
-    url: https://en.wikipedia.org/wiki/Brine
-    title: Brine
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-iris-unipv-it-retrieve-e1f104fc-3b5f-8c6e-e053-1005fe0aa0dd-final-20version-20of-20phd-20thesis-mina-20soudi-pdf
+    url: https://iris.unipv.it/retrieve/e1f104fc-3b5f-8c6e-e053-1005fe0aa0dd/Final%20version%20of%20PhD%20thesis-Mina%20Soudi.pdf
+    title: Final version of PhD thesis-Mina Soudi.pdf
+    publisher: iris.unipv.it
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1376,19 +1382,73 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:salinity:entity-hypersaline-brine-pool-salinity
-  name: Hypersaline brine pool
-  value: 0.3
-  description: A brine pool can be so dense with salt that it creates a distinct underwater layer.
+  value_type: derived
+  qualifiers:
+    condition: Lake Urmia, September 1991, all regions in the tabulation
+    measurement: historical salinity converted with paired brine density
+- id: obs:salinity:entity-brine-pool-salinity
+  name: Brine pool
+  value: 0.2191
+  description: A salt dome beneath [East Flower Garden Bank](https://flowergarden.noaa.gov/about/eastflowergardenbank.html) feeds a brine seep on the Gulf of Mexico seafloor. Dense brine collects in a depression, then spills downhill through a channel where it can fill a second, smaller pool. The smaller pool sampled here carried about six times the salt per kilogram of the seawater above it.
   description_format: markdown
-  summary_short: A brine pool can be so dense with salt that it creates a distinct underwater layer.
-  description_medium: A brine pool can be so dense with salt that it creates a distinct underwater layer.
+  summary_short: A small seafloor pool below the East Flower Garden brine seep contained about 219 g/kg of salt.
+  description_medium: A salt dome beneath [East Flower Garden Bank](https://flowergarden.noaa.gov/about/eastflowergardenbank.html) feeds a brine seep on the Gulf of Mexico seafloor. Dense brine collects in a depression, then spills downhill through a channel where it can fill a second, smaller pool. The smaller pool sampled here carried about six times the salt per kilogram of the seawater above it.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Brine pool
+    ingest_source: dataset/raw/curated/salinity.json
+    source_trace:
+      conversion_note: Divide the reported ionic mass sum in g/kg by 1000.
+      method: converted
+      original_value_text: '0.2191'
+      source_basis: Northern Gulf of Mexico Topographic Features Study, Volume 3
+      source_locator: Table X-C-24, Small Brine Pool Below Overflow (1977), salinity by sum of ionic species
+      source_unit: g/kg
+      source_url: https://www.govinfo.gov/content/pkg/GOVPUB-I-fed90e3884370ffecda1ca4e706b0c20/pdf/GOVPUB-I-fed90e3884370ffecda1ca4e706b0c20.pdf
+      source_value_text: '219.1'
+  source: https://www.govinfo.gov/content/pkg/GOVPUB-I-fed90e3884370ffecda1ca4e706b0c20/pdf/GOVPUB-I-fed90e3884370ffecda1ca4e706b0c20.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-govinfo-gov-content-pkg-govpub-i-fed90e3884370ffecda1ca4e706b0c20-pdf-govpub-i-fed90e3884370ffecda1ca4e706b0c20-pdf
+    url: https://www.govinfo.gov/content/pkg/GOVPUB-I-fed90e3884370ffecda1ca4e706b0c20/pdf/GOVPUB-I-fed90e3884370ffecda1ca4e706b0c20.pdf
+    title: GOVPUB-I-fed90e3884370ffecda1ca4e706b0c20.pdf
+    publisher: www.govinfo.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-salinity-json
+    url: repo://dataset/raw/curated/salinity.json
+    title: dataset/raw/curated/salinity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    condition: East Flower Garden Bank Corner Pool downstream of the larger brine seep, 1977
+    measurement: salinity by sum of ionic species in a small seafloor pool
+- id: obs:salinity:entity-hypersaline-brine-pool-salinity
+  name: Hypersaline brine pool
+  value: 0.2581
+  description: Deep in the Gulf of Mexico, dense brine fills the [Orca Basin](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2023AV000950) beneath roughly two kilometres of seawater. Exposed salt deposits on the basin's slopes dissolve and feed the pool. Its water holds more than seven times the salt per kilogram of ordinary seawater, enough to maintain a distinct lower layer with very little exchange with the ocean above.
+  description_format: markdown
+  summary_short: Orca Basin contains a deep seafloor lake of brine at roughly 26% dissolved salt by mass.
+  description_medium: Deep in the Gulf of Mexico, dense brine fills the [Orca Basin](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2023AV000950) beneath roughly two kilometres of seawater. Exposed salt deposits on the basin's slopes dissolve and feed the pool. Its water holds more than seven times the salt per kilogram of ordinary seawater, enough to maintain a distinct lower layer with very little exchange with the ocean above.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1396,21 +1456,23 @@ items:
     canonical_name: Hypersaline brine pool
     ingest_source: dataset/raw/curated/salinity.json
     source_trace:
-      method: direct
-      original_value_text: '0.3'
-      source_basis: Representative hypersaline brine-pool salinity fraction.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Brine_pool
-      source_value_text: 0.30 fraction
-  source: https://en.wikipedia.org/wiki/Brine_pool
+      conversion_note: Divide the reported Orca brine salinity of 258.1 g/kg by 1000.
+      method: converted
+      original_value_text: '0.2581'
+      source_basis: Northern Gulf of Mexico Topographic Features Study, Volume 3
+      source_locator: Table X-C-24 continued, Orca Brine comparison column
+      source_unit: g/kg
+      source_url: https://www.govinfo.gov/content/pkg/GOVPUB-I-fed90e3884370ffecda1ca4e706b0c20/pdf/GOVPUB-I-fed90e3884370ffecda1ca4e706b0c20.pdf
+      source_value_text: '258.1'
+  source: https://www.govinfo.gov/content/pkg/GOVPUB-I-fed90e3884370ffecda1ca4e706b0c20/pdf/GOVPUB-I-fed90e3884370ffecda1ca4e706b0c20.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-brine-pool
-    url: https://en.wikipedia.org/wiki/Brine_pool
-    title: Brine pool
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-govinfo-gov-content-pkg-govpub-i-fed90e3884370ffecda1ca4e706b0c20-pdf-govpub-i-fed90e3884370ffecda1ca4e706b0c20-pdf
+    url: https://www.govinfo.gov/content/pkg/GOVPUB-I-fed90e3884370ffecda1ca4e706b0c20/pdf/GOVPUB-I-fed90e3884370ffecda1ca4e706b0c20.pdf
+    title: GOVPUB-I-fed90e3884370ffecda1ca4e706b0c20.pdf
+    publisher: www.govinfo.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1425,18 +1487,72 @@ items:
     note: null
   wikidata_qid: null
   value_type: measured
-  qualifiers: {}
-- id: obs:salinity:entity-dead-sea-salinity
-  name: Dead Sea
-  value: 0.34
-  description: The Dead Sea is one of the most famous hypersaline natural waters.
+  qualifiers:
+    condition: deep Orca Basin in the northern Gulf of Mexico
+    measurement: reported brine salinity
+- id: obs:salinity:entity-saturated-brine-salinity
+  name: Saturated salt brine
+  value: 0.264
+  description: At room temperature, water can hold a little over a quarter of its solution mass as dissolved table salt. Once the liquid reaches [saturation](https://goldbook.iupac.org/terms/view/S05471), extra salt can sit on the bottom in equilibrium with the brine. If some water evaporates, dissolved salt can crystallize, leaving the remaining liquid close to the same concentration at that temperature.
   description_format: markdown
-  summary_short: The Dead Sea is one of the most famous hypersaline natural waters.
-  description_medium: The Dead Sea is one of the most famous hypersaline natural waters.
+  summary_short: At 25 °C, ordinary table salt saturates water at about 26.4% of the solution mass.
+  description_medium: At room temperature, water can hold a little over a quarter of its solution mass as dissolved table salt. Once the liquid reaches [saturation](https://goldbook.iupac.org/terms/view/S05471), extra salt can sit on the bottom in equilibrium with the brine. If some water evaporates, dissolved salt can crystallize, leaving the remaining liquid close to the same concentration at that temperature.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Saturated salt brine
+    ingest_source: dataset/raw/curated/salinity.json
+    source_trace:
+      conversion_note: Divide the measured 26.4 weight percent by 100.
+      method: converted
+      original_value_text: '0.264'
+      source_basis: USGS sodium chloride solubility measurement at 25 °C
+      source_locator: Professional Paper 475-D, Table 156.1, sodium chloride at 25 °C, this study
+      source_unit: wt % NaCl
+      source_url: https://pubs.usgs.gov/pp/0475d/report.pdf
+      source_value_text: '26.4'
+  source: https://pubs.usgs.gov/pp/0475d/report.pdf
+  source_count: 2
+  sources:
+  - id: src:https-pubs-usgs-gov-pp-0475d-report-pdf
+    url: https://pubs.usgs.gov/pp/0475d/report.pdf
+    title: report.pdf
+    publisher: pubs.usgs.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-salinity-json
+    url: repo://dataset/raw/curated/salinity.json
+    title: dataset/raw/curated/salinity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    condition: water and solid NaCl at 25 °C
+    measurement: equilibrium sodium chloride mass fraction at saturation
+- id: obs:salinity:entity-dead-sea-salinity
+  name: Dead Sea
+  value: 0.276
+  description: Dead Sea water contains so much salt that the brine is dense enough to make floating unusually easy. Its mixture is rich in magnesium and calcium chlorides, which helps explain why its total salt fraction can exceed that of a saturated [sodium chloride](https://pubs.usgs.gov/pp/0475d/report.pdf) solution. The value represents a summer sample from the lake, whose composition can shift over time.
+  description_format: markdown
+  summary_short: The 2002 Dead Sea reference sample was about 28% dissolved salts by mass.
+  description_medium: Dead Sea water contains so much salt that the brine is dense enough to make floating unusually easy. Its mixture is rich in magnesium and calcium chlorides, which helps explain why its total salt fraction can exceed that of a saturated [sodium chloride](https://pubs.usgs.gov/pp/0475d/report.pdf) solution. The value represents a summer sample from the lake, whose composition can shift over time.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1444,21 +1560,23 @@ items:
     canonical_name: Dead Sea
     ingest_source: dataset/raw/curated/salinity.json
     source_trace:
-      method: direct
-      original_value_text: '0.34'
-      source_basis: Representative salinity.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Dead_Sea
-      source_value_text: 0.34 fraction
-  source: https://en.wikipedia.org/wiki/Dead_Sea
+      derivation_note: Divide 342.4 g/L by 1240 g/L of brine to get 0.2761. Round to 0.276. Grams per litre are appreciably higher than grams per kilogram for this dense brine.
+      method: derived
+      original_value_text: '0.276'
+      source_basis: Geological Survey of Israel, Red Sea–Dead Sea Water Conveyance study data report
+      source_locator: §2.3 and Table 1, summer 2002 Dead Sea water
+      source_unit: g/L and kg/L
+      source_url: https://www.gov.il/BlobFolder/reports/gavrieli-et-al-report-2011-19/he/report_Tahal-GSI-19-2010.pdf
+      source_value_text: 342.4 g/L total dissolved salts and 1.24 kg/L brine density
+  source: https://www.gov.il/BlobFolder/reports/gavrieli-et-al-report-2011-19/he/report_Tahal-GSI-19-2010.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-dead-sea
-    url: https://en.wikipedia.org/wiki/Dead_Sea
-    title: Dead Sea
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-gov-il-blobfolder-reports-gavrieli-et-al-report-2011-19-he-report-tahal-gsi-19-2010-pdf
+    url: https://www.gov.il/BlobFolder/reports/gavrieli-et-al-report-2011-19/he/report_Tahal-GSI-19-2010.pdf
+    title: report Tahal-GSI-19-2010.pdf
+    publisher: www.gov.il
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1472,67 +1590,21 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:salinity:entity-lake-assal-salinity
-  name: Lake Assal
-  value: 0.34
-  description: Lake Assal is one of the saltiest bodies of water on Earth.
-  description_format: markdown
-  summary_short: Lake Assal is one of the saltiest bodies of water on Earth.
-  description_medium: Lake Assal is one of the saltiest bodies of water on Earth.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Lake Assal
-    ingest_source: dataset/raw/curated/salinity.json
-    source_trace:
-      method: direct
-      original_value_text: '0.34'
-      source_basis: Representative salinity fraction for Lake Assal.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Lake_Assal
-      source_value_text: 0.34 fraction
-  source: https://en.wikipedia.org/wiki/Lake_Assal
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-lake-assal
-    url: https://en.wikipedia.org/wiki/Lake_Assal
-    title: Lake Assal
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-salinity-json
-    url: repo://dataset/raw/curated/salinity.json
-    title: dataset/raw/curated/salinity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    condition: undiluted Dead Sea brine, summer 2002 composition
+    measurement: total dissolved salts per mass of brine
 - id: obs:salinity:entity-evaporated-brine-salinity
   name: Highly evaporated brine
-  value: 0.35
-  description: Brine pushed near saturation climbs above ordinary seawater by an order of magnitude.
+  value: 0.28
+  description: A railroad causeway divides Utah's Great Salt Lake, and most fresh river water enters on the south side. In 2020, the northern arm reached about 27 to 29 percent salinity while the southern arm was much less salty. Use 28 percent as a snapshot of the concentrated northern brine. The lake has no outlet to carry salts away, and the concentrations change as water levels rise or fall.
   description_format: markdown
   summary_short: Brine pushed near saturation climbs above ordinary seawater by an order of magnitude.
-  description_medium: Brine pushed near saturation climbs above ordinary seawater by an order of magnitude.
+  description_medium: A railroad causeway divides Utah's Great Salt Lake, and most fresh river water enters on the south side. In 2020, the northern arm reached about 27 to 29 percent salinity while the southern arm was much less salty. Use 28 percent as a snapshot of the concentrated northern brine. The lake has no outlet to carry salts away, and the concentrations change as water levels rise or fall.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1540,20 +1612,21 @@ items:
     canonical_name: Highly evaporated brine
     ingest_source: dataset/raw/curated/salinity.json
     source_trace:
-      method: direct
-      original_value_text: '0.35'
-      source_basis: Representative highly evaporated brine salinity fraction.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Brine
-      source_value_text: 0.35 fraction
-  source: https://en.wikipedia.org/wiki/Brine
+      derivation_note: Midpoint of 27-29%, divided by 100
+      method: derived
+      original_value_text: '0.28'
+      source_basis: Utah Geological Survey 2020 north-arm range; midpoint selected. USGS WSP 2332 reports Great Salt Lake salinity as percent by weight.
+      source_unit: percent by mass
+      source_url: https://geology.utah.gov/popular/great-salt-lake/commonly-asked-questions/
+      source_value_text: 27-29% salinity (north arm, 2020)
+  source: https://geology.utah.gov/popular/great-salt-lake/commonly-asked-questions/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-brine
-    url: https://en.wikipedia.org/wiki/Brine
-    title: Brine
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-geology-utah-gov-popular-great-salt-lake-commonly-asked-questions
+    url: https://geology.utah.gov/popular/great-salt-lake/commonly-asked-questions/
+    title: commonly-asked-questions
+    publisher: geology.utah.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1568,5 +1641,110 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    measurement: north-arm dissolved salt mass fraction
+    site: Great Salt Lake north arm
+    year: '2020'
+- id: obs:salinity:entity-lake-assal-salinity
+  name: Lake Assal
+  value: 0.28
+  description: In Djibouti's Lake Assal, intense evaporation leaves salt behind in a basin with no surface outlet. A heavily concentrated liter of the lake's brine can contain about 350 grams of dissolved salts. That liter weighs more than a kilogram, so the salt accounts for roughly 28 percent of its mass, not 35 percent. Other parts of the lake need not be equally salty.
+  description_format: markdown
+  summary_short: Lake Assal is one of the saltiest bodies of water on Earth.
+  description_medium: In Djibouti's Lake Assal, intense evaporation leaves salt behind in a basin with no surface outlet. A heavily concentrated liter of the lake's brine can contain about 350 grams of dissolved salts. That liter weighs more than a kilogram, so the salt accounts for roughly 28 percent of its mass, not 35 percent. Other parts of the lake need not be equally salty.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Lake Assal
+    ingest_source: dataset/raw/curated/salinity.json
+    source_trace:
+      derivation_note: 0.350 kg solute per liter / 1.25 kg solution per liter; approximate mass-fraction benchmark
+      method: derived
+      original_value_text: '0.28'
+      source_basis: 'Asal hydrogeology paper, Table 1 model inputs near the high-salinity end: about 350 g/L and maximum brine density 1.25 g/cm^3.'
+      source_unit: g/L and kg/L
+      source_url: https://doi.org/10.1007/s10040-013-0972-5
+      source_value_text: 350 g/L dissolved salts; brine density approximately 1.25 kg/L
+  source: https://doi.org/10.1007/s10040-013-0972-5
+  source_count: 2
+  sources:
+  - id: src:https-doi-org-10-1007-s10040-013-0972-5
+    url: https://doi.org/10.1007/s10040-013-0972-5
+    title: s10040-013-0972-5
+    publisher: doi.org
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-salinity-json
+    url: repo://dataset/raw/curated/salinity.json
+    title: dataset/raw/curated/salinity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: approximate dissolved-solids mass fraction in dense Asal brine
+- id: obs:salinity:entity-don-juan-pond-salinity
+  name: Don Juan Pond
+  value: 0.4
+  description: Don Juan Pond in Antarctica's Dry Valleys can reach about 40 percent dissolved salt by mass. Most of that salt is calcium chloride, which greatly lowers the [freezing point](https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties) of the brine. That chemistry helps a shallow pond stay partly liquid through the Antarctic winter, even though its water is far saltier than the Dead Sea.
+  description_format: markdown
+  summary_short: Don Juan Pond can reach about 40% salt by mass, chiefly calcium chloride.
+  description_medium: Don Juan Pond in Antarctica's Dry Valleys can reach about 40 percent dissolved salt by mass. Most of that salt is calcium chloride, which greatly lowers the [freezing point](https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties) of the brine. That chemistry helps a shallow pond stay partly liquid through the Antarctic winter, even though its water is far saltier than the Dead Sea.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Don Juan Pond
+    ingest_source: dataset/raw/curated/salinity.json
+    source_trace:
+      derivation_note: Divide the reported upper benchmark of 40 weight percent by 100. The plotted point represents a concentrated condition, and the pond varies over time.
+      method: derived
+      original_value_text: '0.4'
+      source_basis: Toner et al. (2017), geochemistry of Don Juan Pond
+      source_locator: Introduction, reported upper salt mass fraction and calcium chloride share
+      source_unit: '% salt by weight'
+      source_url: https://faculty.washington.edu/dcatling/Toner2017_Don_Juan_Pond_water_chemistry.pdf
+      source_value_text: up to 40
+  source: https://faculty.washington.edu/dcatling/Toner2017_Don_Juan_Pond_water_chemistry.pdf
+  source_count: 2
+  sources:
+  - id: src:https-faculty-washington-edu-dcatling-toner2017-don-juan-pond-water-chemistry-pdf
+    url: https://faculty.washington.edu/dcatling/Toner2017_Don_Juan_Pond_water_chemistry.pdf
+    title: Toner2017 Don Juan Pond water chemistry.pdf
+    publisher: faculty.washington.edu
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-salinity-json
+    url: repo://dataset/raw/curated/salinity.json
+    title: dataset/raw/curated/salinity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    condition: Don Juan Pond, Wright Valley, Antarctica, concentrated surface brine
+    measurement: published upper salinity benchmark

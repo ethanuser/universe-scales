@@ -18,6 +18,11 @@ from pathlib import Path
 import urllib.request
 import urllib.error
 
+if __package__:
+    from .check_images import expected_basename
+else:
+    from check_images import expected_basename
+
 try:
     import yaml
 except ImportError:  # pragma: no cover - fallback path for minimal environments
@@ -817,14 +822,7 @@ class ImageDownloader:
     
     def sanitize_filename(self, dimension, name):
         """Convert dimension and item name to a safe filename."""
-        # Remove special characters and replace spaces with underscores
-        safe_dimension = re.sub(r'[^\w\s-]', '', dimension)
-        safe_dimension = re.sub(r'[-\s]+', '_', safe_dimension)
-        
-        safe_name = re.sub(r'[^\w\s-]', '', name)
-        safe_name = re.sub(r'[-\s]+', '_', safe_name)
-        
-        return f"{safe_dimension.lower()}_{safe_name.lower()}.jpg"
+        return f"{expected_basename(dimension, name)}.jpg"
 
     def get_manual_image_fallbacks(self, dimension, item_name):
         return MANUAL_IMAGE_FALLBACKS.get((dimension, item_name), [])

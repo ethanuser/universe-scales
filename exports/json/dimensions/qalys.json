@@ -2,363 +2,78 @@
   "base_unit": "qaly",
   "coverage_report": {
     "bin_count": 24,
-    "candidate_count": 22,
-    "candidate_shortfall_to_preferred_target": 28,
-    "empty_bin_count": 9,
+    "candidate_count": 5,
+    "candidate_shortfall_to_preferred_target": 45,
+    "duplicate_candidate_count": 0,
+    "empty_bin_count": 19,
     "preferred_max_items": 80,
     "preferred_target_items": 50,
+    "raw_candidate_count": 5,
     "required_min_items": 24,
-    "selected_count": 22,
-    "selected_primary_count": 15,
-    "selected_secondary_count": 7,
-    "selected_shortfall_to_required_min": 0,
+    "selected_count": 5,
+    "selected_primary_count": 5,
+    "selected_secondary_count": 0,
+    "selected_shortfall_to_required_min": 19,
     "source_class_distribution": {
-      "secondary_reference": 22
+      "official_dataset": 5
     },
-    "target_selected_count": 22
+    "target_selected_count": 5
   },
   "description_format": "markdown",
   "dimension": "qalys",
-  "dimension_description": "Quality-adjusted life years compress length of life and quality of life into one metric. This is a powerful but highly model-dependent quantity, so each item should state whether it is a stock of healthy time, a gain from an intervention, or a loss from disability. It is useful here because it gives a common pedagogical axis for many health choices.",
+  "dimension_description": "A quality-adjusted life year combines duration with a health-state weight. One year with a weight of 1 is the full-health reference. Weights depend on the instrument, respondents and context; there is no universal weight for a diagnosis or disability. These comparisons illustrate how published estimates and stipulated examples are constructed, not the value of a person or advice about treatment.",
   "frontend_group": "health",
   "frontend_group_label": "Health & Biology",
   "frontend_order": 910,
   "items": [
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "One day of perfect health is a clean QALY anchor.",
+      "content_status": "curated",
+      "description": "In a [2026 UK model](https://pmc.ncbi.nlm.nih.gov/articles/PMC13628088/), three-yearly screening produced 0.033 more QALY per modeled woman than no screening under the base case\u2019s assumption of perfect risk prediction. The model used a lifetime horizon, NHS perspective, and 2024-pound costs; costs and health outcomes were discounted by 3.5% annually. Its separate risk-misclassification scenario estimated a different gain. This is a modeled population average, not a measured result for an individual or a recommendation about screening.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "One day of perfect health is a clean QALY anchor.",
+      "description_medium": "In a [2026 UK model](https://pmc.ncbi.nlm.nih.gov/articles/PMC13628088/), three-yearly screening produced 0.033 more QALY per modeled woman than no screening under the base case\u2019s assumption of perfect risk prediction. The model used a lifetime horizon, NHS perspective, and 2024-pound costs; costs and health outcomes were discounted by 3.5% annually. Its separate risk-misclassification scenario estimated a different gain. This is a modeled population average, not a measured result for an individual or a recommendation about screening.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "One day of perfect health",
-        "ingest_source": "dataset/raw/curated/qalys.json",
-        "source_trace": {
-          "derivation_note": "QALY = healthy_days / 365",
-          "method": "derived",
-          "original_value_text": "0.0027397260273972603",
-          "source_basis": "A healthy time interval converts directly into QALYs.",
-          "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-          "source_value_text": "1 day"
-        }
-      },
-      "hook": null,
-      "id": "obs:qalys:scenario-qalys-one-day-of-perfect-health",
-      "name": "One day of perfect health",
-      "qualifiers": {
-        "assumption": "perfect health"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-quality-adjusted-life-year",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Quality-adjusted life year",
-          "url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-qalys-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/qalys.json",
-          "url": "repo://dataset/raw/curated/qalys.json"
-        }
-      ],
-      "summary_short": "One day of perfect health is a clean QALY anchor.",
-      "value": 0.0027397260273972603,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Short illnesses have surprisingly visible QALY weights when aggregated.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Short illnesses have surprisingly visible QALY weights when aggregated.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Avoiding one week of influenza",
-        "ingest_source": "dataset/raw/curated/qalys.json",
-        "source_trace": {
-          "derivation_note": "7 x 0.5 / 365",
-          "method": "derived",
-          "original_value_text": "0.0096",
-          "source_basis": "Recovering a half-quality week saves about 0.0096 QALY.",
-          "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Influenza",
-          "source_value_text": "7 days x 0.5 quality recovered"
-        }
-      },
-      "hook": null,
-      "id": "obs:qalys:scenario-qalys-avoiding-one-week-of-influenza",
-      "name": "Avoiding one week of influenza",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Influenza",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-influenza",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Influenza",
-          "url": "https://en.wikipedia.org/wiki/Influenza"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-qalys-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/qalys.json",
-          "url": "repo://dataset/raw/curated/qalys.json"
-        }
-      ],
-      "summary_short": "Short illnesses have surprisingly visible QALY weights when aggregated.",
-      "value": 0.0096,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "One week of perfect health is a clean QALY anchor.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "One week of perfect health is a clean QALY anchor.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "One week of perfect health",
-        "ingest_source": "dataset/raw/curated/qalys.json",
-        "source_trace": {
-          "derivation_note": "QALY = healthy_days / 365",
-          "method": "derived",
-          "original_value_text": "0.019178082191780823",
-          "source_basis": "A healthy time interval converts directly into QALYs.",
-          "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-          "source_value_text": "7 days"
-        }
-      },
-      "hook": null,
-      "id": "obs:qalys:scenario-qalys-one-week-of-perfect-health",
-      "name": "One week of perfect health",
-      "qualifiers": {
-        "assumption": "perfect health"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-quality-adjusted-life-year",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Quality-adjusted life year",
-          "url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-qalys-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/qalys.json",
-          "url": "repo://dataset/raw/curated/qalys.json"
-        }
-      ],
-      "summary_short": "One week of perfect health is a clean QALY anchor.",
-      "value": 0.019178082191780823,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Pain relief adds up quickly on the QALY scale.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Pain relief adds up quickly on the QALY scale.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Avoiding one month of severe back pain",
-        "ingest_source": "dataset/raw/curated/qalys.json",
-        "source_trace": {
-          "derivation_note": "30 x 0.5 / 365",
-          "method": "derived",
-          "original_value_text": "0.041",
-          "source_basis": "One painful month avoided is around four hundredths of a QALY.",
-          "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Back_pain",
-          "source_value_text": "30 days x 0.5 quality recovered"
-        }
-      },
-      "hook": null,
-      "id": "obs:qalys:scenario-qalys-avoiding-one-month-of-severe-back-pain",
-      "name": "Avoiding one month of severe back pain",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Back_pain",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-back-pain",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Back pain",
-          "url": "https://en.wikipedia.org/wiki/Back_pain"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-qalys-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/qalys.json",
-          "url": "repo://dataset/raw/curated/qalys.json"
-        }
-      ],
-      "summary_short": "Pain relief adds up quickly on the QALY scale.",
-      "value": 0.041,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "One month of perfect health is a clean QALY anchor.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "One month of perfect health is a clean QALY anchor.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "One month of perfect health",
-        "ingest_source": "dataset/raw/curated/qalys.json",
-        "source_trace": {
-          "derivation_note": "QALY = healthy_days / 365",
-          "method": "derived",
-          "original_value_text": "0.0821917808219178",
-          "source_basis": "A healthy time interval converts directly into QALYs.",
-          "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-          "source_value_text": "30 days"
-        }
-      },
-      "hook": null,
-      "id": "obs:qalys:scenario-qalys-one-month-of-perfect-health",
-      "name": "One month of perfect health",
-      "qualifiers": {
-        "assumption": "perfect health"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-quality-adjusted-life-year",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Quality-adjusted life year",
-          "url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-qalys-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/qalys.json",
-          "url": "repo://dataset/raw/curated/qalys.json"
-        }
-      ],
-      "summary_short": "One month of perfect health is a clean QALY anchor.",
-      "value": 0.0821917808219178,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "A standard cost-effectiveness benchmark intervention.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "A standard cost-effectiveness benchmark intervention.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Successful cataract surgery first-year gain",
+        "canonical_name": "Three-yearly breast screening versus no screening, per woman",
         "ingest_source": "dataset/raw/curated/qalys.json",
         "source_trace": {
           "method": "direct",
-          "original_value_text": "0.1",
-          "source_basis": "Vision-restoring surgery often yields tenths of a QALY over the first year.",
-          "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Cataract_surgery",
-          "source_value_text": "0.10 QALY"
+          "original_value_text": "0.033",
+          "source_basis": "Incremental effect reported directly by the model for the 3-yearly strategy; the study also reports a separate risk-misclassification scenario.",
+          "source_locator": "Wright et al. (2026), MANC-RISK-SCREEN model, Table 3: perfect risk-prediction base case, 3-yearly versus no screening",
+          "source_unit": "QALY per woman",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13628088/",
+          "source_value_text": "0.033 incremental QALY per woman invited"
         }
       },
       "hook": null,
-      "id": "obs:qalys:scenario-qalys-successful-cataract-surgery-first-year-gain",
-      "name": "Successful cataract surgery first-year gain",
-      "qualifiers": {},
+      "id": "obs:qalys:scenario-qalys-uk-three-yearly-breast-screening-per-woman",
+      "name": "Three-yearly breast screening versus no screening, per woman",
+      "qualifiers": {
+        "comparator": "no screening",
+        "currency": "2024 GBP for costs; QALY value itself is unitless health outcome",
+        "discounting": "Costs and effects discounted 3.5% annually",
+        "perspective": "UK health service",
+        "population": "UK women eligible for screening, ages 50-70, modeled per woman",
+        "scenario": "perfect risk prediction base case",
+        "time_horizon": "lifetime"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Cataract_surgery",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13628088/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-cataract-surgery",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-pmc-ncbi-nlm-nih-gov-articles-pmc13628088",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "pmc.ncbi.nlm.nih.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Cataract surgery",
-          "url": "https://en.wikipedia.org/wiki/Cataract_surgery"
+          "title": "PMC13628088",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13628088/"
         },
         {
           "id": "src:repo-dataset-raw-curated-qalys-json",
@@ -372,53 +87,59 @@
           "url": "repo://dataset/raw/curated/qalys.json"
         }
       ],
-      "summary_short": "A standard cost-effectiveness benchmark intervention.",
-      "value": 0.1,
+      "summary_short": "Three-yearly breast screening versus no screening, per woman: a population-level health-economics observation with its study definition retained.",
+      "value": 0.033,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "One year of severe cancer treatment places a common health state on the QALY scale.",
+      "content_status": "curated",
+      "description": "A [final NICE economic model](https://www.ncbi.nlm.nih.gov/books/NBK589407/bin/economic-model-report-pdf-11317540285.pdf) estimated an incremental 0.34 QALY for total hip replacement versus hemiarthroplasty in its modeled hip-fracture population. The analysis used a lifetime horizon from an England NHS and personal-social-services perspective; costs were in pounds sterling, and costs and health outcomes were discounted at 3.5% per year. The estimate depends strongly on an assumption that the relative quality-of-life benefit persists for life; shorter benefit assumptions changed the result. It is a population model output, not a prediction for any one patient or a clinical recommendation.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "One year of severe cancer treatment places a common health state on the QALY scale.",
+      "description_medium": "A [final NICE economic model](https://www.ncbi.nlm.nih.gov/books/NBK589407/bin/economic-model-report-pdf-11317540285.pdf) estimated an incremental 0.34 QALY for total hip replacement versus hemiarthroplasty in its modeled hip-fracture population. The analysis used a lifetime horizon from an England NHS and personal-social-services perspective; costs were in pounds sterling, and costs and health outcomes were discounted at 3.5% per year. The estimate depends strongly on an assumption that the relative quality-of-life benefit persists for life; shorter benefit assumptions changed the result. It is a population model output, not a prediction for any one patient or a clinical recommendation.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "One year of severe cancer treatment",
+        "canonical_name": "Total hip replacement versus hemiarthroplasty, lifetime model",
         "ingest_source": "dataset/raw/curated/qalys.json",
         "source_trace": {
-          "derivation_note": "QALY = years x utility_weight",
-          "method": "derived",
-          "original_value_text": "0.3",
-          "source_basis": "A one-year health state weighted by a representative utility factor.",
-          "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-          "source_value_text": "1 year x 0.3"
+          "method": "direct",
+          "original_value_text": "0.34",
+          "source_basis": "The final model reports an incremental 0.34 QALY under the explicit assumption that the quality-of-life benefit persists over the lifetime horizon; this is a model output, not a universal treatment effect.",
+          "source_locator": "NICE CG124 economic model report (final, 2023), Table HE009: probabilistic lifetime cost-utility results",
+          "source_unit": "QALY per person",
+          "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK589407/bin/economic-model-report-pdf-11317540285.pdf",
+          "source_value_text": "0.34 incremental QALY"
         }
       },
       "hook": null,
-      "id": "obs:qalys:scenario-qalys-one-year-of-severe-cancer-treatment",
-      "name": "One year of severe cancer treatment",
+      "id": "obs:qalys:scenario-qalys-hip-fracture-thr-vs-ha-lifetime",
+      "name": "Total hip replacement versus hemiarthroplasty, lifetime model",
       "qualifiers": {
-        "assumption": "utility weight 0.3"
+        "assumption": "Lifetime persistence of relative utility benefit; results are sensitive to benefit duration",
+        "comparator": "total hip replacement versus hemiarthroplasty",
+        "currency": "2021/22 GBP costs; not part of the QALY quantity",
+        "discounting": "Costs and QALYs discounted 3.5% annually",
+        "perspective": "NHS and Personal Social Services, England",
+        "population": "Modeled cohort starting age 79 with displaced intracapsular fragility hip fracture",
+        "time_horizon": "lifetime"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK589407/bin/economic-model-report-pdf-11317540285.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-quality-adjusted-life-year",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-ncbi-nlm-nih-gov-books-nbk589407-bin-economic-model-report-pdf-11317540285-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.ncbi.nlm.nih.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Quality-adjusted life year",
-          "url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year"
+          "title": "economic-model-report-pdf-11317540285.pdf",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589407/bin/economic-model-report-pdf-11317540285.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-qalys-json",
@@ -432,530 +153,57 @@
           "url": "repo://dataset/raw/curated/qalys.json"
         }
       ],
-      "summary_short": "One year of severe cancer treatment places a common health state on the QALY scale.",
-      "value": 0.3,
-      "value_type": "derived",
+      "summary_short": "Total hip replacement versus hemiarthroplasty, lifetime model: a population-level health-economics observation with its study definition retained.",
+      "value": 0.34,
+      "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "One year with severe disability places a common health state on the QALY scale.",
+      "content_status": "curated",
+      "description": "The [Exeter Primary Outcomes Study](https://bmjopen.bmj.com/content/2/3/e000752) estimated an average gain of about 0.8 QALY per participant over five years, comparing observed patients with a hypothetical no-operation counterfactual. It combined repeated quality-of-life measurements with a model of outcomes across the study period; the comparison was not a randomized no-surgery group. The evaluation also reported costs in pounds sterling, but did not report discounting for this five-year outcome. This is a historical population average from five participating centers, not a forecast for an individual or a lifetime total.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "One year with severe disability places a common health state on the QALY scale.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "One year with severe disability",
-        "ingest_source": "dataset/raw/curated/qalys.json",
-        "source_trace": {
-          "derivation_note": "QALY = years x utility_weight",
-          "method": "derived",
-          "original_value_text": "0.4",
-          "source_basis": "A one-year health state weighted by a representative utility factor.",
-          "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-          "source_value_text": "1 year x 0.4"
-        }
-      },
-      "hook": null,
-      "id": "obs:qalys:scenario-qalys-one-year-with-severe-disability",
-      "name": "One year with severe disability",
-      "qualifiers": {
-        "assumption": "utility weight 0.4"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-quality-adjusted-life-year",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Quality-adjusted life year",
-          "url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-qalys-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/qalys.json",
-          "url": "repo://dataset/raw/curated/qalys.json"
-        }
-      ],
-      "summary_short": "One year with severe disability places a common health state on the QALY scale.",
-      "value": 0.4,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "One year with paraplegia places a common health state on the QALY scale.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "One year with paraplegia places a common health state on the QALY scale.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "One year with paraplegia",
-        "ingest_source": "dataset/raw/curated/qalys.json",
-        "source_trace": {
-          "derivation_note": "QALY = years x utility_weight",
-          "method": "derived",
-          "original_value_text": "0.5",
-          "source_basis": "A one-year health state weighted by a representative utility factor.",
-          "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-          "source_value_text": "1 year x 0.5"
-        }
-      },
-      "hook": null,
-      "id": "obs:qalys:scenario-qalys-one-year-with-paraplegia",
-      "name": "One year with paraplegia",
-      "qualifiers": {
-        "assumption": "utility weight 0.5"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-quality-adjusted-life-year",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Quality-adjusted life year",
-          "url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-qalys-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/qalys.json",
-          "url": "repo://dataset/raw/curated/qalys.json"
-        }
-      ],
-      "summary_short": "One year with paraplegia places a common health state on the QALY scale.",
-      "value": 0.5,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "One year on hemodialysis places a common health state on the QALY scale.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "One year on hemodialysis places a common health state on the QALY scale.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "One year on hemodialysis",
-        "ingest_source": "dataset/raw/curated/qalys.json",
-        "source_trace": {
-          "derivation_note": "QALY = years x utility_weight",
-          "method": "derived",
-          "original_value_text": "0.56",
-          "source_basis": "A one-year health state weighted by a representative utility factor.",
-          "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-          "source_value_text": "1 year x 0.56"
-        }
-      },
-      "hook": null,
-      "id": "obs:qalys:scenario-qalys-one-year-on-hemodialysis",
-      "name": "One year on hemodialysis",
-      "qualifiers": {
-        "assumption": "utility weight 0.56"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-quality-adjusted-life-year",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Quality-adjusted life year",
-          "url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-qalys-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/qalys.json",
-          "url": "repo://dataset/raw/curated/qalys.json"
-        }
-      ],
-      "summary_short": "One year on hemodialysis places a common health state on the QALY scale.",
-      "value": 0.56,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "One year with moderate depression places a common health state on the QALY scale.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "One year with moderate depression places a common health state on the QALY scale.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "One year with moderate depression",
-        "ingest_source": "dataset/raw/curated/qalys.json",
-        "source_trace": {
-          "derivation_note": "QALY = years x utility_weight",
-          "method": "derived",
-          "original_value_text": "0.6",
-          "source_basis": "A one-year health state weighted by a representative utility factor.",
-          "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-          "source_value_text": "1 year x 0.6"
-        }
-      },
-      "hook": null,
-      "id": "obs:qalys:scenario-qalys-one-year-with-moderate-depression",
-      "name": "One year with moderate depression",
-      "qualifiers": {
-        "assumption": "utility weight 0.6"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-quality-adjusted-life-year",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Quality-adjusted life year",
-          "url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-qalys-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/qalys.json",
-          "url": "repo://dataset/raw/curated/qalys.json"
-        }
-      ],
-      "summary_short": "One year with moderate depression places a common health state on the QALY scale.",
-      "value": 0.6,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "One year with blindness places a common health state on the QALY scale.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "One year with blindness places a common health state on the QALY scale.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "One year with blindness",
-        "ingest_source": "dataset/raw/curated/qalys.json",
-        "source_trace": {
-          "derivation_note": "QALY = years x utility_weight",
-          "method": "derived",
-          "original_value_text": "0.7",
-          "source_basis": "A one-year health state weighted by a representative utility factor.",
-          "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-          "source_value_text": "1 year x 0.7"
-        }
-      },
-      "hook": null,
-      "id": "obs:qalys:scenario-qalys-one-year-with-blindness",
-      "name": "One year with blindness",
-      "qualifiers": {
-        "assumption": "utility weight 0.7"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-quality-adjusted-life-year",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Quality-adjusted life year",
-          "url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-qalys-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/qalys.json",
-          "url": "repo://dataset/raw/curated/qalys.json"
-        }
-      ],
-      "summary_short": "One year with blindness places a common health state on the QALY scale.",
-      "value": 0.7,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "One year with mild chronic pain places a common health state on the QALY scale.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "One year with mild chronic pain places a common health state on the QALY scale.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "One year with mild chronic pain",
-        "ingest_source": "dataset/raw/curated/qalys.json",
-        "source_trace": {
-          "derivation_note": "QALY = years x utility_weight",
-          "method": "derived",
-          "original_value_text": "0.8",
-          "source_basis": "A one-year health state weighted by a representative utility factor.",
-          "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-          "source_value_text": "1 year x 0.8"
-        }
-      },
-      "hook": null,
-      "id": "obs:qalys:scenario-qalys-one-year-with-mild-chronic-pain",
-      "name": "One year with mild chronic pain",
-      "qualifiers": {
-        "assumption": "utility weight 0.8"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-quality-adjusted-life-year",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Quality-adjusted life year",
-          "url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-qalys-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/qalys.json",
-          "url": "repo://dataset/raw/curated/qalys.json"
-        }
-      ],
-      "summary_short": "One year with mild chronic pain places a common health state on the QALY scale.",
-      "value": 0.8,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "One year at 90 percent quality places a common health state on the QALY scale.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "One year at 90 percent quality places a common health state on the QALY scale.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "One year at 90 percent quality",
-        "ingest_source": "dataset/raw/curated/qalys.json",
-        "source_trace": {
-          "derivation_note": "QALY = years x utility_weight",
-          "method": "derived",
-          "original_value_text": "0.9",
-          "source_basis": "A one-year health state weighted by a representative utility factor.",
-          "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-          "source_value_text": "1 year x 0.9"
-        }
-      },
-      "hook": null,
-      "id": "obs:qalys:scenario-qalys-one-year-at-90-percent-quality",
-      "name": "One year at 90 percent quality",
-      "qualifiers": {
-        "assumption": "utility weight 0.9"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-quality-adjusted-life-year",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Quality-adjusted life year",
-          "url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-qalys-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/qalys.json",
-          "url": "repo://dataset/raw/curated/qalys.json"
-        }
-      ],
-      "summary_short": "One year at 90 percent quality places a common health state on the QALY scale.",
-      "value": 0.9,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "One year at 95 percent quality places a common health state on the QALY scale.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "One year at 95 percent quality places a common health state on the QALY scale.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "One year at 95 percent quality",
-        "ingest_source": "dataset/raw/curated/qalys.json",
-        "source_trace": {
-          "derivation_note": "QALY = years x utility_weight",
-          "method": "derived",
-          "original_value_text": "0.95",
-          "source_basis": "A one-year health state weighted by a representative utility factor.",
-          "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-          "source_value_text": "1 year x 0.95"
-        }
-      },
-      "hook": null,
-      "id": "obs:qalys:scenario-qalys-one-year-at-95-percent-quality",
-      "name": "One year at 95 percent quality",
-      "qualifiers": {
-        "assumption": "utility weight 0.95"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-quality-adjusted-life-year",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Quality-adjusted life year",
-          "url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-qalys-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/qalys.json",
-          "url": "repo://dataset/raw/curated/qalys.json"
-        }
-      ],
-      "summary_short": "One year at 95 percent quality places a common health state on the QALY scale.",
-      "value": 0.95,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "A large but intuitively grounded intervention gain.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "A large but intuitively grounded intervention gain.",
+      "description_medium": "The [Exeter Primary Outcomes Study](https://bmjopen.bmj.com/content/2/3/e000752) estimated an average gain of about 0.8 QALY per participant over five years, comparing observed patients with a hypothetical no-operation counterfactual. It combined repeated quality-of-life measurements with a model of outcomes across the study period; the comparison was not a randomized no-surgery group. The evaluation also reported costs in pounds sterling, but did not report discounting for this five-year outcome. This is a historical population average from five participating centers, not a forecast for an individual or a lifetime total.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Hip replacement five-year gain",
         "ingest_source": "dataset/raw/curated/qalys.json",
         "source_trace": {
           "method": "direct",
-          "original_value_text": "1.0",
-          "source_basis": "Hip replacement can restore about one healthy-year equivalent over several years.",
+          "original_value_text": "0.8",
+          "source_basis": "Study-reported mean population gain; comparison was with a hypothetical no-surgery group, not a randomized no-surgery arm.",
+          "source_locator": "Fordham et al. (2012), Exeter Primary Outcomes Study: mean QALYs gained over 5 years",
           "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Hip_replacement",
-          "source_value_text": "1 QALY"
+          "source_url": "https://bmjopen.bmj.com/content/2/3/e000752",
+          "source_value_text": "approximately 0.8 QALYs gained per patient"
         }
       },
       "hook": null,
       "id": "obs:qalys:scenario-qalys-hip-replacement-five-year-gain",
       "name": "Hip replacement five-year gain",
-      "qualifiers": {},
+      "qualifiers": {
+        "comparator": "hypothetical no-surgery group",
+        "currency": "Study costs reported in pounds sterling; not part of the QALY quantity",
+        "discounting": "The paper does not report discounting for its five-year outcome",
+        "population": "Patients enrolled at five Exeter Primary Outcomes Study centers",
+        "time_horizon": "5 years"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Hip_replacement",
+      "source": "https://bmjopen.bmj.com/content/2/3/e000752",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-hip-replacement",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-bmjopen-bmj-com-content-2-3-e000752",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "bmjopen.bmj.com",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Hip replacement",
-          "url": "https://en.wikipedia.org/wiki/Hip_replacement"
+          "title": "e000752",
+          "url": "https://bmjopen.bmj.com/content/2/3/e000752"
         },
         {
           "id": "src:repo-dataset-raw-curated-qalys-json",
@@ -969,18 +217,18 @@
           "url": "repo://dataset/raw/curated/qalys.json"
         }
       ],
-      "summary_short": "A large but intuitively grounded intervention gain.",
-      "value": 1.0,
+      "summary_short": "A five-year cohort study reported an average gain of about 0.8 QALY against a modeled no-operation counterfactual.",
+      "value": 0.8,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "One year of perfect health is a clean QALY anchor.",
+      "content_status": "curated",
+      "description": "One year at the reference value of 1 defines one quality-adjusted life year (QALY). In economic evaluation, time in each health state is weighted by a preference-based value, then summed across the stated horizon; this entry is the unit anchor, not a treatment effect or a measured outcome for a particular person. The [UK government\u2019s evaluation guidance](https://www.gov.uk/guidance/evaluation-in-health-and-wellbeing-economics) explains the convention. A QALY is an accounting measure for population-level comparisons, never a measure of anyone\u2019s worth.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "One year of perfect health is a clean QALY anchor.",
+      "description_medium": "One year at the reference value of 1 defines one quality-adjusted life year (QALY). In economic evaluation, time in each health state is weighted by a preference-based value, then summed across the stated horizon; this entry is the unit anchor, not a treatment effect or a measured outcome for a particular person. The [UK government\u2019s evaluation guidance](https://www.gov.uk/guidance/evaluation-in-health-and-wellbeing-economics) explains the convention. A QALY is an accounting measure for population-level comparisons, never a measure of anyone\u2019s worth.",
       "display_status": "display",
       "facts": {
         "canonical_name": "One year of perfect health",
@@ -988,10 +236,11 @@
         "source_trace": {
           "derivation_note": "QALY = healthy_days / 365",
           "method": "derived",
-          "original_value_text": "1.0",
-          "source_basis": "A healthy time interval converts directly into QALYs.",
+          "original_value_text": "1",
+          "source_basis": "A definition-level reference: one year at the full-health value of 1 totals one QALY; this is not an observed treatment effect.",
+          "source_locator": "Economic evaluation: evaluation in health and wellbeing, QALY definition and worked examples",
           "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
+          "source_url": "https://www.gov.uk/guidance/evaluation-in-health-and-wellbeing-economics",
           "source_value_text": "1 year"
         }
       },
@@ -999,23 +248,23 @@
       "id": "obs:qalys:scenario-qalys-one-year-of-perfect-health",
       "name": "One year of perfect health",
       "qualifiers": {
-        "assumption": "perfect health"
+        "assumption": "one year at reference value 1; definition-level unit anchor"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
+      "source": "https://www.gov.uk/guidance/evaluation-in-health-and-wellbeing-economics",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-quality-adjusted-life-year",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-gov-uk-guidance-evaluation-in-health-and-wellbeing-economics",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.gov.uk",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Quality-adjusted life year",
-          "url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year"
+          "title": "evaluation-in-health-and-wellbeing-economics",
+          "url": "https://www.gov.uk/guidance/evaluation-in-health-and-wellbeing-economics"
         },
         {
           "id": "src:repo-dataset-raw-curated-qalys-json",
@@ -1029,222 +278,58 @@
           "url": "repo://dataset/raw/curated/qalys.json"
         }
       ],
-      "summary_short": "One year of perfect health is a clean QALY anchor.",
+      "summary_short": "One full-health year is the unit anchor used to interpret quality-adjusted life years.",
       "value": 1.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Prevention can beat many acute medical treatments in total QALYs saved.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Prevention can beat many acute medical treatments in total QALYs saved.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Smoking cessation lifetime gain",
-        "ingest_source": "dataset/raw/curated/qalys.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "2.0",
-          "source_basis": "Smoking cessation can preserve multiple future healthy years.",
-          "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Smoking_cessation",
-          "source_value_text": "2 QALY"
-        }
-      },
-      "hook": null,
-      "id": "obs:qalys:scenario-qalys-smoking-cessation-lifetime-gain",
-      "name": "Smoking cessation lifetime gain",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Smoking_cessation",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-smoking-cessation",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Smoking cessation",
-          "url": "https://en.wikipedia.org/wiki/Smoking_cessation"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-qalys-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/qalys.json",
-          "url": "repo://dataset/raw/curated/qalys.json"
-        }
-      ],
-      "summary_short": "Prevention can beat many acute medical treatments in total QALYs saved.",
-      "value": 2.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Transplant medicine often creates very large QALY gains.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Transplant medicine often creates very large QALY gains.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Kidney transplant five-year gain",
-        "ingest_source": "dataset/raw/curated/qalys.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "2.5",
-          "source_basis": "Moving from dialysis to transplant can yield multi-QALY benefit.",
-          "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Kidney_transplantation",
-          "source_value_text": "2.5 QALY"
-        }
-      },
-      "hook": null,
-      "id": "obs:qalys:scenario-qalys-kidney-transplant-five-year-gain",
-      "name": "Kidney transplant five-year gain",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Kidney_transplantation",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-kidney-transplantation",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Kidney transplantation",
-          "url": "https://en.wikipedia.org/wiki/Kidney_transplantation"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-qalys-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/qalys.json",
-          "url": "repo://dataset/raw/curated/qalys.json"
-        }
-      ],
-      "summary_short": "Transplant medicine often creates very large QALY gains.",
-      "value": 2.5,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Multi-year life extensions belong naturally on the QALY axis.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Multi-year life extensions belong naturally on the QALY axis.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Five years of perfect health",
-        "ingest_source": "dataset/raw/curated/qalys.json",
-        "source_trace": {
-          "derivation_note": "QALY = 5 x 1",
-          "method": "derived",
-          "original_value_text": "5.0",
-          "source_basis": "A fully healthy five-year interval.",
-          "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-          "source_value_text": "5 years"
-        }
-      },
-      "hook": null,
-      "id": "obs:qalys:scenario-qalys-five-years-of-perfect-health",
-      "name": "Five years of perfect health",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-quality-adjusted-life-year",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Quality-adjusted life year",
-          "url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-qalys-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/qalys.json",
-          "url": "repo://dataset/raw/curated/qalys.json"
-        }
-      ],
-      "summary_short": "Multi-year life extensions belong naturally on the QALY axis.",
-      "value": 5.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Chronic disease control can generate very large cumulative gains.",
+      "content_status": "curated",
+      "description": "A [2013 UK life-table evaluation](https://www.bmj.com/content/346/bmj.f2618) estimated 2,040 additional QALYs for a modeled cohort of 364,500 women when regular screening from ages 50 to 70 was compared with no screening. The model included 15 years of follow-up after the screening period, discounted future costs and benefits at 3.5% per year, and estimated \u00a342.5 million in additional costs. Its probabilistic analysis spanned a wide range, including scenarios with fewer QALYs, so 2,040 is a model estimate rather than a directly observed count. This is a population total, not a per-woman gain.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Chronic disease control can generate very large cumulative gains.",
+      "description_medium": "A [2013 UK life-table evaluation](https://www.bmj.com/content/346/bmj.f2618) estimated 2,040 additional QALYs for a modeled cohort of 364,500 women when regular screening from ages 50 to 70 was compared with no screening. The model included 15 years of follow-up after the screening period, discounted future costs and benefits at 3.5% per year, and estimated \u00a342.5 million in additional costs. Its probabilistic analysis spanned a wide range, including scenarios with fewer QALYs, so 2,040 is a model estimate rather than a directly observed count. This is a population total, not a per-woman gain.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Antiretroviral therapy over a decade",
+        "canonical_name": "UK breast screening cohort, aggregate incremental QALYs",
         "ingest_source": "dataset/raw/curated/qalys.json",
         "source_trace": {
           "method": "direct",
-          "original_value_text": "6.0",
-          "source_basis": "Effective long-term HIV therapy can preserve many quality-adjusted years.",
+          "original_value_text": "2040",
+          "source_basis": "The published model reported 2,040 additional QALYs for its modeled population; this is an aggregate cohort total, not a per-person result.",
+          "source_locator": "Pharoah et al. (2013), BMJ f2618: base-case life-table model, screened versus unscreened cohorts",
           "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Antiretroviral_therapy",
-          "source_value_text": "6 QALY"
+          "source_url": "https://www.bmj.com/content/346/bmj.f2618",
+          "source_value_text": "2,040 additional QALYs"
         }
       },
       "hook": null,
-      "id": "obs:qalys:scenario-qalys-antiretroviral-therapy-over-a-decade",
-      "name": "Antiretroviral therapy over a decade",
-      "qualifiers": {},
+      "id": "obs:qalys:scenario-qalys-uk-breast-screening-cohort-aggregate",
+      "name": "UK breast screening cohort, aggregate incremental QALYs",
+      "qualifiers": {
+        "comparator": "regular mammographic screening ages 50-70 versus no screening",
+        "currency": "\u00a342.5 million additional cost in study pounds; currency not applicable to QALY value",
+        "discounting": "Costs and benefits discounted 3.5% annually",
+        "population": "364,500 women aged 50 in England and Wales; 75% uptake in screened cohort",
+        "time_horizon": "35 years including 15 years after screening ends",
+        "uncertainty": "Probabilistic sensitivity analysis IQR 847-2,974 QALYs"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Antiretroviral_therapy",
+      "source": "https://www.bmj.com/content/346/bmj.f2618",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-antiretroviral-therapy",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-bmj-com-content-346-bmj-f2618",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.bmj.com",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Antiretroviral therapy",
-          "url": "https://en.wikipedia.org/wiki/Antiretroviral_therapy"
+          "title": "bmj.f2618",
+          "url": "https://www.bmj.com/content/346/bmj.f2618"
         },
         {
           "id": "src:repo-dataset-raw-curated-qalys-json",
@@ -1258,67 +343,9 @@
           "url": "repo://dataset/raw/curated/qalys.json"
         }
       ],
-      "summary_short": "Chronic disease control can generate very large cumulative gains.",
-      "value": 6.0,
+      "summary_short": "UK breast screening cohort, aggregate incremental QALYs: a population-level health-economics observation with its study definition retained.",
+      "value": 2040.0,
       "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "A decade of healthy life is a large but still human-scale QALY amount.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "A decade of healthy life is a large but still human-scale QALY amount.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Ten years of perfect health",
-        "ingest_source": "dataset/raw/curated/qalys.json",
-        "source_trace": {
-          "derivation_note": "QALY = 10 x 1",
-          "method": "derived",
-          "original_value_text": "10.0",
-          "source_basis": "A fully healthy decade.",
-          "source_unit": "QALY",
-          "source_url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-          "source_value_text": "10 years"
-        }
-      },
-      "hook": null,
-      "id": "obs:qalys:scenario-qalys-ten-years-of-perfect-health",
-      "name": "Ten years of perfect health",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-quality-adjusted-life-year",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Quality-adjusted life year",
-          "url": "https://en.wikipedia.org/wiki/Quality-adjusted_life_year"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-qalys-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/qalys.json",
-          "url": "repo://dataset/raw/curated/qalys.json"
-        }
-      ],
-      "summary_short": "A decade of healthy life is a large but still human-scale QALY amount.",
-      "value": 10.0,
-      "value_type": "derived",
       "wikidata_qid": null
     }
   ],

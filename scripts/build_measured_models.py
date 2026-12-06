@@ -307,7 +307,7 @@ def lhc_ring(path):
         glb.label_node(f"label-{name}", (x * 1.13, 300, z * 1.13), name)
     glb.label_node("across", (0, 300, 0), "8.49 km across")
     glb.label_node("unrolled", (0, 300, front + 900), "26.66 km around, unrolled", labelRole="dimension")
-    return glb.write(path), {"reference_size": 27000.0, "measure_axis": "x"}
+    return glb.write(path), {"reference_size": round(circumference), "measure_axis": "x"}
 
 
 def spider_silk(path):

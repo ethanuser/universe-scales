@@ -1,82 +1,842 @@
 {
-  "duration": {
-    "Black Hole Lifetime": {
-      "display_eligible": false
-    },
-    "Cat Lifetime": {
-      "qualifiers": {
-        "measurement": "representative lifespan"
-      },
-      "subject_key": "entity:cat",
-      "subject_type": "entity",
+  "acceleration": {
+    "Planck Acceleration": {
+      "subject_key": "scenario:acceleration:planck-acceleration-theoretical-maximum",
       "value_type": "derived",
-      "wikidata_key": "cat"
+      "source_class": "official_dataset",
+      "source_value_text": "c = 299,792,458 m/s; Planck time = 5.391247 × 10^-44 s",
+      "source_unit": "m/s^2",
+      "source_basis": "A dimensional acceleration scale c/t_P, not a measured quantity or an established upper bound.",
+      "source_locator": "CODATA 2022, supplementary constants table, speed of light and Planck time",
+      "derivation_note": "299,792,458 / (5.391247e-44) ≈ 5.56e51 m/s^2."
     },
-    "Dog Lifetime": {
-      "qualifiers": {
-        "measurement": "representative lifespan"
-      },
-      "subject_key": "entity:dog",
-      "subject_type": "entity",
+    "Pioneer Anomaly (extra Sunward drift)": {
       "value_type": "derived",
-      "wikidata_key": "dog"
-    },
-    "Earth Age": {
+      "source_class": "official_dataset",
+      "source_value_text": "(8.74 ± 1.33) × 10^-8 cm/s^2",
+      "source_unit": "m/s^2",
+      "source_basis": "2002 constant apparent residual in the Pioneer 10/11 radio Doppler fit",
+      "source_locator": "Anderson et al. (2002), abstract; Turyshev et al. (2012), thermal model",
+      "derivation_note": "Multiply cm/s^2 by 0.01 for m/s^2.",
       "qualifiers": {
-        "measurement": "age since formation"
-      },
-      "subject_key": "entity:earth",
-      "subject_type": "entity",
+        "measurement_basis": "2002 constant apparent residual in the Pioneer 10/11 radio Doppler fit"
+      }
+    },
+    "Moon's Gravity at Earth": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "GM = 4902.800 km^3/s^2; separation 384,400 km",
+      "source_unit": "m/s^2",
+      "source_basis": "Lunar gravitational pull approximated at Earth's centre at the reference mean distance; not the tidal acceleration",
+      "source_locator": "NASA Moon Fact Sheet, mean distance; JPL satellite parameters, Moon GM",
+      "derivation_note": "GM/r² at 384,400 km.",
+      "qualifiers": {
+        "measurement_basis": "Lunar gravitational pull approximated at Earth's centre at the reference mean distance; not the tidal acceleration"
+      }
+    },
+    "Earth's Orbit (Centripetal around Sun)": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "solar GM ≈ 1.3271244e20 m^3/s^2; r = 1 au = 149,597,870,700 m",
+      "source_unit": "m/s^2",
+      "source_basis": "inward gravitational acceleration due to the Sun at 1 au",
+      "source_locator": "JPL Astrodynamic Parameters, heliocentric gravity and astronomical unit",
+      "derivation_note": "a = GM_sun/r²; exactly the centripetal acceleration in the corresponding circular-orbit approximation.",
+      "qualifiers": {
+        "measurement_basis": "inward gravitational acceleration due to the Sun at 1 au"
+      }
+    },
+    "Earth's Rotation at Equator": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "R_eq = 6378.137 km; mean sidereal day 86164.09054 s",
+      "source_unit": "m/s^2",
+      "source_basis": "rotation component at Earth's equator, not the full equator-pole difference in local gravity",
+      "source_locator": "JPL Astrodynamic Parameters, sidereal day; JPL Planetary Physical Parameters, terrestrial equatorial radius",
+      "derivation_note": "a = (2π/T)² R_eq, using the sidereal rather than solar day.",
+      "qualifiers": {
+        "measurement_basis": "rotation component at Earth's equator, not the full equator-pole difference in local gravity"
+      }
+    },
+    "Ceres Surface Gravity": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "GM = 62.6285 km³/s²; volumetric mean radius ≈ 470 km",
+      "source_unit": "m/s^2",
+      "source_basis": "spherical gravitational acceleration at the volumetric mean radius from Dawn's tracking and imaging analysis",
+      "source_locator": "Park et al., Dawn gravity science at Ceres, LPSC 2016 abstract 1781",
+      "derivation_note": "GM/r²; excludes rotation and departures from a sphere.",
+      "qualifiers": {
+        "measurement_basis": "spherical gravitational acceleration at the volumetric mean radius from Dawn's tracking and imaging analysis"
+      }
+    },
+    "Mars Surface Gravity": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "3.71 m/s² at Mars's equatorial reference radius",
+      "source_unit": "m/s^2",
+      "source_basis": "NASA surface gravitational acceleration reference; Mars has local topography and rotational variation",
+      "source_locator": "NASA Mars Fact Sheet, Surface Gravity",
+      "derivation_note": "Use the published reference, not an average over landing sites.",
+      "qualifiers": {
+        "measurement_basis": "NASA surface gravitational acceleration reference; Mars has local topography and rotational variation"
+      }
+    },
+    "Earth Surface Gravity (1 g)": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "980.665 cm/s², exactly",
+      "source_unit": "m/s^2",
+      "source_basis": "defined standard acceleration of gravity, not actual free-fall at a site",
+      "source_locator": "3rd CGPM (1901), Declaration 2",
+      "derivation_note": "980.665 cm/s² = 9.80665 m/s².",
+      "qualifiers": {
+        "measurement_basis": "defined standard acceleration of gravity, not actual free-fall at a site"
+      }
+    },
+    "Cheetah's Burst Acceleration": {
       "value_type": "measured",
-      "wikidata_key": "earth"
-    },
-    "Human Lifetime": {
+      "source_class": "official_dataset",
+      "source_value_text": "up to 7.5 m/s²",
+      "source_unit": "m/s^2",
+      "source_basis": "observed acceleration in a field study of free-ranging cheetah hunting chases, not a species-wide limit",
+      "source_locator": "Wilson et al. (2013), Balance turn capacity with pace, abstract and Results",
       "qualifiers": {
-        "measurement": "representative lifespan"
-      },
-      "subject_key": "entity:human",
-      "subject_type": "entity",
+        "measurement_basis": "observed acceleration in a field study of free-ranging cheetah hunting chases, not a species-wide limit"
+      }
+    },
+    "Jupiter Surface Gravity": {
       "value_type": "derived",
-      "wikidata_key": "human"
+      "source_class": "official_dataset",
+      "source_value_text": "24.79 m/s²; equatorial radius 71,492 km",
+      "source_unit": "m/s^2",
+      "source_basis": "JPL equatorial gravitational reference at 1 bar; not a rotation-corrected local measured weight",
+      "source_locator": "JPL Planetary Physical Parameters, Jupiter row and note D",
+      "derivation_note": "Use the tabulated GM/r_eq² convention.",
+      "qualifiers": {
+        "measurement_basis": "JPL equatorial gravitational reference at 1 bar; not a rotation-corrected local measured weight"
+      }
+    },
+    "Sun's Surface Gravity": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "nominal GM = 1.3271244 × 10^20 m³/s²; nominal radius 6.957 × 10^8 m",
+      "source_unit": "m/s^2",
+      "source_basis": "nominal gravitational acceleration at the Sun's photospheric reference radius",
+      "source_locator": "IAU 2015 Resolution B3, nominal solar mass parameter and radius",
+      "derivation_note": "GM/R² ≈ 274.2 m/s².",
+      "qualifiers": {
+        "measurement_basis": "nominal gravitational acceleration at the Sun's photospheric reference radius"
+      }
+    },
+    "Froghopper Jump (Champion Leaper)": {
+      "value_type": "measured",
+      "source_class": "official_dataset",
+      "source_value_text": "5,400 m/s² in the best recorded Philaenus jumps",
+      "source_unit": "m/s^2",
+      "source_basis": "high-speed video analysis, best jumps of Philaenus spumarius; takeoff at 4.7 m/s in 0.875 ms",
+      "source_locator": "Burrows (2006), Jumping performance of froghopper insects, abstract",
+      "qualifiers": {
+        "measurement_basis": "high-speed video analysis, best jumps of Philaenus spumarius; takeoff at 4.7 m/s in 0.875 ms"
+      }
+    },
+    "White Dwarf Surface Gravity": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "HST/STIS fit: log g = 8.556 in cgs",
+      "source_unit": "m/s^2",
+      "source_basis": "spectroscopic model fit for Sirius B; not all white dwarfs and not a direct accelerometer reading",
+      "source_locator": "Barstow et al. (2005), Table 1, HST/STIS surface gravity",
+      "derivation_note": "Convert 10^8.556 cm/s² to 3.60e6 m/s².",
+      "qualifiers": {
+        "measurement_basis": "spectroscopic model fit for Sirius B; not all white dwarfs and not a direct accelerometer reading"
+      }
+    },
+    "Phobos Surface Gravity": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "GM = 0.0007087 km³/s²; mean radius = 11.08 km",
+      "source_unit": "m/s^2",
+      "source_basis": "spherical gravitational acceleration at the mean radius; excludes local shape and rotation effects",
+      "source_locator": "NASA JPL Planetary Satellite Physical Parameters, Phobos row",
+      "derivation_note": "GM/r²; unit conversion from km³/s² and km to m/s².",
+      "qualifiers": {
+        "measurement_basis": "spherical gravitational acceleration at the mean radius; excludes local shape and rotation effects"
+      }
+    },
+    "Enceladus Surface Gravity": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "GM = 7.21037 km³/s²; mean radius = 252.1 km",
+      "source_unit": "m/s^2",
+      "source_basis": "spherical gravitational acceleration at the mean radius; excludes local shape and rotation effects",
+      "source_locator": "NASA JPL Planetary Satellite Physical Parameters, Enceladus row",
+      "derivation_note": "GM/r²; unit conversion from km³/s² and km to m/s².",
+      "qualifiers": {
+        "measurement_basis": "spherical gravitational acceleration at the mean radius; excludes local shape and rotation effects"
+      }
+    },
+    "Europa Surface Gravity": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "GM = 3202.7121 km³/s²; mean radius = 1560.8 km",
+      "source_unit": "m/s^2",
+      "source_basis": "spherical gravitational acceleration at the mean radius; excludes local shape and rotation effects",
+      "source_locator": "NASA JPL Planetary Satellite Physical Parameters, Europa row",
+      "derivation_note": "GM/r²; unit conversion from km³/s² and km to m/s².",
+      "qualifiers": {
+        "measurement_basis": "spherical gravitational acceleration at the mean radius; excludes local shape and rotation effects"
+      }
+    },
+    "Moon Surface Gravity": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "GM = 4902.8 km³/s²; mean radius = 1737.4 km",
+      "source_unit": "m/s^2",
+      "source_basis": "spherical gravitational acceleration at the mean radius; excludes local shape and rotation effects",
+      "source_locator": "NASA JPL Planetary Satellite Physical Parameters, Moon row",
+      "derivation_note": "GM/r²; unit conversion from km³/s² and km to m/s².",
+      "qualifiers": {
+        "measurement_basis": "spherical gravitational acceleration at the mean radius; excludes local shape and rotation effects"
+      }
+    },
+    "Venus Surface Gravity": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "8.87 m/s² surface gravity",
+      "source_unit": "m/s^2",
+      "source_basis": "NASA standard Venus gravitational reference",
+      "source_locator": "NASA Venus Fact Sheet, surface gravity",
+      "derivation_note": "Use the published tabulated value.",
+      "qualifiers": {
+        "measurement_basis": "NASA standard Venus gravitational reference"
+      }
+    },
+    "Accelerating Universe (Dark Energy)": {
+      "display_eligible": false,
+      "source_basis": "Cosmic expansion does not assign one acceleration in m/s² to all separations. Old value supplied no distance, epoch, or cosmological model."
+    }
+  },
+  "pressure": {
+    "Laboratory Vacuum": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "10^-10 to 10^-11 mbar",
+      "source_unit": "mbar",
+      "source_basis": "Upper edge of the order-of-magnitude pressure range in CERN's description of the LHC beam pipes, from 10^-11 to 10^-10 mbar.",
+      "source_locator": "CERN, A vacuum as empty as interstellar space, beam-pipe pressure",
+      "derivation_note": "10^-10 mbar × 100 Pa/mbar = 10^-8 Pa.",
+      "qualifiers": {
+        "pressure_kind": "absolute residual gas pressure"
+      }
+    },
+    "Mars Surface": {
+      "value_type": "measured",
+      "source_class": "official_dataset",
+      "source_value_text": "740 Pa minimum daily mean",
+      "source_unit": "Pa",
+      "source_basis": "The Curiosity rover's environmental station reports about 740 Pa as the minimum daily mean at the landing season in Gale Crater; not a planetary mean.",
+      "source_locator": "REMS overview, first 100 sols, seasonal pressure cycle at the landing site",
+      "qualifiers": {
+        "pressure_kind": "absolute daily-mean air pressure"
+      }
+    },
+    "Earth Sea Level": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "1 standard atmosphere = 101,325 Pa",
+      "source_unit": "Pa",
+      "source_basis": "Exact definition of one standard atmosphere, used as a sea-level reference; not a pressure measurement or a climatological mean.",
+      "source_locator": "10th CGPM (1954), Resolution 4",
+      "qualifiers": {
+        "pressure_kind": "absolute reference pressure"
+      }
+    },
+    "Venus Surface": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "89.5 standard atmospheres",
+      "source_unit": "atm",
+      "source_basis": "NASA's mission chronology reports the historical Venera 13 post-landing surface measurement at 7.5° S, 303° E on 1982-03-01.",
+      "source_locator": "Deep Space Chronicle, entry 166 Venera 13, pp. 151–152",
+      "derivation_note": "89.5 × 101,325 Pa = 9,068,587.5 Pa, reported as 9.07 MPa.",
+      "qualifiers": {
+        "pressure_kind": "absolute air pressure at one landing site"
+      }
+    },
+    "Swimming Pool": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "ρ ≈ 998.2 kg/m^3; h = 2 m",
+      "source_unit": "kg/m^3",
+      "source_basis": "Reference case: pressure added by a two-metre column of fresh water near 20 °C, using NIST's IAPWS water density table and standard gravity.",
+      "source_locator": "NISTIR 5078, Table 3, 20 °C near 0.1 MPa",
+      "derivation_note": "998.2 kg/m^3 × 9.80665 m/s^2 × 2 m = 19,578 Pa, rounded to 19,580 Pa.",
+      "qualifiers": {
+        "pressure_kind": "positive pressure difference relative to the surface"
+      }
+    },
+    "Mount Everest Summit Air": {
+      "value_type": "measured",
+      "source_class": "official_dataset",
+      "source_value_text": "253 Torr, about 337 hPa",
+      "source_unit": "Torr",
+      "source_basis": "Barometer reading on the summit on 24 October 1981, reported in the follow-up expedition analysis as the first in-situ summit measurement.",
+      "source_locator": "West (1999), Barometric pressures on Mt. Everest, summit measurement",
+      "derivation_note": "253 × (101,325/760) Pa ≈ 33,731 Pa, rounded to 33,700 Pa.",
+      "qualifiers": {
+        "pressure_kind": "absolute air pressure on a specific date"
+      }
+    },
+    "Airplane Cabin": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "8,000 ft reference cabin pressure altitude",
+      "source_unit": "ft",
+      "source_basis": "Baseline U.S. transport-category certification provision under normal operation, with paragraph (c) exceptions; converted using the standard atmosphere, not a typical or measured flight.",
+      "source_locator": "14 CFR § 25.841(a); U.S. Standard Atmosphere 1976, troposphere lapse-rate model",
+      "derivation_note": "2,438.4 m geopotential; p = 101325(1 - 0.0065h/288.15)^(g/(R L)), about 75,262 Pa.",
+      "qualifiers": {
+        "pressure_kind": "absolute pressure at the specified reference altitude"
+      }
+    },
+    "Vacuum Cleaner Suction": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "Maximum vacuum: 280 mbar",
+      "source_unit": "mbar",
+      "source_basis": "Manufacturer's maximum vacuum rating for Kärcher WD 6 P S V-30/8/22/T, not airflow, motor power or the pressure during ordinary cleaning.",
+      "source_locator": "Kärcher product 1.628-378.0, Technical data, Vacuum (mbar)",
+      "derivation_note": "280 mbar × 100 Pa/mbar = 28,000 Pa.",
+      "qualifiers": {
+        "pressure_kind": "maximum pressure depression relative to ambient"
+      }
+    },
+    "Mariana Trench": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "10,935 ± 6 m estimated maximum depth in the 2020 transects",
+      "source_unit": "m",
+      "source_basis": "Challenger Deep submersible transects estimated a maximum depth of 10,935 m. Use the observed depth and order-of-magnitude hydrostatic relation; the chart is not the exact CTD pressure reported at a dive station.",
+      "source_locator": "Greenaway et al., Abstract and Appendix A",
+      "derivation_note": "ρgh ≈ 1.1e8 Pa using average seawater density of order 10^3 kg/m^3 and g ≈ 9.8 m/s^2; actual density and gravity vary.",
+      "qualifiers": {
+        "pressure_kind": "approximate hydrostatic pressure relative to the sea surface"
+      }
+    },
+    "Earth's Core": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "3638.521 kbar at zero radius",
+      "source_unit": "kbar",
+      "source_basis": "PREM's hydrostatic pressure at Earth's centre. The model is fitted to global data, not a direct gauge measurement.",
+      "source_locator": "Dziewonski and Anderson (1981), PREM reference table, radius 0 km, pressure column",
+      "derivation_note": "3638.521 × 10^8 Pa = 3.638521e11 Pa; table precision is not observational accuracy.",
+      "qualifiers": {
+        "pressure_kind": "modeled absolute pressure at the centre"
+      }
+    },
+    "Sun's Core": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "2.3492475 × 10^17 dyn/cm^2 at r/R = 0",
+      "source_unit": "dyn/cm^2",
+      "source_basis": "Christensen-Dalsgaard et al. Model S, limited variables table: central pressure in the final r/R = 0 row, stated in cgs units.",
+      "source_locator": "Model S, cptrho.l5bi.d.15c, final row and header",
+      "derivation_note": "1 dyn/cm^2 = 0.1 Pa; central value rounded to four significant figures.",
+      "qualifiers": {
+        "pressure_kind": "modeled absolute pressure at the centre"
+      }
+    },
+    "Pressure Cooker": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "High working-pressure range 70–80 kPa",
+      "source_unit": "kPa",
+      "source_basis": "Upper end of normal high working-pressure range in the manual for the IP-DUO line. It is not a safety valve release setting or an absolute chamber pressure.",
+      "source_locator": "Instant Pot IP-DUO User Manual, specification, Working pressure",
+      "derivation_note": "80 kPa = 80,000 Pa above ambient.",
+      "qualifiers": {
+        "pressure_kind": "positive gauge pressure in a named design"
+      }
+    },
+    "Champagne Bottle": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "Close to 6 bar CO2 partial pressure at 12 °C",
+      "source_unit": "bar",
+      "source_basis": "Study of 13 Champagne vintages describes about 6 bar CO2 partial pressure at 12 °C just after secondary fermentation, with measurements and model of losses during aging. Not ambient-relative gauge pressure.",
+      "source_locator": "Losses of Yeast-Fermented Carbon Dioxide during Prolonged Champagne Aging, Figure 3 and text",
+      "derivation_note": "6 bar = 600,000 Pa.",
+      "qualifiers": {
+        "pressure_kind": "carbon dioxide partial pressure in the sealed bottle"
+      }
+    },
+    "Black Hole": {
+      "display_eligible": false,
+      "source_basis": "No specified material, geometry, location or published model; a black hole does not have a universal material pressure."
+    }
+  },
+  "jerk": {
+    "Earth's orbital jerk at one astronomical unit": {
+      "value_type": "derived",
+      "source_class": "official_dataset",
+      "source_value_text": "GM_sun = 1.3271244e20 m^3/s^2; r = 149,597,870,700 m",
+      "source_unit": "m/s^3",
+      "source_locator": "JPL Astrodynamic Parameters, heliocentric gravitational parameter and astronomical unit",
+      "source_basis": "Circular approximation; the acceleration vector turns once per orbit even though its magnitude does not change.",
+      "derivation_note": "|j| = |a| × sqrt(GM/r^3) = (GM/r²) × sqrt(GM/r³).",
+      "qualifiers": {
+        "measurement": "magnitude of the time derivative of the heliocentric acceleration vector",
+        "orbit": "circular two-body approximation at 1 au"
+      }
+    },
+    "Passenger train station departure": {
+      "source_value_text": "0.5 m/s^3 (normal design limit)",
+      "source_unit": "m/s^3",
+      "source_basis": "HS2 longitudinal jerk limit in normal operation, not a measurement of a departure.",
+      "source_locator": "HS2 Train Technical Specification Rev P11, TTS-409 and TTS-410"
+    },
+    "Passenger elevator start": {
+      "source_value_text": "0.8 m/s^3 for the 1.00 m/s profile",
+      "source_unit": "m/s^3",
+      "source_basis": "Elevate software's example high-performance motion-profile setting, not a measured ride.",
+      "source_locator": "Speed, acceleration and jerk, example speed profiles table, 1.00 m/s row"
+    },
+    "Robot arm translation jerk limit": {
+      "subject_key": "scenario:jerk:robot-arm-pick-and-place",
+      "source_value_text": "4500 m/s^3",
+      "source_unit": "m/s^3",
+      "source_basis": "Franka Research 3 control interface: maximum Cartesian translational jerk, not a typical pick-and-place trace.",
+      "source_locator": "Limits for Franka Research 3, Cartesian-space limits table"
+    },
+    "Bus-braking balance test": {
+      "subject_key": "scenario:jerk:city-bus-braking",
+      "value_type": "derived",
+      "source_value_text": "1.0 m/s^3 jerk stimulus with a 1.0 m/s^2 acceleration pulse",
+      "source_unit": "m/s^3",
+      "source_basis": "Specified laboratory brake-jerk stimulus in the passenger-balance experiment, not an on-road bus measurement.",
+      "source_locator": "Section 2.1, brake-jerk follow-up test"
+    },
+    "Power-wheelchair task jerk": {
+      "subject_key": "scenario:jerk:wheelchair-start",
+      "value_type": "derived",
+      "source_value_text": "0.181 m/s^3 median, study reference participant",
+      "source_unit": "m/s^3",
+      "source_basis": "Reported median directional jerk across the recorded tasks for the study's reference participant, not a start setting.",
+      "source_locator": "Table 3, Descriptive Statistics Wheelchair Directional Jerk, Gold std, 50th percentile"
+    },
+    "Valkyria dive-to-valley transition": {
+      "subject_key": "scenario:jerk:roller-coaster-transition",
+      "value_type": "derived",
+      "source_value_text": "About 7 g/s",
+      "source_unit": "g/s",
+      "source_basis": "Approximate peak derivative of the rider-axis accelerometer trace during the measured Valkyria dive-to-valley transition.",
+      "source_locator": "Figure 9 and section 5.2, Jerk and snap in a valley",
+      "conversion_note": "Multiply about 7 g/s by 9.80665 m/s^2 per g and round to about 69 m/s^3."
+    },
+    "Rutford Ice Stream tidal jerk": {
+      "subject_key": "scenario:jerk:glacier-flow",
+      "value_type": "derived",
+      "source_value_text": "5.65 cm/day velocity amplitude at a period of 14.77 days",
+      "source_unit": "cm/day; day",
+      "source_locator": "Murray et al. (2007), Table 1, MSf row and Figure 1",
+      "source_basis": "Jerk amplitude of the fitted fortnightly harmonic of downstream surface velocity at the GPS receiver, about 40 km upstream of the grounding line.",
+      "derivation_note": "Convert A = 0.0565/86400 m/s and T = 14.77 × 86400 s, then evaluate A(2π/T)^2 = 1.5853e-17 m/s^3."
+    },
+    "Hospital bed backrest lifting": {
+      "subject_key": "scenario:jerk:hospital-bed-adjustment",
+      "value_type": "derived",
+      "source_value_text": "About 2.7, 3.1 and 4.5 degrees/s at 16, 24 and 32 s; backboard length 776.3 mm",
+      "source_unit": "deg/s; s; mm",
+      "source_locator": "Pei et al. (2023), Section 2, Table 1 and Figure 4, measured head-region trace",
+      "source_basis": "Coarse magnitude of a centered second difference of the linear velocity vector at the far end of an ideal rigid backrest. This estimates jerk over a 16-second window during lifting.",
+      "derivation_note": "Set r = 0.7763 m and the initial angle to zero. Integrate angular speed by trapezoids to get relative angles 0, 23.2, 53.6 degrees. Convert angular speeds to rad/s and form v = rω(−sin θ, cos θ). Then take |v(32) − 2v(24) + v(16)|/(8 s)^2 ≈ 2.6e-4 m/s^3, rounded to one significant digit."
+    },
+    "N700 Shinkansen departure from Nagoya": {
+      "subject_key": "scenario:jerk:shinkansen-departure",
+      "value_type": "derived",
+      "source_value_text": "About 0 to 2.5 (km/h)/s over approximately 48 s",
+      "source_unit": "(km/h)/s; s",
+      "source_locator": "Gudo Soft, section 4-1, diagram 041_1.png, second station stop (Nagoya)",
+      "source_basis": "Coarse longitudinal accelerometer estimate from one N700 Hikari departure; the reading and time resolution are limited by the published graph.",
+      "derivation_note": "In the 1143 px-wide plot, trace x≈591 to x≈597 across departure. Major ticks are 10 min apart and about 75 px apart. Read 0 and about 2.5 (km/h)/s from the red trace. 2.5 ÷ 3.6 ÷ 48 ≈ 0.014 m/s^3."
+    },
+    "Manual wheelchair braking test": {
+      "subject_key": "scenario:jerk:wheelchair-stop",
+      "value_type": "derived",
+      "source_value_text": "About 2.03, 1.86 and 0.98 m/s at 0.25, 0.50 and 0.75 s",
+      "source_unit": "m/s; s",
+      "source_locator": "Effects of Trunk Functional Capacity on the Control of Angular Momentum During Manual Wheelchair Braking (2022), Figure 2, top left",
+      "source_basis": "Magnitude of a centered second difference of one horizontal wheelchair velocity trace, evaluated over two 0.25 s intervals spanning braking onset.",
+      "derivation_note": "|0.98 − 2 × 1.86 + 2.03|/(0.25 s)^2 ≈ 11 m/s^3."
+    },
+    "Car lane change on a test track": {
+      "subject_key": "scenario:jerk:car-lane-change",
+      "value_type": "measured",
+      "source_value_text": "40.0 m/s^3 (mean peak lateral jerk, range 30.0–50.0 m/s^3)",
+      "source_unit": "m/s^3",
+      "source_locator": "Assessment of Ride Quality at Lane Change Maneuver Using Virtual Human Driver Model (2018), Section 2.1 and Table 2",
+      "source_basis": "Mean of vehicle peak lateral jerk values in the controlled 50 km/h lane-change tests."
+    },
+    "Drone climb jerk limit": {
+      "subject_key": "scenario:jerk:drone-punch-out",
+      "value_type": "derived",
+      "source_value_text": "8 m/s^3 default maximum",
+      "source_unit": "m/s^3",
+      "source_locator": "PX4 v1.15 Parameter Reference, MPC_JERK_MAX; Jerk-limited Type Trajectory, Manual Mode vertical axis",
+      "source_basis": "Default limit on the planned vertical acceleration rate in the optional jerk-limited manual position mode. This is a controller setting."
+    },
+    "Balder roller coaster crest": {
+      "subject_key": "scenario:jerk:roller-coaster-crest-transition",
+      "value_type": "derived",
+      "source_value_text": "About 4.0 g at 43.3 s and −0.35 g at 45.3 s",
+      "source_unit": "g; s",
+      "source_locator": "Pendrill and Rödjegård (2005), Figure 2, upper trace, first valley into the next hill",
+      "source_basis": "Magnitude of the average slope of one measured rider-axis acceleration trace. The axis rotates with the coaster.",
+      "derivation_note": "|−0.35 − 4.0| × 9.80665 m/s^2 ÷ 2.0 s ≈ 21 m/s^3."
+    },
+    "AtmosFear drop-tower release": {
+      "subject_key": "scenario:jerk:amusement-ride-drop-transition",
+      "value_type": "derived",
+      "source_value_text": "About 1.0 g at 117.8 s and 0.1 g at 118.1 s",
+      "source_unit": "g; s",
+      "source_locator": "Lund University physics resource centre, AtmosFear 2011, detailed drop graph (atmosfear detalj)",
+      "source_basis": "Magnitude of the average slope of the vertical accelerometer trace as the gondola is released into near free fall.",
+      "derivation_note": "|0.1 − 1.0| × 9.80665 m/s^2 ÷ 0.3 s ≈ 29 m/s^3, rounded to about 30."
+    },
+    "Shadowboxing wrist jerk": {
+      "subject_key": "scenario:jerk:boxer-punch-onset",
+      "value_type": "derived",
+      "source_value_text": "1.585 g at 0.100 s and about 5.8 g at 0.160 s",
+      "source_unit": "g; s",
+      "source_locator": "Kimm and Thiel (2015), Figure 2, blue X trace, initial noncontact motion",
+      "source_basis": "Magnitude of the average rate of change of the forearm-aligned wrist accelerometer reading in one noncontact trial.",
+      "derivation_note": "|5.8 − 1.585| × 9.80665 m/s^2 ÷ 0.060 s ≈ 690 m/s^3, rounded to about 700."
+    },
+    "Apollo 11 first-stage cutoff": {
+      "subject_key": "scenario:jerk:rocket-launch",
+      "value_type": "derived",
+      "source_value_text": "About 3.7 g at 161.75 s and −0.2 g at 162.25 s",
+      "source_unit": "g; s",
+      "source_locator": "NASA Marshall Space Flight Center AS-506 flight evaluation report, Figure 9-5, upper right (command module), print page 9-6",
+      "source_basis": "Magnitude of the mean longitudinal accelerometer slope over a half-second during first-stage engine cutoff, before the marked data dropout.",
+      "derivation_note": "|−0.2 − 3.7| × 9.80665 m/s^2 ÷ 0.50 s ≈ 76 m/s^3, rounded to about 80."
+    },
+    "Car crossing a pothole": {
+      "subject_key": "scenario:jerk:pothole-impact-in-a-car",
+      "value_type": "derived",
+      "source_value_text": "About 4.5 m/s^2 at 0.95 s and 9.3 m/s^2 at 1.15 s",
+      "source_unit": "m/s^2; s",
+      "source_locator": "A Road Defect Detection System Using Smartphones (2024), Section 3.1.1 and Figure 2(c), blue Z trace",
+      "source_basis": "Approximate mean slope of the phone-frame Z-axis accelerometer trace during one pothole event. The axis is defined by the phone orientation within the vehicle.",
+      "derivation_note": "|9.3 − 4.5| m/s^2 ÷ 0.20 s ≈ 24 m/s^3."
+    },
+    "Earth rotation at the equator": {
+      "subject_key": "scenario:jerk:earth-rotation-at-the-equator",
+      "value_type": "derived",
+      "source_value_text": "Equatorial radius 6378136.6 m; nominal mean angular velocity 7.292115e-5 rad/s",
+      "source_unit": "m; rad/s",
+      "source_locator": "IERS Conventions (2003), Technical Note 32, Table 1.1",
+      "source_basis": "Magnitude of the acceleration-vector derivative of a point at the equator in an Earth-centered nonrotating frame, isolating uniform rotation.",
+      "derivation_note": "For uniform circular motion the acceleration magnitude is rω^2 and the acceleration direction rotates at ω, so |j| = rω^3 = 2.47317e-6 m/s^3."
+    },
+    "Skateboard landing after an ollie": {
+      "subject_key": "scenario:jerk:skateboard-hitting-a-curb",
+      "value_type": "derived",
+      "source_value_text": "Mean initial impact peak 4.519 body weights, reached after about 40 to 50 ms",
+      "source_unit": "body weights and ms",
+      "source_locator": "Frederick et al. (2006), DOI 10.1123/jab.22.1.33, Ollie Down results on pp. 38–39 after Figure 5; setup in Figure 1b and individual trials in Figure 3",
+      "source_basis": "Order-of-magnitude estimate for the upward jerk of the skater–board center of mass from first contact to the first landing-force peak. The force plate recorded landings from a 45.7 cm platform. The analysis uses the study's mean initial impact peak and midpoint of its typical rise times.",
+      "derivation_note": "Use Δa_z = ΔF_z / m because gravity is essentially constant. Approximate the combined mass by the skater's mass because board masses were not reported. Force rises from about zero to 4.519 times skater weight. The midpoint estimate is 4.519 × 9.80665 m/s^2 ÷ 0.045 s ≈ 985 m/s^3, rounded to 1000.",
+      "qualifiers": {
+        "measurement": "Approximate mean upward jerk over the initial force rise, pooled force and representative interval"
+      }
+    },
+    "Whip-tip jerk near the crack": {
+      "subject_key": "scenario:jerk:whip-crack-tip-motion",
+      "value_type": "derived",
+      "source_value_text": "About 90, 235 and 170 m/s at 0.210, 0.212 and 0.214 s",
+      "source_unit": "m/s and s",
+      "source_locator": "Jefferson Taft, The Propagation of Waves through a Cracking Whip, Figure 13, PDF page 8, three blue markers",
+      "source_basis": "Approximate lower bound on peak jerk across four milliseconds in a camera-based tip speed trace. The plot samples the motion too slowly to resolve the brief supersonic peak. The calculation assumes a smooth trajectory with positive speed consistent with the plotted points.",
+      "derivation_note": "The centered second difference of speed is (170 − 2 × 235 + 90) ÷ (0.002 s)^2 ≈ −5.25e7 m/s^3. This is a triangularly weighted mean of s'' over the window. For positive speed s, s'' = j_parallel + |a_perp|^2/s, where j_parallel is the jerk projected along the direction of travel and a_perp is the acceleration perpendicular to it. Where s'' is negative, |j| is at least −s''. Thus the peak |j| is at least approximately 5e7 m/s^3 given the plotted speeds.",
+      "qualifiers": {
+        "measurement": "Approximate lower bound on peak jerk magnitude inferred from the speed trace"
+      }
+    },
+    "Geostationary satellite orbit": {
+      "value_type": "derived",
+      "source_value_text": "Orbital radius 42,164 km and period 23 h 56 min 4 s",
+      "source_unit": "km and s",
+      "source_locator": "NASA Earth Observatory, High Earth Orbit, and ESA Geostationary orbit, first paragraph",
+      "source_basis": "Direction change of the inward gravitational acceleration vector in an ideal circular equatorial orbit, in an Earth-centered nonrotating frame. Period is given by ESA at https://www.esa.int/media/geostationary-orbit.",
+      "derivation_note": "The inward acceleration has magnitude rω^2 and turns at angular speed ω. Set r = 42,164,000 m and ω = 2π / (86,164 s) to obtain |j| = rω^3 ≈ 1.63495e-5 m/s^3.",
+      "qualifiers": {
+        "orbit": "Ideal circular geostationary orbit in an Earth-centered nonrotating frame"
+      }
+    }
+  },
+  "duration": {
+    "All Mammal Hours Ever": {
+      "display_eligible": false,
+      "review_status": "excluded",
+      "quality_flags": [
+        "unsupported_estimate"
+      ],
+      "qualifiers": {
+        "audit_reason": "A modern mammal biomass estimate does not reconstruct historical counts of individuals.",
+        "scientific_context_url": "https://doi.org/10.1073/pnas.2204892120"
+      }
+    },
+    "All Vertebrate Hours Ever": {
+      "display_eligible": false,
+      "review_status": "excluded",
+      "quality_flags": [
+        "unsupported_estimate"
+      ],
+      "qualifiers": {
+        "audit_reason": "No defensible time series of global vertebrate abundance across land and water was identified.",
+        "scientific_context_url": "https://doi.org/10.1073/pnas.1711842115"
+      }
+    },
+    "All Insect Hours Ever": {
+      "display_eligible": false,
+      "review_status": "excluded",
+      "quality_flags": [
+        "unsupported_estimate"
+      ],
+      "qualifiers": {
+        "audit_reason": "Published modern ant abundance covers only part of insect diversity and cannot be extrapolated across the history of insects.",
+        "scientific_context_url": "https://doi.org/10.1073/pnas.2201550119"
+      }
+    },
+    "All Animal Hours Ever": {
+      "display_eligible": false,
+      "review_status": "excluded",
+      "quality_flags": [
+        "unsupported_estimate"
+      ],
+      "qualifiers": {
+        "audit_reason": "Modern biomass estimates do not establish counts of individual animals over geological time.",
+        "scientific_context_url": "https://doi.org/10.1073/pnas.1711842115"
+      }
+    },
+    "All Plant Hours Ever": {
+      "display_eligible": false,
+      "review_status": "excluded",
+      "quality_flags": [
+        "unsupported_estimate"
+      ],
+      "qualifiers": {
+        "audit_reason": "Modern biomass estimates cannot establish the number of individual plants alive at past dates. Clonal plants also need a counting rule.",
+        "scientific_context_url": "https://doi.org/10.1073/pnas.1711842115"
+      }
+    },
+    "All Fungi Hours Ever": {
+      "display_eligible": false,
+      "review_status": "excluded",
+      "quality_flags": [
+        "unsupported_estimate"
+      ],
+      "qualifiers": {
+        "audit_reason": "Neither fungal biomass nor the age of a fungal lineage estimates the number of individual fungi alive at past dates.",
+        "scientific_context_url": "https://doi.org/10.1073/pnas.1711842115"
+      }
+    },
+    "All Microbial Hours Ever": {
+      "display_eligible": false,
+      "review_status": "excluded",
+      "quality_flags": [
+        "unsupported_estimate"
+      ],
+      "qualifiers": {
+        "audit_reason": "An estimate of living prokaryotic cells today cannot reconstruct past microbial abundance. Using a fixed modern count for all of deep time would be a hypothetical scenario.",
+        "scientific_context_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC33863/"
+      }
+    },
+    "All Life Hours Ever": {
+      "display_eligible": false,
+      "review_status": "excluded",
+      "quality_flags": [
+        "unsupported_estimate"
+      ],
+      "qualifiers": {
+        "audit_reason": "Cells produced or present and summed time lived by individual organisms are different quantities. A consistent unit of individuality and a historical abundance model would be needed.",
+        "scientific_context_url": "https://pubmed.ncbi.nlm.nih.gov/37827153/"
+      }
     },
     "Micro Black Hole Lifetime": {
-      "display_eligible": false
+      "display_eligible": false,
+      "review_status": "excluded",
+      "quality_flags": [
+        "unsupported_estimate"
+      ],
+      "qualifiers": {
+        "audit_reason": "The original value specified no mass or evaporation model. A small black hole has no single characteristic lifetime.",
+        "scientific_context_url": "https://inspirehep.net/literature/101338"
+      }
     },
     "Neutron Star Lifetime": {
-      "display_eligible": false
-    },
-    "Primordial Black Hole Lifetime": {
-      "display_eligible": false
-    },
-    "Sun Age": {
+      "display_eligible": false,
+      "review_status": "excluded",
+      "quality_flags": [
+        "unsupported_estimate"
+      ],
       "qualifiers": {
-        "measurement": "age since formation"
-      },
-      "subject_key": "entity:sun",
-      "subject_type": "entity",
-      "value_type": "measured",
-      "wikidata_key": "sun"
-    },
-    "Universe Age": {
-      "qualifiers": {
-        "measurement": "age of the observable universe"
-      },
-      "subject_key": "entity:universe",
-      "subject_type": "entity",
-      "value_type": "measured",
-      "wikidata_key": "universe"
+        "audit_reason": "The original quantum-tunneling lifetime has no sourced definition, mechanism or prediction for a specified star.",
+        "scientific_context_url": "https://www.nasa.gov/mission/nicer/"
+      }
     }
   },
   "length": {
+    "Dust Mite": {
+      "qualifiers": {
+        "measurement": "representative adult house dust mite body length"
+      },
+      "source_value_text": "about 0.25–0.50",
+      "source_unit": "mm",
+      "source_locator": "Matt Colloff’s CSIRO ScienceImage 11085 caption, archived at Wikimedia Commons",
+      "value_type": "derived",
+      "derivation_note": "Illustrative adult length within the source range"
+    },
+    "Cat Flea": {
+      "qualifiers": {
+        "measurement": "approximate adult cat flea body length"
+      },
+      "source_value_text": "about 1/16",
+      "source_unit": "in",
+      "source_locator": "University of Tennessee Extension PB1596, abstract",
+      "value_type": "measured",
+      "conversion_note": "1/16 × 0.0254 m/in; the source length is approximate"
+    },
+    "Paedophryne Amauensis": {
+      "qualifiers": {
+        "measurement": "mean adult male snout–vent length in type series"
+      },
+      "source_value_text": "7.7 (range 7.0–8.0)",
+      "source_unit": "mm",
+      "source_locator": "Rittmeyer et al. (2012), Tables 1 and 5",
+      "value_type": "measured",
+      "conversion_note": "7.7 mm × 0.001 m/mm",
+      "source_basis": "Mean snout-to-vent length of seven males in the type series."
+    },
+    "Bumblebee Bat": {
+      "qualifiers": {
+        "measurement": "Representative adult head-and-body length of Kitti's hog-nosed bat."
+      },
+      "value_type": "derived",
+      "source_value_text": "28–34",
+      "source_unit": "mm",
+      "source_locator": "Wilson and Mittermeier species treatment, head and body length; the marker is the midpoint.",
+      "derivation_note": "Midpoint of the 28–34 mm interval in the species treatment, converted to m."
+    },
+    "Bee Hummingbird": {
+      "qualifiers": {
+        "measurement": "representative bill-to-tail length of a bee hummingbird"
+      },
+      "value_type": "derived",
+      "source_value_text": "5–6",
+      "source_unit": "cm",
+      "source_locator": "Clark et al. (2021), background description of overall species length; Clark et al. (2026), field study of sex differences and displays.",
+      "derivation_note": "Midpoint of the rounded 5–6 cm species interval in Clark et al. (2021)."
+    },
+    "Titan Beetle": {
+      "value_type": "measured",
+      "source_basis": "Body length, excluding antennae, of the male collected at Montagne de Kaw, French Guiana, on 12 January 2019",
+      "source_value_text": "155 mm",
+      "source_unit": "mm",
+      "source_locator": "Kodrík et al. (2020), sections 2.1 and 3.1 and supplementary Figure S1",
+      "conversion_note": "155 mm = 0.155 m"
+    },
+    "Queen Alexandra's Birdwing": {
+      "value_type": "measured",
+      "source_basis": "Representative female wingspan between opposing forewing tips",
+      "source_value_text": "260 mm",
+      "source_unit": "mm",
+      "source_locator": "Ackery (1997), The Biology Curator 8, p. 11",
+      "conversion_note": "260 mm = 0.26 m"
+    },
+    "Meganeura": {
+      "qualifiers": {
+        "measurement": "reconstructed wingspan of Meganeura monyi from the Commentry fossil"
+      },
+      "source_value_text": "70",
+      "source_unit": "cm",
+      "source_locator": "Muséum national d’Histoire naturelle, specimen MNHN-F-R51142",
+      "value_type": "measured",
+      "conversion_note": "70 cm × 0.01 m/cm",
+      "source_basis": "Estimated wingspan of Meganeura monyi, specimen MNHN-F-R51142 from Commentry, France"
+    },
+    "Giant Siphonophore": {
+      "qualifiers": {
+        "measurement": "approximate length along the outer coil of the 2020 Ningaloo Apolemia colony"
+      },
+      "source_value_text": "about 150",
+      "source_unit": "ft",
+      "source_locator": "Schmidt Ocean Institute, expedition announcement, 9 April 2020",
+      "source_basis": "The announcement gives about 150 ft. Guinness World Records identifies the estimate as the outer turn, and the final expedition report leaves the total length unresolved.",
+      "value_type": "derived",
+      "derivation_note": "150 ft × 0.3048 m/ft, rounded to 45.7 m"
+    },
+    "Dinkinesh": {
+      "qualifiers": {
+        "measurement": "volume-equivalent diameter of Dinkinesh from the revised Lucy shape model"
+      },
+      "source_value_text": "738",
+      "source_unit": "m",
+      "source_locator": "Bierhaus et al. (2025), section 2.2, Digital Shape Model",
+      "value_type": "derived",
+      "derivation_note": "Diameter of a sphere with the same volume as the Lucy shape model"
+    },
+    "Mammoth Cave": {
+      "qualifiers": {
+        "measurement": "cumulative length of surveyed passages in the NPS inventory"
+      },
+      "source_value_text": "685",
+      "source_unit": "km",
+      "source_locator": "National Park Service Park Statistics, Basic Facts",
+      "value_type": "measured",
+      "conversion_note": "Uses the listed metric approximation; 426 mi converts to 685.58 km"
+    },
+    "Magellanic Stream": {
+      "qualifiers": {
+        "measurement": "illustrative arc length for the trailing neutral-hydrogen stream at an assumed constant distance",
+        "assumed_heliocentric_distance_kpc": 55,
+        "adopted_trailing_arc_degrees": 140
+      },
+      "source_value_text": "at least about 140",
+      "source_unit": "degrees",
+      "source_locator": "Nidever et al. (2010), abstract; Mishra et al. (2025), distance constraints",
+      "value_type": "derived",
+      "derivation_note": "Assume a constant 55 kpc for illustration. 55 kpc × (140 × π/180) × 3.085677581491367e19 m/kpc"
+    },
+    "Putative Giant Arc": {
+      "qualifiers": {
+        "measurement": "reported present-epoch span of a putative pattern in magnesium absorption systems"
+      },
+      "source_value_text": "about 3.3 billion",
+      "source_unit": "light-years",
+      "source_locator": "Lopez et al. (2022), abstract; Lopez et al. AAS 243 presentation for the rounded light-year figure",
+      "value_type": "derived",
+      "derivation_note": "3.3e9 light-years × 9.4607304725808e15 m/light-year",
+      "quality_flags": [
+        "disputed_structure"
+      ]
+    },
     "Orion Nebula": {
       "qualifiers": {
         "diameter_light_years": 24,
         "boundary": "representative nebular span; diffuse, irregular region",
-        "measurement": "representative diameter",
+        "measurement": "Approximate width of the bright Orion Nebula",
         "derivation": "diameter_light_years*9460730472580800 m/light-year",
         "unit_source_url": "https://ssd.jpl.nasa.gov/astro_par.html"
       },
-      "value_type": "derived"
+      "value_type": "derived",
+      "source_basis": "Representative extent of the bright optical nebula.",
+      "source_locator": "NASA Night Sky Network, A Flame in the Sky: The Orion Nebula, span of the bright nebula",
+      "source_value_text": "about 24",
+      "source_unit": "light-years"
     },
     "Local Group": {
       "qualifiers": {
@@ -86,17 +846,24 @@
         "derivation": "diameter_light_years*9460730472580800 m/light-year",
         "unit_source_url": "https://ssd.jpl.nasa.gov/astro_par.html"
       },
-      "value_type": "derived"
+      "value_type": "derived",
+      "source_basis": "Conventional span of the galaxy neighborhood around the Milky Way and Andromeda.",
+      "source_locator": "NASA GSFC Imagine the Universe, Local Group, approximate extent",
+      "source_value_text": "about 10 million",
+      "source_unit": "light-years"
     },
     "Galaxy Diameter": {
       "qualifiers": {
         "diameter_light_years": 100000,
         "boundary": "representative stellar disk, excluding the extended halo",
-        "measurement": "representative diameter",
+        "measurement": "Approximate diameter of the bright stellar disk.",
         "derivation": "diameter_light_years*9460730472580800 m/light-year",
         "unit_source_url": "https://ssd.jpl.nasa.gov/astro_par.html"
       },
-      "value_type": "derived"
+      "value_type": "derived",
+      "source_value_text": "about 100,000",
+      "source_unit": "light-years",
+      "source_locator": "NASA's visible-disk scale convention; the stellar halo and dark matter extend beyond this marker."
     },
     "Betelgeuse Diameter": {
       "qualifiers": {
@@ -111,7 +878,12 @@
         "measurement": "representative photospheric diameter",
         "derivation": "2*radius_solar*solar_radius_m"
       },
-      "value_type": "derived"
+      "value_type": "derived",
+      "source_basis": "Twice the model-inferred photospheric radius of the variable star.",
+      "source_locator": "Joyce et al. (2020), abstract, joint stellar modeling; IAU 2015 Resolution B3 nominal solar conversion constants",
+      "source_value_text": "764 (+116, −62)",
+      "source_unit": "nominal solar radii",
+      "derivation_note": "Multiply by the IAU nominal solar radius of 695,700,000 m and double."
     },
     "Virgo Supercluster": {
       "qualifiers": {
@@ -119,7 +891,11 @@
         "reported_span": "roughly 100 million light-years",
         "model_coverage": "SDSS redshift-space window, not a membership census or exact boundary"
       },
-      "value_type": "derived"
+      "value_type": "derived",
+      "source_basis": "Approximate span of the local concentration of galaxies around Virgo, sensitive to smoothing and membership.",
+      "source_locator": "Tully and Fisher, Nearby Galaxies Atlas, The Virgo Supercluster and Figs. 12–14, approximate characteristic extent",
+      "source_value_text": "roughly 100 million",
+      "source_unit": "light-years"
     },
     "Sloan Great Wall": {
       "qualifiers": {
@@ -128,18 +904,32 @@
         "definition": "Gott et al. 2005; 419 Mpc at the observed epoch, z about 0.073",
         "model_coverage": "later SDSS DR17 sample through published slice, not certified wall members"
       },
-      "value_type": "derived"
+      "value_type": "derived",
+      "source_basis": "Approximate curved length on the present-epoch comoving scale inferred from the Sloan redshift survey.",
+      "source_locator": "Gott et al. (2005), A Map of the Universe, Sloan Great Wall curved total length",
+      "source_value_text": "about 450",
+      "source_unit": "Mpc"
     },
     "Hercules-Corona Borealis Great Wall": {
       "qualifiers": {
         "measurement": "approximate reported extent of a putative GRB concentration",
-        "reported_range_Mpc": [2000, 3000],
+        "reported_range_Mpc": [
+          2000,
+          3000
+        ],
         "display_convention": "about 10 billion light-years, near the upper reported range",
         "evidence": "disputed statistical inference from GRBs; not a resolved galaxy wall",
         "model_coverage": "current NASA Swift tracer selection, not the original discovery sample"
       },
-      "quality_flags": ["disputed_structure"],
-      "value_type": "derived"
+      "quality_flags": [
+        "disputed_structure"
+      ],
+      "value_type": "derived",
+      "source_basis": "Upper end of the originally reported approximate span for a statistical concentration of gamma-ray bursts.",
+      "source_locator": "Horváth et al. (2014), §4 and discussion of spatial clustering of gamma-ray bursts",
+      "source_value_text": "2000–3000",
+      "source_unit": "Mpc",
+      "derivation_note": "3000 Mpc is about 9.8 billion light-years, rounded to 10 billion for the reference."
     },
     "Laniakea Supercluster": {
       "qualifiers": {
@@ -147,7 +937,11 @@
         "derivation": "160 Mpc * 3.085677581491367e22 m/Mpc",
         "boundary": "flow-defined and reconstruction-dependent, not a gravitationally bound object"
       },
-      "value_type": "derived"
+      "value_type": "derived",
+      "source_basis": "Approximate width of the region whose reconstructed galaxy flows converge toward a common destination.",
+      "source_locator": "Tully et al. (2014), Nature 513, 71–73, size of the reconstructed basin",
+      "source_value_text": "about 160",
+      "source_unit": "Mpc"
     },
     "1 MeV Neutrino Wavelength": {
       "qualifiers": {
@@ -155,14 +949,22 @@
         "energy_MeV": 1,
         "derivation": "lambda = h/p, approximately hc/E for an ultrarelativistic neutrino"
       },
-      "value_type": "derived"
+      "value_type": "derived",
+      "source_value_text": "1",
+      "source_unit": "MeV",
+      "source_locator": "Selected example energy; PDG physical constants for hc",
+      "derivation_note": "Use λ = h/p ≈ hc/E because the rest energy is very small compared with 1 MeV."
     },
     "Planck Length": {
       "qualifiers": {
         "measurement": "derived Planck length; not an experimentally established minimum distance",
         "constants_release": "2022 CODATA"
       },
-      "value_type": "derived"
+      "value_type": "derived",
+      "source_value_text": "1.616255e-35",
+      "source_unit": "m",
+      "source_locator": "2022 CODATA, Planck length",
+      "derivation_note": "Square root of the product of the reduced Planck constant and Newton’s gravitational constant divided by c cubed."
     },
     "Quark": {
       "qualifiers": {
@@ -170,14 +972,22 @@
         "experiment": "combined H1 and ZEUS inclusive deep-inelastic scattering at HERA",
         "model_dependence": "specified quark form-factor fit, not a universal hard-size bound"
       },
-      "value_type": "derived"
+      "value_type": "measured",
+      "source_value_text": "0.43 × 10^-16",
+      "source_unit": "cm",
+      "source_locator": "ZEUS Collaboration, combined HERA data, effective quark-radius limit",
+      "conversion_note": "Multiply by 0.01 m/cm."
     },
     "Electron": {
       "qualifiers": {
         "measurement": "classical electron radius; not a measured electron extent",
         "constants_release": "2022 CODATA"
       },
-      "value_type": "derived"
+      "value_type": "derived",
+      "source_value_text": "2.8179403205e-15",
+      "source_unit": "m",
+      "source_locator": "2022 CODATA, classical electron radius",
+      "derivation_note": "Characteristic Coulomb energy e²/(4πε₀ r) set equal to the electron rest energy."
     },
     "Proton Radius": {
       "qualifiers": {
@@ -185,7 +995,11 @@
         "uncertainty_m": 6.4e-19,
         "constants_release": "2022 CODATA"
       },
-      "value_type": "measured"
+      "value_type": "measured",
+      "source_value_text": "0.84075 ± 0.00064",
+      "source_unit": "fm",
+      "source_locator": "2022 CODATA, proton rms charge radius",
+      "conversion_note": "Multiply by 1e-15 m/fm."
     },
     "Amazon River": {
       "qualifiers": {
@@ -193,7 +1007,12 @@
         "definition": "representative NASA/ESA 6,400 km estimate; headwater and mouth definitions vary",
         "model_coverage": "Natural Earth partial Amazonas mainstem and separate context tributaries"
       },
-      "value_type": "measured"
+      "value_type": "measured",
+      "source_basis": "Representative length along the river course using the cited mission caption’s endpoints.",
+      "source_locator": "NASA MODIS Aqua, 26 October 2018 Amazon delta image caption",
+      "source_value_text": "about 6400",
+      "source_unit": "km",
+      "conversion_note": "Multiply by 1,000 m/km."
     },
     "Great Wall of China": {
       "qualifiers": {
@@ -203,39 +1022,61 @@
         "precision": "reported survey figure, not a claim of meter-level accuracy",
         "model_coverage": "incomplete OpenStreetMap fragment network, not the official inventory"
       },
-      "value_type": "measured"
+      "value_type": "measured",
+      "source_basis": "Sum of mapped remains from all periods across China, including branches and earthworks.",
+      "source_locator": "People’s Daily, 3 December 2012, statement by the State Administration of Cultural Heritage confirming the 2012 national survey total",
+      "source_value_text": "21196.18",
+      "source_unit": "km",
+      "conversion_note": "Multiply the reported survey total by 1,000 m/km."
     },
     "Marathon Distance": {
       "qualifiers": {
-        "measurement": "standard race-course distance along the shortest permitted running line",
+        "measurement": "Certified road-course distance.",
         "model_example": "Boston course; mapped road geometry is not a certified measurement"
       },
-      "value_type": "measured"
+      "value_type": "measured",
+      "source_value_text": "42.195",
+      "source_unit": "km",
+      "source_locator": "World Athletics, official marathon race distance."
     },
     "Carina Nebula": {
       "qualifiers": {
-        "measurement": "approximate whole-nebula span",
+        "measurement": "Approximate projected span of the Curtis Schmidt whole-nebula field",
         "derivation": "300 light-years * 9.4607304725808e15 m/light-year",
         "extent": "diffuse region, not a sharp physical boundary"
       },
-      "value_type": "derived"
+      "value_type": "derived",
+      "source_basis": "Rounded long-axis width of the selected whole-nebula image at the adopted distance.",
+      "source_locator": "CTIO Curtis Schmidt emission-line mosaic, field of view 79.95 × 132.38 arcmin. NASA Hubble team gives ~7,500 light-years distance.",
+      "source_value_text": "132.38 arcmin; about 7,500 light-years",
+      "source_unit": "",
+      "derivation_note": "Convert 132.38 arcmin to radians and multiply by 7,500 light-years to estimate a 289-light-year projected image span. Round to about 300 light-years."
     },
     "Heliosphere": {
       "qualifiers": {
-        "measurement": "representative nose-region diameter, not full-tail length",
+        "measurement": "Illustrative diameter based on the Voyager heliopause crossings.",
         "derivation": "2 * 120 au * 149597870700 m/au",
         "shape": "global heliosphere and tail geometry remain uncertain"
       },
-      "value_type": "derived"
+      "value_type": "derived",
+      "source_value_text": "about 120 au from the Sun",
+      "source_locator": "Voyagers crossed the heliopause at about 121.6 and 119 au; twice 120 au gives a representative nose-region span."
     },
     "Oort Cloud": {
       "qualifiers": {
         "measurement": "representative diameter from the upper outer-radius estimate",
         "derivation": "2 * 100000 au * 149597870700 m/au",
-        "outer_radius_range_au": [10000, 100000],
+        "outer_radius_range_au": [
+          10000,
+          100000
+        ],
         "boundary": "hypothesized, not directly observed"
       },
-      "value_type": "derived"
+      "value_type": "derived",
+      "source_basis": "Representative diameter using the upper end of the estimated outer radius of the hypothesized cloud.",
+      "source_locator": "NASA Oort Cloud Facts, structure, estimated outer edge between 10,000 and 100,000 au from the Sun",
+      "source_value_text": "100000",
+      "source_unit": "au"
     },
     "Cat": {
       "qualifiers": {
@@ -248,39 +1089,53 @@
     },
     "DNA Helix Width": {
       "qualifiers": {
-        "measurement": "double-helix diameter"
+        "measurement": "approximate diameter across the backbones of B-form DNA"
       },
       "subject_key": "entity:dna",
       "subject_type": "entity",
-      "value_type": "measured",
-      "wikidata_key": "dna"
+      "value_type": "derived",
+      "wikidata_key": "dna",
+      "source_value_text": "about 20",
+      "source_unit": "Å",
+      "source_locator": "Watson and Crick (1953) model and Fig. 1, backbone radius about 10 Å",
+      "derivation_note": "Twice the approximately 10 Å phosphorus-to-axis distance."
     },
     "Earth Diameter": {
       "qualifiers": {
-        "measurement": "mean diameter"
+        "measurement": "Representative mean Earth diameter."
       },
       "subject_key": "entity:earth",
       "subject_type": "entity",
-      "value_type": "measured",
-      "wikidata_key": "earth"
+      "value_type": "derived",
+      "wikidata_key": "earth",
+      "source_value_text": "6371.0084",
+      "source_unit": "km",
+      "source_locator": "JPL Planetary Physical Parameters. Twice the volume-equivalent mean radius, rounded to three significant figures.",
+      "derivation_note": "Twice the mean radius, converted to meters, rounded to the nearest 100 km."
     },
     "Human Height": {
       "qualifiers": {
-        "measurement": "representative adult height"
+        "measurement": "Representative standing adult height, barefoot."
       },
       "subject_key": "entity:human",
       "subject_type": "entity",
       "value_type": "derived",
-      "wikidata_key": "human"
+      "wikidata_key": "human",
+      "source_value_text": "170 cm reference",
+      "source_locator": "NCHS, NHANES August 2021–August 2023, adult standing-height distributions. 170 cm is a stature reference within the measurements."
     },
     "Jupiter Diameter": {
       "qualifiers": {
-        "measurement": "mean diameter"
+        "measurement": "Representative mean Jupiter diameter at the atmospheric reference pressure."
       },
       "subject_key": "entity:jupiter",
       "subject_type": "entity",
-      "value_type": "measured",
-      "wikidata_key": "jupiter"
+      "value_type": "derived",
+      "wikidata_key": "jupiter",
+      "source_value_text": "69911",
+      "source_unit": "km",
+      "source_locator": "JPL Planetary Physical Parameters. Twice the mean radius rounds to 140,000 km.",
+      "derivation_note": "Twice the mean radius, converted to meters, rounded to two significant figures."
     },
     "Observable Universe": {
       "qualifiers": {
@@ -291,28 +1146,2086 @@
       "subject_key": "entity:universe",
       "subject_type": "entity",
       "value_type": "derived",
-      "wikidata_key": "universe"
+      "wikidata_key": "universe",
+      "source_value_text": "about 46.5 billion",
+      "source_unit": "light-years",
+      "source_locator": "Davis and Lineweaver, particle horizon definition; Planck 2018 parameters for scale",
+      "derivation_note": "Twice the illustrative present-day particle-horizon radius, then convert to meters and round.",
+      "source_basis": "Present proper diameter of the particle horizon in a standard expanding-universe model."
     },
     "String Length": {
       "display_eligible": false
     },
     "Sun Diameter": {
       "qualifiers": {
-        "measurement": "mean diameter"
+        "measurement": "rounded nominal photospheric diameter"
       },
       "subject_key": "entity:sun",
       "subject_type": "entity",
-      "value_type": "measured",
-      "wikidata_key": "sun"
+      "value_type": "derived",
+      "wikidata_key": "sun",
+      "source_value_text": "695700000",
+      "source_unit": "m",
+      "source_locator": "IAU 2015 Resolution B3, nominal solar radius",
+      "derivation_note": "Double the nominal solar radius and round to three significant figures."
     },
     "Water Molecule": {
       "qualifiers": {
-        "measurement": "representative molecular diameter"
+        "measurement": "effective molecular scale from neighboring oxygen atoms in ordinary hexagonal ice"
       },
       "subject_key": "entity:water",
       "subject_type": "entity",
       "value_type": "derived",
-      "wikidata_key": "water"
+      "wikidata_key": "water",
+      "derivation_note": "Use the nearest-neighbor oxygen-to-oxygen spacing in hexagonal ice as a proxy for molecular size.",
+      "source_value_text": "2.75",
+      "source_unit": "Å",
+      "source_locator": "ESRF ID15 experimental highlight, Fig. 54"
+    },
+    "Glucose Molecule": {
+      "derivation_note": "Maximize atom-center separation plus both Bondi radii over atom pairs, then round the 0.932 nm result to about 1 nm.",
+      "qualifiers": {
+        "measurement": "approximate maximum van der Waals span of one alpha-D-glucopyranose conformer"
+      },
+      "source_value_text": "9.32",
+      "source_unit": "Å",
+      "source_locator": "PubChem CID 79025, computed 3D conformer"
+    },
+    "Protein (Small)": {
+      "derivation_note": "Double the reported hydrodynamic radius to get a 3.0 nm hydrodynamic diameter.",
+      "qualifiers": {
+        "measurement": "effective diameter of a single insulin molecule in dilute acidic solution"
+      },
+      "source_value_text": "1.5 ± 0.1",
+      "source_unit": "nm",
+      "source_locator": "Jensen et al. (2014), Taylor dispersion result for dilute insulin at pH 3"
+    },
+    "Actin Filament": {
+      "derivation_note": "Use the lower end of the reported range as a rounded representative width.",
+      "qualifiers": {
+        "measurement": "representative projected filament width"
+      },
+      "source_value_text": "7–8",
+      "source_unit": "nm",
+      "source_locator": "Fowler and Aebi (1983), electron microscopy and interfilament spacing"
+    },
+    "Nucleosome": {
+      "derivation_note": "Convert either in-plane width of the disc from Å to nm.",
+      "qualifiers": {
+        "measurement": "approximate width of the DNA-wrapped core particle"
+      },
+      "source_value_text": "110 × 110 × 57",
+      "source_unit": "Å",
+      "source_locator": "Finch et al. (1977), X-ray diffraction and electron microscopy; abstract"
+    },
+    "Microtubule": {
+      "derivation_note": "Use the approximate tube diameter across the outer wall.",
+      "qualifiers": {
+        "measurement": "representative outer diameter of a 13-protofilament microtubule"
+      },
+      "source_value_text": "25",
+      "source_unit": "nm",
+      "source_locator": "Burton et al. (1975), transverse electron micrographs of 13-protofilament tubules"
+    },
+    "Ribosome": {
+      "derivation_note": "Take the maximum pairwise Euclidean distance across resolved heavy-atom coordinates and round 30.398 nm to about 30 nm.",
+      "qualifiers": {
+        "measurement": "maximum span of resolved atom centers in one yeast 80S ribosome"
+      },
+      "source_value_text": "303.98",
+      "source_unit": "Å",
+      "source_locator": "Ben-Shem et al. (2011), PDB 4V88 biological assembly 1"
+    },
+    "Nuclear Pore Complex": {
+      "derivation_note": "Use the reported width of the three-ring scaffold.",
+      "qualifiers": {
+        "measurement": "outer scaffold width of the human nuclear pore complex"
+      },
+      "source_value_text": "about 120",
+      "source_unit": "nm",
+      "source_locator": "Mosalaganti et al. (2022), introduction and human cryo-electron tomography structures"
+    },
+    "Bacteriophage T4": {
+      "derivation_note": "Add the reported head and extended-tail lengths, then convert from Å to nm.",
+      "qualifiers": {
+        "measurement": "approximate axial length of the head and extended tail, excluding the long fibers"
+      },
+      "source_value_text": "1200 + 1000",
+      "source_unit": "Å",
+      "source_locator": "Fokine et al. (2013), introduction and Fig. 1"
+    },
+    "Mycoplasma Cell": {
+      "derivation_note": "Use the observed width across the bulb-shaped body.",
+      "qualifiers": {
+        "measurement": "transverse body width of Mycoplasma mobile"
+      },
+      "source_value_text": "about 200",
+      "source_unit": "nm",
+      "source_locator": "Sato et al. (2012), Fig. 1 and Staining of M. mobile in solution"
+    },
+    "Tobacco Mosaic Virus": {
+      "derivation_note": "Use the center of the reported modal interval and convert to nm.",
+      "qualifiers": {
+        "measurement": "representative length along the axis of an intact rod"
+      },
+      "source_value_text": "2950–3050",
+      "source_unit": "Å",
+      "source_locator": "Hall (1958), Figs. 1–2 and Discussion"
+    },
+    "Mimivirus": {
+      "derivation_note": "Add two radial fiber lengths to the measured capsid diameter. The later structure paper reports the resulting intact diameter explicitly.",
+      "qualifiers": {
+        "measurement": "outer particle diameter including the surface fibers"
+      },
+      "source_value_text": "about 5000 + 2 × 1250",
+      "source_unit": "Å",
+      "source_locator": "Xiao et al. (2005), cryo-electron micrographs, Fig. 1"
+    },
+    "Bacteria": {
+      "value_type": "measured",
+      "conversion_note": "Use the mean long-axis length measured by fluorescence microscopy. Convert from µm to m.",
+      "qualifiers": {
+        "measurement": "mean body length of E. coli K-12 BW25113 in the galactose condition"
+      },
+      "source_value_text": "2.0 ± 0.5",
+      "source_unit": "µm",
+      "source_locator": "Volkmer and Heinemann (2011), Table 1, galactose row"
+    },
+    "Spider Silk Fiber": {
+      "derivation_note": "Use 3 µm as a representative value within the observed range.",
+      "qualifiers": {
+        "measurement": "representative diameter of a single golden orb-weaver dragline fiber"
+      },
+      "source_value_text": "2–5",
+      "source_unit": "µm",
+      "source_locator": "Kitagawa, Sasagawa and Kitayama (1995), dragline microscopy results"
+    },
+    "Chloroplast": {
+      "derivation_note": "Round the mean long-axis length to about 5 µm.",
+      "qualifiers": {
+        "measurement": "rounded mean long-axis length in uninfiltrated Nicotiana benthamiana leaves"
+      },
+      "source_value_text": "5.1 ± 1.12",
+      "source_unit": "µm",
+      "source_locator": "Bross et al. (2017), Table 2, uninfiltrated control; 68 chloroplasts in three plants"
+    },
+    "Budding Yeast Cell": {
+      "derivation_note": "Round the population equivalent spherical diameter to about 5 µm. The diagram uses this as the mother-cell diameter alone.",
+      "qualifiers": {
+        "measurement": "representative single-cell diameter of Saccharomyces cerevisiae"
+      },
+      "source_value_text": "5.10 ± 0.10",
+      "source_unit": "µm",
+      "source_locator": "Chaudhari et al. (2012), Table 2 and size-distribution results"
+    },
+    "Human Capillary": {
+      "derivation_note": "Use 7 µm as a representative vessel diameter within the atlas range.",
+      "qualifiers": {
+        "measurement": "representative outer diameter of a continuous capillary"
+      },
+      "source_value_text": "5–10",
+      "source_unit": "µm",
+      "source_locator": "Histology Guide, continuous-capillary transmission electron micrograph and size range"
+    },
+    "Red Blood Cell": {
+      "derivation_note": "Round the mean disc diameter to about 8 µm.",
+      "qualifiers": {
+        "measurement": "rounded face-on diameter of a human red blood cell under isotonic conditions"
+      },
+      "source_value_text": "7.82",
+      "source_unit": "µm",
+      "source_locator": "Evans and Fung (1972), isotonic reference geometry at 300 mOsm"
+    },
+    "Neutrophil": {
+      "derivation_note": "Use the lower end of the atlas range.",
+      "qualifiers": {
+        "measurement": "representative diameter of a neutrophil on a human peripheral blood smear"
+      },
+      "source_value_text": "12–15",
+      "source_unit": "µm",
+      "source_locator": "Histology Guide, MH 033hr human blood smear, Neutrophil"
+    },
+    "Human Cone Cell": {
+      "value_type": "measured",
+      "conversion_note": "Use the reported mean of the within-eye maximum lengths. Convert from µm to m.",
+      "qualifiers": {
+        "measurement": "mean of the maximum outer-segment lengths measured in the human foveola"
+      },
+      "source_value_text": "35 ± 3",
+      "source_unit": "µm",
+      "source_locator": "Domdei et al. (2023), Results and participant table, 10 dominant eyes"
+    },
+    "Human Hair": {
+      "derivation_note": "Round the wider cross-sectional diameter to about 100 µm.",
+      "qualifiers": {
+        "measurement": "rounded major diameter of a thick scalp-hair shaft"
+      },
+      "source_value_text": "100.7",
+      "source_unit": "µm",
+      "source_locator": "van den Berg et al. (2025), Table 5, mean major diameter in sampled type VI hair"
+    },
+    "Human Egg Cell": {
+      "derivation_note": "Round the reported control-group mean of 116.05 µm to about 120 µm.",
+      "qualifiers": {
+        "measurement": "rounded mature human oocyte diameter excluding the zona pellucida"
+      },
+      "source_value_text": "116.05",
+      "source_unit": "µm",
+      "source_locator": "Marquard et al. (2011), Table 1, control group metaphase-II oocytes; see measurement method"
+    },
+    "Rotifer": {
+      "derivation_note": "Round 209 µm, the low end of the measured range, to about 200 µm.",
+      "qualifiers": {
+        "measurement": "rounded total length of a small bdelloid rotifer"
+      },
+      "source_value_text": "209–282",
+      "source_unit": "µm",
+      "source_locator": "Iakovenko et al. (2015), Habrotrocha devetteri diagnosis, Fig. 9 and Table 2"
+    },
+    "Paramecium": {
+      "value_type": "measured",
+      "conversion_note": "Use the reported length of the freely swimming specimen. Convert from µm to m.",
+      "qualifiers": {
+        "measurement": "cell-body length of a living Paramecium caudatum specimen"
+      },
+      "source_value_text": "250",
+      "source_unit": "µm",
+      "source_locator": "Martin Kreutz, original light microscopy, Fig. 3a–b"
+    },
+    "Tardigrade": {
+      "value_type": "measured",
+      "conversion_note": "Use the reported measurement of the same nano-CT specimen shown in the explorer. Convert from µm to m.",
+      "qualifiers": {
+        "measurement": "front-to-back body length of the fixed, dried Hypsibius exemplaris specimen, excluding the fourth leg pair"
+      },
+      "source_value_text": "152",
+      "source_unit": "µm",
+      "source_locator": "Gross et al. (2019), Results, specimen dimensions"
+    },
+    "Fruit Fly": {
+      "derivation_note": "Use the representative body length of the females in the study.",
+      "qualifiers": {
+        "measurement": "representative adult female Drosophila melanogaster body length"
+      },
+      "source_value_text": "2.5",
+      "source_unit": "mm",
+      "source_locator": "Kaftan et al. (2020), Methods, Surface area of virgin D. melanogaster females"
+    },
+    "Ant": {
+      "derivation_note": "Use the upper end of the worker range.",
+      "qualifiers": {
+        "measurement": "representative upper-end worker body length of the black garden ant Lasius niger"
+      },
+      "source_value_text": "3.5–5.0",
+      "source_unit": "mm",
+      "source_locator": "Collingwood (1979), worker description, pp. 99–100"
+    },
+    "Housefly": {
+      "derivation_note": "Use the upper end of the museum’s adult length range.",
+      "qualifiers": {
+        "measurement": "representative upper-end adult Musca domestica body length"
+      },
+      "source_value_text": "5–7",
+      "source_unit": "mm",
+      "source_locator": "Bohart Museum of Entomology, Note 56, adult identification"
+    },
+    "Human Eye": {
+      "derivation_note": "Round 24.2 mm to about 24 mm.",
+      "qualifiers": {
+        "measurement": "rounded horizontal transverse diameter of the adult eyeball"
+      },
+      "source_value_text": "24.2",
+      "source_unit": "mm",
+      "source_locator": "Bekerman, Gottlieb and Vaiman (2014), CT measurements of healthy adult eyes"
+    },
+    "Weak Force Range": {
+      "source_value_text": "about 80.37",
+      "source_unit": "GeV/c²",
+      "source_locator": "Particle Data Group 2024 W-boson listing, mass summary",
+      "derivation_note": "Reduced Compton wavelength, ℏc/(M_W c²), using representative W mass near 80.37 GeV/c².",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "characteristic weak-interaction range from the W-boson mass"
+      }
+    },
+    "Helium Nucleus Charge Diameter": {
+      "source_value_text": "1.6785 ± 0.0021",
+      "source_unit": "fm",
+      "source_locator": "2022 CODATA, alpha particle rms charge radius",
+      "derivation_note": "Multiply the radius by two, then convert from fm to m.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "twice the helium-4 nucleus rms electric charge radius"
+      }
+    },
+    "Atomic Nucleus": {
+      "source_value_text": "3.7377",
+      "source_unit": "fm",
+      "source_locator": "Angeli and Marinova (2013), Table I, iron-56 experimental rms charge radius",
+      "derivation_note": "For a uniform sphere the rms radius is sqrt(3/5) times its surface radius. Multiply by 2 sqrt(5/3) to obtain 9.65 fm, shown to one significant figure.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "Rounded equivalent uniform-charge sphere diameter for iron-56"
+      },
+      "source_basis": "Diameter of a uniform sphere with the measured root-mean-square charge radius of iron-56."
+    },
+    "Hydrogen Atom": {
+      "source_value_text": "5.29177210544e-11",
+      "source_unit": "m",
+      "source_locator": "2022 CODATA, Bohr radius",
+      "derivation_note": "Twice the Bohr radius, rounded to four significant figures.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "twice the Bohr radius, rounded"
+      }
+    },
+    "Carbon Atom": {
+      "source_value_text": "0.70",
+      "source_unit": "Å",
+      "source_locator": "Slater (1964), tabulated empirical atomic radii in crystals, carbon",
+      "derivation_note": "2 × 0.70 Å, or 140 pm.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "diameter from the empirical crystal-structure atomic radius"
+      }
+    },
+    "Graphene Layer Spacing": {
+      "source_value_text": "about 6.71",
+      "source_unit": "Å",
+      "source_locator": "Trucano and Chen (1975), graphite c lattice parameter determined by neutron diffraction",
+      "derivation_note": "Divide the c-axis repeat distance by two because the unit cell contains two layers, then convert Å to m and round.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "distance between adjacent carbon layers in hexagonal graphite"
+      }
+    },
+    "Buckminsterfullerene": {
+      "source_value_text": "about 7.1",
+      "source_unit": "Å",
+      "source_locator": "Hedberg et al. (1991), Fig. 2 and gas-phase electron-diffraction C60 structure",
+      "derivation_note": "Rounded span of the carbon cage fitted in the gas-phase diffraction analysis.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "diameter across carbon atom centers on opposite sides of the C60 cage"
+      }
+    },
+    "One-Nanometer Transistor Gate": {
+      "source_value_text": "1",
+      "source_unit": "nm",
+      "source_locator": "Desai et al. (2016), abstract and device schematic",
+      "conversion_note": "Multiply by 1e-9 m/nm.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "physical gate length set by the single-walled carbon nanotube diameter"
+      }
+    },
+    "Cell Membrane": {
+      "source_value_text": "about 4",
+      "source_unit": "nm",
+      "source_locator": "Kučerka et al. (2006), fully hydrated fluid lipid bilayers, headgroup-to-headgroup thickness",
+      "derivation_note": "Round the headgroup spacing of a representative phospholipid bilayer to one significant figure.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "representative headgroup-to-headgroup thickness of a fluid phospholipid bilayer"
+      }
+    },
+    "Visible Light Wavelength": {
+      "source_value_text": "500 vacuum wavelength, illustrative",
+      "source_unit": "nm",
+      "source_locator": "NIST optical spectroscopy reference, visible spectral range; BIPM photometry, 540 THz reference",
+      "derivation_note": "Selected example within the visible band, converted to meters.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "representative vacuum wavelength in the green part of the visible spectrum"
+      }
+    },
+    "Blu-ray Track Pitch": {
+      "source_value_text": "0.32",
+      "source_unit": "µm",
+      "source_locator": "Sharp Technical Journal no. 90, Table 1, BD-ROM radial track pitch. The Blu-ray Disc Association BD-ROM white paper (2010), p. 38, agrees.",
+      "conversion_note": "Multiply by 1e-6 m/µm.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "Radial center-to-center pitch between adjacent turns of a BD-ROM track."
+      }
+    },
+    "DVD Track Pitch": {
+      "source_value_text": "0.74",
+      "source_unit": "µm",
+      "source_locator": "ECMA-267, third edition, track-pitch specification for 120 mm DVD read-only disks",
+      "conversion_note": "Multiply by 1e-6 m/µm.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "radial pitch between adjacent turns of a DVD-ROM spiral"
+      }
+    },
+    "Optical Fiber Cladding": {
+      "source_value_text": "125.0",
+      "source_unit": "µm",
+      "source_locator": "ITU-T G.652 (08/2024), cladding diameter and tolerances",
+      "conversion_note": "Multiply by 1e-6 m/µm.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "nominal outside diameter of bare glass cladding, excluding the coating"
+      }
+    },
+    "Light-Year": {
+      "source_value_text": "365.25 and 299792458",
+      "source_unit": "days and m/s",
+      "source_locator": "JPL Astrodynamic Parameters, Julian year and SI speed of light",
+      "derivation_note": "365.25 days × 86400 s/day × 299792458 m/s, exact.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "distance traveled by light in vacuum in one Julian year"
+      }
+    },
+    "Mercury": {
+      "source_value_text": "2439.4",
+      "source_unit": "km",
+      "source_locator": "JPL Solar System Dynamics, mean radius in the physical parameters table",
+      "derivation_note": "Twice the mean radius, converted to meters, rounded to four significant figures.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "mean diameter"
+      }
+    },
+    "Venus": {
+      "source_value_text": "6051.8",
+      "source_unit": "km",
+      "source_locator": "JPL Solar System Dynamics, mean radius in the physical parameters table",
+      "derivation_note": "Twice the mean radius, converted to meters.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "mean diameter"
+      }
+    },
+    "Mars": {
+      "source_value_text": "3389.50",
+      "source_unit": "km",
+      "source_locator": "JPL Solar System Dynamics, mean radius in the physical parameters table",
+      "derivation_note": "Twice the mean radius, converted to meters.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "mean diameter"
+      }
+    },
+    "Neptune": {
+      "source_value_text": "24622",
+      "source_unit": "km",
+      "source_locator": "JPL Solar System Dynamics, mean radius in the physical parameters table",
+      "derivation_note": "Twice the mean radius, converted to meters.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "mean diameter"
+      }
+    },
+    "Uranus": {
+      "source_value_text": "25362",
+      "source_unit": "km",
+      "source_locator": "JPL Solar System Dynamics, mean radius in the physical parameters table",
+      "derivation_note": "Twice the mean radius, converted to meters.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "mean diameter"
+      }
+    },
+    "Saturn": {
+      "source_value_text": "58232",
+      "source_unit": "km",
+      "source_locator": "JPL Solar System Dynamics, mean radius in the physical parameters table",
+      "derivation_note": "Twice the mean radius, converted to meters.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "mean diameter"
+      }
+    },
+    "Phobos": {
+      "source_value_text": "11.08",
+      "source_unit": "km",
+      "source_locator": "JPL Solar System Dynamics, mean radius in the physical parameters table",
+      "derivation_note": "Twice the mean radius, converted to meters.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "mean diameter"
+      }
+    },
+    "Hyperion Moon": {
+      "source_value_text": "135.00",
+      "source_unit": "km",
+      "source_locator": "JPL Solar System Dynamics, mean radius in the physical parameters table",
+      "derivation_note": "Twice the mean radius, converted to meters.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "mean diameter"
+      }
+    },
+    "Europa": {
+      "source_value_text": "1560.80",
+      "source_unit": "km",
+      "source_locator": "JPL Solar System Dynamics, mean radius in the physical parameters table",
+      "derivation_note": "Twice the mean radius, converted to meters.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "mean diameter"
+      }
+    },
+    "Moon": {
+      "source_value_text": "1737.4",
+      "source_unit": "km",
+      "source_locator": "JPL Solar System Dynamics, mean radius in the physical parameters table",
+      "derivation_note": "Twice the mean radius, converted to meters.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "mean diameter"
+      }
+    },
+    "Callisto": {
+      "source_value_text": "2410.30",
+      "source_unit": "km",
+      "source_locator": "JPL Solar System Dynamics, mean radius in the physical parameters table",
+      "derivation_note": "Twice the mean radius, converted to meters.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "mean diameter"
+      }
+    },
+    "Enceladus": {
+      "source_value_text": "252.10 ± 0.20",
+      "source_unit": "km",
+      "source_locator": "JPL Solar System Dynamics, mean radius",
+      "derivation_note": "Twice the mean radius in meters. The 504.08 km catalog value falls within the JPL measurement uncertainty.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "mean diameter"
+      }
+    },
+    "Charon": {
+      "source_value_text": "606.0 ± 1.0",
+      "source_unit": "km",
+      "source_locator": "Nimmo et al., New Horizons images, preferred mean radius",
+      "derivation_note": "Double mean radius and convert to m.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "mean diameter from New Horizons imaging"
+      }
+    },
+    "Triton": {
+      "source_value_text": "1352.60 ± 2.40",
+      "source_unit": "km",
+      "source_locator": "JPL Solar System Dynamics, mean radius",
+      "derivation_note": "Double mean radius and convert to meters. Former NASA Planetary Fact Sheet Neptune satellite table; JPL currently gives 1352.60 ± 2.40 km.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "mean diameter"
+      }
+    },
+    "Io": {
+      "source_value_text": "1821.49 ± 0.50",
+      "source_unit": "km",
+      "source_locator": "JPL Solar System Dynamics, mean radius",
+      "derivation_note": "Double mean radius and convert to meters.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "mean diameter"
+      }
+    },
+    "Titan": {
+      "source_value_text": "2574.76 ± 0.02",
+      "source_unit": "km",
+      "source_locator": "JPL Solar System Dynamics, mean radius",
+      "derivation_note": "Double mean radius and convert to meters. JPL’s 2574.76 ± 0.02 km validates this to within 10 m in diameter.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "mean diameter"
+      }
+    },
+    "Ganymede": {
+      "source_value_text": "2631.20 ± 1.70",
+      "source_unit": "km",
+      "source_locator": "JPL Solar System Dynamics, mean radius",
+      "derivation_note": "Double mean radius and convert to meters.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "mean diameter"
+      }
+    },
+    "Earth-Moon Distance": {
+      "source_value_text": "384,400",
+      "source_unit": "km",
+      "source_locator": "JPL Solar System Dynamics, Planetary Satellite Mean Elements, Satellites of Earth, Moon a = 384400 km",
+      "derivation_note": "Round to three significant figures and multiply by 1000 m/km.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "Rounded Earth–Moon orbital semimajor axis."
+      },
+      "source_basis": "Rounded semimajor axis of the Moon’s orbit relative to Earth."
+    },
+    "Astronomical Unit": {
+      "source_value_text": "149597870700",
+      "source_unit": "m",
+      "source_locator": "International Astronomical Union, 2012 English resolutions, Resolution B2",
+      "derivation_note": "Exact conventional length defined in SI meters.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "exact definition of the astronomical unit"
+      },
+      "source_basis": "Exact length fixed by IAU Resolution B2 in 2012."
+    },
+    "Solar System": {
+      "source_value_text": "approximately 39.48",
+      "source_unit": "au",
+      "source_locator": "JPL approximate positions, orbital elements table, Pluto semimajor axis",
+      "derivation_note": "Double Pluto’s orbital semimajor axis and convert to meters. The displayed ruler uses about 80 au, an approximation rounded to two significant figures in meters.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "representative span across Pluto’s orbit along the major axis"
+      }
+    },
+    "Kuiper Belt": {
+      "source_value_text": "about 50",
+      "source_unit": "au",
+      "source_locator": "NASA Kuiper Belt Facts, main region outer distance",
+      "derivation_note": "Double the outer distance of the main belt, then convert to meters and round.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "approximate diameter across the main Kuiper Belt"
+      }
+    },
+    "Halley's Comet Orbit": {
+      "source_value_text": "17.92863504856923",
+      "source_unit": "au",
+      "source_locator": "JPL Small-Body Database 1P/Halley, orbit epoch JD 2439875.5 TDB, semimajor axis",
+      "derivation_note": "2 × 17.92863504856923 au × 149597870700 m/au. The ellipse represents the orbit at the specified epoch.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "major-axis length of the 1968 osculating orbit"
+      }
+    },
+    "M87* Shadow": {
+      "source_value_text": "42 ± 3; 16.8",
+      "source_unit": "µas; Mpc",
+      "source_locator": "Event Horizon Telescope Collaboration (2019), Paper I, ring diameter and adopted galaxy distance",
+      "derivation_note": "Small-angle conversion of 42 µas at 16.8 Mpc gives approximately 1.06e14 m. The catalog retains its approximate 1.03e14 m scale within the angular and distance uncertainties.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "approximate linear diameter of the bright radio ring surrounding the shadow"
+      }
+    },
+    "Distance to the Virgo Cluster": {
+      "source_value_text": "16.5 ± 0.1",
+      "source_unit": "Mpc",
+      "source_locator": "Mei et al. (2007), ACS Virgo Cluster Survey XIII, abstract",
+      "conversion_note": "Multiply by 3.085677581491367e22 m/Mpc.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "distance to the mean position of the Virgo Cluster"
+      }
+    },
+    "Andromeda Distance": {
+      "source_value_text": "about 2.5 million",
+      "source_unit": "ly",
+      "source_locator": "NASA Hubble Messier catalog, M31 distance",
+      "derivation_note": "About 2.5 million light-years is about 2.37e22 m at the precision of the underlying distance estimate.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "approximate distance from the Milky Way to Andromeda"
+      }
+    },
+    "Hubble Radius": {
+      "source_value_text": "68",
+      "source_unit": "km/s/Mpc",
+      "source_locator": "Davis and Lineweaver (2004), §2 and Fig. 1, Hubble sphere. Representative H0 of 68 km/s/Mpc.",
+      "derivation_note": "Divide the exact speed of light by H₀ after converting H₀ to reciprocal seconds.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "present Hubble radius for a representative Hubble constant"
+      },
+      "source_basis": "Present radius where recession due to expansion equals the speed of light for the adopted Hubble constant."
+    },
+    "JADES-GS-z14-0": {
+      "source_value_text": "14.32",
+      "source_unit": "redshift",
+      "source_locator": "Carniani et al. (2024), original JWST redshift used for the catalog ruler. Schouws et al. (2025) measured 14.1793 ± 0.0007 with ALMA.",
+      "derivation_note": "Integrate c/H(z) from z = 0 to 14.32 using a flat matter-plus-dark-energy model with Planck 2018 parameters H₀ = 67.66 km/s/Mpc and Ωm = 0.311.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "present-epoch comoving distance at the original JWST redshift"
+      },
+      "source_basis": "Comoving distance in Planck 2018 cosmology at the original spectroscopic JWST redshift, for comparison with the discovery result."
+    },
+    "Sedna Aphelion": {
+      "source_value_text": "1011.254414174674",
+      "source_unit": "au",
+      "source_locator": "JPL Small-Body Database, Sedna orbit epoch JD 2461200.5 TDB, aphelion distance",
+      "conversion_note": "Multiply the fitted aphelion distance by 149597870700 m/au. The orbit represents the specified epoch.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "heliocentric aphelion distance in the pinned 2026 osculating orbit"
+      }
+    },
+    "Table Tennis Ball": {
+      "source_value_text": "40",
+      "source_unit": "mm",
+      "source_locator": "ITTF 2026 statutes, The Laws of Table Tennis, 2.3.1",
+      "conversion_note": "Multiply by 0.001 m/mm.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "nominal outside diameter of a regulation ball"
+      }
+    },
+    "Tennis Ball": {
+      "source_value_text": "6.54–6.86",
+      "source_unit": "cm",
+      "source_locator": "ITF Technical Booklet, ball specifications, Type 2",
+      "derivation_note": "Midpoint of the regulation range, converted to meters.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "representative diameter, midpoint of the Type 2 range"
+      }
+    },
+    "Credit Card": {
+      "source_value_text": "85.60",
+      "source_unit": "mm",
+      "source_locator": "ISO/IEC 7810:2019, ID-1 width",
+      "conversion_note": "Multiply by 0.001 m/mm.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "nominal long edge of an ID-1 card"
+      }
+    },
+    "A4 Paper": {
+      "source_value_text": "297",
+      "source_unit": "mm",
+      "source_locator": "ISO 216:2007, nominal trimmed A4 dimensions",
+      "conversion_note": "Multiply by 0.001 m/mm.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "long edge of an A4 sheet"
+      }
+    },
+    "Football Field": {
+      "source_value_text": "100",
+      "source_unit": "yd",
+      "source_locator": "NFL Rulebook, Rule 1, Section 1, field dimensions",
+      "conversion_note": "100 yd × 0.9144 m/yd.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "goal-line-to-goal-line distance of an NFL field"
+      }
+    },
+    "Very Large Telescope Mirror": {
+      "source_value_text": "8.2",
+      "source_unit": "m",
+      "source_locator": "ESO Paranal Unit Telescopes, primary mirror diameter",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "diameter of one Unit Telescope primary mirror"
+      }
+    },
+    "Tyrannosaurus Rex SUE": {
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "approximate tip-to-tip length of the mounted skeleton"
+      },
+      "source_value_text": "over 40",
+      "source_unit": "ft",
+      "source_locator": "Field Museum, SUE the T. rex specimen account",
+      "derivation_note": "The museum describes the length as over 40 feet, consistent with the catalog’s approximate 12.3 m."
+    },
+    "Giant Squid": {
+      "source_value_text": "almost 43",
+      "source_unit": "ft",
+      "source_locator": "Smithsonian National Museum of Natural History, Giant Squid collection feature",
+      "derivation_note": "Use the Smithsonian’s rounded metric equivalent, 13 m.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "approximate recorded total length including feeding tentacles"
+      }
+    },
+    "Hubble Space Telescope": {
+      "source_value_text": "13.2",
+      "source_unit": "m",
+      "source_locator": "NASA Hubble mission overview, observatory specifications",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "overall length along the telescope tube"
+      }
+    },
+    "James Webb Sunshield": {
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "long dimension of the deployed sunshield"
+      },
+      "source_value_text": "21.197",
+      "source_unit": "m",
+      "source_locator": "NASA Webb sunshield specifications, actual metric dimensions"
+    },
+    "Titanosaur Cast": {
+      "source_value_text": "122",
+      "source_unit": "ft",
+      "source_locator": "American Museum of Natural History, exhibit specifications",
+      "conversion_note": "122 ft × 0.3048 m/ft, rounded to a tenth of a meter.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "length of the AMNH Patagotitan cast"
+      }
+    },
+    "Space Shuttle Orbiter": {
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "orbiter nose-to-tail length"
+      },
+      "source_value_text": "37.24",
+      "source_unit": "m",
+      "source_locator": "NASA Space Shuttle News Reference, Figure 1-3, Dimensions and Weight, Length",
+      "source_basis": "Overall orbiter length along its longitudinal axis.",
+      "conversion_note": ""
+    },
+    "Dimorphos": {
+      "source_value_text": "151 ± 5",
+      "source_unit": "m",
+      "source_locator": "Daly et al. (2023), pre-impact DART shape and reported volume-equivalent diameter",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "pre-impact volume-equivalent diameter"
+      }
+    },
+    "Gateway Arch": {
+      "source_value_text": "630",
+      "source_unit": "ft",
+      "source_locator": "National Park Service, Gateway Arch height",
+      "conversion_note": "630 ft × 0.3048 m/ft, rounded to meters.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "vertical height from ground to top"
+      }
+    },
+    "Hoover Dam": {
+      "source_value_text": "726.4",
+      "source_unit": "ft",
+      "source_locator": "U.S. Bureau of Reclamation, dam height",
+      "conversion_note": "726.4 ft × 0.3048 m/ft, rounded to a tenth of a meter.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "vertical rise from foundation rock to the roadway on the crest"
+      }
+    },
+    "Eiffel Tower": {
+      "source_value_text": "330",
+      "source_unit": "m",
+      "source_locator": "Eiffel Tower operator, March 2022 antenna installation.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "Height from ground to the top of the antenna."
+      }
+    },
+    "Ryugu": {
+      "source_value_text": "0.896499",
+      "source_unit": "km",
+      "source_locator": "Watanabe et al. (2019), JAXA Hayabusa2 shape model SHAPE_SFM_49k_v20180804, enclosed volume",
+      "derivation_note": "Diameter of a sphere enclosing the same volume, converted to meters and rounded.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "volume-equivalent diameter from the Hayabusa2 shape model"
+      }
+    },
+    "Bennu": {
+      "source_value_text": "about 0.49",
+      "source_unit": "km",
+      "source_locator": "Barnouin et al. (2019), OSIRIS-REx shape model and mean size",
+      "derivation_note": "Round the equivalent spherical diameter to about 490 m.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "rounded volume-equivalent diameter"
+      }
+    },
+    "Lituya Bay Megatsunami": {
+      "source_value_text": "1720",
+      "source_unit": "ft",
+      "source_locator": "Miller (1960), USGS Professional Paper 354-C, maximum 1958 trimline elevation",
+      "conversion_note": "1720 ft × 0.3048 m/ft, rounded to meters.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "maximum tsunami run-up above sea level"
+      }
+    },
+    "Mount Everest": {
+      "source_value_text": "8848.86",
+      "source_unit": "m",
+      "source_locator": "2020 China–Nepal joint summit elevation, documented by the survey team",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "elevation to the snow-covered summit above the shared vertical datum"
+      }
+    },
+    "Mariana Trench": {
+      "source_value_text": "10935 ± 6",
+      "source_unit": "m",
+      "source_locator": "Greenaway et al. (2021), abstract and §4.3, eastern basin of Challenger Deep",
+      "derivation_note": "",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "Pressure-derived maximum observed depth of Challenger Deep below mean sea level"
+      },
+      "source_basis": "Deepest observed seafloor below mean sea level in the eastern basin, 95% uncertainty."
+    },
+    "Karman Line": {
+      "source_value_text": "100",
+      "source_unit": "km",
+      "source_locator": "FAI 100 km altitude boundary for astronautics",
+      "conversion_note": "Multiply by 1000 m/km.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "FAI convention for the altitude boundary of astronautics"
+      }
+    },
+    "Suez Canal": {
+      "source_value_text": "193.30",
+      "source_unit": "km",
+      "source_locator": "Suez Canal Authority, Canal Characteristics, total length",
+      "conversion_note": "Multiply by 1000 m/km.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "total navigable canal length as reported by the operator"
+      }
+    },
+    "Appalachian Trail": {
+      "source_value_text": "2197.4",
+      "source_unit": "mi",
+      "source_locator": "Appalachian Trail Conservancy, official 2024 mileage",
+      "conversion_note": "2197.4 mi × 1609.344 m/mi, rounded to 0.1 km.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "2024 cumulative footpath mileage"
+      }
+    },
+    "Geostationary Orbit": {
+      "source_value_text": "about 35786",
+      "source_unit": "km",
+      "source_locator": "NOAA CoastWatch geostationary orbit definition and nominal altitude",
+      "conversion_note": "Multiply by 1000 m/km.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "nominal altitude above the equator of a circular geostationary orbit"
+      }
+    },
+    "Gamma Ray Wavelength": {
+      "source_value_text": "about 1.173",
+      "source_unit": "MeV",
+      "source_locator": "NIST Journal of Research vol. 88 no. 3, cobalt-60 1.173 MeV line",
+      "derivation_note": "Use λ = hc/E for an energy near 1.173 MeV and round.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "vacuum wavelength of the lower-energy gamma-ray line in the cobalt-60 cascade"
+      }
+    },
+    "X-ray Wavelength": {
+      "source_value_text": "0.15405925",
+      "source_unit": "nm",
+      "source_locator": "NIST measurement of the copper K-alpha spectrum, Cu Kα₁ line",
+      "conversion_note": "Multiply nm by 1e-9 m/nm.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "representative wavelength of the copper K-alpha 1 X-ray line"
+      }
+    },
+    "UV Wavelength": {
+      "source_value_text": "253.7",
+      "source_unit": "nm",
+      "source_locator": "CDC environmental infection control guideline, ultraviolet germicidal irradiation",
+      "conversion_note": "Multiply nm by 1e-9 m/nm.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "nominal low-pressure mercury ultraviolet emission line"
+      }
+    },
+    "Infrared Wavelength": {
+      "source_value_text": "2.897771955e-3; 310",
+      "source_unit": "m K; K",
+      "source_locator": "2022 CODATA, Wien wavelength displacement constant; representative temperature",
+      "derivation_note": "Divide the Wien wavelength displacement constant by 310 K and round.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "wavelength of peak blackbody spectral radiance per unit wavelength at 310 K"
+      }
+    },
+    "Microwave Wavelength": {
+      "source_value_text": "2.45",
+      "source_unit": "GHz",
+      "source_locator": "FDA, home microwave oven radio frequency",
+      "derivation_note": "Divide the vacuum speed of light by 2.45e9 Hz and round.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "free-space wavelength at a representative microwave oven frequency"
+      }
+    },
+    "Radio Wavelength": {
+      "source_value_text": "100",
+      "source_unit": "MHz",
+      "source_locator": "Selected example in the 88–108 MHz FM band defined by 47 CFR § 73.201",
+      "derivation_note": "Divide the vacuum speed of light by 100 MHz and round.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "free-space wavelength of an illustrative 100 MHz radio signal"
+      }
+    },
+    "Fermi Bubbles": {
+      "source_value_text": "about 25000",
+      "source_unit": "ly",
+      "source_locator": "NASA discovery announcement and Su, Slatyer and Finkbeiner (2010), Fig. 1 and angular extent",
+      "derivation_note": "Add the representative heights of both lobes and convert light-years to meters.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "approximate full north-to-south extent of the gamma-ray bubbles"
+      },
+      "source_basis": "Approximate combined north-to-south span of the gamma-ray lobes, about 25,000 light-years on each side."
+    },
+    "Deimos": {
+      "source_value_text": "6.2 ± 0.24",
+      "source_unit": "km",
+      "source_locator": "JPL Solar System Dynamics, Planetary Satellite Physical Parameters, Satellites of Mars, mean radius",
+      "derivation_note": "2 × 6.2 km = 12.4 km.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "Mean diameter of Deimos"
+      },
+      "source_basis": "Twice the tabulated mean radius of Deimos."
+    },
+    "Human Platelet": {
+      "source_value_text": "2–4",
+      "source_unit": "µm",
+      "source_locator": "Histology Guide, Human Blood Smear MH-033hr, platelet description",
+      "derivation_note": "2.5 µm is a representative value within the reported 2–4 µm interval.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "representative diameter of a resting human platelet"
+      }
+    },
+    "Grain of Sand": {
+      "source_value_text": "1",
+      "source_unit": "mm",
+      "source_locator": "USGS sediment nomenclature, boundary between coarse and very coarse sand",
+      "derivation_note": "Choose the 1 mm grain-size boundary as a representative length.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "nominal example at the Wentworth coarse/very coarse sand boundary"
+      }
+    },
+    "Rafflesia": {
+      "source_value_text": "up to 1",
+      "source_unit": "m",
+      "source_locator": "Royal Botanic Gardens, Kew, Rafflesia arnoldi plant profile",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "approximate maximum diameter of one open flower"
+      }
+    },
+    "Butterfly Wingspan": {
+      "source_value_text": "3.5–4",
+      "source_unit": "in",
+      "source_locator": "U.S. Fish and Wildlife Service, butterfly migration identification, monarch wingspan",
+      "derivation_note": "Round about four inches to 0.10 m.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "representative adult monarch wingspan"
+      }
+    },
+    "Blue Whale": {
+      "source_value_text": "up to roughly 110 in the Antarctic, about 90 in the North Atlantic and North Pacific",
+      "source_unit": "ft",
+      "source_locator": "NOAA Fisheries, Blue Whale, Appearance",
+      "derivation_note": "30 m lies within the reported range for large Antarctic blue whales and is below the approximate 110 ft upper limit.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "representative length of a large Antarctic blue whale"
+      }
+    },
+    "Arecibo Telescope": {
+      "source_value_text": "305",
+      "source_unit": "m",
+      "source_locator": "National Science Foundation, Arecibo Observatory Fact Sheet, historic telescope",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "outside diameter of the original fixed spherical reflector"
+      }
+    },
+    "Prelude FLNG": {
+      "source_value_text": "488",
+      "source_unit": "m",
+      "source_locator": "Shell Australia, Prelude overview, overall dimensions",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "overall hull length of the floating natural-gas facility"
+      }
+    },
+    "Chicxulub Crater": {
+      "source_value_text": "about 180",
+      "source_unit": "km",
+      "source_locator": "Pilkington, Hildebrand and Ortiz-Alemán (1994), abstract and crater-structure interpretation",
+      "conversion_note": "Multiply km by 1000 m/km.",
+      "value_type": "measured",
+      "qualifiers": {
+        "measurement": "approximate rim diameter of the buried Chicxulub impact structure"
+      },
+      "source_basis": "Approximate structural diameter inferred from drill holes, gravity, magnetic data and seismic reflections."
+    },
+    "Sirius B": {
+      "source_value_text": "0.008098",
+      "source_unit": "nominal solar radii",
+      "source_locator": "Bond et al. (2017), section 8.1",
+      "derivation_note": "Double the radius and multiply by 695700000 m per nominal solar radius. Round to three significant figures.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "inferred white dwarf diameter"
+      }
+    },
+    "Proxima Centauri Diameter": {
+      "source_value_text": "0.1542 ± 0.0045",
+      "source_unit": "nominal solar radii",
+      "source_locator": "Kervella et al. (2017), stellar radius from absolute K-band magnitude",
+      "derivation_note": "Double the radius and multiply by 695700000 m per nominal solar radius.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "inferred photospheric diameter"
+      }
+    },
+    "Vega Diameter": {
+      "source_value_text": "2.726",
+      "source_unit": "nominal solar radii",
+      "source_locator": "Monnier et al. (2012), Table 2, concordance-model equatorial radius",
+      "derivation_note": "Double the equatorial radius and multiply by 695700000 m per nominal solar radius, then round.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "modeled photospheric equatorial diameter"
+      }
+    },
+    "Proxima Centauri": {
+      "source_value_text": "about 1.30",
+      "source_unit": "pc",
+      "source_locator": "Kervella et al. (2017), adopted trigonometric parallax for Proxima Centauri",
+      "derivation_note": "Invert the approximately 0.77 arcsecond parallax to give about 1.30 pc, then convert to meters and round.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "approximate distance from the Sun to Proxima Centauri"
+      }
+    },
+    "Distance to Sirius": {
+      "source_value_text": "about 0.38",
+      "source_unit": "arcsecond",
+      "source_locator": "Bond et al. (2017), adopted parallax of the Sirius system",
+      "derivation_note": "Invert the parallax of about 0.38 arcsecond to obtain about 2.64 pc or 8.6 light-years.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "approximate distance from the Sun to Sirius"
+      }
+    },
+    "Bootes Void": {
+      "source_value_text": "approximately 62",
+      "source_unit": "Mpc",
+      "source_locator": "Kirshner et al. (1987), historical void radius at H₀ = 50 km/s/Mpc",
+      "derivation_note": "Double the 62 Mpc radius and convert to meters.",
+      "value_type": "derived",
+      "qualifiers": {
+        "measurement": "historical diameter of the Boötes underdensity at the authors’ adopted Hubble constant"
+      }
+    },
+    "Honeybee": {
+      "qualifiers": {
+        "measurement": "Representative western honeybee worker body length."
+      },
+      "source_value_text": "11–15",
+      "source_unit": "mm",
+      "source_locator": "UC Riverside entomology, worker caste; 12.5 mm is an example within the stated range."
+    },
+    "Basketball": {
+      "qualifiers": {
+        "measurement": "Diameter near the low end of the size-7 circumference tolerance."
+      },
+      "source_value_text": "750–770 mm circumference",
+      "source_locator": "FIBA, Official Basketball Rules 2024 Equipment §2.4, Table 1. 750 mm divided by π rounds to 239 mm."
+    },
+    "Silicon Wafer": {
+      "qualifiers": {
+        "measurement": "Nominal wafer diameter before the small orientation notch is considered."
+      },
+      "source_value_text": "300",
+      "source_unit": "mm",
+      "source_locator": "Silicon Valley Microelectronics, SV031, nominal wafer diameter."
+    },
+    "Elephant Bird Egg": {
+      "qualifiers": {
+        "measurement": "Approximate long axis of a large elephant bird egg."
+      },
+      "source_value_text": "up to 34",
+      "source_unit": "cm",
+      "source_locator": "Canterbury Museum specimen AV14646 account and reported upper size; 33 cm is a representative large egg."
+    },
+    "Komodo Dragon": {
+      "qualifiers": {
+        "measurement": "Representative adult male snout-to-tail length."
+      },
+      "source_value_text": "about 2.6",
+      "source_unit": "m",
+      "source_locator": "Smithsonian National Zoo Komodo dragon care account gives males up to about 3 m; 2.6 m is an adult male example."
+    },
+    "African Bush Elephant": {
+      "qualifiers": {
+        "measurement": "Ground-to-shoulder height of an adult African savanna elephant."
+      },
+      "source_value_text": "about 3.2",
+      "source_unit": "m",
+      "source_locator": "San Diego Zoo Wildlife Alliance, adult African savanna elephant shoulder heights. Select a representative 3.2 m."
+    },
+    "Giraffe Height": {
+      "qualifiers": {
+        "measurement": "Ground-to-head height for a tall adult giraffe."
+      },
+      "source_value_text": "5.5",
+      "source_unit": "m",
+      "source_locator": "Smithsonian Movement of Life field project, reported representative tall adult giraffe height."
+    },
+    "Lolong the Crocodile": {
+      "qualifiers": {
+        "measurement": "Measured total length along the dorsal midline of Lolong"
+      },
+      "source_value_text": "6.17",
+      "source_unit": "m",
+      "source_locator": "Britton, Whitaker and Whitaker (2012), Herpetological Review 43(4), Table 1, Method A",
+      "source_basis": "Dorsal midline tape measurement from snout tip to tail tip, following the contours of the skull and tail."
+    },
+    "Boeing 747-8": {
+      "qualifiers": {
+        "measurement": "Overall nose-to-tail length."
+      },
+      "source_value_text": "about 76.3",
+      "source_unit": "m",
+      "source_locator": "Boeing D6-58326-3, 747-8 Intercontinental airplane characteristics, §2. General arrangement gives aircraft length to drawing precision."
+    },
+    "Hyperion": {
+      "qualifiers": {
+        "measurement": "Ground-to-crown height of Hyperion at the reported survey."
+      },
+      "source_value_text": "116.2",
+      "source_unit": "m",
+      "source_locator": "Guinness record for the named coast redwood; the 116.2 m figure is the recorded height reported by this edition of the listing."
+    },
+    "Great Pyramid of Giza": {
+      "qualifiers": {
+        "measurement": "Reconstructed height from base to the original apex."
+      },
+      "source_value_text": "5776 ± 7",
+      "source_locator": "Flinders Petrie (1883), chapter 7, Casing of the Pyramid, p. 42",
+      "source_basis": "Original apex height inferred from the casing slope and average base width.",
+      "source_unit": "in",
+      "derivation_note": "Petrie gives 5776 in, approximately 146.71 m. The retained 146.6 m reconstruction is within his uncertainty."
+    },
+    "Hindenburg": {
+      "qualifiers": {
+        "measurement": "Length of the airship along its main axis."
+      },
+      "source_value_text": "about 803.8",
+      "source_unit": "ft",
+      "source_locator": "U.S. Department of Commerce investigation, Dimension Capacities, Other Characteristics. Conversion rounds to 245 m."
+    },
+    "Titanic": {
+      "qualifiers": {
+        "measurement": "Overall length from bow to stern."
+      },
+      "source_value_text": "882.6",
+      "source_unit": "ft",
+      "source_locator": "1912 United States Senate inquiry, general particulars of the ship; the rounded conversion is about 269 m. Other published overall-length particulars give 882 ft 9 in."
+    },
+    "Ever Given": {
+      "qualifiers": {
+        "measurement": "Overall hull length."
+      },
+      "source_value_text": "399.98",
+      "source_unit": "m",
+      "source_locator": "Panama Maritime Authority marine safety investigation, vessel particulars, length overall.",
+      "value_type": "measured"
+    },
+    "FAST Radio Telescope": {
+      "qualifiers": {
+        "measurement": "Full diameter of the reflector opening."
+      },
+      "source_value_text": "500",
+      "source_unit": "m",
+      "source_locator": "Nan et al., FAST project description, §3.2, spherical reflector aperture. The actively illuminated aperture is about 300 m."
+    },
+    "Burj Khalifa": {
+      "qualifiers": {
+        "measurement": "Height to architectural top."
+      },
+      "source_value_text": "828",
+      "source_unit": "m",
+      "source_locator": "CTBUH measurement from drawings submitted by the owner; architectural height includes the spire."
+    },
+    "Angel Falls": {
+      "qualifiers": {
+        "measurement": "Historical total drop of Kerepakupai Merú."
+      },
+      "source_value_text": "979",
+      "source_unit": "m",
+      "source_locator": "Guinness record account citing the 1949 survey. The largest individual plunge is 807 m."
+    },
+    "Meteor Crater": {
+      "qualifiers": {
+        "measurement": "Approximate rim-to-rim width."
+      },
+      "source_value_text": "about 1.2",
+      "source_unit": "km",
+      "source_locator": "USGS Open-File Report 2024–1062, site description; the rim varies with direction."
+    },
+    "Mount Thor Cliff": {
+      "qualifiers": {
+        "measurement": "Approximate height of the main west face above its base."
+      },
+      "source_value_text": "about 1,250",
+      "source_unit": "m",
+      "source_locator": "Absolute End expedition account, American Alpine Journal (2003), estimate for the main west face."
+    },
+    "Victoria Falls": {
+      "qualifiers": {
+        "measurement": "Total width across the falls."
+      },
+      "source_value_text": "1,708",
+      "source_unit": "m",
+      "source_locator": "UNESCO World Heritage statement, criterion vii, width of the curtain across all cataracts."
+    },
+    "Comet 67P": {
+      "qualifiers": {
+        "measurement": "Approximate maximum long-axis extent of the two-lobed nucleus."
+      },
+      "source_value_text": "4.34 ± 0.02",
+      "source_unit": "km",
+      "source_locator": "ESA Rosetta archive, shape model characteristics, long principal-axis extent of the Shap5 SPC model, rounded."
+    },
+    "Mount Kilimanjaro": {
+      "qualifiers": {
+        "measurement": "Uhuru Peak elevation above sea level."
+      },
+      "source_value_text": "5,895",
+      "source_unit": "m",
+      "source_locator": "Tanzania National Parks, Kibo summit elevation."
+    },
+    "Kola Superdeep Borehole": {
+      "qualifiers": {
+        "measurement": "Reported deepest drilled interval of the Kola SG-3 well."
+      },
+      "source_value_text": "12,262",
+      "source_unit": "m",
+      "source_locator": "Kola SG-3 borehole geothermal measurements, reported total well depth."
+    },
+    "Strait of Gibraltar": {
+      "qualifiers": {
+        "measurement": "Representative shore-to-shore width at the constriction."
+      },
+      "source_value_text": "about 14",
+      "source_unit": "km",
+      "source_locator": "NASA MODIS image caption, approximate narrow crossing between Spain and Morocco; shoreline and endpoints affect the figure."
+    },
+    "Manhattan Island": {
+      "qualifiers": {
+        "measurement": "Approximate long-axis length of the island."
+      },
+      "source_value_text": "13.4",
+      "source_unit": "mi",
+      "source_locator": "New York City Department of City Planning, approximate full length of the island. Conversion rounds to 21.6 km."
+    },
+    "Eros": {
+      "qualifiers": {
+        "measurement": "Long-axis extent of the elongated asteroid."
+      },
+      "source_value_text": "34.4",
+      "source_unit": "km",
+      "source_locator": "NASA spacecraft asteroid fact sheet, longest of the three listed NEAR dimensions."
+    },
+    "Channel Tunnel": {
+      "qualifiers": {
+        "measurement": "Approximate end-to-end tunnel route length."
+      },
+      "source_value_text": "about 50.5",
+      "source_unit": "km",
+      "source_locator": "Getlink tunnel operator, route length between terminals. The OpenStreetMap surveyed-alignment representation is documented separately in route-models.md."
+    },
+    "Panama Canal": {
+      "qualifiers": {
+        "measurement": "Approximate ocean-to-ocean length along the navigation route."
+      },
+      "source_value_text": "approximately 80",
+      "source_unit": "km",
+      "source_locator": "Panama Canal Authority, from the Atlantic to the Pacific.",
+      "value_type": "derived"
+    },
+    "Vesta": {
+      "qualifiers": {
+        "measurement": "Representative volume-equivalent diameter."
+      },
+      "source_value_text": "525.4",
+      "source_unit": "km",
+      "source_locator": "Table of physical parameters, citing Konopliv et al. (2014) for Vesta. Other shape reconstructions give slightly different diameters."
+    },
+    "Lake Tanganyika": {
+      "qualifiers": {
+        "measurement": "Maximum span along the long axis in the FAO report."
+      },
+      "source_value_text": "673",
+      "source_unit": "km",
+      "source_locator": "FAO Lake Tanganyika Research, scientific sampling programme 1992–98, map statistics gives maximum length."
+    },
+    "Ceres": {
+      "qualifiers": {
+        "measurement": "Volume-equivalent diameter from the Dawn shape model."
+      },
+      "source_value_text": "469.72 km radius",
+      "source_locator": "Park et al., Dawn stereophotoclinometry. Twice the mean radius is 939.44 km, rounded to 939.4 km."
+    },
+    "San Andreas Fault": {
+      "qualifiers": {
+        "measurement": "Approximate length of the principal fault trace."
+      },
+      "source_value_text": "more than 1,100",
+      "source_unit": "km",
+      "source_locator": "USGS description of the main fault. The catalog's roughly 1,200 km is an approximate main-trace figure; strands and endpoints change the total."
+    },
+    "Typhoon Tip": {
+      "qualifiers": {
+        "measurement": "Estimated diameter of gale-force winds on October 12, 1979."
+      },
+      "source_value_text": "2,220",
+      "source_unit": "km",
+      "source_locator": "Joint Typhoon Warning Center, 1979 Annual Tropical Cyclone Report, Typhoon Tip storm account, diameter of gale-force winds."
+    },
+    "Great Barrier Reef": {
+      "qualifiers": {
+        "measurement": "Approximate end-to-end length of the reef system."
+      },
+      "source_value_text": "about 2,300",
+      "source_unit": "km",
+      "source_locator": "Great Barrier Reef Marine Park Authority, geographic extent along the Queensland coast."
+    },
+    "Eris": {
+      "qualifiers": {
+        "measurement": "Disk diameter inferred from the widths and timings of stellar occultation chords."
+      },
+      "source_value_text": "2,326 ± 12",
+      "source_unit": "km",
+      "source_locator": "Sicardy et al. (2011), stellar occultation by Eris."
+    },
+    "Earth's Inner Core": {
+      "qualifiers": {
+        "measurement": "Diameter of the solid inner core in PREM."
+      },
+      "source_value_text": "1,221.5 km radius",
+      "source_locator": "Dziewonski and Anderson (1981), Preliminary Reference Earth Model. Twice the model inner-core boundary radius.",
+      "value_type": "derived"
+    },
+    "Valles Marineris": {
+      "qualifiers": {
+        "measurement": "Approximate end-to-end span of the canyon system."
+      },
+      "source_value_text": "about 4,000",
+      "source_unit": "km",
+      "source_locator": "NASA mission descriptions, Mars Odyssey THEMIS mosaic caption; includes the western extension through Noctis Labyrinthus."
+    },
+    "Contiguous US Longest Distance": {
+      "qualifiers": {
+        "measurement": "Longest tested sampled great circle inside the modeled outline from Florida to Washington."
+      },
+      "source_value_text": "4,417.2159",
+      "source_unit": "km",
+      "source_locator": "Natural Earth 1:10m admin-0 outline v5.1.2; method and endpoints in content/visualizations/models/sources/route-models.md.",
+      "value_type": "derived",
+      "derivation_note": "WGS84 coordinates sampled on the Natural Earth outline. Calculate great-circle distance on a 6371.0088 km sphere and round to the nearest meter."
+    },
+    "Sahara": {
+      "qualifiers": {
+        "measurement": "Approximate west–east extent, rather than a fixed survey line."
+      },
+      "source_value_text": "about 4,800",
+      "source_unit": "km",
+      "source_locator": "North African aquifer and remote-sensing study, geographic introduction, Atlantic Ocean to Red Sea."
+    },
+    "Trans-Siberian Railway": {
+      "qualifiers": {
+        "measurement": "Official rail mileage along the Moscow–Vladivostok route."
+      },
+      "source_value_text": "about 9,288",
+      "source_unit": "km",
+      "source_locator": "Russian University of Transport, Trans-Siberian line account, 9,288.2 km. The retained catalog estimate differs by less than 1 km; the simplified OSM trace is a separate measurement."
+    },
+    "Great Red Spot": {
+      "qualifiers": {
+        "measurement": "Historical east–west width of the Great Red Spot in April 2017."
+      },
+      "source_value_text": "16,350",
+      "source_unit": "km",
+      "source_locator": "JPL Juno mission report, width as of April 3, 2017",
+      "source_basis": "Width across the Jovian storm on the date cited by the mission team."
+    },
+    "Saturn's Hexagon": {
+      "qualifiers": {
+        "measurement": "Approximate width across the jet pattern surrounding Saturn's north pole."
+      },
+      "source_value_text": "about 25,000",
+      "source_unit": "km",
+      "source_locator": "Cassini imaging team, approximate overall width of the northern polar jet pattern."
+    },
+    "Saturn's Rings": {
+      "qualifiers": {
+        "measurement": "Nominal diameter of the dense F-ring core orbit"
+      },
+      "source_value_text": "140224",
+      "source_locator": "NASA PDS Ring-Moon Systems Node, Vital Statistics for Saturn’s Rings, F Ring row",
+      "source_basis": "Twice the nominal semimajor axis of the dense core of the F ring.",
+      "source_unit": "km",
+      "derivation_note": "Double 140,224 km and convert to meters. The F ring is eccentric, so its local radius varies."
+    },
+    "TRAPPIST-1 System": {
+      "qualifiers": {
+        "measurement": "Diameter of the orbit of the outermost known planet in the cited fit."
+      },
+      "source_value_text": "0.0619 au semimajor axis",
+      "source_locator": "Agol et al. (2021), photodynamical orbit fit, TRAPPIST-1 h. Twice the outermost planet's semimajor axis sets the displayed system span."
+    },
+    "Sagittarius A* Event Horizon": {
+      "qualifiers": {
+        "measurement": "Coordinate diameter for a nonrotating black hole with the fitted mass"
+      },
+      "source_value_text": "4.152 ± 0.014",
+      "source_locator": "GRAVITY Collaboration (2019), Table 1, noise model fit; IAU 2015 Resolution B3 nominal solar mass parameter",
+      "source_basis": "Schwarzschild diameter for the mass from the 2019 GRAVITY fit used in the existing model.",
+      "source_unit": "million solar masses",
+      "derivation_note": "D = 4GM/c²; use the IAU nominal solar GM and round to 24.52 million km."
+    },
+    "Alpha Centauri A-B Orbit": {
+      "qualifiers": {
+        "measurement": "Major-axis width of the relative orbit, which describes the position of B with A held fixed."
+      },
+      "source_value_text": "23.4",
+      "source_unit": "au",
+      "source_locator": "Mt John Alpha Centauri Project orbital elements. Twice the semimajor axis is 46.8 au. The model follows a separate orbital fit with a full width about 1.6% greater."
+    },
+    "TON 618 Event Horizon": {
+      "qualifiers": {
+        "measurement": "Inferred event horizon diameter for a nonrotating approximation."
+      },
+      "source_value_text": "40.7 billion solar masses",
+      "source_locator": "Ge et al. (2019), high-redshift quasar black-hole estimates, TON 618. Use the nonrotating Schwarzschild diameter and round."
+    },
+    "Ring Nebula": {
+      "qualifiers": {
+        "measurement": "Approximate width of the main bright shell."
+      },
+      "source_value_text": "about 1 light-year",
+      "source_locator": "NASA Hubble team, Ring Nebula image release, size of the bright nebular ring."
+    },
+    "Barnard's Star Distance": {
+      "qualifiers": {
+        "measurement": "Heliocentric distance from trigonometric parallax."
+      },
+      "source_value_text": "about 547 mas parallax",
+      "source_locator": "Gaia DR3 4472832130942575872, listed by the NASA Exoplanet Archive. Inverse parallax gives about 5.96 light-years."
+    },
+    "Crab Nebula": {
+      "qualifiers": {
+        "measurement": "Approximate span of the visible supernova remnant."
+      },
+      "source_value_text": "about 11",
+      "source_unit": "light-years",
+      "source_locator": "Hubble mosaic release, approximate extent of the visible debris nebula."
+    },
+    "Pleiades": {
+      "qualifiers": {
+        "measurement": "Approximate tidal diameter of the cluster in this fit."
+      },
+      "source_value_text": "13.1 pc tidal radius",
+      "source_locator": "Raboud and Mermilliod (1998), inferred tidal radius; twice the radius gives about 85.5 light-years, rounded to 86. Other membership fits give a different boundary."
+    },
+    "Omega Centauri": {
+      "qualifiers": {
+        "measurement": "Representative outer span of the globular cluster."
+      },
+      "source_value_text": "about 150",
+      "source_unit": "light-years",
+      "source_locator": "NASA APOD describes a representative 150-light-year sphere containing the dense stellar population. Approximate span depends on the cluster's chosen outer limit."
+    },
+    "Tarantula Nebula": {
+      "qualifiers": {
+        "measurement": "Approximate span of the 30 Doradus nebular complex."
+      },
+      "source_value_text": "about 1,000",
+      "source_unit": "light-years",
+      "source_locator": "ESO Tarantula survey, extent of the full bright star-forming complex; catalog rounds to one significant figure in meters."
+    },
+    "Orion Arm": {
+      "qualifiers": {
+        "measurement": "Width of the heliocentric dust-map window within the Local Arm."
+      },
+      "source_value_text": "1,072",
+      "source_unit": "pc",
+      "source_locator": "Edenhofer et al. Cartesian dust reconstruction, sampled from -536 to +536 pc along each axis. See the Orion Arm model note. The selected width rounds to 3,500 light-years."
+    },
+    "Radcliffe Wave": {
+      "qualifiers": {
+        "measurement": "Length along the long axis of the Radcliffe Wave cloud sequence."
+      },
+      "source_value_text": "2.7",
+      "source_unit": "kpc",
+      "source_locator": "Alves et al. (2020), reported end-to-end span of the molecular cloud chain; convert to light-years and meters."
+    },
+    "Large Magellanic Cloud": {
+      "qualifiers": {
+        "measurement": "Diameter of the selected 9.86 kpc window through the bright stellar disk."
+      },
+      "source_value_text": "9.86 kpc display window",
+      "source_locator": "Van der Marel (2001), near-infrared star-count maps through and beyond the adopted window. The existing Gaia model selects stars inside this aperture, which is not a measured outer edge."
+    },
+    "Andromeda Galaxy Diameter": {
+      "qualifiers": {
+        "measurement": "Approximate visible major-axis diameter at the conventional blue surface brightness contour."
+      },
+      "source_value_text": "about 153,000",
+      "source_unit": "light-years",
+      "source_locator": "Stiele, X-ray Source Population Study of the Local Group Galaxy M 31, chapter 3, D25 ellipse. The exact value depends on the angular extent and adopted distance."
+    },
+    "Local Void": {
+      "qualifiers": {
+        "measurement": "Approximate span of the Local Void in the flow reconstruction."
+      },
+      "source_value_text": "about 60",
+      "source_unit": "Mpc",
+      "source_locator": "Tully et al. (2019), Cosmicflows-3 density and velocity reconstruction; use the approximate principal span for the irregular neighboring void."
+    },
+    "Tau Compton Wavelength": {
+      "source_basis": "Ordinary Compton wavelength h/(mc), calculated using the particle rest mass and exact h and c.",
+      "source_locator": "2022 CODATA recommended value, tau Compton wavelength",
+      "source_value_text": "6.97771 × 10^-16",
+      "source_unit": "m",
+      "qualifiers": {
+        "measurement": "Ordinary Compton wavelength using the particle rest mass",
+        "constants_release": "2022 CODATA"
+      }
+    },
+    "Proton Compton Wavelength": {
+      "source_basis": "Ordinary Compton wavelength h/(mc), calculated using the particle rest mass and exact h and c.",
+      "source_locator": "2022 CODATA recommended value, proton Compton wavelength",
+      "source_value_text": "1.32140985360 × 10^-15",
+      "source_unit": "m",
+      "qualifiers": {
+        "measurement": "Ordinary Compton wavelength using the particle rest mass",
+        "constants_release": "2022 CODATA"
+      }
+    },
+    "Muon Compton Wavelength": {
+      "source_basis": "Ordinary Compton wavelength h/(mc), calculated using the particle rest mass and exact h and c.",
+      "source_locator": "2022 CODATA recommended value, muon Compton wavelength",
+      "source_value_text": "1.173444110 × 10^-14",
+      "source_unit": "m",
+      "qualifiers": {
+        "measurement": "Ordinary Compton wavelength using the particle rest mass",
+        "constants_release": "2022 CODATA"
+      }
+    },
+    "Electron Compton Wavelength": {
+      "source_basis": "Ordinary Compton wavelength h/(mc), calculated using the particle rest mass and exact h and c.",
+      "source_locator": "2022 CODATA recommended value, electron Compton wavelength",
+      "source_value_text": "2.42631023538 × 10^-12",
+      "source_unit": "m",
+      "qualifiers": {
+        "measurement": "Ordinary Compton wavelength using the particle rest mass",
+        "constants_release": "2022 CODATA"
+      }
+    },
+    "Muonic Hydrogen Atom": {
+      "source_basis": "Bohr diameter of muonic hydrogen in the ground state, including the motion of the proton.",
+      "source_locator": "Pohl et al. (2010), muonic hydrogen experiment. CODATA 2022, muon–electron mass ratio and Bohr radius.",
+      "source_value_text": "206.7682827",
+      "source_unit": "electron masses",
+      "derivation_note": "Multiply twice the Bohr radius by the electron mass divided by the muon–proton reduced mass.",
+      "qualifiers": {
+        "measurement": "Ground-state Bohr diameter of muonic hydrogen using the reduced mass"
+      }
+    },
+    "Mitochondrion": {
+      "source_basis": "Length of one reconstructed mitochondrion from an immortalized human T cell.",
+      "source_locator": "Heinrich et al. (2021), associated OpenOrganelle jrc_jurkat-1 mitochondrial segmentation, object 265 and local model source note",
+      "source_value_text": "4.28",
+      "source_unit": "µm",
+      "qualifiers": {
+        "measurement": "Approximate end-to-end extent of the selected mitochondrial segmentation"
+      },
+      "derivation_note": "Round the longest of the three extents of object 265 in labels/mito_seg/s0 in native physical units."
+    },
+    "Virus": {
+      "source_basis": "Mean diameter of the membrane-enclosed body across the sampled virions.",
+      "source_locator": "Ke et al. (2020), Fig. 1b, cryo-electron tomograms: 91 ± 11 nm for 179 virions from VeroE6 cells",
+      "source_value_text": "91 ± 11",
+      "source_unit": "nm",
+      "conversion_note": "Multiply the mean by 1e-9 m/nm.",
+      "qualifiers": {
+        "measurement": "Mean SARS-CoV-2 membrane envelope diameter excluding projecting spikes"
+      }
+    },
+    "Fruit Fly Brain": {
+      "source_basis": "Approximate transverse span of the reconstructed adult Drosophila brain, including both optic lobes.",
+      "source_locator": "Schlegel and Jefferis, FlyWire release 783 skeleton deposit, sk_lod1_783_healed_ds2.parquet, and repository flybrain source note",
+      "source_value_text": "about 800",
+      "source_unit": "µm",
+      "qualifiers": {
+        "measurement": "Approximate left-to-right span across both optic lobes"
+      }
+    },
+    "Neuron": {
+      "source_basis": "Approximate longest extent of the traced axon and dendrites in one preserved rat cortical projection neuron.",
+      "source_locator": "NeuroMorpho.Org, Feldmeyer archive, NMO_109111, BC140212B_21 standardized SWC and local source note",
+      "source_value_text": "about 800",
+      "source_unit": "µm",
+      "qualifiers": {
+        "measurement": "Approximate spatial span of the preserved trace in the slice"
+      }
+    },
+    "Smartphone": {
+      "source_basis": "Manufacturer-specified height of the iPhone 16 chassis.",
+      "source_locator": "Apple iPhone 16 technical specifications, Size and Weight",
+      "source_value_text": "147.6",
+      "source_unit": "mm",
+      "qualifiers": {
+        "measurement": "Overall chassis height of the iPhone 16"
+      }
+    },
+    "Vivian Hailstone": {
+      "source_basis": "Maximum measured diameter of the preserved Vivian hailstone.",
+      "source_locator": "National Weather Service Aberdeen, Vivian Hailstone, official diameter measured 23 July 2010",
+      "source_value_text": "8.0",
+      "source_unit": "in",
+      "conversion_note": "Multiply by 0.0254 m/in.",
+      "qualifiers": {
+        "measurement": "Maximum measured preserved diameter"
+      }
+    },
+    "Wandering Albatross": {
+      "source_basis": "Wingtip-to-wingtip span of one captured male in the Tasman Sea.",
+      "source_locator": "Guinness record for the largest living bird wingspan, entry for the USNS Eltanin observation on 18 September 1965",
+      "source_value_text": "3.63",
+      "source_unit": "m",
+      "qualifiers": {
+        "measurement": "Recorded span of the 1965 specimen with both wings spread"
+      }
+    },
+    "Giant Pacific Octopus": {
+      "source_basis": "Upper end of the aquarium’s reported 12–14 ft relaxed tip-to-tip adult range.",
+      "source_locator": "Seattle Aquarium, Giant Pacific Octopus, adult arm span account",
+      "source_value_text": "12–14",
+      "source_unit": "ft",
+      "conversion_note": "14 ft is 4.2672 m, rounded to 4.3 m.",
+      "qualifiers": {
+        "measurement": "Representative adult arm span from tip to opposite tip"
+      }
+    },
+    "Sperm Whale": {
+      "source_basis": "Reported approximate length of a mature male.",
+      "source_locator": "NOAA Fisheries, Sperm Whale, Appearance, large adult male length reference",
+      "source_value_text": "52",
+      "source_unit": "ft",
+      "conversion_note": "Multiply by 0.0254 m/ft. The input is an approximate biological benchmark.",
+      "qualifiers": {
+        "measurement": "Representative adult male total length"
+      }
+    },
+    "Golden Gate Bridge Main Span": {
+      "source_basis": "Distance between the centers of the two main suspension towers.",
+      "source_locator": "Golden Gate Bridge District, Design and Construction Stats, main span",
+      "source_value_text": "4,200",
+      "source_unit": "ft",
+      "conversion_note": "4,200 ft equals 1280.16 m, rounded to 1280 m.",
+      "qualifiers": {
+        "measurement": "Tower-to-tower main suspension span"
+      }
+    },
+    "Lake Baikal Depth": {
+      "source_basis": "Maximum mapped depth below the lake surface, measured from bathymetric soundings.",
+      "source_locator": "De Batist et al., Computer-based bathymetric map of Lake Baikal, Table 2, Central basin, INTAS maximum depth",
+      "source_value_text": "1642",
+      "source_unit": "m",
+      "qualifiers": {
+        "measurement": "Maximum mapped water depth"
+      }
+    },
+    "Large Hadron Collider Ring": {
+      "source_basis": "Circumference along the nominal circulating beam path.",
+      "source_locator": "CERN LHC Design Report, Vol. I, Table 2.1, machine geometry",
+      "source_value_text": "26658.883",
+      "source_unit": "m",
+      "derivation_note": "Round the design circumference to the nearest meter.",
+      "qualifiers": {
+        "measurement": "Design circumference of the LHC beam ring"
+      }
+    },
+    "ISS Orbital Altitude": {
+      "source_basis": "Rounded typical altitude above Earth; orbital height varies between reboosts.",
+      "source_locator": "NASA International Space Station overview, typical orbital altitude",
+      "source_value_text": "about 250",
+      "source_unit": "mi",
+      "conversion_note": "250 international miles equals 402,336 m.",
+      "qualifiers": {
+        "measurement": "Representative height above Earth during low Earth orbit"
+      }
+    },
+    "Grand Canyon Length": {
+      "source_basis": "River distance along the Colorado through the Grand Canyon.",
+      "source_locator": "National Park Service, Grand Canyon FAQs, river miles from Lees Ferry to Grand Wash Cliffs",
+      "source_value_text": "277",
+      "source_unit": "mi",
+      "conversion_note": "Use the National Park Service’s rounded equivalent of 446 km.",
+      "qualifiers": {
+        "measurement": "Along-river distance from Lees Ferry to the Grand Wash Cliffs"
+      }
+    },
+    "James Webb Space Telescope Orbit": {
+      "source_basis": "Earth-to-L2 separation used as a characteristic Earth-to-Webb distance.",
+      "source_locator": "NASA Webb Orbit, nominal Sun–Earth L2 distance from Earth",
+      "source_value_text": "1.5 million",
+      "source_unit": "km",
+      "conversion_note": "Multiply by 1,000 m/km.",
+      "qualifiers": {
+        "measurement": "Nominal Earth-to-Sun–Earth L2 separation"
+      }
+    },
+    "Sun-Galactic Center Distance": {
+      "source_basis": "Geometric distance inferred by jointly fitting angular astrometry and line-of-sight velocities of the star S2.",
+      "source_locator": "GRAVITY Collaboration (2019), Table 1, noise-model distance fit",
+      "source_value_text": "8178 ± 13 statistical ± 22 systematic",
+      "source_unit": "pc",
+      "conversion_note": "Multiply by 3.085677581491367e16 m/pc.",
+      "qualifiers": {
+        "measurement": "Distance from the Sun to the central black hole inferred from the orbit of S2"
+      }
+    },
+    "Milky Way Central Bar": {
+      "source_basis": "Twice the long bar’s inferred half-length along its major axis.",
+      "source_locator": "Wegg, Gerhard and Portail (2015), two-component long-bar models and abstract",
+      "source_value_text": "5.0 ± 0.2",
+      "source_unit": "kpc",
+      "derivation_note": "Double the half-length and convert from kpc to meters.",
+      "qualifiers": {
+        "measurement": "Approximate major-axis length of the central stellar bar"
+      }
+    },
+    "IC 1101": {
+      "source_basis": "Twice the major-axis radius at the strongest joint change in color, surface brightness and stellar mass density.",
+      "source_locator": "Marrero-de la Rosa et al. (2026 preprint), §§4–5, main-body edge radius from deep imaging of Abell 2029",
+      "source_value_text": "about 260",
+      "source_unit": "kpc",
+      "derivation_note": "Double the fiducial edge radius and convert 520 kpc to meters.",
+      "qualifiers": {
+        "measurement": "Major-axis diameter of the main stellar body at the authors’ chosen profile break"
+      }
+    },
+    "Baryon Acoustic Oscillation Scale": {
+      "source_basis": "Present-epoch comoving sound-horizon scale at the baryon drag epoch in the Planck baseline cosmology.",
+      "source_locator": "Planck Collaboration VI (2018 release; published 2020), base ΛCDM, sound horizon at the baryon drag epoch, r_drag",
+      "source_value_text": "147.09 ± 0.26",
+      "source_unit": "Mpc",
+      "conversion_note": "Multiply by 3.085677581491367e22 m/Mpc.",
+      "qualifiers": {
+        "measurement": "Comoving sound horizon at the baryon drag epoch"
+      }
+    },
+    "El Reno Tornado": {
+      "source_basis": "Maximum estimated cross-track width, determined using the damage survey and OU RaXPol mobile radar.",
+      "source_locator": "National Weather Service Norman, May 31–June 1, 2013 event, El Reno tornado survey",
+      "source_value_text": "2.6",
+      "source_unit": "mi",
+      "conversion_note": "Multiply by 1609.344 m/mi. The input value has two significant figures.",
+      "qualifiers": {
+        "measurement": "Maximum surveyed width of the 31 May 2013 El Reno tornado"
+      }
+    },
+    "Mauna Kea": {
+      "source_basis": "Sum of 4,205 m above sea level and 6,006 m of submarine relief to the selected base.",
+      "source_locator": "USGS Volcano Hazards Program, How big are Hawaiian volcanoes?, Mauna Kea summit and submarine base",
+      "source_value_text": "10211",
+      "source_unit": "m",
+      "qualifiers": {
+        "measurement": "Approximate relief from submarine base to summit"
+      }
+    },
+    "Hunga Tonga Eruption Plume": {
+      "source_basis": "Maximum observed altitude of the overshooting plume top in the January 15, 2022 eruption.",
+      "source_locator": "Proud et al. (2022), abstract and maximum plume height from three-satellite stereo reconstruction",
+      "source_value_text": "about 58",
+      "source_unit": "km",
+      "conversion_note": "Multiply by 1,000 m/km.",
+      "qualifiers": {
+        "measurement": "Maximum observed plume-top altitude above sea level"
+      }
+    },
+    "Longest Lightning Flash": {
+      "source_basis": "Maximum great-circle distance between detected illuminated pixels in one associated flash.",
+      "source_locator": "WMO World Weather and Climate Extremes Archive announcement, 31 July 2025, 22 October 2017 flash",
+      "source_value_text": "829 ± 8",
+      "source_unit": "km",
+      "conversion_note": "Multiply by 1,000 m/km.",
+      "qualifiers": {
+        "measurement": "Maximum separation between detected endpoints of one flash"
+      }
+    },
+    "Pluto": {
+      "source_basis": "Twice the mean-radius estimate from the New Horizons encounter.",
+      "source_locator": "Nimmo et al. (2017), abstract and preferred Pluto mean radius from New Horizons limb images",
+      "source_value_text": "1188.3 ± 1.6",
+      "source_unit": "km",
+      "derivation_note": "Twice the radius is 2376.6 km, consistent with the rounded 2376 km benchmark.",
+      "qualifiers": {
+        "measurement": "Approximate mean diameter of Pluto"
+      }
+    },
+    "Sun-Mercury Distance": {
+      "source_basis": "Semimajor axis of Mercury’s orbit used as its characteristic separation from the Sun.",
+      "source_locator": "NASA Planetary Fact Sheet, Mercury, Orbital Parameters, semimajor axis",
+      "source_value_text": "57.909",
+      "source_unit": "million km",
+      "conversion_note": "Convert millions of kilometers to meters. The catalog figure is rounded.",
+      "qualifiers": {
+        "measurement": "Approximate heliocentric orbital semimajor axis of Mercury"
+      }
+    },
+    "Sun-Jupiter Distance": {
+      "source_basis": "Semimajor axis of Jupiter’s orbit used as its characteristic separation from the Sun.",
+      "source_locator": "NASA Planetary Fact Sheet, Jupiter, Orbital Parameters, semimajor axis",
+      "source_value_text": "778.570",
+      "source_unit": "million km",
+      "conversion_note": "Convert millions of kilometers to meters. The catalog figure is rounded.",
+      "qualifiers": {
+        "measurement": "Approximate heliocentric orbital semimajor axis of Jupiter"
+      }
+    },
+    "Sun-Neptune Distance": {
+      "source_basis": "Semimajor axis of Neptune’s orbit used as its characteristic separation from the Sun.",
+      "source_locator": "NASA Planetary Fact Sheet, Neptune, Orbital Parameters, semimajor axis",
+      "source_value_text": "4514.953",
+      "source_unit": "million km",
+      "conversion_note": "Convert millions of kilometers to meters. The catalog figure is rounded.",
+      "qualifiers": {
+        "measurement": "Approximate heliocentric orbital semimajor axis of Neptune"
+      }
+    },
+    "Parker Solar Probe Closest Approach": {
+      "source_basis": "Minimum nominal altitude above the Sun’s visible surface at the December 2024 perihelion.",
+      "source_locator": "NASA Scientific Visualization Studio, Parker Solar Probe record-breaking perihelion, distance above solar surface",
+      "source_value_text": "about 3.8 million",
+      "source_unit": "mi",
+      "conversion_note": "Multiply by 1609.344 m/mi. The mission’s published distance is rounded.",
+      "qualifiers": {
+        "measurement": "Approximate closest distance above the solar photosphere"
+      }
+    },
+    "M87 Jet": {
+      "source_basis": "Projected length of the visible jet in the cited Hubble release.",
+      "source_locator": "NASA/ESA Hubble, Galaxy M87 Jet Annotated, estimated length of the visible jet",
+      "source_value_text": "about 5000",
+      "source_unit": "light-years",
+      "qualifiers": {
+        "measurement": "Apparent projected length of the optical jet in M87"
+      }
+    },
+    "SARS-CoV-2 Spike": {
+      "source_basis": "Approximate extent of a single spike projecting from the virus surface.",
+      "source_locator": "Turoňová et al. (2020), introductory structural dimensions",
+      "source_value_text": "about 20",
+      "source_unit": "nm",
+      "conversion_note": "Multiply by 1e-9 m/nm.",
+      "qualifiers": {
+        "measurement": "Representative length of one projecting spike"
+      }
+    },
+    "Cat Length": {
+      "source_basis": "Representative head-and-body length of an adult domestic cat, excluding the tail.",
+      "source_locator": "U.S. Department of Agriculture feral-cat account, p. 13, average body and tail lengths",
+      "source_value_text": "about 18",
+      "source_unit": "in",
+      "conversion_note": "18 in equals 45.72 cm, rounded to 46 cm.",
+      "qualifiers": {
+        "measurement": "Representative adult head-and-body length"
+      }
+    },
+    "Statue of Liberty": {
+      "source_basis": "Elevation from ground level to the tip of the torch, including the pedestal.",
+      "source_locator": "National Park Service Statue Statistics, Ground to tip of torch",
+      "source_value_text": "92.99",
+      "source_unit": "m",
+      "qualifiers": {
+        "measurement": "Ground-to-torch height including the pedestal"
+      }
+    },
+    "International Space Station": {
+      "source_basis": "Approximate end-to-end width across the station’s integrated truss.",
+      "source_locator": "NASA Space Station Facts and Figures, longest dimension of the integrated truss",
+      "source_value_text": "109",
+      "source_unit": "m",
+      "qualifiers": {
+        "measurement": "Approximate end-to-end truss span"
+      }
+    },
+    "PSR J0437-4715 Neutron Star": {
+      "source_basis": "Twice the inferred equatorial radius in the preferred 2024 model.",
+      "source_locator": "Choudhury et al. (2024), abstract, preferred fit to NICER pulse profiles",
+      "source_value_text": "11.36 (+0.95, −0.63)",
+      "source_unit": "km",
+      "derivation_note": "Double the equatorial radius and convert to meters.",
+      "qualifiers": {
+        "measurement": "Model-inferred equatorial diameter from NICER X-ray pulse profiles"
+      }
+    },
+    "Danyang-Kunshan Grand Bridge": {
+      "source_basis": "Operator-reported length of the named railway viaduct.",
+      "source_locator": "China Railway Group, bridge engineering project listing, Danyang–Kunshan Grand Bridge",
+      "source_value_text": "164.851",
+      "source_unit": "km",
+      "conversion_note": "Multiply by 1,000 m/km.",
+      "qualifiers": {
+        "measurement": "Reported route length of the viaduct"
+      }
+    },
+    "Olympus Mons Width": {
+      "source_basis": "Approximate width of the shield volcano across its main edifice.",
+      "source_locator": "NASA/JPL/Arizona State University, Mars Odyssey THEMIS Photojournal PIA03763, Olympus Mons width",
+      "source_value_text": "about 585",
+      "source_unit": "km",
+      "conversion_note": "Multiply by 1,000 m/km.",
+      "qualifiers": {
+        "measurement": "Approximate basal width of the main volcanic edifice"
+      }
+    },
+    "Pillars of Creation": {
+      "source_basis": "Approximate projected long-axis extent of the tallest of the pictured pillars.",
+      "source_locator": "NASA Goddard Scientific Visualization Studio, Pillars in the Eagle Nebula from Hubble, full pillar height",
+      "source_value_text": "about 5",
+      "source_unit": "light-years",
+      "qualifiers": {
+        "measurement": "Approximate projected height of the tallest pillar"
+      }
+    },
+    "Andromeda Gas Halo": {
+      "source_basis": "Twice the 1.3-million-light-year characteristic radius quoted by the observing team. The halo extends farther in some directions.",
+      "source_locator": "Hubble Project AMIGA mission release, 27 August 2020, and Lehner et al. (2020), along different quasar sightlines",
+      "source_value_text": "about 1.3 million",
+      "source_unit": "light-years",
+      "derivation_note": "Double the representative radius and convert light-years to meters.",
+      "qualifiers": {
+        "measurement": "Representative full span of Andromeda’s observed circumgalactic gas halo"
+      }
+    },
+    "Porphyrion": {
+      "source_basis": "Reported characteristic deprojected extent of the two radio jets combined.",
+      "source_locator": "Oei et al. (2024), discovery paper, projected end-to-end radio extent and representative deprojection",
+      "source_value_text": "about 7",
+      "source_unit": "Mpc",
+      "conversion_note": "Multiply by 3.085677581491367e22 m/Mpc.",
+      "qualifiers": {
+        "measurement": "Approximate deprojected end-to-end extent of the two jets"
+      }
     }
   }
 }

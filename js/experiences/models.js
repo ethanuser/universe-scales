@@ -4,13 +4,13 @@ import { mergeGeometries } from '../vendor/three/addons/utils/BufferGeometryUtil
 import { clone } from '../vendor/three/addons/utils/SkeletonUtils.js';
 import { RoomEnvironment } from '../vendor/three/addons/environments/RoomEnvironment.js';
 import { placeLabels, resolveLabelCollisions } from './model-labels.js?v=94868f7d37';
-import { SCREEN_LINE_PX, addDistanceBracket, moleculeScene, proceduralModels, proceduralScene } from './procedural-models.js?v=3df4d97f35';
+import { SCREEN_LINE_PX, addDistanceBracket, moleculeScene, proceduralModels, proceduralScene } from './procedural-models.js?v=8fb9a20863';
 import { waveAnimation } from './wave-models.js?v=d9360c0030';
 import './neuron-animation.js?v=a744312505';
 import { prepareModelPoints } from './model-points.js?v=c77d6e1266';
-import { angularEntry, angularScene } from './angular-models.js?v=d1fdf1228b';
+import { angularEntry, angularScene } from './angular-models.js?v=90c47ab5b8';
 import { orbitalAssets, orbitalEntry } from './angular-orbits.js?v=99c0eec686';
-import { createAngularRig, angularSweepBounds } from './angular-rig.js?v=8f269aade6';
+import { createAngularRig, angularSweepBounds } from './angular-rig.js?v=e427c2a83f';
 import { ModelCache } from './model-cache.js?v=1f3b449d69';
 import { modelBytes, retainModelResources, releaseModelResources } from './model-resources.js?v=75ad13d002';
 
@@ -777,8 +777,10 @@ export class ModelStage {
             instance.rotation.order = 'XYZ';
             instance.rotation.set(THREE.MathUtils.degToRad(pose.pitch || 0),
                 THREE.MathUtils.degToRad(pose.yaw || 0), THREE.MathUtils.degToRad(pose.roll || 0));
-            if (instance.userData.angularRig)
-                instance.userData.axialPose = instance.userData.angularRig.faceCamera(entry.angular_motion.view_side, entry.angular_motion.view_tilt);
+            if (instance.userData.angularRig) {
+                const { view_side, view_tilt, view_roll } = entry.angular_motion;
+                instance.userData.axialPose = instance.userData.angularRig.faceCamera(view_side, view_tilt, view_roll);
+            }
             instance.updateMatrixWorld(true);
             // Precise bounds so rotated poses sit on the ground instead of floating.
             const defaultBounds = instance.userData.angularRig
@@ -1158,10 +1160,13 @@ export class ModelStage {
                         < (labelAxis.minPixelLength ?? 10)) continue;
                 }
                 if (node.userData.labelLayout === 'orbit') {
+                    // Callouts are authored for 12 px text, so they shrink with the text
+                    // and keep pointing at the same part of the model.
+                    const unit = fontPixels / 12 / scale;
                     stableLabels.push({ x: at.x, y: at.y, text: node.userData.label, size: fontPixels / scale,
-                        priority: node.userData.labelPriority, offset: radius + 4 / scale,
-                        callout: node.userData.labelOffset && { x: node.userData.labelOffset.x / scale,
-                            y: node.userData.labelOffset.y / scale } });
+                        priority: node.userData.labelPriority, offset: radius + 4 * unit,
+                        callout: node.userData.labelOffset && { x: node.userData.labelOffset.x * unit,
+                            y: node.userData.labelOffset.y * unit } });
                     continue;
                 }
                 const offset = node.userData.labelOffset || { x: 0, y: 0 };
@@ -1192,6 +1197,7 @@ export class ModelStage {
                     y2: label.labelY + 3, class: 'journey-model-leader', opacity: opacity * 0.55 }));
             const text = svgNode('text', { x: label.labelX, y: label.labelY,
                 class: 'journey-model-label', 'text-anchor': 'middle' });
+            text.style.fontSize = `${label.size}px`;
             text.textContent = label.text;
             group.append(text);
         }

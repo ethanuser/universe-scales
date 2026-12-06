@@ -15,166 +15,213 @@
     "source_basis": "Definition: a one-in-a-million death risk."
   },
   {
-    "canonical_name": "Commercial airline trip across the US",
+    "canonical_name": "Commercial airline boarding (global average)",
     "category": "travel",
     "dimension": "micromorts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Aviation_safety",
+    "source_url": "https://doi.org/10.1016/j.jairtraman.2024.102641",
     "subject_key": "scenario:micromorts:commercial-airline-trip-across-the-us",
     "subject_type": "scenario",
-    "summary": "Modern air travel sits below the one-micromort line for a trip.",
-    "value_base": 0.1,
+    "summary": "Globally estimated commercial aviation accident fatalities per passenger boarding, 2018-2022.",
+    "value_base": 0.073,
     "value_type": "derived",
-    "source_value_text": "0.1 uMort",
-    "source_unit": "uMort",
-    "source_basis": "Representative commercial-flight fatality risk per trip is far below one micromort.",
+    "source_value_text": "1 death per 13.7 million passenger boardings",
+    "source_unit": "million commercial passenger boardings",
+    "source_basis": "Population-level observation rescaled to a million exposures. The result describes the published group and denominator, not an individual forecast.",
     "qualifiers": {
-      "assumption": "single trip"
-    }
+      "period": "2018-2022",
+      "region": "Global",
+      "endpoint": "Fatal accident, per passenger boarding"
+    },
+    "source_class": "official_dataset",
+    "source_locator": "Barnett and Reig Torra (2024), global 2018-22 accident risk estimate",
+    "derivation_note": "One million divided by 13.7 million is about 0.073 deaths per million boardings."
   },
   {
     "canonical_name": "100 miles by car",
     "category": "travel",
     "dimension": "micromorts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Micromort",
+    "source_url": "https://assets.publishing.service.gov.uk/media/6937f3b0e447374889cd8f3d/ras0203.ods",
     "subject_key": "scenario:micromorts:100-miles-by-car",
     "subject_type": "scenario",
-    "summary": "Car travel gives a useful everyday-risk benchmark.",
-    "value_base": 1.0,
+    "summary": "Great Britain's 2024 car-occupant fatality rate scaled to a 100-mile journey.",
+    "value_base": 0.164,
     "value_type": "derived",
-    "source_value_text": "1 uMort",
-    "source_unit": "uMort",
-    "source_basis": "A commonly cited rough rule of thumb is about one micromort per 100 or 230 miles depending on country and era.",
+    "source_value_text": "1.0174508179970083 reported fatalities per billion passenger-kilometers",
+    "source_unit": "fatalities per billion passenger-kilometers",
+    "source_basis": "Population-level observation rescaled to a million exposures. The result describes the published group and denominator, not an individual forecast.",
     "qualifiers": {
-      "assumption": "order-of-magnitude travel estimate"
-    }
+      "region": "Great Britain",
+      "data_year": 2024,
+      "mode": "Car occupant, including driver",
+      "exposure": "One passenger over 100 miles; national distance-rate benchmark",
+      "source_rate_per_billion_passenger_km": 1.0174508179970083
+    },
+    "source_class": "official_dataset",
+    "source_locator": "DfT RAS0203, Casualty_rates, Killed, 2024",
+    "derivation_note": "1.0174508179970083 * 160.9344 km / 1000 gives fatalities per million passenger journeys of that length."
   },
   {
     "canonical_name": "Long car commute",
     "category": "travel",
     "dimension": "micromorts",
-    "display_eligible": true,
+    "display_eligible": false,
     "source_url": "https://en.wikipedia.org/wiki/Traffic_collision",
     "subject_key": "scenario:micromorts:long-car-commute",
     "subject_type": "scenario",
-    "summary": "Commuting accumulates risk slowly but non-negligibly.",
+    "summary": "Unsupported legacy placeholder: no commute distance or duration is defined, and no measured exposure denominator supports the retained 0.3 value. Do not read it as a published acute micromort.",
     "value_base": 0.3,
     "value_type": "derived",
     "source_value_text": "0.3 uMort",
     "source_unit": "uMort",
-    "source_basis": "A single long commute is a fraction of a car-travel micromort benchmark.",
+    "source_basis": "Legacy illustrative value retained without an empirical source. A population distance-rate cannot specify this scenario until its commute distance or duration is defined.",
     "qualifiers": {
-      "assumption": "one commute"
+      "assumption": "unsupported legacy placeholder; exposure length undefined"
     }
   },
   {
-    "canonical_name": "Bicycle commute",
+    "canonical_name": "100 miles by bicycle",
     "category": "travel",
     "dimension": "micromorts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Bicycle_safety",
+    "source_url": "https://assets.publishing.service.gov.uk/media/6937f3b0e447374889cd8f3d/ras0203.ods",
     "subject_key": "scenario:micromorts:bicycle-commute",
     "subject_type": "scenario",
-    "summary": "Cycling lives in the sub-to-low-micromort band for a typical ride.",
-    "value_base": 0.5,
+    "summary": "Great Britain's 2024 pedal-cycle fatality rate scaled to a 100-mile distance.",
+    "value_base": 2.33,
     "value_type": "derived",
-    "source_value_text": "0.5 uMort",
-    "source_unit": "uMort",
-    "source_basis": "Cycling is usually riskier than flying but lower than motorcycling.",
+    "source_value_text": "14.456981664315938 reported fatalities per billion passenger-kilometers",
+    "source_unit": "fatalities per billion passenger-kilometers",
+    "source_basis": "Population-level observation rescaled to a million exposures. The result describes the published group and denominator, not an individual forecast.",
     "qualifiers": {
-      "assumption": "one commute"
-    }
+      "region": "Great Britain",
+      "data_year": 2024,
+      "mode": "Pedal cyclist",
+      "exposure": "One passenger over 100 miles; national distance-rate benchmark",
+      "source_rate_per_billion_passenger_km": 14.456981664315938
+    },
+    "source_class": "official_dataset",
+    "source_locator": "DfT RAS0203, Casualty_rates, Killed, 2024",
+    "derivation_note": "14.456981664315938 * 160.9344 km / 1000 gives fatalities per million passenger journeys of that length."
   },
   {
-    "canonical_name": "Motorcycle commute",
+    "canonical_name": "100 miles by motorcycle",
     "category": "travel",
     "dimension": "micromorts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Motorcycle_safety",
+    "source_url": "https://assets.publishing.service.gov.uk/media/6937f3b0e447374889cd8f3d/ras0203.ods",
     "subject_key": "scenario:micromorts:motorcycle-commute",
     "subject_type": "scenario",
-    "summary": "Motorcycles jump several micromorts per trip.",
-    "value_base": 5.0,
+    "summary": "Great Britain's 2024 motorcycle occupant fatality rate scaled to a 100-mile distance.",
+    "value_base": 10.7,
     "value_type": "derived",
-    "source_value_text": "5 uMort",
-    "source_unit": "uMort",
-    "source_basis": "Motorcycling carries materially higher fatality risk than car travel.",
+    "source_value_text": "66.29075906818589 reported fatalities per billion passenger-kilometers",
+    "source_unit": "fatalities per billion passenger-kilometers",
+    "source_basis": "Population-level observation rescaled to a million exposures. The result describes the published group and denominator, not an individual forecast.",
     "qualifiers": {
-      "assumption": "one commute"
-    }
+      "region": "Great Britain",
+      "data_year": 2024,
+      "mode": "Motorcycle driver or passenger",
+      "exposure": "One passenger over 100 miles; national distance-rate benchmark",
+      "source_rate_per_billion_passenger_km": 66.29075906818589
+    },
+    "source_class": "official_dataset",
+    "source_locator": "DfT RAS0203, Casualty_rates, Killed, 2024",
+    "derivation_note": "66.29075906818589 * 160.9344 km / 1000 gives fatalities per million passenger journeys of that length."
   },
   {
     "canonical_name": "Scuba dive",
     "category": "sports",
     "dimension": "micromorts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Scuba_diving_safety",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/27966203/",
     "subject_key": "scenario:micromorts:scuba-dive",
     "subject_type": "scenario",
-    "summary": "Scuba is a classic moderate-risk leisure benchmark.",
-    "value_base": 5.0,
+    "summary": "Fatalities per recreational dive, estimated for Australian residents.",
+    "value_base": 4.8,
     "value_type": "derived",
-    "source_value_text": "5 uMort",
-    "source_unit": "uMort",
-    "source_basis": "A representative recreational-dive fatality risk.",
+    "source_value_text": "0.48 deaths per 100,000 dives (95% interval 0.37 to 0.59)",
+    "source_unit": "deaths per 100000 dives",
+    "source_basis": "Population-level observation rescaled to a million exposures. The result describes the published group and denominator, not an individual forecast.",
     "qualifiers": {
-      "assumption": "one dive"
-    }
+      "scope": "Australian residents; exposure estimated from 2001-2010 participation surveys",
+      "uncertainty": "Reported interval 3.7-5.9 deaths per million dives"
+    },
+    "source_class": "official_dataset",
+    "source_locator": "Lippmann et al. (2016), Australian resident estimate",
+    "derivation_note": "0.48 per 100000 = 4.8 per million dives."
   },
   {
     "canonical_name": "Skydiving jump",
     "category": "sports",
     "dimension": "micromorts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Skydiving",
+    "source_url": "https://www.uspa.org/discover/faqs/safety",
     "subject_key": "scenario:micromorts:skydiving-jump",
     "subject_type": "scenario",
-    "summary": "Parachuting is a memorable midscale risk example.",
-    "value_base": 8.0,
+    "summary": "U.S. civilian skydiving deaths per estimated jump in 2025.",
+    "value_base": 4.6,
     "value_type": "derived",
-    "source_value_text": "8 uMort",
-    "source_unit": "uMort",
-    "source_basis": "Skydiving is often quoted around several micromorts per jump.",
+    "source_value_text": "16 fatal outcomes and an estimated 3.47 million jumps",
+    "source_unit": "fatalities; jumps",
+    "source_basis": "Population-level observation rescaled to a million exposures. The result describes the published group and denominator, not an individual forecast.",
     "qualifiers": {
-      "assumption": "one jump"
-    }
+      "data_year": 2025,
+      "region": "United States",
+      "scope": "Civilian skydiving, all jump types in USPA's annual index"
+    },
+    "source_class": "official_dataset",
+    "source_locator": "USPA Skydiving Statistics, 2025 row",
+    "derivation_note": "16 / 3.47 million * 1 million, rounded to 4.6."
   },
   {
-    "canonical_name": "General anesthesia for elective surgery",
+    "canonical_name": "Anesthesia-attributed death per anesthetic (Southeastern U.S. cohort)",
     "category": "health",
     "dimension": "micromorts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/General_anaesthesia",
+    "source_url": "https://doi.org/10.1213/ANE.0000000000003483",
     "subject_key": "scenario:micromorts:general-anesthesia-for-elective-surgery",
     "subject_type": "scenario",
-    "summary": "Anesthesia is a well-known medical low-double-digit micromort event.",
-    "value_base": 10.0,
+    "summary": "A prospective quality-assurance cohort examined 785,467 anesthesia procedures in the southeastern United States from 2011 to 2016. Reviewers judged four deaths solely attributable to anesthesia, equivalent to about 5.09 micromorts per procedure in this cohort.",
+    "value_base": 5.09,
     "value_type": "derived",
-    "source_value_text": "10 uMort",
+    "source_value_text": "4 anesthesia-attributed deaths / 785,467 procedures; 0.509 per 100,000 (95% CI 0.198-1.31)",
     "source_unit": "uMort",
-    "source_basis": "Modern anesthesia risk is low but not zero.",
+    "source_basis": "Pollard et al. examined 785,467 procedures in a prospective QA database (2011-2016; 20 facilities in two southeastern U.S. states). Three anesthesiologists judged four perioperative deaths solely attributable to anesthesia: 0.509 per 100,000 procedures (95% CI 0.198-1.31). Converted to 5.09 deaths per million procedures. This is a cohort rate, not an individualized estimate.",
     "qualifiers": {
-      "assumption": "healthy elective patient"
-    }
+      "region": "Southeastern United States; 20 facilities in two states",
+      "period": "2011-2016",
+      "exposure": "785,467 anesthesia procedures",
+      "endpoint": "Perioperative death judged solely attributable to anesthesia",
+      "uncertainty": "0.198-1.31 deaths per 100,000 procedures"
+    },
+    "source_class": "official_dataset",
+    "source_locator": "Pollard et al. (2018), Results",
+    "derivation_note": "4 / 785467 * 1,000,000 = 5.0925 micromorts per procedure, rounded to 5.09."
   },
   {
-    "canonical_name": "Giving birth in a high-income country",
+    "canonical_name": "U.S. maternal mortality per live birth",
     "category": "health",
     "dimension": "micromorts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Maternal_mortality",
+    "source_url": "https://www.cdc.gov/nchs/data/hestat/hestat113.htm",
     "subject_key": "scenario:micromorts:giving-birth-in-a-high-income-country",
     "subject_type": "scenario",
-    "summary": "Childbirth is one of the clearest high-stakes everyday medical risks.",
-    "value_base": 170.0,
+    "summary": "2024 U.S. maternal deaths per live birth, a population ratio.",
+    "value_base": 179,
     "value_type": "derived",
-    "source_value_text": "170 uMort",
-    "source_unit": "uMort",
-    "source_basis": "Maternal mortality per birth in rich countries is low in percent terms but large in micromorts.",
+    "source_value_text": "17.9 maternal deaths per 100,000 live births",
+    "source_unit": "maternal deaths per 100000 live births",
+    "source_basis": "Population-level observation rescaled to a million exposures. The result describes the published group and denominator, not an individual forecast.",
     "qualifiers": {
-      "assumption": "per birth"
-    }
+      "data_year": 2024,
+      "region": "United States",
+      "scope": "Maternal causes during pregnancy or within 42 days; divided by live births, not by number of pregnant people"
+    },
+    "source_class": "official_dataset",
+    "source_locator": "NCHS Health E-Stat 113, 2024 total",
+    "derivation_note": "17.9 x 10 = 179 maternal deaths per million live births."
   },
   {
     "canonical_name": "One-in-100,000 risk",
@@ -229,125 +276,149 @@
     "category": "sports",
     "dimension": "micromorts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/BASE_jumping",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/17495709/",
     "subject_key": "scenario:micromorts:base-jump",
     "subject_type": "scenario",
-    "summary": "An extreme-sport high-risk anchor.",
-    "value_base": 430.0,
+    "summary": "Historical fatal-event rate for BASE jumps in one Norwegian dataset.",
+    "value_base": 430,
     "value_type": "derived",
-    "source_value_text": "430 uMort",
-    "source_unit": "uMort",
-    "source_basis": "BASE jumping is often cited as dramatically riskier than ordinary skydiving.",
+    "source_value_text": "9 fatal outcomes in 20,850 recorded jumps",
+    "source_unit": "fatalities; jumps",
+    "source_basis": "Population-level observation rescaled to a million exposures. The result describes the published group and denominator, not an individual forecast.",
     "qualifiers": {
-      "assumption": "one jump"
-    }
+      "region": "Kjerag massif, Norway",
+      "period": "1995-2005",
+      "scope": "Recorded jumps at this site; not a general BASE-jumping rate"
+    },
+    "source_class": "official_dataset",
+    "source_locator": "Soreide et al. (2007), Kjerag cohort, Results",
+    "derivation_note": "9 / 20850 x 1e6 = about 432 per million jumps, rounded to two significant figures."
   },
   {
     "canonical_name": "Everest summit attempt from base camp",
     "category": "sports",
     "dimension": "micromorts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Mount_Everest",
+    "source_url": "https://doi.org/10.1113/JP290840",
     "subject_key": "scenario:micromorts:everest-summit-attempt-from-base-camp",
     "subject_type": "scenario",
-    "summary": "High-altitude mountaineering belongs in the enormous-risk tail.",
-    "value_base": 37000.0,
+    "summary": "Mortality above Everest base camp in the Himalayan Database, 2007-2024.",
+    "value_base": 7000,
     "value_type": "derived",
-    "source_value_text": "37,000 uMort",
-    "source_unit": "uMort",
-    "source_basis": "Summit attempts have historically carried percent-level fatality risk.",
+    "source_value_text": "0.7% overall mortality above base camp in 2007-2024",
+    "source_unit": "percent",
+    "source_basis": "Population-level observation rescaled to a million exposures. The result describes the published group and denominator, not an individual forecast.",
     "qualifiers": {
-      "assumption": "one summit attempt"
-    }
+      "period": "2007-2024",
+      "scope": "Recorded mountaineers going above Everest base camp; not trekking to base camp or only successful summiters"
+    },
+    "source_class": "official_dataset",
+    "source_locator": "Dodge et al., Updates to mortality on Mount Everest: 1921-2024, abstract and Key points",
+    "derivation_note": "0.007 x 1e6 = 7,000 per million exposures."
   },
   {
-    "canonical_name": "A major surgery",
+    "canonical_name": "Major general surgery, 30-day cohort",
     "category": "health",
     "dimension": "micromorts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Surgery",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6663503/",
     "subject_key": "scenario:micromorts:a-major-surgery",
     "subject_type": "scenario",
-    "summary": "Surgery is a standard hundreds-scale medical risk benchmark.",
-    "value_base": 500.0,
+    "summary": "In the international VISION prospective cohort, 240 of 7,950 patients undergoing major general surgery died within 30 days (3.0%), equivalent to about 30,000 micromorts per operation in that cohort. This is all-cause follow-up mortality, not a count of deaths caused by surgery.",
+    "value_base": 30189.0,
     "value_type": "derived",
-    "source_value_text": "500 uMort",
+    "source_value_text": "240 deaths / 7,950 patients within 30 days (3.0%)",
     "source_unit": "uMort",
-    "source_basis": "Major surgery often carries a mortality risk of hundreds of micromorts.",
+    "source_basis": "VISION prospective cohort: 240 of 7,950 patients undergoing major general surgery died within 30 days (3.019% calculated from counts; reported as 3.0%, 95% CI 2.7-3.4). This is the study population's all-cause mortality over postoperative follow-up, not mortality causally attributed to the operation. Converted from the measured numerator and denominator.",
     "qualifiers": {
-      "assumption": "single major procedure"
-    }
+      "region": "28 centers in 14 countries",
+      "exposure": "7,950 patients undergoing major general surgery",
+      "period": "30 days after operation",
+      "endpoint": "All-cause mortality during follow-up; not procedure-attributable mortality",
+      "uncertainty": "3.0%; 95% CI 2.7-3.4%"
+    },
+    "source_class": "official_dataset",
+    "source_locator": "VISION cohort, 30-day mortality by surgical category",
+    "derivation_note": "240 / 7950 * 1,000,000 = 30,188.68 micromorts, rounded to 30,189. The paper reports the cohort rate rounded to 3.0%."
   },
   {
     "canonical_name": "One pack of cigarettes",
     "category": "health",
     "dimension": "micromorts",
-    "display_eligible": true,
+    "display_eligible": false,
     "source_url": "https://en.wikipedia.org/wiki/Tobacco_smoking",
     "subject_key": "scenario:micromorts:one-pack-of-cigarettes",
     "subject_type": "scenario",
-    "summary": "Tiny repeated risks accumulate substantially over time.",
+    "summary": "Unsupported legacy placeholder: the retained 0.5 value comes from translating chronic smoking/lifetime risk into a per-pack number, not from an acute measured death rate per pack. It is not a valid acute micromort.",
     "value_base": 0.5,
     "value_type": "derived",
     "source_value_text": "0.5 uMort equivalent",
     "source_unit": "uMort",
-    "source_basis": "Mortality risk from smoking is sometimes translated into very small per-pack increments.",
+    "source_basis": "Legacy illustrative value retained without an acute exposure-rate source. Chronic smoking and life-expectancy estimates are not converted into per-pack micromorts here.",
     "qualifiers": {
-      "assumption": "order-of-magnitude risk translation"
+      "assumption": "unsupported chronic-risk conversion; not an acute per-pack rate"
     }
   },
   {
-    "canonical_name": "Running a marathon",
+    "canonical_name": "Cardiac death during a marathon or half marathon",
     "category": "sports",
     "dimension": "micromorts",
     "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Marathon",
+    "source_url": "https://doi.org/10.1001/jama.2025.3026",
     "subject_key": "scenario:micromorts:running-a-marathon",
     "subject_type": "scenario",
-    "summary": "Endurance sports can be surprisingly low risk despite their intensity.",
-    "value_base": 7.0,
+    "summary": "Cardiac deaths per participant in U.S. full and half marathons, 2010-2023.",
+    "value_base": 2,
     "value_type": "derived",
-    "source_value_text": "7 uMort",
-    "source_unit": "uMort",
-    "source_basis": "Marathon mortality is low but measurable.",
+    "source_value_text": "0.20 cardiac deaths per 100,000 participants",
+    "source_unit": "cardiac deaths per 100000 participants",
+    "source_basis": "Population-level observation rescaled to a million exposures. The result describes the published group and denominator, not an individual forecast.",
     "qualifiers": {
-      "assumption": "per event"
-    }
+      "region": "United States",
+      "period": "2010-2023",
+      "endpoint": "Cardiac death only",
+      "scope": "Marathons and half marathons combined; denominator estimated from race finish counts"
+    },
+    "source_class": "official_dataset",
+    "source_locator": "Kim et al. (2025), RACER follow-up Results",
+    "derivation_note": "0.20 per 100,000 = 2.0 per million."
   },
   {
     "canonical_name": "Scenic helicopter ride",
     "category": "travel",
     "dimension": "micromorts",
-    "display_eligible": true,
-    "source_url": "https://en.wikipedia.org/wiki/Helicopter",
+    "display_eligible": false,
+    "source_url": "https://www.casa.gov.au/operations-safety-and-travel/safety-management-systems/sector-safety-risk-profiles/small-helicopter-sector-safety-risk-profile/sector-safety-performance-small-helicopter",
     "subject_key": "scenario:micromorts:scenic-helicopter-ride",
     "subject_type": "scenario",
-    "summary": "Aviation risk depends strongly on the flight type.",
-    "value_base": 9.0,
+    "summary": "Unsupported legacy placeholder: published Australian data report fatal-accident rates per flight-hour for sightseeing operations, not deaths per passenger ride. The retained 9 micromorts has no ride-duration or passenger-death denominator and is not validated.",
+    "value_base": 9,
     "value_type": "derived",
     "source_value_text": "9 uMort",
     "source_unit": "uMort",
-    "source_basis": "Small-aircraft and helicopter operations are riskier than large commercial jets.",
+    "source_basis": "Legacy 9-micromort value is unsupported. CASA/BITRE/ATSB publish sightseeing-aviation fatal-accident rates per flight-hour, but an accident rate is not a passenger death rate per ride; no conversion was made.",
     "qualifiers": {
-      "assumption": "per flight"
-    }
+      "assumption": "unsupported legacy placeholder; ride duration and passenger mortality denominator unavailable"
+    },
+    "source_class": "official_dataset",
+    "source_locator": "CASA small helicopter sector safety performance, 2014-2021 rate denominator and sightseeing category"
   },
   {
     "canonical_name": "Deep cave dive",
     "category": "sports",
     "dimension": "micromorts",
-    "display_eligible": true,
+    "display_eligible": false,
     "source_url": "https://en.wikipedia.org/wiki/Cave_diving",
     "subject_key": "scenario:micromorts:deep-cave-dive",
     "subject_type": "scenario",
-    "summary": "Specialized technical diving belongs well above ordinary scuba.",
-    "value_base": 100.0,
+    "summary": "Unsupported legacy placeholder: the retained 100 micromorts per dive is not supported by a complete measured exposure denominator. Historical fatal-incident series and estimated dive counts cannot establish a reliable rate for an individual cave dive.",
+    "value_base": 100,
     "value_type": "derived",
     "source_value_text": "100 uMort",
     "source_unit": "uMort",
-    "source_basis": "Extreme environments raise already nontrivial diving risk sharply.",
+    "source_basis": "Legacy illustrative value retained without a complete measured count of cave dives. Published historical incident-rate estimates rely on incomplete or estimated exposure counts and are not substituted as measured acute micromorts.",
     "qualifiers": {
-      "assumption": "per dive"
+      "assumption": "unsupported legacy placeholder; no complete measured dive denominator"
     }
   }
 ]

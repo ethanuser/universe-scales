@@ -13,6 +13,512 @@ The main remaining work, in the owner's words:
 
 See also `DESCRIPTION_STYLE_GUIDE.md`.
 
+## 2026-11-27 scientific source pass (Codex)
+
+- First checkpoint: 1,989/2,390 -> 2,036/2,345 displayed drafts; 44 of 63 dimensions
+  have no displayed stubs. This is not owner review. Weak or redundant legacy benchmarks
+  taken off-display remain in the authoring data. See `handoff/draft-1127a/REPORT.md`.
+- Absorbed Dose names the absorbing tissue or medium; Entropy distinguishes a signed system
+  change from the chart's magnitude; Intensity uses received or emitted flux with a named
+  surface; Pressure names the vacuum, ambient, or model reference. Precision separates
+  bias, tolerance, stability, sensitivity, and expanded uncertainty.
+- Artemis I has a separately credited NASA launch photo and broadcast audio alongside a named
+  acoustic station's measured pressure; the audio is not the station recording. The source
+  pass also adds verified image pairs for egg-white lysozyme and four Intensity anchors.
+- Second checkpoint: 2,048/2,347 displayed drafts and 45/63 dimensions without stubs.
+  Added nine historical prevalence plaques, two atlas-backed cell counts, a circular-orbit
+  jerk reference and the NIRCam field angle; audited 18 Acceleration, 11 Counts and ten
+  Speed entries. See `handoff/draft-1127b/REPORT.md`.
+- Third checkpoint: 12 Area, eight Brightness, nine Force, seven retained Frequency and
+  eleven Young's Modulus examples were revised. `audit_content.py --source-triage`
+  reports source metadata gaps without changing editorial status. See `handoff/draft-1127c/REPORT.md`.
+
+## 2026-11-26 third scientific description pass (Codex)
+
+- Displayed drafts: 1,893/2,406 -> 1,988/2,390. Attention, Friction Coefficient,
+  Physiological Density and Torque now have no displayed stubs. No owner reviews.
+  `handoff/draft-1126c/REPORT.md` links the value ledgers, sources and remaining issues.
+- All Physiological Density examples use the official 2023 World Bank API numerator and
+  arable hectares; five old duplicate rows remain off display to preserve existing IDs.
+  Micromorts uses historical cohort rates with named exposure denominators.
+- Attention hides 14 former reach-times-runtime or unbounded scenarios, retaining all
+  raw records. New measured watch-time anchors and named capacity ceilings do not claim
+  focus. No models changed.
+
+## 2026-11-26 follow-up scientific description pass across 19 dimensions (Codex)
+
+- Coverage rose from 1,759/2,409 to 1,893/2,406 displayed drafts; 33 of 63 dimensions
+  now have no displayed stubs. These are not owner reviews. See `handoff/draft-1126b/REPORT.md`
+  for the dimension ledger, scoped rebuilds and unresolved plaques.
+- Corrected Flow Rate gauge locations, molten-metal reference temperatures, white-dwarf and
+  neutron-star density proxies, genome reference storage, Jerk specification limits and
+  spin-down-derived stellar fields. Kept the existing IDs and hid five displayed duplicates;
+  two previously unselected Information records now appear without displacing existing entries.
+- Reused three appropriate image pairs under revised names; do not reuse Sirius B or generic
+  magnetar art as photos of different catalog stars. No 3D models changed.
+
+## 2026-11-26 scientific description pass across eight dimensions (Codex)
+
+- Catalog drafts rose from 1,591/2,406 to 1,759/2,409. Every displayed item in Counts, Frequency,
+  Hardness, Information Rate, Mass, Strain, Temperature and Thermal Conductivity has a draft.
+  These are not owner reviews. Hardness still mixes test methods and has unsupported values;
+  the dimension now warns against using it as a quantitative material ranking.
+- Corrected the cosmic baryon and relic-particle counts, the present-horizon matter mass and
+  Andromeda/Milky Way estimates, the ALICE effective-temperature proxy, and PCIe 6.0 x16
+  one-direction flit capacity. Authoring sources remain separate from generated exports.
+- Mass and Information Rate retain their old displays plus newly sourced observations. Seven
+  unsupported Strain examples and duplicate generic Aerogel are hidden, not deleted. Reused
+  existing original/thumbnail pairs for four planets and the two renamed Counts items. No GLBs
+  changed. See `handoff/bulk-1126/REPORT.md` for the value and coverage ledger.
+
+## 2026-11-26 Area and Volume plaques; two Volume models (Codex)
+
+- Revised 13 Area and 14 Volume plaques. Area is 47/47 drafted and Volume is 56/57. Ten primary
+  source links replaced Wikipedia. All catalog IDs, names, values and counts are unchanged. NYC
+  keeps its rounded 2010 Census land area, not the slightly smaller 2020 figure.
+- Golf ball uses Innerscene's CC0 42.67 mm model, with dimples in the normal map. It shows the
+  catalog's smooth minimum-diameter envelope, not a measured displacement.
+- The Mediterranean uses a 1.05 MB closed ETOPO1 water mesh in Equal Earth, no depth exaggeration.
+  Seed a connected basin from the NOAA depth samples after gating the outlets, rather than clipping
+  the seabed with generalized named polygons. Raw mesh 3.8271 million km3, uniformly reduced by
+  1.05% in length to match the separate 3.708 million km3 benchmark. No Marine Regions geometry.
+- Added originals and thumbnails for both models and the USGS Toutle River photograph. St. Helens
+  and Everest remain photo-only; neither a view of modern terrain nor the Length block measures
+  the Volume observation. Dinkinesh is still photo-only pending compatible shape-data terms.
+- Browser lab checked Markdown-backed entries, both GLBs, their rotations, and the ruler at desktop
+  and phone widths. See `handoff/area-volume-1126/REPORT.md` for source and verification details.
+
+## 2026-12-05 item evidence: citations and the Σ bar (Claude)
+
+- Descriptions can cite inline: `[^n]` markers in the body and `facts.citations` /
+  `facts.derivation` in the front matter (format in `content/descriptions/README.md`). The item
+  panel and the chart's pinned or docked tooltip render the prose with numbered citation links; a
+  citation opens its source (tier, publisher and year linked, locator, title, quote or figure)
+  under its sentence by splitting the paragraph there, and the paragraph rejoins once it closes.
+  A bar under the prose opens one fold at a time: Σ derivation, Sources (citations, or the item's
+  source and trace, plus model credits) and Assumptions. Folds ease open by grid rows. This
+  replaces the panel's "How It Was Estimated" section and its row of source links; the chart's
+  hover tooltip shows the prose alone. Code: `js/item-evidence.js`; styles in css/experiences.css.
+- Pop-out window: clicks on citations and the bar are forwarded to the page's panel
+  (`ItemEvidence.setOpen`), which the window mirrors (`data-open` is in the mirror's filter).
+- The model note's heading carries its Basis link on the same line.
+- Example: Jet Flight (per passenger) in Energy has three citations and a two-line derivation.
+  The ICCT ones were checked against the PDF (2026-12-05): Table 6 on PDF page 21 (printed 14)
+  gives U.S. domestic 2019 at 96 g CO2/RPK, and the conversion factors on PDF page 6 (printed iv)
+  say "1 kilogram of jet fuel consumed = 3.16 kilograms of carbon dioxide emissions". The IPCC
+  44.1 MJ/kg is still only as the trace recorded it: ipcc-nggip.iges.or.jp answers 403 to
+  automated requests. ICCT also answers 403 to WebFetch but serves plain curl. Fact-sheet jobs
+  should expect such refusals and must not disguise their client to get past them.
+- Adjacent citations ("...fuel.[^2][^3]") split together after the run, open sources stack in
+  the order opened, and the paragraph rejoins only once all of them have closed.
+- The card's header, edges and dock preview move into the fullscreen element on
+  `fullscreenchange`, so the header shows in real fullscreen. A docked card has no Float button (drag it off the
+  edge to float it); Pop out stays.
+- Later the same day: every fold is a full-width, lightly shaded box (no side rule), tinted by its
+  kind (`data-kind`, CSS var `--ev`): derivation violet, sources blue, assumptions amber, model
+  teal. The bar buttons take the same color. "What this 3D model shows" is no longer at the top of
+  the panel but a fourth bar button (box icon) whose fold holds the note, the model's sources
+  (credit, license, basis, reference), its processing steps, and two nested folds that load on
+  first open: Source notes (`processing.provenance` markdown) and Code (`processing.script` or
+  `generator`, shown with its command and line count). Opening any fold scrolls the panel just
+  enough to show it (`reveal` in item-evidence.js).
+- Values (number and unit together) are drawn as LaTeX everywhere, as in the unit selector:
+  `js/unit-math.js` (`UnitMath`) typesets each TeX string once off screen (cache of 600) and clones
+  it into `.unit-math` placeholders (`quantity`/`html` plus `hydrate`). `numberLatex` turns every
+  notation into TeX: `×10<sup>n</sup>` to `\times 10^{n}`, `6.12e+9` to `6.12\mathrm{e}{+}9` (sign
+  kept tight), `27,000` to `27{,}000`, words to `\text{}`. Requests made in one task share one
+  MathJax pass, and a closed other-units list is typeset only when opened. The scale bar uses
+  `UnitMath.show`: typesetting every zoom frame's value made zooming lag, so its leading digits
+  are plain text in MathJax's font (`.unit-math-num`, MJXTEX) and only the rest (×10ⁿ part and
+  unit) is typeset and cached. Square and cube sides (`\sqrt{}` / `\sqrt[3]{}`) are typeset
+  whole, throttled to one every 150 ms, keeping the last value meanwhile. `markProse` wraps a number and the unit
+  after it in description prose and folds (it skips links, quotes, code and pending `$...$` math,
+  and symbols that are also words: in, A, a, at, T). script.js reaches it as `globalThis.UnitMath`
+  so the vm tests keep the plain HTML path.
+- Shaded boxes and the other-units list run edge to edge in the card: the card's side padding is
+  the CSS variable `--detail-pad-x` (px, vw and rem only, never ch or em, since it resolves inside
+  boxes with a smaller font), and the boxes take `margin-inline: -pad` with the same padding
+  inside, so their text stays in line with the prose. The chart's details panel does the same.
+  The fold (not the box inside it) takes the negative margin: the fold's inner wrapper has
+  overflow hidden for the slide, and clipped a widened box back to the text column, which
+  bounding-rect checks do not show. Check such layouts with a screenshot.
+- Bar buttons toggle independently; a box opened later moves below the open ones (`data-group`
+  'bar'). Open boxes are touching bands, each headed by its icon and name, tinted translucently
+  from the kind colour over a thin layer of the card colour; links in a box take its colour. While one is open the card drops its bottom
+  padding (CSS `:has`), so the shading reaches the bottom. The model box lists credits one per
+  line and opens Notes and Code from labelled chips. Scale bar label is 18px.
+- Powers notation keeps trailing zeros (1.80×10⁷, three figures; 9.999e7 carries to 1.00×10⁸).
+  Letters after a number (M, K, B in Words) are typeset upright, and the scale bar rounds Words to
+  three figures. The scale bar's digits sit in a right-aligned slot as wide as "8.88", so the unit
+  holds still from 1.22 to 122.
+- The pop-out window rebuilds one style element from the page's runtime style sheets each time it
+  shows, because MathJax adds its glyph rules through the CSSOM, not as text.
+- Length pilot (five smallest items: Planck length, quark radius limit, weak force range, tau
+  Compton wavelength, proton radius) ran the rewrite pipeline end to end: Codex fact sheets with
+  citations and derivations, Gemini (agy) prose then a shortening edit pass and a claim review,
+  Claude interactives. Everything is in `handoff/pilot-length-5/`; `assemble.py` writes
+  `content/descriptions/length/<slug>.md`, refusing a prose marker with no citation or a "·", "•"
+  or "—", then `rebuild_dimension length` merges the facts. New facts fields: `interactive`,
+  `interactive_sources`, `assumptions`, `measurements` (see content/descriptions/README.md).
+  Figures live in `js/interactives/length-pilot.js` on the helpers in `js/item-interactives.js`;
+  `controller.updateDetail` inserts one between the prose and the bar. Long derivation lines
+  scroll sideways inside their box (MathJax CHTML does not wrap).
+- Figure and image style (owner, 2026-12-05): item images should be professional photographs or
+  artworks with little or no text, never text cards; the ten pilot-era images are text cards and
+  need replacing. Interactives follow the site theme and the Nature figure guide (neutral ground in
+  the card's ink, grey axes, two muted accents for the quantities that matter, every element
+  labelled in place, short caption). Planck length is done: an original labelled zoom diagram, atom to
+  nucleus to proton to a Planck-length span (the owner tried a text-free glass-sphere render and
+  chose the labelled diagram) (scripts/build_planck_length_image.py; credits in
+  images/credits/length.json). The owner rejected a space-time foam illustration (a different idea
+  from the length) and a portrait of Max Planck: an item image should show the physical thing, and
+  for a scale with no object, where it sits among real objects and a log-log graph of wavelength against
+  horizon radius. The other four pilot figures keep the old dark panel through a CSS
+  `:not([data-interactive='planck-probe'])` block until they are redrawn the same way; remove the
+  block when the last one is done.
+- Lay-reader rewrite of Planck length (owner, 2026-12-05): the prose explains in plain words and
+  leads into the figure, which sits inside the prose (`[^figure]` paragraph) and uses only the
+  words the text has introduced; every number in the figure is MathJax (`math()` for changing
+  values via UnitMath.show, `tex()` placeholders for fixed labels, `sciTex`). The derivation is
+  worked steps (`{say, tex, cite}`) rendered as a numbered list, equations in display style,
+  broken onto `aligned` rows so nothing scrolls sideways. Prose stays HTML text with inline math,
+  not all-LaTeX (links, citation chips, wrapping and screen readers depend on it). This prose
+  was written by Claude, not the Gemini step; the other pilot items still need the same pass.
+- Planck second pass (owner, 2026-12-05): the figure is no longer a shaded box but sits in the
+  prose; its labels are HTML over the SVG so they keep the card's type size; the two dots on the
+  number line are the controls (drag, or arrow keys) and it plays one sweep the first time it is
+  seen (once per page view, not with reduced motion). Superscripts inside the boxes open the
+  Sources box at their source. Model notes are Markdown with inline math, and the prose unit pass
+  now typesets "1.6e-35 m" as 1.6 × 10⁻³⁵ m. The units list starts with every digit and the
+  standard and relative uncertainty when facts.uncertainty is set (script.js fullDecimal).
+- Number format everywhere (owner, 2026-12-05): figures and prose format numbers through
+  `app.formatQuantity(value, unit, precision)` (returns html/tex/plain in the current notation),
+  and descriptions write quantities as `[[value unit]]` tokens (`app.formatProseQuantities`; the
+  chart tooltip gets the plain text). Notation changes rebuild the card, so everything follows.
+  UnitMath now waits for MathJax instead of caching a blank when asked before MathJax loaded
+  (that is why figure ticks showed "10^-50"). The Planck figure has a play/pause button beside
+  the drag hint (Lucide play/pause/rotate-ccw added to scripts/vendor_icons.py).
+- Evidence boxes remember and return (owner, 2026-12-05): which bar boxes are open is saved in
+  localStorage 'evidence-open' and restored for every item (ItemEvidence.restoreOpen, called by
+  the controller). After a superscript jumps to Sources, a sticky Back button (.evidence-back)
+  scrolls back and flashes the superscript; it leaves once used or once that spot is in view.
+  Visited external links in the detail panel are purple (--link-visited, theme-aware).
+- Boxes, enlarged image, centre (owner, 2026-12-05): evidence boxes are unshaded, a hairline
+  rule over the coloured heading (no tint). The image modal lives at the page root (so the panel
+  header no longer draws over it), checks the server before showing a full image (a replaced
+  image kept its cached old copy), and shows a caption from images/credits/<dimension>.json:
+  title, author, licence link and a source icon. In the radial explorer the smallest item (the
+  Planck length) sits exactly at the centre (journey.js radialPlacement).
+- Links in the description (owner, 2026-12-05): every link in the card, its boxes and figure
+  sources is blue (--accent-color), purple once visited, through one rule at the end of
+  experiences.css. Figure sources sit centred under the figure: a library icon, then each work's
+  name with its year quieter beside it.
+- Description parts as headers (owner, 2026-12-05): the derivation / assumptions / 3D model /
+  sources button bar is gone. Each part is a neutral header (icon, name, chevron) over its box,
+  all open by default, sources last; closed ones are remembered (localStorage 'evidence-closed').
+  Adjacent superscripts get a comma (1,6). The uncertainty rows carry a superscript to
+  facts.uncertainty.cite.
+- Citations open in place everywhere (owner, 2026-12-05): superscripts in the prose, in the
+  derivation / assumptions / model boxes and in figures open their source right under the line
+  (ItemEvidence.linkCitations, `nested` inside boxes and figures). A run like 1,6 stays together
+  when split; the opened source shows its number as a chip that closes it, with a rule below.
+  Figure sources (facts.interactive_sources) are numbered after the citations, listed in
+  Sources, and shown as superscripts on the part named by `for:` (data-cite-for in the figure).
+  The Planck figure plays and loops while in view; a reader's pause, drag or key holds it.
+- Citation numbers (owner, 2026-12-05): citation `figure:` lines use `[[value unit]]` tokens too,
+  typeset by MathJax in the Options number format. Tokens keep every written figure and a
+  concise uncertainty (`[[1.616255(18)e-35 m]]`). Under Prefixes a simple unit takes the prefix
+  (beyond yocto/yotta the rest is a power of ten); a compound unit (`m^3 kg^-1 s^-2`, `m/s`,
+  `J s`) keeps its unit and writes the number in powers of ten (formatQuantity, `exact`).
+
+## 2026-12-04 description panel modes (Claude)
+
+- `js/panel-dock.js` and `css/panel-dock.css` (rebuilt 2026-12-05): the description is one card
+  over the view, never a grid column. It is docked against the left or right edge (`mode` 'auto':
+  the same card with the same header, flush against its side from the toolbar or top to the
+  bottom, with no border on the window side, its width the panel resizer on its inner edge) or floating where it was left ('float'),
+  or popped out ('window'). There is no separate side-panel look any more. Pin is a
+  flag, not a mode (`scale-panel-pinned`, default off): unpinned, the card hides when the explorer
+  lets go of the item (a docked card slides to its side over 520 ms, a floating one fades);
+  pinned, it stays until closed. Any explicit selection opens it; closing (its X or P) keeps
+  where it is. Options > Card picks Glass or Solid (`scale-panel-glass`, `data-panel-glass`).
+  The old Pinned mode migrates to a pinned docked card. Keys: `scale-panel-mode`,
+  `scale-panel-side`, `scale-panel-pinned`, `scale-panel-glass`, `scale-panel-card`. The chart
+  keeps its docked details panel only for a pinned docked card. Phones keep their sheet.
+- Framing a selection (`freeFrame` in js/experiences/spatial.js): at the moment an item is
+  selected, the explorer takes the largest part of the stage left free by the toolbar (if shown)
+  and the card (`PanelDock.frameRect()`, where it will be once shown), sizes the item to 55% of
+  that space's smaller side and centres it there (`frameShift`, pixels, applied in `panAt` while
+  the selection holds). It is not re-done when the card or toolbar later moves.
+- A docked, open card moves the whole view's centre (where zooming converges) to the middle of
+  the space beside it: `viewShift` in `navigation()` eases there and back (quick in, slower out)
+  and is applied only to what is drawn (`drawnPan`, exported as `radialPan`); the stored pans stay
+  raw. A selection's `frameShift` is measured from that centre (`viewShiftTarget`).
+- Zooming in more than 0.15 decade from a panned view (which heads back to the shared centre)
+  lets the selection go, so an unpinned card hides, as zooming out half a decade already did.
+- An open docked card changing side glides straight across (`left`, 480 ms), with the scale bar
+  and view centre following. The stage grid is one column with no transition in every card mode
+  (a transitioning second column briefly collapsed the stage and flashed white on a side
+  switch); in Window mode the detail element stays in the DOM but absolute and hidden.
+- The scale bar and camera slider move out of the card's way on the card's own timing: the
+  theme `--motion` when it opens, 520 ms when it closes, 480 ms while `is-panel-moving` (a side
+  switch, set by `setSide` for 500 ms).
+- A selection's glide (`glidePan`) folds any change in the view centre into its start point and
+  sets `viewShift` at once, so an item picked while the docked card is hidden zooms on one
+  straight path to its spot beside the card instead of sliding sideways first.
+- The controller asks `PanelDock` for `is-panel-hidden` (every mode but Pinned drops the grid
+  column) and reveals the panel only for selections made after the explorer opens
+  (`panelReady`). The chart view uses its docked panel when Pinned and its floating tooltip
+  otherwise, on either side. Tests: `tests/panel-dock.test.cjs`.
+- Window mode (`panel.html`, `js/panel-window.js`): the page opens a popup and pushes the panel's
+  HTML, item name and theme into it through `PanelWindow.show` on every change (MutationObserver);
+  the popup's arrows click the page's Previous/Next, and closing it returns to the last mode.
+  Window is never stored, so a reload starts docked. The in-app preview browser opens popups in
+  the same tab, so test it in a real browser or with an iframe standing in for `window.open`.
+- A docked panel's content starts below the toolbar while it is shown and rises when it hides.
+- Window mode: Options > Card > Pop-out chooses On top (Document Picture-in-Picture in Chrome
+  and Edge: no address bar, always on top, but the browser caps its size and no page can raise
+  that) or Any size (the plain pop-up panel.html, resizable without limit); key
+  `scale-panel-window` ('pip' or 'popup'). Other browsers always get the pop-up; both are built
+  by `PanelWindowSetup` in js/panel-window.js. No header bar: one small floating button in the top
+  corner takes the card back into the page (P); the arrow keys still step items (owner did not
+  want arrow buttons there). It gets the page's styled tooltips
+  (`window.AppTooltips.install(doc)` from js/app-shell.js), centres the same 75ch column as the
+  card, keeps the image the phone layout drops below 700 px, and is mirrored on a microtask
+  (animation frames pause while the page is covered), including the units list's `hidden`.
+  Closing it leaves the card closed where it was. The in-app preview has no real pop-ups; test
+  with an iframe of panel.html set up via `PanelWindowSetup(frame.contentWindow, window)` and
+  `window.open` stubbed to return it (and `documentPictureInPicture` removed).
+- The card has no grip (its header drags), resizes from every edge and corner, and may sit at the
+  window's edges. Dragging docks it to a side when the pointer reaches that side, or when the card
+  is already against it and the pointer pushes 24 px further (`PUSH` in js/panel-dock.js). `--panel-card-top` eases a card under the toolbar down below it while the toolbar
+  shows. Wide cards and windows centre a 75ch column by side padding. An open auto-hide panel moves
+  the scale bar (left side) or camera slider (right side) out from under it.
+- Card controls live in the card's header, docked or floating: Pin, then Move to the other side and
+  Float (docked) or Dock (floating, icon showing the side), Pop out and Close. The header drags:
+  pull a docked card off to float it, drop a floating one on a window side to dock it; a double
+  click swaps the two. `PanelDock.tools()` and `closer()` now return null. The card is square in
+  both modes (owner, 2026-12-05; rounded corners also let square ones show through the blur while
+  it faded). A drag ends on any release: the bar's pointerup, a window-level pointerup or cancel,
+  lost capture, window blur, or a move with no button down, since a release at or past the window
+  edge (where docking happens) often never reached the bar. The edge tabs are gone. The chart view keeps its own toolbar
+  panel button. Tooltips are short (one to three words, key in brackets); keep new ones that way.
+- Units list (`formatValueInUnit`): each value stays in its listed unit. In SI notation it shows
+  plain digits from 0.001 to under a million and scientific notation otherwise, never a prefix
+  (which had turned kilometers into "1.39 Gm" and miles into "kmi").
+- Tab cannot scroll the explorer away: `.app-main` around a spatial explorer is `overflow: clip`,
+  and hidden chart tooltips are `visibility: hidden` so their links take no focus.
+- The scale bar's scroller (and a typed size) zooms about the middle of the view: it releases the
+  selection's lock as a pan would (`releaseLock`), keeping the item selected. Clicking outside the
+  size field or Escape cancels it and leaves nothing focused.
+- Interface icons are Lucide (ISC), kept in `js/icons.js` and generated by
+  `scripts/vendor_icons.py` (edit its NAMES, then run it; `--check` in CI-style checks). JS uses
+  `window.Icons.svg(name)`; static HTML marks each icon `data-lucide="name"` and the script
+  refreshes it. Shapes are rewritten as `<path>` so existing icon CSS (written for paths) styles
+  them. The logo, notation glyph and dimension symbols stay hand-drawn.
+- Card dragging follows the pointer one move per frame with every card, header and edge
+  transition off (`is-panel-dragging`), starts from the card's drawn top (`shownRect`), stops at the
+  toolbar while it shows (`cardFloor`), and docks only when the pointer reaches a window side (6 px).
+- The status row (with the panel's tools and meter) does not rise in with a new item, so its icons
+  stay still. The value's other units open in place: `enableUnitConversions` adds a chevron to the
+  value and a `.unit-list` under it (value and unit name in two columns); a click toggles it and
+  the open state (`scale-units-open`) carries over to every item, in the panel and chart tooltip.
+  The pop-out window forwards clicks on the value to the page. The hover popover is gone.
+- Scale bar (`js/experiences/spatial.js`, `.experience-scalebar` in `css/experiences.css`): bottom
+  right with no box, only a halo (drop-shadow in `--journey-label-halo`, ink `--journey-ink`), a fixed 160 px open-top bracket (the owner prefers it to a solid
+  bar) with the length it spans to three significant figures over it. The bracket is also the
+  scroller: the zoom range input fills it, so the whole range lies across it, a small accent stub
+  (the thumb) marks the camera, and dragging or clicking along it moves there. Round 1, 2, 5 bars,
+  a landmark track, drag-to-zoom on the bar and a separate scroller were tried and dropped on
+  2026-12-05. The + and − zoom buttons are gone everywhere (`.experience-zoom-buttons` hidden).
+  Clicking the label (or Enter or Space on it) opens a field: type a size such as `5 km`, `3e8 m`,
+  `2 ly` or `1 mm`, with any unit symbol or name and SI prefixes (`parseSize`); Enter zooms so
+  the bar spans it, a bad entry shakes, Escape cancels. Areas and volumes take the area or volume.
+  The label is the app's sans (Inter) with tabular figures, so digits are monospaced while letters
+  keep their shapes (owner found a monospace font plain). The number keeps a 3.4 ch right-aligned
+  slot (1.23, 12.3, 103 all fit), the unit follows after a space (the rest span is
+  `white-space: pre`, since an inline block drops a leading space), and the label is centred.
+- A hidden toolbar comes back with a click in the top 8 px of the window (not on hover); controls
+  sitting there keep their clicks.
+- Icon motion (`css/icon-motion.css`): each Lucide icon has a hover hint (mouse only) and, where a
+  click changes something, a click motion. `js/icons.js` marks a control `.is-clicked` for 700 ms
+  from the press itself (pointerdown; keyboard clicks too), so the motion never lags; while it is
+  set, icons skip their hover easing (one motion per click). The pin has no hover or click motion,
+  only its tilt as it pins (owner found it too busy); rules key on `svg[data-lucide="name"]` and pick parts by their order in the icon (paths
+  carry `pathLength="1"` for draw-ins). Reduced motion stills it. Flipped icons (toolbar handle) use the `rotate` property so hover transforms compose with the flip.
+- Top bar is an overlay (`.app-bar` fixed; `--app-bar-height` is always its height): spatial
+  explorers run under it, the chart and other views and the docked panel start below it, so
+  hiding or showing it never resizes or moves anything. A hidden bar comes back only when the
+  mouse rests on the window's top 4 px for 300 ms (or via its tab, B, or Tab focus), and once back
+  it stays until the next zoom gesture instead of leaving when the mouse moves away.
+
+## 2026-12-04 fifth Codex round merged (Claude; 11 Codex jobs)
+
+- Every displayed item is now at least a Draft: 2,388 of 2,399 -> 2,401 of 2,401. Drafts finished
+  cell-count, scoville, jerk, current (railgun stub hidden, NSTX 1 MA added), precision and volume.
+  Audits: Length (Challenger Deep, Deimos, LHC, F ring and Sgr A* values plus three unit
+  conversions; model `reference_size` values follow), Mass (17 values, Wikipedia sources
+  replaced), Energy and Information Rate. `new-item-images-1130` added image pairs for the 63
+  items that had none (24 credited, 39 CC0 diagrams). Details per job in `handoff/<job-id>/`.
+- Everest's volume is now Steven Fry's 79 km³ above a 5,170 m base (`draft-volume-1202`). The
+  older model branch that redefined it as rock above 8,000 m (0.83 km³) was dropped; any new
+  Everest model must enclose the 79 km³ footprint.
+- Held back: `codex/draft-speed-1203` (30 Speed drafts, six value changes) overlaps uncommitted
+  Speed race-world work in 32 description files. Reconcile it after that work is committed.
+- Removed the October and November manual Codex worktrees (area2, rigor1, rigor2, deepsky3d,
+  earth3d4, terrain3d2, retry3d, upgrade3d, length3d3, volume3d) and their `briefs/`, `logs/` and
+  run scripts; all of their work had already landed. The pacer is the only Codex runner now.
+
+## 2026-11-30 fourth Codex round merged (Claude; 19 Codex jobs)
+
+- Drafted 2,048 -> 2,388 of 2,399 (the owner's own 2026-11-26/27 commits had already drafted much
+  of the catalog). Drafts: angle, charge, flops, odor-concentration, population-density,
+  historical-time, specific-heat, agricultural-density, correlation, event-rate, jerk,
+  absorbed-dose, disease-rarity. Audits: energy, costs, information-rate, Length
+  (`audit-length-1123`) and the first Length primary-sources batch (`length-sources-1-1123`:
+  29 Wikipedia measurement sources replaced, five values corrected, cone model recalibrated to
+  its outer segment). Where the two Length jobs disagreed (small protein, T4, Mimivirus, cone
+  cell) the primary-sources job's value won. Details per job in `handoff/<job-id>/`.
+- Spin explorer (`spin-models-1123`, `build_spin_models.py`, `tests/spin-models.test.mjs`): new
+  dimensioned models for both hard-drive platters, the ultracentrifuge rotor, the W&H dental
+  turbine, the London Eye, the car wheel and the fastest pulsar, NASA axial tilts for Earth,
+  Jupiter and Saturn, and slow-motion labels. Its PSR J0437−4715 "Pulsar" model was dropped:
+  the owner's commits define Pulsar as PSR B1509−58 (41.9 rad/s), so it falls back to the
+  existing beam diagram. Rebuild a B1509−58 model with `build_spin_models.py` if wanted.
+- Renamed items (correlation, absorbed-dose, flops) keep their old images, copied by observation
+  id. Items added by jobs have no image yet; `handoff/codex-queue/jobs/05-new-item-images.md`
+  asks Codex for sourced images or CC0 diagrams.
+
+## 2026-11-23 third Codex round merged (Claude; 3 Codex jobs) and terrain blocks
+
+- Drafts for torque (watch and toothbrush values use patent figures), probability (two gap
+  benchmarks, seven labels matched to their populations) and roughness (28 values updated, Coarse
+  sandpaper added, duplicate Human skin record deprecated). Drafted 1,468 -> 1,564 of 2,406.
+- Lake Baikal and Mauna Kea are now cut-away blocks (`build_length_relief.py`): the front face runs
+  through the deepest sounding or the summit, with earth-coloured walls, translucent water and a
+  height or depth guide. Mauna Kea's guide runs 10,211 m from the sampled summit to the block
+  base. Notes in their source files; `tests/test_length_relief.py` shares the cut rule.
+
+## 2026-11-23 second Codex pacer round merged (Claude; 12 Codex jobs)
+
+- Drafted items 1,210 -> 1,468 of 2,400. Drafts: concentration, magnetic-field, visual-angle,
+  sound-frequency, viscosity, angular-velocity, salinity, sound-intensity. Details per job in
+  `handoff/<job-id>/`.
+- `audit-length-1121`: 83 Length plaques revised, 90 source links, six values, 11 image pairs,
+  Halley and Sedna orbit models rebuilt (the Sun label no longer bakes "Sun, marker"). It notes
+  Wikipedia is still the main measurement source for 87 Developed Length entries.
+- New model: Putative Giant Arc from Lopez et al. absorbers (`build_giant_arc_model.py`).
+- Codex declined, again, to model Paedophryne, Bumblebee Bat, Bee Hummingbird (MorphoSource
+  scans are noncommercial), Meganeura, Mammoth Cave and the Magellanic Stream. These and the
+  other declined items are in `skipModelItems` in `handoff/codex-queue/config.json` so the
+  generator stops reassigning them.
+- Torque's draft job failed three times on 2026-11-21 because the Mac was offline; the pacer now
+  backs off 30 minutes on connection failures without counting an attempt.
+
+## 2026-11-20 first Codex pacer round merged (Claude; 23 Codex jobs)
+
+- Merged on `codex/merge-1120`. Each job's details: `handoff/<job-id>/REPORT.md` and
+  `AGENTS_ENTRY.md`. Drafted items 744 -> 1,210 of 2,382; Length models 237 -> 247 of 258.
+- **Drafts** (30 stubs each, sourced plaques, value corrections listed in each report, some gap
+  items added): counts, frequency, information, information-rate, mass, temperature, volume,
+  surface-tension, current, density, friction-coefficient, moment-of-inertia, scoville, flow-rate.
+  Scoville now keeps sweet bell pepper at 0 SHU: `plot.js`/`script.js` draw zero values as a
+  selectable off-axis label on log scales, and the picker has a "No heat" band.
+- **Audits**: Length (the 21 photo-only items' plaques and sources, 15 image pairs), Duration
+  (60 observations, 41 CC0 diagrams), Energy (56 plaques, `build_energy_images.py`).
+- **Models** (each with a `scripts/build_*.py`, a source note and a test): Titan Beetle (155 mm
+  published male) and Queen Alexandra's Birdwing (`build_specimen_insect_models.py`), Wandering
+  Albatross and Giant Pacific Octopus (`build_animal_span_models.py`), Lake Baikal and Mauna Kea
+  from ETOPO 2022 (`build_length_relief.py`), Hunga Tonga plume top and Danyang-Kunshan alignment
+  from OSM (`build_hunga_plume.py`, `build_danyang_bridge.py`), the GOES-16 megaflash and the
+  Planck BAO sound horizon at 147.09 Mpc (`build_length_measurement_models.py`). Still photo-only
+  by choice (no honest geometry): Dust Mite, Cat Flea, Paedophryne, Bumblebee Bat, Bee
+  Hummingbird, Meganeura, Giant Siphonophore, Dinkinesh, Mammoth Cave, Magellanic Stream,
+  Putative Giant Arc.
+- **Merge rules used**: where `audit-length` and a model job edited the same Length item, the
+  model job's item (value, source, plaque, overrides) won for items it modeled, so values match
+  geometry; otherwise the audit won. `models.json` entries were merged by id. Shared exports were
+  rebuilt with `rebuild_dimension` for all 17 touched dimensions. Node 285 pass, Python 185 run
+  with one skip, dataset verifier, asset verify, status and version checks pass.
+- **Known**: Baikal and Mauna Kea are true-scale terrain about 17x wider than the listed
+  depth/height (model lab flags them); Mauna Kea reads as a flat tile at that scale. Codex's
+  sandbox cannot launch Chromium, so model jobs cannot run the model lab; check renders at merge.
+- **Held back**: `codex/models-volume-1118-mount-everest-envelo` redefines the Everest envelope as
+  rock above 8,000 m (1e13 m3 -> 0.83 km3); needs the owner's decision.
+
+## 2026-11-18 Codex pacer (Claude)
+
+- `scripts/codex_pacer.mjs` runs unattended Codex jobs so this project uses 75% of the weekly
+  Codex limit. The launchd agent `~/Library/LaunchAgents/com.ethan.codex-pacer.plist` runs
+  `tick` hourly and at login, so a Mac that was off catches up. Commands: `status`, `tick [--dry]`,
+  `next`, `merged <id>`, `drop <id>`, `retry <id>`. Pause with `touch ~/.codex-pacer/PAUSE`.
+- Pace: the weekly % comes from Codex's rollout logs (`~/.codex/sessions`, read incrementally;
+  some files exceed 500 MB). This project's share is the weekly % times its weighted token share.
+  Starts a job when behind 75% x (elapsed week / 0.9); two at once when more than 12 points behind;
+  never above 85% total (97% in the last 24 h) or 80% of the 5-hour limit. Settings:
+  `handoff/codex-queue/config.json`.
+- Jobs: hand-written briefs in `handoff/codex-queue/jobs/*.md` (front matter `id`, `kind`,
+  `effort`, `claims`) run first; otherwise jobs are generated: 60% `draft` (30 Stub items of the
+  dimension with most stubs), 30% `model` (photo-only items), 10% `audit` (rigor pass on a drafted
+  dimension). Every prompt starts with `handoff/codex-queue/RULES.md`. Codex may build models from
+  scratch, but each needs a saved deterministic generator and a source note.
+- Each job runs in `../universe-scales-codex/<id>` on `codex/<id>` from `design-polish`. Codex's
+  sandbox keeps `.git` read-only, so the wrapper commits after a clean exit. Interrupted jobs
+  retry in the same worktree (3 attempts). Logs: `~/.codex-pacer/logs/<id>/`.
+- Review: check the diff, `handoff/<id>/REPORT.md` and tests; merge on the owner's OK; fold
+  `handoff/<id>/AGENTS_ENTRY.md` in here; when shared exports (sqlite, jsonl) conflict, take the
+  base and rerun `rebuild_dimension` for each merged dimension; then `codex_pacer.mjs merged <id>`
+  so the dimension can be queued again; it also removes the job's worktree (the branch stays).
+- Review workflow: `git worktree add -b codex/merge-<date> ../universe-scales-codex/_merge
+  design-polish`, then `scripts/codex_merge/merge.sh ../universe-scales-codex/_merge <ids...>`
+  (drafts, then audits, then model jobs). Where an audit and a model job both edited a Length item
+  the model job built, run `scripts/codex_merge/take_items.py <model-job> "Item"` in the worktree
+  so the value matches the geometry. Rebuild every touched dimension, `build_status.cjs`,
+  `bump_versions.py`, run the Checks and `model_lab.cjs audit`/`sheet` (Codex cannot run Chromium),
+  then fast-forward `design-polish`. `codex_pacer.mjs burst [hours] [jobs]` runs several jobs at
+  once regardless of pace, for a fresh 5-hour window.
+
+## 2026-11-18 Volume display corrections (Codex)
+
+- Both pools draw only the water surface over the opaque liner, not five coincident submerged
+  faces. Olympic floor lines meet their crossbars without overlap. Depth and capacity are unchanged.
+- `Bathtub` is the sole selectable canonical entry. `Bathtub volume` remains a non-display raw
+  observation; `register_volume3d.mjs` now registers only the canonical name.
+- The can and bottle use exterior dimensions (122.22 x 66 mm and about 298 x 75 mm) rather than
+  making the tallest side equal to the cube root of fill capacity. Human Body reuses the textured
+  Length scan at 1.7 m. The 70 L reference is not the measured volume of the scan.
+- The salt grain keeps its equal-volume halite cube, without fake hopper rings; the Area face
+  shares that asset. The CC0 PRI halite upload `f4ad6bcfbf7c4f88829c68273197175c` is a multi-grain
+  aggregate, not a substitute for the grain. HeLa now has a single translucent, outward-wound
+  shell and illustrative nucleus. Zenodo 4590903 cuts through the cell at both ends; the Janelia
+  HeLa ECS masks examined did not establish a complete cell. Do not treat either as a whole-cell scan.
+- Only Volume was rebuilt; the other 54 observations are unchanged. New regressions check pool
+  faces and actual GLB dimensions. The eight affected items rendered at desktop and phone widths.
+
+## 2026-11-18 scientific descriptions and Tahoe bathymetry (Codex)
+
+- Recovered the USGS DDS-55 numeric Lake Tahoe grid at the original
+  `pacmaps/exports/lt_bathy.e00.gz` link. It reports bed elevations, not depths;
+  the 1998 survey used a 1,899 m water level. The uncompressed E00 format pads
+  **every** raster row to a multiple of five values. The SHA-pinned builder and
+  parser regression are `scripts/build_tahoe_bathymetry.py` and
+  `tests/test_tahoe_bathymetry.py`.
+- Volume now has a compact surveyed Tahoe water shell (36,044 triangles,
+  1.08 MB) and depth-map JPEG/thumbnail. No invented shallow data or vertical
+  exaggeration. The mesh encloses 154.44 km³ before uniform normalization to the
+  historical 151 km³ catalog estimate; the survey and estimate are separate
+  sources. Method and rebuild: `content/visualizations/models/sources/usgs-lake-tahoe-volume.md`.
+  Volume is 54/55. Everest remains photo-only: define the envelope's footprint
+  and base before claiming a source-backed volume; do not stretch the Length block.
+- Rewrote nine dimension-specific plaques (Tahoe Area and Volume, oceans, Moon,
+  Earth, Jupiter, Saturn, Sun, Betelgeuse). Replaced six Volume Wikipedia sources
+  with USGS, NASA and the ocean-volume paper. Only Area/Volume exports were
+  rebuilt. Display item IDs, counts and numeric values are unchanged.
+- Browser lab verified the rendered Tahoe model, normalized enclosed volume and
+  selected-unit ruler at desktop and mobile widths. Node: 280 pass; Python:
+  176 run, one existing skip. Scoped dataset verification, geometry asset audit,
+  completeness/version checks and reproducible GLB hash pass.
+
 ## Versioning
 
 The site uses `0.y.z` while it is under development (the old "1.3" is 0.1.3): `y` for a release
@@ -440,7 +946,7 @@ Measured with a scripted wheel sweep at 1728x1000, DPR 2, on an Apple M4. In ord
   T theme, N notation, M music, O options, ? help, Esc closes. Ignored while typing.
 - Zoom +/- buttons beside the camera slider; one-time controls hint (`scale-hint-seen`).
   Explicit selections update `?item=` with replaceState. Spatial explorers never scroll the page;
-  scrollbars are thin. Favicon swaps favicon-light.svg / favicon-dark.svg with the site theme.
+  scrollbars are thin. Favicon (favicon.svg) follows the system light or dark setting through a media query in the SVG, not the site theme (owner, 2026-12-05).
 - Performance: `ModelStage.adaptResolution` lowers the pixel ratio in 0.25 steps (to 1) when
   back-to-back frames run slower than ~40 fps and restores it when they keep up.
 - Storage: `scripts/optimize_images.py` capped item photos at 2400 px / q85 (only files over

@@ -1,6 +1,6 @@
 # Human cell volume (volume-hela)
 
-A human cell of the listed volume, 3,700 cubic micrometers, the mean for cultured HeLa cells: drawn as a sphere of that volume, 19.2 micrometers across, which is roughly how they look while suspended; on a dish they spread out flat. The nucleus and nucleolus inside are illustrative. Human cells range from about 100 cubic micrometers for a red blood cell to over a million for an egg.
+An equal-volume sphere 19.2 micrometers across. The reported mean of 3,700 cubic micrometers is for HeLa cells cultured in human serum and rounded for measurement. The outer surface marks the whole cell boundary. The darker nucleus is illustrative; its size, position and color are not measurements.
 
 ## Basis
 

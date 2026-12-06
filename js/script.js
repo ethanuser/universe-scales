@@ -290,7 +290,7 @@ class UniversalScales {
     }
 
     get explorerMark() {
-        return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="10" /></svg>';
+        return window.Icons.svg('target');
     }
 
     // The key for the marks on each dimension, above the list.
@@ -409,7 +409,7 @@ class UniversalScales {
             value.innerHTML = this.formatTooltipValueHTML(
                 this.formatValueForCurrentUnit(this.tooltipItem.value, 2, true),
                 this.getCurrentUnitDefinition()?.symbol || '');
-            this.enableUnitConversions(value, this.tooltipItem.value);
+            this.enableUnitConversions(value, this.tooltipItem.value, this.tooltipItem);
         }
         if (closePicker) {
             this.setUnitBrowserOpen(false);
@@ -577,13 +577,15 @@ class UniversalScales {
         document.addEventListener('click', (e) => {
             if (!e.target.closest('.plot-item') && !e.target.closest('.label-hover-area') &&
                 !e.target.closest('.tooltip') && !e.target.closest('.image-modal') &&
-                !e.target.closest('.unit-value-trigger') && !e.target.closest('.unit-conversions-popover')) {
+                !e.target.closest('.unit-value-trigger') && !e.target.closest('.unit-list')) {
                 this.hideTooltip();
             }
         });
 
         // Set up image modal event listeners
         if (this.imageModal) {
+            // At the page root, so no panel or header (in their own stacking layers) draws over it.
+            if (this.imageModal.parentElement !== document.body) document.body.append(this.imageModal);
             const backdrop = this.imageModal.querySelector('.image-modal-backdrop');
             if (backdrop) {
                 backdrop.addEventListener('click', () => this.closeImageModal());
@@ -677,10 +679,9 @@ class UniversalScales {
     }
 
     updateDarkModeButton(theme) {
-        // The favicon and logo follow the site theme.
+        // The favicon (favicon.svg) follows the system's light or dark setting by itself, like the
+        // browser's tab strip it sits in, not the site theme.
         this.markChoice(this.darkModeToggle, this.themeChoice || theme);
-        const favicon = document.getElementById('favicon');
-        if (favicon) favicon.href = theme === 'dark' ? 'favicon-dark.svg' : 'favicon-light.svg';
     }
 
     updateMusicButton(playing) {
@@ -792,20 +793,26 @@ class UniversalScales {
         if (unit.special_conversion === 'sound_intensity_db') {
             return this.formatter.formatLinearNumber(converted, 2);
         }
-        return this.notationMode === 'si' && !this.isLinearScale()
-            ? this.formatter.formatSIValue(converted, unit.symbol, 2)
-            : this.formatNumber(converted, 2, true);
+        // The list names each unit, so the value stays in that unit: SI notation's prefixes would
+        // turn kilometers back into Gm and miles into kmi. Everyday magnitudes read as plain
+        // digits; the rest in scientific notation.
+        if (this.notationMode === 'si' && !this.isLinearScale()) {
+            const size = Math.abs(converted);
+            return size >= 1e-3 && size < 1e6
+                ? Number(converted.toPrecision(3)).toLocaleString('en-US', { maximumSignificantDigits: 3 })
+                : this.formatter.formatScientific(converted, 2);
+        }
+        return this.formatNumber(converted, 2, true);
     }
 
     formatValueInUnitHTML(value, unit) {
         const formatted = this.formatValueInUnit(value, unit);
-        if (this.notationMode === 'si' && !this.isLinearScale() && unit.special_conversion !== 'sound_intensity_db')
-            return this.formatSIValueHTML(formatted);
         const valueHtml = !this.isLinearScale() && this.notationMode === 'mathematical' &&
             unit.special_conversion !== 'sound_intensity_db'
             ? formatted : this.escapeHtml(formatted);
-        const symbolHtml = this.notationMode === 'si' && !this.isLinearScale() && unit.special_conversion !== 'sound_intensity_db'
-            ? '' : this.formatUnitSymbolHTML(unit.symbol);
+        // Number and unit drawn together as LaTeX (js/unit-math.js) once hydrated.
+        if (globalThis.UnitMath) return globalThis.UnitMath.quantity(valueHtml, unit.symbol);
+        const symbolHtml = this.formatUnitSymbolHTML(unit.symbol);
         return symbolHtml ? `${valueHtml} ${symbolHtml}` : valueHtml;
     }
 
@@ -817,124 +824,200 @@ class UniversalScales {
     scheduleTooltipHide() {
         this.cancelTooltipHide();
         this.tooltipHideTimer = setTimeout(() => {
-            if (!this.tooltipPinned && !this.unitPopoverSelecting && !this.isNearUnitConversions())
-                this.hideTooltip();
+            if (!this.tooltipPinned) this.hideTooltip();
         }, 220);
     }
 
-    isNearUnitConversions() {
-        if (!this.unitPopover) return false;
-        if (this.unitPopoverSelecting || document.activeElement === this.unitPopoverTrigger) return true;
-        const pointer = this.unitPopoverPointer;
-        if (!pointer) return false;
-        const near = element => {
-            if (!element?.isConnected) return false;
-            const rect = element.getBoundingClientRect();
-            return pointer.x >= rect.left - 24 && pointer.x <= rect.right + 24 &&
-                pointer.y >= rect.top - 24 && pointer.y <= rect.bottom + 24;
-        };
-        return near(this.unitPopover) || near(this.unitPopoverTrigger);
-    }
+    // Older code closes the units popover; the units now open in place (enableUnitConversions).
+    hideUnitConversions() {}
 
-    hideUnitConversions() {
-        clearTimeout(this.unitPopoverTimer);
-        this.unitPopoverTimer = null;
-        if (this.unitPopoverPointerMove) document.removeEventListener('pointermove', this.unitPopoverPointerMove);
-        if (this.unitPopoverPointerUp) document.removeEventListener('pointerup', this.unitPopoverPointerUp);
-        this.unitPopoverPointerMove = this.unitPopoverPointerUp = null;
-        this.unitPopoverSelecting = false;
-        this.unitPopover?.remove();
-        this.unitPopover = null;
-        this.unitPopoverTrigger = null;
-    }
-
-    scheduleUnitConversionsHide() {
-        clearTimeout(this.unitPopoverTimer);
-        this.unitPopoverTimer = setTimeout(() => {
-            if (!this.isNearUnitConversions()) this.hideUnitConversions();
-        }, 450);
-    }
-
-    showUnitConversions(anchor, baseValue) {
-        const units = this.getAvailableUnits().filter(unit => unit.name !== this.currentUnit);
-        if (!units.length || !anchor.isConnected) return;
-        this.hideUnitConversions();
-        this.cancelTooltipHide();
-        const popover = document.createElement('div');
-        popover.className = 'unit-conversions-popover';
-        popover.setAttribute('role', 'tooltip');
-        popover.innerHTML = `<strong>Other units</strong><div class="unit-conversions-popover__list">${units.map(unit =>
-            `<div class="unit-conversions-popover__row"><span>${this.escapeHtml(unit.name)}</span>` +
-            `<span>${this.formatValueInUnitHTML(baseValue, unit)}</span></div>`
-        ).join('')}</div>`;
-        popover.addEventListener('pointerenter', () => {
-            clearTimeout(this.unitPopoverTimer);
-            this.cancelTooltipHide();
-        });
-        popover.addEventListener('pointerleave', () => {
-            this.scheduleUnitConversionsHide();
-            if (!this.tooltipPinned && this.tooltip.contains(anchor)) this.scheduleTooltipHide();
-        });
-        document.body.append(popover);
-        this.unitPopover = popover;
-        this.unitPopoverTrigger = anchor;
-        this.unitPopoverPointerMove = event => {
-            this.unitPopoverPointer = { x: event.clientX, y: event.clientY };
-            if (this.isNearUnitConversions()) {
-                clearTimeout(this.unitPopoverTimer);
-                this.cancelTooltipHide();
-            } else this.scheduleUnitConversionsHide();
+    // The value's other units. A small chevron beside the value (or a click on the value) opens a
+    // list right under it, in the panel or tooltip itself; it stays open, for every item, until
+    // closed again. The list is placed after the value when the value is already in the page;
+    // otherwise the caller places anchor.unitList.
+    // A value in a named unit, in the chosen number notation (Options): { html, tex, plain }.
+    // html is a UnitMath placeholder (typeset with hydrate), tex feeds UnitMath.show, plain is text.
+    // Used by figures and by [[value unit]] tokens in prose, so every number follows the setting.
+    formatQuantity(value, symbol = '', precision = 2, { uncertainty = '', exact = false } = {}) {
+        let numberHTML, unitSymbol = symbol;
+        // Written quantities (exact) keep every figure. Under Prefixes, a simple unit takes the
+        // prefix itself (past yotta or yocto the rest is a power of ten); a compound unit such as
+        // m³ kg⁻¹ s⁻² cannot carry one, so its number is written in powers of ten.
+        const compound = /[\s/^·*²³⁻¹⁰⁴⁵⁶⁷⁸⁹]/.test(String(symbol).trim());
+        const powers = (number, figures) => {
+            const exp = Math.floor(Math.log10(Math.abs(number)));
+            let m = number / 10 ** exp, e = exp;
+            if (Math.abs(Number(m.toPrecision(figures))) >= 10) { m /= 10; e += 1; }
+            const mantissa = m.toPrecision(figures);
+            return e === 0 ? mantissa : this.formatMathematicalHTML('', mantissa, e).replace('×', ' × ').replace(/<sup>-/, '<sup>−');
         };
-        this.unitPopoverPointerUp = () => {
-            this.unitPopoverSelecting = false;
-            if (!this.isNearUnitConversions()) this.scheduleUnitConversionsHide();
-        };
-        popover.addEventListener('pointerdown', () => {
-            this.unitPopoverSelecting = true;
-            clearTimeout(this.unitPopoverTimer);
-            this.cancelTooltipHide();
-        });
-        document.addEventListener('pointermove', this.unitPopoverPointerMove, { passive: true });
-        document.addEventListener('pointerup', this.unitPopoverPointerUp);
-        const rect = anchor.getBoundingClientRect();
-        const width = popover.getBoundingClientRect().width;
-        popover.style.left = `${Math.max(8, Math.min(rect.left, innerWidth - width - 8))}px`;
-        const height = popover.getBoundingClientRect().height;
-        popover.style.top = `${rect.bottom + height + 8 < innerHeight ? rect.bottom + 6 :
-            Math.max(8, rect.top - height - 6)}px`;
-        this.typesetMathIfReady(popover);
-    }
-
-    enableUnitConversions(anchor, baseValue) {
-        anchor.classList.remove('unit-value-trigger');
-        anchor.removeAttribute('role');
-        anchor.removeAttribute('aria-label');
-        anchor.removeAttribute('tabindex');
-        anchor.onpointerenter = anchor.onpointerleave = anchor.onfocus = anchor.onblur = null;
-        anchor.onkeydown = anchor.onclick = null;
-        if (this.getAvailableUnits().length < 2) return;
-        anchor.classList.add('unit-value-trigger');
-        anchor.tabIndex = 0;
-        anchor.setAttribute('role', 'button');
-        anchor.setAttribute('aria-label', 'Show this value in other units');
-        anchor.onpointerenter = event => {
-            this.unitPopoverPointer = { x: event.clientX, y: event.clientY };
-            this.showUnitConversions(anchor, baseValue);
-        };
-        anchor.onpointerleave = () => this.scheduleUnitConversionsHide();
-        anchor.onfocus = () => this.showUnitConversions(anchor, baseValue);
-        anchor.onblur = () => this.scheduleUnitConversionsHide();
-        anchor.onkeydown = event => {
-            if (event.key === 'Escape') this.hideUnitConversions();
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                this.showUnitConversions(anchor, baseValue);
+        if (exact && this.notationMode === 'si' && Number.isFinite(value) && value !== 0) {
+            const figures = precision + 1;
+            const unit = compound || !symbol ? null : (this.formatter.parsePrefixedUnit?.(symbol) || { prefixExponent: 0, baseSymbol: symbol, power: 1 });
+            if (!unit || unit.power !== 1) {
+                numberHTML = powers(value, figures);
+            } else {
+                const base = value * 10 ** unit.prefixExponent;
+                const e3 = Math.max(-24, Math.min(24, Math.floor(Math.log10(Math.abs(base)) / 3) * 3));
+                const prefix = NumberFormatter.SI_PREFIXES.find(entry => entry.exponent === e3) || { symbol: '' };
+                const scaled = base / 10 ** e3;
+                const plain = scaled.toPrecision(figures);
+                numberHTML = /e/.test(plain) ? powers(scaled, figures) : plain;
+                unitSymbol = `${prefix.symbol}${unit.baseSymbol}`;
             }
+        } else if (this.notationMode === 'si' && compound && Number.isFinite(value) && value !== 0) {
+            numberHTML = powers(value, precision + 1);
+        } else if (this.notationMode === 'si') {
+            const text = symbol ? this.formatter.formatSIValue(value, symbol, precision) : this.formatter.formatSINumber(value, precision);
+            const space = text.indexOf(' ');
+            numberHTML = this.escapeHtml(space < 0 ? text : text.slice(0, space));
+            unitSymbol = space < 0 ? '' : text.slice(space + 1);
+        } else {
+            const formatted = this.formatNumber(value, precision, true);
+            numberHTML = this.notationMode === 'mathematical' ? formatted : this.escapeHtml(formatted);
+        }
+        // Concise uncertainty, 1.616255(18): after the last digit of the mantissa.
+        if (uncertainty) numberHTML = numberHTML.replace(/^([^\d]*[\d.,\u2009 ]*\d)/, `$1(${uncertainty})`);
+        const plainNumber = numberHTML.replace(/<sup>(.*?)<\/sup>/g, '^$1').replace(/<[^>]+>/g, '')
+            .replace(/&amp;/g, '&').replace(/&lt;/g, '<');
+        const plain = unitSymbol ? `${plainNumber} ${unitSymbol}` : plainNumber;
+        const math = globalThis.UnitMath;
+        if (!math) return { html: unitSymbol ? `${numberHTML} ${this.formatUnitSymbolHTML(unitSymbol)}` : numberHTML, tex: null, plain };
+        return { html: math.quantity(numberHTML, unitSymbol), tex: math.quantityLatex(numberHTML, unitSymbol), plain };
+    }
+
+    // [[1.6e-35 m]] in a description: the value and unit, shown in the chosen notation with as
+    // many significant figures as were written.
+    // A written uncertainty in brackets is kept: [[1.616255(18)e-35 m]].
+    proseQuantity(token) {
+        const match = String(token).trim().match(/^([-+]?\d[\d,]*(?:\.\d+)?)(?:\((\d+)\))?([eE][-+]?\d+)?(?:\s+(.+))?$/);
+        if (!match) return null;
+        const written = match[1].replace(/,/g, '') + (match[3] || '');
+        const mantissa = match[1].replace(/,/g, '').replace(/^[-+]/, '').replace('.', '').replace(/^0+/, '');
+        const figures = Math.max(1, mantissa.length);
+        return this.formatQuantity(Number(written), match[4] || '', figures - 1, { uncertainty: match[2] || '', exact: true });
+    }
+    formatProseQuantities(rootEl) {
+        if (!rootEl) return;
+        const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
+        const hits = [];
+        for (let node = walker.nextNode(); node; node = walker.nextNode())
+            if (/\[\[[^\]]+\]\]/.test(node.nodeValue)) hits.push(node);
+        for (const node of hits) {
+            const holder = document.createElement('span');
+            holder.innerHTML = this.escapeHtml(node.nodeValue).replace(/\[\[([^\]]+)\]\]/g, (whole, token) =>
+                this.proseQuantity(token)?.html ?? whole);
+            node.replaceWith(...holder.childNodes);
+        }
+        globalThis.UnitMath?.hydrate(rootEl);
+    }
+
+    // The value written out in full in the base unit, with its standard uncertainty in brackets
+    // on the last two digits when known (CODATA's concise form): 0.000 … 016 162 55(18).
+    // Returns null when the digits would not be meaningful (more than a double holds) or too long.
+    fullDecimal(value, standard) {
+        const v = Number(value);
+        const u = Number(standard);
+        if (!Number.isFinite(v) || v === 0) return null;
+        let place;
+        if (u > 0) place = Math.floor(Math.log10(u)) - 1;
+        else {
+            const [mant, exp] = Math.abs(v).toExponential(14).split('e');
+            const digits = mant.replace('.', '').replace(/0+$/, '') || '0';
+            place = Number(exp) - (digits.length - 1);
+        }
+        if (Math.floor(Math.log10(Math.abs(v))) - place + 1 > 16) return null;
+        const n = Math.round(place < 0 ? Math.abs(v) * 10 ** -place : Math.abs(v) / 10 ** place);
+        let digits = String(n);
+        let whole, frac = '';
+        if (place >= 0) whole = digits + '0'.repeat(place);
+        else {
+            digits = digits.padStart(-place + 1, '0');
+            whole = digits.slice(0, digits.length + place);
+            frac = digits.slice(digits.length + place);
+        }
+        const thin = ' ';
+        whole = whole.replace(/\B(?=(\d{3})+(?!\d))/g, thin);
+        frac = frac.replace(/(\d{3})(?=\d)/g, `$1${thin}`);
+        const text = `${v < 0 ? '\u2212' : ''}${whole}${frac ? `.${frac}` : ''}${u > 0 ? `(${Math.round(u / 10 ** place)})` : ''}`;
+        return text.length > 90 ? null : text;
+    }
+
+    // Precision rows at the top of the units list: every digit, then the standard and relative
+    // standard uncertainty when the item has facts.uncertainty.standard (in the base unit).
+    precisionRowsHTML(item, baseValue) {
+        const base = this.getAvailableUnits().find(unit => Number(unit.conversion_factor ?? 1) === 1 && !Number(unit.offset ?? 0));
+        const symbol = base?.symbol || '';
+        const standard = Number(item?.facts?.uncertainty?.standard);
+        const full = this.fullDecimal(baseValue, standard);
+        // The source of the uncertainty, as a superscript that jumps to it in Sources.
+        const citeId = item?.facts?.uncertainty?.cite;
+        const source = citeId != null && window.ItemEvidence?.citationsOf(item).find(c => String(c.id) === String(citeId));
+        const cite = source ? window.ItemEvidence.sourceRef(source).outerHTML : '';
+        const rows = [];
+        if (full) {
+            const note = standard > 0 ? 'The number in brackets is the standard uncertainty in the last digits.' : 'The value as stored, every digit.';
+            rows.push(`<span class="unit-precision__full" title="${note}"><span class="unit-list__name">${standard > 0 ? 'Every digit, with uncertainty' : 'Every digit'}${standard > 0 ? cite : ''}</span>` +
+                `<span class="unit-precision__digits">${full}${symbol ? `\u2009${this.escapeHtml(symbol)}` : ''}</span></span>`);
+        }
+        if (standard > 0) {
+            rows.push(`<span class="unit-list__value">${this.formatQuantity(standard, symbol, 1).html}</span>` +
+                `<span class="unit-list__name">standard uncertainty${cite}</span>`);
+            const relative = standard / Math.abs(Number(baseValue));
+            // Prefixes notation has no prefix for a pure number, so it reads in parts per million.
+            const relativeQ = this.notationMode === 'si' ? this.formatQuantity(relative * 1e6, 'ppm', 1) : this.formatQuantity(relative, '', 1);
+            rows.push(`<span class="unit-list__value">${relativeQ.html}</span>` +
+                '<span class="unit-list__name">relative uncertainty</span>');
+        }
+        return rows.length ? `${rows.join('')}<span class="unit-precision__rule" aria-hidden="true"></span>` : '';
+    }
+
+    enableUnitConversions(anchor, baseValue, item = null) {
+        anchor.unitList?.remove();
+        anchor.unitList = null;
+        anchor.querySelector(':scope > .unit-toggle')?.remove();
+        anchor.classList.remove('unit-value-trigger');
+        anchor.onclick = null;
+        const units = this.getAvailableUnits().filter(unit => unit.name !== this.currentUnit);
+        if (!units.length) return null;
+        if (this.unitListOpen === undefined) {
+            try { this.unitListOpen = localStorage.getItem('scale-units-open') === 'true'; } catch { this.unitListOpen = false; }
+        }
+        const list = document.createElement('div');
+        list.className = 'unit-list';
+        list.id = `unit-list-${this.unitListCount = (this.unitListCount || 0) + 1}`;
+        list.innerHTML = (item ? this.precisionRowsHTML(item, baseValue) : '') + units.map(unit =>
+            `<span class="unit-list__value">${this.formatValueInUnitHTML(baseValue, unit)}</span>` +
+            `<span class="unit-list__name">${this.escapeHtml(unit.name)}</span>`).join('');
+        globalThis.UnitMath?.hydrate(anchor);
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'unit-toggle';
+        toggle.setAttribute('aria-controls', list.id);
+        toggle.innerHTML = window.Icons?.svg('chevron-right') || '';
+        anchor.classList.add('unit-value-trigger');
+        anchor.append(toggle);
+        if (anchor.parentNode) anchor.after(list);
+        anchor.unitList = list;
+        const sync = () => {
+            list.hidden = !this.unitListOpen;
+            // Typeset only once shown, so a closed list costs nothing per item.
+            if (!list.hidden) globalThis.UnitMath?.hydrate(list);
+            toggle.setAttribute('aria-expanded', String(this.unitListOpen));
+            toggle.title = this.unitListOpen ? 'Hide units' : 'Other units';
+            toggle.setAttribute('aria-label', toggle.title);
+            if (this.unitListOpen) this.typesetMathIfReady(list);
         };
+        sync();
         anchor.onclick = event => {
+            // Selecting the value's text is not a click on it.
+            if (event.target !== toggle && !toggle.contains(event.target) && window.getSelection?.()?.toString()) return;
             event.stopPropagation();
-            this.showUnitConversions(anchor, baseValue);
+            this.unitListOpen = !this.unitListOpen;
+            try { localStorage.setItem('scale-units-open', String(this.unitListOpen)); } catch {}
+            sync();
         };
+        return list;
     }
 
     convertBaseValueToUnit(valueBase, unit) {
@@ -1385,10 +1468,13 @@ class UniversalScales {
         const ordered = this.chartItemsInOrder();
         const index = ordered.findIndex(other => other.name === item.name);
         if (zoom && index >= 0 && !this.isLinearScale()) {
-            const near = ordered.slice(Math.max(0, index - 3), index + 4).map(other => Math.log10(other.convertedValue));
-            let low = Math.min(...near) - 1.2, high = Math.max(...near) + 0.4;
-            if (high - low < 3) { const mid = (low + high) / 2; low = mid - 1.5; high = mid + 1.5; }
-            this.zoomChartToLogRange(low, high);
+            const near = ordered.slice(Math.max(0, index - 3), index + 4)
+                .map(other => other.convertedValue).filter(value => value > 0).map(Math.log10);
+            if (near.length) {
+                let low = Math.min(...near) - 1.2, high = Math.max(...near) + 0.4;
+                if (high - low < 3) { const mid = (low + high) / 2; low = mid - 1.5; high = mid + 1.5; }
+                this.zoomChartToLogRange(low, high);
+            }
         }
         const node = [...document.querySelectorAll('#plot-svg .item-group')]
             .find(group => d3.select(group).datum()?.name === item.name);
@@ -1467,21 +1553,34 @@ class UniversalScales {
         const unitSymbol = unit ? unit.symbol : '';
         const tooltipValueElement = this.tooltip.querySelector('.tooltip-value');
         tooltipValueElement.innerHTML = this.formatTooltipValueHTML(formattedValue, unitSymbol);
-        this.enableUnitConversions(tooltipValueElement, item.value);
+        this.enableUnitConversions(tooltipValueElement, item.value, item);
 
         const descriptionElement = this.tooltip.querySelector('.tooltip-description');
         const descriptionText = item.description || item.description_long || item.description_medium || item.summary_short || '';
-        const tooltipMarkdown = this.buildTooltipDescriptionMarkdown(item, descriptionText);
-        if (tooltipMarkdown) {
-            this.setRichText(descriptionElement, tooltipMarkdown);
-        } else {
-            descriptionElement.textContent = '';
+        // isTouchPrimary is already defined above
+        const showSourceText = isTouchPrimary || pinned || panelMode; // Show source on mobile, when pinned, or in the panel
+        // An interactive tooltip (pinned, docked or touch) shows the prose with its citations and the
+        // derivation / sources / assumptions bar (js/item-evidence.js); a passing hover shows the prose.
+        const evidence = window.ItemEvidence;
+        const evidenceBar = evidence && showSourceText ? evidence.bar(item, this) : null;
+        const cited = evidence?.citationsOf(item).length > 0;
+        const proseText = this.stripSelfSourceLinks(
+            showSourceText ? descriptionText : String(descriptionText).replace(/\[\^\d+\]/g, ''),
+            cited ? null : item.source);
+        if (proseText) this.setRichText(descriptionElement, proseText);
+        else descriptionElement.textContent = '';
+        if (showSourceText) evidence?.linkCitations(descriptionElement, item);
+        globalThis.UnitMath?.markProse(descriptionElement);
+        globalThis.UnitMath?.hydrate(tooltipValueElement);
+        if (evidenceBar) {
+            descriptionElement.append(evidenceBar.row, ...evidenceBar.folds);
+            this.typesetMathIfReady(evidenceBar.row);
+            evidence.install(this.tooltip);
+            evidence.restoreOpen?.(descriptionElement);
         }
         this.experiences?.addTooltip(item, descriptionElement);
         const sourceLink = this.tooltip.querySelector('.tooltip-source');
-        // isTouchPrimary is already defined above
-        const showSourceText = isTouchPrimary || pinned || panelMode; // Show source on mobile, when pinned, or in the panel
-        if (item.source) {
+        if (item.source && !evidenceBar) {
             sourceLink.href = item.source;
             sourceLink.textContent = showSourceText ? 'Source' : '';
             sourceLink.style.display = showSourceText ? 'inline' : 'none';
@@ -1707,7 +1806,15 @@ class UniversalScales {
             }
         }
 
-        // Otherwise use the original logic
+        return this.getCatalogImagePath(itemName);
+    }
+
+    getCatalogImagePath(itemName) {
+        // Removing the decimal point would give 2.5 and 25 Gigabit Ethernet the same image.
+        if (this.currentDimension === 'information-rate' && itemName === '2.5 Gigabit Ethernet') {
+            return 'images/information_rate_2_5_gigabit_ethernet';
+        }
+
         const sanitizedDimension = this.currentDimension
             .replace(/[^\w\s-]/g, '')  // Remove special characters
             .replace(/[-\s]+/g, '_')    // Replace spaces and dashes with underscores
@@ -1971,6 +2078,7 @@ class UniversalScales {
     }
 
     getAllItems() {
+        const allowsZero = this.currentDimension === 'correlation' || this.currentDimension === 'scoville';
         const allItems = [];
         const customItems = this.customItems[this.currentDimension] || [];
 
@@ -2021,7 +2129,7 @@ class UniversalScales {
                 // Validate item before adding - must have name and valid value
                 const value = parseFloat(customItem.value);
                 const hasValidName = customItem.name && customItem.name.trim().length > 0;
-                const hasValidValue = !isNaN(value) && isFinite(value) && value !== 0;
+                const hasValidValue = Number.isFinite(value) && (allowsZero ? value >= 0 : value !== 0);
 
                 if (hasValidName && hasValidValue) {
                     allItems.push({
@@ -2036,7 +2144,7 @@ class UniversalScales {
         return ScaleMath.displayItems(allItems.filter(item => {
             const value = parseFloat(item.value);
             const hasValidName = item.name && item.name.trim().length > 0;
-            const hasValidValue = !isNaN(value) && isFinite(value) && value !== 0;
+            const hasValidValue = Number.isFinite(value) && (allowsZero ? value >= 0 : value !== 0);
             return hasValidName && hasValidValue;
         }));
     }
@@ -2082,7 +2190,8 @@ class UniversalScales {
     buildTooltipDescriptionMarkdown(item, baseText) {
         const sections = [];
         if (baseText) {
-            sections.push(this.stripSelfSourceLinks(baseText, item?.source));
+            // Citation markers belong to the item panel; the chart's tooltip drops them.
+            sections.push(this.stripSelfSourceLinks(String(baseText).replace(/\[\^(?:\d+|figure)\]/g, '').replace(/\[\[([^\]]+)\]\]/g, (whole, token) => this.proseQuantity(token)?.plain ?? whole), item?.source));
         }
 
         const trace = item?.facts?.source_trace || null;
@@ -2153,6 +2262,8 @@ class UniversalScales {
 
     formatUnitSymbolHTML(symbol) {
         if (!symbol) return '';
+        // Drawn as LaTeX once UnitMath.hydrate runs on the element (js/unit-math.js).
+        if (globalThis.UnitMath) return globalThis.UnitMath.html(symbol);
         let html = this.escapeHtml(symbol);
         // Support both compact forms (m^2, l_P) and braced forms (m^{2}, l_{P}).
         html = html.replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>');
@@ -2174,6 +2285,7 @@ class UniversalScales {
 
     unitSymbolToLatex(symbol) {
         if (!symbol) return '';
+        if (globalThis.UnitMath) return globalThis.UnitMath.latex(symbol);
         let latex = String(symbol).trim();
         if (/\\[A-Za-z]/.test(latex)) {
             return latex;
@@ -2212,6 +2324,7 @@ class UniversalScales {
         const valueHtml = (!this.usesLinearDisplayValues() && this.notationMode === 'mathematical')
             ? formattedValue
             : this.escapeHtml(formattedValue);
+        if (globalThis.UnitMath) return globalThis.UnitMath.quantity(valueHtml, unitSymbol);
         const unitHtml = this.formatUnitSymbolHTML(unitSymbol);
         return unitHtml ? `${valueHtml} ${unitHtml}` : valueHtml;
     }
@@ -2219,6 +2332,9 @@ class UniversalScales {
     formatSIValueHTML(formattedValue) {
         const space = String(formattedValue).indexOf(' ');
         if (space < 0) return this.escapeHtml(formattedValue);
+        if (globalThis.UnitMath) {
+            return globalThis.UnitMath.quantity(this.escapeHtml(formattedValue.slice(0, space)), formattedValue.slice(space + 1));
+        }
         return `${this.escapeHtml(formattedValue.slice(0, space))} ${this.formatUnitSymbolHTML(formattedValue.slice(space + 1))}`;
     }
 
@@ -2579,10 +2695,24 @@ class UniversalScales {
         this.imageModalImg.alt = itemName || 'Image';
         this.imageModal.classList.add('active');
         this.imageModalImg.style.opacity = '0.5';
+        const caption = this.imageModal.querySelector('.image-modal-caption');
+        if (caption) { caption.hidden = true; caption.replaceChildren(); }
 
         // Get full-resolution image path
         const fullPath = /\.(?:jpe?g|png|webp|svg)(?:\?|$)/i.test(imagePath)
             ? imagePath : await this.getFullImagePath(imagePath);
+        if (fullPath && !fullPath.startsWith('data:')) {
+            // Check with the server first: a replaced image keeps its name, and the browser
+            // would otherwise show the copy it cached before.
+            try { await fetch(fullPath, { cache: 'no-cache' }); } catch { /* the image load reports it */ }
+        }
+        if (fullPath && caption) {
+            this.imageCredit(fullPath).then(credit => {
+                if (!credit || !this.imageModal.classList.contains('active')) return;
+                caption.replaceChildren(...credit);
+                caption.hidden = false;
+            });
+        }
         if (fullPath) {
             const img = new Image();
             img.onload = () => {
@@ -2597,6 +2727,54 @@ class UniversalScales {
         } else {
             this.closeImageModal();
         }
+    }
+
+    // The caption under an enlarged image: what it shows, then who made it, its licence and
+    // where it came from, from images/credits/<dimension>.json.
+    async imageCredit(imagePath) {
+        const file = String(imagePath).split(/[?#]/)[0].replace(/^\.?\//, '').replace('/thumbs/', '/');
+        const base = file.split('/').pop();
+        const parts = base.split('_');
+        const ids = [this.currentDimension, parts.slice(0, 2).join('-'), parts[0], parts.slice(0, 3).join('-')]
+            .filter((id, i, all) => id && all.indexOf(id) === i && base.startsWith(`${id.replace(/-/g, '_')}_`));
+        this.imageCredits ||= new Map();
+        for (const id of ids) {
+            if (!this.imageCredits.has(id)) {
+                this.imageCredits.set(id, fetch(`images/credits/${id}.json`, { cache: 'no-cache' })
+                    .then(r => (r.ok ? r.json() : null)).catch(() => null));
+            }
+            const data = await this.imageCredits.get(id);
+            const list = Array.isArray(data) ? data : data?.images;
+            const entry = list?.find(x => String(x.file || '').replace(/^\.?\//, '') === file);
+            if (!entry) continue;
+            const make = (tag, className, text) => {
+                const node = document.createElement(tag);
+                node.className = className;
+                if (text) node.textContent = text;
+                return node;
+            };
+            const link = (href, text, className) => {
+                const a = make('a', className, text);
+                a.href = href; a.target = '_blank'; a.rel = 'noopener';
+                return a;
+            };
+            const title = String(entry.title || '').replace(/^File:/, '').replace(/\.(?:jpe?g|png|tiff?|svg|webp|gif)$/i, '').replace(/_/g, ' ').trim();
+            const out = [];
+            if (title) out.push(make('span', 'image-modal-caption__title', title));
+            const credit = make('span', 'image-modal-caption__credit');
+            if (entry.author) credit.append(make('span', '', entry.author));
+            if (entry.license) credit.append(entry.license_url ? link(entry.license_url, entry.license) : make('span', '', entry.license));
+            if (entry.source) {
+                const source = link(entry.source, '', 'image-modal-caption__source');
+                source.innerHTML = window.Icons?.svg?.('external-link') || 'Source';
+                source.title = 'Source';
+                source.setAttribute('aria-label', 'Source');
+                credit.append(source);
+            }
+            if (credit.childNodes.length) out.push(credit);
+            return out.length ? out : null;
+        }
+        return null;
     }
 
     closeImageModal() {

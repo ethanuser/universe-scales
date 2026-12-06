@@ -148,14 +148,14 @@
                     () => AppFeedback.crossfade(() => this.setMode('log'))
                 );
                 // Symbols with short labels; the full names stay in the tooltip and for screen readers.
-                const icon = (control, path, label) => {
-                    const name = control.textContent;
-                    control.title = `${name} (L)`;
-                    control.setAttribute('aria-label', name);
-                    control.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${path}</svg><span>${label}</span>`;
+                const icon = (control, name, label) => {
+                    const title = control.textContent;
+                    control.title = `${title} (L)`;
+                    control.setAttribute('aria-label', title);
+                    control.innerHTML = `${window.Icons.svg(name)}<span>${label}</span>`;
                 };
-                icon(this.interactiveButton, '<circle cx="12" cy="12" r="2" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="10" />', 'Explore');
-                icon(this.logButton, '<path d="M4 4v16h16" /><path d="M7 16l4-5 3 3 5-7" />', 'Chart');
+                icon(this.interactiveButton, 'target', 'Explore');
+                icon(this.logButton, 'chart-line', 'Chart');
             }
             this.setMode(
                 this.config && this.items.length && this.preference() !== 'log'
@@ -236,8 +236,8 @@
             this.pickerCurrent.setAttribute('aria-live', 'polite');
             this.pickerToggle.setAttribute('aria-label', `Choose item, currently ${this.item.name}`);
             this.pickerToggle.append(this.pickerCurrent, dom('span', 'dimension-browser-toggle__chevron', '▾'));
-            this.previous = this.createNavigationButton('previous', 'Previous item', 'M15 5 8 12l7 7');
-            this.next = this.createNavigationButton('next', 'Next item', 'M9 5l7 7-7 7');
+            this.previous = this.createNavigationButton('previous', 'Previous item', 'chevron-left');
+            this.next = this.createNavigationButton('next', 'Next item', 'chevron-right');
             this.pickerPanel = dom('div', 'experience-picker-panel');
             this.pickerPanel.id = 'experience-picker-panel';
             this.pickerPanel.hidden = true;
@@ -357,7 +357,7 @@
             this.fullscreenButton.title = 'Enter fullscreen';
             this.fullscreenButton.setAttribute('aria-label', 'Enter fullscreen');
             this.fullscreenButton.setAttribute('aria-pressed', 'false');
-            this.fullscreenButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>';
+            this.fullscreenButton.innerHTML = window.Icons.svg('maximize');
             this.fullscreenButton.addEventListener('click', () => this.toggleFullscreen());
             this.reset = button(toolbarActions, 'Frame item', () =>
                 this.focus(this.index)
@@ -378,14 +378,9 @@
             infoPanel.append(this.caption, this.attribution);
             infoButton.textContent = '';
             infoButton.title = 'How this visualization works';
-            infoButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6M12 17v.5" /></svg>';
-            this.panelButton = dom('button', 'experience-panel-button');
-            this.panelButton.type = 'button';
-            this.panelButton.title = 'Show or hide the description panel (P)';
-            this.panelButton.setAttribute('aria-label', 'Description panel');
-            this.panelButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" /><path d="M9 4v16" /></svg>';
-            this.panelButton.addEventListener('click', () => this.togglePanel());
-            toolbarMain.prepend(this.panelButton);
+            infoButton.innerHTML = window.Icons.svg('circle-question-mark');
+            // The panel's own controls (pin, card, window, and the edge tab) live with the panel
+            // (js/panel-dock.js); P still shows or hides it.
             // In the app shell, "how this view works" and model credits join the dimension
             // and unit descriptions in the top bar's info popover, instead of a second "i".
             const viewInfo = document.getElementById('view-info');
@@ -402,7 +397,7 @@
             this.reset.title = 'Center on the selected item (C)';
             this.reset.setAttribute('aria-label', 'Center on the selected item');
             this.reset.classList.add('experience-center-button');
-            this.reset.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="6" /><path d="M12 2v5M12 17v5M2 12h5M17 12h5" /></svg>';
+            this.reset.innerHTML = window.Icons.svg('locate-fixed');
             this.stageFrame = dom('div', 'experience-stage-frame');
             this.stageFrame.append(this.stage);
             visual.append(
@@ -457,6 +452,7 @@
                 if (this.fullscreenButton?.id !== 'fullscreen-toggle') this.fullscreenButton = null;
             };
             this.clock.reset();
+            this.panelReady = false;
             this.renderer = ScaleRenderers[this.config[1]](this);
             // A linked item opens selected; otherwise radial explorers open unlocked around it.
             if (this.renderer.overview && !this.openLinked && !this.explicitSelection) {
@@ -464,11 +460,21 @@
                 this.renderer.overview(this.index);
             } else this.focus(this.index);
             this.openLinked = false;
+            // Selections from here on are the visitor's: they bring an auto-hidden panel back.
+            this.panelReady = true;
+            window.PanelDock?.sync();
         }
         panelHidden() {
+            if (window.PanelDock) return window.PanelDock.mode !== 'pinned';
             try { return localStorage.getItem('scale-panel-hidden') === 'true'; } catch { return false; }
         }
         togglePanel(force) {
+            // Pinned and auto-hide swap, or a floating card shows and hides (js/panel-dock.js).
+            if (window.PanelDock && force === undefined) {
+                window.PanelDock.toggle();
+                requestAnimationFrame(() => this.renderer?.render(this.clock.time));
+                return;
+            }
             const hidden = force ?? !this.host.classList.contains('is-panel-hidden');
             this.host.classList.toggle('is-panel-hidden', hidden);
             this.panelButton?.setAttribute('aria-pressed', String(!hidden));
@@ -588,15 +594,15 @@
             this.fullscreenButton.setAttribute('aria-label', label);
             this.fullscreenButton.setAttribute('aria-pressed', String(active));
             this.fullscreenButton.innerHTML = active
-                ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" /></svg>'
-                : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>';
+                ? window.Icons.svg('minimize')
+                : window.Icons.svg('maximize');
         }
-        createNavigationButton(direction, label, path) {
+        createNavigationButton(direction, label, iconName) {
             const control = dom('button', `experience-nav-button experience-nav-button--${direction}`);
             control.type = 'button';
             control.title = label;
             control.setAttribute('aria-label', label);
-            control.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${path}" /></svg>`;
+            control.innerHTML = window.Icons.svg(iconName);
             control.addEventListener('click', () =>
                 this.focus(this.index + (direction === 'next' ? 1 : -1))
             );
@@ -627,6 +633,8 @@
                 } catch {}
             }
             this.select.value = this.index;
+            window.PanelDock?.setItem(this.item.name);
+            if (frame && this.panelReady) window.PanelDock?.reveal();
             if (this.pickerCurrent) this.pickerCurrent.textContent = this.item.name;
             this.pickerToggle?.setAttribute('aria-label', `Choose item, currently ${this.item.name}`);
             this.pickerButtons?.forEach((option, optionIndex) => {
@@ -675,7 +683,7 @@
                 const button = dom('button', `experience-neighbor is-${direction}`);
                 button.type = 'button';
                 button.title = `${direction === 'smaller' ? 'Zoom in' : 'Zoom out'} to ${item.name}`;
-                button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21M7.5 10.5h6${direction === 'smaller' ? 'M10.5 7.5v6' : ''}" /></svg>`;
+                button.innerHTML = window.Icons.svg(direction === 'smaller' ? 'zoom-in' : 'zoom-out');
                 // Only an image already known to exist: guessing paths requests missing files.
                 const override = this.explorerImages?.[this.dimension]?.[item.name] || this.assets.images?.[this.dimension]?.[item.name];
                 const known = override?.src || this.images.get(item);
@@ -686,6 +694,7 @@
                 const text = dom('span', 'experience-neighbor-text');
                 const value = dom('span', 'experience-neighbor-value');
                 value.innerHTML = this.app.formatTooltipValueHTML(this.app.formatValueForCurrentUnit(item.value, 2, true), unit);
+                root.UnitMath?.hydrate(value);
                 text.append(dom('span', 'experience-neighbor-name', item.name), value);
                 button.append(thumb, text);
                 button.addEventListener('click', () => this.focus(index));
@@ -708,26 +717,27 @@
                 photometry && photometry.kind !== 'luminance' ? photometry.unit : this.app.getCurrentUnitDefinition()?.symbol || ''
             );
             if (!photometry || photometry.kind === 'luminance')
-                this.app.enableUnitConversions(value, this.item.value);
+                this.app.enableUnitConversions(value, this.item.value, this.item);
             this.app.typesetMathIfReady(value);
-            const prose = dom('div');
-            this.app.setRichText(
-                prose,
-                this.app.buildTooltipDescriptionMarkdown(
-                    this.item,
-                    this.item.description ||
-                        this.item.description_long ||
-                        this.item.description_medium ||
-                        ''
-                )
-            );
-            const modelNote = model?.note ? dom('section', 'experience-model-note') : null;
-            if (modelNote) modelNote.append(dom('h3', '', model.note_heading || 'What this 3D model shows'),
-                dom('p', '', model.note));
+            // The prose alone: its numbered citations open their source under the paragraph, and
+            // the derivation, sources and assumptions sit behind the bar below it (js/item-evidence.js).
+            const prose = dom('div', 'experience-prose');
+            const evidence = root.ItemEvidence;
+            this.app.setRichText(prose, this.app.stripSelfSourceLinks(
+                item.description || item.description_long || item.description_medium || '',
+                evidence?.citationsOf(item).length ? null : item.source));
+            evidence?.linkCitations(prose, item);
+            this.app.formatProseQuantities?.(prose);
+            root.UnitMath?.markProse(prose);
+            root.UnitMath?.hydrate(value);
             const status = dom('div', 'item-status');
             const level = ScaleStatus.forItem(item, this.dimension);
             status.append(ScaleStatus.meter(level), dom('span', '', ScaleStatus.ITEM_LEVELS[level].label));
-            this.detail.replaceChildren(title, value, status, ...(modelNote ? [modelNote] : []), prose);
+            // The panel's float and pop-out controls sit at the end of this row (js/panel-dock.js).
+            const panelTools = window.PanelDock?.tools();
+            if (panelTools) status.append(panelTools);
+            const panelCloser = window.PanelDock?.closer?.();
+            this.detail.replaceChildren(...(panelCloser ? [panelCloser] : []), title, value, ...(value.unitList ? [value.unitList] : []), status, prose);
             // A new item rises in, so the change registers; refreshes of the same item stay still.
             if (this.enteredItem !== item) {
                 this.enteredItem = item;
@@ -737,22 +747,25 @@
             // same image element so it does not reload and push the text down again.
             if (this.detailImage?.item !== item) this.detailImage = this.detailThumbnail(item);
             if (!this.detailImage.missing) this.detail.prepend(this.detailImage.button);
-            const sources = dom('div', 'experience-detail-sources');
-            const addSource = (label, href) => {
-                if (!/^https?:\/\//.test(href || '')) return;
-                const link = dom('a', '', label);
-                Object.assign(link, { href, target: '_blank', rel: 'noopener noreferrer' });
-                sources.append(link);
-            };
-            addSource('Source', item.source);
-            const modelSource = model?.source || model?.basis_url;
-            if (modelSource !== item.source)
-                addSource(model?.link_label || (model?.procedural ? 'Model basis' : '3D model'), modelSource);
-            if (model?.basis_url && model.basis_url !== modelSource && model.basis_url !== item.source)
-                addSource('Model basis', model.basis_url);
-            for (const source of model?.additional_sources || [])
-                addSource(source.label || 'Model source', source.url);
-            if (sources.childNodes.length) this.detail.append(sources);
+            // The side panel's close button stays first, in the corner over the image.
+            if (panelCloser) this.detail.prepend(panelCloser);
+            // The 3D model's note, sources, steps and code are one of the bar's folds.
+            // An interactive figure (js/item-interactives.js) sits between the prose and the bar.
+            // The prose places it with a paragraph of just [^figure]; otherwise it follows the prose.
+            const interactive = root.ItemInteractives?.figure(item, this.app);
+            const slot = [...prose.querySelectorAll('p')].find(p => p.textContent.trim() === '[^figure]');
+            if (interactive && slot) slot.replaceWith(interactive);
+            else {
+                slot?.remove();
+                if (interactive) this.detail.append(interactive);
+            }
+            const bar = evidence?.bar(item, this.app, model);
+            if (bar) {
+                this.detail.append(bar.row, ...bar.folds);
+                this.app.typesetMathIfReady(bar.row);
+            }
+            evidence?.install(this.detail);
+            evidence?.restoreOpen?.(this.detail);
             this.detail.scrollTop = 0;
         }
         detailThumbnail(item) {
@@ -775,7 +788,11 @@
                 button.onclick = () => this.app.openImageModal(fullPath, item.name);
                 thumbnail.onload = () => button.classList.remove('is-loading');
                 thumbnail.onerror = collapse;
-                thumbnail.src = src;
+                // Check with the server first (a 304 when unchanged): a replaced image keeps its
+                // name, and the browser would otherwise keep showing its old copy.
+                const show = () => { if (this.detailImage === state) thumbnail.src = src; };
+                if (/^data:/.test(src)) show();
+                else fetch(src, { cache: 'no-cache' }).catch(() => {}).finally(show);
             });
             return state;
         }

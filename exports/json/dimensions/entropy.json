@@ -2,20 +2,23 @@
   "base_unit": "joules_per_kelvin",
   "coverage_report": {
     "bin_count": 24,
-    "candidate_count": 41,
-    "candidate_shortfall_to_preferred_target": 9,
+    "candidate_count": 39,
+    "candidate_shortfall_to_preferred_target": 11,
+    "duplicate_candidate_count": 0,
     "empty_bin_count": 7,
     "preferred_max_items": 80,
     "preferred_target_items": 50,
+    "raw_candidate_count": 39,
     "required_min_items": 24,
-    "selected_count": 41,
+    "selected_count": 39,
     "selected_primary_count": 17,
-    "selected_secondary_count": 24,
+    "selected_secondary_count": 22,
     "selected_shortfall_to_required_min": 0,
     "source_class_distribution": {
-      "secondary_reference": 41
+      "official_dataset": 8,
+      "secondary_reference": 31
     },
-    "target_selected_count": 41
+    "target_selected_count": 39
   },
   "description_format": "markdown",
   "dimension": "entropy",
@@ -26,101 +29,47 @@
   "items": [
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Landauer's principle gives a minimum entropy export per erased bit at room temperature.",
+      "content_status": "curated",
+      "description": "Erasing an unknown classical bit forces a many-to-one reset: either stored state becomes the same chosen state. At 300 K, the Landauer bound corresponds to at least 9.57 \u00d7 10\u207b\u00b2\u2074 J/K of entropy gained by the thermal environment per erased bit, in the ideal quasistatic limit. This is not the entropy change of the memory alone; the bit's information entropy falls while the surroundings gain at least this amount.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Landauer's principle gives a minimum entropy export per erased bit at room temperature.",
+      "description_medium": "Erasing an unknown classical bit forces a many-to-one reset: either stored state becomes the same chosen state. At 300 K, the Landauer bound corresponds to at least 9.57 \u00d7 10\u207b\u00b2\u2074 J/K of entropy gained by the thermal environment per erased bit, in the ideal quasistatic limit. This is not the entropy change of the memory alone; the bit's information entropy falls while the surroundings gain at least this amount.",
       "display_status": "display",
       "facts": {
         "canonical_name": "One bit erased",
         "ingest_source": "dataset/raw/curated/entropy.json",
         "source_trace": {
-          "method": "direct",
+          "derivation_note": "\u0394S_env,min = Q_min/T = k_B ln 2; the memory's information entropy decreases by k_B ln 2 for an initially unbiased bit.",
+          "method": "derived",
           "original_value_text": "9.57e-24",
-          "source_basis": "Representative entropy change for one bit erased near room temperature.",
+          "source_basis": "Landauer lower bound for the thermal environment under ideal erasure of an initially unbiased bit: Delta S_env >= k_B ln 2. This entropy bound is independent of reservoir temperature; 300 K is an illustrative temperature for the corresponding heat.",
           "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Landauer%27s_principle",
-          "source_value_text": "9.57e-24"
+          "source_url": "https://www.nature.com/articles/nature10872",
+          "source_value_text": "k_B ln 2 at 300 K = 9.57e-24 J/K (environment lower bound)"
         }
       },
       "hook": null,
       "id": "obs:entropy:entity-one-bit-erased-entropy",
       "name": "One bit erased",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Landauer%27s_principle",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-landauer-27s-principle",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Landauer's principle",
-          "url": "https://en.wikipedia.org/wiki/Landauer%27s_principle"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-entropy-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/entropy.json",
-          "url": "repo://dataset/raw/curated/entropy.json"
-        }
-      ],
-      "summary_short": "Landauer's principle gives a minimum entropy export per erased bit at room temperature.",
-      "value": 9.57e-24,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "A single ideal-gas molecule doubling its accessible volume changes entropy by k_B ln 2.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "A single ideal-gas molecule doubling its accessible volume changes entropy by k_B ln 2.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "One ideal-gas molecule doubling volume",
-        "ingest_source": "dataset/raw/curated/entropy.json",
-        "source_trace": {
-          "derivation_note": "Delta S = k_B ln 2",
-          "method": "derived",
-          "original_value_text": "9.57e-24",
-          "source_basis": "Entropy change for one molecule doubling volume.",
-          "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Entropy_(statistical_thermodynamics)",
-          "source_value_text": "k_B ln 2"
-        }
+      "qualifiers": {
+        "assumption": "classical bit initially unbiased; quasistatic erasure; thermal reservoir at 300 K",
+        "measurement": "minimum entropy increase of the thermal environment"
       },
-      "hook": null,
-      "id": "obs:entropy:entity-single-molecule-doubling-entropy",
-      "name": "One ideal-gas molecule doubling volume",
-      "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Entropy_(statistical_thermodynamics)",
+      "source": "https://www.nature.com/articles/nature10872",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-entropy-statistical-thermodynamics",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-nature-com-articles-nature10872",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.nature.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Entropy (statistical thermodynamics)",
-          "url": "https://en.wikipedia.org/wiki/Entropy_(statistical_thermodynamics)"
+          "title": "nature10872",
+          "url": "https://www.nature.com/articles/nature10872"
         },
         {
           "id": "src:repo-dataset-raw-curated-entropy-json",
@@ -134,7 +83,7 @@
           "url": "repo://dataset/raw/curated/entropy.json"
         }
       ],
-      "summary_short": "A single ideal-gas molecule doubling its accessible volume changes entropy by k_B ln 2.",
+      "summary_short": "Erasing an unknown classical bit forces a many-to-one reset.",
       "value": 9.57e-24,
       "value_type": "derived",
       "wikidata_qid": null
@@ -142,42 +91,46 @@
     {
       "caveats": null,
       "content_status": "curated",
-      "description": "A single protein folding event sits at the frontier where chemistry becomes biology. The molecule is small, but its shape matters enough to decide whether it can bind, catalyze, or signal. This is the first place on the scale where one molecule's conformation starts to matter more than a bulk sample.",
+      "description": "Give one ideal-gas molecule access to twice its original volume while holding temperature fixed, and its equilibrium entropy rises by k_B ln 2. Numerically that is about 9.57 \u00d7 10\u207b\u00b2\u2074 J/K, the same statistical increment as one unbiased bit, though here the system is a gas particle rather than a memory. The scenario isolates the logarithmic dependence of ideal-gas entropy on accessible volume; it is not an entropy change for an arbitrary real expansion.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A single protein folding event sits at the frontier where chemistry becomes biology. The molecule is small, but its shape matters enough to decide whether it can bind, catalyze, or signal. This is the first place on the scale where one molecule's conformation starts to matter more than a bulk sample.",
+      "description_medium": "Give one ideal-gas molecule access to twice its original volume while holding temperature fixed, and its equilibrium entropy rises by k_B ln 2. Numerically that is about 9.57 \u00d7 10\u207b\u00b2\u2074 J/K, the same statistical increment as one unbiased bit, though here the system is a gas particle rather than a memory. The scenario isolates the logarithmic dependence of ideal-gas entropy on accessible volume; it is not an entropy change for an arbitrary real expansion.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Protein folding of one molecule",
+        "canonical_name": "One ideal-gas molecule doubling volume",
         "ingest_source": "dataset/raw/curated/entropy.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "1e-21",
-          "source_basis": "Order-of-magnitude entropy change for one protein folding event.",
+          "derivation_note": "\u0394S = k_B ln(V\u2082/V\u2081) = k_B ln 2; k_B = 1.380649e-23 J/K (exact SI value).",
+          "method": "derived",
+          "original_value_text": "9.57e-24",
+          "source_basis": "Derived for a single-particle ideal gas in an isothermal free expansion from V to 2V.",
           "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Protein_folding",
-          "source_value_text": "1e-21"
+          "source_url": "https://physics.nist.gov/cuu/Constants/",
+          "source_value_text": "k_B ln 2"
         }
       },
       "hook": null,
-      "id": "obs:entropy:entity-single-protein-folding-entropy",
-      "name": "Protein folding of one molecule",
-      "qualifiers": {},
+      "id": "obs:entropy:entity-single-molecule-doubling-entropy",
+      "name": "One ideal-gas molecule doubling volume",
+      "qualifiers": {
+        "assumption": "one ideal-gas molecule; isothermal equilibrium states; accessible volume doubles",
+        "measurement": "system entropy increase"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Protein_folding",
+      "source": "https://physics.nist.gov/cuu/Constants/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-protein-folding",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-physics-nist-gov-cuu-constants",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "physics.nist.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Protein folding",
-          "url": "https://en.wikipedia.org/wiki/Protein_folding"
+          "title": "Constants",
+          "url": "https://physics.nist.gov/cuu/Constants/"
         },
         {
           "id": "src:repo-dataset-raw-curated-entropy-json",
@@ -191,9 +144,72 @@
           "url": "repo://dataset/raw/curated/entropy.json"
         }
       ],
-      "summary_short": "A single protein-folding event produces a tiny but real entropy change.",
-      "value": 1e-21,
-      "value_type": "measured",
+      "summary_short": "Give one ideal-gas molecule twice its original volume at fixed temperature.",
+      "value": 9.57e-24,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "The folded form of egg-white lysozyme has fewer available chain shapes than the unfolded form, and the surrounding water participates in the change too. Divide the study's calorimetric result by the number of molecules in a mole and the magnitude is about 3 \u00d7 10^-21 joules per kelvin per molecule. This is an average share of an ensemble experiment, not a number read directly from one molecule.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "The folded form of egg-white lysozyme has fewer available chain shapes than the unfolded form, and the surrounding water participates in the change too. Divide the study's calorimetric result by the number of molecules in a mole and the magnitude is about 3 \u00d7 10^-21 joules per kelvin per molecule. This is an average share of an ensemble experiment, not a number read directly from one molecule.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Egg-white lysozyme folding, per molecule",
+        "ingest_source": "dataset/raw/curated/entropy.json",
+        "source_trace": {
+          "derivation_note": "0.437 x 4184 / 6.02214076e23 = 3.04e-21 J/K in magnitude; folding reverses the sign.",
+          "method": "derived",
+          "original_value_text": "3.04e-21",
+          "source_basis": "Convert the ensemble standard used for the reversible hen egg-white lysozyme transition into a per-molecule benchmark; it is not a direct single-molecule entropy measurement.",
+          "source_locator": "Molecular understanding of calorimetric protein unfolding experiments, lysozyme example, calorimetric entropy",
+          "source_unit": "kcal/(mol K)",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9680786/",
+          "source_value_text": "0.437 kcal/(mol K) calorimetric unfolding entropy"
+        }
+      },
+      "hook": null,
+      "id": "obs:entropy:entity-single-protein-folding-entropy",
+      "name": "Egg-white lysozyme folding, per molecule",
+      "qualifiers": {
+        "magnitude_basis": "Molar calorimetric result divided by Avogadro's constant",
+        "signed_change_j_per_k": "-3.04e-21",
+        "system": "Per-molecule contribution in the study solution"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9680786/",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-pmc-ncbi-nlm-nih-gov-articles-pmc9680786",
+          "license_text": null,
+          "note": null,
+          "publisher": "pmc.ncbi.nlm.nih.gov",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "PMC9680786",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9680786/"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-entropy-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/entropy.json",
+          "url": "repo://dataset/raw/curated/entropy.json"
+        }
+      ],
+      "summary_short": "Per-molecule share of a reversible protein-in-solution entropy change.",
+      "value": 3.04e-21,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
@@ -957,44 +973,47 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "For a mole of ideal gas, doubling volume changes entropy by R ln 2.",
+      "content_status": "curated",
+      "description": "An isothermal ideal-gas expansion from one volume to twice that volume increases the entropy of one mole by R ln 2, or 5.76 J/K. The result is independent of which ideal gas is used because it counts the increase in accessible volume, not a chemical change. This macroscopic version is Avogadro's number of the single-molecule example, making the tiny statistical increment visible on an everyday thermodynamic scale.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "For a mole of ideal gas, doubling volume changes entropy by R ln 2.",
+      "description_medium": "An isothermal ideal-gas expansion from one volume to twice that volume increases the entropy of one mole by R ln 2, or 5.76 J/K. The result is independent of which ideal gas is used because it counts the increase in accessible volume, not a chemical change. This macroscopic version is Avogadro's number of the single-molecule example, making the tiny statistical increment visible on an everyday thermodynamic scale.",
       "display_status": "display",
       "facts": {
         "canonical_name": "One mole ideal gas doubling volume",
         "ingest_source": "dataset/raw/curated/entropy.json",
         "source_trace": {
-          "derivation_note": "Delta S = R ln 2",
+          "derivation_note": "\u0394S = nR ln(V\u2082/V\u2081) = R ln 2 = 5.76 J/K for n = 1 mol.",
           "method": "derived",
           "original_value_text": "5.76",
-          "source_basis": "Entropy change for one mole of ideal gas doubling volume.",
+          "source_basis": "Derived for one mole of ideal gas in an isothermal expansion from V to 2V.",
           "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Entropy_of_mixing",
+          "source_url": "https://physics.nist.gov/cuu/Constants/",
           "source_value_text": "R ln 2"
         }
       },
       "hook": null,
       "id": "obs:entropy:entity-one-mole-ideal-gas-doubling-entropy",
       "name": "One mole ideal gas doubling volume",
-      "qualifiers": {},
+      "qualifiers": {
+        "assumption": "1 mol ideal gas; isothermal equilibrium states; accessible volume doubles",
+        "measurement": "system entropy increase"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Entropy_of_mixing",
+      "source": "https://physics.nist.gov/cuu/Constants/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-entropy-of-mixing",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-physics-nist-gov-cuu-constants",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "physics.nist.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Entropy of mixing",
-          "url": "https://en.wikipedia.org/wiki/Entropy_of_mixing"
+          "title": "Constants",
+          "url": "https://physics.nist.gov/cuu/Constants/"
         },
         {
           "id": "src:repo-dataset-raw-curated-entropy-json",
@@ -1008,50 +1027,53 @@
           "url": "repo://dataset/raw/curated/entropy.json"
         }
       ],
-      "summary_short": "For a mole of ideal gas, doubling volume changes entropy by R ln 2.",
+      "summary_short": "Doubling the volume of one mole of ideal gas raises its entropy by R ln 2.",
       "value": 5.76,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "At macroscopic scale, molecular events become everyday thermodynamic quantities.",
+      "content_status": "curated",
+      "description": "Mixing equal amounts of two ideal gases creates compositional entropy even when temperature and pressure stay fixed. For one mole total, split equally into 0.5 mol of each gas, the increase is R ln 2 = 5.76 J/K; the twice-as-large 11.53 J/K result belongs to two total moles. The distinction is a useful reminder that entropy of mixing scales with the amount of each component, not just with the number of labels in the mixture.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "At macroscopic scale, molecular events become everyday thermodynamic quantities.",
+      "description_medium": "Mixing equal amounts of two ideal gases creates compositional entropy even when temperature and pressure stay fixed. For one mole total, split equally into 0.5 mol of each gas, the increase is R ln 2 = 5.76 J/K; the twice-as-large 11.53 J/K result belongs to two total moles. The distinction is a useful reminder that entropy of mixing scales with the amount of each component, not just with the number of labels in the mixture.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Protein folding of one mole of protein",
+        "canonical_name": "Equal ideal-gas mixing",
         "ingest_source": "dataset/raw/curated/entropy.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "10.0",
-          "source_basis": "Order-of-magnitude entropy change for a mole of folding events.",
+          "derivation_note": "\u0394S_mix = -nR\u03a3x\u1d62ln(x\u1d62) = R ln 2 = 5.76 J/K for n = 1 mol and x\u2081 = x\u2082 = 0.5.",
+          "method": "derived",
+          "original_value_text": "5.76",
+          "source_basis": "Entropy of mixing for 1 mol total of two ideal gases in equal mole fractions at the same initial temperature and pressure.",
           "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Protein_folding",
-          "source_value_text": "10"
+          "source_url": "https://physics.nist.gov/cuu/Constants/",
+          "source_value_text": "R ln 2 = 5.76 J/K for 1 mol total"
         }
       },
       "hook": null,
-      "id": "obs:entropy:entity-mole-protein-folding-entropy",
-      "name": "Protein folding of one mole of protein",
-      "qualifiers": {},
+      "id": "obs:entropy:scenario-entropy-mix-1-mole-ideal-gases",
+      "name": "Equal ideal-gas mixing",
+      "qualifiers": {
+        "assumption": "1 mol total; 0.5 mol of each ideal-gas species; equal initial T and P"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Protein_folding",
+      "source": "https://physics.nist.gov/cuu/Constants/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-protein-folding",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-physics-nist-gov-cuu-constants",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "physics.nist.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Protein folding",
-          "url": "https://en.wikipedia.org/wiki/Protein_folding"
+          "title": "Constants",
+          "url": "https://physics.nist.gov/cuu/Constants/"
         },
         {
           "id": "src:repo-dataset-raw-curated-entropy-json",
@@ -1065,29 +1087,29 @@
           "url": "repo://dataset/raw/curated/entropy.json"
         }
       ],
-      "summary_short": "At macroscopic scale, molecular events become everyday thermodynamic quantities.",
-      "value": 10.0,
-      "value_type": "measured",
+      "summary_short": "One mole total, split equally between two ideal gases, gains R ln 2 on mixing.",
+      "value": 5.76,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Ideal-gas mixing provides a clean compositional entropy example.",
+      "content_status": "curated",
+      "description": "Mix one mole of nitrogen with one mole of oxygen at equal temperature and pressure, and the combined two-mole ideal-gas sample gains about 11.5 J/K of entropy. Each species spreads into twice the volume it initially occupied, producing the same R ln 2 contribution per mole. The gases were already distinct before mixing, so this is a genuine increase in the number of accessible arrangements, unlike simply stirring together identical samples of the same gas.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Ideal-gas mixing provides a clean compositional entropy example.",
+      "description_medium": "Mix one mole of nitrogen with one mole of oxygen at equal temperature and pressure, and the combined two-mole ideal-gas sample gains about 11.5 J/K of entropy. Each species spreads into twice the volume it initially occupied, producing the same R ln 2 contribution per mole. The gases were already distinct before mixing, so this is a genuine increase in the number of accessible arrangements, unlike simply stirring together identical samples of the same gas.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Nitrogen and oxygen mixing",
         "ingest_source": "dataset/raw/curated/entropy.json",
         "source_trace": {
-          "derivation_note": "-R sum(x ln x)",
+          "derivation_note": "\u0394S_mix = -nR\u03a3x\u1d62ln(x\u1d62) = 2R ln 2 = 11.53 J/K for 2 mol total and x\u2081 = x\u2082 = 0.5.",
           "method": "derived",
           "original_value_text": "11.5",
-          "source_basis": "Ideal mixing entropy for two equal one-mole components at equal pressure.",
+          "source_basis": "Derived for 1 mol N\u2082 plus 1 mol O\u2082, initially at equal temperature and pressure, treated as ideal gases.",
           "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Entropy_of_mixing",
+          "source_url": "https://physics.nist.gov/cuu/Constants/",
           "source_value_text": "~11.5 J/K"
         }
       },
@@ -1095,23 +1117,23 @@
       "id": "obs:entropy:scenario-entropy-mix-1mol-nitrogen-with-1mol-oxygen",
       "name": "Nitrogen and oxygen mixing",
       "qualifiers": {
-        "assumption": "ideal gas mixture"
+        "assumption": "1 mol nitrogen + 1 mol oxygen; ideal-gas limit; equal initial T and P"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Entropy_of_mixing",
+      "source": "https://physics.nist.gov/cuu/Constants/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-entropy-of-mixing",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-physics-nist-gov-cuu-constants",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "physics.nist.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Entropy of mixing",
-          "url": "https://en.wikipedia.org/wiki/Entropy_of_mixing"
+          "title": "Constants",
+          "url": "https://physics.nist.gov/cuu/Constants/"
         },
         {
           "id": "src:repo-dataset-raw-curated-entropy-json",
@@ -1125,68 +1147,8 @@
           "url": "repo://dataset/raw/curated/entropy.json"
         }
       ],
-      "summary_short": "Ideal-gas mixing provides a clean compositional entropy example.",
+      "summary_short": "Mixing one mole each of nitrogen and oxygen gains about 11.5 J/K.",
       "value": 11.5,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Equal mixing of one mole of ideal gas is a clean entropy-of-mixing benchmark.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Equal mixing of one mole of ideal gas is a clean entropy-of-mixing benchmark.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Equal ideal-gas mixing",
-        "ingest_source": "dataset/raw/curated/entropy.json",
-        "source_trace": {
-          "derivation_note": "\u0394S_mix = 2 R ln 2",
-          "method": "derived",
-          "original_value_text": "11.53",
-          "source_basis": "Entropy of mixing for an equal binary mixture.",
-          "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Entropy_of_mixing",
-          "source_value_text": "11.53 J/K"
-        }
-      },
-      "hook": null,
-      "id": "obs:entropy:scenario-entropy-mix-1-mole-ideal-gases",
-      "name": "Equal ideal-gas mixing",
-      "qualifiers": {
-        "assumption": "binary equal mixture"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Entropy_of_mixing",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-entropy-of-mixing",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Entropy of mixing",
-          "url": "https://en.wikipedia.org/wiki/Entropy_of_mixing"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-entropy-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/entropy.json",
-          "url": "repo://dataset/raw/curated/entropy.json"
-        }
-      ],
-      "summary_short": "Equal mixing of one mole of ideal gas is a clean entropy-of-mixing benchmark.",
-      "value": 11.53,
       "value_type": "derived",
       "wikidata_qid": null
     },
@@ -1366,82 +1328,22 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Dissolving salt in water is an everyday entropy-increasing process.",
+      "content_status": "curated",
+      "description": "When 20 g of liquid water freezes at its melting point, the water becomes more ordered and its entropy falls by about 24.4 J/K. The plotted value is the magnitude; at equilibrium the surroundings receive the released latent heat and gain the same entropy, so the total change for the reversible phase transition is zero. This is a small cube, not a one-gram sample: the mass matters directly because the latent entropy scales with the amount frozen.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Dissolving salt in water is an everyday entropy-increasing process.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Salt dissolving into water",
-        "ingest_source": "dataset/raw/curated/entropy.json",
-        "source_trace": {
-          "derivation_note": "solution entropy estimate",
-          "method": "derived",
-          "original_value_text": "20",
-          "source_basis": "Representative order-of-magnitude entropy of solution.",
-          "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Sodium_chloride",
-          "source_value_text": "~20 J/K"
-        }
-      },
-      "hook": null,
-      "id": "obs:entropy:scenario-entropy-dissolve-1mol-of-sodium-chloride",
-      "name": "Salt dissolving into water",
-      "qualifiers": {
-        "assumption": "dilute aqueous solution"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Sodium_chloride",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-sodium-chloride",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Sodium chloride",
-          "url": "https://en.wikipedia.org/wiki/Sodium_chloride"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-entropy-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/entropy.json",
-          "url": "repo://dataset/raw/curated/entropy.json"
-        }
-      ],
-      "summary_short": "Dissolving salt in water is an everyday entropy-increasing process.",
-      "value": 20.0,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Freezing a small kitchen ice cube is a more intuitive everyday entropy change than a laboratory gram.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Freezing a small kitchen ice cube is a more intuitive everyday entropy change than a laboratory gram.",
+      "description_medium": "When 20 g of liquid water freezes at its melting point, the water becomes more ordered and its entropy falls by about 24.4 J/K. The plotted value is the magnitude; at equilibrium the surroundings receive the released latent heat and gain the same entropy, so the total change for the reversible phase transition is zero. This is a small cube, not a one-gram sample: the mass matters directly because the latent entropy scales with the amount frozen.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Ice cube freezing",
         "ingest_source": "dataset/raw/curated/entropy.json",
         "source_trace": {
-          "derivation_note": "\u0394S = mL/T",
+          "derivation_note": "\u0394S = -mL_f/T \u2248 -24.4 J/K at 273.15 K; chart value is |\u0394S_system|.",
           "method": "derived",
           "original_value_text": "24.4",
-          "source_basis": "Entropy change for freezing about a 20 g ice cube at the phase boundary.",
+          "source_basis": "Derived magnitude for 20 g liquid water freezing at 273.15 K from the IAPWS equation of state for ice Ih and fluid water; selected-system \u0394S < 0.",
           "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Enthalpy_of_fusion",
+          "source_url": "https://iapws.org/technical-guidance/release/Ice-2009",
           "source_value_text": "20 g water freezing at 0 C"
         }
       },
@@ -1449,23 +1351,26 @@
       "id": "obs:entropy:entity-freeze-1g-water-entropy",
       "name": "Ice cube freezing",
       "qualifiers": {
-        "assumption": "20 gram ice cube"
+        "assumption": "20 g liquid water freezes at 273.15 K and 1 atm",
+        "environment_delta_s_sign": "positive",
+        "measurement": "absolute magnitude of selected-system entropy change",
+        "system_delta_s_sign": "negative"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Enthalpy_of_fusion",
+      "source": "https://iapws.org/technical-guidance/release/Ice-2009",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-enthalpy-of-fusion",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-iapws-org-technical-guidance-release-ice-2009",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "iapws.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Enthalpy of fusion",
-          "url": "https://en.wikipedia.org/wiki/Enthalpy_of_fusion"
+          "title": "Ice-2009",
+          "url": "https://iapws.org/technical-guidance/release/Ice-2009"
         },
         {
           "id": "src:repo-dataset-raw-curated-entropy-json",
@@ -1479,29 +1384,29 @@
           "url": "repo://dataset/raw/curated/entropy.json"
         }
       ],
-      "summary_short": "Freezing a small kitchen ice cube is a more intuitive everyday entropy change than a laboratory gram.",
+      "summary_short": "Freezing 20 g of liquid water lowers the sample's entropy by about 24.4 J/K.",
       "value": 24.4,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Melting a single ice cube gives a kitchen-scale entropy increase you can picture.",
+      "content_status": "curated",
+      "description": "Melting 20 g of ice at 0 \u00b0C raises the water's entropy by about 24.4 J/K as molecules leave the crystal lattice and enter the liquid. The same amount of entropy leaves the surroundings when heat is supplied reversibly at the melting temperature; the plotted number is the magnitude for the ice-and-water sample alone. Its value matches the reverse freezing example because reversing an equilibrium phase change changes the sign, not the size, of \u0394S.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Melting a single ice cube gives a kitchen-scale entropy increase you can picture.",
+      "description_medium": "Melting 20 g of ice at 0 \u00b0C raises the water's entropy by about 24.4 J/K as molecules leave the crystal lattice and enter the liquid. The same amount of entropy leaves the surroundings when heat is supplied reversibly at the melting temperature; the plotted number is the magnitude for the ice-and-water sample alone. Its value matches the reverse freezing example because reversing an equilibrium phase change changes the sign, not the size, of \u0394S.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Ice cube melting",
         "ingest_source": "dataset/raw/curated/entropy.json",
         "source_trace": {
-          "derivation_note": "\u0394S = mL/T",
+          "derivation_note": "\u0394S = +mL_f/T \u2248 +24.4 J/K at 273.15 K; chart value is |\u0394S_system|.",
           "method": "derived",
           "original_value_text": "24.4",
-          "source_basis": "Entropy change for melting about a 20 g ice cube at the phase boundary.",
+          "source_basis": "Derived magnitude for 20 g ice melting at 273.15 K from the IAPWS equation of state for ice Ih and fluid water; selected-system \u0394S > 0.",
           "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Enthalpy_of_fusion",
+          "source_url": "https://iapws.org/technical-guidance/release/Ice-2009",
           "source_value_text": "20 g ice melting at 0 C"
         }
       },
@@ -1509,23 +1414,26 @@
       "id": "obs:entropy:entity-melt-1g-ice-entropy",
       "name": "Ice cube melting",
       "qualifiers": {
-        "assumption": "20 gram ice cube"
+        "assumption": "20 g ice melts at 273.15 K and 1 atm",
+        "environment_delta_s_sign": "negative",
+        "measurement": "absolute magnitude of selected-system entropy change",
+        "system_delta_s_sign": "positive"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Enthalpy_of_fusion",
+      "source": "https://iapws.org/technical-guidance/release/Ice-2009",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-enthalpy-of-fusion",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-iapws-org-technical-guidance-release-ice-2009",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "iapws.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Enthalpy of fusion",
-          "url": "https://en.wikipedia.org/wiki/Enthalpy_of_fusion"
+          "title": "Ice-2009",
+          "url": "https://iapws.org/technical-guidance/release/Ice-2009"
         },
         {
           "id": "src:repo-dataset-raw-curated-entropy-json",
@@ -1539,111 +1447,118 @@
           "url": "repo://dataset/raw/curated/entropy.json"
         }
       ],
-      "summary_short": "Melting a single ice cube gives a kitchen-scale entropy increase you can picture.",
+      "summary_short": "Melting 20 g of ice raises the sample's entropy by about 24.4 J/K.",
       "value": 24.4,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "curated",
-      "description": "Salt in water is a simple, familiar system that hides a surprisingly rich rearrangement of molecules. It is a good example of entropy because nothing dramatic happens visually, yet the microscopic order changes enough to matter.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Salt in water is a simple, familiar system that hides a surprisingly rich rearrangement of molecules. It is a good example of entropy because nothing dramatic happens visually, yet the microscopic order changes enough to matter.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Dissolve table salt in water",
-        "ingest_source": "dataset/raw/curated/entropy.json",
-        "source_trace": {
-          "derivation_note": "Representative dissolution entropy change",
-          "method": "derived",
-          "original_value_text": "40",
-          "source_basis": "Order-of-magnitude entropy change for salt dissolution in water.",
-          "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Sodium_chloride",
-          "source_value_text": "~40 J/K"
-        }
-      },
-      "hook": null,
-      "id": "obs:entropy:scenario-entropy-dissolve-table-salt",
-      "name": "Dissolve table salt in water",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Sodium_chloride",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-sodium-chloride",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Sodium chloride",
-          "url": "https://en.wikipedia.org/wiki/Sodium_chloride"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-entropy-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/entropy.json",
-          "url": "repo://dataset/raw/curated/entropy.json"
-        }
-      ],
-      "summary_short": "Table salt dissolving in water is ordinary chemistry that still pushes entropy upward in a noticeable way.",
-      "value": 40.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A ten-degree warming is still domestic-scale, but it makes the entropy jump feel much less subtle.",
+      "content_status": "curated",
+      "description": "Dissolving table salt breaks up its crystal lattice and disperses the ions through water. The water also rearranges around those ions, so dispersal alone does not tell us the entropy change. For one mole of sodium chloride at room temperature, the standard dilute-solution result is a gain of about 43 joules per kelvin. A finite, concentrated glass of brine is a different final state.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A ten-degree warming is still domestic-scale, but it makes the entropy jump feel much less subtle.",
+      "description_medium": "Dissolving table salt breaks up its crystal lattice and disperses the ions through water. The water also rearranges around those ions, so dispersal alone does not tell us the entropy change. For one mole of sodium chloride at room temperature, the standard dilute-solution result is a gain of about 43 joules per kelvin. A finite, concentrated glass of brine is a different final state.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Salt dissolving into water",
+        "ingest_source": "dataset/raw/curated/entropy.json",
+        "source_trace": {
+          "derivation_note": "(3853 - (-9041)) / 298.15 = 43.25 J/(mol K); one mole gives 43.25 J/K.",
+          "method": "derived",
+          "original_value_text": "43.25",
+          "source_basis": "Use the evaluated enthalpy and Gibbs energy of solution from the same fitted equation at 298.15 K and 0.1 MPa.",
+          "source_locator": "Archer, Thermodynamic Properties of the NaCl + H2O System, sections 5-6, standard-state properties",
+          "source_unit": "kJ/mol",
+          "source_url": "https://www.nist.gov/system/files/documents/srd/jpcrd440.pdf",
+          "source_value_text": "Delta H = +3.853 kJ/mol; Delta G = -9.041 kJ/mol at 298.15 K"
+        }
+      },
+      "hook": null,
+      "id": "obs:entropy:scenario-entropy-dissolve-1mol-of-sodium-chloride",
+      "name": "Salt dissolving into water",
+      "qualifiers": {
+        "pressure_mpa": "0.1",
+        "signed_change_j_per_k": "43.25",
+        "state": "Crystalline NaCl to dilute aqueous standard state; standard entropy of solution",
+        "temperature_k": "298.15"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.nist.gov/system/files/documents/srd/jpcrd440.pdf",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-nist-gov-system-files-documents-srd-jpcrd440-pdf",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.nist.gov",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "jpcrd440.pdf",
+          "url": "https://www.nist.gov/system/files/documents/srd/jpcrd440.pdf"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-entropy-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/entropy.json",
+          "url": "repo://dataset/raw/curated/entropy.json"
+        }
+      ],
+      "summary_short": "Standard entropy of solution of one mole of crystalline sodium chloride into the dilute aqueous reference state.",
+      "value": 43.25,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Warming one kilogram of water from 20 to 30 \u00b0C raises the water's entropy by about 140 J/K. The change is larger than warming the same mass by one degree, but it is still a single-phase liquid process: integrate the heat capacity over absolute temperature rather than assigning a latent-heat jump. This scenario describes the water only, not the metal kettle or the entropy balance of a particular heater.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Warming one kilogram of water from 20 to 30 \u00b0C raises the water's entropy by about 140 J/K. The change is larger than warming the same mass by one degree, but it is still a single-phase liquid process: integrate the heat capacity over absolute temperature rather than assigning a latent-heat jump. This scenario describes the water only, not the metal kettle or the entropy balance of a particular heater.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Kettle warming",
         "ingest_source": "dataset/raw/curated/entropy.json",
         "source_trace": {
-          "derivation_note": "\u0394S = m c ln(T2 / T1)",
+          "derivation_note": "Delta S = 1 kg * (0.43673 - 0.29646) kJ/(kg K) = +140.27 J/K.",
           "method": "derived",
-          "original_value_text": "136",
-          "source_basis": "Entropy change from heat capacity and a 10 C temperature increase.",
-          "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Entropy",
-          "source_value_text": "136 J/K"
+          "original_value_text": "140.27",
+          "source_basis": "NISTIR 5078 Table 3, 0.1 MPa, subtract the 20 C liquid specific entropy from the 30 C value for one kilogram of water.",
+          "source_unit": "kJ/(kg K)",
+          "source_url": "https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab3.pdf",
+          "source_value_text": "0.29646 to 0.43673 kJ/(kg K); 1 kg"
         }
       },
       "hook": null,
       "id": "obs:entropy:scenario-entropy-warm-kettle-water-10c",
       "name": "Kettle warming",
       "qualifiers": {
-        "assumption": "water near room temperature"
+        "assumption": "1 kg liquid water; 20 \u00b0C to 30 \u00b0C; 1 bar",
+        "measurement": "selected-system entropy increase"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Entropy",
+      "source": "https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab3.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-entropy",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-nist-gov-system-files-documents-srd-nistir5078-tab3-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.nist.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Entropy",
-          "url": "https://en.wikipedia.org/wiki/Entropy"
+          "title": "NISTIR5078-Tab3.pdf",
+          "url": "https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab3.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-entropy-json",
@@ -1657,29 +1572,29 @@
           "url": "repo://dataset/raw/curated/entropy.json"
         }
       ],
-      "summary_short": "A ten-degree warming is still domestic-scale, but it makes the entropy jump feel much less subtle.",
-      "value": 136.0,
+      "summary_short": "Warming one kilogram of water from 20 to 30 \u00b0C raises its entropy by about 140 J/K.",
+      "value": 140.27,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Cooling a liter bottle of water from room temperature to the fridge is a relatable everyday entropy change.",
+      "content_status": "curated",
+      "description": "Cooling one kilogram of water from 20 \u00b0C to 4 \u00b0C lowers the water's entropy by about 235 J/K. The plotted value is the magnitude for the bottle's contents; in a reversible refrigerator, the surroundings gain that entropy while accepting the removed heat. Unlike freezing, this change stays within one liquid phase, so it follows the integrated heat-capacity relation rather than a latent-heat jump.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Cooling a liter bottle of water from room temperature to the fridge is a relatable everyday entropy change.",
+      "description_medium": "Cooling one kilogram of water from 20 \u00b0C to 4 \u00b0C lowers the water's entropy by about 235 J/K. The plotted value is the magnitude for the bottle's contents; in a reversible refrigerator, the surroundings gain that entropy while accepting the removed heat. Unlike freezing, this change stays within one liquid phase, so it follows the integrated heat-capacity relation rather than a latent-heat jump.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Bottle of water chilling in a fridge",
         "ingest_source": "dataset/raw/curated/entropy.json",
         "source_trace": {
-          "derivation_note": "\u0394S = m c ln(T_2/T_1)",
+          "derivation_note": "Delta S = m c_p ln(T_final/T_initial), T in kelvins. This is about -235 J/K; plot the magnitude.",
           "method": "derived",
-          "original_value_text": "235.0",
-          "source_basis": "Entropy change magnitude from cooling a liter of water from room temperature to refrigerator temperature.",
+          "original_value_text": "235",
+          "source_basis": "Approximate one kilogram of liquid water cooled from 20 C to 4 C at 0.1 MPa, using a constant specific heat near 4.19 kJ/(kg K) consistent with the reference correlation over this interval.",
           "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Specific_heat_capacity",
+          "source_url": "https://www.nist.gov/publications/reference-correlations-thermophysical-properties-liquid-water-01-mpa",
           "source_value_text": "1 kg water from 293 K to 277 K"
         }
       },
@@ -1687,24 +1602,26 @@
       "id": "obs:entropy:scenario-entropy-chill-1l-water-room-to-fridge",
       "name": "Bottle of water chilling in a fridge",
       "qualifiers": {
-        "assumption": "room temperature 20 C, fridge 4 C",
-        "measurement": "entropy change magnitude"
+        "assumption": "1 kg water; 20 \u00b0C to 4 \u00b0C; 1 bar",
+        "environment_delta_s_sign": "positive",
+        "measurement": "entropy change magnitude",
+        "system_delta_s_sign": "negative"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Specific_heat_capacity",
+      "source": "https://www.nist.gov/publications/reference-correlations-thermophysical-properties-liquid-water-01-mpa",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-specific-heat-capacity",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-nist-gov-publications-reference-correlations-thermophysical-properties-liquid-water-01-mpa",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.nist.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Specific heat capacity",
-          "url": "https://en.wikipedia.org/wiki/Specific_heat_capacity"
+          "title": "reference-correlations-thermophysical-properties-liquid-water-01-mpa",
+          "url": "https://www.nist.gov/publications/reference-correlations-thermophysical-properties-liquid-water-01-mpa"
         },
         {
           "id": "src:repo-dataset-raw-curated-entropy-json",
@@ -1718,29 +1635,29 @@
           "url": "repo://dataset/raw/curated/entropy.json"
         }
       ],
-      "summary_short": "Cooling a liter bottle of water from room temperature to the fridge is a relatable everyday entropy change.",
+      "summary_short": "Cooling one kilogram of water from 20 to 4 \u00b0C lowers its entropy by about 235 J/K.",
       "value": 235.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Freezing a whole tray of kitchen ice cubes is a much easier entropy benchmark to picture than a single gram or molecule count.",
+      "content_status": "curated",
+      "description": "Freezing twelve 20 g portions of water at 0 \u00b0C removes about 293 J/K of entropy from the 240 g sample. The plotted value is the magnitude: the selected water loses entropy as liquid becomes crystalline ice, while a reversible environment receives the latent heat and gains the same amount. This tray is twelve times the mass of the 20 g ice-cube example, so its phase-change entropy is correspondingly larger without changing the underlying material or temperature.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Freezing a whole tray of kitchen ice cubes is a much easier entropy benchmark to picture than a single gram or molecule count.",
+      "description_medium": "Freezing twelve 20 g portions of water at 0 \u00b0C removes about 293 J/K of entropy from the 240 g sample. The plotted value is the magnitude: the selected water loses entropy as liquid becomes crystalline ice, while a reversible environment receives the latent heat and gains the same amount. This tray is twelve times the mass of the 20 g ice-cube example, so its phase-change entropy is correspondingly larger without changing the underlying material or temperature.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Ice tray freezing",
         "ingest_source": "dataset/raw/curated/entropy.json",
         "source_trace": {
-          "derivation_note": "\u0394S = mL/T",
+          "derivation_note": "\u0394S = -mL_f/T \u2248 -293 J/K at 273.15 K; chart value is |\u0394S_system|.",
           "method": "derived",
           "original_value_text": "293.0",
-          "source_basis": "Entropy change for a tray holding roughly twelve 20 g ice cubes.",
+          "source_basis": "Derived magnitude for 240 g liquid water freezing at 273.15 K from the IAPWS equation of state for ice Ih and fluid water; selected-system \u0394S < 0.",
           "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Enthalpy_of_fusion",
+          "source_url": "https://iapws.org/technical-guidance/release/Ice-2009",
           "source_value_text": "240 g water freezing at 0 C"
         }
       },
@@ -1748,24 +1665,26 @@
       "id": "obs:entropy:scenario-entropy-freeze-one-tray-of-ice-cubes",
       "name": "Ice tray freezing",
       "qualifiers": {
-        "assumption": "12 ice cubes of about 20 g each",
-        "measurement": "entropy change magnitude"
+        "assumption": "240 g water (twelve 20 g cubes) freezes at 273.15 K",
+        "environment_delta_s_sign": "positive",
+        "measurement": "entropy change magnitude",
+        "system_delta_s_sign": "negative"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Enthalpy_of_fusion",
+      "source": "https://iapws.org/technical-guidance/release/Ice-2009",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-enthalpy-of-fusion",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-iapws-org-technical-guidance-release-ice-2009",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "iapws.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Enthalpy of fusion",
-          "url": "https://en.wikipedia.org/wiki/Enthalpy_of_fusion"
+          "title": "Ice-2009",
+          "url": "https://iapws.org/technical-guidance/release/Ice-2009"
         },
         {
           "id": "src:repo-dataset-raw-curated-entropy-json",
@@ -1779,7 +1698,7 @@
           "url": "repo://dataset/raw/curated/entropy.json"
         }
       ],
-      "summary_short": "Freezing a whole tray of kitchen ice cubes is a much easier entropy benchmark to picture than a single gram or molecule count.",
+      "summary_short": "Freezing twelve 20 g portions removes about 293 J/K from the 240 g water sample.",
       "value": 293.0,
       "value_type": "derived",
       "wikidata_qid": null
@@ -1902,22 +1821,22 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Boiling a mug of water is a much more tangible entropy jump than a single gram sample.",
+      "content_status": "curated",
+      "description": "Turning 250 g of liquid water into steam at its normal boiling point raises the water's entropy by about 1.51 kJ/K. The plotted value is the magnitude for the selected sample; during reversible boiling at 100 \u00b0C the heat source loses the same entropy, so the combined change is zero. Most of the increase comes from the phase transition, not from warming the water to the boil, which is why vaporizing a cup-sized amount is already a large step on this scale.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Boiling a mug of water is a much more tangible entropy jump than a single gram sample.",
+      "description_medium": "Turning 250 g of liquid water into steam at its normal boiling point raises the water's entropy by about 1.51 kJ/K. The plotted value is the magnitude for the selected sample; during reversible boiling at 100 \u00b0C the heat source loses the same entropy, so the combined change is zero. Most of the increase comes from the phase transition, not from warming the water to the boil, which is why vaporizing a cup-sized amount is already a large step on this scale.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Mug of water boiling",
         "ingest_source": "dataset/raw/curated/entropy.json",
         "source_trace": {
-          "derivation_note": "\u0394S = mL/T",
+          "derivation_note": "\u0394S = m(h_g-h_f)/T; h_g-h_f \u2248 2257 kJ/kg at 373.15 K, giving |\u0394S| \u2248 1512 J/K.",
           "method": "derived",
           "original_value_text": "1512.0",
-          "source_basis": "Entropy change for boiling about one mug of water at the phase boundary.",
+          "source_basis": "Derived magnitude for 250 g liquid water vaporized at 373.15 K and 1 atm using saturated-liquid/vapor properties from IAPWS-IF97; selected-system \u0394S > 0.",
           "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Enthalpy_of_vaporization",
+          "source_url": "https://iapws.org/technical-guidance/release/IF97-Rev",
           "source_value_text": "250 g water boiling at 100 C"
         }
       },
@@ -1925,23 +1844,26 @@
       "id": "obs:entropy:entity-boil-1g-water-entropy",
       "name": "Mug of water boiling",
       "qualifiers": {
-        "assumption": "250 gram mug of water"
+        "assumption": "250 g water completely vaporizes at 373.15 K and 1 atm",
+        "environment_delta_s_sign": "negative",
+        "measurement": "absolute magnitude of selected-system entropy change",
+        "system_delta_s_sign": "positive"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Enthalpy_of_vaporization",
+      "source": "https://iapws.org/technical-guidance/release/IF97-Rev",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-enthalpy-of-vaporization",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-iapws-org-technical-guidance-release-if97-rev",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "iapws.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Enthalpy of vaporization",
-          "url": "https://en.wikipedia.org/wiki/Enthalpy_of_vaporization"
+          "title": "IF97-Rev",
+          "url": "https://iapws.org/technical-guidance/release/IF97-Rev"
         },
         {
           "id": "src:repo-dataset-raw-curated-entropy-json",
@@ -1955,29 +1877,29 @@
           "url": "repo://dataset/raw/curated/entropy.json"
         }
       ],
-      "summary_short": "Boiling a mug of water is a much more tangible entropy jump than a single gram sample.",
+      "summary_short": "Vaporizing 250 g of water at its normal boiling point raises its entropy by about 1.51 kJ/K.",
       "value": 1512.0,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Condensing a mug-sized amount of steam back to water is easier to picture than a one-gram laboratory sample.",
+      "content_status": "curated",
+      "description": "Condensing 250 g of steam at 100 \u00b0C returns the sample to liquid and lowers its entropy by about 1.51 kJ/K. The plotted value is the magnitude for the water alone; a reversible surroundings at the same temperature gain that entropy as the latent heat is released. It is the exact reverse of vaporizing the same sample, not an independent universal constant: changing the mass or the phase-change temperature changes the result.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Condensing a mug-sized amount of steam back to water is easier to picture than a one-gram laboratory sample.",
+      "description_medium": "Condensing 250 g of steam at 100 \u00b0C returns the sample to liquid and lowers its entropy by about 1.51 kJ/K. The plotted value is the magnitude for the water alone; a reversible surroundings at the same temperature gain that entropy as the latent heat is released. It is the exact reverse of vaporizing the same sample, not an independent universal constant: changing the mass or the phase-change temperature changes the result.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Mug of steam condensing",
         "ingest_source": "dataset/raw/curated/entropy.json",
         "source_trace": {
-          "derivation_note": "\u0394S = mL/T",
+          "derivation_note": "\u0394S = -m(h_g-h_f)/T; h_g-h_f \u2248 2257 kJ/kg at 373.15 K, giving |\u0394S| \u2248 1512 J/K.",
           "method": "derived",
           "original_value_text": "1512.0",
-          "source_basis": "Entropy change for condensing about one mug of steam at the phase boundary.",
+          "source_basis": "Derived magnitude for 250 g steam condensed at 373.15 K and 1 atm using saturated-liquid/vapor properties from IAPWS-IF97; selected-system \u0394S < 0.",
           "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Enthalpy_of_vaporization",
+          "source_url": "https://iapws.org/technical-guidance/release/IF97-Rev",
           "source_value_text": "250 g steam condensing at 100 C"
         }
       },
@@ -1985,23 +1907,26 @@
       "id": "obs:entropy:entity-condense-1g-steam-entropy",
       "name": "Mug of steam condensing",
       "qualifiers": {
-        "assumption": "250 gram mug of water"
+        "assumption": "250 g steam completely condenses at 373.15 K and 1 atm",
+        "environment_delta_s_sign": "positive",
+        "measurement": "absolute magnitude of selected-system entropy change",
+        "system_delta_s_sign": "negative"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Enthalpy_of_vaporization",
+      "source": "https://iapws.org/technical-guidance/release/IF97-Rev",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-enthalpy-of-vaporization",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-iapws-org-technical-guidance-release-if97-rev",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "iapws.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Enthalpy of vaporization",
-          "url": "https://en.wikipedia.org/wiki/Enthalpy_of_vaporization"
+          "title": "IF97-Rev",
+          "url": "https://iapws.org/technical-guidance/release/IF97-Rev"
         },
         {
           "id": "src:repo-dataset-raw-curated-entropy-json",
@@ -2015,9 +1940,72 @@
           "url": "repo://dataset/raw/curated/entropy.json"
         }
       ],
-      "summary_short": "Condensing a mug-sized amount of steam back to water is easier to picture than a one-gram laboratory sample.",
+      "summary_short": "Condensing 250 g of steam at 100 \u00b0C lowers the sample's entropy by about 1.51 kJ/K.",
       "value": 1512.0,
-      "value_type": "measured",
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Egg-white lysozyme changes from a compact shape to a collection of looser shapes when it unfolds. Calorimetry of one reversible transition gave an entropy increase of about 1,830 joules per kelvin per mole. Going between those same states in the opposite direction gives a decrease of the same magnitude. The result includes the protein's interactions with its surrounding solution, not just the number of shapes a bare chain can take.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Egg-white lysozyme changes from a compact shape to a collection of looser shapes when it unfolds. Calorimetry of one reversible transition gave an entropy increase of about 1,830 joules per kelvin per mole. Going between those same states in the opposite direction gives a decrease of the same magnitude. The result includes the protein's interactions with its surrounding solution, not just the number of shapes a bare chain can take.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Folding one mole of egg-white lysozyme",
+        "ingest_source": "dataset/raw/curated/entropy.json",
+        "source_trace": {
+          "derivation_note": "For one mole, 0.437 x 4184 = 1828.408 J/K in magnitude; reversing the direction yields about -1830 J/K.",
+          "method": "derived",
+          "original_value_text": "1830",
+          "source_basis": "A named reversible thermal unfolding example has an entropy increase of 0.437 kcal/(mol K). Folding between those same equilibrium reference states reverses the sign.",
+          "source_locator": "Molecular understanding of calorimetric protein unfolding experiments, lysozyme example, calorimetric entropy",
+          "source_unit": "kcal/(mol K)",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9680786/",
+          "source_value_text": "0.437 kcal/(mol K) calorimetric unfolding entropy"
+        }
+      },
+      "hook": null,
+      "id": "obs:entropy:entity-mole-protein-folding-entropy",
+      "name": "Folding one mole of egg-white lysozyme",
+      "qualifiers": {
+        "signed_change_j_per_k": "-1830",
+        "system": "Lysozyme in the study solution, including solvent contributions to the measured transition",
+        "temperature": "Reference unfolding midpoint about 62 C; not a universal protein-folding value"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9680786/",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-pmc-ncbi-nlm-nih-gov-articles-pmc9680786",
+          "license_text": null,
+          "note": null,
+          "publisher": "pmc.ncbi.nlm.nih.gov",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "PMC9680786",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9680786/"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-entropy-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/entropy.json",
+          "url": "repo://dataset/raw/curated/entropy.json"
+        }
+      ],
+      "summary_short": "Magnitude of the reverse of one reversible unfolding entropy for hen egg-white lysozyme.",
+      "value": 1830.0,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
@@ -2080,101 +2068,49 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Evaporating a liter of water exports a surprisingly large amount of entropy.",
+      "content_status": "curated",
+      "description": "A kilogram of water completely vaporized at its normal boiling point gains about 6.05 kJ/K of entropy. The plotted magnitude belongs to the water; reversibly supplying the latent heat makes the surroundings lose the same amount, so this is not a claim that the whole isolated process creates 6.05 kJ/K. The kettle makes a kilogram-scale phase transition concrete, while the calculation remains a benchmark for equilibrium boiling rather than the full history of heating a kettle from cold.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Evaporating a liter of water exports a surprisingly large amount of entropy.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Pot of water evaporating away",
-        "ingest_source": "dataset/raw/curated/entropy.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "6000.0",
-          "source_basis": "Approximate entropy change for vaporizing one liter of water.",
-          "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Enthalpy_of_vaporization",
-          "source_value_text": "6e3"
-        }
-      },
-      "hook": null,
-      "id": "obs:entropy:entity-evaporate-1l-water-entropy",
-      "name": "Pot of water evaporating away",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Enthalpy_of_vaporization",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-enthalpy-of-vaporization",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Enthalpy of vaporization",
-          "url": "https://en.wikipedia.org/wiki/Enthalpy_of_vaporization"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-entropy-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/entropy.json",
-          "url": "repo://dataset/raw/curated/entropy.json"
-        }
-      ],
-      "summary_short": "Evaporating a liter of water exports a surprisingly large amount of entropy.",
-      "value": 6000.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Bringing a full kettle to a rolling boil gives a more intuitive everyday benchmark than a bare laboratory kilogram.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Bringing a full kettle to a rolling boil gives a more intuitive everyday benchmark than a bare laboratory kilogram.",
+      "description_medium": "A kilogram of water completely vaporized at its normal boiling point gains about 6.05 kJ/K of entropy. The plotted magnitude belongs to the water; reversibly supplying the latent heat makes the surroundings lose the same amount, so this is not a claim that the whole isolated process creates 6.05 kJ/K. The kettle makes a kilogram-scale phase transition concrete, while the calculation remains a benchmark for equilibrium boiling rather than the full history of heating a kettle from cold.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Full kettle boiling",
         "ingest_source": "dataset/raw/curated/entropy.json",
         "source_trace": {
-          "derivation_note": "\u0394S = Q_rev / T",
+          "derivation_note": "\u0394S = m(h_g-h_f)/T \u2248 +6.05 kJ/K; this includes vaporization only, not warming the initial water.",
           "method": "derived",
           "original_value_text": "6050",
-          "source_basis": "Latent entropy change for a full kettle of water at its boiling point.",
+          "source_basis": "Derived magnitude for 1.000 kg water vaporized at 373.15 K and 1 atm using saturated-liquid/vapor properties from IAPWS-IF97; selected-system \u0394S > 0.",
           "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Enthalpy_of_vaporization",
+          "source_url": "https://iapws.org/technical-guidance/release/IF97-Rev",
           "source_value_text": "1 kg water boiling at 100 C"
         }
       },
       "hook": null,
       "id": "obs:entropy:scenario-entropy-boil-full-kettle-of-water",
       "name": "Full kettle boiling",
-      "qualifiers": {},
+      "qualifiers": {
+        "assumption": "1.000 kg water completely vaporizes at 100 \u00b0C and 1 atm",
+        "environment_delta_s_sign": "negative",
+        "measurement": "absolute magnitude of selected-system entropy change",
+        "system_delta_s_sign": "positive"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Enthalpy_of_vaporization",
+      "source": "https://iapws.org/technical-guidance/release/IF97-Rev",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-enthalpy-of-vaporization",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-iapws-org-technical-guidance-release-if97-rev",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "iapws.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Enthalpy of vaporization",
-          "url": "https://en.wikipedia.org/wiki/Enthalpy_of_vaporization"
+          "title": "IF97-Rev",
+          "url": "https://iapws.org/technical-guidance/release/IF97-Rev"
         },
         {
           "id": "src:repo-dataset-raw-curated-entropy-json",
@@ -2188,51 +2124,56 @@
           "url": "repo://dataset/raw/curated/entropy.json"
         }
       ],
-      "summary_short": "Bringing a full kettle to a rolling boil gives a more intuitive everyday benchmark than a bare laboratory kilogram.",
+      "summary_short": "Vaporizing one kilogram of water at its normal boiling point raises its entropy by about 6.05 kJ/K.",
       "value": 6050.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The same kettle-scale water cycle runs the entropy change in reverse when the steam condenses.",
+      "content_status": "curated",
+      "description": "When one kilogram of steam condenses at 100 \u00b0C, the water's entropy falls by about 6.05 kJ/K as molecules return to the liquid phase. The plotted value is the magnitude for the selected water sample; the surroundings gain that entropy when the latent heat is released reversibly. This is the reverse of full-kettle vaporization under the same conditions, so equal magnitudes with opposite signs are expected rather than two unrelated measurements.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The same kettle-scale water cycle runs the entropy change in reverse when the steam condenses.",
+      "description_medium": "When one kilogram of steam condenses at 100 \u00b0C, the water's entropy falls by about 6.05 kJ/K as molecules return to the liquid phase. The plotted value is the magnitude for the selected water sample; the surroundings gain that entropy when the latent heat is released reversibly. This is the reverse of full-kettle vaporization under the same conditions, so equal magnitudes with opposite signs are expected rather than two unrelated measurements.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Kettle steam condensing",
         "ingest_source": "dataset/raw/curated/entropy.json",
         "source_trace": {
-          "derivation_note": "\u0394S = Q_rev / T",
+          "derivation_note": "\u0394S = -m(h_g-h_f)/T \u2248 -6.05 kJ/K for the selected steam/water system.",
           "method": "derived",
           "original_value_text": "6050",
-          "source_basis": "Latent entropy change for kettle-scale steam condensation.",
+          "source_basis": "Derived magnitude for 1.000 kg steam condensed at 373.15 K and 1 atm using saturated-liquid/vapor properties from IAPWS-IF97; selected-system \u0394S < 0.",
           "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Enthalpy_of_vaporization",
+          "source_url": "https://iapws.org/technical-guidance/release/IF97-Rev",
           "source_value_text": "1 kg steam condensing at 100 C"
         }
       },
       "hook": null,
       "id": "obs:entropy:scenario-entropy-steam-from-full-kettle-condensing",
       "name": "Kettle steam condensing",
-      "qualifiers": {},
+      "qualifiers": {
+        "assumption": "1.000 kg steam completely condenses at 100 \u00b0C and 1 atm",
+        "environment_delta_s_sign": "positive",
+        "measurement": "absolute magnitude of selected-system entropy change",
+        "system_delta_s_sign": "negative"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Enthalpy_of_vaporization",
+      "source": "https://iapws.org/technical-guidance/release/IF97-Rev",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-enthalpy-of-vaporization",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-iapws-org-technical-guidance-release-if97-rev",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "iapws.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Enthalpy of vaporization",
-          "url": "https://en.wikipedia.org/wiki/Enthalpy_of_vaporization"
+          "title": "IF97-Rev",
+          "url": "https://iapws.org/technical-guidance/release/IF97-Rev"
         },
         {
           "id": "src:repo-dataset-raw-curated-entropy-json",
@@ -2246,50 +2187,58 @@
           "url": "repo://dataset/raw/curated/entropy.json"
         }
       ],
-      "summary_short": "The same kettle-scale water cycle runs the entropy change in reverse when the steam condenses.",
+      "summary_short": "Condensing one kilogram of steam at 100 \u00b0C lowers the sample's entropy by about 6.05 kJ/K.",
       "value": 6050.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Human metabolism exports entropy continuously as it dissipates energy at body temperature.",
+      "content_status": "curated",
+      "description": "Even at rest a person gives off enough heat to matter to a room's energy balance. If a reference adult supplied that steady heat for a day to an ideal environment held at 25 \u00b0C, the environment would gain about 30 kilojoules per kelvin of entropy. The figure does not count a body's internal reactions, exercise or changing temperatures. It isolates the heat that ends up in the surroundings.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Human metabolism exports entropy continuously as it dissipates energy at body temperature.",
+      "description_medium": "Even at rest a person gives off enough heat to matter to a room's energy balance. If a reference adult supplied that steady heat for a day to an ideal environment held at 25 \u00b0C, the environment would gain about 30 kilojoules per kelvin of entropy. The figure does not count a body's internal reactions, exercise or changing temperatures. It isolates the heat that ends up in the surroundings.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Daily human metabolism",
+        "canonical_name": "Room entropy gain from one day of resting heat",
         "ingest_source": "dataset/raw/curated/entropy.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "27000.0",
-          "source_basis": "Order-of-magnitude daily metabolic entropy export.",
-          "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Basal_metabolic_rate",
-          "source_value_text": "2.7e4"
+          "derivation_note": "58.2 x 1.8 x 86400 / 298.15 = 30358 J/K, rounded to 3.04e4 J/K.",
+          "method": "derived",
+          "original_value_text": "30400",
+          "source_basis": "One metabolic equivalent over the reference area gives about 105 W. Stipulate a day at that rate and an isothermal heat sink at 25 C; only the sink's heat-related entropy change is counted.",
+          "source_locator": "NISTIR 6729, metabolic generation rates and 1.8 square-meter reference adult",
+          "source_unit": "W/m^2; m^2",
+          "source_url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6729.pdf",
+          "source_value_text": "1 met = 58.2 W/m^2; 1.8 m^2 reference adult"
         }
       },
       "hook": null,
       "id": "obs:entropy:entity-daily-human-metabolism-entropy",
-      "name": "Daily human metabolism",
-      "qualifiers": {},
+      "name": "Room entropy gain from one day of resting heat",
+      "qualifiers": {
+        "assumptions": "Constant 1-met metabolism; all reference power eventually becomes heat in the sink; no separate moisture or work budget",
+        "duration_h": "24",
+        "signed_change_j_per_k": "30400",
+        "system": "Ideal receiving reservoir, not the person's total entropy",
+        "temperature_k": "298.15"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Basal_metabolic_rate",
+      "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6729.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-basal-metabolic-rate",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-nvlpubs-nist-gov-nistpubs-legacy-ir-nistir6729-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "nvlpubs.nist.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Basal metabolic rate",
-          "url": "https://en.wikipedia.org/wiki/Basal_metabolic_rate"
+          "title": "nistir6729.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6729.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-entropy-json",
@@ -2303,50 +2252,58 @@
           "url": "repo://dataset/raw/curated/entropy.json"
         }
       ],
-      "summary_short": "Human metabolism exports entropy continuously as it dissipates energy at body temperature.",
-      "value": 27000.0,
-      "value_type": "measured",
+      "summary_short": "Heat received by an ideal 25 C reservoir from a stipulated day at a 1-met resting rate.",
+      "value": 30400.0,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Combustion on everyday energy scales implies very large entropy exports.",
+      "content_status": "curated",
+      "description": "The energy in a liter of motor gasoline is large enough to matter on a room's heat budget. If the reference heat content were delivered entirely to an ideal reservoir at 25 \u00b0C, the reservoir would gain about 112 kilojoules per kelvin of entropy. That describes what receives the heat. It is not the entropy change of the fuel and exhaust, or a measurement of an engine.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Combustion on everyday energy scales implies very large entropy exports.",
+      "description_medium": "The energy in a liter of motor gasoline is large enough to matter on a room's heat budget. If the reference heat content were delivered entirely to an ideal reservoir at 25 \u00b0C, the reservoir would gain about 112 kilojoules per kelvin of entropy. That describes what receives the heat. It is not the entropy change of the fuel and exhaust, or a measurement of an engine.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Gasoline combustion",
+        "canonical_name": "Room entropy gain from a liter of gasoline's heat",
         "ingest_source": "dataset/raw/curated/entropy.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "140000.0",
-          "source_basis": "Order-of-magnitude entropy export from burning one liter of gasoline.",
-          "source_unit": "J/K",
-          "source_url": "https://en.wikipedia.org/wiki/Gasoline",
-          "source_value_text": "1.4e5"
+          "derivation_note": "120214 x 1055.05585 / 3.785411784 / 298.15 is about 1.12e5 J/K.",
+          "method": "derived",
+          "original_value_text": "112000",
+          "source_basis": "Convert the listed motor gasoline heat content to joules per liter; stipulate that energy as heat received by a 25 C isothermal reservoir. No energy is retained as work.",
+          "source_locator": "U.S. EIA, Energy units and calculators explained, motor gasoline heat content",
+          "source_unit": "Btu/US gal",
+          "source_url": "https://www.eia.gov/energyexplained/units-and-calculators/",
+          "source_value_text": "120,214 Btu per U.S. gallon of motor gasoline"
         }
       },
       "hook": null,
       "id": "obs:entropy:entity-burn-1l-gasoline-entropy",
-      "name": "Gasoline combustion",
-      "qualifiers": {},
+      "name": "Room entropy gain from a liter of gasoline's heat",
+      "qualifiers": {
+        "assumptions": "Reference fuel heat content; all of that energy enters the specified heat sink as heat",
+        "fuel_volume_l": "1",
+        "signed_change_j_per_k": "112000",
+        "system": "Ideal receiving reservoir; excludes fuel chemistry and exhaust entropy",
+        "temperature_k": "298.15"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Gasoline",
+      "source": "https://www.eia.gov/energyexplained/units-and-calculators/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-gasoline",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-eia-gov-energyexplained-units-and-calculators",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.eia.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Gasoline",
-          "url": "https://en.wikipedia.org/wiki/Gasoline"
+          "title": "units-and-calculators",
+          "url": "https://www.eia.gov/energyexplained/units-and-calculators/"
         },
         {
           "id": "src:repo-dataset-raw-curated-entropy-json",
@@ -2360,9 +2317,9 @@
           "url": "repo://dataset/raw/curated/entropy.json"
         }
       ],
-      "summary_short": "Combustion on everyday energy scales implies very large entropy exports.",
-      "value": 140000.0,
-      "value_type": "measured",
+      "summary_short": "Ideal room-temperature reservoir entropy gain for heat equal to the EIA energy content of a liter of motor gasoline.",
+      "value": 112000.0,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {

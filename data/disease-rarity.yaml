@@ -1,6 +1,6 @@
 dimension: disease-rarity
 base_unit: prevalence_fraction
-dimension_description: This scale stores disease rarity as prevalence fraction, so higher values mean more common conditions and lower values mean rarer ones. It is intentionally simple and does not collapse incidence, prevalence, lifetime risk, and carrier frequency into one number unless that qualifier is stated. The frontend can later re-express these as “1 in N” when helpful.
+dimension_description: Disease rarity compares how often conditions are recorded in the populations studied. Some entries count people living with a condition, some count new cases per year, and others count affected births or people who report an illness. Each value depends on the population, time period and measure named in the entry.
 related_resources:
 - name: Rare disease
   url: https://en.wikipedia.org/wiki/Rare_disease
@@ -9,7 +9,7 @@ units:
 - name: prevalence fraction
   symbol: fraction
   conversion_factor: 1.0
-  description: Fraction of a population affected under the stated qualifier.
+  description: Proportion affected, or cases per person-year for annual rates, as specified in each entry.
 - name: percent
   symbol: '%'
   conversion_factor: 100.0
@@ -34,15 +34,15 @@ frontend_order: 930
 items:
 - id: obs:disease-rarity:scenario-disease-rarity-rabies-in-the-united-states
   name: Rabies in the United States
-  value: 3.0e-09
-  description: Public-health control can push disease risk into the billionth range.
+  value: 4.49e-09
+  description: From 2015 to 2024, the CDC documented 15 cases of human rabies acquired in the United States, including Puerto Rico. That averages one or two recorded cases a year across a population of hundreds of millions. Widespread dog vaccination helped drive the historical decline, and [preventive care after exposure](https://www.cdc.gov/mmwr/volumes/68/wr/mm6823e1.htm) helps keep human cases rare even though rabies persists in wildlife.
   description_format: markdown
-  summary_short: Public-health control can push disease risk into the billionth range.
-  description_medium: Public-health control can push disease risk into the billionth range.
+  summary_short: From 2015 to 2024, the CDC documented 15 domestically acquired human cases in the United States and Puerto Rico, about 4.5 reported cases per billion person-years.
+  description_medium: From 2015 to 2024, the CDC documented 15 cases of human rabies acquired in the United States, including Puerto Rico. That averages one or two recorded cases a year across a population of hundreds of millions. Widespread dog vaccination helped drive the historical decline, and [preventive care after exposure](https://www.cdc.gov/mmwr/volumes/68/wr/mm6823e1.htm) helps keep human cases rare even though rabies persists in wildlife.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -50,120 +50,23 @@ items:
     canonical_name: Rabies in the United States
     ingest_source: dataset/raw/curated/disease-rarity.json
     source_trace:
-      method: direct
-      original_value_text: 3e-09
-      source_basis: Human rabies is now extremely rare in the US.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Rabies_in_the_United_States
-      source_value_text: 3 per 1,000,000,000 annually
-  source: https://en.wikipedia.org/wiki/Rabies_in_the_United_States
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-rabies-in-the-united-states
-    url: https://en.wikipedia.org/wiki/Rabies_in_the_United_States
-    title: Rabies in the United States
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-disease-rarity-json
-    url: repo://dataset/raw/curated/disease-rarity.json
-    title: dataset/raw/curated/disease-rarity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measure: annual incidence
-- id: obs:disease-rarity:scenario-disease-rarity-fatal-familial-insomnia
-  name: Fatal familial insomnia
-  value: 1.0e-08
-  description: An extreme-rarity anchor that still has a real clinical referent.
-  description_format: markdown
-  summary_short: An extreme-rarity anchor that still has a real clinical referent.
-  description_medium: An extreme-rarity anchor that still has a real clinical referent.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Fatal familial insomnia
-    ingest_source: dataset/raw/curated/disease-rarity.json
-    source_trace:
-      method: direct
-      original_value_text: 1e-08
-      source_basis: A famously ultra-rare inherited prion disease.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Fatal_insomnia
-      source_value_text: 1 in 100,000,000
-  source: https://en.wikipedia.org/wiki/Fatal_insomnia
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-fatal-insomnia
-    url: https://en.wikipedia.org/wiki/Fatal_insomnia
-    title: Fatal insomnia
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-disease-rarity-json
-    url: repo://dataset/raw/curated/disease-rarity.json
-    title: dataset/raw/curated/disease-rarity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measure: family-level prevalence estimate
-- id: obs:disease-rarity:scenario-disease-rarity-progeria
-  name: Progeria
-  value: 5.0e-08
-  description: Progeria is one of the best-known ultra-rare conditions.
-  description_format: markdown
-  summary_short: Progeria is one of the best-known ultra-rare conditions.
-  description_medium: Progeria is one of the best-known ultra-rare conditions.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Progeria
-    ingest_source: dataset/raw/curated/disease-rarity.json
-    source_trace:
-      derivation_note: 1 / 20000000
+      derivation_note: Subtract 2 cases acquired abroad from 17 documented cases. Divide the 15 remaining cases by 3,339,156,899 approximate person-years from summed midyear populations. Round to three significant digits.
       method: derived
-      original_value_text: 5e-08
-      source_basis: About one in twenty million births.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Progeria
-      source_value_text: 1 in 20,000,000
-  source: https://en.wikipedia.org/wiki/Progeria
+      original_value_text: '4.49e-09'
+      source_basis: CDC human rabies surveillance. The denominator uses U.S. Census Bureau July 1 estimates for the 50 states, District of Columbia and Puerto Rico.
+      source_locator: CDC, Human rabies surveillance in the U.S., September 30, 2025
+      source_unit: documented cases
+      source_url: https://www.cdc.gov/rabies/php/protecting-public-health/
+      source_value_text: 17 documented cases, including 2 acquired abroad
+  source: https://www.cdc.gov/rabies/php/protecting-public-health/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-progeria
-    url: https://en.wikipedia.org/wiki/Progeria
-    title: Progeria
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-cdc-gov-rabies-php-protecting-public-health
+    url: https://www.cdc.gov/rabies/php/protecting-public-health/
+    title: protecting-public-health
+    publisher: www.cdc.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -179,18 +82,139 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measure: birth incidence
-- id: obs:disease-rarity:scenario-disease-rarity-creutzfeldt-jakob-disease
-  name: Creutzfeldt-Jakob disease
-  value: 1.0e-06
-  description: Prion disorders sit far down the rarity scale.
+    case_definition: Reported human rabies cases acquired in the United States or Puerto Rico
+    data_period: 2015–2024
+    denominator_person_years: '3339156899'
+    denominator_source_urls: '[''https://www2.census.gov/programs-surveys/popest/tables/2010-2020/intercensal/national/nst-est2020int-pop.xlsx'', ''https://www2.census.gov/programs-surveys/popest/tables/2020-2025/state/totals/NST-EST2025-POP.xlsx'']'
+    geography: United States and Puerto Rico
+    measure: crude annual rate of reported domestically acquired cases
+    numerator: '15'
+    population: Residents of the 50 states, District of Columbia and Puerto Rico
+- id: obs:disease-rarity:scenario-disease-rarity-progeria
+  name: Progeria
+  value: 4.61e-08
+  description: The Progeria Research Foundation's June 2025 report used a three-year average of 16 identified U.S. children with classic Hutchinson-Gilford progeria, against a population of about 347 million. That is roughly one in 20 million people. The denominator includes all ages, not just children or newborns. The registry does not capture every case and counts other conditions with similar features separately. [Foundation registry report](https://www.progeriaresearch.org/wp-content/uploads/2025/08/FINAL-PRF-By-the-Numbers-June-2025.pdf).
   description_format: markdown
-  summary_short: Prion disorders sit far down the rarity scale.
-  description_medium: Prion disorders sit far down the rarity scale.
+  summary_short: Registry-based U.S.
+  description_medium: The Progeria Research Foundation's June 2025 report used a three-year average of 16 identified U.S. children with classic Hutchinson-Gilford progeria, against a population of about 347 million. That is roughly one in 20 million people. The denominator includes all ages, not just children or newborns. The registry does not capture every case and counts other conditions with similar features separately. [Foundation registry report](https://www.progeriaresearch.org/wp-content/uploads/2025/08/FINAL-PRF-By-the-Numbers-June-2025.pdf).
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Progeria
+    ingest_source: dataset/raw/curated/disease-rarity.json
+    source_trace:
+      derivation_note: 16 / 347e6 ≈ 4.61e-8; the Foundation rounds to about 1 in 20 million.
+      method: derived
+      original_value_text: '4.61e-08'
+      source_basis: The Progeria Research Foundation uses its three-year average count of identified U.S. children with classic HGPS and a total U.S. population estimate. It does not include other progeroid laminopathies or count unidentified cases.
+      source_locator: Progeria Research Foundation, PRF by the Numbers, June 30, 2025, U.S. population statistics
+      source_unit: identified cases per U.S. resident
+      source_url: https://www.progeriaresearch.org/wp-content/uploads/2025/08/FINAL-PRF-By-the-Numbers-June-2025.pdf
+      source_value_text: 16 identified children (three-year average) / about 347 million people
+  source: https://www.progeriaresearch.org/wp-content/uploads/2025/08/FINAL-PRF-By-the-Numbers-June-2025.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-progeriaresearch-org-wp-content-uploads-2025-08-final-prf-by-the-numbers-june-2025-pdf
+    url: https://www.progeriaresearch.org/wp-content/uploads/2025/08/FINAL-PRF-By-the-Numbers-June-2025.pdf
+    title: FINAL-PRF-By-the-Numbers-June-2025.pdf
+    publisher: www.progeriaresearch.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-disease-rarity-json
+    url: repo://dataset/raw/curated/disease-rarity.json
+    title: dataset/raw/curated/disease-rarity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    identified_cases_three_year_average: '16'
+    measure: registry-based average identified prevalence
+    population: United States, total population denominator
+    population_approximate: '347000000'
+    previous_catalog_record: '{''value_base'': 5e-08, ''source_url'': ''https://en.wikipedia.org/wiki/Progeria'', ''source_value_text'': ''1 in 20,000,000'', ''source_basis'': ''About one in twenty million births.'', ''summary'': ''Progeria is one of the best-known ultra-rare conditions.'', ''qualifiers'': {''measure'': ''birth incidence''}}'
+    reference_report: '2025-06-30'
+- id: obs:disease-rarity:scenario-disease-rarity-fatal-familial-insomnia
+  name: Fatal familial insomnia
+  value: 6.54e-08
+  description: Spain recorded 74 cases of fatal familial insomnia from 1993 to 2018, or about one case per 15 million people per year. The inherited disease damages the [thalamus](https://pubmed.ncbi.nlm.nih.gov/41107634/), a region of the brain that helps regulate sleep. The Basque Country accounted for 31 of the 74 cases, a concentration that a national average can hide.
+  description_format: markdown
+  summary_short: Spain registered 74 cases of fatal familial insomnia from 1993 to 2018, roughly one per 15 million person-years.
+  description_medium: Spain recorded 74 cases of fatal familial insomnia from 1993 to 2018, or about one case per 15 million people per year. The inherited disease damages the [thalamus](https://pubmed.ncbi.nlm.nih.gov/41107634/), a region of the brain that helps regulate sleep. The Basque Country accounted for 31 of the 74 cases, a concentration that a national average can hide.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Fatal familial insomnia
+    ingest_source: dataset/raw/curated/disease-rarity.json
+    source_trace:
+      derivation_note: Divide 74 registered cases by 1,131,649,038.65 approximate person-years, the sum of Spanish July 1 population estimates for 1993–2018. Round to three significant digits.
+      method: derived
+      original_value_text: '6.54e-08'
+      source_basis: Spain’s national human prion disease registry and Spain’s INE national population series ECP320. The registry includes retrospective case finding in 1993 and 1994.
+      source_locator: De Pedro-Cuesta et al., Prion 15 (2021), Results and Figure 1
+      source_unit: registered cases
+      source_url: https://repisalud.isciii.es/rest/api/core/bitstreams/2dbc3a0f-6441-4f99-951a-e29e5da8700c/content
+      source_value_text: 74 registered cases, 31 in the Basque Country
+  source: https://repisalud.isciii.es/rest/api/core/bitstreams/2dbc3a0f-6441-4f99-951a-e29e5da8700c/content
+  source_count: 2
+  sources:
+  - id: src:https-repisalud-isciii-es-rest-api-core-bitstreams-2dbc3a0f-6441-4f99-951a-e29e5da8700c-content
+    url: https://repisalud.isciii.es/rest/api/core/bitstreams/2dbc3a0f-6441-4f99-951a-e29e5da8700c/content
+    title: content
+    publisher: repisalud.isciii.es
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-disease-rarity-json
+    url: repo://dataset/raw/curated/disease-rarity.json
+    title: dataset/raw/curated/disease-rarity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    case_definition: Persons registered with fatal familial insomnia in Spanish human prion disease surveillance
+    data_period: 1993–2018
+    denominator_person_years: '1131649038.65'
+    denominator_source_url: https://www.ine.es/consul/serie.do?L=1&d=true&nult=0&s=ECP320
+    geography: Spain
+    measure: crude annual rate of registered cases
+    numerator: '74'
+    population: Spanish residents of all ages
+- id: obs:disease-rarity:scenario-disease-rarity-creutzfeldt-jakob-disease
+  name: Creutzfeldt-Jakob disease
+  value: 1.25e-06
+  description: Spain recorded about one new case of sporadic Creutzfeldt-Jakob disease per million people each year from 1998 to 2018, after accounting for age. Sporadic cases arise with no known inherited or acquired cause and make up most cases of CJD. [Prions](https://www.cdc.gov/prions/about/index.html), misfolded proteins, damage the brain, and memory and coordination can deteriorate rapidly. In a [study from the Spanish registry](https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2021.773727/full#T1), the median age at first symptoms was 69.
+  description_format: markdown
+  summary_short: The Spanish surveillance registry reported an age-adjusted incidence of 1.25 probable or definite sporadic CJD cases per million person-years in 1998–2018.
+  description_medium: Spain recorded about one new case of sporadic Creutzfeldt-Jakob disease per million people each year from 1998 to 2018, after accounting for age. Sporadic cases arise with no known inherited or acquired cause and make up most cases of CJD. [Prions](https://www.cdc.gov/prions/about/index.html), misfolded proteins, damage the brain, and memory and coordination can deteriorate rapidly. In a [study from the Spanish registry](https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2021.773727/full#T1), the median age at first symptoms was 69.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -198,21 +222,23 @@ items:
     canonical_name: Creutzfeldt-Jakob disease
     ingest_source: dataset/raw/curated/disease-rarity.json
     source_trace:
-      method: direct
-      original_value_text: 1e-06
-      source_basis: Prion disease annual incidence is about one per million.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Creutzfeldt%E2%80%93Jakob_disease
-      source_value_text: 1 per 1,000,000 per year
-  source: https://en.wikipedia.org/wiki/Creutzfeldt%E2%80%93Jakob_disease
+      conversion_note: Divide the published rate by 1,000,000 to express cases per person-year.
+      method: converted
+      original_value_text: '1.25e-06'
+      source_basis: Spain’s national human prion disease surveillance network. Rates were age-adjusted using the 1975 European standard population.
+      source_locator: De Pedro-Cuesta et al., Prion 15 (2021), Results, Table 2, Spain total
+      source_unit: cases per million person-years
+      source_url: https://repisalud.isciii.es/rest/api/core/bitstreams/2dbc3a0f-6441-4f99-951a-e29e5da8700c/content
+      source_value_text: 1.25 cases per million person-years
+  source: https://repisalud.isciii.es/rest/api/core/bitstreams/2dbc3a0f-6441-4f99-951a-e29e5da8700c/content
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-creutzfeldt-e2-80-93jakob-disease
-    url: https://en.wikipedia.org/wiki/Creutzfeldt%E2%80%93Jakob_disease
-    title: Creutzfeldt–Jakob disease
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-repisalud-isciii-es-rest-api-core-bitstreams-2dbc3a0f-6441-4f99-951a-e29e5da8700c-content
+    url: https://repisalud.isciii.es/rest/api/core/bitstreams/2dbc3a0f-6441-4f99-951a-e29e5da8700c/content
+    title: content
+    publisher: repisalud.isciii.es
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -228,18 +254,77 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measure: annual incidence
-- id: obs:disease-rarity:scenario-disease-rarity-amyotrophic-lateral-sclerosis
-  name: Amyotrophic lateral sclerosis
-  value: 2.0e-05
-  description: ALS sits clearly in the rare-disease region.
+    case_definition: Probable or definite sporadic Creutzfeldt-Jakob disease
+    data_period: 1998–2018
+    geography: Spain
+    measure: age-adjusted annual incidence
+    population: All ages, standardized to the 1975 European standard population
+- id: obs:disease-rarity:scenario-disease-rarity-idiopathic-pulmonary-arterial-hypertension-scotland-2005
+  name: Idiopathic pulmonary arterial hypertension, Scotland (2005)
+  value: 9.0e-06
+  description: At the end of 2005, Scotland’s specialist referral center recorded nine people living with idiopathic pulmonary arterial hypertension per million residents. “Idiopathic” means the cause is unknown. As the [small arteries in the lungs](https://www.nhlbi.nih.gov/news/2022/novel-blood-test-helps-evaluate-severity-pulmonary-arterial-hypertension-rare-lung) narrow, the right side of the heart must work harder to push blood through. The estimate counts people known to the center on one date.
   description_format: markdown
-  summary_short: ALS sits clearly in the rare-disease region.
-  description_medium: ALS sits clearly in the rare-disease region.
+  summary_short: Scotland’s specialist pulmonary vascular unit recorded nine people living with idiopathic pulmonary arterial hypertension per million residents at the end of 2005.
+  description_medium: At the end of 2005, Scotland’s specialist referral center recorded nine people living with idiopathic pulmonary arterial hypertension per million residents. “Idiopathic” means the cause is unknown. As the [small arteries in the lungs](https://www.nhlbi.nih.gov/news/2022/novel-blood-test-helps-evaluate-severity-pulmonary-arterial-hypertension-rare-lung) narrow, the right side of the heart must work harder to push blood through. The estimate counts people known to the center on one date.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Idiopathic pulmonary arterial hypertension, Scotland (2005)
+    ingest_source: dataset/raw/curated/disease-rarity.json
+    source_trace:
+      conversion_note: Divide the published prevalence per million by 1,000,000.
+      method: converted
+      original_value_text: 9e-06
+      source_basis: Survivors registered at the Scottish Pulmonary Vascular Unit on December 31, 2005, divided by the total Scottish population.
+      source_locator: Peacock et al., European Respiratory Journal 30 (2007), Results, SPVU data set, and Table 2, Prevalence/SPVU/IPH
+      source_unit: cases per million residents
+      source_url: https://publications.ersnet.org/content/erj/30/1/104
+      source_value_text: 9 living cases per million population
+  source: https://publications.ersnet.org/content/erj/30/1/104
+  source_count: 2
+  sources:
+  - id: src:https-publications-ersnet-org-content-erj-30-1-104
+    url: https://publications.ersnet.org/content/erj/30/1/104
+    title: '104'
+    publisher: publications.ersnet.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-disease-rarity-json
+    url: repo://dataset/raw/curated/disease-rarity.json
+    title: dataset/raw/curated/disease-rarity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    case_definition: People living with idiopathic pulmonary arterial hypertension in the Scottish Pulmonary Vascular Unit database
+    data_period: December 31, 2005
+    geography: Scotland
+    measure: specialist-registry point prevalence
+    population: Total Scottish population
+- id: obs:disease-rarity:scenario-disease-rarity-amyotrophic-lateral-sclerosis
+  name: Amyotrophic lateral sclerosis
+  value: 9.1e-05
+  description: After estimating cases missed by routine registry identification, the National ALS Registry placed 2018 U.S. prevalence at 9.1 per 100,000 people, about 1 in 11,000. This is an estimate of people living with ALS at a time, not the number of new cases per year. The [capture–recapture adjustment](https://www.cdc.gov/als/files/2023-ALS-Meeting-Summary-Report.pdf) estimated 29,824 cases; 21,665 were directly identified, corresponding to 6.6 per 100,000. The gap shows why rare-disease prevalence depends on how completely cases are found.
+  description_format: markdown
+  summary_short: After estimating cases missed by routine registry identification, the National ALS Registry placed 2018 U.S.
+  description_medium: After estimating cases missed by routine registry identification, the National ALS Registry placed 2018 U.S. prevalence at 9.1 per 100,000 people, about 1 in 11,000. This is an estimate of people living with ALS at a time, not the number of new cases per year. The [capture–recapture adjustment](https://www.cdc.gov/als/files/2023-ALS-Meeting-Summary-Report.pdf) estimated 29,824 cases; 21,665 were directly identified, corresponding to 6.6 per 100,000. The gap shows why rare-disease prevalence depends on how completely cases are found.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -248,20 +333,21 @@ items:
     ingest_source: dataset/raw/curated/disease-rarity.json
     source_trace:
       method: direct
-      original_value_text: 2e-05
-      source_basis: ALS prevalence is a few per hundred thousand.
+      original_value_text: '9.1e-05'
+      source_basis: National ALS Registry 2018 observed cases plus capture-recapture estimate of missing cases, divided by U.S. Census population estimate.
+      source_locator: ATSDR National ALS Registry 2023 meeting report, Table 1
       source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Amyotrophic_lateral_sclerosis
-      source_value_text: 2e-5
-  source: https://en.wikipedia.org/wiki/Amyotrophic_lateral_sclerosis
+      source_url: https://www.cdc.gov/als/files/2023-ALS-Meeting-Summary-Report.pdf
+      source_value_text: 9.1 per 100,000 (95% CI 8.7–9.6); estimated 29,824 cases
+  source: https://www.cdc.gov/als/files/2023-ALS-Meeting-Summary-Report.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-amyotrophic-lateral-sclerosis
-    url: https://en.wikipedia.org/wiki/Amyotrophic_lateral_sclerosis
-    title: Amyotrophic lateral sclerosis
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-cdc-gov-als-files-2023-als-meeting-summary-report-pdf
+    url: https://www.cdc.gov/als/files/2023-ALS-Meeting-Summary-Report.pdf
+    title: 2023-ALS-Meeting-Summary-Report.pdf
+    publisher: www.cdc.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -277,118 +363,25 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measure: prevalence
-- id: obs:disease-rarity:scenario-disease-rarity-huntington-disease
-  name: Huntington disease
-  value: 5.0e-05
-  description: Huntington disease is a familiar rare inherited disorder.
-  description_format: markdown
-  summary_short: Huntington disease is a familiar rare inherited disorder.
-  description_medium: Huntington disease is a familiar rare inherited disorder.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Huntington disease
-    ingest_source: dataset/raw/curated/disease-rarity.json
-    source_trace:
-      derivation_note: 5 / 100000
-      method: derived
-      original_value_text: 5e-05
-      source_basis: Population prevalence is often estimated around five per hundred thousand.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Huntington%27s_disease
-      source_value_text: 5 per 100,000
-  source: https://en.wikipedia.org/wiki/Huntington%27s_disease
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-huntington-27s-disease
-    url: https://en.wikipedia.org/wiki/Huntington%27s_disease
-    title: Huntington's disease
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-disease-rarity-json
-    url: repo://dataset/raw/curated/disease-rarity.json
-    title: dataset/raw/curated/disease-rarity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers:
-    measure: prevalence
-- id: obs:disease-rarity:scenario-disease-rarity-prader-willi-syndrome
-  name: Prader-Willi syndrome
-  value: 6.666666666666667e-05
-  description: A familiar birth-incidence rare syndrome.
-  description_format: markdown
-  summary_short: A familiar birth-incidence rare syndrome.
-  description_medium: A familiar birth-incidence rare syndrome.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Prader-Willi syndrome
-    ingest_source: dataset/raw/curated/disease-rarity.json
-    source_trace:
-      derivation_note: 1 / 15000
-      method: derived
-      original_value_text: '6.666666666666667e-05'
-      source_basis: A classic rare-disease benchmark.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Prader%E2%80%93Willi_syndrome
-      source_value_text: 1 in 15,000
-  source: https://en.wikipedia.org/wiki/Prader%E2%80%93Willi_syndrome
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-prader-e2-80-93willi-syndrome
-    url: https://en.wikipedia.org/wiki/Prader%E2%80%93Willi_syndrome
-    title: Prader–Willi syndrome
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-disease-rarity-json
-    url: repo://dataset/raw/curated/disease-rarity.json
-    title: dataset/raw/curated/disease-rarity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers:
-    measure: birth incidence
+    adjustment: Capture-recapture estimate; not directly observed case count
+    case_definition: National ALS Registry confirmed-or-likely cases with estimated missing cases
+    data_year: '2018'
+    geography: United States
+    measure: capture-recapture adjusted prevalence
+    observed_prevalence_per_100000: '6.6'
+    population: U.S. resident population denominator; cases are adults
+    previous_catalog_record: '{''value_base'': 2e-05, ''source_url'': ''https://en.wikipedia.org/wiki/Amyotrophic_lateral_sclerosis'', ''source_value_text'': ''2e-5'', ''source_basis'': ''ALS prevalence is a few per hundred thousand.'', ''summary'': ''ALS sits clearly in the rare-disease region.'', ''qualifiers'': {''measure'': ''prevalence''}}'
 - id: obs:disease-rarity:scenario-disease-rarity-duchenne-muscular-dystrophy
   name: Duchenne muscular dystrophy
-  value: 0.0002
-  description: A rare disease with a strong public profile.
+  value: 0.000102
+  description: In six U.S. surveillance areas, researchers identified 389 definite or probable cases of Duchenne muscular dystrophy among about 3.83 million boys and men aged 5–24 in 2010. That is 1.02 per 10,000 in that population. The study separately counted Becker muscular dystrophy, so this figure includes only Duchenne. It is neither a rate among newborns nor a count of people of all ages. [MD STARnet study, Table 3](https://stacks.cdc.gov/view/cdc/31739/cdc_31739_DS1.pdf).
   description_format: markdown
-  summary_short: A rare disease with a strong public profile.
-  description_medium: A rare disease with a strong public profile.
+  summary_short: 1.02 per 10,000 (95% CI 0.92–1.12) in the specified population and time period.
+  description_medium: In six U.S. surveillance areas, researchers identified 389 definite or probable cases of Duchenne muscular dystrophy among about 3.83 million boys and men aged 5–24 in 2010. That is 1.02 per 10,000 in that population. The study separately counted Becker muscular dystrophy, so this figure includes only Duchenne. It is neither a rate among newborns nor a count of people of all ages. [MD STARnet study, Table 3](https://stacks.cdc.gov/view/cdc/31739/cdc_31739_DS1.pdf).
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -396,21 +389,23 @@ items:
     canonical_name: Duchenne muscular dystrophy
     ingest_source: dataset/raw/curated/disease-rarity.json
     source_trace:
-      method: direct
-      original_value_text: '0.0002'
-      source_basis: Duchenne is rare but visible in pediatric genetics.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Duchenne_muscular_dystrophy
-      source_value_text: 1 in 5,000 male births
-  source: https://en.wikipedia.org/wiki/Duchenne_muscular_dystrophy
+      derivation_note: 1.02 / 10,000 = 0.000102.
+      method: derived
+      original_value_text: '0.000102'
+      source_basis: 'surveillance-year prevalence of definite or probable Duchenne phenotype. Population: Six U.S. MD STARnet areas, males aged 5–24. Reference period: 2010.'
+      source_locator: Romitti et al. (2015), Table 3, DMD phenotype, all included ages
+      source_unit: per 10,000 males aged 5–24
+      source_url: https://stacks.cdc.gov/view/cdc/31739/cdc_31739_DS1.pdf
+      source_value_text: 1.02 per 10,000 (95% CI 0.92–1.12)
+  source: https://stacks.cdc.gov/view/cdc/31739/cdc_31739_DS1.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-duchenne-muscular-dystrophy
-    url: https://en.wikipedia.org/wiki/Duchenne_muscular_dystrophy
-    title: Duchenne muscular dystrophy
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-stacks-cdc-gov-view-cdc-31739-cdc-31739-ds1-pdf
+    url: https://stacks.cdc.gov/view/cdc/31739/cdc_31739_DS1.pdf
+    title: cdc 31739 DS1.pdf
+    publisher: stacks.cdc.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -424,20 +419,24 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measure: birth incidence
+    included_cases: '389'
+    measure: surveillance-year prevalence of definite or probable Duchenne phenotype
+    population: '3827532'
+    previous_catalog_record: '{''value_base'': 0.0002, ''source_url'': ''https://en.wikipedia.org/wiki/Duchenne_muscular_dystrophy'', ''source_value_text'': ''1 in 5,000 male births'', ''source_basis'': ''Duchenne is rare but visible in pediatric genetics.'', ''summary'': ''A rare disease with a strong public profile.'', ''qualifiers'': {''measure'': ''birth incidence''}}'
+    reference_period: '2010'
 - id: obs:disease-rarity:scenario-disease-rarity-hemophilia-a
   name: Hemophilia A
-  value: 0.0002
-  description: A clear rare-disease middle anchor.
+  value: 0.00012
+  description: From 2012 through 2018, the U.S. network of participating treatment centers recorded 16,642 male patients with hemophilia A. After adjusting for age, researchers reported 12.0 per 100,000 males. Hemophilia B, which involves a different clotting factor, was counted separately. This estimate reflects people captured by the centers over seven years; it is not a birth rate or a census of all people with hemophilia. [Treatment-center study](https://stacks.cdc.gov/view/cdc/106227/cdc_106227_DS1.pdf).
   description_format: markdown
-  summary_short: A clear rare-disease middle anchor.
-  description_medium: A clear rare-disease middle anchor.
+  summary_short: 12.0 age-adjusted cases per 100,000 males in the specified population and time period.
+  description_medium: From 2012 through 2018, the U.S. network of participating treatment centers recorded 16,642 male patients with hemophilia A. After adjusting for age, researchers reported 12.0 per 100,000 males. Hemophilia B, which involves a different clotting factor, was counted separately. This estimate reflects people captured by the centers over seven years; it is not a birth rate or a census of all people with hemophilia. [Treatment-center study](https://stacks.cdc.gov/view/cdc/106227/cdc_106227_DS1.pdf).
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -445,21 +444,23 @@ items:
     canonical_name: Hemophilia A
     ingest_source: dataset/raw/curated/disease-rarity.json
     source_trace:
-      method: direct
-      original_value_text: '0.0002'
-      source_basis: Hemophilia A is one of the best-known inherited bleeding disorders.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Hemophilia_A
-      source_value_text: 1 in 5,000 male births
-  source: https://en.wikipedia.org/wiki/Hemophilia_A
+      derivation_note: 12.0 / 100,000 = 0.00012.
+      method: derived
+      original_value_text: '0.00012'
+      source_basis: 'age-adjusted period prevalence among males captured by the U.S. treatment-center network. Population: U.S. males, federal hemophilia treatment center network. Reference period: 2012–2018.'
+      source_locator: Soucie et al., 2020, Period prevalence by type, Table 1, age-adjusted A estimate
+      source_unit: per 100,000 U.S. males
+      source_url: https://stacks.cdc.gov/view/cdc/106227/cdc_106227_DS1.pdf
+      source_value_text: 12.0 age-adjusted cases per 100,000 males
+  source: https://stacks.cdc.gov/view/cdc/106227/cdc_106227_DS1.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-hemophilia-a
-    url: https://en.wikipedia.org/wiki/Hemophilia_A
-    title: Hemophilia A
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-stacks-cdc-gov-view-cdc-106227-cdc-106227-ds1-pdf
+    url: https://stacks.cdc.gov/view/cdc/106227/cdc_106227_DS1.pdf
+    title: cdc 106227 DS1.pdf
+    publisher: stacks.cdc.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -473,20 +474,137 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measure: birth incidence
-- id: obs:disease-rarity:scenario-disease-rarity-cystic-fibrosis
-  name: Cystic fibrosis
-  value: 0.0004
-  description: Cystic fibrosis is rare without being at the extreme tail.
+    measure: age-adjusted period prevalence among males captured by the U.S. treatment-center network
+    population: U.S. males, federal hemophilia treatment center network
+    previous_catalog_record: '{''value_base'': 0.0002, ''source_url'': ''https://en.wikipedia.org/wiki/Hemophilia_A'', ''source_value_text'': ''1 in 5,000 male births'', ''source_basis'': ''Hemophilia A is one of the best-known inherited bleeding disorders.'', ''summary'': ''A clear rare-disease middle anchor.'', ''qualifiers'': {''measure'': ''birth incidence''}}'
+    recorded_cases: '16642'
+    reference_period: 2012–2018
+    unadjusted_rate_per_100000: '10.5'
+- id: obs:disease-rarity:scenario-disease-rarity-prader-willi-syndrome
+  name: Prader-Willi syndrome
+  value: 0.00012063453766813439
+  description: A population study found two newborns with Prader-Willi syndrome among 16,579 newborn samples in Australia, or about one in 8,290. With only two cases, that fraction can swing substantially in another sample. It is a snapshot at birth, not a measure of how many people of all ages live with the syndrome. [Godler and colleagues' study](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2787581).
   description_format: markdown
-  summary_short: Cystic fibrosis is rare without being at the extreme tail.
-  description_medium: Cystic fibrosis is rare without being at the extreme tail.
+  summary_short: 2 observed cases among 16,579 sampled newborns in the specified study population.
+  description_medium: A population study found two newborns with Prader-Willi syndrome among 16,579 newborn samples in Australia, or about one in 8,290. With only two cases, that fraction can swing substantially in another sample. It is a snapshot at birth, not a measure of how many people of all ages live with the syndrome. [Godler and colleagues' study](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2787581).
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Prader-Willi syndrome
+    ingest_source: dataset/raw/curated/disease-rarity.json
+    source_trace:
+      derivation_note: 2 / 16,579, or about 1 in 8,290.
+      method: derived
+      original_value_text: '0.00012063453766813439'
+      source_basis: 'observed birth prevalence in a screening study. Population: Newborns sampled in an Australian population study. Reference period: study published 2022.'
+      source_locator: Godler et al., Abstract and Results, population sample
+      source_unit: per sampled live newborn
+      source_url: https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2787581
+      source_value_text: 2 observed cases among 16,579 sampled newborns
+  source: https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2787581
+  source_count: 2
+  sources:
+  - id: src:https-jamanetwork-com-journals-jamanetworkopen-fullarticle-2787581
+    url: https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2787581
+    title: '2787581'
+    publisher: jamanetwork.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-disease-rarity-json
+    url: repo://dataset/raw/curated/disease-rarity.json
+    title: dataset/raw/curated/disease-rarity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measure: observed birth prevalence in a screening study
+    observed_cases: '2'
+    population: Newborns sampled in an Australian population study
+    previous_catalog_record: '{''value_base'': 6.666666666666667e-05, ''source_url'': ''https://en.wikipedia.org/wiki/Prader%E2%80%93Willi_syndrome'', ''source_value_text'': ''1 in 15,000'', ''source_basis'': ''A classic rare-disease benchmark.'', ''summary'': ''A familiar birth-incidence rare syndrome.'', ''qualifiers'': {''measure'': ''birth incidence''}}'
+    reference_period: study published 2022
+    sampled_newborns: '16579'
+- id: obs:disease-rarity:scenario-disease-rarity-huntington-disease
+  name: Huntington disease
+  value: 0.000123
+  description: 'In 2010, researchers counted 432 recorded Huntington diagnoses among about 3.52 million UK general-practice patients aged 21 or older: 12.3 per 100,000. The same study found far fewer recorded cases in 1990. The authors discuss several reasons a recorded rate can change, including recognition and survival; it does not directly measure how often the inherited condition first appears. [General-practice study, Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC3786631/).'
+  description_format: markdown
+  summary_short: 12.3 per 100,000 (95% CI 11.2–13.5) in the specified population and time period.
+  description_medium: 'In 2010, researchers counted 432 recorded Huntington diagnoses among about 3.52 million UK general-practice patients aged 21 or older: 12.3 per 100,000. The same study found far fewer recorded cases in 1990. The authors discuss several reasons a recorded rate can change, including recognition and survival; it does not directly measure how often the inherited condition first appears. [General-practice study, Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC3786631/).'
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Huntington disease
+    ingest_source: dataset/raw/curated/disease-rarity.json
+    source_trace:
+      derivation_note: 12.3 / 100,000 = 0.000123.
+      method: derived
+      original_value_text: '0.000123'
+      source_basis: 'diagnosed point prevalence in a named primary-care population. Population: United Kingdom, registered general practice patients aged 21+. Reference period: 2010.'
+      source_locator: Evans et al., 2013, Results and Table 1 (2010 row)
+      source_unit: per 100,000 people aged 21 or older
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3786631/
+      source_value_text: 12.3 per 100,000 (95% CI 11.2–13.5)
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC3786631/
+  source_count: 2
+  sources:
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc3786631
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3786631/
+    title: PMC3786631
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-disease-rarity-json
+    url: repo://dataset/raw/curated/disease-rarity.json
+    title: dataset/raw/curated/disease-rarity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measure: diagnosed point prevalence in a named primary-care population
+    population: United Kingdom, registered general practice patients aged 21+
+    previous_catalog_record: '{''value_base'': 5e-05, ''source_url'': ''https://en.wikipedia.org/wiki/Huntington%27s_disease'', ''source_value_text'': ''5 per 100,000'', ''source_basis'': ''Population prevalence is often estimated around five per hundred thousand.'', ''summary'': ''Huntington disease is a familiar rare inherited disorder.'', ''qualifiers'': {''measure'': ''prevalence''}}'
+    recorded_cases: '432'
+    reference_period: '2010'
+    registered_population: '3515986'
+- id: obs:disease-rarity:scenario-disease-rarity-cystic-fibrosis
+  name: Cystic fibrosis
+  value: 0.00014495045842039753
+  description: California's first five years of newborn screening included more than 2.57 million babies. Researchers counted 345 cases of cystic fibrosis found through screening and 28 that screening missed, giving about one case per 6,899 births. They did not count carriers or uncertain findings as cases. This is a birth prevalence tied to that program and period, not a rate among all Californians. [California screening study](https://pubmed.ncbi.nlm.nih.gov/26574590/).
+  description_format: markdown
+  summary_short: 345 detected cases and 28 missed cases among 2,573,293 screened births; about 1 in 6,899 in the specified population and time period.
+  description_medium: California's first five years of newborn screening included more than 2.57 million babies. Researchers counted 345 cases of cystic fibrosis found through screening and 28 that screening missed, giving about one case per 6,899 births. They did not count carriers or uncertain findings as cases. This is a birth prevalence tied to that program and period, not a rate among all Californians. [California screening study](https://pubmed.ncbi.nlm.nih.gov/26574590/).
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -494,21 +612,80 @@ items:
     canonical_name: Cystic fibrosis
     ingest_source: dataset/raw/curated/disease-rarity.json
     source_trace:
-      method: direct
-      original_value_text: '0.0004'
-      source_basis: A rare but well-known inherited disease.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Cystic_fibrosis
-      source_value_text: 1 in 2,500 births in some populations
-  source: https://en.wikipedia.org/wiki/Cystic_fibrosis
+      derivation_note: (345 + 28) / 2,573,293 ≈ 0.000145.
+      method: derived
+      original_value_text: '0.00014495045842039753'
+      source_basis: 'observed birth prevalence including known missed cases. Population: California newborn screening cohort. Reference period: 2007-07-16 to 2012-06-30.'
+      source_locator: Kharrazi et al. (2015), Abstract, Methods and Results
+      source_unit: per screened newborn
+      source_url: https://pubmed.ncbi.nlm.nih.gov/26574590/
+      source_value_text: 345 detected cases and 28 missed cases among 2,573,293 screened births; about 1 in 6,899
+  source: https://pubmed.ncbi.nlm.nih.gov/26574590/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-cystic-fibrosis
-    url: https://en.wikipedia.org/wiki/Cystic_fibrosis
-    title: Cystic fibrosis
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-26574590
+    url: https://pubmed.ncbi.nlm.nih.gov/26574590/
+    title: '26574590'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-disease-rarity-json
+    url: repo://dataset/raw/curated/disease-rarity.json
+    title: dataset/raw/curated/disease-rarity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    detected_cases: '345'
+    measure: observed birth prevalence including known missed cases
+    missed_cases_later_identified: '28'
+    population: California newborn screening cohort
+    previous_catalog_record: '{''value_base'': 0.0004, ''source_url'': ''https://en.wikipedia.org/wiki/Cystic_fibrosis'', ''source_value_text'': ''1 in 2,500 births in some populations'', ''source_basis'': ''A rare but well-known inherited disease.'', ''summary'': ''Cystic fibrosis is rare without being at the extreme tail.'', ''qualifiers'': {''measure'': ''birth incidence''}}'
+    reference_period: 2007-07-16 to 2012-06-30
+    screened_newborns: '2573293'
+- id: obs:disease-rarity:scenario-disease-rarity-sickle-cell-disease-us-births-2016-2020
+  name: Sickle cell disease at birth, 11 U.S. states (2016–2020)
+  value: 0.000483
+  description: About one in 2,070 babies born in 11 U.S. states from 2016 to 2020 had sickle cell disease. In this inherited group of disorders, a change in [hemoglobin](https://www.nhlbi.nih.gov/health/sickle-cell-disease/causes) can make red blood cells stiff and crescent-shaped. The combined birth prevalence masks differences among the participating states. In the same study, about one in 760 Alabama newborns had the disease.
+  description_format: markdown
+  summary_short: Newborn screening records found sickle cell disease in about 1 in 2,070 live births across 11 states in the U.S.
+  description_medium: About one in 2,070 babies born in 11 U.S. states from 2016 to 2020 had sickle cell disease. In this inherited group of disorders, a change in [hemoglobin](https://www.nhlbi.nih.gov/health/sickle-cell-disease/causes) can make red blood cells stiff and crescent-shaped. The combined birth prevalence masks differences among the participating states. In the same study, about one in 760 Alabama newborns had the disease.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Sickle cell disease at birth, 11 U.S. states (2016–2020)
+    ingest_source: dataset/raw/curated/disease-rarity.json
+    source_trace:
+      conversion_note: Divide the published prevalence per 10,000 by 10,000.
+      method: converted
+      original_value_text: '0.000483'
+      source_basis: State newborn screening records linked to birth data and confirmation testing results when available. Uses the crude overall estimate for the participating states.
+      source_locator: CDC MMWR 73(12), Table 2, Total row, Overall crude prevalence
+      source_unit: cases per 10,000 live births
+      source_url: https://www.cdc.gov/mmwr/volumes/73/wr/mm7312a1.htm
+      source_value_text: 3,305 of 6,846,827 live births (4.83 per 10,000)
+  source: https://www.cdc.gov/mmwr/volumes/73/wr/mm7312a1.htm
+  source_count: 2
+  sources:
+  - id: src:https-www-cdc-gov-mmwr-volumes-73-wr-mm7312a1-htm
+    url: https://www.cdc.gov/mmwr/volumes/73/wr/mm7312a1.htm
+    title: mm7312a1.htm
+    publisher: www.cdc.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -524,18 +701,192 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measure: birth incidence
-- id: obs:disease-rarity:scenario-disease-rarity-crohn-disease
-  name: Crohn disease
-  value: 0.002
-  description: Inflammatory bowel disease gives a good low-prevalence anchor.
+    case_definition: Newborns identified with sickle cell disease through state newborn screening records
+    data_period: 2016–2020
+    denominator: '6846827'
+    geography: Alabama, California, Colorado, Georgia, Indiana, Michigan, Minnesota, North Carolina, Tennessee, Virginia and Wisconsin
+    measure: birth prevalence
+    numerator: '3305'
+    population: Live births in the 11 participating U.S. states
+- id: obs:disease-rarity:scenario-disease-rarity-us-psoriatic-arthritis-adults-2017-2020
+  name: Psoriatic arthritis diagnosis, U.S. adults (2017–March 2020)
+  value: 0.003
+  description: 'In NHANES 2017–March 2020, about 0.3% of U.S. adults aged 20 or older reported a diagnosis of psoriatic arthritis, around 1 in 330. The estimate is small and comparatively uncertain: its 95% confidence interval runs from 0.2% to 0.5%. It uses all adults as the denominator, not only people with arthritis, and counts the subtype respondents reported after a professional diagnosis. [The CDC study](https://www.cdc.gov/pcd/issues/2025/24_0393.htm) presents it as population prevalence, not annual incidence.'
   description_format: markdown
-  summary_short: Inflammatory bowel disease gives a good low-prevalence anchor.
-  description_medium: Inflammatory bowel disease gives a good low-prevalence anchor.
+  summary_short: About 0.3% of U.S.
+  description_medium: 'In NHANES 2017–March 2020, about 0.3% of U.S. adults aged 20 or older reported a diagnosis of psoriatic arthritis, around 1 in 330. The estimate is small and comparatively uncertain: its 95% confidence interval runs from 0.2% to 0.5%. It uses all adults as the denominator, not only people with arthritis, and counts the subtype respondents reported after a professional diagnosis. [The CDC study](https://www.cdc.gov/pcd/issues/2025/24_0393.htm) presents it as population prevalence, not annual incidence.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Psoriatic arthritis diagnosis, U.S. adults (2017–March 2020)
+    ingest_source: dataset/raw/curated/disease-rarity.json
+    source_trace:
+      method: direct
+      original_value_text: '0.003'
+      source_basis: CDC analysis of NHANES 2017–March 2020, adults aged 20 years or older; self-reported professional arthritis subtype diagnosis; standardized to the 2000 projected U.S. population.
+      source_locator: CDC Preventing Chronic Disease 2025; Table 1
+      source_unit: fraction
+      source_url: https://www.cdc.gov/pcd/issues/2025/24_0393.htm
+      source_value_text: 0.3% age-standardized (95% CI 0.2–0.5)
+  source: https://www.cdc.gov/pcd/issues/2025/24_0393.htm
+  source_count: 2
+  sources:
+  - id: src:https-www-cdc-gov-pcd-issues-2025-24-0393-htm
+    url: https://www.cdc.gov/pcd/issues/2025/24_0393.htm
+    title: 24 0393.htm
+    publisher: www.cdc.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-disease-rarity-json
+    url: repo://dataset/raw/curated/disease-rarity.json
+    title: dataset/raw/curated/disease-rarity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    case_definition: Among respondents reporting arthritis, subtype response psoriatic arthritis; prevalence denominator is all adults
+    data_period: 2017–March 2020
+    geography: United States
+    measure: age-standardized prevalence of ever-diagnosed disease
+    population: Adults aged 20 years or older
+- id: obs:disease-rarity:scenario-disease-rarity-multiple-sclerosis
+  name: Multiple sclerosis
+  value: 0.003626
+  description: Wallin and colleagues projected U.S. multiple-sclerosis prevalence to 362.6 per 100,000 people in 2017, about 0.36%, using growth observed in health-claims datasets and a 17-year cumulative window. This is their higher extrapolated estimate, not a direct 2017 census; the corresponding lower estimate was 337.9 per 100,000. The study cautions that the projection assumes stable incidence, survival, and coding practices after 2010. Its claims-based denominator and adult-only case finding make the estimate informative, but not interchangeable with a clinical registry count. [Study and methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC6442006/).
+  description_format: markdown
+  summary_short: Wallin and colleagues projected U.S.
+  description_medium: Wallin and colleagues projected U.S. multiple-sclerosis prevalence to 362.6 per 100,000 people in 2017, about 0.36%, using growth observed in health-claims datasets and a 17-year cumulative window. This is their higher extrapolated estimate, not a direct 2017 census; the corresponding lower estimate was 337.9 per 100,000. The study cautions that the projection assumes stable incidence, survival, and coding practices after 2010. Its claims-based denominator and adult-only case finding make the estimate informative, but not interchangeable with a clinical registry count. [Study and methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC6442006/).
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Multiple sclerosis
+    ingest_source: dataset/raw/curated/disease-rarity.json
+    source_trace:
+      derivation_note: 362.6 / 100000 = 0.003626
+      method: derived
+      original_value_text: '0.003626'
+      source_basis: Wallin et al. projected a 17-year cumulative U.S. MS prevalence range from 2010 claims-based estimates using subsequent observed growth; 362.6 per 100,000 is the explicitly higher scenario.
+      source_locator: Wallin et al., Neurology 92 (2019), Discussion, 2017 cumulative estimate
+      source_unit: fraction
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6442006/
+      source_value_text: 362.6 per 100,000 (higher 2017 estimate; lower estimate 337.9 per 100,000)
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC6442006/
+  source_count: 2
+  sources:
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc6442006
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6442006/
+    title: PMC6442006
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-disease-rarity-json
+    url: repo://dataset/raw/curated/disease-rarity.json
+    title: dataset/raw/curated/disease-rarity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    case_definition: Validated multiple-sclerosis algorithm applied to administrative health claims
+    data_year: '2017'
+    estimate_scenario: Higher projected estimate; study range 337.9–362.6 per 100,000
+    geography: United States
+    limitations: Extrapolated from observed claims growth; assumes stable incidence, survival, and coding practices
+    measure: modeled 17-year cumulative prevalence estimate
+    population: U.S. adult population; claims-based case finding did not include children
+    previous_catalog_record: '{''value_base'': 0.0025, ''source_url'': ''https://en.wikipedia.org/wiki/Multiple_sclerosis'', ''source_value_text'': ''0.25%'', ''source_basis'': ''Representative prevalence in some populations.'', ''summary'': ''MS is uncommon but very far from the ultra-rare tail.'', ''qualifiers'': {''measure'': ''prevalence''}}'
+- id: obs:disease-rarity:scenario-disease-rarity-schizophrenia
+  name: Schizophrenia
+  value: 0.0046
+  description: 'A systematic review found a median point prevalence of 4.6 people with schizophrenia per 1,000 across 23 estimates. That gives a sense of how common the condition was at a point in time in the study populations, not how likely a person is to develop it over a lifetime. The estimates varied widely: the middle 80% of values ran from 1.9 to 10.0 per 1,000. [Saha and colleagues'' review](https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020141).'
+  description_format: markdown
+  summary_short: Median 4.6 per 1,000; 10th–90th percentiles 1.9–10.0 in the specified study population.
+  description_medium: 'A systematic review found a median point prevalence of 4.6 people with schizophrenia per 1,000 across 23 estimates. That gives a sense of how common the condition was at a point in time in the study populations, not how likely a person is to develop it over a lifetime. The estimates varied widely: the middle 80% of values ran from 1.9 to 10.0 per 1,000. [Saha and colleagues'' review](https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020141).'
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Schizophrenia
+    ingest_source: dataset/raw/curated/disease-rarity.json
+    source_trace:
+      derivation_note: 4.6 / 1,000 = 0.0046.
+      method: derived
+      original_value_text: '0.0046'
+      source_basis: 'median of study-specific point-prevalence estimates. Population: 23 discrete point-prevalence estimates across study populations. Reference period: systematic review published 2005.'
+      source_locator: Saha et al. (2005), Results, Cumulative Distribution of Prevalence Estimates
+      source_unit: per 1,000 people
+      source_url: https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020141
+      source_value_text: Median 4.6 per 1,000; 10th–90th percentiles 1.9–10.0
+  source: https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020141
+  source_count: 2
+  sources:
+  - id: src:https-journals-plos-org-plosmedicine-article-id-10-1371-journal-pmed-0020141
+    url: https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020141
+    title: article
+    publisher: journals.plos.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-disease-rarity-json
+    url: repo://dataset/raw/curated/disease-rarity.json
+    title: dataset/raw/curated/disease-rarity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measure: median of study-specific point-prevalence estimates
+    percentiles_per_1000: '10th: 1.9; 90th: 10.0'
+    population: 23 discrete point-prevalence estimates across study populations
+    previous_catalog_record: '{''value_base'': 0.007, ''source_url'': ''https://en.wikipedia.org/wiki/Schizophrenia'', ''source_value_text'': ''0.7%'', ''source_basis'': ''Lifetime prevalence is often quoted around seven per thousand.'', ''summary'': ''Psychiatric conditions can be rare without being ultra-rare.'', ''qualifiers'': {''measure'': ''lifetime prevalence''}}'
+    reference_period: systematic review published 2005
+    study_estimate_count: '23'
+- id: obs:disease-rarity:scenario-disease-rarity-crohn-disease
+  name: Crohn disease
+  value: 0.005
+  description: 'In the 2023–2024 U.S. National Health Interview Survey, 0.5% of adults, about 1 in 200, reported ever being diagnosed with Crohn disease. This is prevalence of diagnosis history, not annual incidence or a measure of disease activity at interview. Crohn disease is one subtype of inflammatory bowel disease: the separate 1.6% IBD estimate combines Crohn disease and ulcerative colitis, so it overlaps this entry rather than describing another independent condition. [CDC''s survey](https://www.cdc.gov/nchs/data/hestat/hestat122.htm) covers the civilian, noninstitutionalized adult population.'
+  description_format: markdown
+  summary_short: In the 2023–2024 NHIS, 0.5% of U.S.
+  description_medium: 'In the 2023–2024 U.S. National Health Interview Survey, 0.5% of adults, about 1 in 200, reported ever being diagnosed with Crohn disease. This is prevalence of diagnosis history, not annual incidence or a measure of disease activity at interview. Crohn disease is one subtype of inflammatory bowel disease: the separate 1.6% IBD estimate combines Crohn disease and ulcerative colitis, so it overlaps this entry rather than describing another independent condition. [CDC''s survey](https://www.cdc.gov/nchs/data/hestat/hestat122.htm) covers the civilian, noninstitutionalized adult population.'
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -544,20 +895,21 @@ items:
     ingest_source: dataset/raw/curated/disease-rarity.json
     source_trace:
       method: direct
-      original_value_text: '0.002'
-      source_basis: Crohn disease prevalence is often a few per thousand or below.
+      original_value_text: '0.005'
+      source_basis: Nationally representative 2023–2024 NHIS household interview; adults aged 18 years or older reporting ever being told they had Crohn disease.
+      source_locator: NCHS Health E-Stat 122, Table; Data source and methods
       source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Crohn%27s_disease
-      source_value_text: 0.2%
-  source: https://en.wikipedia.org/wiki/Crohn%27s_disease
+      source_url: https://www.cdc.gov/nchs/data/hestat/hestat122.htm
+      source_value_text: 0.5% (about 1.3 million adults)
+  source: https://www.cdc.gov/nchs/data/hestat/hestat122.htm
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-crohn-27s-disease
-    url: https://en.wikipedia.org/wiki/Crohn%27s_disease
-    title: Crohn's disease
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-cdc-gov-nchs-data-hestat-hestat122-htm
+    url: https://www.cdc.gov/nchs/data/hestat/hestat122.htm
+    title: hestat122.htm
+    publisher: www.cdc.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -573,67 +925,24 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measure: prevalence
-- id: obs:disease-rarity:scenario-disease-rarity-multiple-sclerosis
-  name: Multiple sclerosis
-  value: 0.0025
-  description: MS is uncommon but very far from the ultra-rare tail.
-  description_format: markdown
-  summary_short: MS is uncommon but very far from the ultra-rare tail.
-  description_medium: MS is uncommon but very far from the ultra-rare tail.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Multiple sclerosis
-    ingest_source: dataset/raw/curated/disease-rarity.json
-    source_trace:
-      method: direct
-      original_value_text: '0.0025'
-      source_basis: Representative prevalence in some populations.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Multiple_sclerosis
-      source_value_text: 0.25%
-  source: https://en.wikipedia.org/wiki/Multiple_sclerosis
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-multiple-sclerosis
-    url: https://en.wikipedia.org/wiki/Multiple_sclerosis
-    title: Multiple sclerosis
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-disease-rarity-json
-    url: repo://dataset/raw/curated/disease-rarity.json
-    title: dataset/raw/curated/disease-rarity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measure: prevalence
+    case_definition: Self-report of ever being told by a doctor or other health professional that respondent had Crohn disease
+    data_period: 2023–2024
+    geography: United States
+    measure: ever-diagnosed prevalence
+    population: Adults aged 18 years or older; civilian, noninstitutionalized population
+    previous_catalog_record: '{''value_base'': 0.002, ''source_url'': ''https://en.wikipedia.org/wiki/Crohn%27s_disease'', ''source_value_text'': ''0.2%'', ''source_basis'': ''Crohn disease prevalence is often a few per thousand or below.'', ''summary'': ''Inflammatory bowel disease gives a good low-prevalence anchor.'', ''qualifiers'': {''measure'': ''prevalence''}}'
+    umbrella_relationship: Crohn disease is one subtype of inflammatory bowel disease; the separate IBD observation includes Crohn disease and ulcerative colitis
 - id: obs:disease-rarity:scenario-disease-rarity-type-1-diabetes
   name: Type 1 diabetes
-  value: 0.004
-  description: Much rarer than type 2 diabetes but not an ultra-rare disease.
+  value: 0.0055
+  description: 'The 2016 U.S. National Health Interview Survey estimated that 0.55% of adults had diagnosed type 1 diabetes. The researchers used two interview answers together: reporting a type 1 diagnosis and reporting current insulin use. That is the study''s classification rule, not a diagnostic test. Using the same survey as the type 2 entry makes the denominators comparable; neither figure includes undiagnosed diabetes. [CDC analysis](https://www.cdc.gov/mmwr/volumes/67/wr/mm6712a2.htm).'
   description_format: markdown
-  summary_short: Much rarer than type 2 diabetes but not an ultra-rare disease.
-  description_medium: Much rarer than type 2 diabetes but not an ultra-rare disease.
+  summary_short: 0.55% of U.S.
+  description_medium: 'The 2016 U.S. National Health Interview Survey estimated that 0.55% of adults had diagnosed type 1 diabetes. The researchers used two interview answers together: reporting a type 1 diagnosis and reporting current insulin use. That is the study''s classification rule, not a diagnostic test. Using the same survey as the type 2 entry makes the denominators comparable; neither figure includes undiagnosed diabetes. [CDC analysis](https://www.cdc.gov/mmwr/volumes/67/wr/mm6712a2.htm).'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -641,21 +950,23 @@ items:
     canonical_name: Type 1 diabetes
     ingest_source: dataset/raw/curated/disease-rarity.json
     source_trace:
-      method: direct
-      original_value_text: '0.004'
-      source_basis: A few per thousand in many populations.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Type_1_diabetes
-      source_value_text: 0.4%
-  source: https://en.wikipedia.org/wiki/Type_1_diabetes
+      derivation_note: 0.55 / 100 = 0.0055.
+      method: derived
+      original_value_text: '0.0055'
+      source_basis: 'survey-weighted prevalence of diagnosed type 1 diabetes. Population: U.S. civilian, noninstitutionalized population, age 18+. Reference period: 2016.'
+      source_locator: Bullard et al. (2018), MMWR, NHIS 2016, results and table
+      source_unit: percent
+      source_url: https://www.cdc.gov/mmwr/volumes/67/wr/mm6712a2.htm
+      source_value_text: 0.55% of U.S. adults
+  source: https://www.cdc.gov/mmwr/volumes/67/wr/mm6712a2.htm
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-type-1-diabetes
-    url: https://en.wikipedia.org/wiki/Type_1_diabetes
-    title: Type 1 diabetes
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-cdc-gov-mmwr-volumes-67-wr-mm6712a2-htm
+    url: https://www.cdc.gov/mmwr/volumes/67/wr/mm6712a2.htm
+    title: mm6712a2.htm
+    publisher: www.cdc.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -669,69 +980,25 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measure: prevalence
-- id: obs:disease-rarity:scenario-disease-rarity-schizophrenia
-  name: Schizophrenia
-  value: 0.007
-  description: Psychiatric conditions can be rare without being ultra-rare.
-  description_format: markdown
-  summary_short: Psychiatric conditions can be rare without being ultra-rare.
-  description_medium: Psychiatric conditions can be rare without being ultra-rare.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Schizophrenia
-    ingest_source: dataset/raw/curated/disease-rarity.json
-    source_trace:
-      method: direct
-      original_value_text: '0.007'
-      source_basis: Lifetime prevalence is often quoted around seven per thousand.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Schizophrenia
-      source_value_text: 0.7%
-  source: https://en.wikipedia.org/wiki/Schizophrenia
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-schizophrenia
-    url: https://en.wikipedia.org/wiki/Schizophrenia
-    title: Schizophrenia
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-disease-rarity-json
-    url: repo://dataset/raw/curated/disease-rarity.json
-    title: dataset/raw/curated/disease-rarity.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measure: lifetime prevalence
+    measure: survey-weighted prevalence of diagnosed type 1 diabetes
+    population: U.S. civilian, noninstitutionalized population, age 18+
+    previous_catalog_record: '{''value_base'': 0.004, ''source_url'': ''https://en.wikipedia.org/wiki/Type_1_diabetes'', ''source_value_text'': ''0.4%'', ''source_basis'': ''A few per thousand in many populations.'', ''summary'': ''Much rarer than type 2 diabetes but not an ultra-rare disease.'', ''qualifiers'': {''measure'': ''prevalence''}}'
+    reference_period: '2016'
+    survey_adults: '33028'
+    target_condition_respondents: '211'
 - id: obs:disease-rarity:scenario-disease-rarity-celiac-disease
   name: Celiac disease
-  value: 0.01
-  description: A memorable one-in-a-hundred autoimmune condition.
+  value: 0.0069
+  description: NHANES data identified celiac disease in 0.69% of the U.S. population aged six or older during 2009–2014, about 1 in 145. The study counted either paired positive celiac-related antibody tests or a reported professional diagnosis together with a gluten-free diet; cases were not confirmed by intestinal biopsy. This is prevalence in a national survey, not incidence of new cases. [The study](https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2547202) also found people avoiding gluten without meeting its celiac definition, a distinct group not included here.
   description_format: markdown
-  summary_short: A memorable one-in-a-hundred autoimmune condition.
-  description_medium: A memorable one-in-a-hundred autoimmune condition.
+  summary_short: A nationally representative NHANES analysis identified celiac disease in 0.69% of the U.S.
+  description_medium: NHANES data identified celiac disease in 0.69% of the U.S. population aged six or older during 2009–2014, about 1 in 145. The study counted either paired positive celiac-related antibody tests or a reported professional diagnosis together with a gluten-free diet; cases were not confirmed by intestinal biopsy. This is prevalence in a national survey, not incidence of new cases. [The study](https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2547202) also found people avoiding gluten without meeting its celiac definition, a distinct group not included here.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -740,20 +1007,21 @@ items:
     ingest_source: dataset/raw/curated/disease-rarity.json
     source_trace:
       method: direct
-      original_value_text: '0.01'
-      source_basis: Celiac disease is often quoted around one percent prevalence.
+      original_value_text: '0.0069'
+      source_basis: NHANES 2009–2014 serology and interview data; national estimate for the civilian, noninstitutionalized U.S. population aged 6 years or older.
+      source_locator: Rubio-Tapia et al., JAMA Internal Medicine 177 (2017), Results and Table
       source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Celiac_disease
-      source_value_text: 1%
-  source: https://en.wikipedia.org/wiki/Celiac_disease
+      source_url: https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2547202
+      source_value_text: 0.69% (106 of 22,278; 95% CI 0.53–0.84%)
+  source: https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2547202
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-celiac-disease
-    url: https://en.wikipedia.org/wiki/Celiac_disease
-    title: Celiac disease
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-jamanetwork-com-journals-jamainternalmedicine-fullarticle-2547202
+    url: https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2547202
+    title: '2547202'
+    publisher: jamanetwork.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -769,18 +1037,402 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measure: prevalence
-- id: obs:disease-rarity:scenario-disease-rarity-asthma
-  name: Asthma
-  value: 0.08
-  description: Asthma is common but far from universal.
+    case_definition: Double-positive IgA tissue transglutaminase and endomysial antibodies, or professional diagnosis plus adherence to a gluten-free diet; not biopsy-confirmed
+    data_period: 2009–2014
+    geography: United States
+    measure: serology/diagnosis composite prevalence
+    population: People aged 6 years or older; civilian, noninstitutionalized population
+    previous_catalog_record: '{''value_base'': 0.01, ''source_url'': ''https://en.wikipedia.org/wiki/Celiac_disease'', ''source_value_text'': ''1%'', ''source_basis'': ''Celiac disease is often quoted around one percent prevalence.'', ''summary'': ''A memorable one-in-a-hundred autoimmune condition.'', ''qualifiers'': {''measure'': ''prevalence''}}'
+- id: obs:disease-rarity:scenario-disease-rarity-us-active-epilepsy-adults-2021
+  name: Active epilepsy, U.S. adults (2021)
+  value: 0.011
+  description: 'About 1.1% of U.S. adults met the 2021 NHIS definition of active epilepsy, roughly 1 in 90. It required a reported professional diagnosis plus either current antiseizure medication or a seizure during the previous 12 months. This is a deliberately current, operational definition: adults with an old diagnosis but no recent seizure and no current medicine were counted separately as inactive. The [survey study](https://stacks.cdc.gov/view/cdc/154714/cdc_154714_DS1.pdf) measures prevalence in adults, not new cases per year.'
   description_format: markdown
-  summary_short: Asthma is common but far from universal.
-  description_medium: Asthma is common but far from universal.
+  summary_short: In the 2021 National Health Interview Survey, 1.1% of U.S.
+  description_medium: 'About 1.1% of U.S. adults met the 2021 NHIS definition of active epilepsy, roughly 1 in 90. It required a reported professional diagnosis plus either current antiseizure medication or a seizure during the previous 12 months. This is a deliberately current, operational definition: adults with an old diagnosis but no recent seizure and no current medicine were counted separately as inactive. The [survey study](https://stacks.cdc.gov/view/cdc/154714/cdc_154714_DS1.pdf) measures prevalence in adults, not new cases per year.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Active epilepsy, U.S. adults (2021)
+    ingest_source: dataset/raw/curated/disease-rarity.json
+    source_trace:
+      method: direct
+      original_value_text: '0.011'
+      source_basis: 2021 NHIS adult sample; active epilepsy is self-reported professional diagnosis plus current antiseizure medication or at least one seizure in the preceding 12 months; age-adjusted to the 2000 U.S. projected population.
+      source_locator: Kobau et al., Epilepsy & Behavior 142 (2023), Table 1; NHIS 2021
+      source_unit: fraction
+      source_url: https://stacks.cdc.gov/view/cdc/154714/cdc_154714_DS1.pdf
+      source_value_text: 1.1% age-adjusted (95% CI 1.0–1.3); 2,865,000 adults
+  source: https://stacks.cdc.gov/view/cdc/154714/cdc_154714_DS1.pdf
+  source_count: 2
+  sources:
+  - id: src:https-stacks-cdc-gov-view-cdc-154714-cdc-154714-ds1-pdf
+    url: https://stacks.cdc.gov/view/cdc/154714/cdc_154714_DS1.pdf
+    title: cdc 154714 DS1.pdf
+    publisher: stacks.cdc.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-disease-rarity-json
+    url: repo://dataset/raw/curated/disease-rarity.json
+    title: dataset/raw/curated/disease-rarity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    case_definition: Self-reported doctor-diagnosed epilepsy/seizure disorder and current antiseizure medicine or at least one seizure in past 12 months
+    data_year: '2021'
+    geography: United States
+    measure: age-adjusted current prevalence
+    population: Adults aged 18 years or older
+- id: obs:disease-rarity:scenario-disease-rarity-us-ulcerative-colitis-adults-2023-2024
+  name: Ulcerative colitis diagnosis, U.S. adults (2023–2024)
+  value: 0.012
+  description: About 1.2% of U.S. adults—roughly 1 in 83—reported ever being diagnosed with ulcerative colitis in the 2023–2024 NHIS. This is a history-of-diagnosis prevalence, not the number of new diagnoses in a year, and a past diagnosis does not tell whether disease was active at interview. The denominator is all adults in the civilian, noninstitutionalized population. [CDC's survey report](https://www.cdc.gov/nchs/data/hestat/hestat122.htm) measures Crohn disease separately rather than treating all inflammatory bowel disease as one diagnosis.
+  description_format: markdown
+  summary_short: About 1.2% of U.S.
+  description_medium: About 1.2% of U.S. adults—roughly 1 in 83—reported ever being diagnosed with ulcerative colitis in the 2023–2024 NHIS. This is a history-of-diagnosis prevalence, not the number of new diagnoses in a year, and a past diagnosis does not tell whether disease was active at interview. The denominator is all adults in the civilian, noninstitutionalized population. [CDC's survey report](https://www.cdc.gov/nchs/data/hestat/hestat122.htm) measures Crohn disease separately rather than treating all inflammatory bowel disease as one diagnosis.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Ulcerative colitis diagnosis, U.S. adults (2023–2024)
+    ingest_source: dataset/raw/curated/disease-rarity.json
+    source_trace:
+      method: direct
+      original_value_text: '0.012'
+      source_basis: Nationally representative 2023–2024 NHIS household interview; adults aged 18 years or older reporting ever being told they had ulcerative colitis.
+      source_locator: NCHS Health E-Stat 122, Table; Data source and methods
+      source_unit: fraction
+      source_url: https://www.cdc.gov/nchs/data/hestat/hestat122.htm
+      source_value_text: 1.2% (about 3.1 million adults)
+  source: https://www.cdc.gov/nchs/data/hestat/hestat122.htm
+  source_count: 2
+  sources:
+  - id: src:https-www-cdc-gov-nchs-data-hestat-hestat122-htm
+    url: https://www.cdc.gov/nchs/data/hestat/hestat122.htm
+    title: hestat122.htm
+    publisher: www.cdc.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-disease-rarity-json
+    url: repo://dataset/raw/curated/disease-rarity.json
+    title: dataset/raw/curated/disease-rarity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    case_definition: Self-report of ever being told by a doctor or other health professional that respondent had ulcerative colitis
+    data_period: 2023–2024
+    geography: United States
+    measure: ever-diagnosed prevalence
+    population: Adults aged 18 years or older; civilian, noninstitutionalized population
+- id: obs:disease-rarity:scenario-disease-rarity-us-ibd-adults-2023-2024
+  name: Inflammatory bowel disease diagnosis, U.S. adults (2023–2024)
+  value: 0.016
+  description: 'The 2023–2024 NHIS found that 1.6% of U.S. adults—about 1 in 63—had ever been diagnosed with Crohn disease or ulcerative colitis. This combined prevalence is an umbrella count: it overlaps with both subtype entries and is not a third condition to add to them. It records professional diagnosis history, not annual incidence or current disease activity. The [CDC estimate](https://www.cdc.gov/nchs/data/hestat/hestat122.htm) represents adults in the civilian, noninstitutionalized population.'
+  description_format: markdown
+  summary_short: The 2023–2024 NHIS estimated that 1.6% of U.S.
+  description_medium: 'The 2023–2024 NHIS found that 1.6% of U.S. adults—about 1 in 63—had ever been diagnosed with Crohn disease or ulcerative colitis. This combined prevalence is an umbrella count: it overlaps with both subtype entries and is not a third condition to add to them. It records professional diagnosis history, not annual incidence or current disease activity. The [CDC estimate](https://www.cdc.gov/nchs/data/hestat/hestat122.htm) represents adults in the civilian, noninstitutionalized population.'
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Inflammatory bowel disease diagnosis, U.S. adults (2023–2024)
+    ingest_source: dataset/raw/curated/disease-rarity.json
+    source_trace:
+      method: direct
+      original_value_text: '0.016'
+      source_basis: Nationally representative 2023–2024 NHIS household interview; adults aged 18 years or older reporting ever being told they had Crohn disease or ulcerative colitis.
+      source_locator: NCHS Health E-Stat 122, Table; Data source and methods
+      source_unit: fraction
+      source_url: https://www.cdc.gov/nchs/data/hestat/hestat122.htm
+      source_value_text: 1.6% (about 4.1 million adults)
+  source: https://www.cdc.gov/nchs/data/hestat/hestat122.htm
+  source_count: 2
+  sources:
+  - id: src:https-www-cdc-gov-nchs-data-hestat-hestat122-htm
+    url: https://www.cdc.gov/nchs/data/hestat/hestat122.htm
+    title: hestat122.htm
+    publisher: www.cdc.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-disease-rarity-json
+    url: repo://dataset/raw/curated/disease-rarity.json
+    title: dataset/raw/curated/disease-rarity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    case_definition: Self-report of ever-diagnosed Crohn disease or ulcerative colitis; combined category, not mutually exclusive with subtype observations
+    data_period: 2023–2024
+    geography: United States
+    measure: ever-diagnosed prevalence
+    population: Adults aged 18 years or older; civilian, noninstitutionalized population
+- id: obs:disease-rarity:scenario-disease-rarity-us-addm-autism-8-year-olds-2022
+  name: Autism spectrum disorder, 8-year-olds at 16 U.S. sites (2022)
+  value: 0.0322
+  description: CDC surveillance identified autism spectrum disorder in 32.2 per 1,000 eight-year-olds—about 1 in 31—across 16 U.S. communities in 2022. This is identified prevalence in those communities, not a national census or a count of new diagnoses that year. The [ADDM Network](https://www.cdc.gov/mmwr/volumes/74/ss/ss7402a1.htm) combines health and education records under a defined case rule; local estimates ranged widely, in part because evaluation and documentation practices differ. The denominator is children aged eight who lived in the surveillance areas.
+  description_format: markdown
+  summary_short: CDC active surveillance identified autism spectrum disorder in 32.2 per 1,000 eight-year-olds (3.22%, about 1 in 31) across 16 U.S.
+  description_medium: CDC surveillance identified autism spectrum disorder in 32.2 per 1,000 eight-year-olds—about 1 in 31—across 16 U.S. communities in 2022. This is identified prevalence in those communities, not a national census or a count of new diagnoses that year. The [ADDM Network](https://www.cdc.gov/mmwr/volumes/74/ss/ss7402a1.htm) combines health and education records under a defined case rule; local estimates ranged widely, in part because evaluation and documentation practices differ. The denominator is children aged eight who lived in the surveillance areas.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Autism spectrum disorder, 8-year-olds at 16 U.S. sites (2022)
+    ingest_source: dataset/raw/curated/disease-rarity.json
+    source_trace:
+      method: direct
+      original_value_text: '0.0322'
+      source_basis: CDC Autism and Developmental Disabilities Monitoring Network active surveillance, 16 sites, children aged 8 years in 2022; case identified through developmental evaluation, special-education eligibility, or specified diagnostic codes.
+      source_locator: CDC MMWR Surveillance Summary 74(2), Abstract and Methods
+      source_unit: fraction
+      source_url: https://www.cdc.gov/mmwr/volumes/74/ss/ss7402a1.htm
+      source_value_text: 32.2 per 1,000 children (3.22%; about 1 in 31)
+  source: https://www.cdc.gov/mmwr/volumes/74/ss/ss7402a1.htm
+  source_count: 2
+  sources:
+  - id: src:https-www-cdc-gov-mmwr-volumes-74-ss-ss7402a1-htm
+    url: https://www.cdc.gov/mmwr/volumes/74/ss/ss7402a1.htm
+    title: ss7402a1.htm
+    publisher: www.cdc.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-disease-rarity-json
+    url: repo://dataset/raw/curated/disease-rarity.json
+    title: dataset/raw/curated/disease-rarity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    case_definition: ADDM record-based ASD case definition including diagnostic evaluation statement, autism special-education eligibility, or specified ICD codes
+    data_year: '2022'
+    geography: 16 U.S. ADDM Network sites; not nationally representative of all U.S. children
+    measure: identified prevalence
+    population: Children aged 8 years residing in surveillance areas
+- id: obs:disease-rarity:scenario-disease-rarity-us-diagnosed-copd-adults-2023
+  name: Diagnosed COPD, U.S. adults (2023)
+  value: 0.038
+  description: About 1 in 26 U.S. adults had ever been told by a health professional that they had COPD, emphysema, or chronic bronchitis in 2023. This age-adjusted prevalence is a share of adults, not the rate of new diagnoses, and it counts recognized diagnoses rather than every possible case. The [National Health Interview Survey](https://www.cdc.gov/nchs/products/databriefs/db529.htm) interviews the civilian, noninstitutionalized population; its overall figure conceals a steep age gradient, from 0.4% at ages 18–24 to 10.5% at 75 and older.
+  description_format: markdown
+  summary_short: About 3.8% of U.S.
+  description_medium: About 1 in 26 U.S. adults had ever been told by a health professional that they had COPD, emphysema, or chronic bronchitis in 2023. This age-adjusted prevalence is a share of adults, not the rate of new diagnoses, and it counts recognized diagnoses rather than every possible case. The [National Health Interview Survey](https://www.cdc.gov/nchs/products/databriefs/db529.htm) interviews the civilian, noninstitutionalized population; its overall figure conceals a steep age gradient, from 0.4% at ages 18–24 to 10.5% at 75 and older.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Diagnosed COPD, U.S. adults (2023)
+    ingest_source: dataset/raw/curated/disease-rarity.json
+    source_trace:
+      method: direct
+      original_value_text: '0.038'
+      source_basis: 2023 CDC National Health Interview Survey, self-reported lifetime professional diagnosis among U.S. civilian noninstitutionalized adults aged 18 years or older; age-adjusted to the projected 2000 U.S. population.
+      source_locator: NCHS Data Brief 529, Figure 1 and Table 1
+      source_unit: fraction
+      source_url: https://www.cdc.gov/nchs/products/databriefs/db529.htm
+      source_value_text: 3.8% age-adjusted (95% CI 3.5–4.1)
+  source: https://www.cdc.gov/nchs/products/databriefs/db529.htm
+  source_count: 2
+  sources:
+  - id: src:https-www-cdc-gov-nchs-products-databriefs-db529-htm
+    url: https://www.cdc.gov/nchs/products/databriefs/db529.htm
+    title: db529.htm
+    publisher: www.cdc.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-disease-rarity-json
+    url: repo://dataset/raw/curated/disease-rarity.json
+    title: dataset/raw/curated/disease-rarity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    case_definition: Ever told by a doctor or other health professional that respondent had COPD, emphysema, or chronic bronchitis
+    data_year: '2023'
+    geography: United States
+    measure: age-adjusted diagnosed prevalence
+    population: Adults aged 18 years or older
+- id: obs:disease-rarity:scenario-disease-rarity-us-rheumatoid-arthritis-adults-2017-2020
+  name: Rheumatoid arthritis diagnosis, U.S. adults (2017–March 2020)
+  value: 0.041
+  description: About 4.1% of U.S. adults aged 20 or older reported a rheumatoid-arthritis diagnosis in NHANES 2017–March 2020, after adjustment for age. This is about 1 in 24 adults, not 4.1% of people who already have arthritis. The [CDC analysis](https://www.cdc.gov/pcd/issues/2025/24_0393.htm) asked respondents which type they had been told they had; its estimate therefore tracks reported diagnoses, not a new-case rate or a fresh clinical examination of every participant.
+  description_format: markdown
+  summary_short: NHANES estimated that 4.1% of U.S.
+  description_medium: About 4.1% of U.S. adults aged 20 or older reported a rheumatoid-arthritis diagnosis in NHANES 2017–March 2020, after adjustment for age. This is about 1 in 24 adults, not 4.1% of people who already have arthritis. The [CDC analysis](https://www.cdc.gov/pcd/issues/2025/24_0393.htm) asked respondents which type they had been told they had; its estimate therefore tracks reported diagnoses, not a new-case rate or a fresh clinical examination of every participant.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Rheumatoid arthritis diagnosis, U.S. adults (2017–March 2020)
+    ingest_source: dataset/raw/curated/disease-rarity.json
+    source_trace:
+      method: direct
+      original_value_text: '0.041'
+      source_basis: CDC analysis of NHANES 2017–March 2020, adults aged 20 years or older; self-reported professional arthritis subtype diagnosis; standardized to the 2000 projected U.S. population.
+      source_locator: CDC Preventing Chronic Disease 2025; Table 1
+      source_unit: fraction
+      source_url: https://www.cdc.gov/pcd/issues/2025/24_0393.htm
+      source_value_text: 4.1% age-standardized (95% CI 3.5–4.8)
+  source: https://www.cdc.gov/pcd/issues/2025/24_0393.htm
+  source_count: 2
+  sources:
+  - id: src:https-www-cdc-gov-pcd-issues-2025-24-0393-htm
+    url: https://www.cdc.gov/pcd/issues/2025/24_0393.htm
+    title: 24 0393.htm
+    publisher: www.cdc.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-disease-rarity-json
+    url: repo://dataset/raw/curated/disease-rarity.json
+    title: dataset/raw/curated/disease-rarity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    case_definition: Among respondents reporting arthritis, subtype response rheumatoid arthritis; prevalence denominator is all adults
+    data_period: 2017–March 2020
+    geography: United States
+    measure: age-standardized prevalence of ever-diagnosed disease
+    population: Adults aged 20 years or older
+- id: obs:disease-rarity:scenario-disease-rarity-us-current-adhd-adults-2023
+  name: Current ADHD diagnosis, U.S. adults (2023)
+  value: 0.06
+  description: An estimated 6.0% of U.S. adults, about 1 in 17, reported a current ADHD diagnosis in a CDC survey conducted in October–November 2023. Respondents first reported whether a clinician had diagnosed ADHD and then whether they still had it, distinguishing current prevalence from a lifetime history of diagnosis. The [NCHS Rapid Surveys System](https://www.cdc.gov/mmwr/volumes/73/wr/mm7340a1.htm) weighted online and telephone panel responses to the national adult population. It is a prevalence estimate, not new diagnoses during those two months.
+  description_format: markdown
+  summary_short: A CDC survey estimated that 6.0% of U.S.
+  description_medium: An estimated 6.0% of U.S. adults, about 1 in 17, reported a current ADHD diagnosis in a CDC survey conducted in October–November 2023. Respondents first reported whether a clinician had diagnosed ADHD and then whether they still had it, distinguishing current prevalence from a lifetime history of diagnosis. The [NCHS Rapid Surveys System](https://www.cdc.gov/mmwr/volumes/73/wr/mm7340a1.htm) weighted online and telephone panel responses to the national adult population. It is a prevalence estimate, not new diagnoses during those two months.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Current ADHD diagnosis, U.S. adults (2023)
+    ingest_source: dataset/raw/curated/disease-rarity.json
+    source_trace:
+      method: direct
+      original_value_text: '0.06'
+      source_basis: NCHS Rapid Surveys System, October–November 2023, self-reported current ADHD diagnosis among adults aged 18 years or older; weighted to Q2 2023 NHIS population estimates.
+      source_locator: CDC MMWR 73(40), Table 1 and survey methods
+      source_unit: fraction
+      source_url: https://www.cdc.gov/mmwr/volumes/73/wr/mm7340a1.htm
+      source_value_text: 6.0% (about 15.5 million adults)
+  source: https://www.cdc.gov/mmwr/volumes/73/wr/mm7340a1.htm
+  source_count: 2
+  sources:
+  - id: src:https-www-cdc-gov-mmwr-volumes-73-wr-mm7340a1-htm
+    url: https://www.cdc.gov/mmwr/volumes/73/wr/mm7340a1.htm
+    title: mm7340a1.htm
+    publisher: www.cdc.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-disease-rarity-json
+    url: repo://dataset/raw/curated/disease-rarity.json
+    title: dataset/raw/curated/disease-rarity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    case_definition: Ever diagnosed by a doctor/health professional and respondent reports currently having ADHD
+    data_period: October–November 2023
+    geography: United States
+    measure: current diagnosed prevalence
+    population: Adults aged 18 years or older
+    survey_mode: Weighted online and telephone panel survey
+- id: obs:disease-rarity:scenario-disease-rarity-asthma
+  name: Asthma
+  value: 0.082
+  description: In the 2022 U.S. National Health Interview Survey, 8.2% of people of all ages had current asthma, about 1 in 12. This is prevalence, the share of a defined population with a condition, not incidence, the number newly developing it over a period. The estimate covers the civilian, noninstitutionalized population and uses the survey's current-asthma definition; it was 8.7% among adults and 6.2% among children. [CDC's age table](https://www.cdc.gov/asthma-data/nhis/2022-percentage-persons-current-age.html) shows how the national average varies across ages.
+  description_format: markdown
+  summary_short: In the 2022 U.S.
+  description_medium: In the 2022 U.S. National Health Interview Survey, 8.2% of people of all ages had current asthma, about 1 in 12. This is prevalence, the share of a defined population with a condition, not incidence, the number newly developing it over a period. The estimate covers the civilian, noninstitutionalized population and uses the survey's current-asthma definition; it was 8.7% among adults and 6.2% among children. [CDC's age table](https://www.cdc.gov/asthma-data/nhis/2022-percentage-persons-current-age.html) shows how the national average varies across ages.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -789,20 +1441,21 @@ items:
     ingest_source: dataset/raw/curated/disease-rarity.json
     source_trace:
       method: direct
-      original_value_text: '0.08'
-      source_basis: Asthma prevalence is often on the order of several percent.
+      original_value_text: '0.082'
+      source_basis: CDC National Health Interview Survey estimate of current asthma among the U.S. civilian, noninstitutionalized population, 2022.
+      source_locator: CDC NHIS 2022, Percentage of Persons With Current Asthma by Age, total row
       source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Asthma
-      source_value_text: 8%
-  source: https://en.wikipedia.org/wiki/Asthma
+      source_url: https://www.cdc.gov/asthma-data/nhis/2022-percentage-persons-current-age.html
+      source_value_text: 8.2% (all ages); 8.7% (adults); 6.2% (under 18)
+  source: https://www.cdc.gov/asthma-data/nhis/2022-percentage-persons-current-age.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-asthma
-    url: https://en.wikipedia.org/wiki/Asthma
-    title: Asthma
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-cdc-gov-asthma-data-nhis-2022-percentage-persons-current-age-html
+    url: https://www.cdc.gov/asthma-data/nhis/2022-percentage-persons-current-age.html
+    title: 2022-percentage-persons-current-age.html
+    publisher: www.cdc.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -818,18 +1471,23 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measure: prevalence
+    case_definition: Current asthma as defined in the CDC NHIS prevalence tables
+    data_year: '2022'
+    geography: United States
+    measure: current prevalence
+    population: All ages; civilian, noninstitutionalized population
+    previous_catalog_record: '{''value_base'': 0.08, ''source_url'': ''https://en.wikipedia.org/wiki/Asthma'', ''source_value_text'': ''8%'', ''source_basis'': ''Asthma prevalence is often on the order of several percent.'', ''summary'': ''Asthma is common but far from universal.'', ''qualifiers'': {''measure'': ''prevalence''}}'
 - id: obs:disease-rarity:scenario-disease-rarity-type-2-diabetes
   name: Type 2 diabetes
-  value: 0.1
-  description: A globally important common chronic disease.
+  value: 0.086
+  description: In the 2016 U.S. National Health Interview Survey, about 8.6% of adults had diagnosed type 2 diabetes under the researchers' survey rules. The estimate excludes undiagnosed cases, but the type 2 category includes people who reported diabetes and didn't specify a type. It belongs beside the type 1 estimate from the same survey, not as a subtotal of newer figures that also include laboratory evidence of undiagnosed diabetes. [CDC analysis](https://www.cdc.gov/mmwr/volumes/67/wr/mm6712a2.htm).
   description_format: markdown
-  summary_short: A globally important common chronic disease.
-  description_medium: A globally important common chronic disease.
+  summary_short: 8.6% of U.S.
+  description_medium: In the 2016 U.S. National Health Interview Survey, about 8.6% of adults had diagnosed type 2 diabetes under the researchers' survey rules. The estimate excludes undiagnosed cases, but the type 2 category includes people who reported diabetes and didn't specify a type. It belongs beside the type 1 estimate from the same survey, not as a subtotal of newer figures that also include laboratory evidence of undiagnosed diabetes. [CDC analysis](https://www.cdc.gov/mmwr/volumes/67/wr/mm6712a2.htm).
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -837,21 +1495,23 @@ items:
     canonical_name: Type 2 diabetes
     ingest_source: dataset/raw/curated/disease-rarity.json
     source_trace:
-      method: direct
-      original_value_text: '0.1'
-      source_basis: Type 2 diabetes affects around a tenth of adults in many populations.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Type_2_diabetes
-      source_value_text: 10%
-  source: https://en.wikipedia.org/wiki/Type_2_diabetes
+      derivation_note: 8.6 / 100 = 0.086.
+      method: derived
+      original_value_text: '0.086'
+      source_basis: 'survey-weighted prevalence of diagnosed type 2 diabetes. Population: U.S. civilian, noninstitutionalized population, age 18+. Reference period: 2016.'
+      source_locator: Bullard et al. (2018), MMWR, NHIS 2016, results and table
+      source_unit: percent
+      source_url: https://www.cdc.gov/mmwr/volumes/67/wr/mm6712a2.htm
+      source_value_text: 8.6% of U.S. adults (headline estimate)
+  source: https://www.cdc.gov/mmwr/volumes/67/wr/mm6712a2.htm
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-type-2-diabetes
-    url: https://en.wikipedia.org/wiki/Type_2_diabetes
-    title: Type 2 diabetes
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-cdc-gov-mmwr-volumes-67-wr-mm6712a2-htm
+    url: https://www.cdc.gov/mmwr/volumes/67/wr/mm6712a2.htm
+    title: mm6712a2.htm
+    publisher: www.cdc.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -865,20 +1525,25 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measure: prevalence
+    measure: survey-weighted prevalence of diagnosed type 2 diabetes
+    population: U.S. civilian, noninstitutionalized population, age 18+
+    previous_catalog_record: '{''value_base'': 0.1, ''source_url'': ''https://en.wikipedia.org/wiki/Type_2_diabetes'', ''source_value_text'': ''10%'', ''source_basis'': ''Type 2 diabetes affects around a tenth of adults in many populations.'', ''summary'': ''A globally important common chronic disease.'', ''qualifiers'': {''measure'': ''prevalence''}}'
+    reference_period: '2016'
+    survey_adults: '33028'
+    target_condition_respondents: '3210'
 - id: obs:disease-rarity:scenario-disease-rarity-migraine
   name: Migraine
-  value: 0.15
-  description: Migraine is common enough to be socially pervasive.
+  value: 0.117
+  description: The American Migraine Prevalence and Prevention study estimated that 11.7% of people aged 12 or older in the United States met migraine criteria during the preceding year. Its validated household questionnaire applied the International Classification of Headache Disorders criteria rather than requiring respondents to recall a doctor's diagnosis, so it could identify unrecognized cases while distinguishing migraine from headache alone. This is 12-month prevalence, not the number of new cases arising each year. [The 2004 survey](https://headachejournal.onlinelibrary.wiley.com/doi/10.1111/j.1526-4610.2006.00631.x) assessed 162,576 respondents.
   description_format: markdown
-  summary_short: Migraine is common enough to be socially pervasive.
-  description_medium: Migraine is common enough to be socially pervasive.
+  summary_short: A validated U.S.
+  description_medium: The American Migraine Prevalence and Prevention study estimated that 11.7% of people aged 12 or older in the United States met migraine criteria during the preceding year. Its validated household questionnaire applied the International Classification of Headache Disorders criteria rather than requiring respondents to recall a doctor's diagnosis, so it could identify unrecognized cases while distinguishing migraine from headache alone. This is 12-month prevalence, not the number of new cases arising each year. [The 2004 survey](https://headachejournal.onlinelibrary.wiley.com/doi/10.1111/j.1526-4610.2006.00631.x) assessed 162,576 respondents.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -887,20 +1552,21 @@ items:
     ingest_source: dataset/raw/curated/disease-rarity.json
     source_trace:
       method: direct
-      original_value_text: '0.15'
-      source_basis: Migraine prevalence is often estimated in the mid-teens.
+      original_value_text: '0.117'
+      source_basis: AMPP validated self-administered headache questionnaire mailed to a stratified sample of U.S. households; ICHD-II migraine criteria; respondents aged 12 years or older.
+      source_locator: Lipton et al., Headache 47 (2007), AMPP 2004 survey results
       source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Migraine
-      source_value_text: 15%
-  source: https://en.wikipedia.org/wiki/Migraine
+      source_url: https://headachejournal.onlinelibrary.wiley.com/doi/10.1111/j.1526-4610.2006.00631.x
+      source_value_text: 11.7% 1-year period prevalence (surveyed 2004)
+  source: https://headachejournal.onlinelibrary.wiley.com/doi/10.1111/j.1526-4610.2006.00631.x
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-migraine
-    url: https://en.wikipedia.org/wiki/Migraine
-    title: Migraine
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-headachejournal-onlinelibrary-wiley-com-doi-10-1111-j-1526-4610-2006-00631-x
+    url: https://headachejournal.onlinelibrary.wiley.com/doi/10.1111/j.1526-4610.2006.00631.x
+    title: j.1526-4610.2006.00631.x
+    publisher: headachejournal.onlinelibrary.wiley.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -916,18 +1582,134 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measure: prevalence
-- id: obs:disease-rarity:scenario-disease-rarity-dental-caries
-  name: Dental caries
-  value: 0.3
-  description: A very common chronic condition.
+    case_definition: Validated self-administered questionnaire applying International Classification of Headache Disorders, second edition (ICHD-II) criteria; does not require prior physician diagnosis
+    data_year: '2004'
+    geography: United States
+    measure: 12-month period prevalence
+    population: People aged 12 years or older in a stratified household survey designed to represent the U.S. population
+    previous_catalog_record: '{''value_base'': 0.15, ''source_url'': ''https://en.wikipedia.org/wiki/Migraine'', ''source_value_text'': ''15%'', ''source_basis'': ''Migraine prevalence is often estimated in the mid-teens.'', ''summary'': ''Migraine is common enough to be socially pervasive.'', ''qualifiers'': {''measure'': ''prevalence''}}'
+    previous_population_estimate: '{''value_base'': 0.159, ''source_url'': ''https://headachejournal.onlinelibrary.wiley.com/doi/10.1111/head.14024'', ''source_value_text'': ''15.9% age-adjusted (2018)'', ''source_basis'': ''Age-adjusted prevalence of self-reported migraine or severe headache in U.S. adults based on government health-survey data, including the 2018 NHIS.'', ''summary'': ''In 2018, 15.9% of U.S. adults reported a severe headache or migraine during the preceding three months in government health-survey data; the estimate is age-adjusted. This self-report measure combines migraine with severe headache, so it is not a clinically confirmed migraine diagnosis. It is recent-period prevalence, not the annual incidence of new migraine cases.''}'
+    respondents: '162576'
+- id: obs:disease-rarity:scenario-disease-rarity-us-osteoarthritis-adults-2017-2020
+  name: Osteoarthritis diagnosis, U.S. adults (2017–March 2020)
+  value: 0.12
+  description: An age-standardized 12.0% of U.S. adults aged 20 or older reported an osteoarthritis or degenerative-arthritis diagnosis in NHANES 2017–March 2020. That is roughly 1 person in 8, using the whole adult population as the denominator, not just those with joint disease. The [survey asked for the arthritis type a professional had named](https://www.cdc.gov/pcd/issues/2025/24_0393.htm), so this is prevalence of reported diagnosis rather than a scan-based count of every joint showing changes. It is not an annual incidence rate.
   description_format: markdown
-  summary_short: A very common chronic condition.
-  description_medium: A very common chronic condition.
+  summary_short: An age-standardized 12.0% of U.S.
+  description_medium: An age-standardized 12.0% of U.S. adults aged 20 or older reported an osteoarthritis or degenerative-arthritis diagnosis in NHANES 2017–March 2020. That is roughly 1 person in 8, using the whole adult population as the denominator, not just those with joint disease. The [survey asked for the arthritis type a professional had named](https://www.cdc.gov/pcd/issues/2025/24_0393.htm), so this is prevalence of reported diagnosis rather than a scan-based count of every joint showing changes. It is not an annual incidence rate.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Osteoarthritis diagnosis, U.S. adults (2017–March 2020)
+    ingest_source: dataset/raw/curated/disease-rarity.json
+    source_trace:
+      method: direct
+      original_value_text: '0.12'
+      source_basis: CDC analysis of NHANES 2017–March 2020, adults aged 20 years or older; self-reported professional arthritis subtype diagnosis; standardized to the 2000 projected U.S. population.
+      source_locator: CDC Preventing Chronic Disease 2025; Table 1
+      source_unit: fraction
+      source_url: https://www.cdc.gov/pcd/issues/2025/24_0393.htm
+      source_value_text: 12.0% age-standardized (95% CI 10.8–13.3)
+  source: https://www.cdc.gov/pcd/issues/2025/24_0393.htm
+  source_count: 2
+  sources:
+  - id: src:https-www-cdc-gov-pcd-issues-2025-24-0393-htm
+    url: https://www.cdc.gov/pcd/issues/2025/24_0393.htm
+    title: 24 0393.htm
+    publisher: www.cdc.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-disease-rarity-json
+    url: repo://dataset/raw/curated/disease-rarity.json
+    title: dataset/raw/curated/disease-rarity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    case_definition: Among respondents reporting arthritis, subtype response osteoarthritis or degenerative arthritis; prevalence denominator is all adults
+    data_period: 2017–March 2020
+    geography: United States
+    measure: age-standardized prevalence of ever-diagnosed disease
+    population: Adults aged 20 years or older
+- id: obs:disease-rarity:scenario-disease-rarity-us-total-diabetes-adults-2021-2023
+  name: Diabetes, diagnosed or undiagnosed, U.S. adults (2021–2023)
+  value: 0.158
+  description: 'During August 2021–August 2023, an estimated 15.8% of U.S. adults aged 20 or older had diabetes: 11.3% knew of a diagnosis, while another 4.5% met laboratory criteria without reporting one. This is prevalence, not the annual incidence of new cases. The [NHANES estimate](https://www.cdc.gov/nchs/products/databriefs/db516.htm) combines diabetes types and excludes gestational diabetes, so it must not be read as a type 2 estimate. The gap between diagnosed and laboratory-detected cases also shows how a disease count can depend on how cases are found.'
+  description_format: markdown
+  summary_short: NHANES estimated that 15.8% of U.S.
+  description_medium: 'During August 2021–August 2023, an estimated 15.8% of U.S. adults aged 20 or older had diabetes: 11.3% knew of a diagnosis, while another 4.5% met laboratory criteria without reporting one. This is prevalence, not the annual incidence of new cases. The [NHANES estimate](https://www.cdc.gov/nchs/products/databriefs/db516.htm) combines diabetes types and excludes gestational diabetes, so it must not be read as a type 2 estimate. The gap between diagnosed and laboratory-detected cases also shows how a disease count can depend on how cases are found.'
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Diabetes, diagnosed or undiagnosed, U.S. adults (2021–2023)
+    ingest_source: dataset/raw/curated/disease-rarity.json
+    source_trace:
+      method: direct
+      original_value_text: '0.158'
+      source_basis: NHANES laboratory testing and self-report among U.S. adults aged 20 years or older, August 2021–August 2023; excludes gestational diabetes.
+      source_locator: NCHS Data Brief 516, Figure 1
+      source_unit: fraction
+      source_url: https://www.cdc.gov/nchs/products/databriefs/db516.htm
+      source_value_text: 15.8% total; 11.3% diagnosed and 4.5% undiagnosed
+  source: https://www.cdc.gov/nchs/products/databriefs/db516.htm
+  source_count: 2
+  sources:
+  - id: src:https-www-cdc-gov-nchs-products-databriefs-db516-htm
+    url: https://www.cdc.gov/nchs/products/databriefs/db516.htm
+    title: db516.htm
+    publisher: www.cdc.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-disease-rarity-json
+    url: repo://dataset/raw/curated/disease-rarity.json
+    title: dataset/raw/curated/disease-rarity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    age_adjusted: 'False'
+    case_definition: Diagnosed or laboratory-defined diabetes; gestational diabetes excluded
+    data_period: August 2021–August 2023
+    geography: United States
+    measure: period prevalence
+    population: Adults aged 20 years or older
+- id: obs:disease-rarity:scenario-disease-rarity-dental-caries
+  name: Dental caries
+  value: 0.205
+  description: Dental examinations found at least one untreated decayed permanent tooth in 20.5% of U.S. adults aged 20–64 during 2017–March 2020, about 1 in 5. This is point prevalence of untreated disease, not the lifetime share who have ever had a cavity; treated caries is not counted. The age-specific, examination-based definition is narrower than the broad label “dental caries.” [NIDCR's NHANES table](https://www.nidcr.nih.gov/research/data-statistics/dental-caries/adults) gives the population and case definition behind this estimate.
+  description_format: markdown
+  summary_short: Dental examinations found at least one untreated decayed permanent tooth in 20.5% of U.S.
+  description_medium: Dental examinations found at least one untreated decayed permanent tooth in 20.5% of U.S. adults aged 20–64 during 2017–March 2020, about 1 in 5. This is point prevalence of untreated disease, not the lifetime share who have ever had a cavity; treated caries is not counted. The age-specific, examination-based definition is narrower than the broad label “dental caries.” [NIDCR's NHANES table](https://www.nidcr.nih.gov/research/data-statistics/dental-caries/adults) gives the population and case definition behind this estimate.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -936,20 +1718,21 @@ items:
     ingest_source: dataset/raw/curated/disease-rarity.json
     source_trace:
       method: direct
-      original_value_text: '0.3'
-      source_basis: Dental decay affects a large share of people worldwide.
+      original_value_text: '0.205'
+      source_basis: 'NHANES 2017–March 2020 examination estimate: at least one decayed permanent tooth among U.S. adults aged 20–64.'
+      source_locator: NIDCR Dental Caries in Adults, Table 2, total row, 2017–March 2020
       source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Tooth_decay
-      source_value_text: 30%
-  source: https://en.wikipedia.org/wiki/Tooth_decay
+      source_url: https://www.nidcr.nih.gov/research/data-statistics/dental-caries/adults
+      source_value_text: 20.5% with untreated decay (DT≥1)
+  source: https://www.nidcr.nih.gov/research/data-statistics/dental-caries/adults
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-tooth-decay
-    url: https://en.wikipedia.org/wiki/Tooth_decay
-    title: Tooth decay
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-nidcr-nih-gov-research-data-statistics-dental-caries-adults
+    url: https://www.nidcr.nih.gov/research/data-statistics/dental-caries/adults
+    title: adults
+    publisher: www.nidcr.nih.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -965,18 +1748,77 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measure: prevalence
-- id: obs:disease-rarity:scenario-disease-rarity-common-cold-in-a-year
-  name: Common cold in a year
-  value: 0.5
-  description: Common colds sit near the common-disease end of the rarity scale.
+    case_definition: One or more untreated decayed permanent teeth (DT≥1); treated caries excluded
+    data_period: 2017–March 2020
+    geography: United States
+    measure: examination prevalence
+    population: Adults aged 20–64 years
+    previous_catalog_record: '{''value_base'': 0.3, ''source_url'': ''https://en.wikipedia.org/wiki/Tooth_decay'', ''source_value_text'': ''30%'', ''source_basis'': ''Dental decay affects a large share of people worldwide.'', ''summary'': ''A very common chronic condition.'', ''qualifiers'': {''measure'': ''prevalence''}}'
+- id: obs:disease-rarity:scenario-disease-rarity-us-any-arthritis-adults-2017-2020
+  name: Arthritis, any type, U.S. adults (2017–March 2020)
+  value: 0.249
+  description: Nearly one in four U.S. adults aged 20 or older reported ever being told they had arthritis in NHANES 2017–March 2020. This age-standardized prevalence combines many diagnoses; it is not the chance of developing arthritis in a year, nor does a past diagnosis prove active symptoms at interview. The survey's national estimate includes [osteoarthritis, rheumatoid arthritis, and other reported types](https://www.cdc.gov/pcd/issues/2025/24_0393.htm), whose separate rates occupy different positions on this scale. Its denominator is all adults, not only people with arthritis.
   description_format: markdown
-  summary_short: Common colds sit near the common-disease end of the rarity scale.
-  description_medium: Common colds sit near the common-disease end of the rarity scale.
+  summary_short: In NHANES, 24.9% of U.S.
+  description_medium: Nearly one in four U.S. adults aged 20 or older reported ever being told they had arthritis in NHANES 2017–March 2020. This age-standardized prevalence combines many diagnoses; it is not the chance of developing arthritis in a year, nor does a past diagnosis prove active symptoms at interview. The survey's national estimate includes [osteoarthritis, rheumatoid arthritis, and other reported types](https://www.cdc.gov/pcd/issues/2025/24_0393.htm), whose separate rates occupy different positions on this scale. Its denominator is all adults, not only people with arthritis.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Arthritis, any type, U.S. adults (2017–March 2020)
+    ingest_source: dataset/raw/curated/disease-rarity.json
+    source_trace:
+      method: direct
+      original_value_text: '0.249'
+      source_basis: CDC analysis of NHANES 2017–March 2020, adults aged 20 years or older; self-reported prior professional arthritis diagnosis; standardized to the 2000 projected U.S. population.
+      source_locator: CDC Preventing Chronic Disease 2025; Table 1 and Methods
+      source_unit: fraction
+      source_url: https://www.cdc.gov/pcd/issues/2025/24_0393.htm
+      source_value_text: 24.9% age-standardized
+  source: https://www.cdc.gov/pcd/issues/2025/24_0393.htm
+  source_count: 2
+  sources:
+  - id: src:https-www-cdc-gov-pcd-issues-2025-24-0393-htm
+    url: https://www.cdc.gov/pcd/issues/2025/24_0393.htm
+    title: 24 0393.htm
+    publisher: www.cdc.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-disease-rarity-json
+    url: repo://dataset/raw/curated/disease-rarity.json
+    title: dataset/raw/curated/disease-rarity.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    case_definition: Ever told by a doctor or other health professional that respondent had arthritis; any type
+    data_period: 2017–March 2020
+    geography: United States
+    measure: age-standardized prevalence of ever-diagnosed disease
+    population: Adults aged 20 years or older
+- id: obs:disease-rarity:scenario-disease-rarity-common-cold-in-a-year
+  name: Common cold in a year
+  value: 0.64
+  description: About two in three staff members who answered a 2015 survey question at 50 Philadelphia schools reported a cold in the previous year. The survey counted people, so someone who remembered three colds contributed the same as someone who remembered one. The [common cold](https://www.cdc.gov/common-cold/about/) describes a familiar cluster of nose and throat symptoms that many different viruses can cause.
+  description_format: markdown
+  summary_short: About 64% of respondents to a 2015 survey question at 50 Philadelphia schools reported a cold in the preceding 12 months.
+  description_medium: About two in three staff members who answered a 2015 survey question at 50 Philadelphia schools reported a cold in the previous year. The survey counted people, so someone who remembered three colds contributed the same as someone who remembered one. The [common cold](https://www.cdc.gov/common-cold/about/) describes a familiar cluster of nose and throat symptoms that many different viruses can cause.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -984,21 +1826,23 @@ items:
     canonical_name: Common cold in a year
     ingest_source: dataset/raw/curated/disease-rarity.json
     source_trace:
-      method: direct
-      original_value_text: '0.5'
-      source_basis: Adults often get several colds per year, making annual infection probability very high.
-      source_unit: fraction
-      source_url: https://en.wikipedia.org/wiki/Common_cold
-      source_value_text: 50%
-  source: https://en.wikipedia.org/wiki/Common_cold
+      conversion_note: Divide the published rounded percentage by 100.
+      method: converted
+      original_value_text: '0.64'
+      source_basis: Unadjusted proportion among teaching and non-teaching staff who answered the common cold question and reported a job title.
+      source_locator: Park et al., Building and Environment 271 (2025), Methods section 2.1 and Table 3, Common cold, Overall
+      source_unit: percent
+      source_url: https://stacks.cdc.gov/view/cdc/261593/cdc_261593_DS1.pdf
+      source_value_text: 871 of 1,357 respondents (64%)
+  source: https://stacks.cdc.gov/view/cdc/261593/cdc_261593_DS1.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-common-cold
-    url: https://en.wikipedia.org/wiki/Common_cold
-    title: Common cold
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-stacks-cdc-gov-view-cdc-261593-cdc-261593-ds1-pdf
+    url: https://stacks.cdc.gov/view/cdc/261593/cdc_261593_DS1.pdf
+    title: cdc 261593 DS1.pdf
+    publisher: stacks.cdc.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1014,4 +1858,10 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measure: annual incidence
+    case_definition: Self-reported common cold in the preceding 12 months
+    data_period: 12 months preceding the summer 2015 survey
+    denominator: '1357'
+    geography: Philadelphia, Pennsylvania, United States
+    measure: 12-month self-reported period prevalence
+    numerator: '871'
+    population: Teaching and non-teaching staff at 50 Philadelphia schools

@@ -71,10 +71,14 @@ MODELS = [
         "license_files": ["licenses/CC0-1.0.txt", "licenses/polyhaven-license.html"],
         "matches": {"length": [], "area": [], "volume": ["Wine bottle"]},
         "geometry": "mesh",
-        "note": "One Bordeaux bottle extracted from Poly Haven Wine Bottles 01, with original "
-                "1k textures and glass transmission. Capacity is not the enclosed glass/mesh volume. "
-                "Closed volume has NOT been checked. Use the same cubic-linear equivalent approximation "
-                "as other mesh proxies, not a claim of measured watertight volume.",
+        "note": "A Bordeaux bottle from Poly Haven, shown at its original roughly 298 mm height and "
+                "75 mm diameter. The listed 750 mL is the nominal fill, not the volume of the glass "
+                "or the exterior mesh. Commercial 750 mL Bordeaux bottles vary in height and shape.",
+        "volume_semantics": "true_size_capacity_proxy",
+        "presentation": {"reference_size": 0.09085602964160698, "layout_width_factor": 1.0,
+                         "display_extent_factor": 3.34, "focus_scale_factor": 3.5},
+        "basis_url": "https://www.saverglass.com/en/our-products/catalog-still-wine/bordelaise-tradition-75-cl-plate-unique",
+        "basis_label": "Representative 750 mL bottle dimensions (Saverglass)",
     },
     {
         "id": "rigged-human",
@@ -84,7 +88,7 @@ MODELS = [
         "license": "CC-BY-4.0",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "license_files": ["licenses/CC-BY-4.0.txt", "licenses/rigged-human.README.md", "licenses/rigged-human.metadata.json"],
-        "matches": {"length": ["Human Height"], "area": [], "volume": ["Human body volume"]},
+        "matches": {},
         "geometry": "mesh",
         "note": "Static bind-pose derivative of a low-poly human figure, not an anatomical scan or calibrated person. "
                 "Credit Cesium (2017), CC BY 4.0; adapted by Universe Scales. Skinning and animation "
@@ -133,9 +137,15 @@ ADDITIONS = [
                 download_url=KENNEY_FOOD, archive_member="Models/GLB format/cup.glb",
                 license_files=["licenses/kenney-food-kit.txt"]),
     extra_model("soda-can", "https://kenney.nl/assets/food-kit", "Kenney",
-                {"volume": ["Soda can", "Soda can volume"]},
-                "Stylized actual soda can with pull-tab top (source soda-can.glb), not a food can or water bottle. "
-                "Nominal beverage capacity is not the enclosed mesh volume.",
+                {"volume": ["Soda can volume"]},
+                "Kenney's stylized can, fitted to the 66 mm diameter and 122.22 mm height of Crown's "
+                "355 mL standard can. The listed 355 mL is the nominal fill, not the enclosing mesh.",
+                volume_semantics="true_size_capacity_proxy",
+                presentation={"reference_size": 0.5793404312784335, "layout_width_factor": 1.0,
+                              "display_extent_factor": 1.8, "focus_scale_factor": 1.9},
+                model_units_note="Centered, Y-up, unit height; includes the documented 66 mm / 122.22 mm diameter-to-height ratio.",
+                basis_url="https://www.crowncork.com/beverage-packaging/products/beverage-cans/12oz-355ml-standard",
+                basis_label="355 mL standard can dimensions (Crown)",
                 download_url=KENNEY_FOOD, archive_member="Models/GLB format/soda-can.glb",
                 license_files=["licenses/kenney-food-kit.txt"]),
     extra_model("wine-glass", "https://kenney.nl/assets/food-kit", "Kenney",
@@ -613,6 +623,20 @@ def normalize_scene(document, binary):
             "world_bounds": scene_bounds(document, binary)}
 
 
+def fit_soda_can(document, binary):
+    """Keep the original can features and fit the exterior to the Crown aspect ratio."""
+    root, = document["scenes"][document.get("scene", 0)]["nodes"]
+    node = document["nodes"][root]
+    bounds = scene_bounds(document, binary)
+    if node["name"] != "display_normalization" or abs(bounds["max"][1] - bounds["min"][1] - 1) > 1e-6:
+        raise ValueError("Expected the normalized, upright can")
+    for axis in (0, 2):
+        factor = (66 / 122.22) / (bounds["max"][axis] - bounds["min"][axis])
+        node["scale"][axis] *= factor
+        node["translation"][axis] *= factor
+    return scene_bounds(document, binary)
+
+
 def additional_derivative(spec, data, support, outputs):
     details = {}
     if "archive_member" in spec:
@@ -647,6 +671,9 @@ def additional_derivative(spec, data, support, outputs):
         binary = static_cat(document, binary)
         details["static_pose"] = "Bind pose verified against joint world matrices and inverse bind matrices; animation/skin removed"
     normalization = normalize_scene(document, binary)
+    if spec["id"] == "soda-can":
+        normalization["world_bounds"] = fit_soda_can(document, binary)
+        details["exterior_dimensions_mm"] = {"diameter": 66, "height": 122.22}
     if spec["id"] == "ceiling-fan":
         blades = next(i for i, n in enumerate(document["nodes"]) if n["name"] == "ceiling_fan_blades")
         fixture = next(i for i, n in enumerate(document["nodes"]) if n["name"] == "ceiling_fan")
@@ -837,7 +864,8 @@ def build(update_lock=False, model_ids=None):
                  **inspect_glb(output, spec["geometry"] == "sphere"),
                  "source_sha256": source_sha, "source_bytes": source_bytes,
                  "processing": processing,
-                 "volume_semantics": "analytic_sphere" if spec["geometry"] == "sphere" else "cubic_linear_equivalent_approximation",
+                 "volume_semantics": spec.get("volume_semantics", "analytic_sphere" if spec["geometry"] == "sphere"
+                                               else "cubic_linear_equivalent_approximation"),
                  "closed_volume_checked": False}
         if spec["geometry"] == "sphere":
             entry["normalized_radius"] = 1

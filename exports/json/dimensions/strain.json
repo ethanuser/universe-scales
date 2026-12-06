@@ -2,22 +2,22 @@
   "base_unit": "strain",
   "coverage_report": {
     "bin_count": 24,
-    "candidate_count": 20,
-    "candidate_shortfall_to_preferred_target": 30,
-    "duplicate_candidate_count": 2,
-    "empty_bin_count": 13,
+    "candidate_count": 14,
+    "candidate_shortfall_to_preferred_target": 36,
+    "duplicate_candidate_count": 0,
+    "empty_bin_count": 15,
     "preferred_max_items": 80,
     "preferred_target_items": 50,
-    "raw_candidate_count": 22,
+    "raw_candidate_count": 14,
     "required_min_items": 24,
-    "selected_count": 20,
-    "selected_primary_count": 11,
-    "selected_secondary_count": 9,
-    "selected_shortfall_to_required_min": 4,
+    "selected_count": 14,
+    "selected_primary_count": 9,
+    "selected_secondary_count": 5,
+    "selected_shortfall_to_required_min": 10,
     "source_class_distribution": {
-      "secondary_reference": 20
+      "secondary_reference": 14
     },
-    "target_selected_count": 20
+    "target_selected_count": 14
   },
   "description_format": "markdown",
   "dimension": "strain",
@@ -28,11 +28,11 @@
   "items": [
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Gravitational-wave detectors measure some of the tiniest strains humans have ever resolved.",
+      "content_status": "curated",
+      "description": "The first gravitational wave detected by LIGO briefly changed the relative lengths of its 4-kilometre arms by about one part in 10^21. That is the peak strain of GW150914, not a fixed sensitivity for every frequency: an interferometer's noise floor varies across the band it listens to. The signal came from two black holes spiralling together, with the tiny differential motion read from laser interference.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Gravitational-wave detectors measure some of the tiniest strains humans have ever resolved.",
+      "description_medium": "The first gravitational wave detected by LIGO briefly changed the relative lengths of its 4-kilometre arms by about one part in 10^21. That is the peak strain of GW150914, not a fixed sensitivity for every frequency: an interferometer's noise floor varies across the band it listens to. The signal came from two black holes spiralling together, with the tiny differential motion read from laser interference.",
       "display_status": "display",
       "facts": {
         "canonical_name": "LIGO strain sensitivity",
@@ -40,9 +40,9 @@
         "source_trace": {
           "method": "direct",
           "original_value_text": "1e-21",
-          "source_basis": "Representative detectable strain.",
+          "source_basis": "Peak dimensionless strain of GW150914, the first directly detected gravitational-wave signal; not a frequency-independent detector threshold.",
           "source_unit": "strain",
-          "source_url": "https://en.wikipedia.org/wiki/LIGO",
+          "source_url": "https://doi.org/10.1103/PhysRevLett.116.061102",
           "source_value_text": "1e-21"
         }
       },
@@ -52,19 +52,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/LIGO",
+      "source": "https://doi.org/10.1103/PhysRevLett.116.061102",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-ligo",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-doi-org-10-1103-physrevlett-116-061102",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "doi.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "LIGO",
-          "url": "https://en.wikipedia.org/wiki/LIGO"
+          "title": "PhysRevLett.116.061102",
+          "url": "https://doi.org/10.1103/PhysRevLett.116.061102"
         },
         {
           "id": "src:repo-dataset-raw-curated-strain-json",
@@ -85,43 +85,48 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Atomic-scale displacements over macroscopic lengths can correspond to tiny strains.",
+      "content_status": "curated",
+      "description": "A borehole instrument near San Juan Bautista, California, recorded a strain change of just 1.86 billionths during a local earthquake in 1984. The researchers measured dilatation, the fractional change in the volume of the rock around the instrument. That is different from how far the two sides of the fault slipped. The figure belongs to one instrument and one earthquake, not to the crust everywhere.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Atomic-scale displacements over macroscopic lengths can correspond to tiny strains.",
+      "description_medium": "A borehole instrument near San Juan Bautista, California, recorded a strain change of just 1.86 billionths during a local earthquake in 1984. The researchers measured dilatation, the fractional change in the volume of the rock around the instrument. That is different from how far the two sides of the fault slipped. The figure belongs to one instrument and one earthquake, not to the crust everywhere.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Atomic thermal vibration scale",
+        "canonical_name": "Crustal strain",
         "ingest_source": "dataset/raw/curated/strain.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "1e-12",
-          "source_basis": "Reference tiny strain scale.",
-          "source_unit": "strain",
-          "source_url": "https://en.wikipedia.org/wiki/Strain_(mechanics)",
-          "source_value_text": "1e-12"
+          "conversion_note": "Converted nanostrain to a dimensionless strain magnitude with a factor of 1e-9.",
+          "method": "converted",
+          "original_value_text": "1.86e-09",
+          "source_basis": "Johnston, Borcherdt and Linde, borehole coseismic dilatational strain for the 1984-05-26 San Juan Bautista ML 3.2 event, 3.2 km hypocentral distance.",
+          "source_unit": "nanostrain",
+          "source_url": "https://doi.org/10.1029/JB091iB11p11497",
+          "source_value_text": "1.86 nanostrain"
         }
       },
       "hook": null,
-      "id": "obs:strain:entity-atomic-vibration-strain",
-      "name": "Atomic thermal vibration scale",
-      "qualifiers": {},
+      "id": "obs:strain:scenario-strain-crustal-strain",
+      "name": "Crustal strain",
+      "qualifiers": {
+        "event_date": "1984-05-26",
+        "measurement": "coseismic dilatational strain magnitude",
+        "site": "San Juan Bautista, California"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Strain_(mechanics)",
+      "source": "https://doi.org/10.1029/JB091iB11p11497",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-strain-mechanics",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-doi-org-10-1029-jb091ib11p11497",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "doi.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Strain (mechanics)",
-          "url": "https://en.wikipedia.org/wiki/Strain_(mechanics)"
+          "title": "JB091iB11p11497",
+          "url": "https://doi.org/10.1029/JB091iB11p11497"
         },
         {
           "id": "src:repo-dataset-raw-curated-strain-json",
@@ -135,18 +140,18 @@
           "url": "repo://dataset/raw/curated/strain.json"
         }
       ],
-      "summary_short": "Atomic-scale displacements over macroscopic lengths can correspond to tiny strains.",
-      "value": 1e-12,
+      "summary_short": "A borehole measurement of the strain change during a small earthquake near San Juan Bautista in 1984.",
+      "value": 1.86e-09,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Earth tides produce measurable crustal strains.",
+      "content_status": "curated",
+      "description": "The Moon and Sun deform the solid Earth as well as moving its oceans. Borehole strainmeters record the resulting slow expansion and contraction; observed tidal signals are commonly several to tens of nanostrain, with the exact amplitude depending on local geology and ocean loading. At this scale the ground is not rigid, even between earthquakes.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Earth tides produce measurable crustal strains.",
+      "description_medium": "The Moon and Sun deform the solid Earth as well as moving its oceans. Borehole strainmeters record the resulting slow expansion and contraction; observed tidal signals are commonly several to tens of nanostrain, with the exact amplitude depending on local geology and ocean loading. At this scale the ground is not rigid, even between earthquakes.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Earth tide strain",
@@ -154,9 +159,9 @@
         "source_trace": {
           "method": "direct",
           "original_value_text": "1e-08",
-          "source_basis": "Representative Earth-tide strain.",
+          "source_basis": "Representative tidal strain amplitude; published borehole observations are 5\u201320 nanostrain and site-dependent.",
           "source_unit": "strain",
-          "source_url": "https://en.wikipedia.org/wiki/Earth_tide",
+          "source_url": "https://doi.org/10.1029/2010GL044454",
           "source_value_text": "1e-8"
         }
       },
@@ -166,19 +171,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Earth_tide",
+      "source": "https://doi.org/10.1029/2010GL044454",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-earth-tide",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-doi-org-10-1029-2010gl044454",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "doi.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Earth tide",
-          "url": "https://en.wikipedia.org/wiki/Earth_tide"
+          "title": "2010GL044454",
+          "url": "https://doi.org/10.1029/2010GL044454"
         },
         {
           "id": "src:repo-dataset-raw-curated-strain-json",
@@ -199,69 +204,11 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A microstrain is a standard engineering small-deformation unit.",
+      "content_status": "curated",
+      "description": "One microstrain is a change in length of one millionth: a one-metre gauge length changes by one micrometre. Engineers use this unit because structures under ordinary loads often deform by small fractions of their length, measurable with bonded strain gauges. It is a unit conversion, not a universal reading for a particular bridge or building.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A microstrain is a standard engineering small-deformation unit.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Structural-health microstrain",
-        "ingest_source": "dataset/raw/curated/strain.json",
-        "source_trace": {
-          "conversion_note": "Converted microstrain to fractional strain.",
-          "method": "derived",
-          "original_value_text": "1e-06",
-          "source_basis": "Reference microstrain.",
-          "source_unit": "microstrain",
-          "source_url": "https://en.wikipedia.org/wiki/Strain_gauge",
-          "source_value_text": "1 microstrain"
-        }
-      },
-      "hook": null,
-      "id": "obs:strain:entity-microstrain-reference",
-      "name": "Structural-health microstrain",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Strain_gauge",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-strain-gauge",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Strain gauge",
-          "url": "https://en.wikipedia.org/wiki/Strain_gauge"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-strain-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/strain.json",
-          "url": "repo://dataset/raw/curated/strain.json"
-        }
-      ],
-      "summary_short": "A microstrain is a standard engineering small-deformation unit.",
-      "value": 1e-06,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Microstrain is a metrology-scale deformation benchmark.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Microstrain is a metrology-scale deformation benchmark.",
+      "description_medium": "One microstrain is a change in length of one millionth: a one-metre gauge length changes by one micrometre. Engineers use this unit because structures under ordinary loads often deform by small fractions of their length, measurable with bonded strain gauges. It is a unit conversion, not a universal reading for a particular bridge or building.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Microstrain",
@@ -271,7 +218,7 @@
           "original_value_text": "1e-06",
           "source_basis": "Representative microstrain level used in structural monitoring.",
           "source_unit": "strain",
-          "source_url": "https://en.wikipedia.org/wiki/Strain_(mechanics)",
+          "source_url": "https://nvlpubs.nist.gov/nistpubs/ir/2013/NIST.IR.7974.pdf",
           "source_value_text": "1e-06"
         }
       },
@@ -283,19 +230,19 @@
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Strain_(mechanics)",
+      "source": "https://nvlpubs.nist.gov/nistpubs/ir/2013/NIST.IR.7974.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-strain-mechanics",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-nvlpubs-nist-gov-nistpubs-ir-2013-nist-ir-7974-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "nvlpubs.nist.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Strain (mechanics)",
-          "url": "https://en.wikipedia.org/wiki/Strain_(mechanics)"
+          "title": "NIST.IR.7974.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ir/2013/NIST.IR.7974.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-strain-json",
@@ -316,196 +263,21 @@
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Tectonic loading builds strain over long timescales.",
+      "content_status": "curated",
+      "description": "Unrestrained steel expands by roughly 1.2 millimetres per metre when warmed by 100 kelvins, using the handbook's representative thermal-expansion coefficient. The strain is the same fractional change at any length; a real bridge's movement also depends on its bearings, geometry and temperature distribution. This is a calculated material response, not a measured seasonal movement of a specific structure.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Tectonic loading builds strain over long timescales.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Crustal tectonic strain accumulation",
-        "ingest_source": "dataset/raw/curated/strain.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "1e-05",
-          "source_basis": "Representative tectonic strain accumulation.",
-          "source_unit": "strain",
-          "source_url": "https://en.wikipedia.org/wiki/Strain_(geology)",
-          "source_value_text": "1e-5"
-        }
-      },
-      "hook": null,
-      "id": "obs:strain:entity-tectonic-strain",
-      "name": "Crustal tectonic strain accumulation",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Strain_(geology)",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-strain-geology",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Strain (geology)",
-          "url": "https://en.wikipedia.org/wiki/Strain_(geology)"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-strain-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/strain.json",
-          "url": "repo://dataset/raw/curated/strain.json"
-        }
-      ],
-      "summary_short": "Tectonic loading builds strain over long timescales.",
-      "value": 1e-05,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Tectonic strain can be tiny in absolute terms but still decisive geologically.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Tectonic strain can be tiny in absolute terms but still decisive geologically.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Crustal strain",
-        "ingest_source": "dataset/raw/curated/strain.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "1e-05",
-          "source_basis": "Representative crustal strain rate or accumulated strain in tectonic settings.",
-          "source_unit": "strain",
-          "source_url": "https://en.wikipedia.org/wiki/Strain_(materials_science)",
-          "source_value_text": "1e-05"
-        }
-      },
-      "hook": null,
-      "id": "obs:strain:scenario-strain-crustal-strain",
-      "name": "Crustal strain",
-      "qualifiers": {
-        "measurement": "dimensionless strain"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Strain_(materials_science)",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-strain-materials-science",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Strain (materials science)",
-          "url": "https://en.wikipedia.org/wiki/Strain_(materials_science)"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-strain-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/strain.json",
-          "url": "repo://dataset/raw/curated/strain.json"
-        }
-      ],
-      "summary_short": "Tectonic strain can be tiny in absolute terms but still decisive geologically.",
-      "value": 1e-05,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Thermal expansion of bridges is a practical small-strain example.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Thermal expansion of bridges is a practical small-strain example.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Bridge thermal expansion",
-        "ingest_source": "dataset/raw/curated/strain.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.0001",
-          "source_basis": "Representative thermal strain from seasonal expansion in civil structures.",
-          "source_unit": "strain",
-          "source_url": "https://en.wikipedia.org/wiki/Thermal_expansion",
-          "source_value_text": "0.0001"
-        }
-      },
-      "hook": null,
-      "id": "obs:strain:scenario-strain-bridge-thermal-expansion",
-      "name": "Bridge thermal expansion",
-      "qualifiers": {
-        "measurement": "dimensionless strain"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Thermal_expansion",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-thermal-expansion",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Thermal expansion",
-          "url": "https://en.wikipedia.org/wiki/Thermal_expansion"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-strain-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/strain.json",
-          "url": "repo://dataset/raw/curated/strain.json"
-        }
-      ],
-      "summary_short": "Thermal expansion of bridges is a practical small-strain example.",
-      "value": 0.0001,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Thermal expansion over a large temperature swing already reaches engineering-scale strain.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Thermal expansion over a large temperature swing already reaches engineering-scale strain.",
+      "description_medium": "Unrestrained steel expands by roughly 1.2 millimetres per metre when warmed by 100 kelvins, using the handbook's representative thermal-expansion coefficient. The strain is the same fractional change at any length; a real bridge's movement also depends on its bearings, geometry and temperature distribution. This is a calculated material response, not a measured seasonal movement of a specific structure.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Steel thermal expansion over 100 K",
         "ingest_source": "dataset/raw/curated/strain.json",
         "source_trace": {
-          "method": "direct",
+          "method": "derived",
           "original_value_text": "0.0012",
-          "source_basis": "Representative thermal strain for steel over 100 K.",
+          "source_basis": "Derived free thermal strain for steel using handbook coefficient 12 \u00d7 10^-6 K^-1 over the stated 100 K interval.",
           "source_unit": "strain",
-          "source_url": "https://en.wikipedia.org/wiki/Thermal_expansion",
+          "source_url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1017-93_VOL1.pdf",
           "source_value_text": "0.0012"
         }
       },
@@ -515,19 +287,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Thermal_expansion",
+      "source": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1017-93_VOL1.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-thermal-expansion",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-energy-gov-sites-default-files-2026-04-doe-hdbk-1017-93-vol1-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.energy.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Thermal expansion",
-          "url": "https://en.wikipedia.org/wiki/Thermal_expansion"
+          "title": "DOE-HDBK-1017-93 VOL1.pdf",
+          "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1017-93_VOL1.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-strain-json",
@@ -543,50 +315,48 @@
       ],
       "summary_short": "Thermal expansion over a large temperature swing already reaches engineering-scale strain.",
       "value": 0.0012,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Structural steel leaves the linear elastic range at small strain.",
+      "content_status": "curated",
+      "description": "For the handbook's representative carbon steel, yielding begins at roughly 0.12% strain: the point where deformation stops being fully recoverable on unloading. The estimate comes from its yield-strength range and elastic modulus, so a particular grade and product can differ. Beyond yield, the metal can continue stretching, but it will not return to its original length.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Structural steel leaves the linear elastic range at small strain.",
+      "description_medium": "For the handbook's representative carbon steel, yielding begins at roughly 0.12% strain: the point where deformation stops being fully recoverable on unloading. The estimate comes from its yield-strength range and elastic modulus, so a particular grade and product can differ. Beyond yield, the metal can continue stretching, but it will not return to its original length.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Steel elastic strain",
+        "canonical_name": "Steel yield strain",
         "ingest_source": "dataset/raw/curated/strain.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.002",
-          "source_basis": "Representative elastic strain near the yield point of steel.",
+          "method": "derived",
+          "original_value_text": "0.0012",
+          "source_basis": "Carbon-steel yield strain derived from handbook average ranges: yield strength 30\u201340 ksi and E = 30,000 ksi; corrected to midpoint ratio 0.0012.",
           "source_unit": "strain",
-          "source_url": "https://en.wikipedia.org/wiki/Young%27s_modulus",
-          "source_value_text": "0.002"
+          "source_url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1017-93_VOL1.pdf",
+          "source_value_text": "0.0012"
         }
       },
       "hook": null,
-      "id": "obs:strain:scenario-strain-steel-elastic-strain",
-      "name": "Steel elastic strain",
-      "qualifiers": {
-        "measurement": "dimensionless strain"
-      },
+      "id": "obs:strain:entity-steel-yield-strain",
+      "name": "Steel yield strain",
+      "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Young%27s_modulus",
+      "source": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1017-93_VOL1.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-young-27s-modulus",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-energy-gov-sites-default-files-2026-04-doe-hdbk-1017-93-vol1-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.energy.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Young's modulus",
-          "url": "https://en.wikipedia.org/wiki/Young%27s_modulus"
+          "title": "DOE-HDBK-1017-93 VOL1.pdf",
+          "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1017-93_VOL1.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-strain-json",
@@ -600,50 +370,54 @@
           "url": "repo://dataset/raw/curated/strain.json"
         }
       ],
-      "summary_short": "Structural steel leaves the linear elastic range at small strain.",
-      "value": 0.002,
-      "value_type": "measured",
+      "summary_short": "Steel begins to yield at only a few tenths of a percent strain.",
+      "value": 0.0012,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Concrete fails at only a few tenths of a percent strain.",
+      "content_status": "curated",
+      "description": "Concrete on the compressed side of a bending beam can shorten by only a small fraction of its original length. A common design assumption for the outermost compressed fiber is 0.003, or three millimeters per meter. The benchmark is a magnitude; with a tensile-positive sign convention compression is negative. It is a simplified design value, not the breaking strain of every concrete mix.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Concrete fails at only a few tenths of a percent strain.",
+      "description_medium": "Concrete on the compressed side of a bending beam can shorten by only a small fraction of its original length. A common design assumption for the outermost compressed fiber is 0.003, or three millimeters per meter. The benchmark is a magnitude; with a tensile-positive sign convention compression is negative. It is a simplified design value, not the breaking strain of every concrete mix.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Concrete compressive failure",
         "ingest_source": "dataset/raw/curated/strain.json",
         "source_trace": {
-          "method": "direct",
+          "method": "derived",
           "original_value_text": "0.003",
-          "source_basis": "Representative compressive-failure strain.",
+          "source_basis": "FHWA describes 0.003 as an assumed design value for normal-weight concrete, not a universal failure measurement.",
+          "source_locator": "Section 2.2.5.1, maximum usable compressive strain",
           "source_unit": "strain",
-          "source_url": "https://en.wikipedia.org/wiki/Concrete",
-          "source_value_text": "0.003"
+          "source_url": "https://www.fhwa.dot.gov/bridge/concrete/hif19067_Nov2021.pdf",
+          "source_value_text": "0.003 in/in"
         }
       },
       "hook": null,
       "id": "obs:strain:entity-concrete-failure-strain",
       "name": "Concrete compressive failure",
-      "qualifiers": {},
+      "qualifiers": {
+        "condition": "normal-weight concrete structural design",
+        "measurement": "magnitude of compressive design strain"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Concrete",
+      "source": "https://www.fhwa.dot.gov/bridge/concrete/hif19067_Nov2021.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-concrete",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-fhwa-dot-gov-bridge-concrete-hif19067-nov2021-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.fhwa.dot.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Concrete",
-          "url": "https://en.wikipedia.org/wiki/Concrete"
+          "title": "hif19067 Nov2021.pdf",
+          "url": "https://www.fhwa.dot.gov/bridge/concrete/hif19067_Nov2021.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-strain-json",
@@ -657,29 +431,29 @@
           "url": "repo://dataset/raw/curated/strain.json"
         }
       ],
-      "summary_short": "Concrete fails at only a few tenths of a percent strain.",
+      "summary_short": "Design benchmark for compressive strain in the outermost fiber of a concrete member.",
       "value": 0.003,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Aluminum typically yields at a somewhat larger strain than steel.",
+      "content_status": "curated",
+      "description": "The handbook's representative aluminum yield strength and elastic modulus imply a yield strain near 0.4%. This is the onset of permanent deformation, not the point of fracture; alloy, temper and product form all matter. Compared with the handbook's carbon-steel example, the lower stiffness of aluminum places its yield strain somewhat higher despite its lower yield stress.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Aluminum typically yields at a somewhat larger strain than steel.",
+      "description_medium": "The handbook's representative aluminum yield strength and elastic modulus imply a yield strain near 0.4%. This is the onset of permanent deformation, not the point of fracture; alloy, temper and product form all matter. Compared with the handbook's carbon-steel example, the lower stiffness of aluminum places its yield strain somewhat higher despite its lower yield stress.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Aluminum yield strain",
         "ingest_source": "dataset/raw/curated/strain.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.005",
-          "source_basis": "Representative aluminum yield strain.",
+          "method": "derived",
+          "original_value_text": "0.004",
+          "source_basis": "Aluminum yield strain derived from handbook average ranges: yield strength 35\u201345 ksi and E = 10,000 ksi; corrected to midpoint ratio 0.004.",
           "source_unit": "strain",
-          "source_url": "https://en.wikipedia.org/wiki/Yield_(engineering)",
-          "source_value_text": "0.005"
+          "source_url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1017-93_VOL1.pdf",
+          "source_value_text": "0.004"
         }
       },
       "hook": null,
@@ -688,19 +462,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Yield_(engineering)",
+      "source": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1017-93_VOL1.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-yield-engineering",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-energy-gov-sites-default-files-2026-04-doe-hdbk-1017-93-vol1-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.energy.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Yield (engineering)",
-          "url": "https://en.wikipedia.org/wiki/Yield_(engineering)"
+          "title": "DOE-HDBK-1017-93 VOL1.pdf",
+          "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1017-93_VOL1.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-strain-json",
@@ -715,51 +489,52 @@
         }
       ],
       "summary_short": "Aluminum typically yields at a somewhat larger strain than steel.",
-      "value": 0.005,
-      "value_type": "measured",
+      "value": 0.004,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Paper stretching gives a visibly small but measurable strain.",
+      "content_status": "curated",
+      "description": "Copy paper can tear after stretching by only a few percent. In one tensile test on dry A4 paper, strips pulled in the direction the paper traveled through the mill broke after stretching by 1.51 percent. Strips cut across that direction stretched about 3.6 percent before breaking. The plotted point is the first result; fibers tend to align during papermaking, so the direction matters.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Paper stretching gives a visibly small but measurable strain.",
+      "description_medium": "Copy paper can tear after stretching by only a few percent. In one tensile test on dry A4 paper, strips pulled in the direction the paper traveled through the mill broke after stretching by 1.51 percent. Strips cut across that direction stretched about 3.6 percent before breaking. The plotted point is the first result; fibers tend to align during papermaking, so the direction matters.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Paper stretch",
         "ingest_source": "dataset/raw/curated/strain.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.01",
-          "source_basis": "Representative tensile strain for paper before failure.",
-          "source_unit": "strain",
-          "source_url": "https://en.wikipedia.org/wiki/Paper",
-          "source_value_text": "0.01"
+          "conversion_note": "Divided percent elongation by 100.",
+          "method": "converted",
+          "original_value_text": "0.0151",
+          "source_basis": "Measured tensile elongation at rupture of dry A4 copy paper in the machine direction, Figure 1.",
+          "source_unit": "percent strain",
+          "source_url": "https://crimsonpublishers.com/acsr/fulltext/ACSR.000566.php",
+          "source_value_text": "1.51%"
         }
       },
       "hook": null,
       "id": "obs:strain:scenario-strain-paper-stretch",
       "name": "Paper stretch",
       "qualifiers": {
-        "measurement": "dimensionless strain"
+        "measurement": "elongation at rupture of dry A4 copy paper, machine direction"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Paper",
+      "source": "https://crimsonpublishers.com/acsr/fulltext/ACSR.000566.php",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-paper",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-crimsonpublishers-com-acsr-fulltext-acsr-000566-php",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "crimsonpublishers.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Paper",
-          "url": "https://en.wikipedia.org/wiki/Paper"
+          "title": "ACSR.000566.php",
+          "url": "https://crimsonpublishers.com/acsr/fulltext/ACSR.000566.php"
         },
         {
           "id": "src:repo-dataset-raw-curated-strain-json",
@@ -773,52 +548,52 @@
           "url": "repo://dataset/raw/curated/strain.json"
         }
       ],
-      "summary_short": "Paper stretching gives a visibly small but measurable strain.",
-      "value": 0.01,
+      "summary_short": "Machine-direction tensile elongation at rupture for one dry A4 copy paper sample.",
+      "value": 0.0151,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Tendons are designed to stretch, but only modestly.",
+      "content_status": "curated",
+      "description": "Collagen fibers in an unloaded tendon are wavy. At first, some stretch straightens that waviness instead of extending already taut fibers. Ultrasound measurements of the distal Achilles tendon in ten people suggested this transition around 4 to 6 percent strain. The scale marks the midpoint of that range, not a strain at which the tendon fails or a prescription for stretching it.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Tendons are designed to stretch, but only modestly.",
+      "description_medium": "Collagen fibers in an unloaded tendon are wavy. At first, some stretch straightens that waviness instead of extending already taut fibers. Ultrasound measurements of the distal Achilles tendon in ten people suggested this transition around 4 to 6 percent strain. The scale marks the midpoint of that range, not a strain at which the tendon fails or a prescription for stretching it.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Tendon strain",
         "ingest_source": "dataset/raw/curated/strain.json",
         "source_trace": {
-          "method": "direct",
+          "method": "derived",
           "original_value_text": "0.05",
-          "source_basis": "Representative physiological tendon strain.",
+          "source_basis": "Stokes et al. used panoramic ultrasound in 10 subjects; 5% is the midpoint of the indicated 4 to 6% range, not rupture strain.",
           "source_unit": "strain",
-          "source_url": "https://en.wikipedia.org/wiki/Tendon",
-          "source_value_text": "0.05"
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/20964970/",
+          "source_value_text": "4 to 6% strain"
         }
       },
       "hook": null,
       "id": "obs:strain:scenario-strain-tendon-strain",
       "name": "Tendon strain",
       "qualifiers": {
-        "measurement": "dimensionless strain"
+        "measurement": "estimated Achilles tendon strain around transition out of initial nonlinear regime"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Tendon",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/20964970/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-tendon",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-pubmed-ncbi-nlm-nih-gov-20964970",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "pubmed.ncbi.nlm.nih.gov",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Tendon",
-          "url": "https://en.wikipedia.org/wiki/Tendon"
+          "title": "20964970",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20964970/"
         },
         {
           "id": "src:repo-dataset-raw-curated-strain-json",
@@ -832,29 +607,29 @@
           "url": "repo://dataset/raw/curated/strain.json"
         }
       ],
-      "summary_short": "Tendons are designed to stretch, but only modestly.",
+      "summary_short": "Midpoint strain at the estimated end of the collagen-straightening regime in a study of the distal Achilles tendon.",
       "value": 0.05,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Biological tissues can deform much more than structural metals.",
+      "content_status": "curated",
+      "description": "A meta-analysis of human tendon tests estimated failure at about 9.8% strain, but this is a pooled benchmark, not a universal limit for every tendon. Tendon type, specimen preparation and how the test measures extension shift the result; measurements spanning the grips can include slippage that local markers avoid. The estimate places tendon failure well above the small strains typical of metals.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Biological tissues can deform much more than structural metals.",
+      "description_medium": "A meta-analysis of human tendon tests estimated failure at about 9.8% strain, but this is a pooled benchmark, not a universal limit for every tendon. Tendon type, specimen preparation and how the test measures extension shift the result; measurements spanning the grips can include slippage that local markers avoid. The estimate places tendon failure well above the small strains typical of metals.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Human tendon failure strain",
         "ingest_source": "dataset/raw/curated/strain.json",
         "source_trace": {
           "method": "direct",
-          "original_value_text": "0.08",
-          "source_basis": "Representative tendon failure strain.",
+          "original_value_text": "0.0978",
+          "source_basis": "Meta-analysis estimates mean human tendon failure strain at 9.78%; tissue and strain-measurement methods vary.",
           "source_unit": "strain",
-          "source_url": "https://en.wikipedia.org/wiki/Tendon",
-          "source_value_text": "0.08"
+          "source_url": "https://doi.org/10.1152/japplphysiol.01449.2012",
+          "source_value_text": "0.0978"
         }
       },
       "hook": null,
@@ -863,19 +638,19 @@
       "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Tendon",
+      "source": "https://doi.org/10.1152/japplphysiol.01449.2012",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-tendon",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-doi-org-10-1152-japplphysiol-01449-2012",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "doi.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Tendon",
-          "url": "https://en.wikipedia.org/wiki/Tendon"
+          "title": "japplphysiol.01449.2012",
+          "url": "https://doi.org/10.1152/japplphysiol.01449.2012"
         },
         {
           "id": "src:repo-dataset-raw-curated-strain-json",
@@ -890,51 +665,53 @@
         }
       ],
       "summary_short": "Biological tissues can deform much more than structural metals.",
-      "value": 0.08,
+      "value": 0.0978,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Human skin can deform significantly without failing.",
+      "content_status": "curated",
+      "description": "Skin has a preferred direction of stretch. In a set of uniaxial tests, strips of excised back skin failed at an average extension of 54 percent, with substantial spread. This is a destructive test, not the amount a person normally stretches their skin. Orientation mattered: strips cut in different directions relative to the skin's natural tension lines did not respond identically.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Human skin can deform significantly without failing.",
+      "description_medium": "Skin has a preferred direction of stretch. In a set of uniaxial tests, strips of excised back skin failed at an average extension of 54 percent, with substantial spread. This is a destructive test, not the amount a person normally stretches their skin. Orientation mattered: strips cut in different directions relative to the skin's natural tension lines did not respond identically.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Human skin stretch",
         "ingest_source": "dataset/raw/curated/strain.json",
         "source_trace": {
           "method": "direct",
-          "original_value_text": "0.2",
-          "source_basis": "Representative elastic skin stretch.",
+          "original_value_text": "0.54",
+          "source_basis": "N\u00ed Annaidh et al. report mean failure strain of 54% in uniaxial tests on excised back skin. The spread describes specimens, not a threshold for live skin.",
           "source_unit": "strain",
-          "source_url": "https://en.wikipedia.org/wiki/Human_skin",
-          "source_value_text": "0.2"
+          "source_url": "https://arxiv.org/abs/1302.3022",
+          "source_value_text": "54 \u00b1 17% mean failure strain"
         }
       },
       "hook": null,
       "id": "obs:strain:scenario-strain-human-skin-stretch",
       "name": "Human skin stretch",
       "qualifiers": {
-        "measurement": "dimensionless strain"
+        "measurement": "mean tensile failure strain",
+        "sample": "excised human back skin",
+        "strain_rate_per_s": "0.012"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Human_skin",
+      "source": "https://arxiv.org/abs/1302.3022",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-human-skin",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-arxiv-org-abs-1302-3022",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "arxiv.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Human skin",
-          "url": "https://en.wikipedia.org/wiki/Human_skin"
+          "title": "1302.3022",
+          "url": "https://arxiv.org/abs/1302.3022"
         },
         {
           "id": "src:repo-dataset-raw-curated-strain-json",
@@ -948,109 +725,53 @@
           "url": "repo://dataset/raw/curated/strain.json"
         }
       ],
-      "summary_short": "Human skin can deform significantly without failing.",
-      "value": 0.2,
+      "summary_short": "Mean tensile failure strain of excised human back skin in one study.",
+      "value": 0.54,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Stretch textiles operate at very large everyday strains.",
+      "content_status": "curated",
+      "description": "A rubber band can add several times its original length before it breaks. For one class of general-purpose natural-rubber bands, ISO calls for a minimum 600 percent elongation at break in a ring test. That means the test length has grown by six times its starting value, ending at seven times that value. This is a test requirement for Type 1 bands, not a working limit or a measurement of every rubber band.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Stretch textiles operate at very large everyday strains.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Stretch fabric",
-        "ingest_source": "dataset/raw/curated/strain.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.3",
-          "source_basis": "Representative textile strain.",
-          "source_unit": "strain",
-          "source_url": "https://en.wikipedia.org/wiki/Spandex",
-          "source_value_text": "0.3"
-        }
-      },
-      "hook": null,
-      "id": "obs:strain:entity-stretch-fabric-strain",
-      "name": "Stretch fabric",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Spandex",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-spandex",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Spandex",
-          "url": "https://en.wikipedia.org/wiki/Spandex"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-strain-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/strain.json",
-          "url": "repo://dataset/raw/curated/strain.json"
-        }
-      ],
-      "summary_short": "Stretch textiles operate at very large everyday strains.",
-      "value": 0.3,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Rubber bands are an easy one-to-one strain example.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Rubber bands are an easy one-to-one strain example.",
+      "description_medium": "A rubber band can add several times its original length before it breaks. For one class of general-purpose natural-rubber bands, ISO calls for a minimum 600 percent elongation at break in a ring test. That means the test length has grown by six times its starting value, ending at seven times that value. This is a test requirement for Type 1 bands, not a working limit or a measurement of every rubber band.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Rubber band stretch",
         "ingest_source": "dataset/raw/curated/strain.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "1.0",
-          "source_basis": "Representative extension roughly equal to original length.",
-          "source_unit": "strain",
-          "source_url": "https://en.wikipedia.org/wiki/Rubber_band",
-          "source_value_text": "1"
+          "conversion_note": "Divided percent elongation by 100.",
+          "method": "derived",
+          "original_value_text": "6",
+          "source_basis": "ISO 22843:2020, Table 2, Type 1 ring sample minimum elongation at break.",
+          "source_unit": "percent strain",
+          "source_url": "https://www.iso.org/standard/74031.html",
+          "source_value_text": "600% minimum"
         }
       },
       "hook": null,
       "id": "obs:strain:scenario-strain-rubber-band-stretch",
       "name": "Rubber band stretch",
       "qualifiers": {
-        "measurement": "dimensionless strain"
+        "measurement": "minimum elongation at break in the Type 1 natural rubber band ring test"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Rubber_band",
+      "source": "https://www.iso.org/standard/74031.html",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-rubber-band",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-iso-org-standard-74031-html",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.iso.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Rubber band",
-          "url": "https://en.wikipedia.org/wiki/Rubber_band"
+          "title": "74031.html",
+          "url": "https://www.iso.org/standard/74031.html"
         },
         {
           "id": "src:repo-dataset-raw-curated-strain-json",
@@ -1064,52 +785,53 @@
           "url": "repo://dataset/raw/curated/strain.json"
         }
       ],
-      "summary_short": "Rubber bands are an easy one-to-one strain example.",
-      "value": 1.0,
-      "value_type": "measured",
+      "summary_short": "Minimum elongation at break specified for a Type 1 natural-rubber band in a standardized ring test.",
+      "value": 6.0,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Soft elastomers can tolerate strains above 100 percent.",
+      "content_status": "curated",
+      "description": "At 1,050 percent elongation, a one-centimeter gauge length would add 10.5 centimeters before breaking. The original centimeter still counts, so the final length would be 11.5 centimeters. This exceptionally stretchy benchmark comes from the manufacturer's tests on one silicone compound, MED-4027. It is not a safe working limit or the expected stretch of a differently formulated silicone product.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Soft elastomers can tolerate strains above 100 percent.",
+      "description_medium": "At 1,050 percent elongation, a one-centimeter gauge length would add 10.5 centimeters before breaking. The original centimeter still counts, so the final length would be 11.5 centimeters. This exceptionally stretchy benchmark comes from the manufacturer's tests on one silicone compound, MED-4027. It is not a safe working limit or the expected stretch of a differently formulated silicone product.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Silicone elastomer",
         "ingest_source": "dataset/raw/curated/strain.json",
         "source_trace": {
           "method": "direct",
-          "original_value_text": "2.0",
-          "source_basis": "Representative tensile strain for silicone elastomer.",
+          "original_value_text": "10.5",
+          "source_basis": "Manufacturer's MED-4027 data sheet; 1,050% extension equals engineering strain 10.5. Not a class-wide silicone property.",
           "source_unit": "strain",
-          "source_url": "https://en.wikipedia.org/wiki/Silicone",
-          "source_value_text": "2"
+          "source_url": "https://www.nusil.com/us/en/product/27944788/med-4027high-consistency-silicone-elastomer",
+          "source_value_text": "1,050% typical elongation"
         }
       },
       "hook": null,
       "id": "obs:strain:scenario-strain-silicone-elastomer",
       "name": "Silicone elastomer",
       "qualifiers": {
-        "measurement": "dimensionless strain"
+        "compound": "NuSil MED-4027",
+        "measurement": "tensile elongation at break"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Silicone",
+      "source": "https://www.nusil.com/us/en/product/27944788/med-4027high-consistency-silicone-elastomer",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-silicone",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-nusil-com-us-en-product-27944788-med-4027high-consistency-silicone-elastomer",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.nusil.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Silicone",
-          "url": "https://en.wikipedia.org/wiki/Silicone"
+          "title": "med-4027high-consistency-silicone-elastomer",
+          "url": "https://www.nusil.com/us/en/product/27944788/med-4027high-consistency-silicone-elastomer"
         },
         {
           "id": "src:repo-dataset-raw-curated-strain-json",
@@ -1123,67 +845,8 @@
           "url": "repo://dataset/raw/curated/strain.json"
         }
       ],
-      "summary_short": "Soft elastomers can tolerate strains above 100 percent.",
-      "value": 2.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Inflating a balloon is a simple large-strain example.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Inflating a balloon is a simple large-strain example.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Balloon inflation",
-        "ingest_source": "dataset/raw/curated/strain.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "3.0",
-          "source_basis": "Representative circumferential stretch during inflation.",
-          "source_unit": "strain",
-          "source_url": "https://en.wikipedia.org/wiki/Balloon",
-          "source_value_text": "3"
-        }
-      },
-      "hook": null,
-      "id": "obs:strain:scenario-strain-balloon-inflation",
-      "name": "Balloon inflation",
-      "qualifiers": {
-        "measurement": "dimensionless strain"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Balloon",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-balloon",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Balloon",
-          "url": "https://en.wikipedia.org/wiki/Balloon"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-strain-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/strain.json",
-          "url": "repo://dataset/raw/curated/strain.json"
-        }
-      ],
-      "summary_short": "Inflating a balloon is a simple large-strain example.",
-      "value": 3.0,
+      "summary_short": "Manufacturer-typical tensile elongation of NuSil MED-4027 at break.",
+      "value": 10.5,
       "value_type": "measured",
       "wikidata_qid": null
     }

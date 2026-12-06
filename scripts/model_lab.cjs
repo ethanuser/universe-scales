@@ -576,14 +576,14 @@ const commands = {
                     passed: await page.evaluate(() => app.experiences.item.name === 'Earth Diameter') });
                 await page.evaluate(() => {
                     const view = app.experiences;
-                    const index = view.items.findIndex(item => item.name === 'Longest Lightning Flash');
+                    const index = view.items.findIndex(item => item.name === 'Mammoth Cave');
                     if (index < 0 || view.modelEntry(view.items[index])) throw new Error('Choose a genuinely photo-only item');
                     view.focus(index);
                 });
                 await page.waitForFunction(() => {
                     const view = app.experiences;
                     return [...view.stage.querySelectorAll('.experience-object')].some(node =>
-                        node.getAttribute('aria-label') === 'Focus Longest Lightning Flash' && node.querySelector('image'));
+                        node.getAttribute('aria-label') === 'Focus Mammoth Cave' && node.querySelector('image'));
                 });
                 checks.push({ test: 'genuinely photo-only objects still render photos', passed: true });
             } catch (error) {

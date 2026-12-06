@@ -159,12 +159,12 @@ def build_saturn(ringed):
         glb.mesh_node(node['name'], primitives)
     model_id = 'nasa-saturn-main-rings' if ringed else 'nasa-saturn-globe-length'
     item = "Saturn's Rings" if ringed else 'Saturn'
-    note = ('NASA VTAD’s original Saturn globe and ring meshes, retaining their textures and relative proportions. Calibration uses the catalog 280,360 km span to the F ring in the source’s 120,536 km equatorial-diameter units. The model’s outer edge is within 1% of that span. This is a main-ring view; the diffuse E ring and individual particles are not represented.' if ringed else
+    note = ('NASA VTAD’s original Saturn globe and ring meshes, retaining their textures and relative proportions. Calibration uses the catalog 280,448 km span across the F ring’s dense core in the source’s 120,536 km equatorial-diameter units. The model’s outer edge is within 1% of that span. This is a main-ring view; the diffuse E ring and individual particles are not represented.' if ringed else
             'NASA VTAD’s original oblate textured Saturn globe. The catalog mean diameter is calibrated against the source’s equatorial-diameter scale, preserving polar flattening. Rings are shown at their true relative scale under the separate Saturn’s Rings item; including them here would exceed the explorer’s 1.3× body-diameter extent rule. The texture is an illustrative global mosaic, not current weather.')
     entry = agency(base_entry(model_id, item, 'scientific-agency-illustration', note,
                  'https://science.nasa.gov/resource/saturn-3d-model/', 'NASA Visualization Technology Applications and Development (VTAD)'))
     # NASA source filename establishes a 1000-unit equatorial diameter = 120536 km.
-    entry['presentation'].update(reference_size=(280360 if ringed else 116464)/120536*1000,
+    entry['presentation'].update(reference_size=(280448 if ringed else 116464)/120536*1000,
                                   pitch=28 if ringed else 8, roll=-18 if ringed else -12,
                                   layout_width_factor=1.2)
     entry['processing'].update(source_models=[{'id': 'nasa-saturn-angular', 'sha256': sha(source)}],
@@ -383,7 +383,8 @@ def build_orbit(body):
     doc = json.loads((SOURCES/(body+'.json')).read_text())
     elements = {e['name']: float(e['value']) for e in doc['orbit']['elements']}
     e, a = elements['e'], elements['a']
-    span = (5306834865211.8 if body == 'halley' else 140000000000000)/AU_M
+    # Normalize to the sourced quantity that the ruler measures, in AU.
+    span = 2*a if body == 'halley' else a*(1+e)
     # In-plane inspection frame, preserving relative ecliptic geometry. The
     # source long axis is horizontal; authored 18-degree tilt exposes depth.
     source_to_view = np.array([[-1, 0, 0], [0, 1, 0], [0, 0, -1]]) @ orbital_matrix(elements).T
@@ -397,7 +398,7 @@ def build_orbit(body):
     center = np.array([a*e/span, 0, 0])
     # Translation is applied to all nodes together at the end.
     sun = np.zeros(3)
-    marker(glb, 'Sun', sun, (1, .67, .22), 'Sun, marker')
+    marker(glb, 'Sun', sun, (1, .67, .22), 'Sun')
     aphelion = view(kepler_position(elements, np.array([np.pi])))[0]
     perihelion = view(kepler_position(elements, np.array([0.])))[0]
     marker(glb, 'Aphelion', aphelion, (.66, .87, 1), f"Q = {a*(1+e):.1f} AU")
@@ -427,7 +428,7 @@ def build_orbit(body):
         node['translation'] = (np.array(node.get('translation', [0, 0, 0]))-center).tolist()
     item = "Halley's Comet Orbit" if body == 'halley' else 'Sedna Aphelion'
     note = ('JPL SBDB heliocentric osculating ellipse for 1P/Halley, at the returned 1968 epoch; the ruler measures the entire major axis, not a Sun-to-comet radius or traveled path. Faint Earth/Jupiter ellipses are JPL J2000 reference orbits for context. This is a static two-body orbital diagram, not a current comet position or a full N-body trajectory. The Sun and endpoint dots are enlarged location markers, not true body diameters.' if body == 'halley' else
-            'JPL SBDB heliocentric osculating ellipse for Sedna at the pinned 2026 epoch. The ruler runs from the Sun’s focus to aphelion, not across the whole ellipse. This source solution gives Q about 1,011 AU, differing from the catalog’s older approximate 937 AU; coordinates are preserved without stretching. The diagram is a two-body snapshot, not a measured future trajectory. Sun and endpoint dots are enlarged location markers, not physical bodies.')
+            'JPL SBDB heliocentric osculating ellipse for Sedna at the pinned 2026 epoch. The ruler runs from the Sun’s focus to aphelion, about 1,011 AU in this solution. The diagram is a two-body snapshot and its Sun and endpoint dots are enlarged location markers.')
     entry = agency(base_entry('jpl-'+body+'-orbit', item, 'catalog-orbit-diagram', note,
                               'https://ssd-api.jpl.nasa.gov/doc/sbdb.html', 'NASA/JPL Solar System Dynamics; diagram by Universe Scales'))
     attach_source(entry, body+'.json')
@@ -436,7 +437,7 @@ def build_orbit(body):
         source_orbit_id=doc['orbit']['orbit_id'], physical_reference_AU=span,
         source_to_inspection_rotation=source_to_view.tolist(),
         operations=['Solve Kepler equation for pinned JPL elements', 'Rotate rigidly to an orbital-plane inspection frame',
-                    'Use catalog meters/AU as calibration; never normalize the coordinate bounds'])
+                    'Use the pinned major axis or aphelion distance as the unit ruler'])
     return save(glb, entry)
 
 
