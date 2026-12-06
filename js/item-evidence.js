@@ -11,7 +11,8 @@
 //     quote: words exactly as the source prints them (shown in quotation marks)
 //     figure: the figure taken from the source, in our words (shown plain)
 //   facts.derivation = ['LaTeX line', ...]   display math for the Σ fold; a line may mark an
-//     input with its citation number, e.g. 0.096^{[1]}
+//     input with its citation number, e.g. 0.096^{[1]}. Or worked steps:
+//     [{ say: 'Plain sentence, may hold $x$.', tex: 'display LaTeX', cite: [1, 2] }, ...]
 // The prose cites with [^n]. Items without citations fall back to item.source and the stored
 // source trace (facts.source_trace), so every item gets the same bar.
 (function (root) {
@@ -188,7 +189,11 @@
         const trace = item?.facts?.source_trace || {};
         const entries = [];
 
-        const lines = Array.isArray(item?.facts?.derivation) ? item.facts.derivation.map(line => `$$${line}$$`) : [];
+        // A step is a LaTeX line, or { say, tex, cite } for a worked example: a plain sentence,
+        // its display equation, and the numbers of the sources it uses.
+        const steps = Array.isArray(item?.facts?.derivation) ? item.facts.derivation : [];
+        const worked = steps.some(step => step && typeof step === 'object');
+        const lines = worked ? [] : steps.map(line => `$$${line}$$`);
         if (!lines.length) {
             if (trace.derivation_note) {
                 lines.push(app.formatTraceDerivation(trace.derivation_note));
@@ -196,7 +201,32 @@
             }
             if (trace.conversion_note) lines.push(app.formatTracePlainText(trace.conversion_note));
         }
-        if (lines.length) {
+        if (worked) {
+            const list = el('ol', 'evidence-steps');
+            for (const step of steps) {
+                const li = el('li', 'evidence-step');
+                const { say, tex, cite } = typeof step === 'object' ? step : { tex: step };
+                if (say) {
+                    const text = el('div', 'evidence-step__say');
+                    text.innerHTML = app.renderMarkdown(say);
+                    const refs = [].concat(cite || []);
+                    if (refs.length) {
+                        const sup = el('span', 'evidence-step__cite');
+                        sup.textContent = refs.join(', ');
+                        sup.title = `Source ${refs.join(', ')}`;
+                        text.lastElementChild?.append(sup);
+                    }
+                    li.append(text);
+                }
+                if (tex) {
+                    const math = el('div', 'evidence-derivation');
+                    math.innerHTML = app.renderMarkdown(`$$\\displaystyle ${tex}$$`);
+                    li.append(math);
+                }
+                list.append(li);
+            }
+            entries.push({ key: 'derivation', kind: 'derivation', label: 'Derivation', icon: 'sigma', body: [list] });
+        } else if (lines.length) {
             const math = el('div', 'evidence-derivation');
             math.innerHTML = app.renderMarkdown(lines.join('\n\n'));
             entries.push({ key: 'derivation', kind: 'derivation', label: 'Derivation', icon: 'sigma', body: [math] });

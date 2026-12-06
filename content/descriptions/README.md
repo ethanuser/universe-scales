@@ -69,12 +69,16 @@ works for every item. The chart's hover tooltip drops the markers. See `js/item-
 More `facts:` fields used by the rewritten items:
 
 - `assumptions: ['Sentence.', ...]` fills the Assumptions fold (otherwise the source trace's basis).
-- `interactive: <key>` mounts a small figure between the prose and the bar. Keys are registered
+- `interactive: <key>` mounts a small figure. A paragraph of just `[^figure]` in the body places it
+  inside the prose, at the point the text leads into it; without one it follows the prose. Keys are registered
   in `js/item-interactives.js` or `js/interactives/*.js` (the length pilot is in
   `js/interactives/length-pilot.js`). A figure shows meaning, mechanism or variation, never the
   size the explorer already shows.
 - `interactive_sources:` the sources behind the figure and its caption, same fields as
   `citations`, shown as a row of links under the figure.
+- `derivation:` may also be worked steps, each `{say, tex, cite}`: a plain sentence (inline `$math$`
+  allowed), a display equation (use `aligned` with one step per row so it fits a narrow card), and
+  the citation numbers it uses. Planck length is the example.
 - `measurements:` data a figure plots, for example the proton radius determinations (`label`,
   `year`, `value_fm`, `sigma_fm`, ...).
 

@@ -2051,7 +2051,7 @@ class UniversalScales {
         const sections = [];
         if (baseText) {
             // Citation markers belong to the item panel; the chart's tooltip drops them.
-            sections.push(this.stripSelfSourceLinks(String(baseText).replace(/\[\^\d+\]/g, ''), item?.source));
+            sections.push(this.stripSelfSourceLinks(String(baseText).replace(/\[\^(?:\d+|figure)\]/g, ''), item?.source));
         }
 
         const trace = item?.facts?.source_trace || null;

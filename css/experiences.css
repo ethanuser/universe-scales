@@ -604,7 +604,15 @@
 .evidence-where, .evidence-title { color: var(--text-secondary); }
 .evidence-quote, .evidence-figure { display: block; margin-top: 2px; color: var(--text-secondary); }
 .evidence-quote { font-style: italic; }
-.evidence-derivation { overflow-x: auto; }
+.evidence-derivation { overflow-x: auto; overflow-y: hidden; }
+/* Worked derivation: numbered steps, each a plain sentence over its equation. */
+.evidence-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.evidence-step { counter-increment: step; position: relative; padding-left: 1.6em; }
+.evidence-step + .evidence-step { margin-top: 12px; }
+.evidence-step::before { content: counter(step); position: absolute; left: 0; top: 0.05em; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0.7; }
+.evidence-step__say p { margin: 0; }
+.evidence-step__cite { margin-left: 3px; font-size: 0.75em; vertical-align: super; line-height: 0; opacity: 0.7; }
+.evidence-step .evidence-derivation mjx-container[display="true"] { margin: 0.45em 0 0 !important; text-align: left !important; }
 .evidence-bar { display: flex; gap: 2px; margin-top: 14px; padding: 8px 0; border-top: 1px solid var(--border-color); }
 .evidence-toggle {
     display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0;
@@ -1107,28 +1115,28 @@ body[data-experience='interactive'] .experience-live { margin: 0; padding: 8px 1
     color: var(--ix-ink); font-size: 0.84em; line-height: 1.45;
 }
 [data-theme="dark"] .item-interactive { --ix-blue: #7eaad4; --ix-red: #e08377; }
-.item-interactive .ix-zone { fill: color-mix(in srgb, var(--ix-red) 9%, transparent); }
-.item-interactive .ix-zone-label { fill: var(--ix-red); font-size: 11px; font-weight: 600; }
-.item-interactive .ix-axis-label { fill: var(--ix-ink); font-size: 11.5px; }
-.item-interactive .ix-line { stroke-width: 2; stroke-linecap: round; }
-.ix-line--wave { stroke: var(--ix-blue); }
-.ix-line--hole { stroke: var(--ix-red); }
-.item-interactive .ix-line-label { font-size: 11.5px; font-weight: 600; }
-.ix-line-label--wave { fill: var(--ix-blue); }
-.ix-line-label--hole { fill: var(--ix-red); }
+.item-interactive .ix-stage { position: relative; }
+.item-interactive .ix-ticks span { position: absolute; transform: translateX(-50%); color: var(--ix-dim); font-size: 0.92em; line-height: 1; white-space: nowrap; }
+.item-interactive .ix-window { fill: var(--bg-primary); stroke: var(--ix-line); stroke-width: 1; }
+.item-interactive .ix-wave-line { fill: none; stroke: var(--ix-blue); stroke-width: 2; stroke-linecap: round; }
+.item-interactive .ix-hole { fill: #0b0b0c; stroke: var(--ix-red); stroke-width: 1.5; transition: r 80ms linear; }
+[data-theme="dark"] .item-interactive .ix-window { fill: color-mix(in srgb, var(--text-primary) 12%, var(--bg-primary)); }
+.item-interactive .ix-bracket { fill: none; stroke: var(--ix-dim); stroke-width: 1; }
+.item-interactive .ix-landmark { stroke: var(--ix-ink); stroke-width: 1; }
 .item-interactive .ix-note { fill: var(--ix-ink); font-size: 11px; }
-.item-interactive[data-interactive='planck-probe'] .ix-tick { font-size: 10.5px; }
-.item-interactive .ix-meet { fill: var(--ix-ink); }
-.item-interactive .ix-guide { stroke: var(--ix-ink); stroke-width: 0.8; stroke-dasharray: 2 2.5; opacity: 0.7; }
+.item-interactive.is-past .ix-window-label { fill: var(--ix-red); }
 .ix-dot { stroke: var(--bg-primary); stroke-width: 1.5; transition: opacity 120ms; }
 .ix-dot--wave { fill: var(--ix-blue); }
 .ix-dot--hole { fill: var(--ix-red); }
 .ix-swatch { display: inline-block; width: 10px; height: 2px; margin: 0 6px 0 0; vertical-align: middle; }
 .ix-swatch--hole { background: var(--ix-red); }
 .ix-swatch--wave { background: var(--ix-blue); }
+.item-interactive[data-interactive='planck-probe'] .item-interactive__readout { color: var(--ix-ink); }
+.item-interactive[data-interactive='planck-probe'] .item-interactive__readout .ix-k { color: var(--ix-ink); }
 .item-interactive[data-interactive='planck-probe'] .item-interactive__control input[type='range'] { accent-color: var(--ix-blue); }
+.item-interactive[data-interactive='planck-probe'] .item-interactive__label { color: var(--ix-ink); }
+.item-interactive[data-interactive='planck-probe'] .item-interactive__label::before { content: ''; display: inline-block; width: 10px; height: 2px; margin: 0 6px 0 0; vertical-align: middle; background: var(--ix-blue); }
 .item-interactive[data-interactive='planck-probe'] .item-interactive__sources a { color: var(--ix-ink); text-decoration: underline; text-decoration-color: var(--ix-line); text-underline-offset: 2px; }
-.item-interactive[data-interactive='planck-probe'] .item-interactive__caption { color: var(--ix-ink); opacity: 0.82; }
 /* The four pilot figures not yet redrawn keep the earlier dark panel for now. */
 .item-interactive:not([data-interactive='planck-probe']) {
     --ix-bg: #0e1729; --ix-ink: #dbe4f0; --ix-dim: #8593ab; --ix-teal: #4fd1c0; --ix-amber: #f2b35b; --ix-line: #2a3955;
@@ -1186,4 +1194,3 @@ body[data-experience='interactive'] .experience-live { margin: 0; padding: 8px 1
 .item-interactive__sources { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 6px; font-size: 0.92em; }
 .item-interactive__sources a { color: var(--ix-teal); text-decoration: none; }
 .item-interactive__sources a:hover { text-decoration: underline; text-underline-offset: 2px; }
-.item-interactive[data-interactive='planck-probe'] .item-interactive__label::before { content: ''; display: inline-block; width: 10px; height: 2px; margin: 0 6px 0 0; vertical-align: middle; background: var(--ix-blue); }
