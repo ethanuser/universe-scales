@@ -241,9 +241,10 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   flag, not a mode (`scale-panel-pinned`, default off): unpinned, the card hides when the explorer
   lets go of the item (a docked card slides to its side over 520 ms, a floating one fades);
   pinned, it stays until closed. Any explicit selection opens it; closing (its X or P) keeps
-  where it is. Options > Card picks Glass or Solid (`scale-panel-glass`, `data-panel-glass`).
+  where it is. The card is solid, with no glass or blur (owner, 2026-12-06; the Glass/Solid
+  setting was removed).
   The old Pinned mode migrates to a pinned docked card. Keys: `scale-panel-mode`,
-  `scale-panel-side`, `scale-panel-pinned`, `scale-panel-glass`, `scale-panel-card`. The chart
+  `scale-panel-side`, `scale-panel-pinned`, `scale-panel-card`. The chart
   keeps its docked details panel only for a pinned docked card. Phones keep their sheet.
 - Framing a selection (`freeFrame` in js/experiences/spatial.js): at the moment an item is
   selected, the explorer takes the largest part of the stage left free by the toolbar (if shown)
