@@ -788,7 +788,11 @@
                 button.onclick = () => this.app.openImageModal(fullPath, item.name);
                 thumbnail.onload = () => button.classList.remove('is-loading');
                 thumbnail.onerror = collapse;
-                thumbnail.src = src;
+                // Check with the server first (a 304 when unchanged): a replaced image keeps its
+                // name, and the browser would otherwise keep showing its old copy.
+                const show = () => { if (this.detailImage === state) thumbnail.src = src; };
+                if (/^data:/.test(src)) show();
+                else fetch(src, { cache: 'no-cache' }).catch(() => {}).finally(show);
             });
             return state;
         }
