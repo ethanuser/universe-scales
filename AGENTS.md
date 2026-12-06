@@ -167,12 +167,12 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   artworks with little or no text, never text cards; the ten pilot-era images are text cards and
   need replacing. Interactives follow the site theme and the Nature figure guide (neutral ground in
   the card's ink, grey axes, two muted accents for the quantities that matter, every element
-  labelled in place, short caption). Planck length is done: original text-free artwork, four glass
-  spheres zooming atom to nucleus to proton to a Planck-length span (scripts/build_planck_length_image.py; credits in
+  labelled in place, short caption). Planck length is done: an original labelled zoom diagram, atom to
+  nucleus to proton to a Planck-length span (the owner tried a text-free glass-sphere render and
+  chose the labelled diagram) (scripts/build_planck_length_image.py; credits in
   images/credits/length.json). The owner rejected a space-time foam illustration (a different idea
   from the length) and a portrait of Max Planck: an item image should show the physical thing, and
-  for a scale with no object, where it sits among real objects. Images carry no text or captions
-  inside them and should read as artwork (3D-looking renders are fine) and a log-log graph of wavelength against
+  for a scale with no object, where it sits among real objects and a log-log graph of wavelength against
   horizon radius. The other four pilot figures keep the old dark panel through a CSS
   `:not([data-interactive='planck-probe'])` block until they are redrawn the same way; remove the
   block when the last one is done.
@@ -218,6 +218,13 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   all open by default, sources last; closed ones are remembered (localStorage 'evidence-closed').
   Adjacent superscripts get a comma (1,6). The uncertainty rows carry a superscript to
   facts.uncertainty.cite.
+- Citations open in place everywhere (owner, 2026-12-05): superscripts in the prose, in the
+  derivation / assumptions / model boxes and in figures open their source right under the line
+  (ItemEvidence.linkCitations, `nested` inside boxes and figures). A run like 1,6 stays together
+  when split; the opened source shows its number as a chip that closes it, with a rule below.
+  Figure sources (facts.interactive_sources) are numbered after the citations, listed in
+  Sources, and shown as superscripts on the part named by `for:` (data-cite-for in the figure).
+  The Planck figure plays and loops while in view; a reader's pause, drag or key holds it.
 
 ## 2026-12-04 description panel modes (Claude)
 

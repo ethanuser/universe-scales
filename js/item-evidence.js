@@ -44,9 +44,31 @@
         return outer;
     }
 
+    // The item's citations, then the sources behind its figure (facts.interactive_sources),
+    // numbered on after them unless one is already cited. A figure source keeps its object as
+    // `origin`, so the figure can find its number.
+    const merged = new WeakMap();
     function citationsOf(item) {
-        const list = item?.facts?.citations;
-        return Array.isArray(list) ? list.filter(c => c && c.id != null) : [];
+        const facts = item?.facts;
+        if (!facts) return [];
+        if (merged.has(facts)) return merged.get(facts);
+        const list = (Array.isArray(facts.citations) ? facts.citations : []).filter(c => c && c.id != null);
+        let next = list.reduce((max, c) => Math.max(max, Number(c.id) || 0), 0);
+        const out = [...list];
+        for (const c of Array.isArray(facts.interactive_sources) ? facts.interactive_sources : []) {
+            if (!c || !isUrl(c.url)) continue;
+            const same = out.find(x => x.url === c.url && (x.locator || '') === (c.locator || ''));
+            if (same) { if (!same.origin) merged.set(c, same); continue; }
+            out.push({ ...c, id: next += 1, origin: c });
+        }
+        merged.set(facts, out);
+        return out;
+    }
+    // The number a figure source was given.
+    function citationIdFor(item, source) {
+        const list = citationsOf(item);
+        return (list.find(c => c.origin === source) || merged.get(source) ||
+            list.find(c => c.url === source.url && (c.locator || '') === (source.locator || '')))?.id;
     }
 
     // One source: tier, who and where (linked), its title, then the quoted line or the figure.
@@ -92,22 +114,7 @@
         return link;
     }
     function linkFoldCites(rootEl, item) {
-        const cited = new Map(citationsOf(item).map(c => [String(c.id), c]));
-        if (!cited.size) return;
-        const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
-        const hits = [];
-        for (let node = walker.nextNode(); node; node = walker.nextNode())
-            if (/\[\^\d+\]/.test(node.nodeValue) && !node.parentElement?.closest('mjx-container')) hits.push(node);
-        for (const node of hits) {
-            const frag = document.createDocumentFragment();
-            for (const part of node.nodeValue.split(/(\[\^\d+\])/)) {
-                const source = cited.get(part.match(/^\[\^(\d+)\]$/)?.[1]);
-                if (source) frag.append(sourceRef(source));
-                else if (!/^\[\^\d+\]$/.test(part) && part) frag.append(part);
-            }
-            node.replaceWith(frag);
-        }
-        separateCites(rootEl);
+        linkCitations(rootEl, item, { nested: true });
     }
 
     // Superscripts side by side read as a list: 1,6 rather than 16.
@@ -122,12 +129,12 @@
     }
 
     // Replace [^n] in the rendered prose with numbered links; each opens a fold under its paragraph.
-    function linkCitations(prose, item) {
+    function linkCitations(prose, item, { nested = false } = {}) {
         const cited = new Map(citationsOf(item).map(c => [String(c.id), c]));
         const walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT);
         const hits = [], lastFold = new Map();
         for (let node = walker.nextNode(); node; node = walker.nextNode())
-            if (/\[\^\d+\]/.test(node.nodeValue)) hits.push(node);
+            if (/\[\^\d+\]/.test(node.nodeValue) && !node.parentElement?.closest('mjx-container')) hits.push(node);
         for (const node of hits) {
             const parts = node.nodeValue.split(/(\[\^\d+\])/);
             const frag = document.createDocumentFragment();
@@ -146,8 +153,17 @@
                 frag.append(link);
                 // Folds stack under the paragraph in the order their links appear.
                 if (block) {
-                    const box = fold(key, 'sources', ...sourceRows(source));
+                    // The opened source shows its number; clicking the number closes it again.
+                    const rows = sourceRows(source);
+                    const number = el('button', 'evidence-number evidence-number--toggle', id);
+                    number.type = 'button';
+                    number.dataset.evidence = key;
+                    number.title = 'Hide this source';
+                    number.setAttribute('aria-label', `Hide source ${id}`);
+                    rows[0].prepend(number);
+                    const box = fold(key, 'sources', ...rows);
                     box.dataset.cite = 'true';
+                    if (nested) box.classList.add('is-nested');
                     (lastFold.get(block) || block).after(box);
                     lastFold.set(block, box);
                 }
@@ -256,8 +272,7 @@
                     text.innerHTML = app.renderMarkdown(say);
                     const known = new Map(citationsOf(item).map(c => [String(c.id), c]));
                     const refs = [].concat(cite || []).map(id => known.get(String(id))).filter(Boolean);
-                    for (const source of refs) (text.lastElementChild || text).append(sourceRef(source));
-                    separateCites(text);
+                    for (const source of refs) (text.lastElementChild || text).append(`[^${source.id}]`);
                     li.append(text);
                 }
                 if (tex) {
@@ -494,6 +509,7 @@
         for (let node = link.nextSibling; node; node = node.nextSibling) {
             if (node.nodeType === 3 && !node.nodeValue.trim()) continue;
             if (node.nodeType === 1 && node.classList.contains('evidence-cite')) { last = node; continue; }
+            if (node.nodeType === 1 && node.classList.contains('evidence-cite-sep')) continue;
             break;
         }
         const range = document.createRange();
@@ -536,5 +552,5 @@
         target.addEventListener('transitionend', onEnd);
     }
 
-    root.ItemEvidence = { linkCitations, bar, install, setOpen, restoreOpen, citationsOf, sourceRef, separateCites, TIERS };
+    root.ItemEvidence = { linkCitations, bar, install, setOpen, restoreOpen, citationsOf, citationIdFor, sourceRef, separateCites, TIERS };
 })(typeof window !== 'undefined' ? window : globalThis);

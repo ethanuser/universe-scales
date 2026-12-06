@@ -84,6 +84,7 @@ facts:
     title: Minimal Length Scale Scenarios for Quantum Gravity
     url: https://link.springer.com/content/pdf/10.12942/lrr-2013-2.pdf#page=13
     locator: Hossenfelder, §3.1.2, inverse-energy focusing argument, p. 13
+    for: hole
     quote: better the particle can be focused.
   - tier: reference
     publisher: OpenStax
@@ -91,6 +92,7 @@ facts:
     title: University Physics Volume 3
     url: https://openstax.org/books/university-physics-volume-3/pages/6-3-the-compton-effect
     locator: Ling, Sanny and Moebs, §6.3 The Compton Effect, Eq. (6.19)
+    for: wave
     quote: E_f = hf = hc/λ.
   - tier: reference
     publisher: Living Reviews in Relativity
@@ -98,6 +100,7 @@ facts:
     title: Minimal Length Scale Scenarios for Quantum Gravity
     url: https://link.springer.com/content/pdf/10.12942/lrr-2013-2.pdf#page=67
     locator: Hossenfelder, §5.3, opening discussion of what the arguments imply for spatial resolution, p. 67
+    for: planck
     quote: a lower bound on the spatial resolution
   - tier: reference
     publisher: ATLAS Experiment at CERN
@@ -105,6 +108,7 @@ facts:
     title: The hunt for quantum black holes ventures into the energy frontier
     url: https://www.atlas.cern/Updates/Briefing/Quantum-Black-Holes-Run3
     locator: Run 3 dataset paragraph, proton–proton collision energy
+    for: lhc
     quote: at a record collision energy of 13.6 TeV
 ---
 The Planck length is about [[1.6e-35 m]]. Stretch it to one millimeter and, at the same zoom, a single proton would be about [[11 ly]] across.[^1][^6] Nothing this small has ever been measured.

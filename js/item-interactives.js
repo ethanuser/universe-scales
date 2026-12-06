@@ -21,42 +21,25 @@
         fig.dataset.interactive = key;
         try { mount(fig, { item, app, ...helpers }); } catch (error) { console.error(error); return null; }
         root.UnitMath?.hydrate(fig);
-        // The sources behind the figure's caption: facts.interactive_sources, same fields as citations.
+        // The sources behind the figure, as superscripts that open in place (numbered after the
+        // item's own citations). An entry's `for:` names the part it supports, an element marked
+        // data-cite-for in the figure; the rest go after the figure's last label.
+        const evidence = root.ItemEvidence;
         const sources = (item.facts?.interactive_sources || []).filter(c => /^https?:/.test(c.url || ''));
-        if (sources.length) {
-            const row = document.createElement('div');
-            row.className = 'item-interactive__sources';
-            // A sources icon, then one link per work: its name and, quieter, its year.
-            const mark = document.createElement('span');
-            mark.className = 'item-interactive__sources-icon';
-            mark.innerHTML = root.Icons?.svg?.('library') || '';
-            mark.title = 'Sources for this figure';
-            mark.setAttribute('aria-label', 'Sources for this figure');
-            row.append(mark);
-            // One link per work: entries that differ only in page share a label.
-            const seen = new Map();
+        if (sources.length && evidence) {
+            const spots = new Map();
             for (const c of sources) {
-                const label = [c.author || c.publisher, c.year].filter(Boolean).join(' ');
-                if (seen.has(label)) {
-                    if (c.locator) seen.get(label).title += `; ${c.locator}`;
-                    continue;
-                }
-                const a = document.createElement('a');
-                a.href = c.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-                const name = document.createElement('span');
-                name.textContent = c.author || c.publisher || label;
-                a.append(name);
-                if (c.year && (c.author || c.publisher)) {
-                    const year = document.createElement('span');
-                    year.className = 'item-interactive__sources-year';
-                    year.textContent = c.year;
-                    a.append(' ', year);
-                }
-                a.title = [c.title, c.locator].filter(Boolean).join(', ');
-                seen.set(label, a);
-                row.append(a);
+                const id = evidence.citationIdFor(item, c);
+                if (id == null) continue;
+                const spot = (c.for && fig.querySelector(`[data-cite-for="${c.for}"]`)) ||
+                    [...fig.querySelectorAll('.ix-k, .item-interactive__label, .ix-hint')].pop() || fig.lastElementChild;
+                if (!spot) continue;
+                const ids = spots.get(spot) || [];
+                if (!ids.includes(id)) ids.push(id);
+                spots.set(spot, ids);
             }
-            fig.append(row);
+            for (const [spot, ids] of spots) spot.append(ids.map(id => `[^${id}]`).join(''));
+            evidence.linkCitations(fig, item, { nested: true });
         }
         return fig;
     }

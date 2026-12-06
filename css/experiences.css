@@ -1265,3 +1265,16 @@ body[data-experience='interactive'] .experience-live { margin: 0; padding: 8px 1
 :is(.experience-detail, .panel-window__detail, #tooltip, .experience-attribution) a[href]:not(.evidence-cite):not([data-source-ref]) { color: var(--accent-color); }
 :is(.experience-detail, .panel-window__detail, #tooltip, .experience-attribution) a[href]:not(.evidence-cite):not([data-source-ref]):visited { color: var(--link-visited); }
 .item-interactive.item-interactive:not([data-interactive='planck-probe']) a[href]:not(.evidence-cite):not([data-source-ref]) { color: var(--ix-teal); }
+
+/* An opened citation: its number (click to close it), and a rule under it so the text resumes
+   clearly. Citations inside boxes and figures open in place the same way. */
+.evidence-number--toggle {
+    margin: 0 2px 0 0; padding: 0 5px; border: 0; border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--accent-color) 12%, transparent); color: var(--accent-color);
+    font: inherit; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.evidence-number--toggle:hover { background: color-mix(in srgb, var(--accent-color) 22%, transparent); }
+.evidence-fold[data-cite='true'] > div > .evidence-box { border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+[data-evidence-tail='true'] { margin-top: 10px !important; }
+.evidence-fold[data-cite='true'].is-nested > div > .evidence-box { margin: 8px 0 10px !important; font-size: 0.95em; }
+.item-interactive > .evidence-fold { text-align: left; }
