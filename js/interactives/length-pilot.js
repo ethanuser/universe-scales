@@ -30,19 +30,33 @@
 
     // Planck length: why looking closer stops working. Seeing a size takes light whose wave is
     // that short, and shorter waves carry more energy. The black hole that energy would make grows
-    // as the wave shrinks; the two sizes meet near the Planck length. The figure uses only the
-    // words the prose has just introduced (wave, energy, black hole) and sits inside the prose.
-    IX.register('planck-probe', (fig, { svg, s, slider, readout, math, tex, sciTex, sci }) => {
-        const W = 260, H = 150;
+    // as the wave shrinks; the two sizes meet near the Planck length. The figure sits inside the
+    // prose and uses only its words (wave, energy, black hole). The two dots on the number line
+    // are the controls: drag either one, or use the arrow keys on it. It plays one sweep the
+    // first time it scrolls into view (not with reduced motion). All text is HTML over the SVG,
+    // so it stays the card's size however wide the card is.
+    const played = new Set();   // a figure plays once per page view, not on every panel rebuild
+    IX.register('planck-probe', (fig, { item, svg, s, readout, math, tex, sciTex, sci }) => {
+        const W = 260, H = 118;
         const stage = document.createElement('div');
         stage.className = 'ix-stage';
-        const view = svg(W, H, 'A light wave in a window, and a number line where the wave and the black hole its energy would make meet near the Planck length');
+        const view = svg(W, H, 'A light wave in a window above a number line of sizes. A blue dot marks the size you want to see and a red dot the black hole its energy would make; they meet at the Planck length.');
         stage.append(view);
         fig.append(stage);
+        const label = (x, y, html, cls = '', place = 'above') => {
+            const node = document.createElement('span');
+            node.className = `ix-label ${cls}`.trim();
+            node.dataset.place = place;
+            node.style.left = `${(x / W * 100).toFixed(2)}%`;
+            node.style.top = `${(y / H * 100).toFixed(2)}%`;
+            node.innerHTML = html;
+            stage.append(node);
+            return node;
+        };
 
         // a. The window: one wave of the light, drawn the same size at every step, so the black
         // hole is shown at its true size relative to the wave (invisible until the last steps).
-        const fx = 70, fy = 4, fw = 120, fh = 54;
+        const fw = 92, fh = 42, fx = (W - fw) / 2, fy = 2;
         const id = `ix-clip-${Math.random().toString(36).slice(2, 8)}`;
         s(s(s(view, 'defs'), 'clipPath', { id }), 'rect', { x: fx, y: fy, width: fw, height: fh });
         s(view, 'rect', { x: fx, y: fy, width: fw, height: fh, class: 'ix-window' });
@@ -54,62 +68,138 @@
         }
         s(inner, 'path', { d, class: 'ix-wave-line' });
         const hole = s(inner, 'circle', { cx: fx + fw / 2, cy: fy + fh / 2, r: 0, class: 'ix-hole' });
-        // A bracket under the window: it is one wave long.
-        s(view, 'path', { d: `M${fx} ${fy + fh + 4}v4H${fx + fw}v-4`, class: 'ix-bracket' });
-        const windowLabel = s(view, 'text', { x: fx + fw / 2, y: fy + fh + 19, class: 'ix-note ix-window-label', 'text-anchor': 'middle' }, 'one wave of the light');
+        s(view, 'path', { d: `M${fx} ${fy + fh + 4}v3H${fx + fw}v-3`, class: 'ix-bracket' });
+        const windowLabel = label(W / 2, fy + fh + 9, 'one wave of the light', 'ix-window-label', 'below');
 
-        // b. The number line, in metres; each labelled step is ten billion times smaller.
-        const from = -55, to = -15, L = 14, R = W - 14, ay = 112;
+        // b. The number line of sizes.
+        const from = -55, to = -15, L = 12, R = W - 12, ay = 96;
         const X = e => L + (e - from) / (to - from) * (R - L);
+        const E = x => from + (x - L) / (R - L) * (to - from);
         s(view, 'line', { x1: L, x2: R, y1: ay, y2: ay, class: 'ix-axis' });
-        const ticks = document.createElement('div');
-        ticks.className = 'ix-ticks';
         for (let e = -50; e <= to; e += 5) {
             const major = e % 10 === 0;
-            s(view, 'line', { x1: X(e), x2: X(e), y1: ay, y2: ay + (major ? 5 : 3), class: 'ix-axis' });
-            if (!major) continue;
-            const t = document.createElement('span');
-            t.style.left = `${(X(e) / W * 100).toFixed(2)}%`;
-            t.style.top = `${((ay + 7) / H * 100).toFixed(2)}%`;
-            t.innerHTML = tex(`10^{${e}}`, `10^${e}`);
-            ticks.append(t);
+            s(view, 'line', { x1: X(e), x2: X(e), y1: ay, y2: ay + (major ? 4 : 2.5), class: 'ix-axis' });
+            if (major) label(X(e), ay + 7, tex(`10^{${e}}`, `10^${e}`), 'ix-tick-label', 'below');
         }
-        stage.append(ticks);
-        const unit = s(view, 'text', { x: R, y: ay + 34, class: 'ix-note', 'text-anchor': 'end' }, 'meters');
-        // Fixed landmarks above the line.
         const lP = log10(Math.sqrt(C.hbar * C.G / C.c ** 3));
         const lhc = log10(C.h * C.c / (13.6e3 * C.GeV));
-        for (const [e, label] of [[lP, 'Planck length'], [lhc, 'LHC']]) {
+        for (const [e, text] of [[lP, 'Planck length'], [lhc, 'LHC']]) {
             s(view, 'line', { x1: X(e), x2: X(e), y1: ay - 6, y2: ay, class: 'ix-landmark' });
-            s(view, 'text', { x: X(e), y: ay - 10, class: 'ix-note', 'text-anchor': 'middle' }, label);
+            label(X(e), ay - 8, text, 'ix-landmark-label');
         }
-        const dotWave = s(view, 'circle', { cy: ay, r: 4, class: 'ix-dot ix-dot--wave' });
-        const dotHole = s(view, 'circle', { cy: ay, r: 4, class: 'ix-dot ix-dot--hole' });
+        const title = document.createElement('div');
+        title.className = 'ix-axis-title';
+        title.textContent = 'Size in meters';
+        fig.append(title);
 
+        // The two dots are the controls.
+        const k = log10(2 * C.G * C.h / C.c ** 3);       // log of the black hole = k - log of the wave
+        const eMin = -36, eMax = -15;
+        const handle = (kind, name) => {
+            const g = s(view, 'g', { class: `ix-handle ix-handle--${kind}`, tabindex: 0, role: 'slider', 'aria-label': name });
+            s(g, 'circle', { cy: ay, r: 11, class: 'ix-handle__hit' });
+            s(g, 'circle', { cy: ay, r: 5.5, class: `ix-dot ix-dot--${kind}` });
+            return g;
+        };
+        const hHole = handle('hole', 'Black hole it would make');
+        const hWave = handle('wave', 'Size you want to see');
+
+        const hint = document.createElement('p');
+        hint.className = 'ix-hint';
+        hint.textContent = 'Drag either dot along the line.';
+        fig.append(hint);
         const out = readout(fig);
-        // The blue size is the slider's own value; the readout gives the red one.
-        out.innerHTML = '<span class="ix-k"><i class="ix-swatch ix-swatch--hole"></i>Black hole it would make</span><span class="ix-v"></span>';
-        const holeOut = out.querySelector('.ix-v');
+        out.innerHTML = '<span class="ix-k"><i class="ix-swatch ix-swatch--wave"></i>Size you want to see</span><span class="ix-v"></span>'
+            + '<span class="ix-k"><i class="ix-swatch ix-swatch--hole"></i>Black hole it would make</span><span class="ix-v"></span>';
         out.removeAttribute('aria-live');
+        const [waveOut, holeOut] = out.querySelectorAll('.ix-v');
 
-        slider(fig, {
-            label: 'Size you want to see', min: 15, max: 36, step: 0.05, value: 19,
-            texFormat: v => [`${sciTex(10 ** -v, 2)}\\ \\mathrm{m}`, `${sci(10 ** -v, 2)} m`],
-            onInput: v => {
-                const e = -v, lambda = 10 ** e;
-                const rs = 2 * C.G * (C.h * C.c / lambda) / C.c ** 4;
-                const ratio = rs / lambda;
-                hole.setAttribute('r', Math.min(ratio * fw, fw).toFixed(2));
-                const past = ratio >= 0.5;
-                fig.classList.toggle('is-past', past);
-                windowLabel.textContent = past ? 'swallowed by its own black hole' : 'one wave of the light';
-                dotWave.setAttribute('cx', X(e).toFixed(1));
-                const eh = log10(rs);
-                dotHole.setAttribute('cx', X(Math.max(from, eh)).toFixed(1));
-                dotHole.style.opacity = eh < from ? 0.35 : 1;
-                math(holeOut, `${sciTex(rs, 2)}\\ \\mathrm{m}`, `${sci(rs, 2)} m`);
+        let current = -19;
+        const set = e => {
+            current = Math.min(eMax, Math.max(eMin, e));
+            const lambda = 10 ** current;
+            const rs = 2 * C.G * (C.h * C.c / lambda) / C.c ** 4;
+            const ratio = rs / lambda;
+            hole.setAttribute('r', Math.min(ratio * fw, fw).toFixed(2));
+            const past = ratio >= 0.5;
+            fig.classList.toggle('is-past', past);
+            windowLabel.textContent = past ? 'swallowed by its own black hole' : 'one wave of the light';
+            for (const [g, at] of [[hWave, current], [hHole, k - current]]) {
+                g.querySelectorAll('circle').forEach(c => c.setAttribute('cx', X(at).toFixed(1)));
             }
-        });
+            hWave.setAttribute('aria-valuetext', `${sci(lambda, 2)} m`);
+            hHole.setAttribute('aria-valuetext', `${sci(rs, 2)} m`);
+            math(waveOut, `${sciTex(lambda, 2)}\\ \\mathrm{m}`, `${sci(lambda, 2)} m`);
+            math(holeOut, `${sciTex(rs, 2)}\\ \\mathrm{m}`, `${sci(rs, 2)} m`);
+        };
+
+        // Dragging: the wave dot sets the wave; the black-hole dot sets the black hole, and so the wave.
+        let anim = 0, touched = false;
+        const stop = () => { touched = true; cancelAnimationFrame(anim); fig.classList.remove('is-playing'); };
+        const toView = event => {
+            const pt = view.createSVGPoint();
+            pt.x = event.clientX; pt.y = event.clientY;
+            return pt.matrixTransform(view.getScreenCTM().inverse()).x;
+        };
+        for (const [g, wave] of [[hWave, true], [hHole, false]]) {
+            g.addEventListener('pointerdown', event => {
+                stop();
+                event.preventDefault();
+                g.setPointerCapture(event.pointerId);
+                g.classList.add('is-dragging');
+                const move = ev => { const e = E(toView(ev)); set(wave ? e : k - e); };
+                const up = () => {
+                    g.classList.remove('is-dragging');
+                    g.removeEventListener('pointermove', move);
+                    g.removeEventListener('pointerup', up);
+                    g.removeEventListener('pointercancel', up);
+                };
+                g.addEventListener('pointermove', move);
+                g.addEventListener('pointerup', up);
+                g.addEventListener('pointercancel', up);
+            });
+            g.addEventListener('keydown', event => {
+                const step = event.shiftKey ? 2 : 0.5;
+                const dir = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[event.key];
+                if (dir) { stop(); event.preventDefault(); set(current + (wave ? dir : -dir) * step); }
+                if (event.key === 'Home' || event.key === 'End') {
+                    stop(); event.preventDefault();
+                    set((event.key === 'Home') === wave ? eMin : eMax);
+                }
+            });
+        }
+        set(current);
+
+        // One sweep the first time it is seen: the wave shrinks until its black hole swallows it,
+        // holds, then returns to the LHC.
+        const reduce = root.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce && 'IntersectionObserver' in root) {
+            const ease = t => t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+            const legs = [[-19, -35.4, 4200], [-35.4, -35.4, 1400], [-35.4, -19, 1800]];
+            const play = () => {
+                fig.classList.add('is-playing');
+                let leg = 0, t0 = performance.now();
+                const tick = now => {
+                    if (touched) return;
+                    const [a, b, ms] = legs[leg];
+                    const t = Math.min(1, (now - t0) / ms);
+                    set(a + (b - a) * ease(t));
+                    if (t < 1) { anim = requestAnimationFrame(tick); return; }
+                    leg += 1; t0 = now;
+                    if (leg < legs.length) anim = requestAnimationFrame(tick);
+                    else fig.classList.remove('is-playing');
+                };
+                anim = requestAnimationFrame(tick);
+            };
+            const seen = new IntersectionObserver(entries => {
+                if (!entries.some(entry => entry.isIntersecting)) return;
+                seen.disconnect();
+                if (touched || played.has(item?.name)) return;
+                played.add(item?.name);
+                setTimeout(play, 350);
+            }, { threshold: 0.6 });
+            requestAnimationFrame(() => seen.observe(fig));
+        }
     });
 
     // Weak force range: a force carried by a massive particle (the W boson) dies off

@@ -4,7 +4,7 @@ import { mergeGeometries } from '../vendor/three/addons/utils/BufferGeometryUtil
 import { clone } from '../vendor/three/addons/utils/SkeletonUtils.js';
 import { RoomEnvironment } from '../vendor/three/addons/environments/RoomEnvironment.js';
 import { placeLabels, resolveLabelCollisions } from './model-labels.js?v=94868f7d37';
-import { SCREEN_LINE_PX, addDistanceBracket, moleculeScene, proceduralModels, proceduralScene } from './procedural-models.js?v=35c71dcd71';
+import { SCREEN_LINE_PX, addDistanceBracket, moleculeScene, proceduralModels, proceduralScene } from './procedural-models.js?v=8fb9a20863';
 import { waveAnimation } from './wave-models.js?v=d9360c0030';
 import './neuron-animation.js?v=a744312505';
 import { prepareModelPoints } from './model-points.js?v=c77d6e1266';

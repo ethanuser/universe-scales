@@ -82,6 +82,33 @@
         return [{ url: item.source, locator: app?.sanitizeTraceText?.(trace.source_locator) || trace.source_locator, figure }];
     }
 
+    // Inside the boxes (derivation, assumptions, model) a citation is a superscript link that
+    // opens the Sources box and points at that source.
+    function sourceRef(source) {
+        const link = el('a', 'evidence-cite', String(source.id));
+        link.href = `#source-${source.id}`;
+        link.dataset.sourceRef = String(source.id);
+        link.title = [source.publisher, source.year].filter(Boolean).join(' ') || 'Source';
+        return link;
+    }
+    function linkFoldCites(rootEl, item) {
+        const cited = new Map(citationsOf(item).map(c => [String(c.id), c]));
+        if (!cited.size) return;
+        const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
+        const hits = [];
+        for (let node = walker.nextNode(); node; node = walker.nextNode())
+            if (/\[\^\d+\]/.test(node.nodeValue) && !node.parentElement?.closest('mjx-container')) hits.push(node);
+        for (const node of hits) {
+            const frag = document.createDocumentFragment();
+            for (const part of node.nodeValue.split(/(\[\^\d+\])/)) {
+                const source = cited.get(part.match(/^\[\^(\d+)\]$/)?.[1]);
+                if (source) frag.append(sourceRef(source));
+                else if (!/^\[\^\d+\]$/.test(part) && part) frag.append(part);
+            }
+            node.replaceWith(frag);
+        }
+    }
+
     // Replace [^n] in the rendered prose with numbered links; each opens a fold under its paragraph.
     function linkCitations(prose, item) {
         const cited = new Map(citationsOf(item).map(c => [String(c.id), c]));
@@ -135,7 +162,12 @@
     // notes and the code that generated it.
     function modelBody(model) {
         const body = [];
-        if (model.note) body.push(el('p', 'evidence-model-note', model.note));
+        if (model.note) {
+            const note = el('div', 'evidence-model-note');
+            const html = root.app?.renderMarkdown?.(model.note);
+            if (html) note.innerHTML = html; else note.textContent = model.note;
+            body.push(note);
+        }
         const sources = [];
         if (isUrl(model.source)) sources.push({ label: model.link_label || (model.procedural ? 'Model basis' : '3D model'),
             url: model.source, title: [model.author, model.license].filter(Boolean).join(', ') });
@@ -209,13 +241,9 @@
                 if (say) {
                     const text = el('div', 'evidence-step__say');
                     text.innerHTML = app.renderMarkdown(say);
-                    const refs = [].concat(cite || []);
-                    if (refs.length) {
-                        const sup = el('span', 'evidence-step__cite');
-                        sup.textContent = refs.join(', ');
-                        sup.title = `Source ${refs.join(', ')}`;
-                        text.lastElementChild?.append(sup);
-                    }
+                    const known = new Map(citationsOf(item).map(c => [String(c.id), c]));
+                    const refs = [].concat(cite || []).map(id => known.get(String(id))).filter(Boolean);
+                    for (const source of refs) (text.lastElementChild || text).append(sourceRef(source));
                     li.append(text);
                 }
                 if (tex) {
@@ -236,6 +264,7 @@
         const cited = citationsOf(item).length > 0;
         const sourceBody = sources.map((source, index) => {
             const wrap = el('div', 'evidence-entry');
+            wrap.dataset.sourceId = String(cited ? source.id : index + 1);
             wrap.append(...sourceRows(source, cited ? source.id : (sources.length > 1 ? index + 1 : null)));
             return wrap;
         });
@@ -263,6 +292,7 @@
             head.append(el('span', '', entry.head || entry.label));
             const box = fold(entry.key, entry.kind, head, ...entry.body);
             box.dataset.group = 'bar';
+            if (entry.kind !== 'sources') linkFoldCites(box, item);
             folds.push(box);
         }
         return { row, folds };
@@ -273,6 +303,20 @@
         if (!container || container.evidenceInstalled) return;
         container.evidenceInstalled = true;
         container.addEventListener('click', event => {
+            const ref = event.target.closest?.('[data-source-ref]');
+            if (ref && container.contains(ref)) {
+                event.preventDefault();
+                const sources = container.querySelector('[data-evidence-fold="sources"]');
+                if (sources && sources.dataset.open !== 'true') setOpen(container, 'sources');
+                const entry = sources?.querySelector(`[data-source-id="${ref.dataset.sourceRef}"]`);
+                if (entry) {
+                    entry.classList.remove('is-pointed');
+                    void entry.offsetWidth;
+                    entry.classList.add('is-pointed');
+                    setTimeout(() => entry.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 260);
+                }
+                return;
+            }
             const toggle = event.target.closest?.('[data-evidence]');
             if (!toggle || !container.contains(toggle)) return;
             event.preventDefault();

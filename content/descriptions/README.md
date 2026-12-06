@@ -79,6 +79,12 @@ More `facts:` fields used by the rewritten items:
 - `derivation:` may also be worked steps, each `{say, tex, cite}`: a plain sentence (inline `$math$`
   allowed), a display equation (use `aligned` with one step per row so it fits a narrow card), and
   the citation numbers it uses. Planck length is the example.
+- `uncertainty: {standard: <value in the base unit>, cite: n}` adds, when the units list is open,
+  every digit of the value with the uncertainty in brackets (CODATA's concise form,
+  0.000 … 016 162 55(18) m), the standard uncertainty and the relative standard uncertainty.
+- In the derivation, assumptions and 3D model note, `[^n]` (or a step's `cite`) is a superscript
+  that opens the Sources box at source n. In the prose, cite with superscripts and keep inline
+  links for jargon that a reader may need defined (they go to a definition page).
 - `measurements:` data a figure plots, for example the proton radius determinations (`label`,
   `year`, `value_fm`, `sigma_fm`, ...).
 

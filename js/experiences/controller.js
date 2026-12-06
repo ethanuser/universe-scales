@@ -717,7 +717,7 @@
                 photometry && photometry.kind !== 'luminance' ? photometry.unit : this.app.getCurrentUnitDefinition()?.symbol || ''
             );
             if (!photometry || photometry.kind === 'luminance')
-                this.app.enableUnitConversions(value, this.item.value);
+                this.app.enableUnitConversions(value, this.item.value, this.item);
             this.app.typesetMathIfReady(value);
             // The prose alone: its numbered citations open their source under the paragraph, and
             // the derivation, sources and assumptions sit behind the bar below it (js/item-evidence.js).

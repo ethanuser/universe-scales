@@ -180,6 +180,13 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   broken onto `aligned` rows so nothing scrolls sideways. Prose stays HTML text with inline math,
   not all-LaTeX (links, citation chips, wrapping and screen readers depend on it). This prose
   was written by Claude, not the Gemini step; the other pilot items still need the same pass.
+- Planck second pass (owner, 2026-12-05): the figure is no longer a shaded box but sits in the
+  prose; its labels are HTML over the SVG so they keep the card's type size; the two dots on the
+  number line are the controls (drag, or arrow keys) and it plays one sweep the first time it is
+  seen (once per page view, not with reduced motion). Superscripts inside the boxes open the
+  Sources box at their source. Model notes are Markdown with inline math, and the prose unit pass
+  now typesets "1.6e-35 m" as 1.6 × 10⁻³⁵ m. The units list starts with every digit and the
+  standard and relative uncertainty when facts.uncertainty is set (script.js fullDecimal).
 
 ## 2026-12-04 description panel modes (Claude)
 
