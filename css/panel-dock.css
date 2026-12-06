@@ -2,8 +2,8 @@
    edge (data-panel-mode='auto') or floating where it was left ('float'). Both are the same card
    with the same header, both square (owner, 2026-12-05; rounded corners also showed square ones
    through the blur while the card faded). A docked one sits flush against its side, from the
-   toolbar (or the top) to the bottom. Hiding, a docked card slides to its side and a floating one fades. Glass or
-   solid follows data-panel-glass. Phones keep their own sheet, so everything here is for wider
+   toolbar (or the top) to the bottom. Hiding, a docked card slides to its side and a floating one fades. The card
+   is solid (owner, 2026-12-06: no glass). Phones keep their own sheet, so everything here is for wider
    windows. */
 .panel-dock-bar, .panel-dock-edge, .panel-dock-preview { display: none; }
 
@@ -40,11 +40,6 @@
         background: var(--bg-elevated); box-shadow: var(--shadow-lg);
         visibility: hidden;
     }
-    /* Glass: the view shows through, blurred, behind solid text and images. */
-    body[data-panel-glass='on']:is([data-panel-mode='auto'], [data-panel-mode='float']) .app-main > .experience .experience-detail {
-        background: color-mix(in srgb, var(--bg-elevated) 76%, transparent);
-        -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
-    }
     /* Docked: no border on the window side. */
     body[data-panel-mode='auto'] .app-main > .experience .experience-detail { border-width: 0 1px 0 0; }
     body[data-panel-mode='auto'][data-panel-side='right'] .app-main > .experience .experience-detail { border-width: 0 0 0 1px; }
@@ -58,8 +53,7 @@
         display: flex; left: var(--panel-card-x); top: var(--panel-card-top); width: var(--panel-card-w); height: 36px;
         visibility: hidden;
         border-bottom: 1px solid var(--border-color); border-radius: 0;
-        background: color-mix(in srgb, var(--bg-elevated) 55%, transparent);
-        -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
+        background: var(--bg-elevated);
     }
     body[data-panel-mode='float'] .panel-dock-bar :is([data-act='side'], [data-act='float']),
     body[data-panel-mode='auto'] .panel-dock-bar :is([data-act='dock'], [data-act='float']) { display: none; }
@@ -162,11 +156,6 @@ body:is([data-panel-mode='auto'], [data-panel-mode='float']) .app-main > .experi
 .panel-window__detail { --detail-pad-x: max(20px, calc((100vw - 47rem) / 2)); padding-left: var(--detail-pad-x); padding-right: var(--detail-pad-x); }
 body:is([data-panel-mode='auto'], [data-panel-mode='float']) .app-main > .experience .experience-detail :is(p, li), .panel-window__detail :is(p, li) { max-width: none; }
 
-body[data-panel-glass='off'] .panel-dock-bar { background: var(--bg-elevated) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-@media (prefers-reduced-transparency: reduce) {
-    body[data-panel-mode] .app-main > .experience .experience-detail { background: var(--bg-elevated) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-    .panel-dock-bar { background: var(--bg-elevated) !important; }
-}
 
 @media (prefers-reduced-motion: reduce) {
     .app-main > .experience .experience-detail, .panel-dock-bar { transition: none !important; }
@@ -177,8 +166,8 @@ body.panel-window { margin: 0; height: 100%; overflow: auto; background: var(--b
 /* The controls float in the top corner over the content, so the description has the whole height. */
 .panel-window__bar {
     position: fixed; top: 8px; right: 8px; z-index: 2; display: flex; align-items: center; gap: 2px; padding: 2px;
-    border-radius: var(--radius-md); background: color-mix(in srgb, var(--bg-elevated) 82%, transparent);
-    box-shadow: var(--shadow-sm); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-radius: var(--radius-md); background: var(--bg-elevated);
+    box-shadow: var(--shadow-sm);
 }
 .panel-window__detail { box-sizing: border-box; max-height: none; padding-top: 16px; padding-bottom: 20px; border: 0; }
 /* A narrow window is not a phone: keep the image the phone layout drops. */

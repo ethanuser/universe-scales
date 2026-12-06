@@ -102,14 +102,10 @@ test('closing the card keeps where it is, and the next selection opens it again'
     assert.equal(dock.side, 'right');
 });
 
-test('the card can be glass or solid, remembered', () => {
-    const { dock, body, storage } = load();
-    assert.ok(dock.glass);
-    assert.equal(body.dataset.panelGlass, 'on');
-    dock.setGlass(false);
-    assert.equal(body.dataset.panelGlass, 'off');
-    assert.equal(storage['scale-panel-glass'], 'false');
-    assert.ok(!load({ 'scale-panel-glass': 'false' }).dock.glass);
+test('the card is solid: no glass setting', () => {
+    const { dock, body } = load();
+    assert.equal(dock.setGlass, undefined);
+    assert.equal(body.dataset.panelGlass, undefined);
 });
 
 test('phones keep their sheet: selections do not slide a panel in', () => {
