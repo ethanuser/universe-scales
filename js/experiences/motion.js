@@ -356,6 +356,7 @@
             if (disposed) return;
             ctx.stage.replaceChildren();
             modelStage?.begin();
+            if (modelStage?.registryReady) modelStage.focus(ctx.item);
             if (translating) {
                 renderLinear(time);
                 return;
