@@ -1211,11 +1211,15 @@ body[data-experience='interactive'] .experience-live { margin: 0; padding: 8px 1
 .item-interactive.is-past .ix-window-label { color: var(--ix-red); }
 .item-interactive .ix-axis-title { margin-top: 8px; text-align: center; color: var(--ix-dim); }
 .item-interactive[data-interactive='planck-probe'] .item-interactive__readout { margin-top: 14px; row-gap: 4px; }
-.item-interactive .ix-hint { margin: 2px 0 0; text-align: center; color: var(--ix-dim); font-size: 0.95em; }
+.item-interactive .ix-controls { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 4px; }
+.item-interactive .ix-hint { color: var(--ix-dim); font-size: 0.95em; }
+.item-interactive .ix-play { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ix-ink); cursor: pointer; transition: background 120ms ease; }
+.item-interactive .ix-play:hover { background: color-mix(in srgb, var(--ix-ink) 8%, transparent); }
+.item-interactive .ix-play:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 1px; }
+.item-interactive .ix-play svg { width: 16px; height: 16px; }
 .item-interactive .ix-handle { cursor: grab; outline: none; }
 .item-interactive .ix-handle.is-dragging { cursor: grabbing; }
 .item-interactive .ix-handle__hit { fill: transparent; }
 .item-interactive .ix-handle .ix-dot { transition: r 120ms ease; }
 .item-interactive .ix-handle:hover .ix-dot, .item-interactive .ix-handle.is-dragging .ix-dot { r: 7; }
 .item-interactive .ix-handle:focus-visible .ix-handle__hit { fill: none; stroke: var(--accent-color); stroke-width: 1.5; }
-.item-interactive.is-playing .ix-hint { visibility: hidden; }
