@@ -90,7 +90,9 @@ More `facts:` fields used by the rewritten items:
   links for jargon that a reader may need defined (they go to a definition page).
 - Numbers with units in the prose go in a quantity token, `[[1.6e-35 m]]`, so they follow the
   number format chosen in Options (Powers, Scientific, Words, Prefixes) with as many significant
-  figures as written. Years and counts that are words stay plain text. Derivation LaTeX stays as
+  figures as written. A concise uncertainty is kept, `[[1.616255(18)e-35 m]]`; compound units
+  use `^`, `[[6.67430(15)e-11 m^3 kg^-1 s^-2]]`. Citation `figure:` lines use the same tokens.
+  Years and counts that are words stay plain text. Derivation LaTeX stays as
   written.
 - `measurements:` data a figure plots, for example the proton radius determinations (`label`,
   `year`, `value_fm`, `sigma_fm`, ...).

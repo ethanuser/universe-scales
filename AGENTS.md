@@ -225,6 +225,11 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   Figure sources (facts.interactive_sources) are numbered after the citations, listed in
   Sources, and shown as superscripts on the part named by `for:` (data-cite-for in the figure).
   The Planck figure plays and loops while in view; a reader's pause, drag or key holds it.
+- Citation numbers (owner, 2026-12-05): citation `figure:` lines use `[[value unit]]` tokens too,
+  typeset by MathJax in the Options number format. Tokens keep every written figure and a
+  concise uncertainty (`[[1.616255(18)e-35 m]]`). Under Prefixes a simple unit takes the prefix
+  (beyond yocto/yotta the rest is a power of ten); a compound unit (`m^3 kg^-1 s^-2`, `m/s`,
+  `J s`) keeps its unit and writes the number in powers of ten (formatQuantity, `exact`).
 
 ## 2026-12-04 description panel modes (Claude)
 
