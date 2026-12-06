@@ -89,7 +89,12 @@
         rows.push(head);
         if (source.title) rows.push(el('div', 'evidence-title', source.title));
         if (source.quote) rows.push(el('q', 'evidence-quote', source.quote));
-        else if (source.figure) rows.push(el('div', 'evidence-figure', source.figure));
+        else if (source.figure) {
+            // Numbers written as [[value unit]] follow the number format in Options, typeset.
+            const figure = el('div', 'evidence-figure', source.figure);
+            root.app?.formatProseQuantities?.(figure);
+            rows.push(figure);
+        }
         return rows;
     }
 

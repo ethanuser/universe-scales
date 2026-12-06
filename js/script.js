@@ -838,9 +838,36 @@ class UniversalScales {
     // A value in a named unit, in the chosen number notation (Options): { html, tex, plain }.
     // html is a UnitMath placeholder (typeset with hydrate), tex feeds UnitMath.show, plain is text.
     // Used by figures and by [[value unit]] tokens in prose, so every number follows the setting.
-    formatQuantity(value, symbol = '', precision = 2) {
+    formatQuantity(value, symbol = '', precision = 2, { uncertainty = '', exact = false } = {}) {
         let numberHTML, unitSymbol = symbol;
-        if (this.notationMode === 'si') {
+        // Written quantities (exact) keep every figure. Under Prefixes, a simple unit takes the
+        // prefix itself (past yotta or yocto the rest is a power of ten); a compound unit such as
+        // m³ kg⁻¹ s⁻² cannot carry one, so its number is written in powers of ten.
+        const compound = /[\s/^·*²³⁻¹⁰⁴⁵⁶⁷⁸⁹]/.test(String(symbol).trim());
+        const powers = (number, figures) => {
+            const exp = Math.floor(Math.log10(Math.abs(number)));
+            let m = number / 10 ** exp, e = exp;
+            if (Math.abs(Number(m.toPrecision(figures))) >= 10) { m /= 10; e += 1; }
+            const mantissa = m.toPrecision(figures);
+            return e === 0 ? mantissa : this.formatMathematicalHTML('', mantissa, e).replace('×', ' × ').replace(/<sup>-/, '<sup>−');
+        };
+        if (exact && this.notationMode === 'si' && Number.isFinite(value) && value !== 0) {
+            const figures = precision + 1;
+            const unit = compound || !symbol ? null : (this.formatter.parsePrefixedUnit?.(symbol) || { prefixExponent: 0, baseSymbol: symbol, power: 1 });
+            if (!unit || unit.power !== 1) {
+                numberHTML = powers(value, figures);
+            } else {
+                const base = value * 10 ** unit.prefixExponent;
+                const e3 = Math.max(-24, Math.min(24, Math.floor(Math.log10(Math.abs(base)) / 3) * 3));
+                const prefix = NumberFormatter.SI_PREFIXES.find(entry => entry.exponent === e3) || { symbol: '' };
+                const scaled = base / 10 ** e3;
+                const plain = scaled.toPrecision(figures);
+                numberHTML = /e/.test(plain) ? powers(scaled, figures) : plain;
+                unitSymbol = `${prefix.symbol}${unit.baseSymbol}`;
+            }
+        } else if (this.notationMode === 'si' && compound && Number.isFinite(value) && value !== 0) {
+            numberHTML = powers(value, precision + 1);
+        } else if (this.notationMode === 'si') {
             const text = symbol ? this.formatter.formatSIValue(value, symbol, precision) : this.formatter.formatSINumber(value, precision);
             const space = text.indexOf(' ');
             numberHTML = this.escapeHtml(space < 0 ? text : text.slice(0, space));
@@ -849,6 +876,8 @@ class UniversalScales {
             const formatted = this.formatNumber(value, precision, true);
             numberHTML = this.notationMode === 'mathematical' ? formatted : this.escapeHtml(formatted);
         }
+        // Concise uncertainty, 1.616255(18): after the last digit of the mantissa.
+        if (uncertainty) numberHTML = numberHTML.replace(/^([^\d]*[\d.,\u2009 ]*\d)/, `$1(${uncertainty})`);
         const plainNumber = numberHTML.replace(/<sup>(.*?)<\/sup>/g, '^$1').replace(/<[^>]+>/g, '')
             .replace(/&amp;/g, '&').replace(/&lt;/g, '<');
         const plain = unitSymbol ? `${plainNumber} ${unitSymbol}` : plainNumber;
@@ -859,13 +888,14 @@ class UniversalScales {
 
     // [[1.6e-35 m]] in a description: the value and unit, shown in the chosen notation with as
     // many significant figures as were written.
+    // A written uncertainty in brackets is kept: [[1.616255(18)e-35 m]].
     proseQuantity(token) {
-        const match = String(token).trim().match(/^([-+]?\d[\d,]*(?:\.\d+)?(?:[eE][-+]?\d+)?)(?:\s+(.+))?$/);
+        const match = String(token).trim().match(/^([-+]?\d[\d,]*(?:\.\d+)?)(?:\((\d+)\))?([eE][-+]?\d+)?(?:\s+(.+))?$/);
         if (!match) return null;
-        const written = match[1].replace(/,/g, '');
-        const mantissa = written.replace(/[eE].*$/, '').replace(/^[-+]/, '').replace('.', '').replace(/^0+/, '');
+        const written = match[1].replace(/,/g, '') + (match[3] || '');
+        const mantissa = match[1].replace(/,/g, '').replace(/^[-+]/, '').replace('.', '').replace(/^0+/, '');
         const figures = Math.max(1, mantissa.length);
-        return this.formatQuantity(Number(written), match[2] || '', figures - 1);
+        return this.formatQuantity(Number(written), match[4] || '', figures - 1, { uncertainty: match[2] || '', exact: true });
     }
     formatProseQuantities(rootEl) {
         if (!rootEl) return;

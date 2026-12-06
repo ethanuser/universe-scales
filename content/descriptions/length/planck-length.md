@@ -12,7 +12,7 @@ facts:
     title: 'CODATA recommended values of the fundamental physical constants: 2022'
     url: https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf#page=45
     locator: Table XXXIII, Universal, p. 025002-45
-    figure: The Planck length is 1.616 255(18) × 10⁻³⁵ m and the Planck time is 5.391 247(60) × 10⁻⁴⁴ s. The table lists G = 6.674 30(15) × 10⁻¹¹ m³ kg⁻¹ s⁻², with exact values for h, ℏ and c.
+    figure: 'The Planck length is [[1.616255(18)e-35 m]] and the Planck time is [[5.391247(60)e-44 s]]. The table lists G = [[6.67430(15)e-11 m^3 kg^-1 s^-2]], with exact values for h, ℏ and c.'
   - id: 2
     tier: standard
     publisher: BIPM
@@ -20,7 +20,7 @@ facts:
     title: The International System of Units (SI), 9th edition, version 4.01
     url: https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf/2d2b50bf-f2b4-9661-f402-5f9d66e4b507?download=true&t=1780410776583&version=7.0#page=14
     locator: §2.2, Table 1, printed p. 124
-    figure: The SI fixes the speed of light in vacuum at 299 792 458 m/s and the Planck constant at 6.626 070 15 × 10⁻³⁴ J s.
+    figure: 'The SI fixes the speed of light in vacuum at [[299792458 m/s]] and the Planck constant at [[6.62607015e-34 J s]].'
   - id: 3
     tier: primary
     publisher: Annalen der Physik
@@ -28,7 +28,7 @@ facts:
     title: Ueber irreversible Strahlungsvorgänge
     url: https://uni-tuebingen.de/fileadmin/Uni_Tuebingen/Fakultaeten/MathePhysik/Institute/IAP/Forschung/MOettel/Geburt_QM/planck_AnnPhys_306_69_1900.pdf#page=54
     locator: Max Planck, §26, Natürliche Maasseinheiten, printed p. 122, university-hosted scan
-    figure: Planck lists a natural unit of length of 4.13 × 10⁻³³ cm alongside natural units of mass, time and temperature.
+    figure: 'Planck lists a natural unit of length of [[4.13e-33 cm]] alongside natural units of mass, time and temperature.'
   - id: 4
     tier: review
     publisher: Living Reviews in Relativity
@@ -52,7 +52,7 @@ facts:
     title: proton rms charge radius
     url: https://physics.nist.gov/cgi-bin/cuu/Value?rp
     locator: 2022 CODATA recommended value
-    figure: The proton rms charge radius is 8.4075(64) × 10⁻¹⁶ m.
+    figure: 'The proton rms charge radius is [[8.4075(64)e-16 m]].'
   derivation:
   - say: Start with three constants. $\hbar$ ("h-bar") is Planck's constant divided by $2\pi$ and sets the size of quantum effects, $G$ sets the strength of gravity, and $c$ is the speed of light.
     tex: \begin{aligned}\hbar &= 1.054\,571\,817\times10^{-34}\ \mathrm{J\,s}\\ G &= 6.674\,30\times10^{-11}\ \mathrm{m^3\,kg^{-1}\,s^{-2}}\\ c &= 2.997\,924\,58\times10^{8}\ \mathrm{m\,s^{-1}}\end{aligned}
