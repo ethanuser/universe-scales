@@ -75,7 +75,10 @@ More `facts:` fields used by the rewritten items:
   `js/interactives/length-pilot.js`). A figure shows meaning, mechanism or variation, never the
   size the explorer already shows.
 - `interactive_sources:` the sources behind the figure and its caption, same fields as
-  `citations`, shown as a row of links under the figure.
+  `citations`. They are numbered after the citations, listed in Sources, and shown in the
+  figure as superscripts that open in place. `for:` names the part of the figure a source
+  supports (an element the figure marks `data-cite-for`, e.g. `wave`, `hole`, `lhc`); without it
+  the superscript goes after the figure's last label.
 - `derivation:` may also be worked steps, each `{say, tex, cite}`: a plain sentence (inline `$math$`
   allowed), a display equation (use `aligned` with one step per row so it fits a narrow card), and
   the citation numbers it uses. Planck length is the example.

@@ -35,7 +35,7 @@
     // are the controls: drag either one, or use the arrow keys on it. It plays one sweep the
     // first time it scrolls into view (not with reduced motion). All text is HTML over the SVG,
     // so it stays the card's size however wide the card is.
-    const played = new Set();   // a figure plays once per page view, not on every panel rebuild
+    const paused = new Set();   // items whose figure the reader paused, for this page view
     IX.register('planck-probe', (fig, { item, app, svg, s, readout, math, tex, sciTex, sci }) => {
         const W = 260, H = 118;
         const stage = document.createElement('div');
@@ -95,9 +95,9 @@
         }
         const lP = log10(Math.sqrt(C.hbar * C.G / C.c ** 3));
         const lhc = log10(C.h * C.c / (13.6e3 * C.GeV));
-        for (const [e, text] of [[lP, 'Planck length'], [lhc, 'LHC']]) {
+        for (const [e, text, key] of [[lP, 'Planck length', 'planck'], [lhc, 'LHC', 'lhc']]) {
             s(view, 'line', { x1: X(e), x2: X(e), y1: ay - 6, y2: ay, class: 'ix-landmark' });
-            label(X(e), ay - 8, text, 'ix-landmark-label');
+            label(X(e), ay - 8, text, 'ix-landmark-label').dataset.citeFor = key;
         }
         const title = document.createElement('div');
         title.className = 'ix-axis-title';
@@ -127,8 +127,8 @@
         controls.append(playButton, hint);
         fig.append(controls);
         const out = readout(fig);
-        out.innerHTML = '<span class="ix-k"><i class="ix-swatch ix-swatch--wave"></i>Size you want to see</span><span class="ix-v"></span>'
-            + '<span class="ix-k"><i class="ix-swatch ix-swatch--hole"></i>Black hole it would make</span><span class="ix-v"></span>';
+        out.innerHTML = '<span class="ix-k" data-cite-for="wave"><i class="ix-swatch ix-swatch--wave"></i>Size you want to see</span><span class="ix-v"></span>'
+            + '<span class="ix-k" data-cite-for="hole"><i class="ix-swatch ix-swatch--hole"></i>Black hole it would make</span><span class="ix-v"></span>';
         out.removeAttribute('aria-live');
         const [waveOut, holeOut] = out.querySelectorAll('.ix-v');
 
@@ -170,7 +170,9 @@
             playing = true;
             showButton();
             const begin = current <= -35 ? -19 : current;
-            const legs = [[begin, -35.4, 4200 * (begin + 35.4) / 16.4], [-35.4, -35.4, 1400], [-35.4, -19, 1800]];
+            // In from where it is, hold at the black hole, back out to the LHC, rest, and again.
+            const loop = [[-19, -35.4, 4200], [-35.4, -35.4, 1400], [-35.4, -19, 1800], [-19, -19, 900]];
+            const legs = [[begin, -35.4, 4200 * (begin + 35.4) / 16.4], ...loop.slice(1)];
             let leg = 0, t0 = performance.now();
             const tick = now => {
                 if (!playing) return;
@@ -179,12 +181,18 @@
                 set(a + (b - a) * ease(t));
                 if (t < 1) { anim = requestAnimationFrame(tick); return; }
                 leg += 1; t0 = now;
-                if (leg < legs.length) anim = requestAnimationFrame(tick);
-                else stop();
+                if (leg >= legs.length) { legs.splice(0, legs.length, ...loop); leg = 0; }
+                anim = requestAnimationFrame(tick);
             };
             anim = requestAnimationFrame(tick);
         };
-        playButton.addEventListener('click', () => (playing ? stop() : play()));
+        // A pause by the reader (the button, a drag or a key) holds for this item until they
+        // press play again; otherwise it plays whenever it is in view.
+        const pauseByReader = () => { paused.add(item?.name); stop(); };
+        playButton.addEventListener('click', () => {
+            if (playing) pauseByReader();
+            else { paused.delete(item?.name); play(); }
+        });
         showButton();
 
         const toView = event => {
@@ -194,7 +202,7 @@
         };
         for (const [g, wave] of [[hWave, true], [hHole, false]]) {
             g.addEventListener('pointerdown', event => {
-                stop();
+                pauseByReader();
                 event.preventDefault();
                 g.setPointerCapture(event.pointerId);
                 g.classList.add('is-dragging');
@@ -212,28 +220,25 @@
             g.addEventListener('keydown', event => {
                 const step = event.shiftKey ? 2 : 0.5;
                 const dir = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[event.key];
-                if (dir) { stop(); event.preventDefault(); set(current + (wave ? dir : -dir) * step); }
+                if (dir) { pauseByReader(); event.preventDefault(); set(current + (wave ? dir : -dir) * step); }
                 if (event.key === 'Home' || event.key === 'End') {
-                    stop(); event.preventDefault();
+                    pauseByReader(); event.preventDefault();
                     set((event.key === 'Home') === wave ? eMin : eMax);
                 }
             });
         }
         set(current);
 
-        // It plays once by itself the first time it is seen (once per page view, not with
-        // reduced motion).
+        // It plays and loops by default while it is in view (not with reduced motion), and rests
+        // while scrolled away.
         const reduce = root.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        if (!reduce && 'IntersectionObserver' in root && !played.has(item?.name)) {
-            let touched = false;
-            fig.addEventListener('pointerdown', () => { touched = true; }, { once: true });
+        if (!reduce && 'IntersectionObserver' in root) {
             const seen = new IntersectionObserver(entries => {
-                if (!entries.some(entry => entry.isIntersecting)) return;
-                seen.disconnect();
-                if (touched || played.has(item?.name)) return;
-                played.add(item?.name);
-                setTimeout(() => { if (!touched && !playing) play(); }, 350);
-            }, { threshold: 0.6 });
+                if (!fig.isConnected) { seen.disconnect(); stop(); return; }
+                const visible = entries.some(entry => entry.isIntersecting);
+                if (visible && !playing && !paused.has(item?.name)) play();
+                else if (!visible && playing) stop();
+            }, { threshold: 0.25 });
             requestAnimationFrame(() => seen.observe(fig));
         }
     });
