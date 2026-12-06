@@ -29,7 +29,7 @@ NAMES = sorted({
     # item evidence: derivation, sources, assumptions
     'sigma', 'library', 'box', 'file-text',
     # item interactives
-    'play', 'pause', 'rotate-ccw',
+    'play', 'pause', 'rotate-ccw', 'corner-up-left',
     # options and links
     'sun', 'moon', 'monitor', 'music', 'volume-2', 'volume-x', 'keyboard', 'pencil', 'link',
     'message-square', 'code', 'coffee',

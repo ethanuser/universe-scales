@@ -765,6 +765,7 @@
                 for (const fold of bar.folds) this.app.typesetMathIfReady(fold);
             }
             evidence?.install(this.detail);
+            evidence?.restoreOpen?.(this.detail);
             this.detail.scrollTop = 0;
         }
         detailThumbnail(item) {

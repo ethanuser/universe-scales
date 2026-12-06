@@ -1223,3 +1223,27 @@ body[data-experience='interactive'] .experience-live { margin: 0; padding: 8px 1
 .item-interactive .ix-handle .ix-dot { transition: r 120ms ease; }
 .item-interactive .ix-handle:hover .ix-dot, .item-interactive .ix-handle.is-dragging .ix-dot { r: 7; }
 .item-interactive .ix-handle:focus-visible .ix-handle__hit { fill: none; stroke: var(--accent-color); stroke-width: 1.5; }
+
+/* Back from a source: after a superscript jumps to Sources, this floats at the bottom of the
+   panel and scrolls back to the superscript (item-evidence.js showBack). */
+.evidence-back {
+    position: sticky; bottom: 12px; z-index: 5;
+    display: flex; align-items: center; gap: 6px;
+    width: max-content; margin: 8px 0 0 auto; padding: 6px 12px 6px 9px;
+    border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+    background: var(--bg-primary); color: var(--text-primary); box-shadow: var(--shadow-md);
+    font: inherit; font-size: 0.82rem; cursor: pointer;
+    animation: evidence-back-in 0.22s ease-out;
+}
+.evidence-back:hover { background: color-mix(in srgb, var(--text-primary) 6%, var(--bg-primary)); }
+.evidence-back svg { width: 15px; height: 15px; }
+@keyframes evidence-back-in { from { opacity: 0; transform: translateY(6px); } }
+[data-source-ref].is-pointed { animation: evidence-point 1.6s ease-out; border-radius: 3px; }
+@media (prefers-reduced-motion: reduce) { .evidence-back { animation: none; } }
+
+/* Links you have already opened turn purple. */
+:root { --link-visited: #7046b8; }
+[data-theme='dark'] { --link-visited: #b99cf0; }
+.experience-detail a[href^="http"]:visited,
+.experience-attribution a[href^="http"]:visited,
+.evidence-box a[href^="http"]:visited { color: var(--link-visited); }
