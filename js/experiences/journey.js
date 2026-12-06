@@ -167,6 +167,7 @@
     // position whose distance from the center is proportional to its own size, so at
     // any zoom the objects near the camera's scale form a ring, smaller ones converge
     // toward the center and larger ones wait offscreen. Only the zoom changes.
+    // The smallest object sits exactly at the center.
     const RADIAL_SIZE = 150;               // px drawn for an object as large as the camera length
     const RADIAL_CENTER_Y = 250;
     const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
@@ -220,7 +221,10 @@
             // Only objects within a factor of 60 in size can be seen together; larger ones placed first
             // (near a container's size) are far too big to collide with this one at its scale.
             const neighbors = placed.filter(other => other.size >= size / 60 && other.size <= size * 60 && !other.container);
-            let chosen = contained && index === largest ? { x: 0, y: 0 } : null;
+            // The smallest object (the Planck length, for lengths) sits at the very center, where
+            // everything else converges on the way in.
+            let chosen = (contained && index === largest) || (index === sorted[0] && items.length > 1)
+                ? { x: 0, y: 0 } : null;
             // Inside a container every object, label included, stays within its outline.
             const limit = contained && index !== largest ? 0.47 * sizes[largest] : Infinity;
             const farthest = (x, y) => Math.max(...[y + size * box.top, y - size * box.bottom].map(cy =>

@@ -41,7 +41,7 @@ units:
   conversion_factor: 60.0
   description: RPM gives an intuitive view of rotating machinery and cyclic motion.
 required_min_items: 24
-preferred_target_items: 50
+preferred_target_items: 54
 preferred_max_items: 80
 selection_bin_count: 24
 description_format: markdown
@@ -50,69 +50,17 @@ frontend_group: fields
 frontend_group_label: Fields, Waves & Radiation
 frontend_order: 510
 items:
-- id: obs:frequency:scenario-frequency-inverse-age-of-universe
-  name: Inverse age of the universe
-  value: 2.285e-18
-  description: If the age of the universe were treated as one period, this is the corresponding frequency.
-  description_format: markdown
-  summary_short: If the age of the universe were treated as one period, this is the corresponding frequency.
-  description_medium: If the age of the universe were treated as one period, this is the corresponding frequency.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Inverse age of the universe
-    ingest_source: dataset/raw/curated/frequency.json
-    source_trace:
-      conversion_note: 1 year converted to seconds before taking the reciprocal.
-      derivation_note: frequency = 1 / period
-      method: derived
-      original_value_text: '2.285e-18'
-      source_basis: Frequency computed as one divided by the reported age.
-      source_unit: years
-      source_url: https://en.wikipedia.org/wiki/Age_of_the_universe
-      source_value_text: 13.8 billion years
-  source: https://en.wikipedia.org/wiki/Age_of_the_universe
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-age-of-the-universe
-    url: https://en.wikipedia.org/wiki/Age_of_the_universe
-    title: Age of the universe
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-frequency-json
-    url: repo://dataset/raw/curated/frequency.json
-    title: dataset/raw/curated/frequency.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: derived
-  qualifiers:
-    derivation: frequency = 1 / period
-    measurement: inverse of elapsed time
 - id: obs:frequency:entity-galactic-year
   name: Galactic year
   value: 1.378e-16
-  description: Frequency corresponding to the Sun taking about 230 million years to orbit the Milky Way once.
+  description: The Sun and its planets take about 230 million years to make one circuit around the Milky Way's center. The orbit takes that long even though the solar system is moving at roughly 830,000 kilometers an hour. At today's pace, just twenty of these circuits would span the solar system's entire 4.6-billion-year history.
   description_format: markdown
-  summary_short: Frequency corresponding to the Sun taking about 230 million years to orbit the Milky Way once.
-  description_medium: Frequency corresponding to the Sun taking about 230 million years to orbit the Milky Way once.
+  summary_short: The rate at which the solar system circles the center of the Milky Way.
+  description_medium: The Sun and its planets take about 230 million years to make one circuit around the Milky Way's center. The orbit takes that long even though the solar system is moving at roughly 830,000 kilometers an hour. At today's pace, just twenty of these circuits would span the solar system's entire 4.6-billion-year history.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -120,21 +68,23 @@ items:
     canonical_name: Galactic year
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
+      conversion_note: Use a Julian year of 365.25 days and 86,400 seconds per day, then take the reciprocal.
       derivation_note: frequency = 1 / period
       method: derived
       original_value_text: '1.378e-16'
-      source_basis: Frequency computed as one orbit per galactic year.
+      source_basis: NASA estimates the time for the solar system to orbit the galactic center at about 230 million years.
+      source_locator: Introduction
       source_unit: years
-      source_url: https://en.wikipedia.org/wiki/Galactic_year
-      source_value_text: 230 million years
-  source: https://en.wikipedia.org/wiki/Galactic_year
+      source_url: https://science.nasa.gov/solar-system/solar-system-facts/
+      source_value_text: about 230 million years per orbit
+  source: https://science.nasa.gov/solar-system/solar-system-facts/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-galactic-year
-    url: https://en.wikipedia.org/wiki/Galactic_year
-    title: Galactic year
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-science-nasa-gov-solar-system-solar-system-facts
+    url: https://science.nasa.gov/solar-system/solar-system-facts/
+    title: solar-system-facts
+    publisher: NASA
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -153,17 +103,122 @@ items:
   qualifiers:
     derivation: frequency = 1 / period
     measurement: Milky Way orbital frequency
-- id: obs:frequency:entity-solar-cycle
-  name: Solar cycle
-  value: 2.882e-09
-  description: Frequency corresponding to the Sun's roughly 11-year activity cycle.
+- id: obs:frequency:entity-earth-orbit-eccentricity-cycle
+  name: Earth orbit eccentricity cycle
+  value: 7.824e-14
+  description: The shape of Earth's orbit changes slowly as the planets tug on one another. A rhythm of about 405,000 years in its [eccentricity](https://science.nasa.gov/science-research/earth-science/climate-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/), or departure from a circle, is linked to the motions of Venus and Jupiter. Geologists have traced this rhythm in layers of ancient lake sediment, where it helps them count time between rocks they can date independently.
   description_format: markdown
-  summary_short: Frequency corresponding to the Sun's roughly 11-year activity cycle.
-  description_medium: Frequency corresponding to the Sun's roughly 11-year activity cycle.
+  summary_short: A long cycle in how nearly circular Earth’s orbit is.
+  description_medium: The shape of Earth's orbit changes slowly as the planets tug on one another. A rhythm of about 405,000 years in its [eccentricity](https://science.nasa.gov/science-research/earth-science/climate-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/), or departure from a circle, is linked to the motions of Venus and Jupiter. Geologists have traced this rhythm in layers of ancient lake sediment, where it helps them count time between rocks they can date independently.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Earth orbit eccentricity cycle
+    ingest_source: dataset/raw/curated/frequency.json
+    source_trace:
+      conversion_note: Use a Julian year of 365.25 days and 86,400 seconds per day, then take the reciprocal.
+      derivation_note: frequency = 1 / period
+      method: derived
+      original_value_text: '7.824e-14'
+      source_basis: Reciprocal of the long eccentricity period tested by Kent and colleagues.
+      source_unit: years
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6004457/
+      source_value_text: 405,000 years
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC6004457/
+  source_count: 2
+  sources:
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc6004457
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6004457/
+    title: PMC6004457
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-frequency-json
+    url: repo://dataset/raw/curated/frequency.json
+    title: dataset/raw/curated/frequency.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    derivation: frequency = 1 / period
+    measurement: long Jupiter–Venus eccentricity cycle
+- id: obs:frequency:entity-halleys-comet
+  name: Halley's Comet return
+  value: 4.1695e-10
+  description: 1P/Halley returns to the inner Solar System about once every 76 years, so its orbital recurrence is extraordinarily slow beside Earth's yearly orbit. The interval varies because planetary gravity perturbs the comet's long, stretched path; 76 years is NASA's average, not a metronomic schedule. Here frequency means one completed orbit per period, not the comet's speed along the orbit at any instant.
+  description_format: markdown
+  summary_short: Reciprocal of NASA's average 76-year orbital period for 1P/Halley, a comet that returns to the inner Solar System.
+  description_medium: 1P/Halley returns to the inner Solar System about once every 76 years, so its orbital recurrence is extraordinarily slow beside Earth's yearly orbit. The interval varies because planetary gravity perturbs the comet's long, stretched path; 76 years is NASA's average, not a metronomic schedule. Here frequency means one completed orbit per period, not the comet's speed along the orbit at any instant.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Halley's Comet return
+    ingest_source: dataset/raw/curated/frequency.json
+    source_trace:
+      conversion_note: One orbit / (76 × 31,557,600 seconds per Julian year) = 4.1695 × 10^-10 Hz.
+      derivation_note: frequency = 1 / period
+      method: derived
+      original_value_text: '4.1695e-10'
+      source_basis: NASA describes 1P/Halley's orbital period as averaging 76 Earth years. The plotted rate is one completed orbit per 76 Julian years.
+      source_locator: 1P/Halley, orbital period
+      source_unit: years
+      source_url: https://science.nasa.gov/solar-system/comets/1p-halley/
+      source_value_text: about 76 Earth years per orbit
+  source: https://science.nasa.gov/solar-system/comets/1p-halley/
+  source_count: 2
+  sources:
+  - id: src:https-science-nasa-gov-solar-system-comets-1p-halley
+    url: https://science.nasa.gov/solar-system/comets/1p-halley/
+    title: 1p-halley
+    publisher: NASA
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-frequency-json
+    url: repo://dataset/raw/curated/frequency.json
+    title: dataset/raw/curated/frequency.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    derivation: frequency = 1 / period
+    measurement: return frequency
+- id: obs:frequency:entity-solar-cycle
+  name: Solar cycle
+  value: 2.881e-09
+  description: The number of sunspots rises and falls on an irregular rhythm of about 11 years. Near each peak, the Sun's north and south magnetic poles trade places. It takes two sunspot cycles, about 22 years, to restore the original polarity. Eruptions that can produce [space weather](https://www.noaa.gov/explainers/space-weather-storms-from-sun) around Earth are more common near the active part of the cycle.
+  description_format: markdown
+  summary_short: The roughly 11-year rhythm in sunspot activity.
+  description_medium: The number of sunspots rises and falls on an irregular rhythm of about 11 years. Near each peak, the Sun's north and south magnetic poles trade places. It takes two sunspot cycles, about 22 years, to restore the original polarity. Eruptions that can produce [space weather](https://www.noaa.gov/explainers/space-weather-storms-from-sun) around Earth are more common near the active part of the cycle.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -171,21 +226,23 @@ items:
     canonical_name: Solar cycle
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
+      conversion_note: Use a Julian year of 365.25 days and 86,400 seconds per day, then take the reciprocal.
       derivation_note: frequency = 1 / period
       method: derived
-      original_value_text: '2.882e-09'
-      source_basis: Frequency computed from the quoted solar-cycle period.
+      original_value_text: '2.881e-09'
+      source_basis: Representative interval between successive peaks in sunspot counts.
+      source_locator: What Causes Irradiance Variations?
       source_unit: years
-      source_url: https://en.wikipedia.org/wiki/Solar_cycle
-      source_value_text: 11 years
-  source: https://en.wikipedia.org/wiki/Solar_cycle
+      source_url: https://sdo.gsfc.nasa.gov/mission/science/irradiance.php
+      source_value_text: about 11 years between sunspot maxima
+  source: https://sdo.gsfc.nasa.gov/mission/science/irradiance.php
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-solar-cycle
-    url: https://en.wikipedia.org/wiki/Solar_cycle
-    title: Solar cycle
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-sdo-gsfc-nasa-gov-mission-science-irradiance-php
+    url: https://sdo.gsfc.nasa.gov/mission/science/irradiance.php
+    title: irradiance.php
+    publisher: NASA
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -203,18 +260,18 @@ items:
   value_type: derived
   qualifiers:
     derivation: frequency = 1 / period
-    measurement: magnetic activity cycle frequency
+    measurement: sunspot activity cycle frequency
 - id: obs:frequency:entity-earth-orbit-frequency
   name: Earth orbit around the Sun
   value: 3.169e-08
-  description: Frequency of Earth's yearly orbit around the Sun.
+  description: Earth makes one lap around the Sun in just over 365 days when the distant stars are used as the backdrop. This [sidereal year](https://packolkata.imd.gov.in/panchang/en/astronomical-info) is about 20 minutes longer than the average cycle of seasons. Earth's spin axis slowly changes direction, shifting the point in its orbit where an equinox occurs and bringing the next equinox around slightly sooner.
   description_format: markdown
-  summary_short: Frequency of Earth's yearly orbit around the Sun.
-  description_medium: Frequency of Earth's yearly orbit around the Sun.
+  summary_short: Earth completes one orbit relative to the distant stars in about 365.256 days.
+  description_medium: Earth makes one lap around the Sun in just over 365 days when the distant stars are used as the backdrop. This [sidereal year](https://packolkata.imd.gov.in/panchang/en/astronomical-info) is about 20 minutes longer than the average cycle of seasons. Earth's spin axis slowly changes direction, shifting the point in its orbit where an equinox occurs and bringing the next equinox around slightly sooner.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -222,22 +279,24 @@ items:
     canonical_name: Earth orbit around the Sun
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
+      conversion_note: Use 86,400 seconds per day, then take the reciprocal.
       derivation_note: frequency = 1 / period
       method: derived
       original_value_text: '3.169e-08'
-      source_basis: Frequency computed from one revolution per year.
-      source_unit: year
-      source_url: https://en.wikipedia.org/wiki/Orbital_period
-      source_value_text: 1 year
-  source: https://en.wikipedia.org/wiki/Orbital_period
+      source_basis: NASA lists the sidereal orbital period, measured relative to the distant stars.
+      source_locator: Orbital parameters
+      source_unit: days
+      source_url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
+      source_value_text: 365.256 days
+  source: https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-orbital-period
-    url: https://en.wikipedia.org/wiki/Orbital_period
-    title: Orbital period
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-nssdc-gsfc-nasa-gov-planetary-factsheet-earthfact-html
+    url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
+    title: earthfact.html
+    publisher: NASA
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -254,18 +313,18 @@ items:
   value_type: derived
   qualifiers:
     derivation: frequency = 1 / period
-    measurement: orbital frequency
+    measurement: sidereal orbital frequency
 - id: obs:frequency:entity-synodic-month
   name: Synodic month
   value: 3.919e-07
-  description: Frequency corresponding to one full lunar phase cycle.
+  description: About 29 and a half days separate one new moon from the next, on average. A trip around Earth relative to distant stars takes only 27.3 days. During that trip Earth has moved along its own orbit, so the Moon must travel a little farther to regain the alignment with the Sun that produces the same [lunar phase](https://science.nasa.gov/moon/moon-phases/).
   description_format: markdown
-  summary_short: Frequency corresponding to one full lunar phase cycle.
-  description_medium: Frequency corresponding to one full lunar phase cycle.
+  summary_short: A complete lunar phase cycle averages about 29 and a half days.
+  description_medium: About 29 and a half days separate one new moon from the next, on average. A trip around Earth relative to distant stars takes only 27.3 days. During that trip Earth has moved along its own orbit, so the Moon must travel a little farther to regain the alignment with the Sun that produces the same [lunar phase](https://science.nasa.gov/moon/moon-phases/).
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -273,21 +332,23 @@ items:
     canonical_name: Synodic month
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
+      conversion_note: Use 86,400 seconds per day, then take the reciprocal.
       derivation_note: frequency = 1 / period
       method: derived
       original_value_text: '3.919e-07'
-      source_basis: Frequency computed from the synodic month.
+      source_basis: Mean lunar phase period in the Explanatory Supplement to the Astronomical Almanac.
+      source_locator: Table 15.1, Days in Lunation, year 2000
       source_unit: days
-      source_url: https://en.wikipedia.org/wiki/Lunar_month
-      source_value_text: 29.53 days
-  source: https://en.wikipedia.org/wiki/Lunar_month
+      source_url: https://aa.usno.navy.mil/downloads/c15_usb_online.pdf
+      source_value_text: 29.53059 days at J2000
+  source: https://aa.usno.navy.mil/downloads/c15_usb_online.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-lunar-month
-    url: https://en.wikipedia.org/wiki/Lunar_month
-    title: Lunar month
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-aa-usno-navy-mil-downloads-c15-usb-online-pdf
+    url: https://aa.usno.navy.mil/downloads/c15_usb_online.pdf
+    title: c15 usb online.pdf
+    publisher: aa.usno.navy.mil
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -309,14 +370,14 @@ items:
 - id: obs:frequency:entity-circadian-rhythm
   name: Circadian cycle
   value: 1.157e-05
-  description: Frequency corresponding to a once-per-day circadian rhythm.
+  description: Sleepiness and the release of certain hormones wax and wane over about a day. In people, light detected by the eyes helps set a clock in the brain that coordinates rhythms throughout the body. Experiments with [dim light and controlled schedules](https://pmc.ncbi.nlm.nih.gov/articles/PMC61161/) show that the inner clock keeps ticking with a period close to a day even when familiar time cues are weakened.
   description_format: markdown
-  summary_short: Frequency corresponding to a once-per-day circadian rhythm.
-  description_medium: Frequency corresponding to a once-per-day circadian rhythm.
+  summary_short: A day-night cycle of the biological clock, represented by one cycle per 24 hours.
+  description_medium: Sleepiness and the release of certain hormones wax and wane over about a day. In people, light detected by the eyes helps set a clock in the brain that coordinates rhythms throughout the body. Experiments with [dim light and controlled schedules](https://pmc.ncbi.nlm.nih.gov/articles/PMC61161/) show that the inner clock keeps ticking with a period close to a day even when familiar time cues are weakened.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -324,21 +385,22 @@ items:
     canonical_name: Circadian cycle
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
+      conversion_note: Use 3,600 seconds per hour, then take the reciprocal.
       derivation_note: frequency = 1 / period
       method: derived
       original_value_text: '1.157e-05'
-      source_basis: Frequency computed from a 24-hour cycle.
+      source_basis: A 24-hour representative period for a biological clock synchronized to the day-night cycle.
       source_unit: hours
-      source_url: https://en.wikipedia.org/wiki/Circadian_rhythm
-      source_value_text: 24 hours
-  source: https://en.wikipedia.org/wiki/Circadian_rhythm
+      source_url: https://www.nigms.nih.gov/education/fact-sheets/Pages/circadian-rhythms
+      source_value_text: about 24 hours
+  source: https://www.nigms.nih.gov/education/fact-sheets/Pages/circadian-rhythms
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-circadian-rhythm
-    url: https://en.wikipedia.org/wiki/Circadian_rhythm
-    title: Circadian rhythm
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-nigms-nih-gov-education-fact-sheets-pages-circadian-rhythms
+    url: https://www.nigms.nih.gov/education/fact-sheets/Pages/circadian-rhythms
+    title: circadian-rhythms
+    publisher: www.nigms.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -359,15 +421,15 @@ items:
     measurement: daily biological rhythm
 - id: obs:frequency:entity-semidiurnal-tide
   name: Semidiurnal tide
-  value: 2.237e-05
-  description: Frequency corresponding to a semidiurnal tide, about one cycle every 12.4 hours.
+  value: 2.236e-05
+  description: The main twice-daily lunar tide repeats about every 12 hours and 25 minutes, just over half a solar day. Earth's next turn toward the Moon takes a little extra time because the Moon moves along its orbit as Earth spins. Tide predictions add this [lunar component](https://tidesandcurrents.noaa.gov/publications/Understanding_Tides_by_Steacy_finalFINAL11_30.pdf) to other cycles, including ones driven by the Sun, so the time between actual high tides varies by place and date.
   description_format: markdown
-  summary_short: Frequency corresponding to a semidiurnal tide, about one cycle every 12.4 hours.
-  description_medium: Frequency corresponding to a semidiurnal tide, about one cycle every 12.4 hours.
+  summary_short: The principal lunar tide repeats roughly every 12 hours and 25 minutes.
+  description_medium: The main twice-daily lunar tide repeats about every 12 hours and 25 minutes, just over half a solar day. Earth's next turn toward the Moon takes a little extra time because the Moon moves along its orbit as Earth spins. Tide predictions add this [lunar component](https://tidesandcurrents.noaa.gov/publications/Understanding_Tides_by_Steacy_finalFINAL11_30.pdf) to other cycles, including ones driven by the Sun, so the time between actual high tides varies by place and date.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -375,21 +437,23 @@ items:
     canonical_name: Semidiurnal tide
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
-      derivation_note: frequency = 1 / period
+      conversion_note: Divide degrees per hour by 360 degrees per cycle and by 3,600 seconds per hour.
+      derivation_note: frequency = tidal phase speed / 360 degrees per cycle, with time in seconds
       method: derived
-      original_value_text: '2.237e-05'
-      source_basis: Frequency computed from the semidiurnal tidal period.
-      source_unit: hours
-      source_url: https://en.wikipedia.org/wiki/Tide
-      source_value_text: 12.42 hours
-  source: https://en.wikipedia.org/wiki/Tide
+      original_value_text: '2.236e-05'
+      source_basis: Use the speed of M2, the principal lunar semidiurnal tidal constituent, from NOAA’s table.
+      source_locator: First row, M2, Speed
+      source_unit: degrees per hour
+      source_url: https://tidesandcurrents.noaa.gov/harcon.html?id=9451853
+      source_value_text: 28.984104 degrees of phase per hour
+  source: https://tidesandcurrents.noaa.gov/harcon.html?id=9451853
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-tide
-    url: https://en.wikipedia.org/wiki/Tide
-    title: Tide
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-tidesandcurrents-noaa-gov-harcon-html-id-9451853
+    url: https://tidesandcurrents.noaa.gov/harcon.html?id=9451853
+    title: harcon.html
+    publisher: tidesandcurrents.noaa.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -406,19 +470,19 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    derivation: frequency = 1 / period
-    measurement: tidal cycle frequency
+    derivation: frequency = tidal phase speed / 360 degrees per cycle, with time in seconds
+    measurement: principal lunar semidiurnal component (M2)
 - id: obs:frequency:scenario-frequency-minute-hand
   name: Minute hand revolution
   value: 0.0002778
-  description: A minute hand completes one full turn per hour.
+  description: An ordinary clock's minute hand completes one circuit of the dial in an hour. In a mechanical clock, a gear train called the motion work passes that rotation to the hour hand at one-twelfth the speed. Both hands can share the same center because the hour hand is mounted on a sleeve that turns around the minute hand's shaft.
   description_format: markdown
-  summary_short: A minute hand completes one full turn per hour.
-  description_medium: A minute hand completes one full turn per hour.
+  summary_short: The minute hand of a conventional clock completes one turn per hour.
+  description_medium: An ordinary clock's minute hand completes one circuit of the dial in an hour. In a mechanical clock, a gear train called the motion work passes that rotation to the hour hand at one-twelfth the speed. Both hands can share the same center because the hour hand is mounted on a sleeve that turns around the minute hand's shaft.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -426,21 +490,23 @@ items:
     canonical_name: Minute hand revolution
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
+      conversion_note: Use 3,600 seconds per hour, then take the reciprocal.
       derivation_note: frequency = 1 / period
       method: derived
       original_value_text: '0.0002778'
-      source_basis: Frequency computed from one revolution every hour.
+      source_basis: The American Watchmakers-Clockmakers Institute identifies the center shaft as turning once per hour.
+      source_locator: A Practical Course in Clock Repair, Motion Work
       source_unit: hours
-      source_url: https://en.wikipedia.org/wiki/Clock
-      source_value_text: 1 hour per revolution
-  source: https://en.wikipedia.org/wiki/Clock
+      source_url: https://www.awci.com/wp-content/uploads/ht/1997/1997-05-web.pdf
+      source_value_text: 1 revolution per hour
+  source: https://www.awci.com/wp-content/uploads/ht/1997/1997-05-web.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-clock
-    url: https://en.wikipedia.org/wiki/Clock
-    title: Clock
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-awci-com-wp-content-uploads-ht-1997-1997-05-web-pdf
+    url: https://www.awci.com/wp-content/uploads/ht/1997/1997-05-web.pdf
+    title: 1997-05-web.pdf
+    publisher: www.awci.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -459,17 +525,70 @@ items:
   qualifiers:
     derivation: frequency = 1 / period
     measurement: clock hand rotation frequency
-- id: obs:frequency:scenario-frequency-resting-breathing
-  name: Resting breathing
-  value: 0.25
-  description: A representative adult breathing rate of about 15 breaths per minute.
+- id: obs:frequency:entity-five-minute-solar-oscillation
+  name: Five-minute solar oscillation
+  value: 0.003333
+  description: Patches on the Sun's surface rise and fall about once every five minutes. Sound waves trapped inside the Sun set its visible layers in motion, and their passage shifts the color of light by a tiny amount through the [Doppler effect](https://science.nasa.gov/learn/basics-of-space-flight/chapter6-4/). By measuring which rhythms recur at the surface, scientists can infer properties such as the Sun's rotation deep below it.
   description_format: markdown
-  summary_short: A representative adult breathing rate of about 15 breaths per minute.
-  description_medium: A representative adult breathing rate of about 15 breaths per minute.
+  summary_short: Patches of the Sun’s visible surface rise and fall on a rhythm of about five minutes.
+  description_medium: Patches on the Sun's surface rise and fall about once every five minutes. Sound waves trapped inside the Sun set its visible layers in motion, and their passage shifts the color of light by a tiny amount through the [Doppler effect](https://science.nasa.gov/learn/basics-of-space-flight/chapter6-4/). By measuring which rhythms recur at the surface, scientists can infer properties such as the Sun's rotation deep below it.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Five-minute solar oscillation
+    ingest_source: dataset/raw/curated/frequency.json
+    source_trace:
+      conversion_note: Use 60 seconds per minute, then take the reciprocal.
+      derivation_note: frequency = 1 / period
+      method: derived
+      original_value_text: '0.003333'
+      source_basis: Reciprocal of the typical period of the observed solar surface oscillations.
+      source_locator: 5-minute Oscillations and p-Modes
+      source_unit: minutes
+      source_url: https://solarscience.msfc.nasa.gov/Helioseismology.shtml
+      source_value_text: about 5 minutes
+  source: https://solarscience.msfc.nasa.gov/Helioseismology.shtml
+  source_count: 2
+  sources:
+  - id: src:https-solarscience-msfc-nasa-gov-helioseismology-shtml
+    url: https://solarscience.msfc.nasa.gov/Helioseismology.shtml
+    title: Helioseismology.shtml
+    publisher: NASA
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-frequency-json
+    url: repo://dataset/raw/curated/frequency.json
+    title: dataset/raw/curated/frequency.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    derivation: frequency = 1 / period
+    measurement: typical solar acoustic oscillation
+- id: obs:frequency:scenario-frequency-resting-breathing
+  name: Resting breathing
+  value: 0.25
+  description: At 15 breaths a minute, an adult at rest takes about four seconds to breathe in and out. The [diaphragm](https://www.nhlbi.nih.gov/health/lungs/body-controls-breathing) drops as it contracts, making room for the lungs to expand. The brain adjusts the pace as the body's needs change. At this resting rate you could count several heartbeats in the time it takes to complete one breath.
+  description_format: markdown
+  summary_short: A representative adult at rest takes one breath about every four seconds.
+  description_medium: At 15 breaths a minute, an adult at rest takes about four seconds to breathe in and out. The [diaphragm](https://www.nhlbi.nih.gov/health/lungs/body-controls-breathing) drops as it contracts, making room for the lungs to expand. The brain adjusts the pace as the body's needs change. At this resting rate you could count several heartbeats in the time it takes to complete one breath.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -477,20 +596,21 @@ items:
     canonical_name: Resting breathing
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
+      conversion_note: Divide the count per minute by 60 to obtain the count per second.
       method: derived
       original_value_text: '0.25'
-      source_basis: Converted from breaths per minute to hertz.
-      source_unit: breaths/min
-      source_url: https://en.wikipedia.org/wiki/Respiratory_rate
-      source_value_text: 15 breaths per minute
-  source: https://en.wikipedia.org/wiki/Respiratory_rate
+      source_basis: Use 15 breaths per minute as the midpoint of the MedlinePlus adult resting range.
+      source_unit: breaths per minute
+      source_url: https://medlineplus.gov/ency/article/002341.htm
+      source_value_text: 12 to 18 breaths per minute
+  source: https://medlineplus.gov/ency/article/002341.htm
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-respiratory-rate
-    url: https://en.wikipedia.org/wiki/Respiratory_rate
-    title: Respiratory rate
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-medlineplus-gov-ency-article-002341-htm
+    url: https://medlineplus.gov/ency/article/002341.htm
+    title: 002341.htm
+    publisher: medlineplus.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -507,18 +627,18 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: breathing rate
+    measurement: representative adult breaths at rest
 - id: obs:frequency:scenario-frequency-slow-metronome
   name: Slow metronome
   value: 0.667
-  description: A slow metronome tempo of 40 beats per minute.
+  description: Set a metronome to 40 beats per minute and a full second and a half passes between clicks. A musician can fit three evenly spaced notes half a second apart into that interval by dividing the beat into thirds. The click marks the start of each group of three, keeping the tempo steady through a passage with more notes than clicks.
   description_format: markdown
-  summary_short: A slow metronome tempo of 40 beats per minute.
-  description_medium: A slow metronome tempo of 40 beats per minute.
+  summary_short: A slow metronome setting gives one beat every second and a half.
+  description_medium: Set a metronome to 40 beats per minute and a full second and a half passes between clicks. A musician can fit three evenly spaced notes half a second apart into that interval by dividing the beat into thirds. The click marks the start of each group of three, keeping the tempo steady through a passage with more notes than clicks.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -526,20 +646,21 @@ items:
     canonical_name: Slow metronome
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
+      conversion_note: Divide the count per minute by 60 to obtain the count per second.
       method: derived
       original_value_text: '0.667'
-      source_basis: Converted from beats per minute to hertz.
-      source_unit: beats/min
-      source_url: https://en.wikipedia.org/wiki/Metronome
-      source_value_text: 40 beats per minute
-  source: https://en.wikipedia.org/wiki/Metronome
+      source_basis: Use the minimum tempo of the Wittner Taktell Quartz QM2.
+      source_unit: beats per minute
+      source_url: https://wittner-gmbh.de/mobil/wittner-metronome-quartz-e-mobil.html
+      source_value_text: 40 to 208 beats per minute
+  source: https://wittner-gmbh.de/mobil/wittner-metronome-quartz-e-mobil.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-metronome
-    url: https://en.wikipedia.org/wiki/Metronome
-    title: Metronome
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-wittner-gmbh-de-mobil-wittner-metronome-quartz-e-mobil-html
+    url: https://wittner-gmbh.de/mobil/wittner-metronome-quartz-e-mobil.html
+    title: wittner-metronome-quartz-e-mobil.html
+    publisher: wittner-gmbh.de
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -556,18 +677,18 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: tempo pulse rate
+    measurement: tempo pulse rate at 40 beats per minute
 - id: obs:frequency:scenario-frequency-resting-heartbeat
   name: Resting heartbeat
   value: 1.2
-  description: A representative resting heart rate of about 72 beats per minute.
+  description: A resting pulse of 72 beats a minute gives a little less than a second between beats. Each starts with an electrical signal from the heart's natural pacemaker, the [sinoatrial node](https://www.nhlbi.nih.gov/health/heart/heart-beats), in the upper right chamber. The pulse you can feel at your wrist arrives as the pressure from the heartbeat travels through the arteries.
   description_format: markdown
-  summary_short: A representative resting heart rate of about 72 beats per minute.
-  description_medium: A representative resting heart rate of about 72 beats per minute.
+  summary_short: A representative resting adult heartbeat of 72 beats a minute.
+  description_medium: A resting pulse of 72 beats a minute gives a little less than a second between beats. Each starts with an electrical signal from the heart's natural pacemaker, the [sinoatrial node](https://www.nhlbi.nih.gov/health/heart/heart-beats), in the upper right chamber. The pulse you can feel at your wrist arrives as the pressure from the heartbeat travels through the arteries.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -575,20 +696,21 @@ items:
     canonical_name: Resting heartbeat
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
+      conversion_note: Divide the count per minute by 60 to obtain the count per second.
       method: derived
       original_value_text: '1.2'
-      source_basis: Converted from beats per minute to hertz.
-      source_unit: beats/min
-      source_url: https://en.wikipedia.org/wiki/Heart_rate
-      source_value_text: 72 beats per minute
-  source: https://en.wikipedia.org/wiki/Heart_rate
+      source_basis: 72 beats per minute is a representative example within the American Heart Association adult resting range.
+      source_unit: beats per minute
+      source_url: https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/all-about-heart-rate-pulse
+      source_value_text: 60 to 100 beats per minute
+  source: https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/all-about-heart-rate-pulse
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-heart-rate
-    url: https://en.wikipedia.org/wiki/Heart_rate
-    title: Heart rate
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-heart-org-en-health-topics-high-blood-pressure-the-facts-about-high-blood-pressure-all-about-heart-rate-pulse
+    url: https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/all-about-heart-rate-pulse
+    title: all-about-heart-rate-pulse
+    publisher: www.heart.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -605,18 +727,18 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: heart rate
+    measurement: representative adult heartbeats at rest
 - id: obs:frequency:scenario-frequency-walking-cadence
   name: Human walking cadence
   value: 1.8
-  description: A representative walking cadence of about 108 steps per minute.
+  description: At 108 steps a minute, a foot lands a little more often than every six-tenths of a second. Count both feet to get that rhythm. From one left-foot landing to the next is a full stride and takes twice as long. Step frequency and step length work together to determine walking speed, so two people can match steps and still cover ground at different rates.
   description_format: markdown
-  summary_short: A representative walking cadence of about 108 steps per minute.
-  description_medium: A representative walking cadence of about 108 steps per minute.
+  summary_short: An example of usual walking pace at 108 individual footfalls per minute.
+  description_medium: At 108 steps a minute, a foot lands a little more often than every six-tenths of a second. Count both feet to get that rhythm. From one left-foot landing to the next is a full stride and takes twice as long. Step frequency and step length work together to determine walking speed, so two people can match steps and still cover ground at different rates.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -624,20 +746,22 @@ items:
     canonical_name: Human walking cadence
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
+      conversion_note: Divide the count per minute by 60 to obtain the count per second.
       method: derived
       original_value_text: '1.8'
-      source_basis: Converted from steps per minute to hertz.
-      source_unit: steps/min
-      source_url: https://en.wikipedia.org/wiki/Cadence_(gait)
-      source_value_text: 108 steps per minute
-  source: https://en.wikipedia.org/wiki/Cadence_(gait)
+      source_basis: Mean ± standard deviation for the 33 women aged 85 and older in a study of usual-pace walking.
+      source_locator: Table 3, Cadence, Women 85+
+      source_unit: steps per minute
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3104090/
+      source_value_text: 108 ± 10 steps per minute
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC3104090/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-cadence-gait
-    url: https://en.wikipedia.org/wiki/Cadence_(gait)
-    title: Cadence (gait)
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc3104090
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3104090/
+    title: PMC3104090
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -654,18 +778,18 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: step frequency
+    measurement: individual steps during usual-pace walking
 - id: obs:frequency:scenario-frequency-ceiling-fan
   name: Ceiling fan on high
   value: 3.0
-  description: A ceiling fan spinning at roughly 180 revolutions per minute.
+  description: A 52-inch Westinghouse Comet makes three full turns per second at its rated high speed. All five blades go around together. If you watched one spot under the path of the blades, a blade would pass it fifteen times each second. That difference between the rotation rate and the blade-passing rate matters when interpreting a repeating sound from a fan.
   description_format: markdown
-  summary_short: A ceiling fan spinning at roughly 180 revolutions per minute.
-  description_medium: A ceiling fan spinning at roughly 180 revolutions per minute.
+  summary_short: A 52-inch ceiling fan rated for three turns per second on high.
+  description_medium: A 52-inch Westinghouse Comet makes three full turns per second at its rated high speed. All five blades go around together. If you watched one spot under the path of the blades, a blade would pass it fifteen times each second. That difference between the rotation rate and the blade-passing rate matters when interpreting a repeating sound from a fan.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -673,20 +797,21 @@ items:
     canonical_name: Ceiling fan on high
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
+      conversion_note: Divide the count per minute by 60 to obtain the count per second.
       method: derived
       original_value_text: '3.0'
-      source_basis: Converted from revolutions per minute to hertz.
+      source_basis: Rated maximum speed of the Westinghouse Comet 132 cm, five-blade model 7801740.
       source_unit: rpm
-      source_url: https://en.wikipedia.org/wiki/Ceiling_fan
-      source_value_text: 180 rpm
-  source: https://en.wikipedia.org/wiki/Ceiling_fan
+      source_url: https://www.westinghouselighting.eu/ceiling-fans/products/comet-132-cm-52-inch-reversible-five-blade-indoor-ceiling-fan-7801740.aspx
+      source_value_text: 180 rpm on high
+  source: https://www.westinghouselighting.eu/ceiling-fans/products/comet-132-cm-52-inch-reversible-five-blade-indoor-ceiling-fan-7801740.aspx
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-ceiling-fan
-    url: https://en.wikipedia.org/wiki/Ceiling_fan
-    title: Ceiling fan
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-westinghouselighting-eu-ceiling-fans-products-comet-132-cm-52-inch-reversible-five-blade-indoor-ceiling-fan-7801740-aspx
+    url: https://www.westinghouselighting.eu/ceiling-fans/products/comet-132-cm-52-inch-reversible-five-blade-indoor-ceiling-fan-7801740.aspx
+    title: comet-132-cm-52-inch-reversible-five-blade-indoor-ceiling-fan-7801740.aspx
+    publisher: www.westinghouselighting.eu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -703,18 +828,18 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: rotational frequency
+    measurement: full rotor turns at the highest speed setting
 - id: obs:frequency:entity-schumann-resonance
   name: Schumann resonance
   value: 7.83
-  description: The fundamental Schumann resonance of the Earth-ionosphere cavity.
+  description: Lightning sends pulses of radio energy into the space between Earth's surface and the [ionosphere](https://science.nasa.gov/earth/10-things-to-know-about-the-ionosphere/), a layer high in the atmosphere containing charged particles. The region acts like a resonant chamber on the scale of the planet. Its lowest-frequency peak sits near 7.8 cycles a second, with a wavelength comparable to Earth's circumference. The peak shifts slightly as storm activity and atmospheric conditions change.
   description_format: markdown
-  summary_short: The fundamental Schumann resonance of the Earth-ionosphere cavity.
-  description_medium: The fundamental Schumann resonance of the Earth-ionosphere cavity.
+  summary_short: The lowest natural electromagnetic resonance of the Earth-ionosphere cavity.
+  description_medium: Lightning sends pulses of radio energy into the space between Earth's surface and the [ionosphere](https://science.nasa.gov/earth/10-things-to-know-about-the-ionosphere/), a layer high in the atmosphere containing charged particles. The region acts like a resonant chamber on the scale of the planet. Its lowest-frequency peak sits near 7.8 cycles a second, with a wavelength comparable to Earth's circumference. The peak shifts slightly as storm activity and atmospheric conditions change.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -724,18 +849,19 @@ items:
     source_trace:
       method: direct
       original_value_text: '7.83'
-      source_basis: Reported as the fundamental Schumann resonance.
+      source_basis: The listed 7.83 Hz is a nominal value near the measured mean for the lowest resonant mode.
+      source_locator: Abstract and Figure 8
       source_unit: Hz
-      source_url: https://en.wikipedia.org/wiki/Schumann_resonances
-      source_value_text: 7.83 Hz
-  source: https://en.wikipedia.org/wiki/Schumann_resonances
+      source_url: https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2010JD014316
+      source_value_text: about 7.8 Hz
+  source: https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2010JD014316
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-schumann-resonances
-    url: https://en.wikipedia.org/wiki/Schumann_resonances
-    title: Schumann resonances
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-agupubs-onlinelibrary-wiley-com-doi-full-10-1029-2010jd014316
+    url: https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2010JD014316
+    title: 2010JD014316
+    publisher: agupubs.onlinelibrary.wiley.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -752,18 +878,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: fundamental resonant mode
+    measurement: nominal fundamental electromagnetic resonant mode
 - id: obs:frequency:entity-alpha-wave
   name: Alpha brain waves
   value: 10.0
-  description: A representative alpha-brainwave frequency near 10 hertz.
+  description: Close your eyes while awake and a rhythm near ten cycles per second often becomes more prominent over the back of the head. It appears in an [electroencephalogram](https://medlineplus.gov/ency/article/003931.htm), which records changing electrical signals with sensors on the scalp. Alpha describes a band of frequencies. Ten hertz is a common reference in that band, and the strongest frequency varies from person to person.
   description_format: markdown
-  summary_short: A representative alpha-brainwave frequency near 10 hertz.
-  description_medium: A representative alpha-brainwave frequency near 10 hertz.
+  summary_short: An example of the alpha rhythm measured over visual regions of the brain.
+  description_medium: Close your eyes while awake and a rhythm near ten cycles per second often becomes more prominent over the back of the head. It appears in an [electroencephalogram](https://medlineplus.gov/ency/article/003931.htm), which records changing electrical signals with sensors on the scalp. Alpha describes a band of frequencies. Ten hertz is a common reference in that band, and the strongest frequency varies from person to person.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -773,18 +899,18 @@ items:
     source_trace:
       method: direct
       original_value_text: '10.0'
-      source_basis: Representative alpha-wave frequency.
+      source_basis: Use the characteristic frequency of alpha waves recorded over the back of the head.
       source_unit: Hz
-      source_url: https://en.wikipedia.org/wiki/Alpha_wave
-      source_value_text: 10 Hz
-  source: https://en.wikipedia.org/wiki/Alpha_wave
+      source_url: https://pubmed.ncbi.nlm.nih.gov/35075196/
+      source_value_text: about 10 Hz
+  source: https://pubmed.ncbi.nlm.nih.gov/35075196/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-alpha-wave
-    url: https://en.wikipedia.org/wiki/Alpha_wave
-    title: Alpha wave
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-35075196
+    url: https://pubmed.ncbi.nlm.nih.gov/35075196/
+    title: '35075196'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -801,18 +927,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: representative alpha rhythm
+    measurement: representative frequency of occipital alpha activity
 - id: obs:frequency:scenario-frequency-engine-idle
   name: Car engine idle
   value: 13.33
-  description: A car engine idling around 800 revolutions per minute.
+  description: A car can be stationary while its engine's crankshaft is still making about thirteen turns a second. A warm Lexus ES350 can reach that rate at idle when the air conditioner or power steering adds load. The engine raises its idle speed to handle the extra work, so the tachometer can move even while the car stays still.
   description_format: markdown
-  summary_short: A car engine idling around 800 revolutions per minute.
-  description_medium: A car engine idling around 800 revolutions per minute.
+  summary_short: A car crankshaft turning at 800 rpm while the engine idles under load.
+  description_medium: A car can be stationary while its engine's crankshaft is still making about thirteen turns a second. A warm Lexus ES350 can reach that rate at idle when the air conditioner or power steering adds load. The engine raises its idle speed to handle the extra work, so the tachometer can move even while the car stays still.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -820,20 +946,22 @@ items:
     canonical_name: Car engine idle
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
+      conversion_note: Divide the count per minute by 60 to obtain the count per second.
       method: derived
       original_value_text: '13.33'
-      source_basis: Converted from revolutions per minute to hertz.
+      source_basis: Use 800 rpm from the reported range for a warm 2009 Lexus ES350 in gear with accessory loads.
+      source_locator: Section 2.3.2, paragraph on nominal idle speed
       source_unit: rpm
-      source_url: https://en.wikipedia.org/wiki/Idle_speed
-      source_value_text: 800 rpm
-  source: https://en.wikipedia.org/wiki/Idle_speed
+      source_url: https://static.nhtsa.gov/odi/inv/2015/INFD-DP15005-62532.pdf
+      source_value_text: 700 to 800 rpm under accessory loads
+  source: https://static.nhtsa.gov/odi/inv/2015/INFD-DP15005-62532.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-idle-speed
-    url: https://en.wikipedia.org/wiki/Idle_speed
-    title: Idle speed
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-static-nhtsa-gov-odi-inv-2015-infd-dp15005-62532-pdf
+    url: https://static.nhtsa.gov/odi/inv/2015/INFD-DP15005-62532.pdf
+    title: INFD-DP15005-62532.pdf
+    publisher: static.nhtsa.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -850,18 +978,18 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: crankshaft rotation frequency
+    measurement: crankshaft rotation frequency under accessory load
 - id: obs:frequency:scenario-frequency-washing-machine
   name: Washing machine spin cycle
   value: 20.0
-  description: A washing machine spin speed of about 1200 revolutions per minute.
+  description: In a fast spin cycle a front-loading washer can turn its drum twenty times a second. The drum carries the clothes around and presses them against its wall as the machine drains. Water can escape through holes in the drum, leaving the clothes damp instead of soaked. That rapid spin is a different motion from the slow tumbling used to wash the load.
   description_format: markdown
-  summary_short: A washing machine spin speed of about 1200 revolutions per minute.
-  description_medium: A washing machine spin speed of about 1200 revolutions per minute.
+  summary_short: A front-load washer drum at a rated maximum of 1,200 rpm.
+  description_medium: In a fast spin cycle a front-loading washer can turn its drum twenty times a second. The drum carries the clothes around and presses them against its wall as the machine drains. Water can escape through holes in the drum, leaving the clothes damp instead of soaked. That rapid spin is a different motion from the slow tumbling used to wash the load.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -869,20 +997,22 @@ items:
     canonical_name: Washing machine spin cycle
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
+      conversion_note: Divide the count per minute by 60 to obtain the count per second.
       method: derived
       original_value_text: '20.0'
-      source_basis: Converted from revolutions per minute to hertz.
+      source_basis: Rated maximum spin speed of the Bosch WGA1220TIN front-loading washer.
+      source_locator: Technical Data
       source_unit: rpm
-      source_url: https://en.wikipedia.org/wiki/Washing_machine
-      source_value_text: 1200 rpm
-  source: https://en.wikipedia.org/wiki/Washing_machine
+      source_url: https://media3.bosch-home.com/Documents/specsheet/en-IN/WGA1220TIN.pdf
+      source_value_text: 1,200 rpm maximum
+  source: https://media3.bosch-home.com/Documents/specsheet/en-IN/WGA1220TIN.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-washing-machine
-    url: https://en.wikipedia.org/wiki/Washing_machine
-    title: Washing machine
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-media3-bosch-home-com-documents-specsheet-en-in-wga1220tin-pdf
+    url: https://media3.bosch-home.com/Documents/specsheet/en-IN/WGA1220TIN.pdf
+    title: WGA1220TIN.pdf
+    publisher: media3.bosch-home.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -899,18 +1029,18 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: drum rotation frequency
+    measurement: rated maximum drum rotation frequency
 - id: obs:frequency:entity-cat-purr
   name: Cat purr
   value: 25.0
-  description: A representative low-frequency cat purr near 25 hertz.
+  description: A domestic cat's purr can repeat about 25 times a second, a low rumble near the bottom of a piano's range. The sound often continues as the cat breathes in and out. In laboratory tests, air flowing through isolated cat voice boxes produced vibrations in the purring range. Those tests show how slowly the [vocal folds](https://www.nidcd.nih.gov/health/taking-care-of-your-voice) can vibrate when air sets them in motion.
   description_format: markdown
-  summary_short: A representative low-frequency cat purr near 25 hertz.
-  description_medium: A representative low-frequency cat purr near 25 hertz.
+  summary_short: A low example of the repeating vibration in a domestic cat’s purr.
+  description_medium: A domestic cat's purr can repeat about 25 times a second, a low rumble near the bottom of a piano's range. The sound often continues as the cat breathes in and out. In laboratory tests, air flowing through isolated cat voice boxes produced vibrations in the purring range. Those tests show how slowly the [vocal folds](https://www.nidcd.nih.gov/health/taking-care-of-your-voice) can vibrate when air sets them in motion.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -920,18 +1050,18 @@ items:
     source_trace:
       method: direct
       original_value_text: '25.0'
-      source_basis: Representative purr-frequency value.
+      source_basis: The lower end of the domestic-cat purr range cited and reproduced by Herbst and colleagues in an excised-larynx experiment.
       source_unit: Hz
-      source_url: https://en.wikipedia.org/wiki/Purr
-      source_value_text: 25 Hz
-  source: https://en.wikipedia.org/wiki/Purr
+      source_url: https://pubmed.ncbi.nlm.nih.gov/37794583/
+      source_value_text: 25 to 30 Hz
+  source: https://pubmed.ncbi.nlm.nih.gov/37794583/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-purr
-    url: https://en.wikipedia.org/wiki/Purr
-    title: Purr
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-37794583
+    url: https://pubmed.ncbi.nlm.nih.gov/37794583/
+    title: '37794583'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -948,18 +1078,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: representative purr frequency
+    measurement: representative domestic-cat purr fundamental frequency
 - id: obs:frequency:entity-ac-mains
   name: AC mains power
   value: 60.0
-  description: The common mains-electricity frequency used in North America.
+  description: In North America's electrical grid, the voltage delivered to a wall outlet goes through 60 full cycles a second. Each cycle includes a positive half and a negative half, so the voltage switches polarity twice per cycle. The grid's frequency can move slightly as the supply of power and the demand for it change. Operators balance the system to keep it near 60 hertz.
   description_format: markdown
-  summary_short: The common mains-electricity frequency used in North America.
-  description_medium: The common mains-electricity frequency used in North America.
+  summary_short: The nominal frequency of alternating-current electricity in North America.
+  description_medium: In North America's electrical grid, the voltage delivered to a wall outlet goes through 60 full cycles a second. Each cycle includes a positive half and a negative half, so the voltage switches polarity twice per cycle. The grid's frequency can move slightly as the supply of power and the demand for it change. Operators balance the system to keep it near 60 hertz.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -969,18 +1099,19 @@ items:
     source_trace:
       method: direct
       original_value_text: '60.0'
-      source_basis: Reported mains-electricity frequency.
+      source_basis: The U.S. Energy Information Administration specifies the North American grid’s nominal AC frequency.
+      source_locator: Flows on the Electricity Grid
       source_unit: Hz
-      source_url: https://en.wikipedia.org/wiki/Mains_electricity
-      source_value_text: 60 Hz
-  source: https://en.wikipedia.org/wiki/Mains_electricity
+      source_url: https://www.eia.gov/electricity/930-content/about.html
+      source_value_text: 60 Hz nominal
+  source: https://www.eia.gov/electricity/930-content/about.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-mains-electricity
-    url: https://en.wikipedia.org/wiki/Mains_electricity
-    title: Mains electricity
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-eia-gov-electricity-930-content-about-html
+    url: https://www.eia.gov/electricity/930-content/about.html
+    title: about.html
+    publisher: www.eia.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -997,18 +1128,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: line frequency
+    measurement: nominal North American AC line frequency
 - id: obs:frequency:entity-hummingbird-wingbeat
   name: Hummingbird wingbeat
   value: 70.0
-  description: A representative hummingbird wingbeat rate around 70 beats per second.
+  description: The wings of a hovering male ruby-throated hummingbird can sweep back and forth about seventy times a second. That rapid motion pushes on the air repeatedly, producing the bird's low [flight hum](https://elifesciences.org/articles/63107). Measurements of wing sounds also vary between species and sexes. Within this species, the female usually beats her wings more slowly, giving a lower-frequency hum.
   description_format: markdown
-  summary_short: A representative hummingbird wingbeat rate around 70 beats per second.
-  description_medium: A representative hummingbird wingbeat rate around 70 beats per second.
+  summary_short: A male ruby-throated hummingbird can beat its wings around 70 times a second.
+  description_medium: The wings of a hovering male ruby-throated hummingbird can sweep back and forth about seventy times a second. That rapid motion pushes on the air repeatedly, producing the bird's low [flight hum](https://elifesciences.org/articles/63107). Measurements of wing sounds also vary between species and sexes. Within this species, the female usually beats her wings more slowly, giving a lower-frequency hum.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1018,18 +1149,19 @@ items:
     source_trace:
       method: direct
       original_value_text: '70.0'
-      source_basis: Representative hummingbird wingbeat frequency.
-      source_unit: Hz
-      source_url: https://en.wikipedia.org/wiki/Hummingbird
-      source_value_text: 70 beats per second
-  source: https://en.wikipedia.org/wiki/Hummingbird
+      source_basis: Male ruby-throated hummingbird example. Hunter and Picman compare their wing-sound findings to Greenewalt’s 70 Hz male and 52 Hz female rates.
+      source_locator: Discussion, Ruby-throated Hummingbirds
+      source_unit: wingbeats per second
+      source_url: https://academic.oup.com/condor/article/107/3/570/5563604
+      source_value_text: about 70 wingbeats per second
+  source: https://academic.oup.com/condor/article/107/3/570/5563604
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-hummingbird
-    url: https://en.wikipedia.org/wiki/Hummingbird
-    title: Hummingbird
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-academic-oup-com-condor-article-107-3-570-5563604
+    url: https://academic.oup.com/condor/article/107/3/570/5563604
+    title: '5563604'
+    publisher: academic.oup.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1046,18 +1178,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: wingbeat frequency
+    measurement: male ruby-throated hummingbird wingbeat rate in hover
 - id: obs:frequency:scenario-frequency-male-voice
   name: Male speaking pitch
   value: 120.0
-  description: A representative male speaking fundamental frequency.
+  description: While an adult man speaks a voiced sound such as a vowel, the [vocal folds](https://www.nidcd.nih.gov/health/taking-care-of-your-voice) may vibrate around 120 times per second. Those pulses happen much faster than the syllables of a sentence, and their rate helps determine the pitch you hear. The rate changes as a speaker stresses a word or raises the pitch at the end of a question.
   description_format: markdown
-  summary_short: A representative male speaking fundamental frequency.
-  description_medium: A representative male speaking fundamental frequency.
+  summary_short: A representative vocal-fold vibration rate during adult male speech.
+  description_medium: While an adult man speaks a voiced sound such as a vowel, the [vocal folds](https://www.nidcd.nih.gov/health/taking-care-of-your-voice) may vibrate around 120 times per second. Those pulses happen much faster than the syllables of a sentence, and their rate helps determine the pitch you hear. The rate changes as a speaker stresses a word or raises the pitch at the end of a question.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1065,20 +1197,22 @@ items:
     canonical_name: Male speaking pitch
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
-      method: direct
+      conversion_note: Round 119 Hz to the nearest 10 Hz.
+      method: converted
       original_value_text: '120.0'
-      source_basis: Representative male voice fundamental.
+      source_basis: Rounded cross-study reference for adult speakers of European languages, as cited by Black et al. from Traunmüller and Eriksson.
+      source_locator: Table 4, Traunmüller comparison column
       source_unit: Hz
-      source_url: https://en.wikipedia.org/wiki/Voice_frequency
-      source_value_text: 120 Hz
-  source: https://en.wikipedia.org/wiki/Voice_frequency
+      source_url: https://sail.usc.edu/publications/files/1-s2.0-s0167639311001762-main.pdf
+      source_value_text: 119 Hz male comparison mean
+  source: https://sail.usc.edu/publications/files/1-s2.0-s0167639311001762-main.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-voice-frequency
-    url: https://en.wikipedia.org/wiki/Voice_frequency
-    title: Voice frequency
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-sail-usc-edu-publications-files-1-s2-0-s0167639311001762-main-pdf
+    url: https://sail.usc.edu/publications/files/1-s2.0-s0167639311001762-main.pdf
+    title: 1-s2.0-s0167639311001762-main.pdf
+    publisher: sail.usc.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1095,18 +1229,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: fundamental frequency
+    measurement: representative adult male speaking fundamental frequency
 - id: obs:frequency:scenario-frequency-female-voice
   name: Female speaking pitch
   value: 210.0
-  description: A representative female speaking fundamental frequency.
+  description: The [vocal folds](https://www.nidcd.nih.gov/health/taking-care-of-your-voice) of an adult woman can vibrate about 210 times a second during voiced speech, a little below middle C. That rate is called the fundamental frequency. The mouth and throat shape the sound from those vibrations into recognizable vowels. The pitch moves within each phrase, and speakers' pitch ranges overlap even when group averages differ.
   description_format: markdown
-  summary_short: A representative female speaking fundamental frequency.
-  description_medium: A representative female speaking fundamental frequency.
+  summary_short: A representative vocal-fold vibration rate during adult female speech.
+  description_medium: The [vocal folds](https://www.nidcd.nih.gov/health/taking-care-of-your-voice) of an adult woman can vibrate about 210 times a second during voiced speech, a little below middle C. That rate is called the fundamental frequency. The mouth and throat shape the sound from those vibrations into recognizable vowels. The pitch moves within each phrase, and speakers' pitch ranges overlap even when group averages differ.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1114,20 +1248,22 @@ items:
     canonical_name: Female speaking pitch
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
-      method: direct
+      conversion_note: Round 211 Hz to the nearest 10 Hz.
+      method: converted
       original_value_text: '210.0'
-      source_basis: Representative female voice fundamental.
+      source_basis: Rounded cross-study reference for adult speakers of European languages, as cited by Black et al. from Traunmüller and Eriksson.
+      source_locator: Table 4, Traunmüller comparison column
       source_unit: Hz
-      source_url: https://en.wikipedia.org/wiki/Voice_frequency
-      source_value_text: 210 Hz
-  source: https://en.wikipedia.org/wiki/Voice_frequency
+      source_url: https://sail.usc.edu/publications/files/1-s2.0-s0167639311001762-main.pdf
+      source_value_text: 211 Hz female comparison mean
+  source: https://sail.usc.edu/publications/files/1-s2.0-s0167639311001762-main.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-voice-frequency
-    url: https://en.wikipedia.org/wiki/Voice_frequency
-    title: Voice frequency
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-sail-usc-edu-publications-files-1-s2-0-s0167639311001762-main-pdf
+    url: https://sail.usc.edu/publications/files/1-s2.0-s0167639311001762-main.pdf
+    title: 1-s2.0-s0167639311001762-main.pdf
+    publisher: sail.usc.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1144,18 +1280,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: fundamental frequency
+    measurement: representative adult female speaking fundamental frequency
 - id: obs:frequency:entity-honey-bee-wingbeat
   name: Honey bee wingbeat
   value: 230.0
-  description: A representative honey-bee wingbeat frequency.
+  description: A hovering honey bee sweeps its wings through an arc of about 90 degrees, completing around 230 wingbeats every second. The strokes are short and fast, with especially strong bursts of aerodynamic force during the changes in direction. Experiments in a lighter gas showed that bees can sweep through a wider arc to make more lift while keeping nearly the same wingbeat frequency.
   description_format: markdown
-  summary_short: A representative honey-bee wingbeat frequency.
-  description_medium: A representative honey-bee wingbeat frequency.
+  summary_short: A hovering western honey bee beats its wings about 230 times per second.
+  description_medium: A hovering honey bee sweeps its wings through an arc of about 90 degrees, completing around 230 wingbeats every second. The strokes are short and fast, with especially strong bursts of aerodynamic force during the changes in direction. Experiments in a lighter gas showed that bees can sweep through a wider arc to make more lift while keeping nearly the same wingbeat frequency.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1165,18 +1301,19 @@ items:
     source_trace:
       method: direct
       original_value_text: '230.0'
-      source_basis: Representative honey-bee wingbeat frequency.
-      source_unit: Hz
-      source_url: https://en.wikipedia.org/wiki/Honey_bee
-      source_value_text: 230 Hz
-  source: https://en.wikipedia.org/wiki/Honey_bee
+      source_basis: Altshuler and colleagues report about 230 Hz for hovering honey bees (Apis mellifera).
+      source_locator: Abstract and Figure 1
+      source_unit: wingbeats per second
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1312389/
+      source_value_text: about 230 wingbeats per second
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC1312389/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-honey-bee
-    url: https://en.wikipedia.org/wiki/Honey_bee
-    title: Honey bee
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc1312389
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1312389/
+    title: PMC1312389
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1193,18 +1330,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: wingbeat frequency
+    measurement: western honey bee wingbeat rate in hover
 - id: obs:frequency:entity-middle-c
   name: Middle C
   value: 261.63
-  description: The musical note middle C in equal temperament.
+  description: Middle C sounds about 262 vibrations a second in [twelve-tone equal temperament](https://newt.phys.unsw.edu.au/music/temperament/WhatFor.html), a tuning system that spaces the notes by equal frequency ratios. On a piano, the note sits near the middle of the keyboard and is the C just below concert A. Play the next C to its right and the frequency doubles, giving the same note name an octave higher.
   description_format: markdown
-  summary_short: The musical note middle C in equal temperament.
-  description_medium: The musical note middle C in equal temperament.
+  summary_short: The note C4, about 262 hertz at standard concert pitch.
+  description_medium: Middle C sounds about 262 vibrations a second in [twelve-tone equal temperament](https://newt.phys.unsw.edu.au/music/temperament/WhatFor.html), a tuning system that spaces the notes by equal frequency ratios. On a piano, the note sits near the middle of the keyboard and is the C just below concert A. Play the next C to its right and the frequency doubles, giving the same note name an octave higher.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1212,314 +1349,22 @@ items:
     canonical_name: Middle C
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
-      method: direct
-      original_value_text: '261.63'
-      source_basis: Reported equal-temperament note frequency.
-      source_unit: Hz
-      source_url: https://en.wikipedia.org/wiki/Middle_C
-      source_value_text: 261.63 Hz
-  source: https://en.wikipedia.org/wiki/Middle_C
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-middle-c
-    url: https://en.wikipedia.org/wiki/Middle_C
-    title: Middle C
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-frequency-json
-    url: repo://dataset/raw/curated/frequency.json
-    title: dataset/raw/curated/frequency.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: musical note frequency
-- id: obs:frequency:entity-concert-a4
-  name: Concert A4
-  value: 440.0
-  description: Standard concert pitch used for orchestral tuning.
-  description_format: markdown
-  summary_short: Standard concert pitch used for orchestral tuning.
-  description_medium: Standard concert pitch used for orchestral tuning.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Concert A4
-    ingest_source: dataset/raw/curated/frequency.json
-    source_trace:
-      method: direct
-      original_value_text: '440.0'
-      source_basis: Standard concert-pitch reference.
-      source_unit: Hz
-      source_url: https://en.wikipedia.org/wiki/Concert_pitch
-      source_value_text: 440 Hz
-  source: https://en.wikipedia.org/wiki/Concert_pitch
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-concert-pitch
-    url: https://en.wikipedia.org/wiki/Concert_pitch
-    title: Concert pitch
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-frequency-json
-    url: repo://dataset/raw/curated/frequency.json
-    title: dataset/raw/curated/frequency.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: musical reference pitch
-- id: obs:frequency:entity-mosquito-wingbeat
-  name: Mosquito wingbeat
-  value: 500.0
-  description: A representative mosquito wingbeat frequency that creates the familiar whine.
-  description_format: markdown
-  summary_short: A representative mosquito wingbeat frequency that creates the familiar whine.
-  description_medium: A representative mosquito wingbeat frequency that creates the familiar whine.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Mosquito wingbeat
-    ingest_source: dataset/raw/curated/frequency.json
-    source_trace:
-      method: direct
-      original_value_text: '500.0'
-      source_basis: Representative mosquito wingbeat frequency.
-      source_unit: Hz
-      source_url: https://en.wikipedia.org/wiki/Mosquito
-      source_value_text: 500 Hz
-  source: https://en.wikipedia.org/wiki/Mosquito
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-mosquito
-    url: https://en.wikipedia.org/wiki/Mosquito
-    title: Mosquito
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-frequency-json
-    url: repo://dataset/raw/curated/frequency.json
-    title: dataset/raw/curated/frequency.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: wingbeat frequency
-- id: obs:frequency:entity-concert-a5
-  name: Concert A5
-  value: 880.0
-  description: The A one octave above concert A4.
-  description_format: markdown
-  summary_short: The A one octave above concert A4.
-  description_medium: The A one octave above concert A4.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Concert A5
-    ingest_source: dataset/raw/curated/frequency.json
-    source_trace:
-      method: direct
-      original_value_text: '880.0'
-      source_basis: Equal-temperament note frequency.
-      source_unit: Hz
-      source_url: https://en.wikipedia.org/wiki/Concert_pitch
-      source_value_text: 880 Hz
-  source: https://en.wikipedia.org/wiki/Concert_pitch
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-concert-pitch
-    url: https://en.wikipedia.org/wiki/Concert_pitch
-    title: Concert pitch
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-frequency-json
-    url: repo://dataset/raw/curated/frequency.json
-    title: dataset/raw/curated/frequency.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: musical note frequency
-- id: obs:frequency:entity-high-e7
-  name: Violin high E7
-  value: 2637.0
-  description: A high orchestral note frequency near the top of common instrument ranges.
-  description_format: markdown
-  summary_short: A high orchestral note frequency near the top of common instrument ranges.
-  description_medium: A high orchestral note frequency near the top of common instrument ranges.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Violin high E7
-    ingest_source: dataset/raw/curated/frequency.json
-    source_trace:
-      method: direct
-      original_value_text: '2637.0'
-      source_basis: Equal-temperament note frequency.
-      source_unit: Hz
-      source_url: https://en.wikipedia.org/wiki/Musical_note
-      source_value_text: 2637 Hz
-  source: https://en.wikipedia.org/wiki/Musical_note
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-musical-note
-    url: https://en.wikipedia.org/wiki/Musical_note
-    title: Musical note
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-frequency-json
-    url: repo://dataset/raw/curated/frequency.json
-    title: dataset/raw/curated/frequency.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: musical note frequency
-- id: obs:frequency:entity-piano-c8
-  name: Piano top C8
-  value: 4186.0
-  description: The highest C on a standard piano keyboard.
-  description_format: markdown
-  summary_short: The highest C on a standard piano keyboard.
-  description_medium: The highest C on a standard piano keyboard.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Piano top C8
-    ingest_source: dataset/raw/curated/frequency.json
-    source_trace:
-      method: direct
-      original_value_text: '4186.0'
-      source_basis: Piano-key frequency table.
-      source_unit: Hz
-      source_url: https://en.wikipedia.org/wiki/Piano_key_frequencies
-      source_value_text: 4186 Hz
-  source: https://en.wikipedia.org/wiki/Piano_key_frequencies
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-piano-key-frequencies
-    url: https://en.wikipedia.org/wiki/Piano_key_frequencies
-    title: Piano key frequencies
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-frequency-json
-    url: repo://dataset/raw/curated/frequency.json
-    title: dataset/raw/curated/frequency.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: musical note frequency
-- id: obs:frequency:scenario-frequency-dentist-drill
-  name: Dentist drill rotation
-  value: 6667.0
-  description: A high-speed dental drill running around 400,000 revolutions per minute.
-  description_format: markdown
-  summary_short: A high-speed dental drill running around 400,000 revolutions per minute.
-  description_medium: A high-speed dental drill running around 400,000 revolutions per minute.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Dentist drill rotation
-    ingest_source: dataset/raw/curated/frequency.json
-    source_trace:
+      conversion_note: Use -9 semitones and round to 0.01 Hz.
+      derivation_note: frequency = 440 Hz × 2^(semitones from A4 / 12)
       method: derived
-      original_value_text: '6667.0'
-      source_basis: Converted from revolutions per minute to hertz.
-      source_unit: rpm
-      source_url: https://en.wikipedia.org/wiki/Dental_drill
-      source_value_text: 400,000 rpm
-  source: https://en.wikipedia.org/wiki/Dental_drill
+      original_value_text: '261.63'
+      source_basis: Compute C4 as nine semitones below A4 in twelve-tone equal temperament.
+      source_unit: Hz
+      source_url: https://newt.phys.unsw.edu.au/jw/notes.html
+      source_value_text: 440 Hz for A4
+  source: https://newt.phys.unsw.edu.au/jw/notes.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-dental-drill
-    url: https://en.wikipedia.org/wiki/Dental_drill
-    title: Dental drill
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-newt-phys-unsw-edu-au-jw-notes-html
+    url: https://newt.phys.unsw.edu.au/jw/notes.html
+    title: notes.html
+    publisher: newt.phys.unsw.edu.au
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1536,39 +1381,40 @@ items:
   wikidata_qid: null
   value_type: derived
   qualifiers:
-    measurement: rotational frequency
-- id: obs:frequency:entity-hearing-upper-limit
-  name: Upper limit of human hearing
-  value: 20000.0
-  description: The conventional upper edge of young human hearing.
+    derivation: frequency = 440 Hz × 2^(semitones from A4 / 12)
+    measurement: C4 in twelve-tone equal temperament with A4 = 440 Hz
+- id: obs:frequency:entity-concert-a4
+  name: Concert A4
+  value: 440.0
+  description: Concert A is the A above middle C. At 440 cycles a second, it gives musicians a shared starting point for tuning their instruments. A player who sounds an A close to the reference can hear slow [beats](https://www.phys.unsw.edu.au/jw/beats.html), a rise and fall in loudness as the two waves fall in and out of step. The pulses slow down as the frequencies come together.
   description_format: markdown
-  summary_short: The conventional upper edge of young human hearing.
-  description_medium: The conventional upper edge of young human hearing.
+  summary_short: The internationally standardized reference frequency for the A above middle C.
+  description_medium: Concert A is the A above middle C. At 440 cycles a second, it gives musicians a shared starting point for tuning their instruments. A player who sounds an A close to the reference can hear slow [beats](https://www.phys.unsw.edu.au/jw/beats.html), a rise and fall in loudness as the two waves fall in and out of step. The pulses slow down as the frequencies come together.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Upper limit of human hearing
+    canonical_name: Concert A4
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
       method: direct
-      original_value_text: '20000.0'
-      source_basis: Conventional human hearing range upper bound.
+      original_value_text: '440.0'
+      source_basis: ISO 16 specifies 440 Hz for the A above middle C.
       source_unit: Hz
-      source_url: https://en.wikipedia.org/wiki/Hearing_range
-      source_value_text: 20,000 Hz
-  source: https://en.wikipedia.org/wiki/Hearing_range
+      source_url: https://www.iso.org/standard/3601.html
+      source_value_text: 440 Hz
+  source: https://www.iso.org/standard/3601.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-hearing-range
-    url: https://en.wikipedia.org/wiki/Hearing_range
-    title: Hearing range
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-iso-org-standard-3601-html
+    url: https://www.iso.org/standard/3601.html
+    title: 3601.html
+    publisher: www.iso.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1585,18 +1431,323 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: audible upper bound
-- id: obs:frequency:entity-dog-whistle
-  name: Dog whistle
-  value: 23000.0
-  description: A representative dog-whistle frequency just above normal human hearing.
+    measurement: ISO 16 standard tuning frequency for A4
+- id: obs:frequency:entity-mosquito-wingbeat
+  name: Mosquito wingbeat
+  value: 500.0
+  description: The high whine near your ear has a rhythm underneath it. In laboratory recordings a female yellow fever mosquito's wings complete roughly five hundred cycles a second, putting the lowest component of the buzz a little above concert A. The rate depends on the insect and the conditions. In one field study freely flying females produced higher tones than females tethered in a laboratory.
   description_format: markdown
-  summary_short: A representative dog-whistle frequency just above normal human hearing.
-  description_medium: A representative dog-whistle frequency just above normal human hearing.
+  summary_short: An example near 500 hertz for the female yellow fever mosquito’s wingbeat rate.
+  description_medium: The high whine near your ear has a rhythm underneath it. In laboratory recordings a female yellow fever mosquito's wings complete roughly five hundred cycles a second, putting the lowest component of the buzz a little above concert A. The rate depends on the insect and the conditions. In one field study freely flying females produced higher tones than females tethered in a laboratory.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Mosquito wingbeat
+    ingest_source: dataset/raw/curated/frequency.json
+    source_trace:
+      conversion_note: Round 514 Hz to the nearest 100 Hz.
+      method: converted
+      original_value_text: '500.0'
+      source_basis: Round the tethered female Aedes aegypti mean to the nearest 100 Hz for a representative value. Free flight may be faster.
+      source_locator: Discussion, Frequency
+      source_unit: Hz
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3985972/
+      source_value_text: 514 Hz mean female flight tone in the lab
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC3985972/
+  source_count: 2
+  sources:
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc3985972
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3985972/
+    title: PMC3985972
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-frequency-json
+    url: repo://dataset/raw/curated/frequency.json
+    title: dataset/raw/curated/frequency.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: representative female Aedes aegypti wingbeat frequency from tethered flight
+- id: obs:frequency:entity-concert-a5
+  name: Concert A5
+  value: 880.0
+  description: A5 is the first A above concert A on a piano. It vibrates twice as fast as the 440 hertz reference, so two cycles of A5 fit inside one cycle of A4. The higher note also coincides with the lower note's second [harmonic](https://www.phys.unsw.edu.au/jw/strings.html), one of the component frequencies already present in many instrumental tones. The ear hears that relationship as an octave.
+  description_format: markdown
+  summary_short: The A one octave above the 440 hertz tuning reference.
+  description_medium: A5 is the first A above concert A on a piano. It vibrates twice as fast as the 440 hertz reference, so two cycles of A5 fit inside one cycle of A4. The higher note also coincides with the lower note's second [harmonic](https://www.phys.unsw.edu.au/jw/strings.html), one of the component frequencies already present in many instrumental tones. The ear hears that relationship as an octave.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Concert A5
+    ingest_source: dataset/raw/curated/frequency.json
+    source_trace:
+      derivation_note: frequency = 2 × A4 frequency
+      method: derived
+      original_value_text: '880.0'
+      source_basis: Compute A5 as one octave above the 440 Hz reference A4.
+      source_unit: Hz
+      source_url: https://newt.phys.unsw.edu.au/jw/notes.html
+      source_value_text: 440 Hz for A4
+  source: https://newt.phys.unsw.edu.au/jw/notes.html
+  source_count: 2
+  sources:
+  - id: src:https-newt-phys-unsw-edu-au-jw-notes-html
+    url: https://newt.phys.unsw.edu.au/jw/notes.html
+    title: notes.html
+    publisher: newt.phys.unsw.edu.au
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-frequency-json
+    url: repo://dataset/raw/curated/frequency.json
+    title: dataset/raw/curated/frequency.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    derivation: frequency = 2 × A4 frequency
+    measurement: one octave above A4 = 440 Hz
+- id: obs:frequency:entity-high-e7
+  name: Violin high E7
+  value: 2637.0
+  description: The violin's open E string is tuned to E5, and a player can sound E7 two octaves higher without pressing the string to the fingerboard. A light touch at a quarter of the string's length favors the fourth [harmonic](https://www.phys.unsw.edu.au/jw/strings.html). In this pattern the string vibrates in four sections and repeats four times as fast as it does for the open note.
+  description_format: markdown
+  summary_short: A violin can sound this high E as a harmonic of its open E string.
+  description_medium: The violin's open E string is tuned to E5, and a player can sound E7 two octaves higher without pressing the string to the fingerboard. A light touch at a quarter of the string's length favors the fourth [harmonic](https://www.phys.unsw.edu.au/jw/strings.html). In this pattern the string vibrates in four sections and repeats four times as fast as it does for the open note.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Violin high E7
+    ingest_source: dataset/raw/curated/frequency.json
+    source_trace:
+      conversion_note: Use +31 semitones and round to the nearest Hz.
+      derivation_note: frequency = 440 Hz × 2^(semitones from A4 / 12)
+      method: derived
+      original_value_text: '2637.0'
+      source_basis: Compute E7 as 31 semitones above A4 in twelve-tone equal temperament.
+      source_unit: Hz
+      source_url: https://newt.phys.unsw.edu.au/jw/notes.html
+      source_value_text: 440 Hz for A4
+  source: https://newt.phys.unsw.edu.au/jw/notes.html
+  source_count: 2
+  sources:
+  - id: src:https-newt-phys-unsw-edu-au-jw-notes-html
+    url: https://newt.phys.unsw.edu.au/jw/notes.html
+    title: notes.html
+    publisher: newt.phys.unsw.edu.au
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-frequency-json
+    url: repo://dataset/raw/curated/frequency.json
+    title: dataset/raw/curated/frequency.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    derivation: frequency = 440 Hz × 2^(semitones from A4 / 12)
+    measurement: E7 in twelve-tone equal temperament with A4 = 440 Hz
+- id: obs:frequency:entity-piano-c8
+  name: Piano top C8
+  value: 4186.0
+  description: The last key on a standard piano gives a C four octaves above middle C, making the ideal pitch sixteen times as high. Real strings are stiff enough that their overtones sit a little above whole-number multiples of the fundamental. Piano tuners often [stretch the octaves](https://www.phys.unsw.edu.au/jw/musFAQ.html) to bring those overtones into better agreement, so an actual piano's top C can sit above the equal-tempered reference.
+  description_format: markdown
+  summary_short: The highest key on a standard 88-key piano.
+  description_medium: The last key on a standard piano gives a C four octaves above middle C, making the ideal pitch sixteen times as high. Real strings are stiff enough that their overtones sit a little above whole-number multiples of the fundamental. Piano tuners often [stretch the octaves](https://www.phys.unsw.edu.au/jw/musFAQ.html) to bring those overtones into better agreement, so an actual piano's top C can sit above the equal-tempered reference.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Piano top C8
+    ingest_source: dataset/raw/curated/frequency.json
+    source_trace:
+      conversion_note: Use +39 semitones and round to the nearest Hz.
+      derivation_note: frequency = 440 Hz × 2^(semitones from A4 / 12)
+      method: derived
+      original_value_text: '4186.0'
+      source_basis: Yamaha gives the endpoint of the 88-key range. The ideal equal-tempered C8 is 39 semitones above A4.
+      source_unit: Hz
+      source_url: https://usa.yamaha.com/musical-instruments/pianos/explore/musical-instrument-guide/piano/trivia/trivia007.html
+      source_value_text: 4,186 Hz with A4 at 440 Hz
+  source: https://usa.yamaha.com/musical-instruments/pianos/explore/musical-instrument-guide/piano/trivia/trivia007.html
+  source_count: 2
+  sources:
+  - id: src:https-usa-yamaha-com-musical-instruments-pianos-explore-musical-instrument-guide-piano-trivia-trivia007-html
+    url: https://usa.yamaha.com/musical-instruments/pianos/explore/musical-instrument-guide/piano/trivia/trivia007.html
+    title: trivia007.html
+    publisher: usa.yamaha.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-frequency-json
+    url: repo://dataset/raw/curated/frequency.json
+    title: dataset/raw/curated/frequency.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    derivation: frequency = 440 Hz × 2^(semitones from A4 / 12)
+    measurement: C8 in twelve-tone equal temperament with A4 = 440 Hz
+- id: obs:frequency:scenario-frequency-dentist-drill
+  name: Dentist drill rotation
+  value: 6667.0
+  description: Compressed air can spin the cutting bit of a dental handpiece more than six thousand times a second. At that speed the bit can remove small amounts of material with light pressure. The figure counts full rotations of the bit. The whine you hear also depends on the airflow and on vibrations produced by the moving parts of the handpiece.
+  description_format: markdown
+  summary_short: An example of the rotation rate of a high-speed air-turbine dental drill.
+  description_medium: Compressed air can spin the cutting bit of a dental handpiece more than six thousand times a second. At that speed the bit can remove small amounts of material with light pressure. The figure counts full rotations of the bit. The whine you hear also depends on the airflow and on vibrations produced by the moving parts of the handpiece.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Dentist drill rotation
+    ingest_source: dataset/raw/curated/frequency.json
+    source_trace:
+      conversion_note: Divide the count per minute by 60 to obtain the count per second.
+      method: derived
+      original_value_text: '6667.0'
+      source_basis: NSK cites this speed for a high-speed air-turbine dental handpiece.
+      source_unit: rpm
+      source_url: https://www.nsk.com/company/stories/2023/nsk-innovation-in-dental-handpiece-technology-reimagining-what-a-bearing-can-do/
+      source_value_text: 400,000 rpm
+  source: https://www.nsk.com/company/stories/2023/nsk-innovation-in-dental-handpiece-technology-reimagining-what-a-bearing-can-do/
+  source_count: 2
+  sources:
+  - id: src:https-www-nsk-com-company-stories-2023-nsk-innovation-in-dental-handpiece-technology-reimagining-what-a-bearing-can-do
+    url: https://www.nsk.com/company/stories/2023/nsk-innovation-in-dental-handpiece-technology-reimagining-what-a-bearing-can-do/
+    title: nsk-innovation-in-dental-handpiece-technology-reimagining-what-a-bearing-can-do
+    publisher: www.nsk.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-frequency-json
+    url: repo://dataset/raw/curated/frequency.json
+    title: dataset/raw/curated/frequency.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: representative air-turbine bur rotation frequency
+- id: obs:frequency:entity-hearing-upper-limit
+  name: Upper limit of human hearing
+  value: 20000.0
+  description: 'Twenty kilohertz is a conventional landmark, not a hard switch in the ear. Research finds that tones become much harder to hear between about 16 and 20 kHz and that sensitivity varies between people. For a listener, frequency and level both matter: an audible high tone and a barely detectable one may be in the same frequency range. The point marks the usual boundary called ultrasound.'
+  description_format: markdown
+  summary_short: Conventional upper edge of audible sound, rather than a universal human threshold.
+  description_medium: 'Twenty kilohertz is a conventional landmark, not a hard switch in the ear. Research finds that tones become much harder to hear between about 16 and 20 kHz and that sensitivity varies between people. For a listener, frequency and level both matter: an audible high tone and a barely detectable one may be in the same frequency range. The point marks the usual boundary called ultrasound.'
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Upper limit of human hearing
+    ingest_source: dataset/raw/curated/frequency.json
+    source_trace:
+      method: derived
+      original_value_text: '20000'
+      source_basis: Threshold measurements rise sharply between 16 and 20 kHz; 20 kHz is a conventional landmark.
+      source_unit: Hz
+      source_url: https://pubmed.ncbi.nlm.nih.gov/17927307/
+      source_value_text: 20,000 Hz
+  source: https://pubmed.ncbi.nlm.nih.gov/17927307/
+  source_count: 2
+  sources:
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-17927307
+    url: https://pubmed.ncbi.nlm.nih.gov/17927307/
+    title: '17927307'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-frequency-json
+    url: repo://dataset/raw/curated/frequency.json
+    title: dataset/raw/curated/frequency.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: conventional upper-edge frequency
+- id: obs:frequency:entity-dog-whistle
+  name: Dog whistle
+  value: 23000.0
+  description: A whistle at 23 kHz makes about 23,000 pressure oscillations each second. That carrier is above the usual upper edge of human hearing but within the range measured in dogs. Actual whistles vary, and an instrument can also make an audible hiss or lower tones. The scale marks a plausible high-frequency example, not a standard output that every dog whistle must reach.
+  description_format: markdown
+  summary_short: A representative dog-whistle frequency just above normal human hearing.
+  description_medium: A whistle at 23 kHz makes about 23,000 pressure oscillations each second. That carrier is above the usual upper edge of human hearing but within the range measured in dogs. Actual whistles vary, and an instrument can also make an audible hiss or lower tones. The scale marks a plausible high-frequency example, not a standard output that every dog whistle must reach.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1605,20 +1756,20 @@ items:
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
       conversion_note: Converted from kilohertz to hertz.
-      method: converted
-      original_value_text: '23000.0'
-      source_basis: Representative dog-whistle frequency.
+      method: derived
+      original_value_text: '23000'
+      source_basis: An illustrative 23 kHz lies in the range in the dog audiogram; the audiogram is not a measurement of a whistle.
       source_unit: kHz
-      source_url: https://en.wikipedia.org/wiki/Dog_whistle
+      source_url: https://pubs.aip.org/asa/jasa/article-split/70/S1/S31/733245/The-dog-audiogram
       source_value_text: 23 kHz
-  source: https://en.wikipedia.org/wiki/Dog_whistle
+  source: https://pubs.aip.org/asa/jasa/article-split/70/S1/S31/733245/The-dog-audiogram
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-dog-whistle
-    url: https://en.wikipedia.org/wiki/Dog_whistle
-    title: Dog whistle
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pubs-aip-org-asa-jasa-article-split-70-s1-s31-733245-the-dog-audiogram
+    url: https://pubs.aip.org/asa/jasa/article-split/70/S1/S31/733245/The-dog-audiogram
+    title: The-dog-audiogram
+    publisher: pubs.aip.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1633,20 +1784,20 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measurement: representative whistle frequency
+    measurement: illustrative frequency within measured canine sensitivity
 - id: obs:frequency:entity-bat-echolocation
   name: Bat echolocation
   value: 50000.0
-  description: A representative bat echolocation call frequency.
+  description: 'Some bats recorded approaching a pond swept their calls down to around 50 kHz. A spectrogram would show a slant rather than a dot: 50 kHz is part of a call whose pitch changes in flight. The bat listens for reflected sound; the echo delay carries information about distance. This is the acoustic pitch within a pulse, not the number of pulses sent per second.'
   description_format: markdown
   summary_short: A representative bat echolocation call frequency.
-  description_medium: A representative bat echolocation call frequency.
+  description_medium: 'Some bats recorded approaching a pond swept their calls down to around 50 kHz. A spectrogram would show a slant rather than a dot: 50 kHz is part of a call whose pitch changes in flight. The bat listens for reflected sound; the echo delay carries information about distance. This is the acoustic pitch within a pulse, not the number of pulses sent per second.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1656,19 +1807,19 @@ items:
     source_trace:
       conversion_note: Converted from kilohertz to hertz.
       method: converted
-      original_value_text: '50000.0'
-      source_basis: Representative bat echolocation frequency.
+      original_value_text: '50000'
+      source_basis: Field recordings of higher-frequency FM bats had first harmonics ending around 50 kHz.
       source_unit: kHz
-      source_url: https://en.wikipedia.org/wiki/Bat
+      source_url: https://pubmed.ncbi.nlm.nih.gov/31869369/
       source_value_text: 50 kHz
-  source: https://en.wikipedia.org/wiki/Bat
+  source: https://pubmed.ncbi.nlm.nih.gov/31869369/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-bat
-    url: https://en.wikipedia.org/wiki/Bat
-    title: Bat
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-31869369
+    url: https://pubmed.ncbi.nlm.nih.gov/31869369/
+    title: '31869369'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1685,18 +1836,68 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: representative call frequency
-- id: obs:frequency:entity-medical-ultrasound
-  name: Medical ultrasound probe
-  value: 1000000.0
-  description: A representative medical-ultrasound probe frequency around one megahertz.
+    measurement: approximate low end of higher-frequency FM sweeps in the cited recordings
+- id: obs:frequency:entity-fisheries-survey-sonar-200-khz
+  name: Fisheries survey sonar
+  value: 200000.0
+  description: A NOAA survey ship sends short bursts of sound down into the ocean at several frequencies, including 200 kilohertz. Fish and other animals send echoes back to the ship. The travel time gives their depth, and the strength of the echoes across frequencies helps researchers tell what produced them. A single burst contains many oscillations at this setting, ten times above the usual upper reference for human hearing.
   description_format: markdown
-  summary_short: A representative medical-ultrasound probe frequency around one megahertz.
-  description_medium: A representative medical-ultrasound probe frequency around one megahertz.
+  summary_short: A survey ship’s 200 kilohertz echosounder channel for studying marine life.
+  description_medium: A NOAA survey ship sends short bursts of sound down into the ocean at several frequencies, including 200 kilohertz. Fish and other animals send echoes back to the ship. The travel time gives their depth, and the strength of the echoes across frequencies helps researchers tell what produced them. A single burst contains many oscillations at this setting, ten times above the usual upper reference for human hearing.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Fisheries survey sonar
+    ingest_source: dataset/raw/curated/frequency.json
+    source_trace:
+      conversion_note: Multiply kilohertz by 1,000 to obtain hertz.
+      method: converted
+      original_value_text: '200000.0'
+      source_basis: Highest of the five echosounder frequencies documented on NOAA Ship Bell M. Shimada.
+      source_unit: kHz
+      source_url: https://www.fisheries.noaa.gov/science-blog/acoustic-echosounders-essential-survey-equipment
+      source_value_text: 200 kHz
+  source: https://www.fisheries.noaa.gov/science-blog/acoustic-echosounders-essential-survey-equipment
+  source_count: 2
+  sources:
+  - id: src:https-www-fisheries-noaa-gov-science-blog-acoustic-echosounders-essential-survey-equipment
+    url: https://www.fisheries.noaa.gov/science-blog/acoustic-echosounders-essential-survey-equipment
+    title: acoustic-echosounders-essential-survey-equipment
+    publisher: www.fisheries.noaa.gov
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-frequency-json
+    url: repo://dataset/raw/curated/frequency.json
+    title: dataset/raw/curated/frequency.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: acoustic center frequency of the 200 kHz survey channel
+- id: obs:frequency:entity-medical-ultrasound
+  name: Medical ultrasound probe
+  value: 1000000.0
+  description: A megahertz is a million pressure oscillations per second. The specific example is a 1 MHz therapeutic ultrasound unit, not the carrier of every hospital scanner. The transducer converts an electrical oscillation into sound in tissue. A million hertz describes the pressure cycles within each burst, even when the machine delivers those bursts much less often.
+  description_format: markdown
+  summary_short: Nominal one-megahertz operating frequency of the Sonopulse Compact therapeutic ultrasound model.
+  description_medium: A megahertz is a million pressure oscillations per second. The specific example is a 1 MHz therapeutic ultrasound unit, not the carrier of every hospital scanner. The transducer converts an electrical oscillation into sound in tissue. A million hertz describes the pressure cycles within each burst, even when the machine delivers those bursts much less often.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1706,19 +1907,19 @@ items:
     source_trace:
       conversion_note: Converted from megahertz to hertz.
       method: converted
-      original_value_text: '1000000.0'
-      source_basis: Representative medical-ultrasound operating frequency.
+      original_value_text: '1000000'
+      source_basis: FDA 510(k) K131309 describes Sonopulse Compact 1 MHz, a therapeutic rather than imaging unit.
       source_unit: MHz
-      source_url: https://en.wikipedia.org/wiki/Medical_ultrasound
+      source_url: https://www.accessdata.fda.gov/cdrh_docs/pdf13/K131309.pdf
       source_value_text: 1 MHz
-  source: https://en.wikipedia.org/wiki/Medical_ultrasound
+  source: https://www.accessdata.fda.gov/cdrh_docs/pdf13/K131309.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-medical-ultrasound
-    url: https://en.wikipedia.org/wiki/Medical_ultrasound
-    title: Medical ultrasound
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-accessdata-fda-gov-cdrh-docs-pdf13-k131309-pdf
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf13/K131309.pdf
+    title: K131309.pdf
+    publisher: www.accessdata.fda.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1735,18 +1936,70 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: representative ultrasound transducer frequency
-- id: obs:frequency:entity-proton-nmr-1t
-  name: Proton NMR at 1 tesla
-  value: 42580000.0
-  description: The proton nuclear-magnetic-resonance frequency in a 1-tesla magnetic field.
+    device: Ibramed Sonopulse Compact 1 MHz
+    measurement: nominal therapeutic transducer frequency
+- id: obs:frequency:entity-wwv-5-mhz-time-signal
+  name: WWV shortwave time signal
+  value: 5000000.0
+  description: Tune a shortwave radio to five megahertz and, when reception allows, you can hear the ticks and spoken time announcements of NIST station WWV. The ticks usually arrive once a second. The [carrier wave](https://www.nist.gov/pml/time-and-frequency-division/popular-links/time-frequency-z/time-and-frequency-z-c-ce) itself oscillates five million times in that second. A receiver extracts the timing information from small changes the station makes to that wave.
   description_format: markdown
-  summary_short: The proton nuclear-magnetic-resonance frequency in a 1-tesla magnetic field.
-  description_medium: The proton nuclear-magnetic-resonance frequency in a 1-tesla magnetic field.
+  summary_short: One of the shortwave frequencies NIST uses to broadcast time.
+  description_medium: Tune a shortwave radio to five megahertz and, when reception allows, you can hear the ticks and spoken time announcements of NIST station WWV. The ticks usually arrive once a second. The [carrier wave](https://www.nist.gov/pml/time-and-frequency-division/popular-links/time-frequency-z/time-and-frequency-z-c-ce) itself oscillates five million times in that second. A receiver extracts the timing information from small changes the station makes to that wave.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: WWV shortwave time signal
+    ingest_source: dataset/raw/curated/frequency.json
+    source_trace:
+      conversion_note: Multiply megahertz by 1,000,000 to obtain hertz.
+      method: converted
+      original_value_text: '5000000.0'
+      source_basis: NIST Radio Station WWV operates a transmitter on this carrier.
+      source_locator: Broadcast Frequencies
+      source_unit: MHz
+      source_url: https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv
+      source_value_text: 5 MHz
+  source: https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv
+  source_count: 2
+  sources:
+  - id: src:https-www-nist-gov-pml-time-and-frequency-division-time-distribution-radio-station-wwv
+    url: https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv
+    title: radio-station-wwv
+    publisher: www.nist.gov
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-frequency-json
+    url: repo://dataset/raw/curated/frequency.json
+    title: dataset/raw/curated/frequency.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: radio carrier frequency of the 5 MHz broadcast
+- id: obs:frequency:entity-proton-nmr-1t
+  name: Proton NMR at 1 tesla
+  value: 42580000.0
+  description: In a magnetic field the magnetic moment of a proton precesses, like the axis of a spinning top tracing a circle. At one tesla the free-proton rate is about 42.58 million turns per second. This frequency sets the scale for nuclear magnetic resonance experiments. In a molecule, electrons slightly change the local field, so the resonances of hydrogen nuclei are not all at exactly the free-proton value.
+  description_format: markdown
+  summary_short: The proton nuclear-magnetic-resonance frequency in a 1-tesla magnetic field.
+  description_medium: In a magnetic field the magnetic moment of a proton precesses, like the axis of a spinning top tracing a circle. At one tesla the free-proton rate is about 42.58 million turns per second. This frequency sets the scale for nuclear magnetic resonance experiments. In a molecule, electrons slightly change the local field, so the resonances of hydrogen nuclei are not all at exactly the free-proton value.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1756,19 +2009,19 @@ items:
     source_trace:
       conversion_note: Converted from megahertz to hertz.
       method: converted
-      original_value_text: '42580000.0'
-      source_basis: Reported proton gyromagnetic response at 1 tesla.
+      original_value_text: '42580000'
+      source_basis: 2022 CODATA free proton ratio of 42.577478461 MHz/T times a 1 T field, rounded.
       source_unit: MHz
-      source_url: https://en.wikipedia.org/wiki/Larmor_precession
+      source_url: https://physics.nist.gov/cgi-bin/cuu/Value?gammapbar
       source_value_text: 42.58 MHz
-  source: https://en.wikipedia.org/wiki/Larmor_precession
+  source: https://physics.nist.gov/cgi-bin/cuu/Value?gammapbar
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-larmor-precession
-    url: https://en.wikipedia.org/wiki/Larmor_precession
-    title: Larmor precession
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-physics-nist-gov-cgi-bin-cuu-value-gammapbar
+    url: https://physics.nist.gov/cgi-bin/cuu/Value?gammapbar
+    title: Value
+    publisher: physics.nist.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1785,18 +2038,19 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: Larmor precession frequency
+    field_tesla: '1'
+    measurement: free-proton Larmor frequency
 - id: obs:frequency:entity-gps-l1
   name: GPS L1 carrier
   value: 1575420000.0
-  description: The primary civilian GPS L1 carrier frequency.
+  description: GPS satellites transmit a carrier that oscillates about 1.575 billion times each second. The carrier is the radio wave that conveys the timing codes; the code does not repeat at that rate. A receiver compares the received codes with local copies to estimate travel times. Motion shifts the apparent frequency a little, but 1575.42 MHz is the specified nominal L1 carrier.
   description_format: markdown
   summary_short: The primary civilian GPS L1 carrier frequency.
-  description_medium: The primary civilian GPS L1 carrier frequency.
+  description_medium: GPS satellites transmit a carrier that oscillates about 1.575 billion times each second. The carrier is the radio wave that conveys the timing codes; the code does not repeat at that rate. A receiver compares the received codes with local copies to estimate travel times. Motion shifts the apparent frequency a little, but 1575.42 MHz is the specified nominal L1 carrier.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1806,19 +2060,20 @@ items:
     source_trace:
       conversion_note: Converted from megahertz to hertz.
       method: converted
-      original_value_text: '1575420000.0'
+      original_value_text: '1575420000'
       source_basis: Published GPS L1 carrier frequency.
+      source_locator: IS-GPS-800H, Section 1.1, nominal L1 carrier
       source_unit: MHz
-      source_url: https://en.wikipedia.org/wiki/GPS_signals
+      source_url: https://www.navcen.uscg.gov/sites/default/files/pdf/gps/IS_GPS_800H.pdf
       source_value_text: 1575.42 MHz
-  source: https://en.wikipedia.org/wiki/GPS_signals
+  source: https://www.navcen.uscg.gov/sites/default/files/pdf/gps/IS_GPS_800H.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-gps-signals
-    url: https://en.wikipedia.org/wiki/GPS_signals
-    title: GPS signals
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-navcen-uscg-gov-sites-default-files-pdf-gps-is-gps-800h-pdf
+    url: https://www.navcen.uscg.gov/sites/default/files/pdf/gps/IS_GPS_800H.pdf
+    title: IS GPS 800H.pdf
+    publisher: www.navcen.uscg.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1839,14 +2094,14 @@ items:
 - id: obs:frequency:scenario-frequency-bluetooth
   name: Bluetooth channel
   value: 2402000000.0
-  description: A representative Bluetooth carrier frequency in the 2.4-gigahertz ISM band.
+  description: 'Bluetooth Low Energy''s primary advertising channel 37 is centered at 2,402 MHz. That is one defined channel among 40 closely spaced channels, not a frequency shared by every Bluetooth transmission. The packets are short bursts carried by a much faster radio oscillation: this number describes the carrier, not how often a device advertises or how many bits it sends.'
   description_format: markdown
-  summary_short: A representative Bluetooth carrier frequency in the 2.4-gigahertz ISM band.
-  description_medium: A representative Bluetooth carrier frequency in the 2.4-gigahertz ISM band.
+  summary_short: Bluetooth Low Energy advertising channel 37 has a defined center frequency of 2,402 MHz.
+  description_medium: 'Bluetooth Low Energy''s primary advertising channel 37 is centered at 2,402 MHz. That is one defined channel among 40 closely spaced channels, not a frequency shared by every Bluetooth transmission. The packets are short bursts carried by a much faster radio oscillation: this number describes the carrier, not how often a device advertises or how many bits it sends.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1856,20 +2111,21 @@ items:
     source_trace:
       conversion_note: Converted from gigahertz to hertz.
       method: converted
-      original_value_text: '2402000000.0'
-      source_basis: Representative Bluetooth channel frequency.
+      original_value_text: '2402000000'
+      source_basis: Bluetooth Core Specification v7.0 identifies Low Energy primary advertising channel 37 at a 2,402 MHz center frequency. This point names one defined channel, not the whole 2.4 GHz band.
+      source_locator: Bluetooth Core, Vol. 6 Part B, Table 1.3, primary advertising channel 37
       source_unit: GHz
-      source_url: https://en.wikipedia.org/wiki/Bluetooth
+      source_url: https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core_v7.0/out/en/low-energy-controller/linklayer-ll--specification.html
       source_value_text: 2.402 GHz
-  source: https://en.wikipedia.org/wiki/Bluetooth
+  source: https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core_v7.0/out/en/low-energy-controller/linklayer-ll--specification.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-bluetooth
-    url: https://en.wikipedia.org/wiki/Bluetooth
-    title: Bluetooth
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-bluetooth-com-wp-content-uploads-files-specification-html-core-v7-0-out-en-low-energy-controller-linklayer-ll-specification-html
+    url: https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core_v7.0/out/en/low-energy-controller/linklayer-ll--specification.html
+    title: linklayer-ll--specification.html
+    publisher: www.bluetooth.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1885,18 +2141,19 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: carrier frequency
+    channel: '37'
+    measurement: nominal center frequency
 - id: obs:frequency:entity-microwave-oven
   name: Microwave oven
   value: 2450000000.0
-  description: The common microwave-oven operating frequency used to excite water molecules.
+  description: The familiar 2.45 GHz figure is the center of a designated industrial, scientific, and medical radio band used by domestic microwave ovens. U.S. regulations allow a 50 MHz span on either side, so this is a nominal allocation reference, not a claim that every oven's oscillator sits at exactly 2.450 GHz. The corresponding free-space wavelength is about 12 centimeters, making the radio wave's scale tangible.
   description_format: markdown
-  summary_short: The common microwave-oven operating frequency used to excite water molecules.
-  description_medium: The common microwave-oven operating frequency used to excite water molecules.
+  summary_short: The 2,450 MHz center of an allocated ISM band used by domestic microwave ovens; a nominal band reference, not a direct oscillator measurement.
+  description_medium: The familiar 2.45 GHz figure is the center of a designated industrial, scientific, and medical radio band used by domestic microwave ovens. U.S. regulations allow a 50 MHz span on either side, so this is a nominal allocation reference, not a claim that every oven's oscillator sits at exactly 2.450 GHz. The corresponding free-space wavelength is about 12 centimeters, making the radio wave's scale tangible.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1904,22 +2161,22 @@ items:
     canonical_name: Microwave oven
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
-      conversion_note: Converted from gigahertz to hertz.
-      method: converted
-      original_value_text: '2450000000.0'
-      source_basis: Published microwave-oven operating frequency.
+      method: direct
+      original_value_text: '2450000000'
+      source_basis: U.S. regulation lists 2,450 MHz as an ISM center frequency with a ±50 MHz allowance and explicitly names domestic microwave ovens as ISM equipment. This is a nominal allocated center, not a measured frequency for every oven.
+      source_locator: 47 CFR §18.301, ISM frequencies
       source_unit: GHz
-      source_url: https://en.wikipedia.org/wiki/Microwave_oven
+      source_url: https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-18/subpart-C/section-18.301
       source_value_text: 2.45 GHz
-  source: https://en.wikipedia.org/wiki/Microwave_oven
+  source: https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-18/subpart-C/section-18.301
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-microwave-oven
-    url: https://en.wikipedia.org/wiki/Microwave_oven
-    title: Microwave oven
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-ecfr-gov-current-title-47-chapter-i-subchapter-a-part-18-subpart-c-section-18-301
+    url: https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-18/subpart-C/section-18.301
+    title: section-18.301
+    publisher: www.ecfr.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1935,68 +2192,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: magnetron operating frequency
-- id: obs:frequency:scenario-frequency-wifi-5ghz
-  name: Wi-Fi 5 gigahertz band
-  value: 5000000000.0
-  description: A representative wireless-network carrier in the 5-gigahertz Wi-Fi band.
-  description_format: markdown
-  summary_short: A representative wireless-network carrier in the 5-gigahertz Wi-Fi band.
-  description_medium: A representative wireless-network carrier in the 5-gigahertz Wi-Fi band.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Wi-Fi 5 gigahertz band
-    ingest_source: dataset/raw/curated/frequency.json
-    source_trace:
-      conversion_note: Converted from gigahertz to hertz.
-      method: converted
-      original_value_text: '5000000000.0'
-      source_basis: Representative Wi-Fi band frequency.
-      source_unit: GHz
-      source_url: https://en.wikipedia.org/wiki/Wi-Fi
-      source_value_text: 5 GHz
-  source: https://en.wikipedia.org/wiki/Wi-Fi
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-wi-fi
-    url: https://en.wikipedia.org/wiki/Wi-Fi
-    title: Wi-Fi
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-frequency-json
-    url: repo://dataset/raw/curated/frequency.json
-    title: dataset/raw/curated/frequency.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: wireless carrier frequency
+    measurement: nominal microwave center frequency
 - id: obs:frequency:entity-cesium-clock-transition
   name: Cesium-133 clock transition
   value: 9192631770.0
-  description: The exact hyperfine transition used to define the SI second.
+  description: Instead of relying on the slowly changing rotation of Earth, an atomic clock locks a microwave oscillator to a transition between two states of cesium-133. The ideal transition frequency is exactly 9,192,631,770 hertz by definition. A real clock has to account for effects such as motion and magnetic fields to recover that unperturbed rate. This frequency defines the SI second; it is not a measured approximation.
   description_format: markdown
   summary_short: The exact hyperfine transition used to define the SI second.
-  description_medium: The exact hyperfine transition used to define the SI second.
+  description_medium: Instead of relying on the slowly changing rotation of Earth, an atomic clock locks a microwave oscillator to a transition between two states of cesium-133. The ideal transition frequency is exactly 9,192,631,770 hertz by definition. A real clock has to account for effects such as motion and magnetic fields to recover that unperturbed rate. This frequency defines the SI second; it is not a measured approximation.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2005,18 +2212,18 @@ items:
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
       method: direct
-      original_value_text: '9192631770.0'
-      source_basis: Exact cesium-133 hyperfine transition frequency.
+      original_value_text: '9192631770'
+      source_basis: SI fixes the unperturbed ground-state hyperfine transition frequency of the cesium-133 atom at exactly 9 192 631 770 Hz.
       source_unit: Hz
-      source_url: https://www.nist.gov/pml/time-and-frequency-division/time-realization/cesium-fountain-atomic-clocks
+      source_url: https://www.bipm.org/en/-/resolution-cgpm-26-1
       source_value_text: 9,192,631,770 Hz
-  source: https://www.nist.gov/pml/time-and-frequency-division/time-realization/cesium-fountain-atomic-clocks
+  source: https://www.bipm.org/en/-/resolution-cgpm-26-1
   source_count: 2
   sources:
-  - id: src:https-www-nist-gov-pml-time-and-frequency-division-time-realization-cesium-fountain-atomic-clocks
-    url: https://www.nist.gov/pml/time-and-frequency-division/time-realization/cesium-fountain-atomic-clocks
-    title: cesium-fountain-atomic-clocks
-    publisher: www.nist.gov
+  - id: src:https-www-bipm-org-en-resolution-cgpm-26-1
+    url: https://www.bipm.org/en/-/resolution-cgpm-26-1
+    title: resolution-cgpm-26-1
+    publisher: www.bipm.org
     license_text: null
     source_class: secondary_reference
     source_type: web_page
@@ -2038,14 +2245,14 @@ items:
 - id: obs:frequency:scenario-frequency-automotive-radar
   name: Automotive radar
   value: 24000000000.0
-  description: A representative automotive radar carrier around 24 gigahertz.
+  description: Older short-range automotive radar often worked in the 24 GHz band. It sends radio waves out and listens for what comes back from other objects. The carrier frequency sets the scale of the wavelength, about a centimeter, not how often the vehicle gets a new distance reading. Many newer designs use the higher 77 GHz band, so 24 GHz is a legacy example.
   description_format: markdown
-  summary_short: A representative automotive radar carrier around 24 gigahertz.
-  description_medium: A representative automotive radar carrier around 24 gigahertz.
+  summary_short: Nominal band of a legacy short-range automotive radar.
+  description_medium: Older short-range automotive radar often worked in the 24 GHz band. It sends radio waves out and listens for what comes back from other objects. The carrier frequency sets the scale of the wavelength, about a centimeter, not how often the vehicle gets a new distance reading. Many newer designs use the higher 77 GHz band, so 24 GHz is a legacy example.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2054,20 +2261,20 @@ items:
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
       conversion_note: Converted from gigahertz to hertz.
-      method: converted
-      original_value_text: '24000000000.0'
-      source_basis: Representative automotive-radar frequency.
+      method: derived
+      original_value_text: '24000000000'
+      source_basis: Texas Instruments discusses migration from legacy 24 GHz radar to the 77 GHz band.
       source_unit: GHz
-      source_url: https://en.wikipedia.org/wiki/Radar
+      source_url: https://www.ti.com/document-viewer/lit/html/SSZT916
       source_value_text: 24 GHz
-  source: https://en.wikipedia.org/wiki/Radar
+  source: https://www.ti.com/document-viewer/lit/html/SSZT916
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-radar
-    url: https://en.wikipedia.org/wiki/Radar
-    title: Radar
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-ti-com-document-viewer-lit-html-sszt916
+    url: https://www.ti.com/document-viewer/lit/html/SSZT916
+    title: SSZT916
+    publisher: www.ti.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2082,20 +2289,20 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measurement: radar carrier frequency
+    measurement: nominal legacy band
 - id: obs:frequency:scenario-frequency-5g-fr2
   name: 5G FR2 millimeter wave
   value: 28000000000.0
-  description: A representative high-band 5G carrier around 28 gigahertz.
+  description: At 28 GHz a radio wave is only about 11 millimeters long. It is in the part of 5G called FR2, where a small physical antenna can pack multiple elements close together to direct its signal. The band around this example spans many possible carrier frequencies. The number on the scale is a representative carrier, not a statement about every 5G phone or its data rate.
   description_format: markdown
   summary_short: A representative high-band 5G carrier around 28 gigahertz.
-  description_medium: A representative high-band 5G carrier around 28 gigahertz.
+  description_medium: At 28 GHz a radio wave is only about 11 millimeters long. It is in the part of 5G called FR2, where a small physical antenna can pack multiple elements close together to direct its signal. The band around this example spans many possible carrier frequencies. The number on the scale is a representative carrier, not a statement about every 5G phone or its data rate.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2104,21 +2311,72 @@ items:
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
       conversion_note: Converted from gigahertz to hertz.
-      method: converted
-      original_value_text: '28000000000.0'
+      method: derived
+      original_value_text: '28000000000'
       source_basis: Representative 5G FR2 carrier frequency.
+      source_locator: ETSI TS 138 104 v19.3.0, Table 5.2-2, band n261 (27.5 to 28.35 GHz)
       source_unit: GHz
-      source_url: https://en.wikipedia.org/wiki/5G_NR_frequency_bands
+      source_url: https://www.etsi.org/deliver/etsi_ts/138100_138199/138104/19.03.00_60/ts_138104v190300p.pdf
       source_value_text: 28 GHz
-  source: https://en.wikipedia.org/wiki/5G_NR_frequency_bands
+  source: https://www.etsi.org/deliver/etsi_ts/138100_138199/138104/19.03.00_60/ts_138104v190300p.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-5g-nr-frequency-bands
-    url: https://en.wikipedia.org/wiki/5G_NR_frequency_bands
-    title: 5G NR frequency bands
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-etsi-org-deliver-etsi-ts-138100-138199-138104-19-03-00-60-ts-138104v190300p-pdf
+    url: https://www.etsi.org/deliver/etsi_ts/138100_138199/138104/19.03.00_60/ts_138104v190300p.pdf
+    title: ts 138104v190300p.pdf
+    publisher: www.etsi.org
+    license_text: null
     source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-frequency-json
+    url: repo://dataset/raw/curated/frequency.json
+    title: dataset/raw/curated/frequency.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: example in FR2 operating band n261
+- id: obs:frequency:scenario-frequency-60ghz-link
+  name: 60 gigahertz wireless link
+  value: 60480000000.0
+  description: An outdoor millimeter-wave link reported in a published study used IEEE 802.11ad channel 2, centered at 60.48 GHz. The channel occupies a wide 2.16 GHz band, so the plotted value identifies its center carrier rather than every frequency transmitted across it. Compared with familiar 2.4 GHz wireless channels, this carrier oscillates about 25 times faster, while its short wavelength makes walls and other obstacles especially consequential.
+  description_format: markdown
+  summary_short: The 60.48 GHz center frequency of channel 2 in a measured IEEE 802.11ad millimeter-wave link.
+  description_medium: An outdoor millimeter-wave link reported in a published study used IEEE 802.11ad channel 2, centered at 60.48 GHz. The channel occupies a wide 2.16 GHz band, so the plotted value identifies its center carrier rather than every frequency transmitted across it. Compared with familiar 2.4 GHz wireless channels, this carrier oscillates about 25 times faster, while its short wavelength makes walls and other obstacles especially consequential.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: 60 gigahertz wireless link
+    ingest_source: dataset/raw/curated/frequency.json
+    source_trace:
+      method: direct
+      original_value_text: '60480000000.0'
+      source_basis: The published outdoor-link study reports operation at 60.48 GHz, the center frequency of IEEE 802.11ad channel 2; the channel spans 2.16 GHz. This is a named channel center, not a generic 60 GHz band cutoff.
+      source_locator: Operating frequency and IEEE 802.11ad channel 2
+      source_unit: GHz
+      source_url: https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2022RS007519
+      source_value_text: 60.48 GHz, IEEE 802.11ad channel 2
+  source: https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2022RS007519
+  source_count: 2
+  sources:
+  - id: src:https-agupubs-onlinelibrary-wiley-com-doi-10-1029-2022rs007519
+    url: https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2022RS007519
+    title: 2022RS007519
+    publisher: agupubs.onlinelibrary.wiley.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -2134,18 +2392,18 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: wireless carrier frequency
+    measurement: millimeter-wave carrier frequency
 - id: obs:frequency:entity-terahertz-radiation
   name: Terahertz radiation
   value: 1000000000000.0
-  description: A representative frequency in the terahertz gap between microwaves and infrared.
+  description: A terahertz is a trillion cycles per second. A wave at that rate is only about three tenths of a millimeter long, between familiar radio wavelengths and the infrared used by a carbon dioxide laser. This region is useful for seeing the difference between materials that transmit these waves and others that absorb them. The scale picks one frequency, not a boundary for the whole band.
   description_format: markdown
   summary_short: A representative frequency in the terahertz gap between microwaves and infrared.
-  description_medium: A representative frequency in the terahertz gap between microwaves and infrared.
+  description_medium: A terahertz is a trillion cycles per second. A wave at that rate is only about three tenths of a millimeter long, between familiar radio wavelengths and the infrared used by a carbon dioxide laser. This region is useful for seeing the difference between materials that transmit these waves and others that absorb them. The scale picks one frequency, not a boundary for the whole band.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2154,20 +2412,20 @@ items:
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
       conversion_note: Converted from terahertz to hertz.
-      method: converted
-      original_value_text: '1000000000000.0'
-      source_basis: Representative terahertz-radiation frequency.
+      method: derived
+      original_value_text: '1000000000000'
+      source_basis: Illustrative 1 THz corresponds to 0.300 mm in vacuum via the defined speed of light.
       source_unit: THz
-      source_url: https://en.wikipedia.org/wiki/Terahertz_radiation
+      source_url: https://science.nasa.gov/earth/earth-observatory/remote-sensing/
       source_value_text: 1 THz
-  source: https://en.wikipedia.org/wiki/Terahertz_radiation
+  source: https://science.nasa.gov/earth/earth-observatory/remote-sensing/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-terahertz-radiation
-    url: https://en.wikipedia.org/wiki/Terahertz_radiation
-    title: Terahertz radiation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-science-nasa-gov-earth-earth-observatory-remote-sensing
+    url: https://science.nasa.gov/earth/earth-observatory/remote-sensing/
+    title: remote-sensing
+    publisher: NASA
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2182,20 +2440,20 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measurement: representative terahertz frequency
+    measurement: example at 1 THz
 - id: obs:frequency:entity-co2-laser
   name: Carbon dioxide laser
   value: 28300000000000.0
-  description: Optical frequency corresponding to the common 10.6-micrometer CO2 laser line.
+  description: A carbon dioxide laser can emit at 10.6 micrometers, an infrared wavelength too long for the eye to see. The light comes from an energy difference between molecular vibration and rotation states. Other lines are possible with the same gas. This point uses one common line; it is the light's frequency, not the frequency at which a laser controller may switch the beam.
   description_format: markdown
   summary_short: Optical frequency corresponding to the common 10.6-micrometer CO2 laser line.
-  description_medium: Optical frequency corresponding to the common 10.6-micrometer CO2 laser line.
+  description_medium: A carbon dioxide laser can emit at 10.6 micrometers, an infrared wavelength too long for the eye to see. The light comes from an energy difference between molecular vibration and rotation states. Other lines are possible with the same gas. This point uses one common line; it is the light's frequency, not the frequency at which a laser controller may switch the beam.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2205,19 +2463,20 @@ items:
     source_trace:
       derivation_note: frequency = c / wavelength
       method: derived
-      original_value_text: '28300000000000.0'
-      source_basis: Frequency computed from wavelength using c / lambda.
+      original_value_text: '28300000000000'
+      source_basis: Convert the source wavelength using f = c / wavelength.
+      source_locator: Coherent Diamond Cx-10 series, 10.6 micrometer option
       source_unit: micrometers
-      source_url: https://en.wikipedia.org/wiki/Carbon_dioxide_laser
+      source_url: https://www.coherent.com/content/dam/coherent/site/en/resources/datasheet/lasers/diamond-cx-10-ds.pdf
       source_value_text: 10.6 um wavelength
-  source: https://en.wikipedia.org/wiki/Carbon_dioxide_laser
+  source: https://www.coherent.com/content/dam/coherent/site/en/resources/datasheet/lasers/diamond-cx-10-ds.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-carbon-dioxide-laser
-    url: https://en.wikipedia.org/wiki/Carbon_dioxide_laser
-    title: Carbon dioxide laser
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-www-coherent-com-content-dam-coherent-site-en-resources-datasheet-lasers-diamond-cx-10-ds-pdf
+    url: https://www.coherent.com/content/dam/coherent/site/en/resources/datasheet/lasers/diamond-cx-10-ds.pdf
+    title: diamond-cx-10-ds.pdf
+    publisher: www.coherent.com
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2238,15 +2497,15 @@ items:
     measurement: optical frequency
 - id: obs:frequency:entity-red-light
   name: Red light
-  value: 462000000000000.0
-  description: Optical frequency corresponding to red light near 650 nanometers.
+  value: 461000000000000.0
+  description: NASA uses about 650 nanometers as an orange-red wavelength example. In vacuum, the exact light speed divided by that wavelength gives roughly 461 trillion oscillations per second; this is one monochromatic point in red's broad range, not the frequency of every red object or screen. Shorter wavelengths correspond to higher frequencies even though all visible colors travel at the same speed in vacuum.
   description_format: markdown
-  summary_short: Optical frequency corresponding to red light near 650 nanometers.
-  description_medium: Optical frequency corresponding to red light near 650 nanometers.
+  summary_short: 'Frequency calculated from NASA''s approximate 650 nm red-light example: 461 THz in vacuum.'
+  description_medium: NASA uses about 650 nanometers as an orange-red wavelength example. In vacuum, the exact light speed divided by that wavelength gives roughly 461 trillion oscillations per second; this is one monochromatic point in red's broad range, not the frequency of every red object or screen. Shorter wavelengths correspond to higher frequencies even though all visible colors travel at the same speed in vacuum.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2254,22 +2513,24 @@ items:
     canonical_name: Red light
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
+      conversion_note: f = c/λ; c = 299,792,458 m/s exactly by SI definition.
       derivation_note: frequency = c / wavelength
       method: derived
-      original_value_text: '462000000000000.0'
-      source_basis: Frequency computed from wavelength using c / lambda.
+      original_value_text: '461000000000000'
+      source_basis: NASA's spectrum guide gives approximately 650 nm as an orange/red example. Using the exact vacuum speed of light, f = c/λ = 299,792,458 m/s ÷ 650 × 10^-9 m = 461.2 THz; the catalog rounds to three significant figures.
+      source_locator: 'The Electromagnetic Spectrum: The Big Picture, visible-spectrum wavelength examples'
       source_unit: nanometers
-      source_url: https://en.wikipedia.org/wiki/Visible_spectrum
+      source_url: https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/e/Electromagnetic_Math.pdf
       source_value_text: 650 nm wavelength
-  source: https://en.wikipedia.org/wiki/Visible_spectrum
+  source: https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/e/Electromagnetic_Math.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-visible-spectrum
-    url: https://en.wikipedia.org/wiki/Visible_spectrum
-    title: Visible spectrum
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-assets-science-nasa-gov-content-dam-science-psd-solar-2023-09-e-electromagnetic-math-pdf
+    url: https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/e/Electromagnetic_Math.pdf
+    title: Electromagnetic Math.pdf
+    publisher: NASA
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -2290,14 +2551,14 @@ items:
 - id: obs:frequency:entity-green-light
   name: Green light
   value: 545000000000000.0
-  description: Optical frequency corresponding to green light near 550 nanometers.
+  description: NASA's visible-spectrum guide uses about 550 nanometers as a green or yellow-green example. Dividing the exact vacuum speed of light by that wavelength gives about 545 trillion cycles per second, above the red example because more short waves fit into each meter. This is one point on a continuous spectrum, not a rule that every object perceived as green emits a single frequency.
   description_format: markdown
   summary_short: Optical frequency corresponding to green light near 550 nanometers.
-  description_medium: Optical frequency corresponding to green light near 550 nanometers.
+  description_medium: NASA's visible-spectrum guide uses about 550 nanometers as a green or yellow-green example. Dividing the exact vacuum speed of light by that wavelength gives about 545 trillion cycles per second, above the red example because more short waves fit into each meter. This is one point on a continuous spectrum, not a rule that every object perceived as green emits a single frequency.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2305,22 +2566,24 @@ items:
     canonical_name: Green light
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
+      conversion_note: f = c/λ; c = 299,792,458 m/s exactly by SI definition.
       derivation_note: frequency = c / wavelength
       method: derived
-      original_value_text: '545000000000000.0'
-      source_basis: Frequency computed from wavelength using c / lambda.
+      original_value_text: '545000000000000'
+      source_basis: NASA's spectrum guide gives approximately 550 nm as a green/yellow-green example. Using the exact vacuum speed of light, f = c/λ = 299,792,458 m/s ÷ 550 × 10^-9 m = 545.1 THz; the catalog rounds to three significant figures.
+      source_locator: 'The Electromagnetic Spectrum: The Big Picture, visible-spectrum wavelength examples'
       source_unit: nanometers
-      source_url: https://en.wikipedia.org/wiki/Visible_spectrum
+      source_url: https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/e/Electromagnetic_Math.pdf
       source_value_text: 550 nm wavelength
-  source: https://en.wikipedia.org/wiki/Visible_spectrum
+  source: https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/e/Electromagnetic_Math.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-visible-spectrum
-    url: https://en.wikipedia.org/wiki/Visible_spectrum
-    title: Visible spectrum
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-assets-science-nasa-gov-content-dam-science-psd-solar-2023-09-e-electromagnetic-math-pdf
+    url: https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/e/Electromagnetic_Math.pdf
+    title: Electromagnetic Math.pdf
+    publisher: NASA
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -2340,15 +2603,15 @@ items:
     measurement: optical frequency
 - id: obs:frequency:entity-blue-light
   name: Blue light
-  value: 667000000000000.0
-  description: Optical frequency corresponding to blue light near 450 nanometers.
+  value: 666000000000000.0
+  description: NASA's visible-spectrum guide gives about 450 nanometers as a blue-light example. With the exact vacuum speed of light, that wavelength corresponds to roughly 666 trillion oscillations per second, more than the red and green examples because its waves are shorter. Each photon also carries more energy than a red photon; that is an energy-per-photon comparison, not a statement about how bright a lamp looks.
   description_format: markdown
   summary_short: Optical frequency corresponding to blue light near 450 nanometers.
-  description_medium: Optical frequency corresponding to blue light near 450 nanometers.
+  description_medium: NASA's visible-spectrum guide gives about 450 nanometers as a blue-light example. With the exact vacuum speed of light, that wavelength corresponds to roughly 666 trillion oscillations per second, more than the red and green examples because its waves are shorter. Each photon also carries more energy than a red photon; that is an energy-per-photon comparison, not a statement about how bright a lamp looks.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2356,22 +2619,24 @@ items:
     canonical_name: Blue light
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
+      conversion_note: f = c/λ; c = 299,792,458 m/s exactly by SI definition.
       derivation_note: frequency = c / wavelength
       method: derived
-      original_value_text: '667000000000000.0'
-      source_basis: Frequency computed from wavelength using c / lambda.
+      original_value_text: '666000000000000'
+      source_basis: NASA's spectrum guide gives approximately 450 nm as a blue-light example. Using the exact vacuum speed of light, f = c/λ = 299,792,458 m/s ÷ 450 × 10^-9 m = 666.2 THz; the catalog rounds to three significant figures.
+      source_locator: 'The Electromagnetic Spectrum: The Big Picture, visible-spectrum wavelength examples'
       source_unit: nanometers
-      source_url: https://en.wikipedia.org/wiki/Visible_spectrum
+      source_url: https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/e/Electromagnetic_Math.pdf
       source_value_text: 450 nm wavelength
-  source: https://en.wikipedia.org/wiki/Visible_spectrum
+  source: https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/e/Electromagnetic_Math.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-visible-spectrum
-    url: https://en.wikipedia.org/wiki/Visible_spectrum
-    title: Visible spectrum
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-assets-science-nasa-gov-content-dam-science-psd-solar-2023-09-e-electromagnetic-math-pdf
+    url: https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/e/Electromagnetic_Math.pdf
+    title: Electromagnetic Math.pdf
+    publisher: NASA
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -2392,14 +2657,14 @@ items:
 - id: obs:frequency:entity-ultraviolet-radiation
   name: Ultraviolet radiation
   value: 1000000000000000.0
-  description: A representative ultraviolet frequency above visible violet light.
+  description: 'Light near 300 nanometers oscillates about a quadrillion times each second. It is just beyond the visible violet end, and its photons can produce changes in molecules that longer-wavelength visible light cannot. Ultraviolet is a broad category: the single marker here is an example near 300 nanometers, not the boundary or a frequency shared by all ultraviolet sources.'
   description_format: markdown
   summary_short: A representative ultraviolet frequency above visible violet light.
-  description_medium: A representative ultraviolet frequency above visible violet light.
+  description_medium: 'Light near 300 nanometers oscillates about a quadrillion times each second. It is just beyond the visible violet end, and its photons can produce changes in molecules that longer-wavelength visible light cannot. Ultraviolet is a broad category: the single marker here is an example near 300 nanometers, not the boundary or a frequency shared by all ultraviolet sources.'
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2408,20 +2673,20 @@ items:
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
       conversion_note: Converted from petahertz to hertz.
-      method: converted
-      original_value_text: '1000000000000000.0'
-      source_basis: Representative ultraviolet frequency.
+      method: derived
+      original_value_text: '1000000000000000'
+      source_basis: Example within the ultraviolet spectrum; 1e15 Hz corresponds to about 300 nm.
       source_unit: PHz
-      source_url: https://en.wikipedia.org/wiki/Ultraviolet
+      source_url: https://science.nasa.gov/earth/earth-observatory/remote-sensing/
       source_value_text: 1 PHz
-  source: https://en.wikipedia.org/wiki/Ultraviolet
+  source: https://science.nasa.gov/earth/earth-observatory/remote-sensing/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-ultraviolet
-    url: https://en.wikipedia.org/wiki/Ultraviolet
-    title: Ultraviolet
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-science-nasa-gov-earth-earth-observatory-remote-sensing
+    url: https://science.nasa.gov/earth/earth-observatory/remote-sensing/
+    title: remote-sensing
+    publisher: NASA
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2436,20 +2701,20 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measurement: representative ultraviolet frequency
+    measurement: illustrative UV example near 300 nm
 - id: obs:frequency:entity-soft-x-ray
   name: Soft X-ray
   value: 1.0e+17
-  description: A representative frequency in the soft X-ray band.
+  description: At one hundred quadrillion cycles per second, an X-ray has a wavelength of about three nanometers. Its photon energy is about 0.41 keV, toward the low-energy or soft end of the X-ray range. Soft X-rays are readily absorbed by air, so astronomers observe them with instruments above Earth's atmosphere. The label describes photon energy, not whether this light can damage material.
   description_format: markdown
   summary_short: A representative frequency in the soft X-ray band.
-  description_medium: A representative frequency in the soft X-ray band.
+  description_medium: At one hundred quadrillion cycles per second, an X-ray has a wavelength of about three nanometers. Its photon energy is about 0.41 keV, toward the low-energy or soft end of the X-ray range. Soft X-rays are readily absorbed by air, so astronomers observe them with instruments above Earth's atmosphere. The label describes photon energy, not whether this light can damage material.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2457,20 +2722,20 @@ items:
     canonical_name: Soft X-ray
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
-      method: direct
-      original_value_text: 1e+17
-      source_basis: Representative soft X-ray frequency.
+      method: derived
+      original_value_text: '100000000000000000'
+      source_basis: Illustrative soft X-ray energy about 0.414 keV via E = h f; the Chandra glossary provides X-ray band context.
       source_unit: Hz
-      source_url: https://en.wikipedia.org/wiki/X-ray
+      source_url: https://cxc.harvard.edu/ciao/dictionary/xray.html
       source_value_text: 1e17 Hz
-  source: https://en.wikipedia.org/wiki/X-ray
+  source: https://cxc.harvard.edu/ciao/dictionary/xray.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-x-ray
-    url: https://en.wikipedia.org/wiki/X-ray
-    title: X-ray
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-cxc-harvard-edu-ciao-dictionary-xray-html
+    url: https://cxc.harvard.edu/ciao/dictionary/xray.html
+    title: xray.html
+    publisher: cxc.harvard.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2485,20 +2750,20 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measurement: representative X-ray frequency
+    measurement: example at 0.414 keV
 - id: obs:frequency:entity-gamma-ray
   name: Gamma ray
   value: 1.0e+20
-  description: A representative gamma-ray frequency far above X-rays.
+  description: At a hundred quintillion cycles per second, the energy in one photon is about 0.41 megaelectronvolts. Gamma rays from nuclear transitions can have energies on this scale, although X-rays and gamma rays need not have a strict frequency boundary. The terms also reflect how the photons are produced. The plot shows one representative frequency rather than a cutoff that every gamma ray must exceed.
   description_format: markdown
   summary_short: A representative gamma-ray frequency far above X-rays.
-  description_medium: A representative gamma-ray frequency far above X-rays.
+  description_medium: At a hundred quintillion cycles per second, the energy in one photon is about 0.41 megaelectronvolts. Gamma rays from nuclear transitions can have energies on this scale, although X-rays and gamma rays need not have a strict frequency boundary. The terms also reflect how the photons are produced. The plot shows one representative frequency rather than a cutoff that every gamma ray must exceed.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -2506,20 +2771,20 @@ items:
     canonical_name: Gamma ray
     ingest_source: dataset/raw/curated/frequency.json
     source_trace:
-      method: direct
-      original_value_text: 1e+20
-      source_basis: Representative gamma-ray frequency.
+      method: derived
+      original_value_text: '100000000000000000000'
+      source_basis: Illustrative nuclear gamma-ray frequency. Using the defined Planck constant, 1e20 Hz corresponds to 0.414 MeV.
       source_unit: Hz
-      source_url: https://en.wikipedia.org/wiki/Gamma_ray
+      source_url: https://science.nasa.gov/earth/earth-observatory/remote-sensing/
       source_value_text: 1e20 Hz
-  source: https://en.wikipedia.org/wiki/Gamma_ray
+  source: https://science.nasa.gov/earth/earth-observatory/remote-sensing/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-gamma-ray
-    url: https://en.wikipedia.org/wiki/Gamma_ray
-    title: Gamma ray
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-science-nasa-gov-earth-earth-observatory-remote-sensing
+    url: https://science.nasa.gov/earth/earth-observatory/remote-sensing/
+    title: remote-sensing
+    publisher: NASA
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -2534,6 +2799,6 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
-    measurement: representative gamma-ray frequency
+    measurement: illustrative gamma-ray frequency near 0.414 MeV

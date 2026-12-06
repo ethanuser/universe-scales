@@ -47,6 +47,8 @@ DEFAULT_PREFERRED_TARGET_ITEMS = 24
 DEFAULT_PREFERRED_MAX_ITEMS = 24
 DEFAULT_SELECTION_BIN_COUNT = 24
 
+DISPLAY_ZERO_DIMENSIONS = {"correlation", "scoville"}
+
 PRIMARY_SOURCE_CLASS_SCORE = {
     "official_dataset": 1.0,
     "secondary_reference": 0.75,
@@ -1264,8 +1266,10 @@ class DatasetBuilder:
         preferred_max = preferences["preferred_max_items"]
         return min(eligible_count, preferred_target, preferred_max)
 
-    def is_display_candidate(self, row: sqlite3.Row) -> bool:
-        return bool(row["display_eligible"]) and float(row["value_base"]) > 0 and not is_reference_category(row["category"])
+    def is_display_candidate(self, row: sqlite3.Row, slug: str) -> bool:
+        value = float(row["value_base"])
+        has_display_value = value > 0 or (slug in DISPLAY_ZERO_DIMENSIONS and value == 0)
+        return bool(row["display_eligible"]) and has_display_value and not is_reference_category(row["category"])
 
     def display_representative_rank(self, row: sqlite3.Row) -> tuple[float, int, float, str]:
         meta = self.observation_meta.get(row["id"], {})
@@ -1348,7 +1352,7 @@ class DatasetBuilder:
             )
             self.db.execute("DELETE FROM coverage_bins WHERE dimension_id = ?", (dimension["id"],))
             rows = self.fetch_observations_for_dimension(slug)
-            raw_candidates = [row for row in rows if self.is_display_candidate(row)]
+            raw_candidates = [row for row in rows if self.is_display_candidate(row, slug)]
             eligible_rows = self.select_display_representatives(raw_candidates)
             bin_count = int(dimension["selection_bin_count"])
             preferred_target = int(dimension["preferred_target_items"])
@@ -1382,8 +1386,9 @@ class DatasetBuilder:
                 max_order = max(float(row["value_base"]) for row in eligible_rows)
                 span = max(max_order - min_order, 1e-12)
             else:
-                min_order = math.floor(min(math.log10(row["value_base"]) for row in eligible_rows))
-                max_order = math.ceil(max(math.log10(row["value_base"]) for row in eligible_rows))
+                positive_orders = [math.log10(row["value_base"]) for row in eligible_rows if row["value_base"] > 0]
+                min_order = math.floor(min(positive_orders, default=0))
+                max_order = math.ceil(max(positive_orders, default=0))
                 span = max(max_order - min_order, 1)
             width = span / float(bin_count)
 
@@ -1402,7 +1407,11 @@ class DatasetBuilder:
 
             grouped: dict[int, list[sqlite3.Row]] = defaultdict(list)
             for row in eligible_rows:
-                order = float(row["value_base"]) if scale_mode == "linear" else math.log10(row["value_base"])
+                value = float(row["value_base"])
+                if scale_mode == "linear":
+                    order = value
+                else:
+                    order = math.log10(value) if value > 0 else min_order
                 index = int((order - min_order) / width) if width else 0
                 index = max(0, min(bin_count - 1, index))
                 grouped[index].append(row)

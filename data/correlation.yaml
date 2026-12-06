@@ -1,9 +1,9 @@
 dimension: correlation
 base_unit: absolute_pearson_r
-dimension_description: 'This phase-one correlation scale stores the magnitude of Pearson correlation as |r|, from almost no linear association up to perfect correlation. The sign and domain context belong in qualifiers, because a strong negative correlation is just as strong as a strong positive one. This is useful pedagogically, but it is also easy to misuse: correlation depends on the variables chosen, sample definition, and whether the underlying relationship is actually linear.'
+dimension_description: This scale shows the magnitude of Pearson correlation, |r|. Zero means no linear association and one means an exact straight-line relationship. The sign indicates whether larger values of one variable tend to go with larger or smaller values of the other. The coefficient depends on the choice of variables, sample, and time window, and it can miss a curved relationship.
 related_resources:
 - name: Pearson correlation coefficient
-  url: https://en.wikipedia.org/wiki/Pearson_correlation_coefficient
+  url: https://online.stat.psu.edu/stat414/Lesson18
 - name: Effect size
   url: https://en.wikipedia.org/wiki/Effect_size
 show_limitations: true
@@ -35,37 +35,39 @@ frontend_group_label: Society, Economy & Abstract Quantities
 frontend_order: 1060
 items:
 - id: obs:correlation:scenario-correlation-shoe-size-and-iq
-  name: Shoe size and IQ
-  value: 0.05
-  description: A near-zero correlation anchor.
+  name: Shoe size and IQ (independence model)
+  value: 0.0
+  description: Imagine a dataset where every shoe size has the same mix of IQ scores. Seeing a bigger shoe then gives you no reason to predict a higher or lower score, and the model gives a Pearson correlation of zero. In a small random sample from that model, the mix can differ by chance and a correlation can appear even when the pairing is independent.
   description_format: markdown
-  summary_short: A near-zero correlation anchor.
-  description_medium: A near-zero correlation anchor.
+  summary_short: An independence model gives shoe size and IQ zero linear correlation.
+  description_medium: Imagine a dataset where every shoe size has the same mix of IQ scores. Seeing a bigger shoe then gives you no reason to predict a higher or lower score, and the model gives a Pearson correlation of zero. In a small random sample from that model, the mix can differ by chance and a correlation can appear even when the pairing is independent.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Shoe size and IQ
+    canonical_name: Shoe size and IQ (independence model)
     ingest_source: dataset/raw/curated/correlation.json
     source_trace:
-      method: direct
-      original_value_text: '0.05'
-      source_basis: Adult shoe size and IQ are essentially unrelated once age is controlled.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Spurious_relationship
-      source_value_text: '0.05'
-  source: https://en.wikipedia.org/wiki/Spurious_relationship
+      derivation_note: In a model with every size–score combination equally likely, independence makes covariance zero. Both variables have nonzero variance, so the population Pearson correlation is exactly 0.
+      method: derived
+      original_value_text: '0.0'
+      source_basis: The source proves zero population correlation for independent variables with finite, nonzero variance. Independence of shoe size and IQ is stipulated for this example.
+      source_locator: Lesson 18, Theorem on independent variables
+      source_unit: r
+      source_url: https://online.stat.psu.edu/stat414/Lesson18
+      source_value_text: '0'
+  source: https://online.stat.psu.edu/stat414/Lesson18
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-spurious-relationship
-    url: https://en.wikipedia.org/wiki/Spurious_relationship
-    title: Spurious relationship
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-online-stat-psu-edu-stat414-lesson18
+    url: https://online.stat.psu.edu/stat414/Lesson18
+    title: Lesson18
+    publisher: online.stat.psu.edu
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -80,43 +82,46 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
     measurement: absolute Pearson correlation
-    sign: positive
-- id: obs:correlation:scenario-correlation-bmi-and-blood-pressure
-  name: BMI and blood pressure
-  value: 0.35
-  description: Many health risk factors live in the low-to-moderate range.
+    note: Illustrative population model.
+    sign: zero
+- id: obs:correlation:scenario-correlation-rainfall-and-umbrella-sales
+  name: Precipitation and umbrella spending
+  value: 0.057
+  description: Saitama's rainiest month brought almost 400 mm of precipitation, but local households had already spent the most on umbrellas two months earlier, in June. A purchase can come before a rainy season, and an umbrella bought in June can work through the rest of the year. Across the twelve months, the correlation was close to zero despite the obvious use for an umbrella on a rainy day.
   description_format: markdown
-  summary_short: Many health risk factors live in the low-to-moderate range.
-  description_medium: Many health risk factors live in the low-to-moderate range.
+  summary_short: Umbrella spending was already past its peak by the rainiest month in Saitama.
+  description_medium: Saitama's rainiest month brought almost 400 mm of precipitation, but local households had already spent the most on umbrellas two months earlier, in June. A purchase can come before a rainy season, and an umbrella bought in June can work through the rest of the year. Across the twelve months, the correlation was close to zero despite the obvious use for an umbrella on a rainy day.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: BMI and blood pressure
+    canonical_name: Precipitation and umbrella spending
     ingest_source: dataset/raw/curated/correlation.json
     source_trace:
-      method: direct
-      original_value_text: '0.35'
-      source_basis: Higher BMI is associated with higher blood pressure, but not strongly enough to predict any one person.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Blood_pressure
-      source_value_text: '0.35'
-  source: https://en.wikipedia.org/wiki/Blood_pressure
+      derivation_note: Join Jan–Dec 2016 on month, pairing Saitama JMA monthly weather with city spending in Statistics Bureau Family Income and Expenditure Survey table 4-1 (two-or-more-person households). Use the 12 published monthly pairs without weighting. Pearson r = -0.0570199495.
+      method: derived
+      original_value_text: '0.057'
+      source_basis: Monthly precipitation and per-household umbrella spending in Saitama City, Japan, in 2016.
+      source_locator: Saitama Prefecture Family Income and Expenditure Survey summary, p. 3; e-Stat Table 4-1 and JMA Saitama station for exact monthly figures
+      source_unit: r
+      source_url: https://www.pref.saitama.lg.jp/documents/203384/6kakeikekka_h2906.pdf
+      source_value_text: '-0.057'
+  source: https://www.pref.saitama.lg.jp/documents/203384/6kakeikekka_h2906.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-blood-pressure
-    url: https://en.wikipedia.org/wiki/Blood_pressure
-    title: Blood pressure
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-pref-saitama-lg-jp-documents-203384-6kakeikekka-h2906-pdf
+    url: https://www.pref.saitama.lg.jp/documents/203384/6kakeikekka_h2906.pdf
+    title: 6kakeikekka h2906.pdf
+    publisher: www.pref.saitama.lg.jp
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -130,92 +135,311 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
     measurement: absolute Pearson correlation
-    sign: positive
-- id: obs:correlation:scenario-correlation-education-and-income
-  name: Education and income
-  value: 0.35
-  description: Social variables often show meaningful but noisy correlations.
-  description_format: markdown
-  summary_short: Social variables often show meaningful but noisy correlations.
-  description_medium: Social variables often show meaningful but noisy correlations.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Education and income
-    ingest_source: dataset/raw/curated/correlation.json
-    source_trace:
-      method: direct
-      original_value_text: '0.35'
-      source_basis: More schooling is associated with higher income but far from deterministically.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Income
-      source_value_text: '0.35'
-  source: https://en.wikipedia.org/wiki/Income
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-income
-    url: https://en.wikipedia.org/wiki/Income
-    title: Income
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-correlation-json
-    url: repo://dataset/raw/curated/correlation.json
-    title: dataset/raw/curated/correlation.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: absolute Pearson correlation
-    sign: positive
+    sample: 12 Saitama months in 2016
+    sign: negative
 - id: obs:correlation:scenario-correlation-study-hours-and-exam-score
-  name: Study hours and exam score
-  value: 0.4
-  description: Education outcomes often live in the middle of the correlation range.
+  name: Weekly study-time bands and final math grade
+  value: 0.098
+  description: Students at two Portuguese secondary schools reported their weekly study time in four bands, from under two hours to over ten. Students in higher bands tended to finish with only slightly higher mathematics grades. The broad bands hide differences inside each group, and students preparing for the same course can also begin the year with very different levels of understanding.
   description_format: markdown
-  summary_short: Education outcomes often live in the middle of the correlation range.
-  description_medium: Education outcomes often live in the middle of the correlation range.
+  summary_short: Weekly study-time bands had a weak positive link with final math grades.
+  description_medium: Students at two Portuguese secondary schools reported their weekly study time in four bands, from under two hours to over ten. Students in higher bands tended to finish with only slightly higher mathematics grades. The broad bands hide differences inside each group, and students preparing for the same course can also begin the year with very different levels of understanding.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Study hours and exam score
+    canonical_name: Weekly study-time bands and final math grade
+    ingest_source: dataset/raw/curated/correlation.json
+    source_trace:
+      derivation_note: Treat the ordered studytime codes as equally spaced and compute Pearson r with G3 across all 395 records in student-mat.csv. r = +0.0978196897.
+      method: derived
+      original_value_text: '0.098'
+      source_basis: Self-reported weekly study-time category (codes 1–4) and end-of-year mathematics grade (0–20) from two Portuguese secondary schools.
+      source_locator: Cortez and Silva Student Performance data, student-mat.csv and student.txt
+      source_unit: r
+      source_url: https://doi.org/10.24432/C5TG7T
+      source_value_text: '+0.098'
+  source: https://doi.org/10.24432/C5TG7T
+  source_count: 2
+  sources:
+  - id: src:https-doi-org-10-24432-c5tg7t
+    url: https://doi.org/10.24432/C5TG7T
+    title: C5TG7T
+    publisher: doi.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-correlation-json
+    url: repo://dataset/raw/curated/correlation.json
+    title: dataset/raw/curated/correlation.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: absolute Pearson correlation
+    sample: 395 mathematics records from two Portuguese secondary schools
+    sign: positive
+- id: obs:correlation:scenario-correlation-exercise-minutes-and-resting-heart-rate
+  name: Exercise minutes and resting heart rate
+  value: 0.114
+  description: Adults who reported more moderate or vigorous recreation in a typical week tended to have a slightly lower [exam pulse](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/BPX_I.htm). The survey counted activities such as brisk walking and sports in bouts of at least ten minutes. A single pulse reading can reflect many things besides how active someone usually is, including factors such as stress on the day of the exam.
+  description_format: markdown
+  summary_short: Adults who reported more recreational exercise tended to have a slightly lower pulse.
+  description_medium: Adults who reported more moderate or vigorous recreation in a typical week tended to have a slightly lower [exam pulse](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/BPX_I.htm). The survey counted activities such as brisk walking and sports in bouts of at least ten minutes. A single pulse reading can reflect many things besides how active someone usually is, including factors such as stress on the day of the exam.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Exercise minutes and resting heart rate
+    ingest_source: dataset/raw/curated/correlation.json
+    source_trace:
+      derivation_note: Join by SEQN and keep RIDAGEYR >= 20. Sum PAQ655 × PAD660 and PAQ670 × PAD675, counting a no to PAQ650 or PAQ665 as zero for that intensity. Use valid days 1–7 and minutes 10–960. Drop incomplete pairs with BPXPLS. Unweighted Pearson r = -0.1139565691.
+      method: derived
+      original_value_text: '0.114'
+      source_basis: Self-reported weekly moderate plus vigorous recreational activity minutes and examination pulse for adults aged 20 or older.
+      source_locator: 2015–2016 NHANES, PAQ_I, BPX_I and DEMO_I
+      source_unit: r
+      source_url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/PAQ_I.htm
+      source_value_text: '-0.114'
+  source: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/PAQ_I.htm
+  source_count: 2
+  sources:
+  - id: src:https-wwwn-cdc-gov-nchs-data-nhanes-public-2015-datafiles-paq-i-htm
+    url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/PAQ_I.htm
+    title: PAQ I.htm
+    publisher: wwwn.cdc.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-correlation-json
+    url: repo://dataset/raw/curated/correlation.json
+    title: dataset/raw/curated/correlation.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: absolute Pearson correlation
+    sample: 5,307 U.S. adults, NHANES 2015–2016
+    sign: negative
+- id: obs:correlation:scenario-correlation-bmi-and-blood-pressure
+  name: BMI and systolic blood pressure
+  value: 0.138
+  description: In a U.S. health survey, adults with higher [body mass index](https://www.cdc.gov/bmi/about/index.html) tended to have slightly higher systolic blood pressure, the top number on a blood pressure reading. The link was weak even though examiners used a standard procedure and took repeat readings. A given BMI leaves plenty of room for different blood pressure readings across people.
+  description_format: markdown
+  summary_short: Higher BMI went with slightly higher systolic pressure in the NHANES sample.
+  description_medium: In a U.S. health survey, adults with higher [body mass index](https://www.cdc.gov/bmi/about/index.html) tended to have slightly higher systolic blood pressure, the top number on a blood pressure reading. The link was weak even though examiners used a standard procedure and took repeat readings. A given BMI leaves plenty of room for different blood pressure readings across people.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: BMI and systolic blood pressure
+    ingest_source: dataset/raw/curated/correlation.json
+    source_trace:
+      derivation_note: Join BMX_I, BPX_I and DEMO_I by SEQN. Keep RIDAGEYR >= 20 and complete pairs of BMXBMI and the row mean of nonmissing BPXSY1–BPXSY4. Unweighted Pearson r = +0.1378383026.
+      method: derived
+      original_value_text: '0.138'
+      source_basis: Unweighted sample Pearson r for measured body mass index and mean of available systolic readings per adult aged 20 or older.
+      source_locator: 2015–2016 NHANES, BPX_I, BMX_I and DEMO_I
+      source_unit: r
+      source_url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/BPX_I.htm
+      source_value_text: '+0.138'
+  source: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/BPX_I.htm
+  source_count: 2
+  sources:
+  - id: src:https-wwwn-cdc-gov-nchs-data-nhanes-public-2015-datafiles-bpx-i-htm
+    url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/BPX_I.htm
+    title: BPX I.htm
+    publisher: wwwn.cdc.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-correlation-json
+    url: repo://dataset/raw/curated/correlation.json
+    title: dataset/raw/curated/correlation.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: absolute Pearson correlation
+    sample: 5,263 U.S. adults, NHANES 2015–2016
+    sign: positive
+- id: obs:correlation:scenario-correlation-hours-slept-and-next-day-sleepiness
+  name: Hours slept and morning sleepiness
+  value: 0.212
+  description: Adults in a UK diary study tended to feel a little sleepier in the first hour after waking when they reported fewer hours of sleep the night before. They used the [Karolinska Sleepiness Scale](https://en.wikipedia.org/wiki/Karolinska_Sleepiness_Scale), which asks people to rate how alert or sleepy they feel at that moment. The weak link across diary days leaves ample room for a person to wake groggy after a long night.
+  description_format: markdown
+  summary_short: Shorter nights were followed by slightly sleepier mornings in a diary study.
+  description_medium: Adults in a UK diary study tended to feel a little sleepier in the first hour after waking when they reported fewer hours of sleep the night before. They used the [Karolinska Sleepiness Scale](https://en.wikipedia.org/wiki/Karolinska_Sleepiness_Scale), which asks people to rate how alert or sleepy they feel at that moment. The weak link across diary days leaves ample room for a person to wake groggy after a long night.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Hours slept and morning sleepiness
+    ingest_source: dataset/raw/curated/correlation.json
+    source_trace:
+      derivation_note: Parse sleep-file calendar dates as day/month/year and KSS dates as year-month-day. For each participant and date, average sleepDurationYesterday and average kss for 0 <= timeawake <= 1. Inner join complete days by id and date. Pooled Pearson r = -0.2122274064.
+      method: derived
+      original_value_text: '0.212'
+      source_basis: Unweighted pooled sample correlation for self-reported prior-night sleep and mean sleepiness rated within the first hour awake, one pair per observed person-day.
+      source_locator: Didikoglu, Lucas and Brown, sleep diary and KSS files
+      source_unit: r
+      source_url: https://doi.org/10.48420/23786238
+      source_value_text: '-0.212'
+  source: https://doi.org/10.48420/23786238
+  source_count: 2
+  sources:
+  - id: src:https-doi-org-10-48420-23786238
+    url: https://doi.org/10.48420/23786238
+    title: '23786238'
+    publisher: doi.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-correlation-json
+    url: repo://dataset/raw/curated/correlation.json
+    title: dataset/raw/curated/correlation.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: absolute Pearson correlation
+    note: Several diary days can come from the same participant.
+    sample: 243 diary days from 56 UK adults
+    sign: negative
+- id: obs:correlation:scenario-correlation-smoking-pack-years-and-lung-cancer-risk
+  name: 20 pack-year smoking threshold and lung cancer diagnosis
+  value: 0.22
+  description: In a study of older U.S. adults, about one in ten people with at least 20 [pack-years](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/pack-year) of smoking developed lung cancer during follow-up. About one in a hundred people below that threshold did. The coefficient compares a history above or below a cutoff with a yes-or-no diagnosis, so it captures how those two groups differed over the study period.
+  description_format: markdown
+  summary_short: Lung cancer diagnoses were more common above a 20 pack-year exposure threshold.
+  description_medium: In a study of older U.S. adults, about one in ten people with at least 20 [pack-years](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/pack-year) of smoking developed lung cancer during follow-up. About one in a hundred people below that threshold did. The coefficient compares a history above or below a cutoff with a yes-or-no diagnosis, so it captures how those two groups differed over the study period.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: 20 pack-year smoking threshold and lung cancer diagnosis
+    ingest_source: dataset/raw/curated/correlation.json
+    source_trace:
+      derivation_note: 'Compute Pearson phi from Table 2 counts: below 20 pack-years (including never smokers), 27 diagnoses and 2,807 without diagnosis; at least 20 pack-years, 146 diagnoses and 1,299 without diagnosis. r = +0.2197222876.'
+      method: derived
+      original_value_text: '0.22'
+      source_basis: Binary Pearson correlation between ever reaching 20 pack-years by baseline and a lung cancer diagnosis during follow-up, including never smokers in the below-threshold group.
+      source_locator: Faselis et al. (2022), Cardiovascular Health Study, Tables 1 and 2
+      source_unit: r
+      source_url: https://jamanetwork.com/journals/jamaoncology/fullarticle/2794805
+      source_value_text: '+0.220'
+  source: https://jamanetwork.com/journals/jamaoncology/fullarticle/2794805
+  source_count: 2
+  sources:
+  - id: src:https-jamanetwork-com-journals-jamaoncology-fullarticle-2794805
+    url: https://jamanetwork.com/journals/jamaoncology/fullarticle/2794805
+    title: '2794805'
+    publisher: jamanetwork.com
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-correlation-json
+    url: repo://dataset/raw/curated/correlation.json
+    title: dataset/raw/curated/correlation.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: absolute Pearson correlation
+    note: Unadjusted binary association at the specified cutoff.
+    sample: 4,279 adults aged 65 or older in the Cardiovascular Health Study
+    sign: positive
+- id: obs:correlation:scenario-correlation-age-and-reaction-time
+  name: Age and visual reaction time
+  value: 0.24
+  description: In a timed task, adults pressed a button as soon as they saw a visual cue. Older participants tended to take slightly longer, by about half a millisecond per year of age across the sample, with considerable overlap between age groups. The sign is positive because the study recorded elapsed time in milliseconds. A slower response therefore counts as a larger number.
+  description_format: markdown
+  summary_short: Older adults took a little longer on average to press a button after a visual cue.
+  description_medium: In a timed task, adults pressed a button as soon as they saw a visual cue. Older participants tended to take slightly longer, by about half a millisecond per year of age across the sample, with considerable overlap between age groups. The sign is positive because the study recorded elapsed time in milliseconds. A slower response therefore counts as a larger number.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Age and visual reaction time
     ingest_source: dataset/raw/curated/correlation.json
     source_trace:
       method: direct
-      original_value_text: '0.4'
-      source_basis: Study time helps, but prior preparation and test skill add lots of noise.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Correlation
-      source_value_text: '0.40'
-  source: https://en.wikipedia.org/wiki/Correlation
+      original_value_text: '0.24'
+      source_basis: Pearson correlation of age with mean simple visual reaction latency in Experiment 1.
+      source_locator: Woods et al. (2015), Experiment 1, Table 3 and Figure 2
+      source_unit: r
+      source_url: https://doi.org/10.3389/fnhum.2015.00131
+      source_value_text: '+0.24'
+  source: https://doi.org/10.3389/fnhum.2015.00131
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-correlation
-    url: https://en.wikipedia.org/wiki/Correlation
-    title: Correlation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-doi-org-10-3389-fnhum-2015-00131
+    url: https://doi.org/10.3389/fnhum.2015.00131
+    title: fnhum.2015.00131
+    publisher: doi.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -233,18 +457,72 @@ items:
   value_type: measured
   qualifiers:
     measurement: absolute Pearson correlation
+    sample: 1,471 adults, visual button-press task in Experiment 1
     sign: positive
+- id: obs:correlation:scenario-correlation-rainfall-and-wildfire-risk
+  name: Precipitation and wildfire area burned
+  value: 0.247
+  description: California's wetter years tended to have fewer acres burned by wildfires between 1987 and 2017, though the state totals moved together only weakly. Rain can dampen vegetation in the short term and encourage growth that becomes fuel later. A statewide annual total also averages over where and when rain fell, while a large fire can spread during a short, local spell of dry and windy weather.
+  description_format: markdown
+  summary_short: Wetter years tended to have less area burned in this California series.
+  description_medium: California's wetter years tended to have fewer acres burned by wildfires between 1987 and 2017, though the state totals moved together only weakly. Rain can dampen vegetation in the short term and encourage growth that becomes fuel later. A statewide annual total also averages over where and when rain fell, while a large fire can spread during a short, local spell of dry and windy weather.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Precipitation and wildfire area burned
+    ingest_source: dataset/raw/curated/correlation.json
+    source_trace:
+      derivation_note: Pair the last column of Cal OES Table K-4 with NOAA Climate at a Glance California precipitation (pcp, 12 months ending December) by year. Pearson r = -0.2473387641.
+      method: derived
+      original_value_text: '0.247'
+      source_basis: California statewide calendar-year precipitation and reported acres burned across jurisdictions, 1987–2017.
+      source_locator: Cal OES 2023 hazard mitigation plan, Table K-4, Total Acres Burned
+      source_unit: r
+      source_url: https://www.caloes.ca.gov/wp-content/uploads/Hazard-Mitigation/Documents/2023-California-SHMP_Volume-2-Appendix-K_12.15.2023.pdf
+      source_value_text: '-0.247'
+  source: https://www.caloes.ca.gov/wp-content/uploads/Hazard-Mitigation/Documents/2023-California-SHMP_Volume-2-Appendix-K_12.15.2023.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-caloes-ca-gov-wp-content-uploads-hazard-mitigation-documents-2023-california-shmp-volume-2-appendix-k-12-15-2023-pdf
+    url: https://www.caloes.ca.gov/wp-content/uploads/Hazard-Mitigation/Documents/2023-California-SHMP_Volume-2-Appendix-K_12.15.2023.pdf
+    title: 2023-California-SHMP Volume-2-Appendix-K 12.15.2023.pdf
+    publisher: www.caloes.ca.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-correlation-json
+    url: repo://dataset/raw/curated/correlation.json
+    title: dataset/raw/curated/correlation.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: absolute Pearson correlation
+    sample: 31 California calendar years, 1987–2017
+    sign: negative
 - id: obs:correlation:scenario-correlation-sat-score-and-first-year-gpa
   name: SAT score and first-year GPA
-  value: 0.45
-  description: A familiar moderate predictive correlation.
+  value: 0.32
+  description: Students with higher SAT totals tended to earn higher grades in their first year across the colleges in this study. Admitted students already make up a selected group, and a college may see a narrower spread of scores than the full pool of applicants. Statisticians call this [restriction of range](https://en.wikipedia.org/wiki/Restriction_of_range), and it can make the observed correlation smaller.
   description_format: markdown
-  summary_short: A familiar moderate predictive correlation.
-  description_medium: A familiar moderate predictive correlation.
+  summary_short: The raw association between SAT total and first-year college grades was positive.
+  description_medium: Students with higher SAT totals tended to earn higher grades in their first year across the colleges in this study. Admitted students already make up a selected group, and a college may see a narrower spread of scores than the full pool of applicants. Statisticians call this [restriction of range](https://en.wikipedia.org/wiki/Restriction_of_range), and it can make the observed correlation smaller.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -253,19 +531,20 @@ items:
     ingest_source: dataset/raw/curated/correlation.json
     source_trace:
       method: direct
-      original_value_text: '0.45'
-      source_basis: Standardized scores predict college performance only moderately well.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/SAT
-      source_value_text: '0.45'
-  source: https://en.wikipedia.org/wiki/SAT
+      original_value_text: '0.32'
+      source_basis: Raw SAT total versus first-year college GPA correlation reported in the national validity study of 2017 entering students. The separately reported coefficient adjusted for range restriction is +0.51.
+      source_locator: Westrick et al. (2019), Table 1 and footnote 2
+      source_unit: r
+      source_url: https://satsuite.collegeboard.org/media/pdf/primary-results-national-sat-validity-study.pdf
+      source_value_text: '+0.32'
+  source: https://satsuite.collegeboard.org/media/pdf/primary-results-national-sat-validity-study.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-sat
-    url: https://en.wikipedia.org/wiki/SAT
-    title: SAT
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-satsuite-collegeboard-org-media-pdf-primary-results-national-sat-validity-study-pdf
+    url: https://satsuite.collegeboard.org/media/pdf/primary-results-national-sat-validity-study.pdf
+    title: primary-results-national-sat-validity-study.pdf
+    publisher: satsuite.collegeboard.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -283,39 +562,43 @@ items:
   value_type: measured
   qualifiers:
     measurement: absolute Pearson correlation
+    note: Raw coefficient reported by College Board.
+    sample: 223,858 students entering 171 four-year institutions in 2017
     sign: positive
-- id: obs:correlation:scenario-correlation-exercise-minutes-and-resting-heart-rate
-  name: Exercise minutes and resting heart rate
-  value: 0.5
-  description: Exercise and resting pulse usually move in opposite directions.
+- id: obs:correlation:scenario-correlation-education-and-income
+  name: Education and hourly earnings
+  value: 0.406
+  description: People with more years of schooling generally earned more per hour in this sample of U.S. workers from 1976. The spread in pay is still wide because an hour of work can fetch different wages in different industries and at different stages of a career. Each observation is an hourly wage, so the pattern describes pay for time worked without counting differences in hours worked over a year.
   description_format: markdown
-  summary_short: Exercise and resting pulse usually move in opposite directions.
-  description_medium: Exercise and resting pulse usually move in opposite directions.
+  summary_short: Hourly pay tended to rise with years of schooling in a 1976 U.S. sample.
+  description_medium: People with more years of schooling generally earned more per hour in this sample of U.S. workers from 1976. The spread in pay is still wide because an hour of work can fetch different wages in different industries and at different stages of a career. Each observation is an hourly wage, so the pattern describes pay for time worked without counting differences in hours worked over a year.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Exercise minutes and resting heart rate
+    canonical_name: Education and hourly earnings
     ingest_source: dataset/raw/curated/correlation.json
     source_trace:
-      method: direct
-      original_value_text: '0.5'
-      source_basis: More regular endurance exercise is associated with lower resting heart rate.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Resting_heart_rate
-      source_value_text: '0.50'
-  source: https://en.wikipedia.org/wiki/Resting_heart_rate
+      derivation_note: Take the Pearson correlation of educ and wage across the 526 complete rows of Wooldridge wage1. r = +0.4059033272.
+      method: derived
+      original_value_text: '0.406'
+      source_basis: Years of schooling and average hourly earnings in the wage1 sample from the 1976 Current Population Survey.
+      source_locator: Wooldridge wage1 dataset documentation
+      source_unit: r
+      source_url: https://cran.r-project.org/web/packages/wooldridge/refman/wooldridge.html#wage1
+      source_value_text: '+0.406'
+  source: https://cran.r-project.org/web/packages/wooldridge/refman/wooldridge.html#wage1
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-resting-heart-rate
-    url: https://en.wikipedia.org/wiki/Resting_heart_rate
-    title: Resting heart rate
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-cran-r-project-org-web-packages-wooldridge-refman-wooldridge-html-wage1
+    url: https://cran.r-project.org/web/packages/wooldridge/refman/wooldridge.html#wage1
+    title: wooldridge.html
+    publisher: cran.r-project.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -330,171 +613,22 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
     measurement: absolute Pearson correlation
-    sign: negative
-- id: obs:correlation:scenario-correlation-advertising-spend-and-sales
-  name: Advertising spend and sales
-  value: 0.55
-  description: Marketing data often lives in the moderate-correlation band.
-  description_format: markdown
-  summary_short: Marketing data often lives in the moderate-correlation band.
-  description_medium: Marketing data often lives in the moderate-correlation band.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Advertising spend and sales
-    ingest_source: dataset/raw/curated/correlation.json
-    source_trace:
-      method: direct
-      original_value_text: '0.55'
-      source_basis: More advertising often coincides with higher sales, though causality and confounding matter.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Advertising
-      source_value_text: '0.55'
-  source: https://en.wikipedia.org/wiki/Advertising
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-advertising
-    url: https://en.wikipedia.org/wiki/Advertising
-    title: Advertising
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-correlation-json
-    url: repo://dataset/raw/curated/correlation.json
-    title: dataset/raw/curated/correlation.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: absolute Pearson correlation
+    sample: 526 wage records from the 1976 U.S. Current Population Survey
     sign: positive
-- id: obs:correlation:scenario-correlation-hours-slept-and-next-day-sleepiness
-  name: Hours slept and next-day sleepiness
-  value: 0.55
-  description: An intuitively negative human-performance correlation.
-  description_format: markdown
-  summary_short: An intuitively negative human-performance correlation.
-  description_medium: An intuitively negative human-performance correlation.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Hours slept and next-day sleepiness
-    ingest_source: dataset/raw/curated/correlation.json
-    source_trace:
-      method: direct
-      original_value_text: '0.55'
-      source_basis: More sleep is associated with less next-day sleepiness.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Sleep_deprivation
-      source_value_text: '0.55'
-  source: https://en.wikipedia.org/wiki/Sleep_deprivation
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-sleep-deprivation
-    url: https://en.wikipedia.org/wiki/Sleep_deprivation
-    title: Sleep deprivation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-correlation-json
-    url: repo://dataset/raw/curated/correlation.json
-    title: dataset/raw/curated/correlation.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: absolute Pearson correlation
-    sign: negative
-- id: obs:correlation:scenario-correlation-rainfall-and-wildfire-risk
-  name: Rainfall and wildfire risk
-  value: 0.6
-  description: Hydrology and fire danger often move in opposite directions.
-  description_format: markdown
-  summary_short: Hydrology and fire danger often move in opposite directions.
-  description_medium: Hydrology and fire danger often move in opposite directions.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Rainfall and wildfire risk
-    ingest_source: dataset/raw/curated/correlation.json
-    source_trace:
-      method: direct
-      original_value_text: '0.6'
-      source_basis: Wetter conditions usually suppress fire risk.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Wildfire
-      source_value_text: '0.60'
-  source: https://en.wikipedia.org/wiki/Wildfire
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-wildfire
-    url: https://en.wikipedia.org/wiki/Wildfire
-    title: Wildfire
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-correlation-json
-    url: repo://dataset/raw/curated/correlation.json
-    title: dataset/raw/curated/correlation.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: absolute Pearson correlation
-    sign: negative
 - id: obs:correlation:scenario-correlation-height-and-weight
   name: Height and weight
-  value: 0.65
-  description: Height and weight are strongly but not tightly coupled.
+  value: 0.44
+  description: Adults who stood taller tended to weigh more in a U.S. health survey. The measurements still spread over a wide range of weights at a single height because bodies of the same height can contain different amounts of muscle, fat, and bone. That variation makes weight less tightly linked to height than arm span was in the Khasi adult sample elsewhere on this scale.
   description_format: markdown
-  summary_short: Height and weight are strongly but not tightly coupled.
-  description_medium: Height and weight are strongly but not tightly coupled.
+  summary_short: Taller adults tended to weigh more, with substantial variation at each height.
+  description_medium: Adults who stood taller tended to weigh more in a U.S. health survey. The measurements still spread over a wide range of weights at a single height because bodies of the same height can contain different amounts of muscle, fat, and bone. That variation makes weight less tightly linked to height than arm span was in the Khasi adult sample elsewhere on this scale.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -502,21 +636,23 @@ items:
     canonical_name: Height and weight
     ingest_source: dataset/raw/curated/correlation.json
     source_trace:
-      method: direct
-      original_value_text: '0.65'
-      source_basis: Body mass tends to rise with height but with substantial variance.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Correlation
-      source_value_text: '0.65'
-  source: https://en.wikipedia.org/wiki/Correlation
+      derivation_note: Join BMX_I to DEMO_I by SEQN, keep RIDAGEYR >= 20 and complete pairs of BMXHT and BMXWT. Unweighted Pearson r = +0.4397359721.
+      method: derived
+      original_value_text: '0.44'
+      source_basis: Unweighted sample Pearson r for standing height in centimetres and body weight in kilograms among examined adults aged 20 or older.
+      source_locator: 2015–2016 NHANES, BMX_I and DEMO_I
+      source_unit: r
+      source_url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/BMX_I.htm
+      source_value_text: '+0.440'
+  source: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/BMX_I.htm
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-correlation
-    url: https://en.wikipedia.org/wiki/Correlation
-    title: Correlation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-wwwn-cdc-gov-nchs-data-nhanes-public-2015-datafiles-bmx-i-htm
+    url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/BMX_I.htm
+    title: BMX I.htm
+    publisher: wwwn.cdc.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -530,21 +666,75 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
     measurement: absolute Pearson correlation
+    sample: 5,406 U.S. adults, NHANES 2015–2016
     sign: positive
-- id: obs:correlation:scenario-correlation-tree-ring-width-and-rainfall
-  name: Tree-ring width and rainfall
-  value: 0.65
-  description: Environmental records often show moderate-to-strong climate correlations.
+- id: obs:correlation:scenario-correlation-ice-cream-sales-and-drowning-deaths
+  name: Ice cream production and drowning deaths
+  value: 0.609
+  description: In U.S. monthly records, factories tended to make more ice cream and frozen desserts during months with more drowning deaths. A shared summer cycle helps explain the pairing. Warm weather can bring more people to the water and increase demand for cold treats at the same time. Removing the usual pattern for each calendar month weakens the correlation in these records.
   description_format: markdown
-  summary_short: Environmental records often show moderate-to-strong climate correlations.
-  description_medium: Environmental records often show moderate-to-strong climate correlations.
+  summary_short: Ice cream and frozen dessert output rose and fell with monthly drowning deaths.
+  description_medium: In U.S. monthly records, factories tended to make more ice cream and frozen desserts during months with more drowning deaths. A shared summer cycle helps explain the pairing. Warm weather can bring more people to the water and increase demand for cold treats at the same time. Removing the usual pattern for each calendar month weakens the correlation in these records.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Ice cream production and drowning deaths
+    ingest_source: dataset/raw/curated/correlation.json
+    source_trace:
+      derivation_note: Join unadjusted output (IPN31152N) with CDC WONDER national deaths (ICD-10 W65–W74, V90, V92) by YYYYMM. Pearson r = +0.6094358160. Removing each calendar month’s 2018–2024 mean from each series gives r = +0.3759748028.
+      method: derived
+      original_value_text: '0.609'
+      source_basis: U.S. monthly industrial production index for ice cream and frozen desserts, not seasonally adjusted, paired with U.S. accidental drowning deaths including boating.
+      source_locator: Federal Reserve IPN31152N and CDC WONDER underlying cause of death, by year and month
+      source_unit: r
+      source_url: https://fred.stlouisfed.org/series/IPN31152N
+      source_value_text: '+0.609'
+  source: https://fred.stlouisfed.org/series/IPN31152N
+  source_count: 2
+  sources:
+  - id: src:https-fred-stlouisfed-org-series-ipn31152n
+    url: https://fred.stlouisfed.org/series/IPN31152N
+    title: IPN31152N
+    publisher: fred.stlouisfed.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-correlation-json
+    url: repo://dataset/raw/curated/correlation.json
+    title: dataset/raw/curated/correlation.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: absolute Pearson correlation
+    sample: 84 U.S. calendar months, 2018–2024
+    sign: positive
+- id: obs:correlation:scenario-correlation-tree-ring-width-and-rainfall
+  name: Tree-ring width and rainfall
+  value: 0.63
+  description: Scots pines in northern Sweden tended to put on wider rings in years with wetter early summers. Timing matters to this [climate proxy](https://www.ncei.noaa.gov/products/paleoclimatology/tree-ring). In 1960, heavy rain arrived in July after a dry start to the summer, and the trees still formed relatively narrow rings. That makes the early growing season more informative for these trees than the calendar year's total rainfall.
+  description_format: markdown
+  summary_short: Scots pine rings in northern Sweden tended to be wider after wetter early summers.
+  description_medium: Scots pines in northern Sweden tended to put on wider rings in years with wetter early summers. Timing matters to this [climate proxy](https://www.ncei.noaa.gov/products/paleoclimatology/tree-ring). In 1960, heavy rain arrived in July after a dry start to the summer, and the trees still formed relatively narrow rings. That makes the early growing season more informative for these trees than the calendar year's total rainfall.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -553,19 +743,20 @@ items:
     ingest_source: dataset/raw/curated/correlation.json
     source_trace:
       method: direct
-      original_value_text: '0.65'
-      source_basis: In water-limited regions, wetter years often produce wider tree rings.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Dendrochronology
-      source_value_text: '0.65'
-  source: https://en.wikipedia.org/wiki/Dendrochronology
+      original_value_text: '0.63'
+      source_basis: Standardized Scots pine ring-width chronology and cumulative May 7–July 2 precipitation at Härnösand. The study selected this window for its strongest correlation over 1920–2021.
+      source_locator: Stridbeck et al. (2026), section 3.3 and Figure 8a
+      source_unit: r
+      source_url: https://cp.copernicus.org/articles/22/461/2026/
+      source_value_text: '+0.63'
+  source: https://cp.copernicus.org/articles/22/461/2026/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-dendrochronology
-    url: https://en.wikipedia.org/wiki/Dendrochronology
-    title: Dendrochronology
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-cp-copernicus-org-articles-22-461-2026
+    url: https://cp.copernicus.org/articles/22/461/2026/
+    title: '2026'
+    publisher: cp.copernicus.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -583,219 +774,20 @@ items:
   value_type: measured
   qualifiers:
     measurement: absolute Pearson correlation
-    sign: positive
-- id: obs:correlation:scenario-correlation-age-and-reaction-time
-  name: Age and reaction time
-  value: 0.7
-  description: Older age is strongly associated with slower responses.
-  description_format: markdown
-  summary_short: Older age is strongly associated with slower responses.
-  description_medium: Older age is strongly associated with slower responses.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Age and reaction time
-    ingest_source: dataset/raw/curated/correlation.json
-    source_trace:
-      method: direct
-      original_value_text: '0.7'
-      source_basis: Reaction time typically slows with age.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Reaction_time
-      source_value_text: '0.70'
-  source: https://en.wikipedia.org/wiki/Reaction_time
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-reaction-time
-    url: https://en.wikipedia.org/wiki/Reaction_time
-    title: Reaction time
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-correlation-json
-    url: repo://dataset/raw/curated/correlation.json
-    title: dataset/raw/curated/correlation.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: absolute Pearson correlation
-    sign: negative
-- id: obs:correlation:scenario-correlation-ice-cream-sales-and-drowning-deaths
-  name: Ice cream sales and drowning deaths
-  value: 0.7
-  description: A classic correlation-does-not-imply-causation story.
-  description_format: markdown
-  summary_short: A classic correlation-does-not-imply-causation story.
-  description_medium: A classic correlation-does-not-imply-causation story.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Ice cream sales and drowning deaths
-    ingest_source: dataset/raw/curated/correlation.json
-    source_trace:
-      method: direct
-      original_value_text: '0.7'
-      source_basis: Both rise in hot weather, making this a standard confounding example.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation
-      source_value_text: '0.70'
-  source: https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-correlation-does-not-imply-causation
-    url: https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation
-    title: Correlation does not imply causation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-correlation-json
-    url: repo://dataset/raw/curated/correlation.json
-    title: dataset/raw/curated/correlation.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: absolute Pearson correlation
-    note: confounded by weather
-    sign: positive
-- id: obs:correlation:scenario-correlation-smoking-pack-years-and-lung-cancer-risk
-  name: Smoking pack-years and lung cancer risk
-  value: 0.7
-  description: Smoking exposure and lung harm move together clearly.
-  description_format: markdown
-  summary_short: Smoking exposure and lung harm move together clearly.
-  description_medium: Smoking exposure and lung harm move together clearly.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Smoking pack-years and lung cancer risk
-    ingest_source: dataset/raw/curated/correlation.json
-    source_trace:
-      method: direct
-      original_value_text: '0.7'
-      source_basis: Heavier lifetime smoking is strongly associated with higher lung-cancer risk.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Smoking_and_health
-      source_value_text: '0.70'
-  source: https://en.wikipedia.org/wiki/Smoking_and_health
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-smoking-and-health
-    url: https://en.wikipedia.org/wiki/Smoking_and_health
-    title: Smoking and health
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-correlation-json
-    url: repo://dataset/raw/curated/correlation.json
-    title: dataset/raw/curated/correlation.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: absolute Pearson correlation
-    sign: positive
-- id: obs:correlation:scenario-correlation-temperature-and-drowning-deaths
-  name: Temperature and drowning deaths
-  value: 0.7
-  description: This is a good example of a real but mediated correlation.
-  description_format: markdown
-  summary_short: This is a good example of a real but mediated correlation.
-  description_medium: This is a good example of a real but mediated correlation.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Temperature and drowning deaths
-    ingest_source: dataset/raw/curated/correlation.json
-    source_trace:
-      method: direct
-      original_value_text: '0.7'
-      source_basis: Hot weather draws more people to water and raises exposure.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation
-      source_value_text: '0.70'
-  source: https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-correlation-does-not-imply-causation
-    url: https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation
-    title: Correlation does not imply causation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-correlation-json
-    url: repo://dataset/raw/curated/correlation.json
-    title: dataset/raw/curated/correlation.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: absolute Pearson correlation
+    note: Rainfall dates were selected on the same record.
+    sample: Härnösand precipitation and northern Swedish Scots pine rings, 1920–2021
     sign: positive
 - id: obs:correlation:scenario-correlation-gdp-per-capita-and-life-expectancy
   name: GDP per capita and life expectancy
-  value: 0.75
-  description: National wealth and lifespan are strongly related.
+  value: 0.711
+  description: Life expectancy at birth was generally higher in economies with greater output per person in 2019. The points trace a curve that epidemiologists and demographers call the [Preston curve](https://doi.org/10.1080/00324728.1975.10410201). An extra amount of output per person corresponds to a bigger difference in lifespan among poorer economies than among rich ones, so a single straight-line coefficient smooths over that flattening.
   description_format: markdown
-  summary_short: National wealth and lifespan are strongly related.
-  description_medium: National wealth and lifespan are strongly related.
+  summary_short: Economies with more output per person tended to have higher life expectancy in 2019.
+  description_medium: Life expectancy at birth was generally higher in economies with greater output per person in 2019. The points trace a curve that epidemiologists and demographers call the [Preston curve](https://doi.org/10.1080/00324728.1975.10410201). An extra amount of output per person corresponds to a bigger difference in lifespan among poorer economies than among rich ones, so a single straight-line coefficient smooths over that flattening.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -803,20 +795,75 @@ items:
     canonical_name: GDP per capita and life expectancy
     ingest_source: dataset/raw/curated/correlation.json
     source_trace:
-      method: direct
-      original_value_text: '0.75'
-      source_basis: Richer countries often have longer life expectancy, though not perfectly.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Correlation
-      source_value_text: '0.75'
-  source: https://en.wikipedia.org/wiki/Correlation
+      derivation_note: Use both indicator API series for 2019, exclude World Bank aggregates (country roster region.id NA), inner join on ISO3, and correlate the unlogged GDP values and life expectancy without population weights. Pearson r = +0.7112822429.
+      method: derived
+      original_value_text: '0.711'
+      source_basis: Cross-economy correlation of 2019 GDP per person at purchasing power parity in constant 2021 international dollars with life expectancy at birth.
+      source_locator: 'World Development Indicators: NY.GDP.PCAP.PP.KD and SP.DYN.LE00.IN, 2019'
+      source_unit: r
+      source_url: https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD
+      source_value_text: '+0.711'
+  source: https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-correlation
-    url: https://en.wikipedia.org/wiki/Correlation
-    title: Correlation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-data-worldbank-org-indicator-ny-gdp-pcap-pp-kd
+    url: https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD
+    title: NY.GDP.PCAP.PP.KD
+    publisher: data.worldbank.org
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-correlation-json
+    url: repo://dataset/raw/curated/correlation.json
+    title: dataset/raw/curated/correlation.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: absolute Pearson correlation
+    sample: 199 World Bank economies with both indicators in 2019
+    sign: positive
+- id: obs:correlation:scenario-correlation-anscombe-s-quartet
+  name: Anscombe’s quartet
+  value: 0.816
+  description: Francis Anscombe built four sets of eleven pairs that share nearly the same correlation. One plot is roughly straight, another bends into a curve, and a third has a point well away from the rest. In the fourth, a single point far out along the horizontal axis supplies almost the entire association. The four plots make a case for looking at the points even when a coefficient seems strong.
+  description_format: markdown
+  summary_short: Four very different scatterplots share nearly the same Pearson coefficient.
+  description_medium: Francis Anscombe built four sets of eleven pairs that share nearly the same correlation. One plot is roughly straight, another bends into a curve, and a third has a point well away from the rest. In the fourth, a single point far out along the horizontal axis supplies almost the entire association. The four plots make a case for looking at the points even when a coefficient seems strong.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Anscombe’s quartet
+    ingest_source: dataset/raw/curated/correlation.json
+    source_trace:
+      derivation_note: Compute Pearson r for the first of the four x–y data sets and round +0.8164205163 to three decimal places.
+      method: derived
+      original_value_text: '0.816'
+      source_basis: The constructed datasets have sample Pearson coefficients between +0.8162 and +0.8166. The first dataset supplies the plotted value.
+      source_locator: Anscombe (1973), four datasets table on p. 19
+      source_unit: r
+      source_url: https://doi.org/10.1080/00031305.1973.10478966
+      source_value_text: '+0.816'
+  source: https://doi.org/10.1080/00031305.1973.10478966
+  source_count: 2
+  sources:
+  - id: src:https-doi-org-10-1080-00031305-1973-10478966
+    url: https://doi.org/10.1080/00031305.1973.10478966
+    title: 00031305.1973.10478966
+    publisher: doi.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -831,43 +878,99 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
     measurement: absolute Pearson correlation
+    sample: Four constructed sets of eleven pairs
+    sign: positive
+- id: obs:correlation:scenario-correlation-advertising-spend-and-sales
+  name: Advertising spend and sales
+  value: 0.868
+  description: In a textbook dataset for one product, markets with higher combined television, radio, and newspaper budgets usually recorded more sales. The positive link was strong enough to make ad spending a plausible forecasting input for these markets. A company may also spend more in markets where it expects to sell more, so estimating what one extra dollar of advertising buys takes a different study design.
+  description_format: markdown
+  summary_short: The 200 markets with larger combined ad budgets generally sold more units.
+  description_medium: In a textbook dataset for one product, markets with higher combined television, radio, and newspaper budgets usually recorded more sales. The positive link was strong enough to make ad spending a plausible forecasting input for these markets. A company may also spend more in markets where it expects to sell more, so estimating what one extra dollar of advertising buys takes a different study design.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Advertising spend and sales
+    ingest_source: dataset/raw/curated/correlation.json
+    source_trace:
+      derivation_note: Sum TV, radio and newspaper spending per row of Advertising.csv and correlate with sales. Pearson r = +0.8677123027.
+      method: derived
+      original_value_text: '0.868'
+      source_basis: Total television, radio and newspaper budgets and units sold for one product in 200 markets in the textbook dataset. The dataset does not identify the product or markets.
+      source_locator: James, Witten, Hastie and Tibshirani, Advertising.csv, Chapter 2
+      source_unit: r
+      source_url: https://trevorhastie.github.io/ISLR/data.html
+      source_value_text: '+0.868'
+  source: https://trevorhastie.github.io/ISLR/data.html
+  source_count: 2
+  sources:
+  - id: src:https-trevorhastie-github-io-islr-data-html
+    url: https://trevorhastie.github.io/ISLR/data.html
+    title: data.html
+    publisher: trevorhastie.github.io
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-correlation-json
+    url: repo://dataset/raw/curated/correlation.json
+    title: dataset/raw/curated/correlation.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: absolute Pearson correlation
+    sample: 200 markets in the ISLR teaching dataset
     sign: positive
 - id: obs:correlation:scenario-correlation-outdoor-temperature-and-ice-cream-sales
-  name: Outdoor temperature and ice cream sales
-  value: 0.8
-  description: A classic strong positive everyday correlation.
+  name: Outdoor temperature and ice cream spending
+  value: 0.875
+  description: In Saitama, Japan, households tended to spend more on ice cream and sherbet in months when the [outdoor temperature](https://www.data.jma.go.jp/stats/etrn/view/monthly_a1.php?prec_no=43&block_no=0363&year=2016&month=&day=&view=) was higher. July spending was more than triple February spending. It also exceeded August spending, even though August was the hottest month. The broad seasonal pattern was strong despite the timing of the two peaks.
   description_format: markdown
-  summary_short: A classic strong positive everyday correlation.
-  description_medium: A classic strong positive everyday correlation.
+  summary_short: Saitama households tended to spend more on ice cream and sherbet in warmer months.
+  description_medium: In Saitama, Japan, households tended to spend more on ice cream and sherbet in months when the [outdoor temperature](https://www.data.jma.go.jp/stats/etrn/view/monthly_a1.php?prec_no=43&block_no=0363&year=2016&month=&day=&view=) was higher. July spending was more than triple February spending. It also exceeded August spending, even though August was the hottest month. The broad seasonal pattern was strong despite the timing of the two peaks.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Outdoor temperature and ice cream sales
+    canonical_name: Outdoor temperature and ice cream spending
     ingest_source: dataset/raw/curated/correlation.json
     source_trace:
-      method: direct
-      original_value_text: '0.8'
-      source_basis: Warm days usually boost ice cream demand.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Correlation
-      source_value_text: '0.80'
-  source: https://en.wikipedia.org/wiki/Correlation
+      derivation_note: Join Jan–Dec 2016 on month, pairing Saitama JMA monthly weather with city spending in Statistics Bureau Family Income and Expenditure Survey table 4-1 (two-or-more-person households). Use the 12 published monthly pairs without weighting. Pearson r = +0.8752524747.
+      method: derived
+      original_value_text: '0.875'
+      source_basis: Monthly Saitama mean outdoor temperature and per-household expenditure in yen for ice cream and sherbet in the city.
+      source_locator: Statistics Bureau of Japan, Family Income and Expenditure Survey, Table 4-1 for each month in 2016, and JMA Saitama station
+      source_unit: r
+      source_url: https://www.e-stat.go.jp/stat-search/files?toukei=00200561&tstat=000000330001
+      source_value_text: '+0.875'
+  source: https://www.e-stat.go.jp/stat-search/files?toukei=00200561&tstat=000000330001
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-correlation
-    url: https://en.wikipedia.org/wiki/Correlation
-    title: Correlation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-e-stat-go-jp-stat-search-files-toukei-00200561-tstat-000000330001
+    url: https://www.e-stat.go.jp/stat-search/files?toukei=00200561&tstat=000000330001
+    title: files
+    publisher: www.e-stat.go.jp
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -881,43 +984,46 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
     measurement: absolute Pearson correlation
+    sample: 12 Saitama months in 2016
     sign: positive
-- id: obs:correlation:scenario-correlation-rainfall-and-umbrella-sales
-  name: Rainfall and umbrella sales
-  value: 0.82
-  description: Rain and umbrella sales move together strongly.
+- id: obs:correlation:scenario-correlation-temperature-and-drowning-deaths
+  name: Monthly U.S. temperature and drowning deaths
+  value: 0.885
+  description: Across seven years of U.S. records, warmer months tended to have more fatal drownings. Summer brings more opportunities to swim and boat, so a monthly count reflects how often people are around water as well as what happens once they are there. When each month is compared with the same month in other years, the correlation becomes much weaker.
   description_format: markdown
-  summary_short: Rain and umbrella sales move together strongly.
-  description_medium: Rain and umbrella sales move together strongly.
+  summary_short: Warmer months tended to have more accidental drowning deaths in U.S. records.
+  description_medium: Across seven years of U.S. records, warmer months tended to have more fatal drownings. Summer brings more opportunities to swim and boat, so a monthly count reflects how often people are around water as well as what happens once they are there. When each month is compared with the same month in other years, the correlation becomes much weaker.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Rainfall and umbrella sales
+    canonical_name: Monthly U.S. temperature and drowning deaths
     ingest_source: dataset/raw/curated/correlation.json
     source_trace:
-      method: direct
-      original_value_text: '0.82'
-      source_basis: Umbrella purchases rise when it rains.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Correlation
-      source_value_text: '0.82'
-  source: https://en.wikipedia.org/wiki/Correlation
+      derivation_note: Join U.S. national counts (ICD-10 W65–W74, V90, V92) with NOAA contiguous U.S. mean temperature by YYYYMM. Pearson r = +0.8845763988. Removing each calendar month’s 2018–2024 mean from each series gives r = +0.2044634302.
+      method: derived
+      original_value_text: '0.885'
+      source_basis: Monthly U.S. counts of accidental drowning including boating-related drowning and contiguous U.S. monthly mean air temperature, 2018–2024.
+      source_locator: CDC WONDER underlying cause of death, by year and month, and NOAA Climate at a Glance
+      source_unit: r
+      source_url: https://wonder.cdc.gov/wonder/help/ucd-expanded.html
+      source_value_text: '+0.885'
+  source: https://wonder.cdc.gov/wonder/help/ucd-expanded.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-correlation
-    url: https://en.wikipedia.org/wiki/Correlation
-    title: Correlation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-wonder-cdc-gov-wonder-help-ucd-expanded-html
+    url: https://wonder.cdc.gov/wonder/help/ucd-expanded.html
+    title: ucd-expanded.html
+    publisher: wonder.cdc.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -931,71 +1037,22 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
     measurement: absolute Pearson correlation
-    sign: positive
-- id: obs:correlation:scenario-correlation-co2-concentration-and-global-temperature-anomaly
-  name: CO2 concentration and global temperature anomaly
-  value: 0.85
-  description: A climate-data correlation people often want an intuitive anchor for.
-  description_format: markdown
-  summary_short: A climate-data correlation people often want an intuitive anchor for.
-  description_medium: A climate-data correlation people often want an intuitive anchor for.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: CO2 concentration and global temperature anomaly
-    ingest_source: dataset/raw/curated/correlation.json
-    source_trace:
-      method: direct
-      original_value_text: '0.85'
-      source_basis: Long-run atmospheric CO2 and temperature anomaly series are strongly associated.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Correlation
-      source_value_text: '0.85'
-  source: https://en.wikipedia.org/wiki/Correlation
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-correlation
-    url: https://en.wikipedia.org/wiki/Correlation
-    title: Correlation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-correlation-json
-    url: repo://dataset/raw/curated/correlation.json
-    title: dataset/raw/curated/correlation.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: absolute Pearson correlation
+    sample: 84 months, 2018–2024
     sign: positive
 - id: obs:correlation:scenario-correlation-latitude-and-average-annual-temperature
   name: Latitude and average annual temperature
-  value: 0.9
-  description: Latitude is a strong negative correlate of annual temperature.
+  value: 0.887
+  description: In the contiguous United States, weather stations farther north generally have lower [climate normals](https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals) for annual temperature. Sunlight reaches the ground at a shallower angle at higher latitudes, spreading its energy over more ground. Mountains and nearby oceans can shift temperatures away from that broad pattern. A mountain station can be cooler than one much farther north at low elevation.
   description_format: markdown
-  summary_short: Latitude is a strong negative correlate of annual temperature.
-  description_medium: Latitude is a strong negative correlate of annual temperature.
+  summary_short: Weather stations farther north in the contiguous U.S. had cooler annual averages.
+  description_medium: In the contiguous United States, weather stations farther north generally have lower [climate normals](https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals) for annual temperature. Sunlight reaches the ground at a shallower angle at higher latitudes, spreading its energy over more ground. Mountains and nearby oceans can shift temperatures away from that broad pattern. A mountain station can be cooler than one much farther north at low elevation.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1003,21 +1060,23 @@ items:
     canonical_name: Latitude and average annual temperature
     ingest_source: dataset/raw/curated/correlation.json
     source_trace:
-      method: direct
-      original_value_text: '0.9'
-      source_basis: Higher latitude generally means lower average solar input and colder climate.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Correlation
-      source_value_text: '0.90'
-  source: https://en.wikipedia.org/wiki/Correlation
+      derivation_note: Read LATITUDE and ANN-TAVG-NORMAL from the NOAA annual-seasonal by-station v1.0.1 CSV archive. Keep USC and USW station IDs with a reported normal and a location in the contiguous United States. Compute unweighted Pearson r = -0.8868454046.
+      method: derived
+      original_value_text: '0.887'
+      source_basis: Latitude in degrees north and the 1991–2020 normal annual air temperature at station files with USC and USW identifiers in the contiguous United States.
+      source_locator: NOAA U.S. annual/seasonal climate normals version 1.0.1, annual mean temperature by station
+      source_unit: r
+      source_url: https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/archive/
+      source_value_text: '-0.887'
+  source: https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/archive/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-correlation
-    url: https://en.wikipedia.org/wiki/Correlation
-    title: Correlation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-ncei-noaa-gov-data-normals-annualseasonal-1991-2020-archive
+    url: https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/archive/
+    title: archive
+    publisher: www.ncei.noaa.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1031,21 +1090,76 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
     measurement: absolute Pearson correlation
+    sample: 7,006 contiguous U.S. weather stations, 1991–2020 normals
     sign: negative
-- id: obs:correlation:scenario-correlation-outdoor-temperature-and-heating-demand
-  name: Outdoor temperature and heating demand
-  value: 0.92
-  description: Cold weather and heating bills are almost mirror images.
+- id: obs:correlation:scenario-correlation-co2-concentration-and-global-temperature-anomaly
+  name: CO2 concentration and global temperature anomaly
+  value: 0.946
+  description: The annual global CO₂ and surface temperature records both climbed from 1979 to 2024. A [temperature anomaly](https://data.giss.nasa.gov/gistemp/faq/#q101) measures how far a year sits above or below a reference average. CO₂ rises more steadily than temperature, which can swing from year to year as patterns such as El Niño shift heat between the ocean and atmosphere. The correlation captures the shared rise over decades.
   description_format: markdown
-  summary_short: Cold weather and heating bills are almost mirror images.
-  description_medium: Cold weather and heating bills are almost mirror images.
+  summary_short: Global annual CO2 and surface temperature tended to rise together from 1979 to 2024.
+  description_medium: The annual global CO₂ and surface temperature records both climbed from 1979 to 2024. A [temperature anomaly](https://data.giss.nasa.gov/gistemp/faq/#q101) measures how far a year sits above or below a reference average. CO₂ rises more steadily than temperature, which can swing from year to year as patterns such as El Niño shift heat between the ocean and atmosphere. The correlation captures the shared rise over decades.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: CO2 concentration and global temperature anomaly
+    ingest_source: dataset/raw/curated/correlation.json
+    source_trace:
+      derivation_note: Join co2_annmean_gl.csv (mean, ppm) with GISTEMP v4 GLB.Ts+dSST.csv (J-D, °C anomaly) by year. Pearson r = +0.9462523508.
+      method: derived
+      original_value_text: '0.946'
+      source_basis: Annual global mean atmospheric CO2 mole fraction from NOAA marine surface sites and NASA global land–ocean temperature anomaly relative to 1951–1980.
+      source_locator: NOAA GML global marine-surface annual CO2 and NASA GISTEMP v4 annual land–ocean J-D series
+      source_unit: r
+      source_url: https://gml.noaa.gov/ccgg/trends/gl_data.html
+      source_value_text: '+0.946'
+  source: https://gml.noaa.gov/ccgg/trends/gl_data.html
+  source_count: 2
+  sources:
+  - id: src:https-gml-noaa-gov-ccgg-trends-gl-data-html
+    url: https://gml.noaa.gov/ccgg/trends/gl_data.html
+    title: gl data.html
+    publisher: gml.noaa.gov
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-correlation-json
+    url: repo://dataset/raw/curated/correlation.json
+    title: dataset/raw/curated/correlation.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: absolute Pearson correlation
+    note: Correlation uses the original annual series, including their long-term trends.
+    sample: 46 annual pairs, 1979–2024
+    sign: positive
+- id: obs:correlation:scenario-correlation-outdoor-temperature-and-heating-demand
+  name: Outdoor temperature and heating demand
+  value: 0.954
+  description: In Aalborg, Denmark, the median heating load across single-family homes rose as the outdoor temperature fell. In cold weather, heat escapes faster through walls and windows when the temperature difference between inside and outside grows. The strong negative association describes a group of houses served by [district heating](https://www.iea.org/reports/district-heating). An individual home can follow a different pattern depending on its insulation and thermostat settings.
+  description_format: markdown
+  summary_short: Median household heating load in Aalborg increased sharply as temperatures fell.
+  description_medium: In Aalborg, Denmark, the median heating load across single-family homes rose as the outdoor temperature fell. In cold weather, heat escapes faster through walls and windows when the temperature difference between inside and outside grows. The strong negative association describes a group of houses served by [district heating](https://www.iea.org/reports/district-heating). An individual home can follow a different pattern depending on its insulation and thermostat settings.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1054,19 +1168,20 @@ items:
     ingest_source: dataset/raw/curated/correlation.json
     source_trace:
       method: direct
-      original_value_text: '0.92'
-      source_basis: Heating demand rises sharply as outdoor temperature falls.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Heating_degree_day
-      source_value_text: '0.92'
-  source: https://en.wikipedia.org/wiki/Heating_degree_day
+      original_value_text: '0.954'
+      source_basis: Published Pearson coefficient of outdoor temperature and the median heat-load series for single-family house observations in Aalborg, Denmark.
+      source_locator: Wang et al. (2023), Table 1 and section 3
+      source_unit: r
+      source_url: https://doi.org/10.1016/j.energy.2023.127911
+      source_value_text: '-0.954'
+  source: https://doi.org/10.1016/j.energy.2023.127911
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-heating-degree-day
-    url: https://en.wikipedia.org/wiki/Heating_degree_day
-    title: Heating degree day
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-doi-org-10-1016-j-energy-2023-127911
+    url: https://doi.org/10.1016/j.energy.2023.127911
+    title: j.energy.2023.127911
+    publisher: doi.org
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1084,18 +1199,73 @@ items:
   value_type: measured
   qualifiers:
     measurement: absolute Pearson correlation
+    note: The coefficient uses the median load at each interval.
+    sample: 2,459 single-family house time series, Aalborg, Denmark
     sign: negative
-- id: obs:correlation:scenario-correlation-height-and-arm-span
-  name: Height and arm span
-  value: 0.98
-  description: Height and arm span are nearly locked together in adults.
+- id: obs:correlation:scenario-correlation-speed-and-travel-time-for-a-fixed-distance
+  name: Speed and travel time for a fixed distance
+  value: 0.97
+  description: For the same 60 km trip, averaging 40 km/h instead of 30 km/h cuts half an hour from the journey. Raising the average by the same amount from 60 to 70 km/h saves less than nine minutes. The [reciprocal](https://en.wikipedia.org/wiki/Multiplicative_inverse) relationship makes the five example points form a descending curve, so their Pearson correlation comes close to a perfect negative line.
   description_format: markdown
-  summary_short: Height and arm span are nearly locked together in adults.
-  description_medium: Height and arm span are nearly locked together in adults.
+  summary_short: A fixed trip gets shorter in time as average speed rises, with diminishing gains.
+  description_medium: For the same 60 km trip, averaging 40 km/h instead of 30 km/h cuts half an hour from the journey. Raising the average by the same amount from 60 to 70 km/h saves less than nine minutes. The [reciprocal](https://en.wikipedia.org/wiki/Multiplicative_inverse) relationship makes the five example points form a descending curve, so their Pearson correlation comes close to a perfect negative line.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Speed and travel time for a fixed distance
+    ingest_source: dataset/raw/curated/correlation.json
+    source_trace:
+      derivation_note: For speeds [30, 40, 50, 60, 70] km/h set elapsed time in hours to 60 divided by speed. Pearson r = -0.9695854401.
+      method: derived
+      original_value_text: '0.97'
+      source_basis: Illustrative five trips over the same distance with different average speeds. The coefficient depends on the selected speeds.
+      source_locator: OpenStax Physics, section 2.2, average speed
+      source_unit: r
+      source_url: https://openstax.org/books/physics/pages/2-2-speed-and-velocity
+      source_value_text: '-0.970'
+  source: https://openstax.org/books/physics/pages/2-2-speed-and-velocity
+  source_count: 2
+  sources:
+  - id: src:https-openstax-org-books-physics-pages-2-2-speed-and-velocity
+    url: https://openstax.org/books/physics/pages/2-2-speed-and-velocity
+    title: 2-2-speed-and-velocity
+    publisher: openstax.org
+    license_text: null
+    source_class: secondary_reference
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-correlation-json
+    url: repo://dataset/raw/curated/correlation.json
+    title: dataset/raw/curated/correlation.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers:
+    measurement: absolute Pearson correlation
+    sample: Five speeds from 30 to 70 km/h in steps of 10 km/h
+    sign: negative
+- id: obs:correlation:scenario-correlation-height-and-arm-span
+  name: Height and arm span
+  value: 0.988
+  description: Among Khasi men measured in Meghalaya, India, taller men generally had longer fingertip-to-fingertip spans. The average span was also about seven centimetres greater than average standing height. Both measurements reflect the size of the skeleton, so the two can move closely together even when they differ consistently. This helps explain why arm span can inform a height estimate when a person has difficulty standing.
+  description_format: markdown
+  summary_short: Arm span tracked standing height closely in a study of Khasi men.
+  description_medium: Among Khasi men measured in Meghalaya, India, taller men generally had longer fingertip-to-fingertip spans. The average span was also about seven centimetres greater than average standing height. Both measurements reflect the size of the skeleton, so the two can move closely together even when they differ consistently. This helps explain why arm span can inform a height estimate when a person has difficulty standing.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1104,19 +1274,20 @@ items:
     ingest_source: dataset/raw/curated/correlation.json
     source_trace:
       method: direct
-      original_value_text: '0.98'
-      source_basis: Arm span is one of the strongest simple anthropometric correlates of height.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Correlation
-      source_value_text: '0.98'
-  source: https://en.wikipedia.org/wiki/Correlation
+      original_value_text: '0.988'
+      source_basis: Published Pearson coefficient for standing height and fingertip-to-fingertip arm span in 272 male Khasi volunteers aged 25–45.
+      source_locator: Sarma et al. (2020), male subgroup in the abstract results
+      source_unit: r
+      source_url: https://pubmed.ncbi.nlm.nih.gov/33681051/
+      source_value_text: '+0.988'
+  source: https://pubmed.ncbi.nlm.nih.gov/33681051/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-correlation
-    url: https://en.wikipedia.org/wiki/Correlation
-    title: Correlation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-33681051
+    url: https://pubmed.ncbi.nlm.nih.gov/33681051/
+    title: '33681051'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
     source_class: secondary_reference
     source_type: web_page
     role: external_source
@@ -1134,40 +1305,43 @@ items:
   value_type: measured
   qualifiers:
     measurement: absolute Pearson correlation
+    sample: 272 Khasi men aged 25–45, Meghalaya, India
     sign: positive
-- id: obs:correlation:scenario-correlation-speed-and-travel-time-for-a-fixed-distance
-  name: Speed and travel time for a fixed distance
-  value: 0.99
-  description: A near-perfect negative relationship that everyone has experienced.
+- id: obs:correlation:scenario-correlation-celsius-and-fahrenheit-readings
+  name: Celsius and Fahrenheit readings
+  value: 1.0
+  description: Every one-degree rise on the Celsius scale moves the Fahrenheit reading up by 1.8 degrees. The reading at zero Celsius starts at 32 degrees Fahrenheit, so the scales have different zero points. Any collection of exact paired readings at different temperatures still falls on the same straight line, giving the highest possible positive [Pearson correlation](https://online.stat.psu.edu/stat414/Lesson18).
   description_format: markdown
-  summary_short: A near-perfect negative relationship that everyone has experienced.
-  description_medium: A near-perfect negative relationship that everyone has experienced.
+  summary_short: Exact Fahrenheit and Celsius readings form a perfect straight line.
+  description_medium: Every one-degree rise on the Celsius scale moves the Fahrenheit reading up by 1.8 degrees. The reading at zero Celsius starts at 32 degrees Fahrenheit, so the scales have different zero points. Any collection of exact paired readings at different temperatures still falls on the same straight line, giving the highest possible positive [Pearson correlation](https://online.stat.psu.edu/stat414/Lesson18).
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Speed and travel time for a fixed distance
+    canonical_name: Celsius and Fahrenheit readings
     ingest_source: dataset/raw/curated/correlation.json
     source_trace:
-      method: direct
-      original_value_text: '0.99'
-      source_basis: For a fixed route, higher speed strongly lowers travel time.
-      source_unit: '|r|'
-      source_url: https://en.wikipedia.org/wiki/Correlation
-      source_value_text: '0.99'
-  source: https://en.wikipedia.org/wiki/Correlation
+      derivation_note: The exact conversion F = 1.8 × C + 32 is a positive affine transformation. Its Pearson r is +1 whenever the sample contains at least two different temperatures.
+      method: derived
+      original_value_text: '1.0'
+      source_basis: Paired exact Celsius and Fahrenheit readings of the same temperatures.
+      source_locator: NIST SI Units, exact temperature conversion
+      source_unit: r
+      source_url: https://www.nist.gov/pml/owm/si-units-temperature
+      source_value_text: '+1'
+  source: https://www.nist.gov/pml/owm/si-units-temperature
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-correlation
-    url: https://en.wikipedia.org/wiki/Correlation
-    title: Correlation
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-nist-gov-pml-owm-si-units-temperature
+    url: https://www.nist.gov/pml/owm/si-units-temperature
+    title: si-units-temperature
+    publisher: www.nist.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1181,7 +1355,7 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
+  value_type: derived
   qualifiers:
     measurement: absolute Pearson correlation
-    sign: negative
+    sign: positive

@@ -2,126 +2,76 @@
   "base_unit": "joules_per_kilogram_kelvin",
   "coverage_report": {
     "bin_count": 24,
-    "candidate_count": 26,
-    "candidate_shortfall_to_preferred_target": 24,
-    "duplicate_candidate_count": 2,
-    "empty_bin_count": 10,
+    "candidate_count": 28,
+    "candidate_shortfall_to_preferred_target": 22,
+    "duplicate_candidate_count": 0,
+    "empty_bin_count": 9,
     "preferred_max_items": 80,
     "preferred_target_items": 50,
     "raw_candidate_count": 28,
     "required_min_items": 24,
-    "selected_count": 26,
-    "selected_primary_count": 14,
-    "selected_secondary_count": 12,
+    "selected_count": 28,
+    "selected_primary_count": 15,
+    "selected_secondary_count": 13,
     "selected_shortfall_to_required_min": 0,
     "source_class_distribution": {
-      "secondary_reference": 26
+      "official_dataset": 21,
+      "secondary_reference": 7
     },
-    "target_selected_count": 26
+    "target_selected_count": 28
   },
   "description_format": "markdown",
   "dimension": "specific-heat",
-  "dimension_description": "Specific heat capacity measures how much energy a kilogram of material needs to change temperature by one kelvin. This scale is good for intuition about why water moderates climate, why metals heat quickly, and why gases and cryogens behave so differently. Values depend on temperature and phase, so representative conditions matter.",
+  "dimension_description": "Specific heat capacity measures how much heat it takes to warm one kilogram of a substance by one kelvin without changing its phase. Gas values hold pressure fixed, allowing the gas to expand as it warms. Each point applies to the stated material and conditions. Heat absorbed during melting or boiling is a separate quantity called latent heat.",
   "frontend_group": "materials",
   "frontend_group_label": "Materials & Matter",
   "frontend_order": 530,
   "items": [
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Lead is a classic low-specific-heat material.",
+      "content_status": "curated",
+      "description": "Gold sits near the bottom of this scale alongside lead. Put the same amount of heat into equal masses of gold and silver and the gold's temperature rises almost twice as far. Gold atoms are about 1.8 times as heavy as silver atoms, so a gram of gold contains fewer atoms to share the energy through vibrations of the [crystal lattice](https://openstax.org/books/university-physics-volume-2/pages/2-3-heat-capacity-and-equipartition-of-energy).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Lead is a classic low-specific-heat material.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Lead",
-        "ingest_source": "dataset/raw/curated/specific-heat.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "128.0",
-          "source_basis": "Representative specific heat.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Lead",
-          "source_value_text": "128 J/(kg*K)"
-        }
-      },
-      "hook": null,
-      "id": "obs:specific-heat:entity-lead-specific-heat",
-      "name": "Lead",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Lead",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-lead",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Lead",
-          "url": "https://en.wikipedia.org/wiki/Lead"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-specific-heat-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/specific-heat.json",
-          "url": "repo://dataset/raw/curated/specific-heat.json"
-        }
-      ],
-      "summary_short": "Lead is a classic low-specific-heat material.",
-      "value": 128.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Gold changes temperature quickly because of low specific heat.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Gold changes temperature quickly because of low specific heat.",
+      "description_medium": "Gold sits near the bottom of this scale alongside lead. Put the same amount of heat into equal masses of gold and silver and the gold's temperature rises almost twice as far. Gold atoms are about 1.8 times as heavy as silver atoms, so a gram of gold contains fewer atoms to share the energy through vibrations of the [crystal lattice](https://openstax.org/books/university-physics-volume-2/pages/2-3-heat-capacity-and-equipartition-of-energy).",
       "display_status": "display",
       "facts": {
         "canonical_name": "Gold",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
-          "method": "direct",
+          "conversion_note": "Divide by 196.97 g/mol (CIAAW abridged molar mass) and multiply by 1,000 to express per kilogram. Rounded to 129 J/(kg*K).",
+          "method": "converted",
           "original_value_text": "129.0",
-          "source_basis": "Representative specific heat.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Gold",
-          "source_value_text": "129 J/(kg*K)"
+          "source_basis": "Recommended constant-pressure molar heat capacity of pure solid gold at 298.15 K.",
+          "source_locator": "Furukawa et al., NSRDS-NBS 18, Table 6, 298.15 K row, Cp column",
+          "source_unit": "J/(mol*K)",
+          "source_url": "https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds18.pdf",
+          "source_value_text": "25.42"
         }
       },
       "hook": null,
       "id": "obs:specific-heat:entity-gold-specific-heat",
       "name": "Gold",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "specific heat capacity",
+        "phase": "solid",
+        "temperature": "25 \u00b0C"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Gold",
+      "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds18.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-gold",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-nvlpubs-nist-gov-nistpubs-legacy-nsrds-nbsnsrds18-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "nvlpubs.nist.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Gold",
-          "url": "https://en.wikipedia.org/wiki/Gold"
+          "title": "nbsnsrds18.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds18.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -135,50 +85,57 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Gold changes temperature quickly because of low specific heat.",
+      "summary_short": "Gold sits near the bottom of this scale alongside lead.",
       "value": 129.0,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Mercury is another low-specific-heat liquid metal benchmark.",
+      "content_status": "curated",
+      "description": "A kilogram of lead needs only about 130 joules to warm by one degree. Its atoms are heavy, so that kilogram contains far fewer atoms than a kilogram of aluminum. In many solid metals near room temperature, each atom contributes roughly the same amount to heat storage, a pattern called the [Dulong\u2013Petit law](https://openstax.org/books/university-physics-volume-2/pages/2-3-heat-capacity-and-equipartition-of-energy). The resulting difference is large enough that the same energy would warm the lead about seven times as much.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Mercury is another low-specific-heat liquid metal benchmark.",
+      "description_medium": "A kilogram of lead needs only about 130 joules to warm by one degree. Its atoms are heavy, so that kilogram contains far fewer atoms than a kilogram of aluminum. In many solid metals near room temperature, each atom contributes roughly the same amount to heat storage, a pattern called the [Dulong\u2013Petit law](https://openstax.org/books/university-physics-volume-2/pages/2-3-heat-capacity-and-equipartition-of-energy). The resulting difference is large enough that the same energy would warm the lead about seven times as much.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Mercury",
+        "canonical_name": "Lead",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "140.0",
-          "source_basis": "Representative specific heat.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Mercury_(element)",
-          "source_value_text": "140 J/(kg*K)"
+          "conversion_note": "Divide by 207.2 g/mol (CIAAW abridged molar mass) and multiply by 1,000 to express per kilogram. Rounded to 130 J/(kg*K).",
+          "method": "converted",
+          "original_value_text": "130.0",
+          "source_basis": "Recommended constant-pressure molar heat capacity of pure solid lead at 298.15 K.",
+          "source_locator": "NIST-JANAF Thermochemical Tables, 298.15 K row, Cp\u00b0 column",
+          "source_unit": "J/(mol*K)",
+          "source_url": "https://janaf.nist.gov/tables/Pb-002.html",
+          "source_value_text": "26.836"
         }
       },
       "hook": null,
-      "id": "obs:specific-heat:entity-mercury-specific-heat",
-      "name": "Mercury",
-      "qualifiers": {},
+      "id": "obs:specific-heat:entity-lead-specific-heat",
+      "name": "Lead",
+      "qualifiers": {
+        "measurement": "specific heat capacity",
+        "phase": "solid",
+        "pressure": "1 bar standard state",
+        "temperature": "25 \u00b0C"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Mercury_(element)",
+      "source": "https://janaf.nist.gov/tables/Pb-002.html",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-mercury-element",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-janaf-nist-gov-tables-pb-002-html",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "janaf.nist.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Mercury (element)",
-          "url": "https://en.wikipedia.org/wiki/Mercury_(element)"
+          "title": "Pb-002.html",
+          "url": "https://janaf.nist.gov/tables/Pb-002.html"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -192,50 +149,57 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Mercury is another low-specific-heat liquid metal benchmark.",
-      "value": 140.0,
+      "summary_short": "A kilogram of lead needs only about 130 joules to warm by one degree.",
+      "value": 130.0,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Silver is low but not as low as gold or lead.",
+      "content_status": "curated",
+      "description": "Liquid mercury takes only about a thirtieth as much heat per kilogram as water for the same temperature rise. It sits near solid lead because the two metals store similar amounts of heat per atom at room temperature and both have heavy atoms. Mercury's high [density](https://pubchem.ncbi.nlm.nih.gov/ptable/density/) packs a lot of those atoms into a small volume, so the contrast with water shrinks when you compare equal volumes.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Silver is low but not as low as gold or lead.",
+      "description_medium": "Liquid mercury takes only about a thirtieth as much heat per kilogram as water for the same temperature rise. It sits near solid lead because the two metals store similar amounts of heat per atom at room temperature and both have heavy atoms. Mercury's high [density](https://pubchem.ncbi.nlm.nih.gov/ptable/density/) packs a lot of those atoms into a small volume, so the contrast with water shrinks when you compare equal volumes.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Silver",
+        "canonical_name": "Mercury",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "235.0",
-          "source_basis": "Representative specific heat.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Silver",
-          "source_value_text": "235 J/(kg*K)"
+          "conversion_note": "Divide by 200.59 g/mol (CIAAW abridged molar mass) and multiply by 1,000 to express per kilogram. Rounded to 139.5 J/(kg*K).",
+          "method": "converted",
+          "original_value_text": "139.5",
+          "source_basis": "Recommended constant-pressure molar heat capacity of pure liquid mercury at 298.15 K.",
+          "source_locator": "NIST-JANAF Thermochemical Tables, 298.15 K row, Cp\u00b0 column",
+          "source_unit": "J/(mol*K)",
+          "source_url": "https://janaf.nist.gov/tables/Hg-002.html",
+          "source_value_text": "27.978"
         }
       },
       "hook": null,
-      "id": "obs:specific-heat:entity-silver-specific-heat",
-      "name": "Silver",
-      "qualifiers": {},
+      "id": "obs:specific-heat:entity-mercury-specific-heat",
+      "name": "Mercury",
+      "qualifiers": {
+        "measurement": "specific heat capacity",
+        "phase": "liquid",
+        "pressure": "1 bar standard state",
+        "temperature": "25 \u00b0C"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Silver",
+      "source": "https://janaf.nist.gov/tables/Hg-002.html",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-silver",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-janaf-nist-gov-tables-hg-002-html",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "janaf.nist.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Silver",
-          "url": "https://en.wikipedia.org/wiki/Silver"
+          "title": "Hg-002.html",
+          "url": "https://janaf.nist.gov/tables/Hg-002.html"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -249,50 +213,186 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Silver is low but not as low as gold or lead.",
+      "summary_short": "Liquid mercury takes only about a thirtieth as much heat per kilogram as water for the same temperature rise.",
+      "value": 139.5,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Xenon gas takes only about 160 joules per kilogram to warm by a degree at constant pressure. Like helium, xenon is a [monatomic gas](https://openstax.org/books/university-physics-volume-2/pages/2-3-heat-capacity-and-equipartition-of-energy), with similar heat capacity for the same number of atoms. Xenon atoms are so much heavier that a kilogram contains only about one thirtieth as many atoms, putting this gas near heavy metals such as lead on the mass-based scale.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Xenon gas takes only about 160 joules per kilogram to warm by a degree at constant pressure. Like helium, xenon is a [monatomic gas](https://openstax.org/books/university-physics-volume-2/pages/2-3-heat-capacity-and-equipartition-of-energy), with similar heat capacity for the same number of atoms. Xenon atoms are so much heavier that a kilogram contains only about one thirtieth as many atoms, putting this gas near heavy metals such as lead on the mass-based scale.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Xenon",
+        "ingest_source": "dataset/raw/curated/specific-heat.json",
+        "source_trace": {
+          "conversion_note": "Multiply J/(g*K) by 1,000 and round to 160 J/(kg*K).",
+          "derivation_note": "Read Cp from the NIST fluid equation-of-state output at the stated temperature and pressure.",
+          "method": "derived",
+          "original_value_text": "160.0",
+          "source_basis": "Constant-pressure heat capacity of xenon gas at 25 \u00b0C and 101.325 kPa.",
+          "source_locator": "NIST Chemistry WebBook, Isobaric Properties, Cp column",
+          "source_unit": "J/(g*K)",
+          "source_url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7440633&Type=IsoBar&Digits=6&TLow=25&THigh=25&TInc=1&P=101.325&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
+          "source_value_text": "0.160088"
+        }
+      },
+      "hook": null,
+      "id": "obs:specific-heat:entity-xenon-specific-heat",
+      "name": "Xenon",
+      "qualifiers": {
+        "material": "xenon gas",
+        "measurement": "specific heat capacity",
+        "phase": "gas",
+        "pressure": "101.325 kPa",
+        "temperature": "25 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7440633&Type=IsoBar&Digits=6&TLow=25&THigh=25&TInc=1&P=101.325&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-webbook-nist-gov-cgi-fluid-cgi-action-load-id-c7440633-type-isobar-digits-6-tlow-25-thigh-25-tinc-1-p-101-325-refstate-def-tunit-c-punit-kpa-dunit-kg-2fm3-hunit-kj-2fkg-wunit-m-2fs-visunit-upa-2as-stunit-n-2fm",
+          "license_text": null,
+          "note": null,
+          "publisher": "webbook.nist.gov",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "fluid.cgi",
+          "url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7440633&Type=IsoBar&Digits=6&TLow=25&THigh=25&TInc=1&P=101.325&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-specific-heat-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/specific-heat.json",
+          "url": "repo://dataset/raw/curated/specific-heat.json"
+        }
+      ],
+      "summary_short": "Xenon gas takes only about 160 joules per kilogram to warm by a degree at constant pressure.",
+      "value": 160.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "A kilogram of silver takes nearly twice as much heat as a kilogram of gold to warm by the same amount. Both are excellent conductors, so heat spreads quickly through either piece once it enters. [Thermal conductivity](https://openstax.org/books/college-physics-2e/pages/14-5-conduction) describes that spreading, while specific heat tells you how far the temperature of the whole piece will rise for the energy it absorbed.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "A kilogram of silver takes nearly twice as much heat as a kilogram of gold to warm by the same amount. Both are excellent conductors, so heat spreads quickly through either piece once it enters. [Thermal conductivity](https://openstax.org/books/college-physics-2e/pages/14-5-conduction) describes that spreading, while specific heat tells you how far the temperature of the whole piece will rise for the energy it absorbed.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Silver",
+        "ingest_source": "dataset/raw/curated/specific-heat.json",
+        "source_trace": {
+          "conversion_note": "Divide by 107.87 g/mol (CIAAW abridged molar mass) and multiply by 1,000 to express per kilogram. Rounded to 235 J/(kg*K).",
+          "method": "converted",
+          "original_value_text": "235.0",
+          "source_basis": "Recommended constant-pressure molar heat capacity of pure solid silver at 298.15 K.",
+          "source_locator": "Furukawa et al., NSRDS-NBS 18, Table 4, 298.15 K row, Cp column",
+          "source_unit": "J/(mol*K)",
+          "source_url": "https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds18.pdf",
+          "source_value_text": "25.35"
+        }
+      },
+      "hook": null,
+      "id": "obs:specific-heat:entity-silver-specific-heat",
+      "name": "Silver",
+      "qualifiers": {
+        "measurement": "specific heat capacity",
+        "phase": "solid",
+        "temperature": "25 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds18.pdf",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-nvlpubs-nist-gov-nistpubs-legacy-nsrds-nbsnsrds18-pdf",
+          "license_text": null,
+          "note": null,
+          "publisher": "nvlpubs.nist.gov",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "nbsnsrds18.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds18.pdf"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-specific-heat-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/specific-heat.json",
+          "url": "repo://dataset/raw/curated/specific-heat.json"
+        }
+      ],
+      "summary_short": "A kilogram of silver takes nearly twice as much heat as a kilogram of gold to warm by the same amount.",
       "value": 235.0,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Copper is a classic metal benchmark.",
+      "content_status": "curated",
+      "description": "A kilogram of copper needs about 385 joules for each degree it warms near room temperature. In a copper pan, the metal's high [thermal conductivity](https://openstax.org/books/college-physics-2e/pages/14-5-conduction) spreads heat away from the burner and across the base. An equal mass of aluminum would absorb more than twice as much energy to produce the same average temperature rise across the pan.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Copper is a classic metal benchmark.",
+      "description_medium": "A kilogram of copper needs about 385 joules for each degree it warms near room temperature. In a copper pan, the metal's high [thermal conductivity](https://openstax.org/books/college-physics-2e/pages/14-5-conduction) spreads heat away from the burner and across the base. An equal mass of aluminum would absorb more than twice as much energy to produce the same average temperature rise across the pan.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Copper",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
-          "method": "direct",
+          "conversion_note": "Divide by 63.546 g/mol (CIAAW abridged molar mass) and multiply by 1,000 to express per kilogram. Rounded to 385 J/(kg*K).",
+          "method": "converted",
           "original_value_text": "385.0",
-          "source_basis": "Representative specific heat.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Copper",
-          "source_value_text": "385 J/(kg*K)"
+          "source_basis": "Recommended constant-pressure molar heat capacity of pure solid copper at 298.15 K.",
+          "source_locator": "NIST-JANAF Thermochemical Tables, 298.15 K row, Cp\u00b0 column",
+          "source_unit": "J/(mol*K)",
+          "source_url": "https://janaf.nist.gov/tables/Cu-002.html",
+          "source_value_text": "24.442"
         }
       },
       "hook": null,
       "id": "obs:specific-heat:entity-copper-specific-heat",
       "name": "Copper",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "specific heat capacity",
+        "phase": "solid",
+        "pressure": "1 bar standard state",
+        "temperature": "25 \u00b0C"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Copper",
+      "source": "https://janaf.nist.gov/tables/Cu-002.html",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-copper",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-janaf-nist-gov-tables-cu-002-html",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "janaf.nist.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Copper",
-          "url": "https://en.wikipedia.org/wiki/Copper"
+          "title": "Cu-002.html",
+          "url": "https://janaf.nist.gov/tables/Cu-002.html"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -306,50 +406,57 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Copper is a classic metal benchmark.",
+      "summary_short": "A kilogram of copper needs about 385 joules for each degree it warms near room temperature.",
       "value": 385.0,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Iron is a useful structural-metal benchmark.",
+      "content_status": "curated",
+      "description": "A kilogram of pure iron takes about 450 joules to warm one degree near room temperature. Iron's heat capacity climbs as it heats, and the climb becomes especially steep near the [Curie temperature](https://www.nature.com/articles/srep41863), where the metal loses its magnetic ordering. That makes the room-temperature value a useful reference for a piece on the workbench and a poor estimate across a furnace's full temperature range.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Iron is a useful structural-metal benchmark.",
+      "description_medium": "A kilogram of pure iron takes about 450 joules to warm one degree near room temperature. Iron's heat capacity climbs as it heats, and the climb becomes especially steep near the [Curie temperature](https://www.nature.com/articles/srep41863), where the metal loses its magnetic ordering. That makes the room-temperature value a useful reference for a piece on the workbench and a poor estimate across a furnace's full temperature range.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Iron",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
-          "method": "direct",
+          "conversion_note": "Divide by 55.845 g/mol (CIAAW abridged molar mass) and multiply by 1,000 to express per kilogram. Rounded to 449 J/(kg*K).",
+          "method": "converted",
           "original_value_text": "449.0",
-          "source_basis": "Representative specific heat.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Iron",
-          "source_value_text": "449 J/(kg*K)"
+          "source_basis": "Recommended constant-pressure molar heat capacity of pure solid iron at 298.15 K.",
+          "source_locator": "NIST-JANAF Thermochemical Tables, 298.15 K row, Cp\u00b0 column",
+          "source_unit": "J/(mol*K)",
+          "source_url": "https://janaf.nist.gov/tables/Fe-004.html",
+          "source_value_text": "25.094"
         }
       },
       "hook": null,
       "id": "obs:specific-heat:entity-iron-specific-heat",
       "name": "Iron",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "specific heat capacity",
+        "phase": "solid",
+        "pressure": "1 bar standard state",
+        "temperature": "25 \u00b0C"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Iron",
+      "source": "https://janaf.nist.gov/tables/Fe-004.html",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-iron",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-janaf-nist-gov-tables-fe-004-html",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "janaf.nist.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Iron",
-          "url": "https://en.wikipedia.org/wiki/Iron"
+          "title": "Fe-004.html",
+          "url": "https://janaf.nist.gov/tables/Fe-004.html"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -363,107 +470,56 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Iron is a useful structural-metal benchmark.",
+      "summary_short": "A kilogram of pure iron takes about 450 joules to warm one degree near room temperature.",
       "value": 449.0,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Steel sits around half a kilojoule per kilogram kelvin.",
+      "content_status": "curated",
+      "description": "The 304 stainless steel used in many kitchen sinks takes about 500 joules per kilogram to warm by one degree. That is only a little above pure iron and higher than copper. This grade also conducts heat much less readily than copper, so near a hot spot it can take longer for the rest of the sheet to warm. Both specific heat and [thermal conductivity](https://openstax.org/books/college-physics-2e/pages/14-5-conduction) matter when a steel surface is heated unevenly.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Steel sits around half a kilojoule per kilogram kelvin.",
+      "description_medium": "The 304 stainless steel used in many kitchen sinks takes about 500 joules per kilogram to warm by one degree. That is only a little above pure iron and higher than copper. This grade also conducts heat much less readily than copper, so near a hot spot it can take longer for the rest of the sheet to warm. Both specific heat and [thermal conductivity](https://openstax.org/books/college-physics-2e/pages/14-5-conduction) matter when a steel surface is heated unevenly.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Steel",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
           "method": "direct",
-          "original_value_text": "490.0",
-          "source_basis": "Representative specific heat.",
+          "original_value_text": "500.0",
+          "source_basis": "Manufacturer's reference value for Core 304/4301 stainless steel at 20 \u00b0C.",
+          "source_locator": "Outokumpu Core range datasheet, Table 7, Core 304/4301 row",
           "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Steel",
-          "source_value_text": "490 J/(kg*K)"
+          "source_url": "https://www.outokumpu.com/en/products/product-ranges/-/media/files/products/core/outokumpu-core-range-datasheet.pdf?modified=20251117111909&revision=025e9931-a1d5-4c8f-8ff5-f881d38916da",
+          "source_value_text": "500"
         }
       },
       "hook": null,
       "id": "obs:specific-heat:entity-steel-specific-heat",
       "name": "Steel",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Steel",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-steel",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Steel",
-          "url": "https://en.wikipedia.org/wiki/Steel"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-specific-heat-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/specific-heat.json",
-          "url": "repo://dataset/raw/curated/specific-heat.json"
-        }
-      ],
-      "summary_short": "Steel sits around half a kilojoule per kilogram kelvin.",
-      "value": 490.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Silicon is a handy semiconductor specific-heat benchmark.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Silicon is a handy semiconductor specific-heat benchmark.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Silicon",
-        "ingest_source": "dataset/raw/curated/specific-heat.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "700.0",
-          "source_basis": "Representative specific heat.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Silicon",
-          "source_value_text": "700 J/(kg*K)"
-        }
+      "qualifiers": {
+        "material": "304 stainless steel",
+        "measurement": "specific heat capacity",
+        "phase": "solid",
+        "temperature": "20 \u00b0C"
       },
-      "hook": null,
-      "id": "obs:specific-heat:entity-silicon-specific-heat",
-      "name": "Silicon",
-      "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Silicon",
+      "source": "https://www.outokumpu.com/en/products/product-ranges/-/media/files/products/core/outokumpu-core-range-datasheet.pdf?modified=20251117111909&revision=025e9931-a1d5-4c8f-8ff5-f881d38916da",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-silicon",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-outokumpu-com-en-products-product-ranges-media-files-products-core-outokumpu-core-range-datasheet-pdf-modified-20251117111909-revision-025e9931-a1d5-4c8f-8ff5-f881d38916da",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.outokumpu.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Silicon",
-          "url": "https://en.wikipedia.org/wiki/Silicon"
+          "title": "outokumpu-core-range-datasheet.pdf",
+          "url": "https://www.outokumpu.com/en/products/product-ranges/-/media/files/products/core/outokumpu-core-range-datasheet.pdf?modified=20251117111909&revision=025e9931-a1d5-4c8f-8ff5-f881d38916da"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -477,52 +533,57 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Silicon is a handy semiconductor specific-heat benchmark.",
-      "value": 700.0,
+      "summary_short": "The 304 stainless steel used in many kitchen sinks takes about 500 joules per kilogram to warm by one degree.",
+      "value": 500.0,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Granite anchors the rock-and-building-material range.",
+      "content_status": "curated",
+      "description": "Eibenstock granite takes roughly a sixth as much heat as an equal mass of water for the same temperature rise. The rock is a mixture of quartz, feldspars and mica, and the proportions of those [minerals](https://www.usgs.gov/media/images/components-igneous-rocks) vary among granites. Even within one kind of granite the number changes with temperature. In the Eibenstock samples it rose by nearly a third between room temperature and 600 \u00b0C.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Granite anchors the rock-and-building-material range.",
+      "description_medium": "Eibenstock granite takes roughly a sixth as much heat as an equal mass of water for the same temperature rise. The rock is a mixture of quartz, feldspars and mica, and the proportions of those [minerals](https://www.usgs.gov/media/images/components-igneous-rocks) vary among granites. Even within one kind of granite the number changes with temperature. In the Eibenstock samples it rose by nearly a third between room temperature and 600 \u00b0C.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Granite",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "790.0",
-          "source_basis": "Representative specific heat capacity of granite.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Granite",
-          "source_value_text": "790"
+          "conversion_note": "Multiply J/(g*K) by 1,000 to express per kilogram.",
+          "method": "converted",
+          "original_value_text": "706.0",
+          "source_basis": "Laser-flash thermal characterization of Eibenstock granite at 25 \u00b0C.",
+          "source_locator": "Wang et al., section 3.3.1 and Figure 7a",
+          "source_unit": "J/(g*K)",
+          "source_url": "https://link.springer.com/article/10.1007/s11440-020-00926-8",
+          "source_value_text": "0.706"
         }
       },
       "hook": null,
       "id": "obs:specific-heat:scenario-specific-heat-granite",
       "name": "Granite",
       "qualifiers": {
-        "measurement": "specific heat capacity"
+        "material": "Eibenstock granite",
+        "measurement": "specific heat capacity",
+        "phase": "solid",
+        "temperature": "25 \u00b0C"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Granite",
+      "source": "https://link.springer.com/article/10.1007/s11440-020-00926-8",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-granite",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-link-springer-com-article-10-1007-s11440-020-00926-8",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "link.springer.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Granite",
-          "url": "https://en.wikipedia.org/wiki/Granite"
+          "title": "s11440-020-00926-8",
+          "url": "https://link.springer.com/article/10.1007/s11440-020-00926-8"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -536,50 +597,121 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Granite anchors the rock-and-building-material range.",
-      "value": 790.0,
+      "summary_short": "Eibenstock granite takes roughly a sixth as much heat as an equal mass of water for the same temperature rise.",
+      "value": 706.0,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Dry sand is a good geological benchmark.",
+      "content_status": "curated",
+      "description": "Crystalline silicon takes more heat per kilogram to warm than either copper or iron. In a chip, the piece of silicon weighs so little that even a small burst of energy can raise its temperature appreciably before heat escapes into the package. Experiments with [microscopic calorimeters](https://pmc.ncbi.nlm.nih.gov/articles/PMC9659333/) turn that effect into a measurement by timing how a tiny silicon sample warms and cools.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Dry sand is a good geological benchmark.",
+      "description_medium": "Crystalline silicon takes more heat per kilogram to warm than either copper or iron. In a chip, the piece of silicon weighs so little that even a small burst of energy can raise its temperature appreciably before heat escapes into the package. Experiments with [microscopic calorimeters](https://pmc.ncbi.nlm.nih.gov/articles/PMC9659333/) turn that effect into a measurement by timing how a tiny silicon sample warms and cools.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Silicon",
+        "ingest_source": "dataset/raw/curated/specific-heat.json",
+        "source_trace": {
+          "conversion_note": "Divide by 28.085 g/mol (CIAAW abridged molar mass) and multiply by 1,000 to express per kilogram. Rounded to 712 J/(kg*K).",
+          "method": "converted",
+          "original_value_text": "712.0",
+          "source_basis": "Recommended constant-pressure molar heat capacity of pure solid silicon at 298.15 K.",
+          "source_locator": "NIST-JANAF Thermochemical Tables, 298.15 K row, Cp\u00b0 column",
+          "source_unit": "J/(mol*K)",
+          "source_url": "https://janaf.nist.gov/tables/Si-002.html",
+          "source_value_text": "20.000"
+        }
+      },
+      "hook": null,
+      "id": "obs:specific-heat:entity-silicon-specific-heat",
+      "name": "Silicon",
+      "qualifiers": {
+        "measurement": "specific heat capacity",
+        "phase": "solid",
+        "pressure": "1 bar standard state",
+        "temperature": "25 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://janaf.nist.gov/tables/Si-002.html",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-janaf-nist-gov-tables-si-002-html",
+          "license_text": null,
+          "note": null,
+          "publisher": "janaf.nist.gov",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "Si-002.html",
+          "url": "https://janaf.nist.gov/tables/Si-002.html"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-specific-heat-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/specific-heat.json",
+          "url": "repo://dataset/raw/curated/specific-heat.json"
+        }
+      ],
+      "summary_short": "Crystalline silicon takes more heat per kilogram to warm than either copper or iron.",
+      "value": 712.0,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Dry silica sand needs only about a fifth as much heat as water to warm an equal mass by one degree. That difference helps explain why a [sunlit beach](https://www.usgs.gov/media/images/heat-capacity-water-and-how-it-affects-you-beach) can feel hot underfoot while the water stays cool. Wet sand also has water between its grains, so the heat required to warm a kilogram of it depends in part on how much water it holds.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Dry silica sand needs only about a fifth as much heat as water to warm an equal mass by one degree. That difference helps explain why a [sunlit beach](https://www.usgs.gov/media/images/heat-capacity-water-and-how-it-affects-you-beach) can feel hot underfoot while the water stays cool. Wet sand also has water between its grains, so the heat required to warm a kilogram of it depends in part on how much water it holds.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Sand",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "830.0",
-          "source_basis": "Representative specific heat.",
+          "derivation_note": "The authors fit temperature-dependent material properties to measured cooling curves in a sand mold.",
+          "method": "derived",
+          "original_value_text": "750.0",
+          "source_basis": "Specific heat capacity at 20 \u00b0C for virgin dry silica foundry sand, inferred from casting cooling curves.",
+          "source_locator": "Vergnano et al., Table 2, virgin silica dry sand, specific heat capacity row",
           "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Sand",
-          "source_value_text": "830 J/(kg*K)"
+          "source_url": "https://www.mdpi.com/2075-1702/12/6/414",
+          "source_value_text": "750"
         }
       },
       "hook": null,
       "id": "obs:specific-heat:entity-sand-specific-heat",
       "name": "Sand",
-      "qualifiers": {},
+      "qualifiers": {
+        "material": "virgin dry silica sand",
+        "measurement": "specific heat capacity",
+        "phase": "solid",
+        "temperature": "20 \u00b0C"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Sand",
+      "source": "https://www.mdpi.com/2075-1702/12/6/414",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-sand",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-mdpi-com-2075-1702-12-6-414",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.mdpi.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Sand",
-          "url": "https://en.wikipedia.org/wiki/Sand"
+          "title": "414",
+          "url": "https://www.mdpi.com/2075-1702/12/6/414"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -593,107 +725,57 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Dry sand is a good geological benchmark.",
-      "value": 830.0,
-      "value_type": "measured",
+      "summary_short": "Dry silica sand needs only about a fifth as much heat as water to warm an equal mass by one degree.",
+      "value": 750.0,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Glass sits around the same scale as sand and concrete.",
+      "content_status": "curated",
+      "description": "A kilogram of ordinary window glass takes about as much heat to warm by one degree as a kilogram of aluminum. Across a pane, though, sunlit areas can warm while the edges shaded by the frame stay cooler. The warmer glass expands and pulls on those cooler edges, which can lead to a [thermal fracture](https://www.pilkington.com/en-gb/united-kingdom/knowledge-hub-selection/architectural-and-technical-glass-knowledge-hub/specification-tools/thermal-stress-calculator) even as the pane's average temperature remains modest.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Glass sits around the same scale as sand and concrete.",
+      "description_medium": "A kilogram of ordinary window glass takes about as much heat to warm by one degree as a kilogram of aluminum. Across a pane, though, sunlit areas can warm while the edges shaded by the frame stay cooler. The warmer glass expands and pulls on those cooler edges, which can lead to a [thermal fracture](https://www.pilkington.com/en-gb/united-kingdom/knowledge-hub-selection/architectural-and-technical-glass-knowledge-hub/specification-tools/thermal-stress-calculator) even as the pane's average temperature remains modest.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Glass",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "840.0",
-          "source_basis": "Representative specific heat.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Glass",
-          "source_value_text": "840 J/(kg*K)"
+          "conversion_note": "Multiply kJ/(kg*K) by 1,000. Celsius and kelvin temperature increments are the same size.",
+          "method": "converted",
+          "original_value_text": "880.0",
+          "source_basis": "Manufacturer's reference value for soda-lime silica float glass at 75 \u00b0F.",
+          "source_locator": "Pilkington Technical Bulletin ATS-129, Physical and Mechanical Properties",
+          "source_unit": "kJ/(kg*K)",
+          "source_url": "https://www.pilkington.com/-/media/pilkingtonredesign/downloads/usa/architectural/technical-bulletins/ats-129---properties-of-soda-lime-silica-float-glass.pdf",
+          "source_value_text": "0.88"
         }
       },
       "hook": null,
       "id": "obs:specific-heat:entity-glass-specific-heat",
       "name": "Glass",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Glass",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-glass",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Glass",
-          "url": "https://en.wikipedia.org/wiki/Glass"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-specific-heat-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/specific-heat.json",
-          "url": "repo://dataset/raw/curated/specific-heat.json"
-        }
-      ],
-      "summary_short": "Glass sits around the same scale as sand and concrete.",
-      "value": 840.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Concrete's thermal inertia matters in buildings and cities.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Concrete's thermal inertia matters in buildings and cities.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Concrete",
-        "ingest_source": "dataset/raw/curated/specific-heat.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "880.0",
-          "source_basis": "Representative specific heat.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Concrete",
-          "source_value_text": "880 J/(kg*K)"
-        }
+      "qualifiers": {
+        "material": "soda-lime silica float glass",
+        "measurement": "specific heat capacity",
+        "phase": "solid",
+        "temperature": "75 \u00b0F (about 24 \u00b0C)"
       },
-      "hook": null,
-      "id": "obs:specific-heat:entity-concrete-specific-heat",
-      "name": "Concrete",
-      "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Concrete",
+      "source": "https://www.pilkington.com/-/media/pilkingtonredesign/downloads/usa/architectural/technical-bulletins/ats-129---properties-of-soda-lime-silica-float-glass.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-concrete",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-pilkington-com-media-pilkingtonredesign-downloads-usa-architectural-technical-bulletins-ats-129-properties-of-soda-lime-silica-float-glass-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.pilkington.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Concrete",
-          "url": "https://en.wikipedia.org/wiki/Concrete"
+          "title": "ats-129---properties-of-soda-lime-silica-float-glass.pdf",
+          "url": "https://www.pilkington.com/-/media/pilkingtonredesign/downloads/usa/architectural/technical-bulletins/ats-129---properties-of-soda-lime-silica-float-glass.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -707,52 +789,57 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Concrete's thermal inertia matters in buildings and cities.",
+      "summary_short": "A kilogram of ordinary window glass takes about as much heat to warm by one degree as a kilogram of aluminum.",
       "value": 880.0,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Aluminum is a common lightweight engineering metal with a moderate heat capacity.",
+      "content_status": "curated",
+      "description": "A kilogram of aluminum takes nearly 900 joules to warm one degree, about twice as much as pure iron. A kilogram of aluminum contains about twice as many atoms, and at room temperature the two metals store nearly the same amount of heat per atom. For equal-sized blocks their heat capacities are closer, because aluminum is much less dense. The two comparisons answer different questions about [heat storage](https://openstax.org/books/university-physics-volume-2/pages/2-3-heat-capacity-and-equipartition-of-energy).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Aluminum is a common lightweight engineering metal with a moderate heat capacity.",
+      "description_medium": "A kilogram of aluminum takes nearly 900 joules to warm one degree, about twice as much as pure iron. A kilogram of aluminum contains about twice as many atoms, and at room temperature the two metals store nearly the same amount of heat per atom. For equal-sized blocks their heat capacities are closer, because aluminum is much less dense. The two comparisons answer different questions about [heat storage](https://openstax.org/books/university-physics-volume-2/pages/2-3-heat-capacity-and-equipartition-of-energy).",
       "display_status": "display",
       "facts": {
         "canonical_name": "Aluminum",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "900.0",
-          "source_basis": "Representative specific heat capacity of aluminum.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Aluminium",
-          "source_value_text": "900"
+          "conversion_note": "Divide by 26.982 g/mol (CIAAW abridged molar mass) and multiply by 1,000 to express per kilogram. Rounded to 897 J/(kg*K).",
+          "method": "converted",
+          "original_value_text": "897.0",
+          "source_basis": "Recommended constant-pressure molar heat capacity of pure solid aluminum at 298.15 K.",
+          "source_locator": "NIST-JANAF Thermochemical Tables, 298.15 K row, Cp\u00b0 column",
+          "source_unit": "J/(mol*K)",
+          "source_url": "https://janaf.nist.gov/tables/Al-002.html",
+          "source_value_text": "24.209"
         }
       },
       "hook": null,
       "id": "obs:specific-heat:scenario-specific-heat-aluminum",
       "name": "Aluminum",
       "qualifiers": {
-        "measurement": "specific heat capacity"
+        "measurement": "specific heat capacity",
+        "phase": "solid",
+        "pressure": "1 bar standard state",
+        "temperature": "25 \u00b0C"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Aluminium",
+      "source": "https://janaf.nist.gov/tables/Al-002.html",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-aluminium",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-janaf-nist-gov-tables-al-002-html",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "janaf.nist.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Aluminium",
-          "url": "https://en.wikipedia.org/wiki/Aluminium"
+          "title": "Al-002.html",
+          "url": "https://janaf.nist.gov/tables/Al-002.html"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -766,107 +853,124 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Aluminum is a common lightweight engineering metal with a moderate heat capacity.",
-      "value": 900.0,
+      "summary_short": "A kilogram of aluminum takes nearly 900 joules to warm one degree, about twice as much as pure iron.",
+      "value": 897.0,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Air is a useful gas-phase benchmark.",
+      "content_status": "curated",
+      "description": "A kilogram of ordinary concrete takes roughly a fifth as much heat as water for the same temperature rise. A thick floor slab makes up for that modest figure by having many kilograms under each square meter. In a [passive solar home](https://www.energy.gov/sites/default/files/2021-08/ES-Passive%20Solar%20design_081321.pdf), the slab can absorb heat when the sun shines through the windows and release it as the room cools.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Air is a useful gas-phase benchmark.",
+      "description_medium": "A kilogram of ordinary concrete takes roughly a fifth as much heat as water for the same temperature rise. A thick floor slab makes up for that modest figure by having many kilograms under each square meter. In a [passive solar home](https://www.energy.gov/sites/default/files/2021-08/ES-Passive%20Solar%20design_081321.pdf), the slab can absorb heat when the sun shines through the windows and release it as the room cools.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Concrete",
+        "ingest_source": "dataset/raw/curated/specific-heat.json",
+        "source_trace": {
+          "conversion_note": "Use the thermochemical calorie (4.184 J) and multiply by 1,000 for kg, giving 920.48 J/(kg*K), or about 920.",
+          "derivation_note": "Use the report's reference assumption of 0.22 cal/(g*\u00b0C).",
+          "method": "derived",
+          "original_value_text": "920.0",
+          "source_basis": "Engineering assumption for normal-weight mass concrete in a 28-day temperature-rise calculation. Mix and temperature can shift the value.",
+          "source_locator": "U.S. Bureau of Reclamation DSO-2017-05, Basic Heat of Hydration Calculation, discussion following Equation 1",
+          "source_unit": "cal/(g*\u00b0C)",
+          "source_url": "https://www.usbr.gov/ssle/damsafety/TechDev/DSOTechDev/DSO-2017-05.pdf",
+          "source_value_text": "0.22"
+        }
+      },
+      "hook": null,
+      "id": "obs:specific-heat:entity-concrete-specific-heat",
+      "name": "Concrete",
+      "qualifiers": {
+        "basis": "engineering reference estimate",
+        "material": "normal-weight mass concrete",
+        "measurement": "specific heat capacity",
+        "phase": "solid"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.usbr.gov/ssle/damsafety/TechDev/DSOTechDev/DSO-2017-05.pdf",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-usbr-gov-ssle-damsafety-techdev-dsotechdev-dso-2017-05-pdf",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.usbr.gov",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "DSO-2017-05.pdf",
+          "url": "https://www.usbr.gov/ssle/damsafety/TechDev/DSOTechDev/DSO-2017-05.pdf"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-specific-heat-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/specific-heat.json",
+          "url": "repo://dataset/raw/curated/specific-heat.json"
+        }
+      ],
+      "summary_short": "A kilogram of ordinary concrete takes roughly a fifth as much heat as water for the same temperature rise.",
+      "value": 920.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "A kilogram of dry room-temperature air takes about a kilojoule to warm one degree while its pressure stays fixed. Some of the energy goes into pushing the surroundings aside as the air expands. Warm that same kilogram in a sealed, rigid tank and the heat required for each degree drops by nearly 30 percent. The rating here is the [constant-pressure specific heat](https://www.grc.nasa.gov/www/k-12/airplane/specheat.html).",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "A kilogram of dry room-temperature air takes about a kilojoule to warm one degree while its pressure stays fixed. Some of the energy goes into pushing the surroundings aside as the air expands. Warm that same kilogram in a sealed, rigid tank and the heat required for each degree drops by nearly 30 percent. The rating here is the [constant-pressure specific heat](https://www.grc.nasa.gov/www/k-12/airplane/specheat.html).",
       "display_status": "display",
       "facts": {
         "canonical_name": "Air",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "1005.0",
-          "source_basis": "Representative specific heat.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Air",
-          "source_value_text": "1005 J/(kg*K)"
+          "conversion_note": "Divide 29.15 J/(mol*K) by 0.0289586 kg/mol to obtain about 1,007 J/(kg*K).",
+          "derivation_note": "Use the reported constant-pressure heat capacity from the equation of state.",
+          "method": "derived",
+          "original_value_text": "1007.0",
+          "source_basis": "Dry standard air at 300 K and 101.325 kPa, evaluated using the Lemmon et al. equation of state.",
+          "source_locator": "Lemmon et al., Table A2, 0.101325 MPa isobar, 300 K row, Cp column. Molar mass in Table 1.",
+          "source_unit": "J/(mol*K)",
+          "source_url": "https://trc.nist.gov/refprop/Documents/Air.pdf",
+          "source_value_text": "29.15"
         }
       },
       "hook": null,
       "id": "obs:specific-heat:entity-air-specific-heat",
       "name": "Air",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Air",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-air",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Air",
-          "url": "https://en.wikipedia.org/wiki/Air"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-specific-heat-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/specific-heat.json",
-          "url": "repo://dataset/raw/curated/specific-heat.json"
-        }
-      ],
-      "summary_short": "Air is a useful gas-phase benchmark.",
-      "value": 1005.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Wood holds significantly more heat per kilogram than metals.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Wood holds significantly more heat per kilogram than metals.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Wood",
-        "ingest_source": "dataset/raw/curated/specific-heat.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "1700.0",
-          "source_basis": "Representative specific heat.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Wood",
-          "source_value_text": "1700 J/(kg*K)"
-        }
+      "qualifiers": {
+        "material": "dry standard air",
+        "measurement": "specific heat capacity",
+        "phase": "gas",
+        "pressure": "101.325 kPa",
+        "temperature": "300 K (about 27 \u00b0C)"
       },
-      "hook": null,
-      "id": "obs:specific-heat:entity-wood-specific-heat",
-      "name": "Wood",
-      "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Wood",
+      "source": "https://trc.nist.gov/refprop/Documents/Air.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-wood",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-trc-nist-gov-refprop-documents-air-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "trc.nist.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Wood",
-          "url": "https://en.wikipedia.org/wiki/Wood"
+          "title": "Air.pdf",
+          "url": "https://trc.nist.gov/refprop/Documents/Air.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -880,107 +984,57 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Wood holds significantly more heat per kilogram than metals.",
-      "value": 1700.0,
-      "value_type": "measured",
+      "summary_short": "A kilogram of dry room-temperature air takes about a kilojoule to warm one degree while its pressure stays fixed.",
+      "value": 1007.0,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A specific food-oil benchmark close to other vegetable oils.",
+      "content_status": "curated",
+      "description": "Soybean oil is the example here, at about 1.7 kilojoules per kilogram for one degree of warming near 35 \u00b0C. A batch of cool food draws heat out of frying oil, and a larger mass of oil can give up more energy before it drops by the same number of degrees. Oil made from a different seed can sit higher on this scale, even if it is sold under the same everyday label.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A specific food-oil benchmark close to other vegetable oils.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Olive oil",
-        "ingest_source": "dataset/raw/curated/specific-heat.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "1970.0",
-          "source_basis": "Representative specific heat.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Olive_oil",
-          "source_value_text": "1970 J/(kg*K)"
-        }
-      },
-      "hook": null,
-      "id": "obs:specific-heat:entity-olive-oil-specific-heat",
-      "name": "Olive oil",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Olive_oil",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-olive-oil",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Olive oil",
-          "url": "https://en.wikipedia.org/wiki/Olive_oil"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-specific-heat-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/specific-heat.json",
-          "url": "repo://dataset/raw/curated/specific-heat.json"
-        }
-      ],
-      "summary_short": "A specific food-oil benchmark close to other vegetable oils.",
-      "value": 1970.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Cooking oils are good liquid benchmarks above water-adjacent solids but below water itself.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Cooking oils are good liquid benchmarks above water-adjacent solids but below water itself.",
+      "description_medium": "Soybean oil is the example here, at about 1.7 kilojoules per kilogram for one degree of warming near 35 \u00b0C. A batch of cool food draws heat out of frying oil, and a larger mass of oil can give up more energy before it drops by the same number of degrees. Oil made from a different seed can sit higher on this scale, even if it is sold under the same everyday label.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Vegetable oil",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "1970.0",
-          "source_basis": "Representative specific heat.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Cooking_oil",
-          "source_value_text": "1970 J/(kg*K)"
+          "conversion_note": "Multiply kJ/(kg*K) by 1,000.",
+          "method": "converted",
+          "original_value_text": "1675.0",
+          "source_basis": "Specific heat capacity of the study's soybean oil sample at 35 \u00b0C, measured by differential scanning calorimetry.",
+          "source_locator": "Fasina and Colley, Table 6, 35 \u00b0C row, soybean oil column",
+          "source_unit": "kJ/(kg*K)",
+          "source_url": "https://www.tandfonline.com/doi/pdf/10.1080/10942910701586273",
+          "source_value_text": "1.675"
         }
       },
       "hook": null,
       "id": "obs:specific-heat:entity-vegetable-oil-specific-heat",
       "name": "Vegetable oil",
-      "qualifiers": {},
+      "qualifiers": {
+        "material": "soybean oil",
+        "measurement": "specific heat capacity",
+        "phase": "liquid",
+        "temperature": "35 \u00b0C"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Cooking_oil",
+      "source": "https://www.tandfonline.com/doi/pdf/10.1080/10942910701586273",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-cooking-oil",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-tandfonline-com-doi-pdf-10-1080-10942910701586273",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.tandfonline.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Cooking oil",
-          "url": "https://en.wikipedia.org/wiki/Cooking_oil"
+          "title": "10942910701586273",
+          "url": "https://www.tandfonline.com/doi/pdf/10.1080/10942910701586273"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -994,50 +1048,188 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Cooking oils are good liquid benchmarks above water-adjacent solids but below water itself.",
-      "value": 1970.0,
+      "summary_short": "Soybean oil is the example here, at about 1.7 kilojoules per kilogram for one degree of warming near 35 \u00b0C.",
+      "value": 1675.0,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Water vapor sits around two kilojoules per kilogram kelvin.",
+      "content_status": "curated",
+      "description": "A kilogram of wood at 12 percent moisture needs about 1.7 kilojoules to warm one degree near room temperature. At the same temperature, oven-dry wood would take only about 1.3 kilojoules per kilogram. Water held within the wood adds to the energy needed to warm it, even though wood generally conducts heat slowly enough to feel warmer to the touch than metal at the same temperature. That sensation depends on [heat flow](https://openstax.org/books/college-physics-2e/pages/14-5-conduction).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Water vapor sits around two kilojoules per kilogram kelvin.",
+      "description_medium": "A kilogram of wood at 12 percent moisture needs about 1.7 kilojoules to warm one degree near room temperature. At the same temperature, oven-dry wood would take only about 1.3 kilojoules per kilogram. Water held within the wood adds to the energy needed to warm it, even though wood generally conducts heat slowly enough to feel warmer to the touch than metal at the same temperature. That sensation depends on [heat flow](https://openstax.org/books/college-physics-2e/pages/14-5-conduction).",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Wood",
+        "ingest_source": "dataset/raw/curated/specific-heat.json",
+        "source_trace": {
+          "conversion_note": "Multiply kJ/(kg*K) by 1,000.",
+          "derivation_note": "Use the rounded handbook value tabulated from its wood heat-capacity relationships.",
+          "method": "derived",
+          "original_value_text": "1700.0",
+          "source_basis": "Representative solid wood at 300 K and 12% moisture content. Moisture content is measured relative to oven-dry mass.",
+          "source_locator": "USDA Forest Products Laboratory Wood Handbook, Chapter 4, Table 4\u20138, 300 K and 12% moisture column",
+          "source_unit": "kJ/(kg*K)",
+          "source_url": "https://research.fs.usda.gov/treesearch/62243",
+          "source_value_text": "1.7"
+        }
+      },
+      "hook": null,
+      "id": "obs:specific-heat:entity-wood-specific-heat",
+      "name": "Wood",
+      "qualifiers": {
+        "measurement": "specific heat capacity",
+        "moisture content": "12% of oven-dry mass",
+        "phase": "solid",
+        "temperature": "300 K (about 27 \u00b0C)"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://research.fs.usda.gov/treesearch/62243",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-research-fs-usda-gov-treesearch-62243",
+          "license_text": null,
+          "note": null,
+          "publisher": "research.fs.usda.gov",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "62243",
+          "url": "https://research.fs.usda.gov/treesearch/62243"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-specific-heat-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/specific-heat.json",
+          "url": "repo://dataset/raw/curated/specific-heat.json"
+        }
+      ],
+      "summary_short": "A kilogram of wood at 12 percent moisture needs about 1.7 kilojoules to warm one degree near room temperature.",
+      "value": 1700.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "A kilogram of olive oil warmed through 35 \u00b0C takes about two-fifths as much heat per degree as water. In the same set of tests, the olive oil's specific heat was close to soybean oil's and lower than canola oil's. Those figures shift as the oils get hotter, so the energy needed for another degree near the stove can differ from what it takes when the oil is just warm.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "A kilogram of olive oil warmed through 35 \u00b0C takes about two-fifths as much heat per degree as water. In the same set of tests, the olive oil's specific heat was close to soybean oil's and lower than canola oil's. Those figures shift as the oils get hotter, so the energy needed for another degree near the stove can differ from what it takes when the oil is just warm.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Olive oil",
+        "ingest_source": "dataset/raw/curated/specific-heat.json",
+        "source_trace": {
+          "conversion_note": "Multiply kJ/(kg*K) by 1,000.",
+          "method": "converted",
+          "original_value_text": "1746.0",
+          "source_basis": "Specific heat capacity of the study's olive oil sample at 35 \u00b0C, measured by differential scanning calorimetry.",
+          "source_locator": "Fasina and Colley, Table 6, 35 \u00b0C row, olive oil column",
+          "source_unit": "kJ/(kg*K)",
+          "source_url": "https://www.tandfonline.com/doi/pdf/10.1080/10942910701586273",
+          "source_value_text": "1.746"
+        }
+      },
+      "hook": null,
+      "id": "obs:specific-heat:entity-olive-oil-specific-heat",
+      "name": "Olive oil",
+      "qualifiers": {
+        "material": "olive oil",
+        "measurement": "specific heat capacity",
+        "phase": "liquid",
+        "temperature": "35 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.tandfonline.com/doi/pdf/10.1080/10942910701586273",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-tandfonline-com-doi-pdf-10-1080-10942910701586273",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.tandfonline.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "10942910701586273",
+          "url": "https://www.tandfonline.com/doi/pdf/10.1080/10942910701586273"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-specific-heat-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/specific-heat.json",
+          "url": "repo://dataset/raw/curated/specific-heat.json"
+        }
+      ],
+      "summary_short": "A kilogram of olive oil warmed through 35 \u00b0C takes about two-fifths as much heat per degree as water.",
+      "value": 1746.0,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Steam just above water\u2019s boiling point at ordinary pressure takes about half as much heat as liquid water to warm by one degree per kilogram. The comparison follows the vapor while it stays a gas. When steam meets a cooler surface and condenses, it also releases [latent heat](https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat). That gives condensing steam a much larger heating effect than cooling the vapor by a few degrees alone.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Steam just above water\u2019s boiling point at ordinary pressure takes about half as much heat as liquid water to warm by one degree per kilogram. The comparison follows the vapor while it stays a gas. When steam meets a cooler surface and condenses, it also releases [latent heat](https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat). That gives condensing steam a much larger heating effect than cooling the vapor by a few degrees alone.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Steam",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "2000.0",
-          "source_basis": "Representative specific heat.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Steam",
-          "source_value_text": "2000 J/(kg*K)"
+          "conversion_note": "Multiply J/(g*K) by 1,000 and round to 2044 J/(kg*K).",
+          "derivation_note": "Read Cp from the NIST fluid equation-of-state output at the stated temperature and pressure.",
+          "method": "derived",
+          "original_value_text": "2044.0",
+          "source_basis": "Constant-pressure heat capacity of superheated water vapor at 110 \u00b0C and 101.325 kPa.",
+          "source_locator": "NIST Chemistry WebBook, Isobaric Properties, Cp column",
+          "source_unit": "J/(g*K)",
+          "source_url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7732185&Type=IsoBar&Digits=6&TLow=110&THigh=110&TInc=1&P=101.325&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
+          "source_value_text": "2.04373"
         }
       },
       "hook": null,
       "id": "obs:specific-heat:entity-steam-specific-heat",
       "name": "Steam",
-      "qualifiers": {},
+      "qualifiers": {
+        "material": "superheated water vapor",
+        "measurement": "specific heat capacity",
+        "phase": "gas",
+        "pressure": "101.325 kPa",
+        "temperature": "110 \u00b0C"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Steam",
+      "source": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7732185&Type=IsoBar&Digits=6&TLow=110&THigh=110&TInc=1&P=101.325&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-steam",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-webbook-nist-gov-cgi-fluid-cgi-action-load-id-c7732185-type-isobar-digits-6-tlow-110-thigh-110-tinc-1-p-101-325-refstate-def-tunit-c-punit-kpa-dunit-kg-2fm3-hunit-kj-2fkg-wunit-m-2fs-visunit-upa-2as-stunit-n-2fm",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "webbook.nist.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Steam",
-          "url": "https://en.wikipedia.org/wiki/Steam"
+          "title": "fluid.cgi",
+          "url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7732185&Type=IsoBar&Digits=6&TLow=110&THigh=110&TInc=1&P=101.325&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -1051,50 +1243,57 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Water vapor sits around two kilojoules per kilogram kelvin.",
-      "value": 2000.0,
-      "value_type": "measured",
+      "summary_short": "Steam just above water\u2019s boiling point at ordinary pressure takes about half as much heat as liquid water to warm by one degree per kilogram.",
+      "value": 2044.0,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Snow behaves broadly like ice in specific heat.",
+      "content_status": "curated",
+      "description": "Dry snow stores almost the same amount of heat per kilogram as solid ice. The air between its grains can occupy most of the space while contributing very little of the mass. That makes snow and ice look similar on a scale measured per kilogram, even though a bucket of loose snow absorbs much less heat per degree than a same-sized block of ice. The difference between the two buckets is their [bulk density](https://www.cambridge.org/core/journals/journal-of-glaciology/article/engineering-properties-of-snow/640B715A5752FE7DFD2C6EA2391AC00C).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Snow behaves broadly like ice in specific heat.",
+      "description_medium": "Dry snow stores almost the same amount of heat per kilogram as solid ice. The air between its grains can occupy most of the space while contributing very little of the mass. That makes snow and ice look similar on a scale measured per kilogram, even though a bucket of loose snow absorbs much less heat per degree than a same-sized block of ice. The difference between the two buckets is their [bulk density](https://www.cambridge.org/core/journals/journal-of-glaciology/article/engineering-properties-of-snow/640B715A5752FE7DFD2C6EA2391AC00C).",
       "display_status": "display",
       "facts": {
         "canonical_name": "Snow",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
-          "method": "direct",
+          "derivation_note": "Take the ice-grain contribution as the specific heat of dry snow, since most of the mass is ice.",
+          "method": "derived",
           "original_value_text": "2100.0",
-          "source_basis": "Representative specific heat.",
+          "source_basis": "Dry snow approximation using the model's specific heat of ice. The model treats pore air separately.",
+          "source_locator": "Essery et al., section 4.4 and Table 2, JIM snow model constant ci",
           "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Snow",
-          "source_value_text": "2100 J/(kg*K)"
+          "source_url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/8522311/PDF_Esseryetal2013.pdf",
+          "source_value_text": "2100"
         }
       },
       "hook": null,
       "id": "obs:specific-heat:entity-snow-specific-heat",
       "name": "Snow",
-      "qualifiers": {},
+      "qualifiers": {
+        "basis": "ice-grain approximation",
+        "material": "dry snow",
+        "measurement": "specific heat capacity",
+        "phase": "solid"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Snow",
+      "source": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/8522311/PDF_Esseryetal2013.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-snow",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-pure-ed-ac-uk-ws-portalfiles-portal-8522311-pdf-esseryetal2013-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.pure.ed.ac.uk",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Snow",
-          "url": "https://en.wikipedia.org/wiki/Snow"
+          "title": "PDF Esseryetal2013.pdf",
+          "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/8522311/PDF_Esseryetal2013.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -1108,52 +1307,58 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Snow behaves broadly like ice in specific heat.",
+      "summary_short": "Dry snow stores almost the same amount of heat per kilogram as solid ice.",
       "value": 2100.0,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Ice provides a phase-linked heat-capacity reference.",
+      "content_status": "curated",
+      "description": "Just below its melting point, ice takes about half as much heat per kilogram per degree as liquid water. Once the ice starts melting, it can keep absorbing energy at essentially the same temperature until the last solid disappears. This [latent heat of melting](https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat) helps explain why a glass of ice water can stay near freezing for so long.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Ice provides a phase-linked heat-capacity reference.",
+      "description_medium": "Just below its melting point, ice takes about half as much heat per kilogram per degree as liquid water. Once the ice starts melting, it can keep absorbing energy at essentially the same temperature until the last solid disappears. This [latent heat of melting](https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat) helps explain why a glass of ice water can stay near freezing for so long.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Ice",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
-          "method": "direct",
+          "derivation_note": "Use the tabulated verification value of the IAPWS ice equation of state. Round to about 2.10 kJ/(kg*K).",
+          "method": "derived",
           "original_value_text": "2100.0",
-          "source_basis": "Representative specific heat capacity of ice.",
+          "source_basis": "Constant-pressure heat capacity of ordinary hexagonal ice on the solid side of its normal melting point.",
+          "source_locator": "IAPWS R10-06(2009), Table 6, normal-pressure melting point column, Cp row",
           "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Ice",
-          "source_value_text": "2100"
+          "source_url": "https://iapws.org/technical-guidance/release/Ice-2009",
+          "source_value_text": "2096.71391024"
         }
       },
       "hook": null,
       "id": "obs:specific-heat:scenario-specific-heat-ice",
       "name": "Ice",
       "qualifiers": {
-        "measurement": "specific heat capacity"
+        "material": "hexagonal ice Ih",
+        "measurement": "specific heat capacity",
+        "phase": "solid",
+        "pressure": "101.325 kPa",
+        "temperature": "273.152519 K (about 0 \u00b0C)"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Ice",
+      "source": "https://iapws.org/technical-guidance/release/Ice-2009",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-ice",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-iapws-org-technical-guidance-release-ice-2009",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "iapws.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Ice",
-          "url": "https://en.wikipedia.org/wiki/Ice"
+          "title": "Ice-2009",
+          "url": "https://iapws.org/technical-guidance/release/Ice-2009"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -1167,50 +1372,57 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Ice provides a phase-linked heat-capacity reference.",
+      "summary_short": "Just below its melting point, ice takes about half as much heat per kilogram per degree as liquid water.",
       "value": 2100.0,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Alcohols have relatively high specific heat among common liquids.",
+      "content_status": "curated",
+      "description": "Pure liquid ethanol takes about 2.4 kilojoules per kilogram to warm one degree at room temperature. That puts it above the cooking oils on this scale, but well below water. A bottle of vodka or diluted rubbing alcohol contains water as well, and its heat capacity depends on which alcohol it contains and how much water is mixed in. The point on the scale represents pure ethanol.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Alcohols have relatively high specific heat among common liquids.",
+      "description_medium": "Pure liquid ethanol takes about 2.4 kilojoules per kilogram to warm one degree at room temperature. That puts it above the cooking oils on this scale, but well below water. A bottle of vodka or diluted rubbing alcohol contains water as well, and its heat capacity depends on which alcohol it contains and how much water is mixed in. The point on the scale represents pure ethanol.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Ethanol",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
-          "method": "direct",
+          "conversion_note": "Divide 112.4 J/(mol*K) by 0.0460684 kg/mol, the molar mass on the same page, to obtain about 2,440 J/(kg*K).",
+          "method": "converted",
           "original_value_text": "2440.0",
-          "source_basis": "Representative specific heat.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Ethanol",
-          "source_value_text": "2440 J/(kg*K)"
+          "source_basis": "Constant-pressure heat capacity of pure liquid ethanol at 298.15 K, measured by Petrov et al. in 1989.",
+          "source_locator": "NIST Chemistry WebBook, Constant pressure heat capacity of liquid, Petrov et al. row",
+          "source_unit": "J/(mol*K)",
+          "source_url": "https://webbook.nist.gov/cgi/cbook.cgi?Name=ethanol&cTC=on",
+          "source_value_text": "112.4"
         }
       },
       "hook": null,
       "id": "obs:specific-heat:entity-ethanol-specific-heat",
       "name": "Ethanol",
-      "qualifiers": {},
+      "qualifiers": {
+        "material": "pure ethanol",
+        "measurement": "specific heat capacity",
+        "phase": "liquid",
+        "temperature": "25 \u00b0C"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Ethanol",
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?Name=ethanol&cTC=on",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-ethanol",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-webbook-nist-gov-cgi-cbook-cgi-name-ethanol-ctc-on",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "webbook.nist.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Ethanol",
-          "url": "https://en.wikipedia.org/wiki/Ethanol"
+          "title": "cbook.cgi",
+          "url": "https://webbook.nist.gov/cgi/cbook.cgi?Name=ethanol&cTC=on"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -1224,50 +1436,57 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Alcohols have relatively high specific heat among common liquids.",
+      "summary_short": "Pure liquid ethanol takes about 2.4 kilojoules per kilogram to warm one degree at room temperature.",
       "value": 2440.0,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Lithium is a light metal with unusually high specific heat.",
+      "content_status": "curated",
+      "description": "A kilogram of solid lithium needs nearly as much heat as a kilogram of water to warm by one degree. Lithium atoms have about a quarter the mass of aluminum atoms, so each kilogram contains almost four times as many. Near room temperature the two metals take much the same energy per atom to warm, a pattern described by the [Dulong\u2013Petit law](https://openstax.org/books/university-physics-volume-2/pages/2-3-heat-capacity-and-equipartition-of-energy). On a mass scale that puts lithium unusually high for a metal.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Lithium is a light metal with unusually high specific heat.",
+      "description_medium": "A kilogram of solid lithium needs nearly as much heat as a kilogram of water to warm by one degree. Lithium atoms have about a quarter the mass of aluminum atoms, so each kilogram contains almost four times as many. Near room temperature the two metals take much the same energy per atom to warm, a pattern described by the [Dulong\u2013Petit law](https://openstax.org/books/university-physics-volume-2/pages/2-3-heat-capacity-and-equipartition-of-energy). On a mass scale that puts lithium unusually high for a metal.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Lithium",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "3580.0",
-          "source_basis": "Representative specific heat.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Lithium",
-          "source_value_text": "3580 J/(kg*K)"
+          "conversion_note": "Divide by 6.94 g/mol (CIAAW abridged molar mass) and multiply by 1,000 to express per kilogram. Rounded to 3550 J/(kg*K).",
+          "method": "converted",
+          "original_value_text": "3550.0",
+          "source_basis": "Recommended constant-pressure molar heat capacity of pure solid lithium at 298.15 K.",
+          "source_locator": "NIST-JANAF Thermochemical Tables, 298.15 K row, Cp\u00b0 column",
+          "source_unit": "J/(mol*K)",
+          "source_url": "https://janaf.nist.gov/tables/Li-002.html",
+          "source_value_text": "24.623"
         }
       },
       "hook": null,
       "id": "obs:specific-heat:entity-lithium-specific-heat",
       "name": "Lithium",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "specific heat capacity",
+        "phase": "solid",
+        "pressure": "1 bar standard state",
+        "temperature": "25 \u00b0C"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Lithium",
+      "source": "https://janaf.nist.gov/tables/Li-002.html",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-lithium",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-janaf-nist-gov-tables-li-002-html",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "janaf.nist.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Lithium",
-          "url": "https://en.wikipedia.org/wiki/Lithium"
+          "title": "Li-002.html",
+          "url": "https://janaf.nist.gov/tables/Li-002.html"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -1281,50 +1500,59 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Lithium is a light metal with unusually high specific heat.",
-      "value": 3580.0,
+      "summary_short": "A kilogram of solid lithium needs nearly as much heat as a kilogram of water to warm by one degree.",
+      "value": 3550.0,
       "value_type": "measured",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Water's high specific heat is one of the most important pedagogical benchmarks in physics.",
+      "content_status": "curated",
+      "description": "A kilogram of room-temperature water takes about 4.18 kilojoules to warm by one degree. That is more than four times what a kilogram of dry air needs when it can expand. A lake can therefore absorb a large amount of heat over summer with a modest rise in temperature. As the air cools later in the year, heat stored in the water can help [moderate temperatures near the shore](https://www.usgs.gov/water-science-school/science/specific-heat-capacity-and-water).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Water's high specific heat is one of the most important pedagogical benchmarks in physics.",
+      "description_medium": "A kilogram of room-temperature water takes about 4.18 kilojoules to warm by one degree. That is more than four times what a kilogram of dry air needs when it can expand. A lake can therefore absorb a large amount of heat over summer with a modest rise in temperature. As the air cools later in the year, heat stored in the water can help [moderate temperatures near the shore](https://www.usgs.gov/water-science-school/science/specific-heat-capacity-and-water).",
       "display_status": "display",
       "facts": {
         "canonical_name": "Water",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
-          "method": "direct",
+          "conversion_note": "Multiply J/(g*K) by 1,000 and round to 4184 J/(kg*K).",
+          "derivation_note": "Read Cp from the NIST fluid equation-of-state output at the stated temperature and pressure.",
+          "method": "derived",
           "original_value_text": "4184.0",
-          "source_basis": "Representative specific heat.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Water",
-          "source_value_text": "4184 J/(kg*K)"
+          "source_basis": "Constant-pressure heat capacity of pure water at 20 \u00b0C and 101.325 kPa.",
+          "source_locator": "NIST Chemistry WebBook, Isobaric Properties, Cp column",
+          "source_unit": "J/(g*K)",
+          "source_url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7732185&Type=IsoBar&Digits=6&TLow=20&THigh=20&TInc=1&P=101.325&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
+          "source_value_text": "4.18405"
         }
       },
       "hook": null,
       "id": "obs:specific-heat:entity-water-specific-heat",
       "name": "Water",
-      "qualifiers": {},
+      "qualifiers": {
+        "material": "pure water",
+        "measurement": "specific heat capacity",
+        "phase": "liquid",
+        "pressure": "101.325 kPa",
+        "temperature": "20 \u00b0C"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Water",
+      "source": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7732185&Type=IsoBar&Digits=6&TLow=20&THigh=20&TInc=1&P=101.325&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-water",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-webbook-nist-gov-cgi-fluid-cgi-action-load-id-c7732185-type-isobar-digits-6-tlow-20-thigh-20-tinc-1-p-101-325-refstate-def-tunit-c-punit-kpa-dunit-kg-2fm3-hunit-kj-2fkg-wunit-m-2fs-visunit-upa-2as-stunit-n-2fm",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "webbook.nist.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Water",
-          "url": "https://en.wikipedia.org/wiki/Water"
+          "title": "fluid.cgi",
+          "url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7732185&Type=IsoBar&Digits=6&TLow=20&THigh=20&TInc=1&P=101.325&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -1338,50 +1566,59 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Water's high specific heat is one of the most important pedagogical benchmarks in physics.",
+      "summary_short": "A kilogram of room-temperature water takes about 4.18 kilojoules to warm by one degree.",
       "value": 4184.0,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Ammonia is a notable high-specific-heat working fluid.",
+      "content_status": "curated",
+      "description": "Liquid ammonia held under pressure at room temperature takes more heat per kilogram to warm than liquid water. At the same temperature and ordinary air pressure, pure ammonia is a gas and its specific heat is much lower. Industrial [refrigeration](https://betterbuildingssolutioncenter.energy.gov/better-plants/refrigeration) makes use of both phases. As liquid ammonia boils in an evaporator, it draws heat from the space being cooled.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Ammonia is a notable high-specific-heat working fluid.",
+      "description_medium": "Liquid ammonia held under pressure at room temperature takes more heat per kilogram to warm than liquid water. At the same temperature and ordinary air pressure, pure ammonia is a gas and its specific heat is much lower. Industrial [refrigeration](https://betterbuildingssolutioncenter.energy.gov/better-plants/refrigeration) makes use of both phases. As liquid ammonia boils in an evaporator, it draws heat from the space being cooled.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Ammonia",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "4700.0",
-          "source_basis": "Representative specific heat.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Ammonia",
-          "source_value_text": "4700 J/(kg*K)"
+          "conversion_note": "Multiply J/(g*K) by 1,000 and round to 4780 J/(kg*K).",
+          "derivation_note": "Read Cp from the NIST fluid equation-of-state output at the stated temperature and pressure.",
+          "method": "derived",
+          "original_value_text": "4780.0",
+          "source_basis": "Constant-pressure heat capacity of pure pressurized ammonia at 25 \u00b0C and 1200 kPa.",
+          "source_locator": "NIST Chemistry WebBook, Isobaric Properties, Cp column",
+          "source_unit": "J/(g*K)",
+          "source_url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7664417&Type=IsoBar&Digits=6&TLow=25&THigh=25&TInc=1&P=1200&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
+          "source_value_text": "4.77746"
         }
       },
       "hook": null,
       "id": "obs:specific-heat:entity-ammonia-specific-heat",
       "name": "Ammonia",
-      "qualifiers": {},
+      "qualifiers": {
+        "material": "pure pressurized ammonia",
+        "measurement": "specific heat capacity",
+        "phase": "liquid",
+        "pressure": "1200 kPa",
+        "temperature": "25 \u00b0C"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Ammonia",
+      "source": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7664417&Type=IsoBar&Digits=6&TLow=25&THigh=25&TInc=1&P=1200&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-ammonia",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-webbook-nist-gov-cgi-fluid-cgi-action-load-id-c7664417-type-isobar-digits-6-tlow-25-thigh-25-tinc-1-p-1200-refstate-def-tunit-c-punit-kpa-dunit-kg-2fm3-hunit-kj-2fkg-wunit-m-2fs-visunit-upa-2as-stunit-n-2fm",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "webbook.nist.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Ammonia",
-          "url": "https://en.wikipedia.org/wiki/Ammonia"
+          "title": "fluid.cgi",
+          "url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7664417&Type=IsoBar&Digits=6&TLow=25&THigh=25&TInc=1&P=1200&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -1395,50 +1632,59 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Ammonia is a notable high-specific-heat working fluid.",
-      "value": 4700.0,
-      "value_type": "measured",
+      "summary_short": "Liquid ammonia held under pressure at room temperature takes more heat per kilogram to warm than liquid water.",
+      "value": 4780.0,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Helium is a high-specific-heat gas reference.",
+      "content_status": "curated",
+      "description": "A kilogram of helium gas takes about 5.2 kilojoules to warm one degree at constant pressure. Helium is [monatomic](https://openstax.org/books/university-physics-volume-2/pages/2-3-heat-capacity-and-equipartition-of-energy), meaning that its particles are single atoms, and those atoms are so light that even one kilogram contains a large number of them. At the same temperature and pressure a balloonful has little mass, so a small balloon still takes little energy to warm.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Helium is a high-specific-heat gas reference.",
+      "description_medium": "A kilogram of helium gas takes about 5.2 kilojoules to warm one degree at constant pressure. Helium is [monatomic](https://openstax.org/books/university-physics-volume-2/pages/2-3-heat-capacity-and-equipartition-of-energy), meaning that its particles are single atoms, and those atoms are so light that even one kilogram contains a large number of them. At the same temperature and pressure a balloonful has little mass, so a small balloon still takes little energy to warm.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Helium",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
-          "method": "direct",
+          "conversion_note": "Multiply J/(g*K) by 1,000 and round to 5190 J/(kg*K).",
+          "derivation_note": "Read Cp from the NIST fluid equation-of-state output at the stated temperature and pressure.",
+          "method": "derived",
           "original_value_text": "5190.0",
-          "source_basis": "Representative specific heat.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Helium",
-          "source_value_text": "5190 J/(kg*K)"
+          "source_basis": "Constant-pressure heat capacity of helium gas at 25 \u00b0C and 101.325 kPa.",
+          "source_locator": "NIST Chemistry WebBook, Isobaric Properties, Cp column",
+          "source_unit": "J/(g*K)",
+          "source_url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7440597&Type=IsoBar&Digits=6&TLow=25&THigh=25&TInc=1&P=101.325&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
+          "source_value_text": "5.19320"
         }
       },
       "hook": null,
       "id": "obs:specific-heat:entity-helium-specific-heat",
       "name": "Helium",
-      "qualifiers": {},
+      "qualifiers": {
+        "material": "helium gas",
+        "measurement": "specific heat capacity",
+        "phase": "gas",
+        "pressure": "101.325 kPa",
+        "temperature": "25 \u00b0C"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Helium",
+      "source": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7440597&Type=IsoBar&Digits=6&TLow=25&THigh=25&TInc=1&P=101.325&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-helium",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-webbook-nist-gov-cgi-fluid-cgi-action-load-id-c7440597-type-isobar-digits-6-tlow-25-thigh-25-tinc-1-p-101-325-refstate-def-tunit-c-punit-kpa-dunit-kg-2fm3-hunit-kj-2fkg-wunit-m-2fs-visunit-upa-2as-stunit-n-2fm",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "webbook.nist.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Helium",
-          "url": "https://en.wikipedia.org/wiki/Helium"
+          "title": "fluid.cgi",
+          "url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7440597&Type=IsoBar&Digits=6&TLow=25&THigh=25&TInc=1&P=101.325&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -1452,50 +1698,125 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Helium is a high-specific-heat gas reference.",
+      "summary_short": "A kilogram of helium gas takes about 5.2 kilojoules to warm one degree at constant pressure.",
       "value": 5190.0,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Hydrogen sits at the extreme high end among common substances.",
+      "content_status": "curated",
+      "description": "Deuterium gas takes roughly half as much heat per kilogram as ordinary hydrogen to warm by one degree. Each atom of this [hydrogen isotope](https://wwwrcamnl.wr.usgs.gov/isoig/res/funda.html) has a neutron as well as a proton, so its two-atom molecules weigh about twice as much as ordinary hydrogen molecules. The molecules store similar amounts of energy per degree at room temperature, and a kilogram of the heavier gas holds roughly half as many molecules.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Hydrogen sits at the extreme high end among common substances.",
+      "description_medium": "Deuterium gas takes roughly half as much heat per kilogram as ordinary hydrogen to warm by one degree. Each atom of this [hydrogen isotope](https://wwwrcamnl.wr.usgs.gov/isoig/res/funda.html) has a neutron as well as a proton, so its two-atom molecules weigh about twice as much as ordinary hydrogen molecules. The molecules store similar amounts of energy per degree at room temperature, and a kilogram of the heavier gas holds roughly half as many molecules.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Deuterium",
+        "ingest_source": "dataset/raw/curated/specific-heat.json",
+        "source_trace": {
+          "conversion_note": "Multiply J/(g*K) by 1,000 and round to 7250 J/(kg*K).",
+          "derivation_note": "Read Cp from the NIST fluid equation-of-state output at the stated temperature and pressure.",
+          "method": "derived",
+          "original_value_text": "7250.0",
+          "source_basis": "Constant-pressure heat capacity of normal molecular deuterium at 25 \u00b0C and 101.325 kPa.",
+          "source_locator": "NIST Chemistry WebBook, Isobaric Properties, Cp column",
+          "source_unit": "J/(g*K)",
+          "source_url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7782390&Type=IsoBar&Digits=6&TLow=25&THigh=25&TInc=1&P=101.325&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
+          "source_value_text": "7.24752"
+        }
+      },
+      "hook": null,
+      "id": "obs:specific-heat:entity-deuterium-specific-heat",
+      "name": "Deuterium",
+      "qualifiers": {
+        "material": "normal molecular deuterium",
+        "measurement": "specific heat capacity",
+        "phase": "gas",
+        "pressure": "101.325 kPa",
+        "temperature": "25 \u00b0C"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7782390&Type=IsoBar&Digits=6&TLow=25&THigh=25&TInc=1&P=101.325&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-webbook-nist-gov-cgi-fluid-cgi-action-load-id-c7782390-type-isobar-digits-6-tlow-25-thigh-25-tinc-1-p-101-325-refstate-def-tunit-c-punit-kpa-dunit-kg-2fm3-hunit-kj-2fkg-wunit-m-2fs-visunit-upa-2as-stunit-n-2fm",
+          "license_text": null,
+          "note": null,
+          "publisher": "webbook.nist.gov",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "fluid.cgi",
+          "url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C7782390&Type=IsoBar&Digits=6&TLow=25&THigh=25&TInc=1&P=101.325&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-specific-heat-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/specific-heat.json",
+          "url": "repo://dataset/raw/curated/specific-heat.json"
+        }
+      ],
+      "summary_short": "Deuterium gas takes roughly half as much heat per kilogram as ordinary hydrogen to warm by one degree.",
+      "value": 7250.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Hydrogen gas takes about 14 kilojoules per kilogram to warm by one degree at constant pressure. Each molecule has two very light atoms, so a kilogram contains many more molecules than a kilogram of air. At room temperature those molecules can store energy in [rotation](https://openstax.org/books/university-physics-volume-2/pages/2-3-heat-capacity-and-equipartition-of-energy) as well as in their motion through space. This helps push hydrogen high even compared with helium.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Hydrogen gas takes about 14 kilojoules per kilogram to warm by one degree at constant pressure. Each molecule has two very light atoms, so a kilogram contains many more molecules than a kilogram of air. At room temperature those molecules can store energy in [rotation](https://openstax.org/books/university-physics-volume-2/pages/2-3-heat-capacity-and-equipartition-of-energy) as well as in their motion through space. This helps push hydrogen high even compared with helium.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Hydrogen",
         "ingest_source": "dataset/raw/curated/specific-heat.json",
         "source_trace": {
-          "method": "direct",
+          "conversion_note": "Multiply J/(g*K) by 1,000 and round to 14300 J/(kg*K).",
+          "derivation_note": "Read Cp from the NIST fluid equation-of-state output at the stated temperature and pressure.",
+          "method": "derived",
           "original_value_text": "14300.0",
-          "source_basis": "Representative specific heat.",
-          "source_unit": "J/(kg*K)",
-          "source_url": "https://en.wikipedia.org/wiki/Hydrogen",
-          "source_value_text": "14300 J/(kg*K)"
+          "source_basis": "Constant-pressure heat capacity of normal molecular hydrogen at 25 \u00b0C and 101.325 kPa.",
+          "source_locator": "NIST Chemistry WebBook, Isobaric Properties, Cp column",
+          "source_unit": "J/(g*K)",
+          "source_url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C1333740&Type=IsoBar&Digits=6&TLow=25&THigh=25&TInc=1&P=101.325&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
+          "source_value_text": "14.3063"
         }
       },
       "hook": null,
       "id": "obs:specific-heat:entity-hydrogen-specific-heat",
       "name": "Hydrogen",
-      "qualifiers": {},
+      "qualifiers": {
+        "material": "normal molecular hydrogen",
+        "measurement": "specific heat capacity",
+        "phase": "gas",
+        "pressure": "101.325 kPa",
+        "temperature": "25 \u00b0C"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Hydrogen",
+      "source": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C1333740&Type=IsoBar&Digits=6&TLow=25&THigh=25&TInc=1&P=101.325&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-hydrogen",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-webbook-nist-gov-cgi-fluid-cgi-action-load-id-c1333740-type-isobar-digits-6-tlow-25-thigh-25-tinc-1-p-101-325-refstate-def-tunit-c-punit-kpa-dunit-kg-2fm3-hunit-kj-2fkg-wunit-m-2fs-visunit-upa-2as-stunit-n-2fm",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "webbook.nist.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Hydrogen",
-          "url": "https://en.wikipedia.org/wiki/Hydrogen"
+          "title": "fluid.cgi",
+          "url": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Load&ID=C1333740&Type=IsoBar&Digits=6&TLow=25&THigh=25&TInc=1&P=101.325&RefState=DEF&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa%2As&STUnit=N%2Fm"
         },
         {
           "id": "src:repo-dataset-raw-curated-specific-heat-json",
@@ -1509,9 +1830,9 @@
           "url": "repo://dataset/raw/curated/specific-heat.json"
         }
       ],
-      "summary_short": "Hydrogen sits at the extreme high end among common substances.",
+      "summary_short": "Hydrogen gas takes about 14 kilojoules per kilogram to warm by one degree at constant pressure.",
       "value": 14300.0,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     }
   ],
@@ -1519,8 +1840,12 @@
   "preferred_target_items": 50,
   "related_resources": [
     {
-      "name": "Specific heat capacity",
-      "url": "https://en.wikipedia.org/wiki/Specific_heat_capacity"
+      "name": "Heat capacity and equipartition of energy",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/2-3-heat-capacity-and-equipartition-of-energy"
+    },
+    {
+      "name": "Thermophysical properties of fluids",
+      "url": "https://webbook.nist.gov/chemistry/fluid/"
     }
   ],
   "required_min_items": 24,

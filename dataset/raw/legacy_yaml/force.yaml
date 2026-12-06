@@ -23,20 +23,26 @@ items:
   name: Atomic Force
   source: https://en.wikipedia.org/wiki/Atomic_force_microscopy
   value: 1e-9
-- description: "An ant\u2019s leg can exert a millinewton scale force while carrying\
-    \ a crumb relative to its body mass. Leveraged by multiple legs the insect achieves\
-    \ impressive load fractions. The force per leg pulses with gait, not steady like\
-    \ a motor. This figure captures a single leg contact during a step."
+- description: >
+    In a laboratory bite-force assay, mature dark-foraging Atta vollenweideri
+    leaf-cutter workers produced a mean maximum voluntary bite force of 0.102 N
+    (standard deviation 0.046 N; 49 ants). The study measured mandible force,
+    not leg force or carrying capacity; worker age and size strongly affect the
+    result. A leaf's cutting resistance can therefore be comparable to the bite
+    of one mature worker.
   name: Ant Force
-  source: https://en.wikipedia.org/wiki/Ant
-  value: 0.001
-- description: Pressing a key on a mechanical keyboard often requires around this
-    force at the finger pad at actuation. Human fingertips control such forces with
-    high precision using tactile feedback. Prolonged work comfort depends on keeping
-    this below fatigue thresholds. The number corresponds to medium switch springs.
+  source: https://doi.org/10.1242/jeb.245140
+  value: 0.102
+- description: >
+    CHERRY specifies 0.45 N actuation force for its MX2A Red mechanical key
+    switch, measured at the switch's operating point rather than at full
+    bottom-out. The same datasheet lists 0.30 N initial force and 1.00 N final
+    force, so “keypress force” is not one value throughout a key's travel. This
+    benchmark is a component specification, not a universal keyboard or finger
+    measurement.
   name: Keyboard Keypress
-  source: https://en.wikipedia.org/wiki/Computer_keyboard
-  value: 0.5
+  source: https://www.cherry.de/en-us/product/mx2a-red
+  value: 0.45
 - description: A firm handshake produces a sustained grip force of this order per
     hand for an average adult. Social norms modulate it within a wide comfortable
     band. Force sensors show brief spikes at initial contact and release. The value
@@ -58,14 +64,15 @@ items:
   name: Car Brake
   source: https://en.wikipedia.org/wiki/Brake
   value: 3000
-- description: "A competitive weightlifter holding a 200 kilogram bar at rest supports\
-    \ roughly this downward force through the skeleton. The bar\u2019s motion adds\
-    \ dynamic peaks beyond the static weight. Training centers design platforms and\
-    \ collars with these loads in mind. The figure quotes the sustained portion during\
-    \ a clean hold."
+- description: >
+    At the 2021 IWF World Championships, Lasha Talakhadze completed a 267 kg
+    clean and jerk. Multiplying that listed barbell mass by standard gravity
+    (9.80665 m/s^2) gives a static bar-weight equivalent of about 2,618 N.
+    This is a conversion of the competition load, not a force-plate reading of
+    the lifter's changing contact forces during the lift.
   name: Weight Lifter
-  source: https://en.wikipedia.org/wiki/Weightlifting
-  value: 2000
+  source: https://iwf.sport/2021/12/17/4-new-world-records-last-day-at-the-2021-iwf-world-championships-and-commonwealth-championships/
+  value: 2618.4
 - description: The tractive push at the wheels of a compact car during strong acceleration
     totals around this many newtons. Engine torque, gear ratio, and tire radius all
     contribute. Traction limits, not engine power alone, cap the usable force. The
@@ -73,13 +80,16 @@ items:
   name: Car Engine
   source: https://en.wikipedia.org/wiki/Internal_combustion_engine
   value: 10000
-- description: A shop hydraulic press concentrates input into a compressive force
-    reaching about a meganewton on a small workpiece. Dies and fixtures must distribute
-    it to avoid cracking. Safety cages exist because stored energy can release abruptly.
-    The number is a practical mid size press capacity.
+- description: >
+    DAKE rates its EM-100 workshop hydraulic press at 100 tons of capacity;
+    interpreting the U.S. rating as 100 short tons-force gives approximately
+    889,644 N. This is the machine's rated ram pressing force, not the force
+    delivered at every die or the pressure on a workpiece, which also depends
+    on contact area and setup. It is a model-specific capacity, not a typical
+    shop-press value.
   name: Hydraulic Press
-  source: https://en.wikipedia.org/wiki/Hydraulic_press
-  value: 1000000
+  source: https://lagunatools.com/wp-content/uploads/2025/06/em-100-100-ton-workshop-hydraulic-press-om-r01.pdf
+  value: 889644.3
 - description: A tower crane can lift loads with cable tensions summing to this many
     newtons without overstress. Operators derate with radius because torque at the
     mast grows with reach. Wind side loads add vector components that must be considered.
@@ -94,20 +104,25 @@ items:
   name: Wind Force
   source: https://en.wikipedia.org/wiki/Wind
   value: 1000
-- description: Ground reaction forces during a jump landing can spike to several times
-    body weight over milliseconds, totaling thousands of newtons. Good shoes and bent
-    knees stretch the impulse out in time. Force plates in sports labs measure these
-    peaks to tune training. The figure quotes a single foot impact for an adult athlete.
+- description: >
+    In a force-plate study of collegiate basketball players, peak landing force
+    in the arm-swing countermovement jump averaged 2,524.4 N (standard deviation
+    514.3 N). The table's test-retest coefficient of variation was 20.7%, so
+    this sample mean is not a repeatable personal constant or a single-foot
+    impact value. It shows why jump forces need a named task and protocol.
   name: Jump Landing Peak
-  source: https://en.wikipedia.org/wiki/Ground_reaction_force
-  value: 4000
-- description: The drag force on a cyclist at racing speed is a few tens of newtons
-    and grows with speed squared. Aerobars and tight clothing shave newtons off this
-    budget. Hills convert the problem into gravity dominated force instead. The value
-    assumes flat road and no wind at 12 meters per second.
+  source: https://www.mdpi.com/2075-4663/7/5/103
+  value: 2524.4
+- description: >
+    A wind-tunnel force transducer measured 33.43 N of horizontal aerodynamic
+    drag on an isolated cyclist-and-bicycle model, corrected to 15 m/s relative
+    air speed (54 km/h) and 15 C. The setup used a scale model with fixed wheels
+    and static legs; the paper gives a conservative maximum measurement-error
+    estimate of 1.24 N at 95% confidence. This is one tested position, not a
+    universal cyclist drag force.
   name: Cyclist Aerodynamic Drag
-  source: https://en.wikipedia.org/wiki/Bicycle_performance
-  value: 30
+  source: https://doi.org/10.1016/j.jweia.2018.06.011
+  value: 33.43
 - description: The thrust of a large rocket engine cluster during liftoff sums to
     about ten meganewtons. This overcomes weight and provides margin to climb. Nozzles
     and turbopumps channel enormous mass flow to produce it. The number places human
@@ -144,29 +159,36 @@ items:
   name: Bow Draw
   source: https://en.wikipedia.org/wiki/Bow_(archery)
   value: 300
-- description: Opening a heavy door with a long handle needs only tens of newtons
-    because torque gives leverage. Short knobs demand higher force for the same latch.
-    Designers tune springs to balance child safety and accessibility. The number is
-    typical for public building doors.
+- description: >
+    The U.S. Access Board's ADA Standards specify a maximum continuous opening
+    force of 22.2 N for interior hinged doors and sliding or folding doors,
+    after latches are disengaged. The limit concerns force applied at the door
+    hardware while opening it, not the initial breakaway force, latch force,
+    exterior hinged doors, or fire doors. It is a standards envelope, not a
+    claim about the force on every door.
   name: Door Handle Pull
-  source: https://en.wikipedia.org/wiki/Door_handle
-  value: 40
-- description: Single kinesin motor proteins haul cargo through cells with forces
-    of only a few piconewtons. That sounds negligible, but at molecular scales it
-    is enough to step processively along a microtubule and move vesicles through crowded
-    cytoplasm. Biophysicists measure these loads with optical traps. The value is
-    the stall-force scale for one motor.
+  source: https://www.access-board.gov/ada/chapter/ch04/
+  value: 22.2
+- description: >
+    Optical-trapping nanometry measured a maximum force of about 7 pN for a
+    single conventional kinesin molecule at 10 micromolar and 1 millimolar ATP.
+    This is a single-motor maximum in a controlled assay, not the total force
+    of a team transporting cellular cargo; the result changes with motor type
+    and experimental conditions. At stall, the measured motor's forward motion
+    falls to zero.
   name: Kinesin Motor
-  source: https://en.wikipedia.org/wiki/Kinesin
-  value: 6e-12
-- description: The weight of a medium apple on Earth is about one newton, which is
-    why one kilogram weighs close to ten newtons in rough mental arithmetic. This
-    is a handy anchor between tiny lab forces and the loads you feel in your hand.
-    Classroom force sensors often start with objects like this. The number assumes
-    ordinary Earth gravity.
+  source: https://doi.org/10.1016/S0006-3495(97)78231-6
+  value: 7e-12
+- description: >
+    USDA's reference serving for a medium raw apple with skin is 182 g. At
+    standard gravity, 9.80665 m/s^2, that reference mass has a calculated
+    weight of 1.7848 N. This is a conversion, not a direct weighing of every
+    medium apple; variety, size, and whether the core is included change an
+    individual fruit's mass. A roughly 1.8 N apple anchors the everyday end of
+    the force scale.
   name: Apple Weight
-  source: https://en.wikipedia.org/wiki/Newton_(unit)
-  value: 1
+  source: https://www.ers.usda.gov/sites/default/files/_laserfiche/publications/47570/8043_tb1927.pdf?v=30207
+  value: 1.7848
 - description: A strong adult grip can squeeze with a few hundred newtons measured
     on a hand dynamometer. That is enough to crush fragile packaging and explains
     why climbing and tool work benefit so much from forearm strength. The exact figure

@@ -6,9 +6,11 @@ import unittest
 from pathlib import Path
 
 import numpy as np
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
-from build_space3d2_models import SOURCES, kepler_position, orbital_matrix, roche_radius
+from build_space3d2_models import AU_M, ROOT, SOURCES, kepler_position, orbital_matrix, roche_radius
+from render_glb_preview import accessor, read_glb
 
 
 class SpaceModelPhysicsTests(unittest.TestCase):
@@ -25,6 +27,29 @@ class SpaceModelPhysicsTests(unittest.TestCase):
         m = orbital_matrix({'om': 125., 'i': 162., 'w': 112.})
         np.testing.assert_allclose(m.T@m, np.eye(3), atol=1e-15)
         self.assertAlmostEqual(np.linalg.det(m), 1)
+
+    def test_orbit_rulers_match_the_catalog_and_pinned_elements(self):
+        data = yaml.safe_load((ROOT/'data/length.yaml').read_text())
+        values = {item['name']: item['value'] for item in data['items']}
+        registry = json.loads((ROOT/'content/visualizations/models.json').read_text())
+        models = {entry['id']: entry for entry in registry['models']}
+        for body, element in [('halley', 'a'), ('sedna', 'ad')]:
+            with self.subTest(body=body):
+                model = models[f'jpl-{body}-orbit']
+                item, = model['matches']['length']
+                source = json.loads((SOURCES/f'{body}.json').read_text())
+                elements = {entry['name']: float(entry['value'])
+                            for entry in source['orbit']['elements']}
+                expected = elements[element] * AU_M
+                if body == 'halley':
+                    expected *= 2
+                self.assertTrue(math.isclose(values[item], expected, rel_tol=1e-12))
+
+                doc, binary = read_glb(ROOT/model['src'])
+                ruler = next(mesh for mesh in doc['meshes'] if mesh['name'] == 'Measured span ruler')
+                points = accessor(doc, binary, ruler['primitives'][0]['attributes']['POSITION'])
+                rendered_span = np.ptp(points[:, 0])
+                self.assertAlmostEqual(rendered_span, model['presentation']['reference_size'], places=6)
 
     def test_inclination_is_geometric_not_flattened(self):
         e = {'a': 42., 'e': 0., 'i': 30., 'om': 0., 'w': 0.}

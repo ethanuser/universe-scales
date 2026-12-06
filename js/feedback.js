@@ -3,13 +3,8 @@
 // where something was picked. Each one reports something that happened; none is decoration.
 (function (root) {
     const reduced = () => root.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const ICONS = {
-        success: '<path d="M5 12.5l4.5 4.5L19 7.5" />',
-        error: '<circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5M12 16.5v.01" />',
-        warning: '<path d="M12 4 2.5 20h19ZM12 10v4.5M12 17.5v.01" />',
-        info: '<circle cx="12" cy="12" r="9" /><path d="M12 11v5.5M12 7.5v.01" />'
-    };
-    const icon = kind => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[kind]}</svg>`;
+    const ICONS = { success: 'check', error: 'circle-alert', warning: 'triangle-alert', info: 'info' };
+    const icon = kind => root.Icons.svg(ICONS[kind]);
     let stack = null;
     function toast(message, kind = 'info', duration = kind === 'error' ? 6000 : 2600) {
         if (!stack) {

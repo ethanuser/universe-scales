@@ -158,7 +158,7 @@ To add new items or dimensions:
 - `scripts/generate_thumbnails.py`: Generates optimized thumbnail versions of images to reduce bandwidth usage (see SCALABILITY_ANALYSIS.md)
 - `scripts/check_images.py`: Audits image and thumbnail coverage for `exports/frontend/*.yaml` and validates files are readable images
 - `scripts/ensure_images.py`: Convenience wrapper that runs downloader, thumbnail generation, and final coverage audit in one command
-- `scripts/dataset/audit_content.py`: Audits generated descriptions against the museum-plaque style standard
+- `scripts/dataset/audit_content.py`: Audits generated descriptions against the museum-plaque style standard. Add `--source-triage` to find missing links, Wikipedia-only citations, and incomplete source traces; this does not verify the linked evidence.
 - `scripts/suppress_broken_pipe.py`: HTTP server wrapper that suppresses harmless BrokenPipeError exceptions for cleaner logs
 
 ## Performance & Scalability

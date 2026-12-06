@@ -3,7 +3,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
 import * as THREE from '../js/vendor/three/three.module.min.js';
 import { angularEntry, angularScene } from '../js/experiences/angular-models.js';
 import { createAngularRig, angularSweepBounds } from '../js/experiences/angular-rig.js';
@@ -24,8 +23,7 @@ const { GLTFLoader } = await import(loaderURL);
 const loader = new GLTFLoader();
 loader.register(() => ({ name: 'geometry-review', loadTexture: () => Promise.resolve(new THREE.Texture()) }));
 const registry = JSON.parse(fs.readFileSync(path.join(root, 'content/visualizations/models.json'))).models;
-const items = JSON.parse(execFileSync(path.join(root, 'venv/bin/python'), ['-c',
-    'import json,yaml; print(json.dumps(yaml.safe_load(open("data/angular-velocity.yaml"))["items"]))'], { cwd: root }));
+const { items } = JSON.parse(fs.readFileSync(path.join(root, 'exports/json/dimensions/angular-velocity.json')));
 const results = [];
 for (const [index, item] of items.entries()) {
     const entry = angularEntry(item, registry);
@@ -49,7 +47,8 @@ for (const [index, item] of items.entries()) {
         scale.add(scene); scale.scale.setScalar(1 / (reference * (pose.measure_fraction || 1))); normalized.add(scale);
         normalized.rotation.set(...['pitch', 'yaw', 'roll'].map(axis => THREE.MathUtils.degToRad(pose[axis] || 0)));
         const rig = createAngularRig(normalized, entry.angular_motion);
-        rig.faceCamera(entry.angular_motion.view_side, entry.angular_motion.view_tilt);
+        const { view_side, view_tilt, view_roll } = entry.angular_motion;
+        rig.faceCamera(view_side, view_tilt, view_roll);
         const envelope = angularSweepBounds(normalized, rig);
         result.envelope = { min: envelope.min.toArray(), max: envelope.max.toArray() };
         const moving = new Set(rig.rotations.flatMap(rotation => {

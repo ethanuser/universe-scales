@@ -37,14 +37,14 @@ items:
 - id: obs:torque:entity-atp-synthase-torque
   name: ATP synthase rotor
   value: 4.0e-20
-  description: A representative torque for the rotary molecular motor ATP synthase.
+  description: The central shaft of isolated F₁ makes a surprisingly steady twist for a machine built from just a few protein parts. In the experiment it ran on [ATP](https://www.genome.gov/genetics-glossary/Adenosine-Triphosphate-ATP), the molecule that cells use to transfer energy, and spun a tiny marker against fluid drag. In the intact enzyme, ions flowing across a membrane can turn the same shaft the other way to make ATP.
   description_format: markdown
-  summary_short: A representative torque for the rotary molecular motor ATP synthase.
-  description_medium: A representative torque for the rotary molecular motor ATP synthase.
+  summary_short: The central shaft of isolated F₁ makes a surprisingly steady twist for a machine built from just a few protein parts.
+  description_medium: The central shaft of isolated F₁ makes a surprisingly steady twist for a machine built from just a few protein parts. In the experiment it ran on [ATP](https://www.genome.gov/genetics-glossary/Adenosine-Triphosphate-ATP), the molecule that cells use to transfer energy, and spun a tiny marker against fluid drag. In the intact enzyme, ions flowing across a membrane can turn the same shaft the other way to make ATP.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -52,21 +52,23 @@ items:
     canonical_name: ATP synthase rotor
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
-      method: direct
-      original_value_text: 4e-20
-      source_basis: Representative molecular motor torque.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/ATP_synthase
-      source_value_text: 4e-20
-  source: https://en.wikipedia.org/wiki/ATP_synthase
+      conversion_note: 1 pN nm = 10⁻²¹ N m.
+      method: converted
+      original_value_text: about 40
+      source_basis: Approximately 40 piconewton-nanometers for isolated thermophilic bacterial F1-ATPase running on ATP.
+      source_locator: Results, estimation of torque from rotary speed
+      source_unit: pN nm
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1305257/
+      source_value_text: about 40
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC1305257/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-atp-synthase
-    url: https://en.wikipedia.org/wiki/ATP_synthase
-    title: ATP synthase
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc1305257
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1305257/
+    title: PMC1305257
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -85,14 +87,14 @@ items:
 - id: obs:torque:entity-bacterial-flagellar-motor-torque
   name: Bacterial flagellar motor
   value: 1.3e-18
-  description: A representative torque for a bacterial flagellar motor.
+  description: A single motor at the base of an E. coli [flagellum](https://en.wikipedia.org/wiki/Flagellum) can exert about thirty times the twist of the ATP synthase rotor when held still. The long, helical filament normally acts like a propeller in water. As the motor spins faster under a lighter load, the available torque eventually falls steeply, so a freely spinning filament works well below this benchmark.
   description_format: markdown
-  summary_short: A representative torque for a bacterial flagellar motor.
-  description_medium: A representative torque for a bacterial flagellar motor.
+  summary_short: A single motor at the base of an E.
+  description_medium: A single motor at the base of an E. coli [flagellum](https://en.wikipedia.org/wiki/Flagellum) can exert about thirty times the twist of the ATP synthase rotor when held still. The long, helical filament normally acts like a propeller in water. As the motor spins faster under a lighter load, the available torque eventually falls steeply, so a freely spinning filament works well below this benchmark.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -100,21 +102,23 @@ items:
     canonical_name: Bacterial flagellar motor
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
-      method: direct
-      original_value_text: '1.3e-18'
-      source_basis: Representative bacterial motor torque.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Flagellum
-      source_value_text: '1.3e-18'
-  source: https://en.wikipedia.org/wiki/Flagellum
+      conversion_note: 1 pN nm = 10⁻²¹ N m.
+      method: converted
+      original_value_text: about 1,300
+      source_basis: Approximate room-temperature stall torque for one E. coli flagellar motor, as cited in the authors' near-zero-load study.
+      source_locator: Introduction, room-temperature stall benchmark for E. coli
+      source_unit: pN nm
+      source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3830565/
+      source_value_text: about 1,300
+  source: https://pmc.ncbi.nlm.nih.gov/articles/PMC3830565/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-flagellum
-    url: https://en.wikipedia.org/wiki/Flagellum
-    title: Flagellum
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-pmc-ncbi-nlm-nih-gov-articles-pmc3830565
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3830565/
+    title: PMC3830565
+    publisher: pmc.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -130,17 +134,116 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers: {}
-- id: obs:torque:entity-mems-torsion-mirror
-  name: MEMS torsion mirror
-  value: 1.0e-10
-  description: A tiny torsional actuator scale for MEMS mirrors.
+- id: obs:torque:entity-optical-torque-wrench-nanocuboid
+  name: Optical torque wrench
+  value: 1.63e-17
+  description: A laser can give a tiny particle a twist through its [polarization](https://en.wikipedia.org/wiki/Polarization_%28waves%29), the orientation of the light's oscillation. In this experiment, a rotating polarization pulled a layered nanocuboid around in water. Increasing the rotation rate pushed the torque up until the particle began to slip behind the changing light field. The measured peak was about a dozen times the stall torque of the bacterial motor on this scale.
   description_format: markdown
-  summary_short: A tiny torsional actuator scale for MEMS mirrors.
-  description_medium: A tiny torsional actuator scale for MEMS mirrors.
+  summary_short: A laser can give a tiny particle a twist through its [polarization](https://en.wikipedia.org/wiki/Polarization_%28waves%29), the orientation of the light's oscillation.
+  description_medium: A laser can give a tiny particle a twist through its [polarization](https://en.wikipedia.org/wiki/Polarization_%28waves%29), the orientation of the light's oscillation. In this experiment, a rotating polarization pulled a layered nanocuboid around in water. Increasing the rotation rate pushed the torque up until the particle began to slip behind the changing light field. The measured peak was about a dozen times the stall torque of the bacterial motor on this scale.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Optical torque wrench
+    ingest_source: dataset/raw/curated/torque.json
+    source_trace:
+      conversion_note: 1 nN nm = 10⁻¹⁸ N m.
+      method: converted
+      original_value_text: '16.3'
+      source_basis: Maximum measured optical torque reported for the larger nanocuboid design in water using a 92 mW beam.
+      source_locator: Comparative performance discussion, Figure 4, 400 nm metamaterial particle
+      source_unit: nN nm
+      source_url: https://nynkedekkerlab.tudelft.nl/wp-content/uploads/2020/12/dekker_acsnano_2020.pdf
+      source_value_text: '16.3'
+  source: https://nynkedekkerlab.tudelft.nl/wp-content/uploads/2020/12/dekker_acsnano_2020.pdf
+  source_count: 2
+  sources:
+  - id: src:https-nynkedekkerlab-tudelft-nl-wp-content-uploads-2020-12-dekker-acsnano-2020-pdf
+    url: https://nynkedekkerlab.tudelft.nl/wp-content/uploads/2020/12/dekker_acsnano_2020.pdf
+    title: dekker acsnano 2020.pdf
+    publisher: nynkedekkerlab.tudelft.nl
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-torque-json
+    url: repo://dataset/raw/curated/torque.json
+    title: dataset/raw/curated/torque.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers: {}
+- id: obs:torque:scenario-torque-cavendish-torsion-balance
+  name: Cavendish torsion balance
+  value: 1.674e-10
+  description: Two nearby lead spheres pull on the ends of a suspended bar and twist its quartz fiber. The twist is only about a third of a degree, yet a mirror makes it visible as a moving laser spot. This [torsion balance](https://en.wikipedia.org/wiki/Torsion_spring#Torsion_balance) turns the faint attraction between tabletop masses into a torque that can be used to estimate the gravitational constant.
+  description_format: markdown
+  summary_short: Two nearby lead spheres pull on the ends of a suspended bar and twist its quartz fiber.
+  description_medium: Two nearby lead spheres pull on the ends of a suspended bar and twist its quartz fiber. The twist is only about a third of a degree, yet a mirror makes it visible as a moving laser spot. This [torsion balance](https://en.wikipedia.org/wiki/Torsion_spring#Torsion_balance) turns the faint attraction between tabletop masses into a torque that can be used to estimate the gravitational constant.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Cavendish torsion balance
+    ingest_source: dataset/raw/curated/torque.json
+    source_trace:
+      derivation_note: Multiply the fiber's calibrated torsion constant by its equilibrium twist in radians.
+      method: derived
+      original_value_text: 3.10e-8 N m/rad, 5.40e-3 rad
+      source_basis: Gravitational torque in Harvard's Cavendish demonstration, calculated from the measured twist of its quartz fiber.
+      source_locator: Table 1, torsion constant and equilibrium angle
+      source_url: https://sciencedemonstrations.fas.harvard.edu/presentations/cavendish-experiment
+      source_value_text: 3.10e-8 N m/rad, 5.40e-3 rad
+  source: https://sciencedemonstrations.fas.harvard.edu/presentations/cavendish-experiment
+  source_count: 2
+  sources:
+  - id: src:https-sciencedemonstrations-fas-harvard-edu-presentations-cavendish-experiment
+    url: https://sciencedemonstrations.fas.harvard.edu/presentations/cavendish-experiment
+    title: cavendish-experiment
+    publisher: sciencedemonstrations.fas.harvard.edu
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-torque-json
+    url: repo://dataset/raw/curated/torque.json
+    title: dataset/raw/curated/torque.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
+- id: obs:torque:entity-mems-torsion-mirror
+  name: MEMS torsion mirror
+  value: 3.0e-09
+  description: A magnetic field can turn this nickel-iron micromirror more than ninety degrees out of the plane of its chip. Two thin [torsion bars](https://en.wikipedia.org/wiki/Torsion_spring) twist as the plate turns, resisting the motion like springs. The experiment reported more than three nanonewton-meters of torque. That is enough to swing the tiny reflector through a large arc and redirect a beam of light.
+  description_format: markdown
+  summary_short: A magnetic field can turn this nickel-iron micromirror more than ninety degrees out of the plane of its chip.
+  description_medium: A magnetic field can turn this nickel-iron micromirror more than ninety degrees out of the plane of its chip. Two thin [torsion bars](https://en.wikipedia.org/wiki/Torsion_spring) twist as the plate turns, resisting the motion like springs. The experiment reported more than three nanonewton-meters of torque. That is enough to swing the tiny reflector through a large arc and redirect a beam of light.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -148,21 +251,23 @@ items:
     canonical_name: MEMS torsion mirror
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
-      method: direct
-      original_value_text: 1e-10
-      source_basis: Representative MEMS torsional actuator torque.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Microelectromechanical_systems
-      source_value_text: 1e-10
-  source: https://en.wikipedia.org/wiki/Microelectromechanical_systems
+      conversion_note: 3.0 nN m = 3.0 × 10⁻⁹ N m. The catalog marks the reported lower bound.
+      method: converted
+      original_value_text: greater than 3.0
+      source_basis: Reported lower bound on actuation torque for the nickel-iron micromirror that rotated more than 90 degrees.
+      source_locator: Abstract, demonstrated magnetic torque
+      source_unit: nN m
+      source_url: https://research.ibm.com/publications/magnetic-microactuation-of-torsional-polysilicon-structures
+      source_value_text: greater than 3.0
+  source: https://research.ibm.com/publications/magnetic-microactuation-of-torsional-polysilicon-structures
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-microelectromechanical-systems
-    url: https://en.wikipedia.org/wiki/Microelectromechanical_systems
-    title: Microelectromechanical systems
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-research-ibm-com-publications-magnetic-microactuation-of-torsional-polysilicon-structures
+    url: https://research.ibm.com/publications/magnetic-microactuation-of-torsional-polysilicon-structures
+    title: magnetic-microactuation-of-torsional-polysilicon-structures
+    publisher: research.ibm.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -178,39 +283,41 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers: {}
-- id: obs:torque:scenario-torque-watch-crown
-  name: Watch crown winding
-  value: 1.0e-05
-  description: The small twisting torque involved in winding a mechanical watch by hand.
+- id: obs:torque:entity-cubesat-reaction-wheel-torque
+  name: CubeSat reaction wheel
+  value: 0.00023
+  description: A CubeSat can aim by changing the speed of a tiny [reaction wheel](https://en.wikipedia.org/wiki/Reaction_wheel) inside it. The motor twists the wheel one way and the spacecraft feels the same torque in the other direction. Even a small fraction of a millinewton-meter can gradually turn a lightweight satellite in orbit, where only small external torques tend to disturb its orientation.
   description_format: markdown
-  summary_short: The small twisting torque involved in winding a mechanical watch by hand.
-  description_medium: The small twisting torque involved in winding a mechanical watch by hand.
+  summary_short: A CubeSat can aim by changing the speed of a tiny [reaction wheel](https://en.wikipedia.org/wiki/Reaction_wheel) inside it.
+  description_medium: A CubeSat can aim by changing the speed of a tiny [reaction wheel](https://en.wikipedia.org/wiki/Reaction_wheel) inside it. The motor twists the wheel one way and the spacecraft feels the same torque in the other direction. Even a small fraction of a millinewton-meter can gradually turn a lightweight satellite in orbit, where only small external torques tend to disturb its orientation.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Watch crown winding
+    canonical_name: CubeSat reaction wheel
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
-      method: direct
-      original_value_text: 1e-05
-      source_basis: Representative hand-winding torque.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Mechanical_watch
-      source_value_text: 1e-5
-  source: https://en.wikipedia.org/wiki/Mechanical_watch
+      conversion_note: 0.23 mN m = 0.00023 N m.
+      method: converted
+      original_value_text: '0.23'
+      source_basis: Vendor-specified torque of the small CW0017 reaction wheel at rated momentum.
+      source_locator: NanoSat reaction wheel table, CW0017, torque at rated momentum
+      source_unit: mN m
+      source_url: https://www.cubespace.co.za/uploads/62d98a43-9331-41f6-8bce-ea953d7e04f9.pdf
+      source_value_text: '0.23'
+  source: https://www.cubespace.co.za/uploads/62d98a43-9331-41f6-8bce-ea953d7e04f9.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-mechanical-watch
-    url: https://en.wikipedia.org/wiki/Mechanical_watch
-    title: Mechanical watch
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-cubespace-co-za-uploads-62d98a43-9331-41f6-8bce-ea953d7e04f9-pdf
+    url: https://www.cubespace.co.za/uploads/62d98a43-9331-41f6-8bce-ea953d7e04f9.pdf
+    title: 62d98a43-9331-41f6-8bce-ea953d7e04f9.pdf
+    publisher: www.cubespace.co.za
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -228,15 +335,15 @@ items:
   qualifiers: {}
 - id: obs:torque:entity-electric-toothbrush-motor
   name: Electric toothbrush motor
-  value: 0.003
-  description: A representative torque scale for an electric toothbrush motor.
+  value: 0.0025
+  description: The little DC motor in this toothbrush design spins continuously inside the handle. A pin mounted off center turns that motion into a rapid back-and-forth sweep at the brush. A few millinewton-meters are enough at the fast-spinning shaft. The linkage changes how the motion and torque reach the head, where the bristles move through a much shorter arc.
   description_format: markdown
-  summary_short: A representative torque scale for an electric toothbrush motor.
-  description_medium: A representative torque scale for an electric toothbrush motor.
+  summary_short: The little DC motor in this toothbrush design spins continuously inside the handle.
+  description_medium: The little DC motor in this toothbrush design spins continuously inside the handle. A pin mounted off center turns that motion into a rapid back-and-forth sweep at the brush. A few millinewton-meters are enough at the fast-spinning shaft. The linkage changes how the motion and torque reach the head, where the bristles move through a much shorter arc.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -244,21 +351,23 @@ items:
     canonical_name: Electric toothbrush motor
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
-      method: direct
-      original_value_text: '0.003'
-      source_basis: Representative small-motor torque.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Electric_toothbrush
-      source_value_text: '0.003'
-  source: https://en.wikipedia.org/wiki/Electric_toothbrush
+      conversion_note: 2.5 mN m = 0.0025 N m.
+      method: converted
+      original_value_text: '2.5'
+      source_basis: Example DC motor shaft torque at 4,800–7,200 rpm and 3–4 V in a patent application describing an oscillating toothbrush.
+      source_locator: Paragraphs 0029–0031
+      source_unit: mN m
+      source_url: https://data.epo.org/publication-server/rest/v1.2/publication-dates/20180404/patents/EP3300685NWA1/document.pdf
+      source_value_text: '2.5'
+  source: https://data.epo.org/publication-server/rest/v1.2/publication-dates/20180404/patents/EP3300685NWA1/document.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-electric-toothbrush
-    url: https://en.wikipedia.org/wiki/Electric_toothbrush
-    title: Electric toothbrush
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-data-epo-org-publication-server-rest-v1-2-publication-dates-20180404-patents-ep3300685nwa1-document-pdf
+    url: https://data.epo.org/publication-server/rest/v1.2/publication-dates/20180404/patents/EP3300685NWA1/document.pdf
+    title: document.pdf
+    publisher: data.epo.org
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -274,39 +383,41 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers: {}
-- id: obs:torque:entity-laptop-hinge-torque
-  name: Laptop hinge
-  value: 0.02
-  description: A laptop hinge is tuned for a small but steady opening torque.
+- id: obs:torque:scenario-torque-watch-crown
+  name: Watch crown winding
+  value: 0.01
+  description: Turning the crown winds the watch's [mainspring](https://en.wikipedia.org/wiki/Mainspring), storing energy a little at a time. The low setting on this powered crown-winder design is a hundredth of a newton-meter, a small twist even by fingertip standards. The winder can stop when resistance reaches the chosen setting, which helps protect the movement as the spring nears full wind.
   description_format: markdown
-  summary_short: A laptop hinge is tuned for a small but steady opening torque.
-  description_medium: A laptop hinge is tuned for a small but steady opening torque.
+  summary_short: Turning the crown winds the watch's [mainspring](https://en.wikipedia.org/wiki/Mainspring), storing energy a little at a time.
+  description_medium: Turning the crown winds the watch's [mainspring](https://en.wikipedia.org/wiki/Mainspring), storing energy a little at a time. The low setting on this powered crown-winder design is a hundredth of a newton-meter, a small twist even by fingertip standards. The winder can stop when resistance reaches the chosen setting, which helps protect the movement as the spring nears full wind.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Laptop hinge
+    canonical_name: Watch crown winding
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
-      method: direct
-      original_value_text: '0.02'
-      source_basis: Representative laptop-hinge torque.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Laptop
-      source_value_text: 0.02 N*m
-  source: https://en.wikipedia.org/wiki/Laptop
+      conversion_note: 10 mN m = 0.010 N m.
+      method: converted
+      original_value_text: 10 to 50
+      source_basis: Lower end of the patent's example range of adjustable cutoff torques for a device that turns a watch crown.
+      source_locator: Description, portable crown winder and adjustable torque limit
+      source_unit: mN m
+      source_url: https://patents.google.com/patent/EP2924515B1/en
+      source_value_text: 10 to 50
+  source: https://patents.google.com/patent/EP2924515B1/en
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-laptop
-    url: https://en.wikipedia.org/wiki/Laptop
-    title: Laptop
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-patents-google-com-patent-ep2924515b1-en
+    url: https://patents.google.com/patent/EP2924515B1/en
+    title: en
+    publisher: patents.google.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -325,14 +436,14 @@ items:
 - id: obs:torque:scenario-torque-precision-screwdriver
   name: Precision screwdriver
   value: 0.05
-  description: A representative torque setting for a precision screwdriver used on electronics.
+  description: At the low end of its scale, this Wera electronics driver applies just five hundredths of a newton-meter. The limiting mechanism signals when the chosen torque is reached, making tiny screws less dependent on how hard each person grips the handle. Its [electrostatic discharge](https://en.wikipedia.org/wiki/Electrostatic_discharge) protection addresses a separate risk when the fastener sits next to sensitive components.
   description_format: markdown
-  summary_short: A representative torque setting for a precision screwdriver used on electronics.
-  description_medium: A representative torque setting for a precision screwdriver used on electronics.
+  summary_short: At the low end of its scale, this Wera electronics driver applies just five hundredths of a newton-meter.
+  description_medium: At the low end of its scale, this Wera electronics driver applies just five hundredths of a newton-meter. The limiting mechanism signals when the chosen torque is reached, making tiny screws less dependent on how hard each person grips the handle. Its [electrostatic discharge](https://en.wikipedia.org/wiki/Electrostatic_discharge) protection addresses a separate risk when the fastener sits next to sensitive components.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -342,19 +453,20 @@ items:
     source_trace:
       method: direct
       original_value_text: '0.05'
-      source_basis: Representative electronics torque-driver setting.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Screwdriver
+      source_basis: Lowest scale setting of the Wera 1431 ESD precision screwdriver, whose specified range is 0.05–0.11 N m.
+      source_locator: Adjustable torque range for the 1431 ESD model
+      source_unit: N m
+      source_url: https://hybris-media.wera.de/download/pdfgenerator-datasheets/en/05074804001.pdf
       source_value_text: '0.05'
-  source: https://en.wikipedia.org/wiki/Screwdriver
+  source: https://hybris-media.wera.de/download/pdfgenerator-datasheets/en/05074804001.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-screwdriver
-    url: https://en.wikipedia.org/wiki/Screwdriver
-    title: Screwdriver
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-hybris-media-wera-de-download-pdfgenerator-datasheets-en-05074804001-pdf
+    url: https://hybris-media.wera.de/download/pdfgenerator-datasheets/en/05074804001.pdf
+    title: 05074804001.pdf
+    publisher: hybris-media.wera.de
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -370,66 +482,17 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers: {}
-- id: obs:torque:scenario-torque-bottle-cap
-  name: Bottle cap
-  value: 0.2
-  description: Opening a bottle cap is a small but familiar torque benchmark.
-  description_format: markdown
-  summary_short: Opening a bottle cap is a small but familiar torque benchmark.
-  description_medium: Opening a bottle cap is a small but familiar torque benchmark.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Bottle cap
-    ingest_source: dataset/raw/curated/torque.json
-    source_trace:
-      method: direct
-      original_value_text: '0.2'
-      source_basis: Representative hand-applied torque to twist a capped bottle.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Bottle_cap
-      source_value_text: '0.2'
-  source: https://en.wikipedia.org/wiki/Bottle_cap
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-bottle-cap
-    url: https://en.wikipedia.org/wiki/Bottle_cap
-    title: Bottle cap
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-torque-json
-    url: repo://dataset/raw/curated/torque.json
-    title: dataset/raw/curated/torque.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers:
-    measurement: opening torque
 - id: obs:torque:entity-rc-servo-torque
   name: RC servo motor
-  value: 0.25
-  description: A small hobby servo provides about a quarter newton-meter of torque.
+  value: 0.1765197
+  description: A small hobby [servo](https://en.wikipedia.org/wiki/Servo_%28radio_control%29) turns a control arm to a commanded angle. Inside it, reduction gears trade motor speed for enough torque to move a linkage. The SG90's figure is its stall torque, the twist its output briefly exerts when held still. A load that needs that much torque to move has already stopped the servo.
   description_format: markdown
-  summary_short: A small hobby servo provides about a quarter newton-meter of torque.
-  description_medium: A small hobby servo provides about a quarter newton-meter of torque.
+  summary_short: A small hobby [servo](https://en.wikipedia.org/wiki/Servo_%28radio_control%29) turns a control arm to a commanded angle.
+  description_medium: A small hobby [servo](https://en.wikipedia.org/wiki/Servo_%28radio_control%29) turns a control arm to a commanded angle. Inside it, reduction gears trade motor speed for enough torque to move a linkage. The SG90's figure is its stall torque, the twist its output briefly exerts when held still. A load that needs that much torque to move has already stopped the servo.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -437,22 +500,23 @@ items:
     canonical_name: RC servo motor
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
-      conversion_note: Converted kilogram-centimeters to newton-meters.
-      method: derived
-      original_value_text: '0.25'
-      source_basis: Representative hobby servo torque.
-      source_unit: kg*cm
-      source_url: https://en.wikipedia.org/wiki/Servo
-      source_value_text: 2.5 kg*cm
-  source: https://en.wikipedia.org/wiki/Servo
+      conversion_note: Interpret the vendor's kg/cm notation as the conventional kgf cm torque unit. 1 kgf cm = 0.0980665 N m.
+      method: converted
+      original_value_text: '1.8'
+      source_basis: Stall torque at the geared output of the Tower Pro SG90 analog servo at 4.8 V.
+      source_locator: SG90 Analog technical specifications, stall torque at 4.8 V
+      source_unit: kgf cm
+      source_url: https://towerpro.com.tw/product/sg90-analog/
+      source_value_text: '1.8'
+  source: https://towerpro.com.tw/product/sg90-analog/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-servo
-    url: https://en.wikipedia.org/wiki/Servo
-    title: Servo
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-towerpro-com-tw-product-sg90-analog
+    url: https://towerpro.com.tw/product/sg90-analog/
+    title: sg90-analog
+    publisher: towerpro.com.tw
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -466,41 +530,42 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: derived
+  value_type: measured
   qualifiers: {}
-- id: obs:torque:scenario-torque-electric-screwdriver
-  name: Electric screwdriver
-  value: 0.5
-  description: A cordless electric screwdriver delivers a modest torque suitable for small fasteners.
+- id: obs:torque:entity-laptop-hinge-torque
+  name: Laptop hinge
+  value: 0.34
+  description: A laptop-style [friction hinge](https://southco.com/en_us_int/resources/what-is-a-torque-hinge) holds a screen wherever you leave it. Its resistance must overcome the screen's tendency to fall under its own weight, yet still let you move it deliberately. This example uses one small constant-torque hinge. Pushing near the top edge gives your hand better leverage and makes the same hinge feel easier to turn.
   description_format: markdown
-  summary_short: A cordless electric screwdriver delivers a modest torque suitable for small fasteners.
-  description_medium: A cordless electric screwdriver delivers a modest torque suitable for small fasteners.
+  summary_short: A laptop-style [friction hinge](https://southco.com/en_us_int/resources/what-is-a-torque-hinge) holds a screen wherever you leave it.
+  description_medium: A laptop-style [friction hinge](https://southco.com/en_us_int/resources/what-is-a-torque-hinge) holds a screen wherever you leave it. Its resistance must overcome the screen's tendency to fall under its own weight, yet still let you move it deliberately. This example uses one small constant-torque hinge. Pushing near the top edge gives your hand better leverage and makes the same hinge feel easier to turn.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Electric screwdriver
+    canonical_name: Laptop hinge
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
       method: direct
-      original_value_text: '0.5'
-      source_basis: Representative electric screwdriver torque.
-      source_unit: N·m
-      source_url: https://en.wikipedia.org/wiki/Screwdriver
-      source_value_text: 0.5 N·m
-  source: https://en.wikipedia.org/wiki/Screwdriver
+      original_value_text: '0.34'
+      source_basis: Published running resistance of one representative compact Southco ST friction hinge, in either direction.
+      source_locator: ST symmetric 3 in-lbf forward and reverse version
+      source_unit: N m
+      source_url: https://shop.southco.com/en_us/hinges/embedded-hinges/st-constant-torque-embedded-hinges
+      source_value_text: '0.34'
+  source: https://shop.southco.com/en_us/hinges/embedded-hinges/st-constant-torque-embedded-hinges
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-screwdriver
-    url: https://en.wikipedia.org/wiki/Screwdriver
-    title: Screwdriver
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-shop-southco-com-en-us-hinges-embedded-hinges-st-constant-torque-embedded-hinges
+    url: https://shop.southco.com/en_us/hinges/embedded-hinges/st-constant-torque-embedded-hinges
+    title: st-constant-torque-embedded-hinges
+    publisher: shop.southco.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -518,15 +583,15 @@ items:
   qualifiers: {}
 - id: obs:torque:scenario-torque-screwdriver
   name: Screwdriver
-  value: 0.8
-  description: A hand screwdriver delivers a modest torque suitable for small screws.
+  value: 0.65
+  description: A screwdriver can turn a screw much harder once than a hand can comfortably repeat for hours. In this trial, people adjusted the resistance of a test handle while repeating screw-driving motions over seven-hour workdays. The highest group mean they judged acceptable was about two-thirds of a newton-meter. Handle size, turning direction and repetition rate all matter when comparing this figure with a single hard twist.
   description_format: markdown
-  summary_short: A hand screwdriver delivers a modest torque suitable for small screws.
-  description_medium: A hand screwdriver delivers a modest torque suitable for small screws.
+  summary_short: A screwdriver can turn a screw much harder once than a hand can comfortably repeat for hours.
+  description_medium: A screwdriver can turn a screw much harder once than a hand can comfortably repeat for hours. In this trial, people adjusted the resistance of a test handle while repeating screw-driving motions over seven-hour workdays. The highest group mean they judged acceptable was about two-thirds of a newton-meter. Handle size, turning direction and repetition rate all matter when comparing this figure with a single hard twist.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -535,20 +600,21 @@ items:
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
       method: direct
-      original_value_text: '0.8'
-      source_basis: Representative manual screwdriver torque.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Screwdriver
-      source_value_text: '0.8'
-  source: https://en.wikipedia.org/wiki/Screwdriver
+      original_value_text: 0.33–0.65
+      source_basis: Upper end of the study's range of mean maximum acceptable torques across repetitive manual screw-driving conditions.
+      source_locator: Abstract, range of mean maximum acceptable torques for screw-driving tasks
+      source_unit: N m
+      source_url: https://pubmed.ncbi.nlm.nih.gov/12529914/
+      source_value_text: 0.33–0.65
+  source: https://pubmed.ncbi.nlm.nih.gov/12529914/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-screwdriver
-    url: https://en.wikipedia.org/wiki/Screwdriver
-    title: Screwdriver
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-pubmed-ncbi-nlm-nih-gov-12529914
+    url: https://pubmed.ncbi.nlm.nih.gov/12529914/
+    title: '12529914'
+    publisher: pubmed.ncbi.nlm.nih.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -565,17 +631,68 @@ items:
   value_type: measured
   qualifiers:
     measurement: twisting torque
-- id: obs:torque:scenario-torque-doorknob
-  name: Doorknob twist
-  value: 1.0
-  description: A roughly hand-scale torque for opening a stuck doorknob.
+- id: obs:torque:scenario-torque-bottle-cap
+  name: Bottle cap
+  value: 1.0704
+  description: The first turn of a sealed water bottle has to overcome the cap's grip on the neck. One bottle design in a packaging study averaged just over one newton-meter to open. The same torque is harder to produce on a narrow cap because its edge gives your fingertips less leverage. The other bottles in the study showed that the opening effort varies even among packages for the same drink.
   description_format: markdown
-  summary_short: A roughly hand-scale torque for opening a stuck doorknob.
-  description_medium: A roughly hand-scale torque for opening a stuck doorknob.
+  summary_short: The first turn of a sealed water bottle has to overcome the cap's grip on the neck.
+  description_medium: The first turn of a sealed water bottle has to overcome the cap's grip on the neck. One bottle design in a packaging study averaged just over one newton-meter to open. The same torque is harder to produce on a narrow cap because its edge gives your fingertips less leverage. The other bottles in the study showed that the opening effort varies even among packages for the same drink.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Bottle cap
+    ingest_source: dataset/raw/curated/torque.json
+    source_trace:
+      conversion_note: 107.04 N cm = 1.0704 N m.
+      method: converted
+      original_value_text: '107.04'
+      source_basis: Average opening torque for Bottle A, a single-use water bottle tested with a digital torque meter.
+      source_locator: Table 2, Bottle A mean opening torque across 30 bottles
+      source_unit: N cm
+      source_url: https://www.mdpi.com/1660-4601/19/3/1423
+      source_value_text: '107.04'
+  source: https://www.mdpi.com/1660-4601/19/3/1423
+  source_count: 2
+  sources:
+  - id: src:https-www-mdpi-com-1660-4601-19-3-1423
+    url: https://www.mdpi.com/1660-4601/19/3/1423
+    title: '1423'
+    publisher: www.mdpi.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-torque-json
+    url: repo://dataset/raw/curated/torque.json
+    title: dataset/raw/curated/torque.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: opening torque
+- id: obs:torque:scenario-torque-doorknob
+  name: Doorknob twist
+  value: 1.8981451276639605
+  description: Most of the twist at a round doorknob goes into drawing a spring-loaded latch back into the door. This tested knob took just under two newton-meters when the latch was free of side pressure. A handle with a longer lever gives your hand more leverage at the same torque, which helps explain why lever handles can be easier to operate.
+  description_format: markdown
+  summary_short: Most of the twist at a round doorknob goes into drawing a spring-loaded latch back into the door.
+  description_medium: Most of the twist at a round doorknob goes into drawing a spring-loaded latch back into the door. This tested knob took just under two newton-meters when the latch was free of side pressure. A handle with a longer lever gives your hand more leverage at the same torque, which helps explain why lever handles can be easier to operate.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -583,21 +700,23 @@ items:
     canonical_name: Doorknob twist
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
-      method: direct
-      original_value_text: '1.0'
-      source_basis: Representative hand-applied torque.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Door_handle
-      source_value_text: '1'
-  source: https://en.wikipedia.org/wiki/Door_handle
+      conversion_note: Multiply pound-force inches by 0.112984829 N m per lbf in.
+      method: converted
+      original_value_text: '16.8'
+      source_basis: Measured torque to retract the unloaded latch from outside on one AGL1000 knob in the Intertek test.
+      source_locator: 'Section 9.1.2, unloaded outside clockwise, specimen #005'
+      source_unit: lbf in
+      source_url: https://www.angelmetal.com/documents/certificate-kr/ansi-%EC%8B%9C%ED%97%98%EC%84%B1%EC%A0%81%EC%84%9C/ANSI%202%EA%B8%89%20AGL1000%20%EC%84%B1%EC%A0%81%EC%84%9C.pdf
+      source_value_text: '16.8'
+  source: https://www.angelmetal.com/documents/certificate-kr/ansi-%EC%8B%9C%ED%97%98%EC%84%B1%EC%A0%81%EC%84%9C/ANSI%202%EA%B8%89%20AGL1000%20%EC%84%B1%EC%A0%81%EC%84%9C.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-door-handle
-    url: https://en.wikipedia.org/wiki/Door_handle
-    title: Door handle
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-angelmetal-com-documents-certificate-kr-ansi-ec-8b-9c-ed-97-98-ec-84-b1-ec-a0-81-ec-84-9c-ansi-202-ea-b8-89-20agl1000-20-ec-84-b1-ec-a0-81-ec-84-9c-pdf
+    url: https://www.angelmetal.com/documents/certificate-kr/ansi-%EC%8B%9C%ED%97%98%EC%84%B1%EC%A0%81%EC%84%9C/ANSI%202%EA%B8%89%20AGL1000%20%EC%84%B1%EC%A0%81%EC%84%9C.pdf
+    title: ANSI 2급 AGL1000 성적서.pdf
+    publisher: www.angelmetal.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -615,15 +734,15 @@ items:
   qualifiers: {}
 - id: obs:torque:scenario-torque-jar-lid
   name: Hand tightening a jar lid
-  value: 1.0
-  description: Opening or closing a jar lid uses a small but noticeable twisting moment.
+  value: 2.1467117515247174
+  description: A little over two newton-meters is a tightening target for this small screw-top glass jar. As the lid turns, the threads squeeze the [liner](https://en.wikipedia.org/wiki/Closure_%28container%29) against the rim to form a seal. A packaging test can apply that twist by hand on a gauge and then measure the effort to undo it. The opening effort can differ even when the closing torque is the same.
   description_format: markdown
-  summary_short: Opening or closing a jar lid uses a small but noticeable twisting moment.
-  description_medium: Opening or closing a jar lid uses a small but noticeable twisting moment.
+  summary_short: A little over two newton-meters is a tightening target for this small screw-top glass jar.
+  description_medium: A little over two newton-meters is a tightening target for this small screw-top glass jar. As the lid turns, the threads squeeze the [liner](https://en.wikipedia.org/wiki/Closure_%28container%29) against the rim to form a seal. A packaging test can apply that twist by hand on a gauge and then measure the effort to undo it. The opening effort can differ even when the closing torque is the same.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -631,21 +750,72 @@ items:
     canonical_name: Hand tightening a jar lid
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
-      method: direct
-      original_value_text: '1.0'
-      source_basis: Representative torque for a jar lid.
-      source_unit: N·m
-      source_url: https://en.wikipedia.org/wiki/Torque
-      source_value_text: 1 N·m
-  source: https://en.wikipedia.org/wiki/Torque
+      derivation_note: Use the midpoint of 15–23 lbf in and multiply by 0.112984829 N m per lbf in.
+      method: derived
+      original_value_text: 15–23
+      source_basis: Example hand-applied tightening target at the midpoint of the published range for a 38 mm threaded closure on glass.
+      source_locator: Closure application torque table, 38 mm closure on glass
+      source_unit: lbf in
+      source_url: https://www.mjspackaging.com/resources/technical-specs/closure-application-torque/
+      source_value_text: 15–23
+  source: https://www.mjspackaging.com/resources/technical-specs/closure-application-torque/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-torque
-    url: https://en.wikipedia.org/wiki/Torque
-    title: Torque
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-mjspackaging-com-resources-technical-specs-closure-application-torque
+    url: https://www.mjspackaging.com/resources/technical-specs/closure-application-torque/
+    title: closure-application-torque
+    publisher: www.mjspackaging.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-torque-json
+    url: repo://dataset/raw/curated/torque.json
+    title: dataset/raw/curated/torque.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
+- id: obs:torque:scenario-torque-electric-screwdriver
+  name: Electric screwdriver
+  value: 3.0
+  description: A compact cordless screwdriver takes over the repeated wrist turns of driving a screw. Bosch rates this IXO at three newton-meters for a soft joint, where resistance builds gradually as the screw seats. The same model has a higher rating for a hard joint, where the screw comes up against a rigid stop. The surface and fastener can change how much twist the tool delivers.
+  description_format: markdown
+  summary_short: A compact cordless screwdriver takes over the repeated wrist turns of driving a screw.
+  description_medium: A compact cordless screwdriver takes over the repeated wrist turns of driving a screw. Bosch rates this IXO at three newton-meters for a soft joint, where resistance builds gradually as the screw seats. The same model has a higher rating for a hard joint, where the screw comes up against a rigid stop. The surface and fastener can change how much twist the tool delivers.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Electric screwdriver
+    ingest_source: dataset/raw/curated/torque.json
+    source_trace:
+      method: direct
+      original_value_text: '3'
+      source_basis: Maximum rated soft-joint screwdriving torque of the Bosch IXO 7. The companion hard-joint rating is 5.5 N m.
+      source_locator: Technical data, maximum for soft screwdriving applications
+      source_unit: N m
+      source_url: https://www.bosch-diy.com/ie/en/p/ixo-7-06039e0000
+      source_value_text: '3'
+  source: https://www.bosch-diy.com/ie/en/p/ixo-7-06039e0000
+  source_count: 2
+  sources:
+  - id: src:https-www-bosch-diy-com-ie-en-p-ixo-7-06039e0000
+    url: https://www.bosch-diy.com/ie/en/p/ixo-7-06039e0000
+    title: ixo-7-06039e0000
+    publisher: www.bosch-diy.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -663,15 +833,15 @@ items:
   qualifiers: {}
 - id: obs:torque:scenario-torque-door-knob
   name: Door knob
-  value: 2.0
-  description: A door knob is a very everyday torque benchmark.
+  value: 3.5025296998561175
+  description: A door that presses its latch sideways can make a familiar knob harder to turn. In this bench test of a loaded latch, the knob needed about three and a half newton-meters to pull the bolt clear. That is nearly twice the twist in the unloaded example. The extra resistance can come from the bolt rubbing under pressure as it slides back.
   description_format: markdown
-  summary_short: A door knob is a very everyday torque benchmark.
-  description_medium: A door knob is a very everyday torque benchmark.
+  summary_short: A door that presses its latch sideways can make a familiar knob harder to turn.
+  description_medium: A door that presses its latch sideways can make a familiar knob harder to turn. In this bench test of a loaded latch, the knob needed about three and a half newton-meters to pull the bolt clear. That is nearly twice the twist in the unloaded example. The extra resistance can come from the bolt rubbing under pressure as it slides back.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -679,21 +849,23 @@ items:
     canonical_name: Door knob
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
-      method: direct
-      original_value_text: '2.0'
-      source_basis: Representative torque for operating a domestic door knob.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Door_handle
-      source_value_text: '2'
-  source: https://en.wikipedia.org/wiki/Door_handle
+      conversion_note: Multiply pound-force inches by 0.112984829 N m per lbf in.
+      method: converted
+      original_value_text: '31.0'
+      source_basis: Measured outside-knob torque on one AGL1000 specimen with a 50 lbf load on the latch, simulating a warped door.
+      source_locator: 'Section 9.2, preloaded outside clockwise, specimen #002, initial test'
+      source_unit: lbf in
+      source_url: https://www.angelmetal.com/documents/certificate-kr/ansi-%EC%8B%9C%ED%97%98%EC%84%B1%EC%A0%81%EC%84%9C/ANSI%202%EA%B8%89%20AGL1000%20%EC%84%B1%EC%A0%81%EC%84%9C.pdf
+      source_value_text: '31.0'
+  source: https://www.angelmetal.com/documents/certificate-kr/ansi-%EC%8B%9C%ED%97%98%EC%84%B1%EC%A0%81%EC%84%9C/ANSI%202%EA%B8%89%20AGL1000%20%EC%84%B1%EC%A0%81%EC%84%9C.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-door-handle
-    url: https://en.wikipedia.org/wiki/Door_handle
-    title: Door handle
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-angelmetal-com-documents-certificate-kr-ansi-ec-8b-9c-ed-97-98-ec-84-b1-ec-a0-81-ec-84-9c-ansi-202-ea-b8-89-20agl1000-20-ec-84-b1-ec-a0-81-ec-84-9c-pdf
+    url: https://www.angelmetal.com/documents/certificate-kr/ansi-%EC%8B%9C%ED%97%98%EC%84%B1%EC%A0%81%EC%84%9C/ANSI%202%EA%B8%89%20AGL1000%20%EC%84%B1%EC%A0%81%EC%84%9C.pdf
+    title: ANSI 2급 AGL1000 성적서.pdf
+    publisher: www.angelmetal.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -710,17 +882,66 @@ items:
   value_type: measured
   qualifiers:
     measurement: turning torque
-- id: obs:torque:scenario-torque-power-drill
-  name: Power drill
+- id: obs:torque:scenario-torque-small-wrench
+  name: Small wrench on a bolt
   value: 5.0
-  description: A handheld power drill produces torque above manual tools but below automotive systems.
+  description: Five newton-meters is enough to tighten the seatpost clamp screw in this e-bike manual. The screw's job is to squeeze the clamp around the post so that the saddle stays at the chosen height. A short hex wrench puts the line between snug and excessive within easy reach. A longer wrench would need less hand force to produce the same twist.
   description_format: markdown
-  summary_short: A handheld power drill produces torque above manual tools but below automotive systems.
-  description_medium: A handheld power drill produces torque above manual tools but below automotive systems.
+  summary_short: Five newton-meters is enough to tighten the seatpost clamp screw in this e-bike manual.
+  description_medium: Five newton-meters is enough to tighten the seatpost clamp screw in this e-bike manual. The screw's job is to squeeze the clamp around the post so that the saddle stays at the chosen height. A short hex wrench puts the line between snug and excessive within easy reach. A longer wrench would need less hand force to produce the same twist.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Small wrench on a bolt
+    ingest_source: dataset/raw/curated/torque.json
+    source_trace:
+      method: direct
+      original_value_text: '5'
+      source_basis: Specified tightening torque for the seatpost clamp screw in the Riese & Müller e-bike manual.
+      source_locator: Tightening torques for screw connections, seatpost clamping screw
+      source_unit: N m
+      source_url: https://assets.r-m.de/cms/media/filer_public/0a/d1/0ad109ab-df87-455b-aa7c-93619a3ec76c/210274-rm_ba-e-bike-en-it-es_web-neu.pdf
+      source_value_text: '5'
+  source: https://assets.r-m.de/cms/media/filer_public/0a/d1/0ad109ab-df87-455b-aa7c-93619a3ec76c/210274-rm_ba-e-bike-en-it-es_web-neu.pdf
+  source_count: 2
+  sources:
+  - id: src:https-assets-r-m-de-cms-media-filer-public-0a-d1-0ad109ab-df87-455b-aa7c-93619a3ec76c-210274-rm-ba-e-bike-en-it-es-web-neu-pdf
+    url: https://assets.r-m.de/cms/media/filer_public/0a/d1/0ad109ab-df87-455b-aa7c-93619a3ec76c/210274-rm_ba-e-bike-en-it-es_web-neu.pdf
+    title: 210274-rm ba-e-bike-en-it-es web-neu.pdf
+    publisher: assets.r-m.de
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-torque-json
+    url: repo://dataset/raw/curated/torque.json
+    title: dataset/raw/curated/torque.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers: {}
+- id: obs:torque:scenario-torque-power-drill
+  name: Power drill
+  value: 6.0
+  description: A compact power drill delivers its twist through the same [chuck](https://en.wikipedia.org/wiki/Chuck_%28engineering%29) that holds its drill bits. In a soft-joint fastening test this EasyDrill is rated at six newton-meters. That is about twice the soft-joint figure for the compact powered screwdriver on this scale. Actual drilling torque changes with the material, the bit and how fast the tool is running.
+  description_format: markdown
+  summary_short: A compact power drill delivers its twist through the same [chuck](https://en.wikipedia.org/wiki/Chuck_%28engineering%29) that holds its drill bits.
+  description_medium: A compact power drill delivers its twist through the same [chuck](https://en.wikipedia.org/wiki/Chuck_%28engineering%29) that holds its drill bits. In a soft-joint fastening test this EasyDrill is rated at six newton-meters. That is about twice the soft-joint figure for the compact powered screwdriver on this scale. Actual drilling torque changes with the material, the bit and how fast the tool is running.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -729,20 +950,21 @@ items:
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
       method: direct
-      original_value_text: '5.0'
-      source_basis: Representative torque from a consumer cordless drill.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Drill
-      source_value_text: '5'
-  source: https://en.wikipedia.org/wiki/Drill
+      original_value_text: '6'
+      source_basis: Maximum soft-joint torque at the output of the compact Bosch EasyDrill 12 in its screwdriving test.
+      source_locator: Technical data, soft-joint screwdriving torque under ISO 5393
+      source_unit: N m
+      source_url: https://www.bosch-diy.com/storage/no-no/easydrill-12-40384-original-pdf-362647-no-no.pdf
+      source_value_text: '6'
+  source: https://www.bosch-diy.com/storage/no-no/easydrill-12-40384-original-pdf-362647-no-no.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-drill
-    url: https://en.wikipedia.org/wiki/Drill
-    title: Drill
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-bosch-diy-com-storage-no-no-easydrill-12-40384-original-pdf-362647-no-no-pdf
+    url: https://www.bosch-diy.com/storage/no-no/easydrill-12-40384-original-pdf-362647-no-no.pdf
+    title: easydrill-12-40384-original-pdf-362647-no-no.pdf
+    publisher: www.bosch-diy.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -759,65 +981,17 @@ items:
   value_type: measured
   qualifiers:
     measurement: chuck torque
-- id: obs:torque:scenario-torque-small-wrench
-  name: Small wrench on a bolt
-  value: 5.0
-  description: A small wrench on a fastener reaches a few newton-meters of torque.
-  description_format: markdown
-  summary_short: A small wrench on a fastener reaches a few newton-meters of torque.
-  description_medium: A small wrench on a fastener reaches a few newton-meters of torque.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Small wrench on a bolt
-    ingest_source: dataset/raw/curated/torque.json
-    source_trace:
-      method: direct
-      original_value_text: '5.0'
-      source_basis: Representative hand-tool torque.
-      source_unit: N·m
-      source_url: https://en.wikipedia.org/wiki/Wrench
-      source_value_text: 5 N·m
-  source: https://en.wikipedia.org/wiki/Wrench
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-wrench
-    url: https://en.wikipedia.org/wiki/Wrench
-    title: Wrench
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-torque-json
-    url: repo://dataset/raw/curated/torque.json
-    title: dataset/raw/curated/torque.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
 - id: obs:torque:scenario-torque-spark-plug
   name: Torque wrench for spark plug
   value: 25.0
-  description: A spark plug is tightened at a few tens of newton-meters.
+  description: The twist on a [torque wrench](https://en.wikipedia.org/wiki/Torque_wrench) compresses the spark plug's gasket, helping it seal the cylinder. This example sits at the low end of NGK's range for a 14-millimeter gasketed plug in an aluminum cylinder head. The torque is several times that of the small bicycle clamp screw on this scale, and it depends on the seat and head material.
   description_format: markdown
-  summary_short: A spark plug is tightened at a few tens of newton-meters.
-  description_medium: A spark plug is tightened at a few tens of newton-meters.
+  summary_short: The twist on a [torque wrench](https://en.wikipedia.org/wiki/Torque_wrench) compresses the spark plug's gasket, helping it seal the cylinder.
+  description_medium: The twist on a [torque wrench](https://en.wikipedia.org/wiki/Torque_wrench) compresses the spark plug's gasket, helping it seal the cylinder. This example sits at the low end of NGK's range for a 14-millimeter gasketed plug in an aluminum cylinder head. The torque is several times that of the small bicycle clamp screw on this scale, and it depends on the seat and head material.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -826,20 +1000,21 @@ items:
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
       method: direct
-      original_value_text: '25.0'
-      source_basis: Representative spark-plug torque setting.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Torque_wrench
-      source_value_text: 25 N*m
-  source: https://en.wikipedia.org/wiki/Torque_wrench
+      original_value_text: 25–30
+      source_basis: Lower end of NGK's general dry-installation range for a 14 mm flat-seat gasket spark plug in an aluminum head.
+      source_locator: Tightening torques for spark plugs, 14 mm flat-seat gasket plug in aluminum head
+      source_unit: N m
+      source_url: https://www.ngkntk.com/products/spark-plugs/
+      source_value_text: 25–30
+  source: https://www.ngkntk.com/products/spark-plugs/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-torque-wrench
-    url: https://en.wikipedia.org/wiki/Torque_wrench
-    title: Torque wrench
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-ngkntk-com-products-spark-plugs
+    url: https://www.ngkntk.com/products/spark-plugs/
+    title: spark-plugs
+    publisher: www.ngkntk.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -857,15 +1032,15 @@ items:
   qualifiers: {}
 - id: obs:torque:entity-bicycle-crank-torque
   name: Bicycle crank
-  value: 30.0
-  description: A representative torque applied to a bicycle crank by a rider.
+  value: 31.34870091203999
+  description: A cyclist turning the crank quickly on level ground can put out substantial power with a mean twist of only about thirty newton-meters. In this road trial the riders averaged close to a hundred turns per minute. Real pedals deliver power in pulses as each leg comes around. The same power at a slower [cadence](https://en.wikipedia.org/wiki/Cadence_%28cycling%29) would need more average torque on each turn.
   description_format: markdown
-  summary_short: A representative torque applied to a bicycle crank by a rider.
-  description_medium: A representative torque applied to a bicycle crank by a rider.
+  summary_short: A cyclist turning the crank quickly on level ground can put out substantial power with a mean twist of only about thirty newton-meters.
+  description_medium: A cyclist turning the crank quickly on level ground can put out substantial power with a mean twist of only about thirty newton-meters. In this road trial the riders averaged close to a hundred turns per minute. Real pedals deliver power in pulses as each leg comes around. The same power at a slower [cadence](https://en.wikipedia.org/wiki/Cadence_%28cycling%29) would need more average torque on each turn.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -873,21 +1048,120 @@ items:
     canonical_name: Bicycle crank
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
-      method: direct
-      original_value_text: '30.0'
-      source_basis: Representative cycling torque.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Bicycle_crank
-      source_value_text: '30'
-  source: https://en.wikipedia.org/wiki/Bicycle_crank
+      derivation_note: Divide group mean power by group mean angular speed, using 99.0 rpm × 2π/60. This is a ratio of group means.
+      method: derived
+      original_value_text: 325 W at 99.0 rpm
+      source_basis: Equivalent steady crank torque from the group mean power and cadence during the seated, level-road L100 trial.
+      source_locator: Table 1, L100 condition
+      source_url: https://www.fredericgrappe.com/wp-content/uploads/2005/09/Effect%20on%20the%20crank%20torque%20profile%20when%20changing%20pedaling%20cadence%20in%20level%20ground%20and%20uphill%20road%20cycling.pdf
+      source_value_text: 325 W at 99.0 rpm
+  source: https://www.fredericgrappe.com/wp-content/uploads/2005/09/Effect%20on%20the%20crank%20torque%20profile%20when%20changing%20pedaling%20cadence%20in%20level%20ground%20and%20uphill%20road%20cycling.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-bicycle-crank
-    url: https://en.wikipedia.org/wiki/Bicycle_crank
-    title: Bicycle crank
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-fredericgrappe-com-wp-content-uploads-2005-09-effect-20on-20the-20crank-20torque-20profile-20when-20changing-20pedaling-20cadence-20in-20level-20ground-20and-20uphill-20road-20cycling-pdf
+    url: https://www.fredericgrappe.com/wp-content/uploads/2005/09/Effect%20on%20the%20crank%20torque%20profile%20when%20changing%20pedaling%20cadence%20in%20level%20ground%20and%20uphill%20road%20cycling.pdf
+    title: Effect on the crank torque profile when changing pedaling cadence in level ground and uphill road cycling.pdf
+    publisher: www.fredericgrappe.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-torque-json
+    url: repo://dataset/raw/curated/torque.json
+    title: dataset/raw/curated/torque.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
+- id: obs:torque:scenario-torque-outboard-prop-shaft
+  name: Outboard motor prop shaft
+  value: 53.00861279427128
+  description: The shaft on this portable Yamaha outboard delivers roughly fifty newton-meters to the propeller at rated power. The gears below the waterline let the propeller turn about half as fast as the engine. That reduction gives the propeller more torque than a shaft turning at engine speed could deliver with the same power, letting the blades push water as the boat moves.
+  description_format: markdown
+  summary_short: The shaft on this portable Yamaha outboard delivers roughly fifty newton-meters to the propeller at rated power.
+  description_medium: The shaft on this portable Yamaha outboard delivers roughly fifty newton-meters to the propeller at rated power. The gears below the waterline let the propeller turn about half as fast as the engine. That reduction gives the propeller more torque than a shaft turning at engine speed could deliver with the same power, letting the blades push water as the boat moves.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Outboard motor prop shaft
+    ingest_source: dataset/raw/curated/torque.json
+    source_trace:
+      derivation_note: Propeller speed = engine speed divided by the reduction ratio. Torque = 14,700 W divided by propeller speed in radians per second.
+      method: derived
+      original_value_text: 14.7 kW at 5,500 engine rpm, 27:13 gear ratio
+      source_basis: Calculated Yamaha F20C propeller-shaft torque at rated shaft power and corresponding engine speed.
+      source_locator: Four-stroke outboard comparison table, Yamaha F20C column
+      source_url: https://www.yamaha-motor.eu/content/dam/yamaha-motor-europe/marine/EU_PIG_2024.pdf
+      source_value_text: 14.7 kW at 5,500 engine rpm, 27:13 gear ratio
+  source: https://www.yamaha-motor.eu/content/dam/yamaha-motor-europe/marine/EU_PIG_2024.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-yamaha-motor-eu-content-dam-yamaha-motor-europe-marine-eu-pig-2024-pdf
+    url: https://www.yamaha-motor.eu/content/dam/yamaha-motor-europe/marine/EU_PIG_2024.pdf
+    title: EU PIG 2024.pdf
+    publisher: www.yamaha-motor.eu
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-torque-json
+    url: repo://dataset/raw/curated/torque.json
+    title: dataset/raw/curated/torque.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: derived
+  qualifiers: {}
+- id: obs:torque:entity-drill-driver-torque
+  name: Drill driver
+  value: 60.0
+  description: This Bosch drill driver reaches sixty newton-meters in a hard-joint fastening test. In that test the fastener seats against a stiff joint and torque rises sharply over the last part of a turn. Bosch also rates the tool for a soft joint, where resistance builds over a wider angle. The soft-joint rating is about half as large for this same drill.
+  description_format: markdown
+  summary_short: This Bosch drill driver reaches sixty newton-meters in a hard-joint fastening test.
+  description_medium: This Bosch drill driver reaches sixty newton-meters in a hard-joint fastening test. In that test the fastener seats against a stiff joint and torque rises sharply over the last part of a turn. Bosch also rates the tool for a soft joint, where resistance builds over a wider angle. The soft-joint rating is about half as large for this same drill.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Drill driver
+    ingest_source: dataset/raw/curated/torque.json
+    source_trace:
+      method: direct
+      original_value_text: '60'
+      source_basis: Hard-joint torque rating of the Bosch GSR 18V-60 C drill driver. Its soft-joint figure is 31 N m.
+      source_locator: Technical data, ISO 5393 hard-joint torque
+      source_unit: N m
+      source_url: https://www.bosch-professional.com/binary/manualsmedia/o372815v21_160992A5U1_202111.pdf
+      source_value_text: '60'
+  source: https://www.bosch-professional.com/binary/manualsmedia/o372815v21_160992A5U1_202111.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-bosch-professional-com-binary-manualsmedia-o372815v21-160992a5u1-202111-pdf
+    url: https://www.bosch-professional.com/binary/manualsmedia/o372815v21_160992A5U1_202111.pdf
+    title: o372815v21 160992A5U1 202111.pdf
+    publisher: www.bosch-professional.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -905,15 +1179,15 @@ items:
   qualifiers: {}
 - id: obs:torque:scenario-torque-bicycle-pedal
   name: Bicycle pedal
-  value: 40.0
-  description: Pedaling a bicycle uses torque in the tens of newton-meters.
+  value: 84.8
+  description: On a steep climb, a downstroke can put a sharp pulse of torque through the bicycle crank. The riders in this slow-pedaling hill trial averaged nearly eighty-five newton-meters at the strongest point in the stroke. The peak came close to the crank's horizontal position, where a downward push on the pedal has the most leverage about the crank axis.
   description_format: markdown
-  summary_short: Pedaling a bicycle uses torque in the tens of newton-meters.
-  description_medium: Pedaling a bicycle uses torque in the tens of newton-meters.
+  summary_short: On a steep climb, a downstroke can put a sharp pulse of torque through the bicycle crank.
+  description_medium: On a steep climb, a downstroke can put a sharp pulse of torque through the bicycle crank. The riders in this slow-pedaling hill trial averaged nearly eighty-five newton-meters at the strongest point in the stroke. The peak came close to the crank's horizontal position, where a downward push on the pedal has the most leverage about the crank axis.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -922,20 +1196,21 @@ items:
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
       method: direct
-      original_value_text: '40.0'
-      source_basis: Representative crank torque during steady cycling.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Bicycle
-      source_value_text: '40'
-  source: https://en.wikipedia.org/wiki/Bicycle
+      original_value_text: 84.8 ± 18.0
+      source_basis: Group mean of the peak propulsive crank torque during the seated 60 rpm trial on a 9.25 percent grade.
+      source_locator: Table 2, U60 condition, peak propulsive torque
+      source_unit: N m
+      source_url: https://www.fredericgrappe.com/wp-content/uploads/2005/09/Effect%20on%20the%20crank%20torque%20profile%20when%20changing%20pedaling%20cadence%20in%20level%20ground%20and%20uphill%20road%20cycling.pdf
+      source_value_text: 84.8 ± 18.0
+  source: https://www.fredericgrappe.com/wp-content/uploads/2005/09/Effect%20on%20the%20crank%20torque%20profile%20when%20changing%20pedaling%20cadence%20in%20level%20ground%20and%20uphill%20road%20cycling.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-bicycle
-    url: https://en.wikipedia.org/wiki/Bicycle
-    title: Bicycle
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-fredericgrappe-com-wp-content-uploads-2005-09-effect-20on-20the-20crank-20torque-20profile-20when-20changing-20pedaling-20cadence-20in-20level-20ground-20and-20uphill-20road-20cycling-pdf
+    url: https://www.fredericgrappe.com/wp-content/uploads/2005/09/Effect%20on%20the%20crank%20torque%20profile%20when%20changing%20pedaling%20cadence%20in%20level%20ground%20and%20uphill%20road%20cycling.pdf
+    title: Effect on the crank torque profile when changing pedaling cadence in level ground and uphill road cycling.pdf
+    publisher: www.fredericgrappe.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -952,113 +1227,17 @@ items:
   value_type: measured
   qualifiers:
     measurement: crank torque
-- id: obs:torque:scenario-torque-outboard-prop-shaft
-  name: Outboard motor prop shaft
-  value: 50.0
-  description: A small outboard motor can put tens of newton-meters into its prop shaft.
-  description_format: markdown
-  summary_short: A small outboard motor can put tens of newton-meters into its prop shaft.
-  description_medium: A small outboard motor can put tens of newton-meters into its prop shaft.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Outboard motor prop shaft
-    ingest_source: dataset/raw/curated/torque.json
-    source_trace:
-      method: direct
-      original_value_text: '50.0'
-      source_basis: Representative small outboard propeller-shaft torque.
-      source_unit: N·m
-      source_url: https://en.wikipedia.org/wiki/Outboard_motor
-      source_value_text: 50 N·m
-  source: https://en.wikipedia.org/wiki/Outboard_motor
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-outboard-motor
-    url: https://en.wikipedia.org/wiki/Outboard_motor
-    title: Outboard motor
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-torque-json
-    url: repo://dataset/raw/curated/torque.json
-    title: dataset/raw/curated/torque.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:torque:entity-drill-driver-torque
-  name: Drill driver
-  value: 60.0
-  description: A representative cordless drill torque rating.
-  description_format: markdown
-  summary_short: A representative cordless drill torque rating.
-  description_medium: A representative cordless drill torque rating.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Drill driver
-    ingest_source: dataset/raw/curated/torque.json
-    source_trace:
-      method: direct
-      original_value_text: '60.0'
-      source_basis: Representative drill-driver torque rating.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Drill
-      source_value_text: '60'
-  source: https://en.wikipedia.org/wiki/Drill
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-drill
-    url: https://en.wikipedia.org/wiki/Drill
-    title: Drill
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-torque-json
-    url: repo://dataset/raw/curated/torque.json
-    title: dataset/raw/curated/torque.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
 - id: obs:torque:scenario-torque-car-lug-nut
   name: Car lug nut
   value: 120.0
-  description: Car wheel lug nuts are tightened with a substantial but still human-scale torque.
+  description: On the 2001 Mazda 626, one hundred and twenty newton-meters is the top of the wheel-nut tightening range. As the nut turns, its threads stretch the stud slightly and clamp the wheel against the hub. A long wheel wrench gives more leverage, so the same hand force creates a much larger tightening torque here than at the handle of a screwdriver.
   description_format: markdown
-  summary_short: Car wheel lug nuts are tightened with a substantial but still human-scale torque.
-  description_medium: Car wheel lug nuts are tightened with a substantial but still human-scale torque.
+  summary_short: On the 2001 Mazda 626, one hundred and twenty newton-meters is the top of the wheel-nut tightening range.
+  description_medium: On the 2001 Mazda 626, one hundred and twenty newton-meters is the top of the wheel-nut tightening range. As the nut turns, its threads stretch the stud slightly and clamp the wheel against the hub. A long wheel wrench gives more leverage, so the same hand force creates a much larger tightening torque here than at the handle of a screwdriver.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1067,20 +1246,21 @@ items:
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
       method: direct
-      original_value_text: '120.0'
-      source_basis: Representative wheel-lug torque specification.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Lug_nut
-      source_value_text: '120'
-  source: https://en.wikipedia.org/wiki/Lug_nut
+      original_value_text: 90–120
+      source_basis: Upper end of the 2001 Mazda 626 wheel-nut tightening range.
+      source_locator: In Case of an Emergency, changing a flat tire
+      source_unit: N m
+      source_url: https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2001/626/2001-626-owners-manual.pdf
+      source_value_text: 90–120
+  source: https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2001/626/2001-626-owners-manual.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-lug-nut
-    url: https://en.wikipedia.org/wiki/Lug_nut
-    title: Lug nut
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-mazdausa-com-siteassets-global-resources-vehicle-resources-owner-manuals-2001-626-2001-626-owners-manual-pdf
+    url: https://www.mazdausa.com/siteassets/global-resources/vehicle-resources/owner-manuals/2001/626/2001-626-owners-manual.pdf
+    title: 2001-626-owners-manual.pdf
+    publisher: www.mazdausa.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1099,15 +1279,15 @@ items:
     measurement: tightening torque
 - id: obs:torque:scenario-torque-motorcycle-engine
   name: Motorcycle engine
-  value: 150.0
-  description: A typical motorcycle engine sits well above bicycle-scale torque.
+  value: 149.0
+  description: The BMW R 1300 GS puts almost one hundred and fifty newton-meters on its crankshaft at peak torque. In its two-cylinder [boxer engine](https://en.wikipedia.org/wiki/Flat-twin_engine), the pistons move opposite each other and their connecting rods turn a common crankshaft. The engine's speed at peak power is higher than its speed at peak twist, because power also depends on how quickly the shaft turns.
   description_format: markdown
-  summary_short: A typical motorcycle engine sits well above bicycle-scale torque.
-  description_medium: A typical motorcycle engine sits well above bicycle-scale torque.
+  summary_short: The BMW R 1300 GS puts almost one hundred and fifty newton-meters on its crankshaft at peak torque.
+  description_medium: The BMW R 1300 GS puts almost one hundred and fifty newton-meters on its crankshaft at peak torque. In its two-cylinder [boxer engine](https://en.wikipedia.org/wiki/Flat-twin_engine), the pistons move opposite each other and their connecting rods turn a common crankshaft. The engine's speed at peak power is higher than its speed at peak twist, because power also depends on how quickly the shaft turns.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1116,20 +1296,21 @@ items:
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
       method: direct
-      original_value_text: '150.0'
-      source_basis: Representative peak engine torque for a mid-size motorcycle.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Motorcycle_engine
-      source_value_text: '150'
-  source: https://en.wikipedia.org/wiki/Motorcycle_engine
+      original_value_text: 149 at 6,500 rpm
+      source_basis: BMW R 1300 GS engine's maximum torque at 6,500 rpm.
+      source_locator: Engine specifications for the BMW R 1300 GS
+      source_unit: N m
+      source_url: https://www.press.bmwgroup.com/global/article/detail/T0437059EN/
+      source_value_text: 149 at 6,500 rpm
+  source: https://www.press.bmwgroup.com/global/article/detail/T0437059EN/
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-motorcycle-engine
-    url: https://en.wikipedia.org/wiki/Motorcycle_engine
-    title: Motorcycle engine
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-press-bmwgroup-com-global-article-detail-t0437059en
+    url: https://www.press.bmwgroup.com/global/article/detail/T0437059EN/
+    title: T0437059EN
+    publisher: www.press.bmwgroup.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1149,14 +1330,14 @@ items:
 - id: obs:torque:scenario-torque-impact-driver
   name: Impact driver
   value: 200.0
-  description: Impact drivers reach high torque by striking the fastener with repeated impulses.
+  description: An [impact driver](https://en.wikipedia.org/wiki/Impact_driver) strikes its output in the direction of rotation. A series of short blows can move a tight screw with less continuous twisting reaction at the handle. Bosch lists two hundred newton-meters as this model's maximum fastening torque. The brief blows help explain why this tool's rating and a drill driver's smoother hard-joint rating describe different ways of applying torque.
   description_format: markdown
-  summary_short: Impact drivers reach high torque by striking the fastener with repeated impulses.
-  description_medium: Impact drivers reach high torque by striking the fastener with repeated impulses.
+  summary_short: An [impact driver](https://en.wikipedia.org/wiki/Impact_driver) strikes its output in the direction of rotation.
+  description_medium: An [impact driver](https://en.wikipedia.org/wiki/Impact_driver) strikes its output in the direction of rotation. A series of short blows can move a tight screw with less continuous twisting reaction at the handle. Bosch lists two hundred newton-meters as this model's maximum fastening torque. The brief blows help explain why this tool's rating and a drill driver's smoother hard-joint rating describe different ways of applying torque.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1165,20 +1346,21 @@ items:
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
       method: direct
-      original_value_text: '200.0'
-      source_basis: Representative impact-driver torque.
-      source_unit: N·m
-      source_url: https://en.wikipedia.org/wiki/Impact_driver
-      source_value_text: 200 N·m
-  source: https://en.wikipedia.org/wiki/Impact_driver
+      original_value_text: '200'
+      source_basis: Manufacturer's maximum tightening torque rating for the Bosch GDR 18V-200 cordless impact driver.
+      source_locator: Technical data, maximum tightening torque
+      source_unit: N m
+      source_url: https://www.bosch-professional.com/kw/en/products/gdr-18v-200-06019J2105
+      source_value_text: '200'
+  source: https://www.bosch-professional.com/kw/en/products/gdr-18v-200-06019J2105
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-impact-driver
-    url: https://en.wikipedia.org/wiki/Impact_driver
-    title: Impact driver
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-bosch-professional-com-kw-en-products-gdr-18v-200-06019j2105
+    url: https://www.bosch-professional.com/kw/en/products/gdr-18v-200-06019J2105
+    title: gdr-18v-200-06019J2105
+    publisher: www.bosch-professional.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1197,14 +1379,14 @@ items:
 - id: obs:torque:scenario-torque-car-engine
   name: Car engine
   value: 250.0
-  description: A passenger car engine is a familiar automotive torque anchor.
+  description: The 1.5-liter engine in this Volkswagen Golf Sportsvan makes two hundred and fifty newton-meters at its peak. A [turbocharger](https://en.wikipedia.org/wiki/Turbocharger) uses exhaust energy to compress incoming air, helping the cylinders admit more air per stroke. The engine's torque passes through the gearbox and final drive, so the twist that reaches the wheels depends on which gear is engaged.
   description_format: markdown
-  summary_short: A passenger car engine is a familiar automotive torque anchor.
-  description_medium: A passenger car engine is a familiar automotive torque anchor.
+  summary_short: The 1.5-liter engine in this Volkswagen Golf Sportsvan makes two hundred and fifty newton-meters at its peak.
+  description_medium: The 1.5-liter engine in this Volkswagen Golf Sportsvan makes two hundred and fifty newton-meters at its peak. A [turbocharger](https://en.wikipedia.org/wiki/Turbocharger) uses exhaust energy to compress incoming air, helping the cylinders admit more air per stroke. The engine's torque passes through the gearbox and final drive, so the twist that reaches the wheels depends on which gear is engaged.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1213,20 +1395,21 @@ items:
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
       method: direct
-      original_value_text: '250.0'
-      source_basis: Representative peak torque for a modern passenger car engine.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Internal_combustion_engine
+      original_value_text: '250'
+      source_basis: Maximum engine torque for the 110 kW 1.5 TSI in the updated Volkswagen Golf Sportsvan.
+      source_locator: Engine/gearbox table, 110 kW 1.5 TSI row
+      source_unit: N m
+      source_url: https://www.volkswagen-newsroom.com/en/press-releases/golf-sportsvan-the-update-599/download
       source_value_text: '250'
-  source: https://en.wikipedia.org/wiki/Internal_combustion_engine
+  source: https://www.volkswagen-newsroom.com/en/press-releases/golf-sportsvan-the-update-599/download
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-internal-combustion-engine
-    url: https://en.wikipedia.org/wiki/Internal_combustion_engine
-    title: Internal combustion engine
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-volkswagen-newsroom-com-en-press-releases-golf-sportsvan-the-update-599-download
+    url: https://www.volkswagen-newsroom.com/en/press-releases/golf-sportsvan-the-update-599/download
+    title: download
+    publisher: www.volkswagen-newsroom.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1246,14 +1429,14 @@ items:
 - id: obs:torque:entity-tesla-model-3-motor-torque
   name: Tesla Model 3 motor
   value: 420.0
-  description: An electric car motor can deliver hundreds of newton-meters from zero speed.
+  description: Tesla's 2020 European manual rates this rear-drive Model 3 motor at four hundred and twenty newton-meters from 325 to 5,200 rpm. Its [permanent-magnet rotor](https://en.wikipedia.org/wiki/Synchronous_motor) follows the rotating magnetic field made by the motor's windings. The broad plateau means the car can get strong torque from the same motor over a wide speed range. Other Model 3 drive units have their own ratings.
   description_format: markdown
-  summary_short: An electric car motor can deliver hundreds of newton-meters from zero speed.
-  description_medium: An electric car motor can deliver hundreds of newton-meters from zero speed.
+  summary_short: Tesla's 2020 European manual rates this rear-drive Model 3 motor at four hundred and twenty newton-meters from 325 to 5,200 rpm.
+  description_medium: Tesla's 2020 European manual rates this rear-drive Model 3 motor at four hundred and twenty newton-meters from 325 to 5,200 rpm. Its [permanent-magnet rotor](https://en.wikipedia.org/wiki/Synchronous_motor) follows the rotating magnetic field made by the motor's windings. The broad plateau means the car can get strong torque from the same motor over a wide speed range. Other Model 3 drive units have their own ratings.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1262,20 +1445,21 @@ items:
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
       method: direct
-      original_value_text: '420.0'
-      source_basis: Representative Tesla Model 3 motor torque.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Tesla_Model_3
-      source_value_text: 420 N*m
-  source: https://en.wikipedia.org/wiki/Tesla_Model_3
+      original_value_text: 420 at 325–5,200 rpm
+      source_basis: Maximum shaft torque for the rear motor in the RWD configuration in Tesla's December 2020 European manual, archived by Tesla Info.
+      source_locator: Subsystems, Motor(s), RWD rear motor
+      source_unit: N m
+      source_url: https://tesla-info.com/doc/m3/model_3_owners_manual_europe_en_2020_12.pdf
+      source_value_text: 420 at 325–5,200 rpm
+  source: https://tesla-info.com/doc/m3/model_3_owners_manual_europe_en_2020_12.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-tesla-model-3
-    url: https://en.wikipedia.org/wiki/Tesla_Model_3
-    title: Tesla Model 3
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-tesla-info-com-doc-m3-model-3-owners-manual-europe-en-2020-12-pdf
+    url: https://tesla-info.com/doc/m3/model_3_owners_manual_europe_en_2020_12.pdf
+    title: model 3 owners manual europe en 2020 12.pdf
+    publisher: tesla-info.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1293,15 +1477,15 @@ items:
   qualifiers: {}
 - id: obs:torque:entity-sports-car-engine-torque
   name: Sports car engine
-  value: 500.0
-  description: A representative peak torque for a high-performance sports car.
+  value: 470.0
+  description: The 2021 Porsche 911 GT3 gets four hundred and seventy newton-meters from its four-liter flat-six engine. The engine breathes without a turbocharger, a design called [natural aspiration](https://en.wikipedia.org/wiki/Naturally_aspirated_engine). It can still deliver high power because it keeps producing useful torque at very high shaft speeds. Its peak power comes at 8,400 rpm, well up the rev range.
   description_format: markdown
-  summary_short: A representative peak torque for a high-performance sports car.
-  description_medium: A representative peak torque for a high-performance sports car.
+  summary_short: The 2021 Porsche 911 GT3 gets four hundred and seventy newton-meters from its four-liter flat-six engine.
+  description_medium: The 2021 Porsche 911 GT3 gets four hundred and seventy newton-meters from its four-liter flat-six engine. The engine breathes without a turbocharger, a design called [natural aspiration](https://en.wikipedia.org/wiki/Naturally_aspirated_engine). It can still deliver high power because it keeps producing useful torque at very high shaft speeds. Its peak power comes at 8,400 rpm, well up the rev range.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1310,20 +1494,121 @@ items:
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
       method: direct
-      original_value_text: '500.0'
-      source_basis: Representative sports-car engine torque.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Torque
-      source_value_text: '500'
-  source: https://en.wikipedia.org/wiki/Torque
+      original_value_text: '470'
+      source_basis: Maximum crankshaft torque of the naturally aspirated four-liter engine in the 2021 Porsche 911 GT3.
+      source_locator: Powertrain paragraph, maximum torque
+      source_unit: N m
+      source_url: https://newsroom.porsche.com/en/2021/products/porsche-911-gt3-technical-fine-tuning-performance-enhancement-24111.html
+      source_value_text: '470'
+  source: https://newsroom.porsche.com/en/2021/products/porsche-911-gt3-technical-fine-tuning-performance-enhancement-24111.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-torque
-    url: https://en.wikipedia.org/wiki/Torque
-    title: Torque
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-newsroom-porsche-com-en-2021-products-porsche-911-gt3-technical-fine-tuning-performance-enhancement-24111-html
+    url: https://newsroom.porsche.com/en/2021/products/porsche-911-gt3-technical-fine-tuning-performance-enhancement-24111.html
+    title: porsche-911-gt3-technical-fine-tuning-performance-enhancement-24111.html
+    publisher: newsroom.porsche.com
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-torque-json
+    url: repo://dataset/raw/curated/torque.json
+    title: dataset/raw/curated/torque.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers: {}
+- id: obs:torque:entity-ge-h80-100-aircraft-turboprop-torque
+  name: GE H80-100 aircraft turboprop
+  value: 2740.0
+  description: The GE H80-100 is a turboprop engine for aircraft, with a reduction gearbox between its turbine and propeller. Its European type certificate sets the 100-percent propeller-shaft torque limit at 2,740 newton-meters. That is a certified output limit, not a torque inferred from the gas generator's much higher rotational speed. The figure places this aircraft engine between a truck axle and a locomotive traction motor in the catalog.
+  description_format: markdown
+  summary_short: The GE H80-100 drives an aircraft propeller through a reduction gearbox, and its European type certificate specifies 2,740 newton-meters at the rated torque limit.
+  description_medium: The GE H80-100 is a turboprop engine for aircraft, with a reduction gearbox between its turbine and propeller. Its European type certificate sets the 100-percent propeller-shaft torque limit at 2,740 newton-meters. That is a certified output limit, not a torque inferred from the gas generator's much higher rotational speed. The figure places this aircraft engine between a truck axle and a locomotive traction motor in the catalog.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: GE H80-100 aircraft turboprop
+    ingest_source: dataset/raw/curated/torque.json
+    source_trace:
+      method: direct
+      original_value_text: 2,740
+      source_basis: EASA type-certificate torque limit for the GE H80 family, which includes the H80-100 aircraft engine.
+      source_locator: Section 3, Torque Limits; 100% torque for H80/H80-100
+      source_unit: N m
+      source_url: https://www.easa.europa.eu/sites/default/files/dfu/EASA%20TCDS%20E.070%20issue%209_20210621.pdf
+      source_value_text: 2,740
+  source: https://www.easa.europa.eu/sites/default/files/dfu/EASA%20TCDS%20E.070%20issue%209_20210621.pdf
+  source_count: 2
+  sources:
+  - id: src:https-www-easa-europa-eu-sites-default-files-dfu-easa-20tcds-20e-070-20issue-209-20210621-pdf
+    url: https://www.easa.europa.eu/sites/default/files/dfu/EASA%20TCDS%20E.070%20issue%209_20210621.pdf
+    title: EASA TCDS E.070 issue 9 20210621.pdf
+    publisher: www.easa.europa.eu
+    license_text: null
+    source_class: official_dataset
+    source_type: web_page
+    role: external_source
+    note: null
+  - id: src:repo-dataset-raw-curated-torque-json
+    url: repo://dataset/raw/curated/torque.json
+    title: dataset/raw/curated/torque.json
+    publisher: universe-scales repo
+    license_text: MIT
+    source_class: legacy_manual
+    source_type: local_file
+    role: curation_manifest
+    note: null
+  wikidata_qid: null
+  value_type: measured
+  qualifiers:
+    measurement: 100% propeller-shaft torque limit
+- id: obs:torque:entity-diesel-truck-engine-torque
+  name: Diesel truck engine
+  value: 2779.4267940793707
+  description: A high-torque version of the Cummins X15 diesel reaches nearly twenty-eight hundred newton-meters at just one thousand revolutions per minute. A loaded highway truck benefits from that strong low-speed twist when climbing and losing road speed. Gearing multiplies it again before it reaches the drive wheels, where it becomes the force pushing the truck up the grade.
+  description_format: markdown
+  summary_short: A high-torque version of the Cummins X15 diesel reaches nearly twenty-eight hundred newton-meters at just one thousand revolutions per minute.
+  description_medium: A high-torque version of the Cummins X15 diesel reaches nearly twenty-eight hundred newton-meters at just one thousand revolutions per minute. A loaded highway truck benefits from that strong low-speed twist when climbing and losing road speed. Gearing multiplies it again before it reaches the drive wheels, where it becomes the force pushing the truck up the grade.
+  description_long: null
+  hook: null
+  caveats: null
+  content_status: curated
+  review_status: accepted
+  display_status: display
+  quality_flags: []
+  facts:
+    canonical_name: Diesel truck engine
+    ingest_source: dataset/raw/curated/torque.json
+    source_trace:
+      conversion_note: Multiply pound-force feet by 1.355817948 N m per lbf ft.
+      method: converted
+      original_value_text: 2,050 at 1,000 rpm
+      source_basis: Peak engine torque for the highest-torque rating of the Cummins X15 Euro VI Performance Series.
+      source_locator: Performance Series engine ratings
+      source_unit: lbf ft
+      source_url: https://www.cummins.com/en-na/engines/products/x15-euro-vi-performance-series
+      source_value_text: 2,050 at 1,000 rpm
+  source: https://www.cummins.com/en-na/engines/products/x15-euro-vi-performance-series
+  source_count: 2
+  sources:
+  - id: src:https-www-cummins-com-en-na-engines-products-x15-euro-vi-performance-series
+    url: https://www.cummins.com/en-na/engines/products/x15-euro-vi-performance-series
+    title: x15-euro-vi-performance-series
+    publisher: www.cummins.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1341,15 +1626,15 @@ items:
   qualifiers: {}
 - id: obs:torque:scenario-torque-truck-axle
   name: Truck axle
-  value: 1000.0
-  description: Heavy vehicles move into the kilonewton-meter range.
+  value: 4500.0
+  description: This electric pickup-truck drive axle is rated to put forty-five hundred newton-meters into its output. It packages the motor and reduction gears together so the wheels can turn slowly while the motor turns quickly. The gears explain why the axle's torque figure can run several times higher than a vehicle motor's shaft rating even as the wheels turn more slowly.
   description_format: markdown
-  summary_short: Heavy vehicles move into the kilonewton-meter range.
-  description_medium: Heavy vehicles move into the kilonewton-meter range.
+  summary_short: This electric pickup-truck drive axle is rated to put forty-five hundred newton-meters into its output.
+  description_medium: This electric pickup-truck drive axle is rated to put forty-five hundred newton-meters into its output. It packages the motor and reduction gears together so the wheels can turn slowly while the motor turns quickly. The gears explain why the axle's torque figure can run several times higher than a vehicle motor's shaft rating even as the wheels turn more slowly.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1358,20 +1643,21 @@ items:
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
       method: direct
-      original_value_text: '1000.0'
-      source_basis: Representative driveline torque for a heavy truck axle.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Truck
-      source_value_text: '1000'
-  source: https://en.wikipedia.org/wiki/Truck
+      original_value_text: 4,500
+      source_basis: Maximum axle output torque of Dana's Spicer Electrified eS4500r pickup-truck e-drive axle.
+      source_locator: Product features, maximum output torque
+      source_unit: N m
+      source_url: https://www.dana.com/globalassets/resource-library/light-vehicle/spec-sheets/spec-sheet-es4500r-1-en.pdf
+      source_value_text: 4,500
+  source: https://www.dana.com/globalassets/resource-library/light-vehicle/spec-sheets/spec-sheet-es4500r-1-en.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-truck
-    url: https://en.wikipedia.org/wiki/Truck
-    title: Truck
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-dana-com-globalassets-resource-library-light-vehicle-spec-sheets-spec-sheet-es4500r-1-en-pdf
+    url: https://www.dana.com/globalassets/resource-library/light-vehicle/spec-sheets/spec-sheet-es4500r-1-en.pdf
+    title: spec-sheet-es4500r-1-en.pdf
+    publisher: www.dana.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1388,65 +1674,17 @@ items:
   value_type: measured
   qualifiers:
     measurement: axle torque
-- id: obs:torque:entity-diesel-truck-engine-torque
-  name: Diesel truck engine
-  value: 3000.0
-  description: A representative peak torque for a large diesel truck engine.
-  description_format: markdown
-  summary_short: A representative peak torque for a large diesel truck engine.
-  description_medium: A representative peak torque for a large diesel truck engine.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Diesel truck engine
-    ingest_source: dataset/raw/curated/torque.json
-    source_trace:
-      method: direct
-      original_value_text: '3000.0'
-      source_basis: Representative heavy-truck engine torque.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Diesel_engine
-      source_value_text: '3000'
-  source: https://en.wikipedia.org/wiki/Diesel_engine
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-diesel-engine
-    url: https://en.wikipedia.org/wiki/Diesel_engine
-    title: Diesel engine
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-torque-json
-    url: repo://dataset/raw/curated/torque.json
-    title: dataset/raw/curated/torque.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
 - id: obs:torque:entity-locomotive-traction-motor-torque
   name: Locomotive traction motor
-  value: 5000.0
-  description: Rail traction motors produce torque in the thousands of newton-meters.
+  value: 6330.0
+  description: One 6FRA 6068 [traction motor](https://en.wikipedia.org/wiki/Traction_motor) can deliver over six thousand newton-meters continuously at its rated speed. Drive gearing passes that twist to a locomotive axle, where the rails exert a forward force on the wheels. Indian Railways also lists a higher short-time overload torque, which is useful for seeing how much extra effort the motor can provide for a limited time.
   description_format: markdown
-  summary_short: Rail traction motors produce torque in the thousands of newton-meters.
-  description_medium: Rail traction motors produce torque in the thousands of newton-meters.
+  summary_short: One 6FRA 6068 [traction motor](https://en.wikipedia.org/wiki/Traction_motor) can deliver over six thousand newton-meters continuously at its rated speed.
+  description_medium: One 6FRA 6068 [traction motor](https://en.wikipedia.org/wiki/Traction_motor) can deliver over six thousand newton-meters continuously at its rated speed. Drive gearing passes that twist to a locomotive axle, where the rails exert a forward force on the wheels. Indian Railways also lists a higher short-time overload torque, which is useful for seeing how much extra effort the motor can provide for a limited time.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1455,68 +1693,21 @@ items:
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
       method: direct
-      original_value_text: '5000.0'
-      source_basis: Representative locomotive traction-motor torque.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Traction_motor
-      source_value_text: 5000 N*m
-  source: https://en.wikipedia.org/wiki/Traction_motor
+      original_value_text: 6,330 at 1,283 rpm
+      source_basis: Continuous shaft torque of one 6FRA 6068 traction motor at 1,283 rpm.
+      source_locator: Annexure 6, 6FRA 6068, continuous shaft rating
+      source_unit: N m
+      source_url: https://rdso.indianrailways.gov.in/uploads/files/Compressed%2B20250613%2BFinal%2BSpec%2BWAG9H-1%281%29.pdf
+      source_value_text: 6,330 at 1,283 rpm
+  source: https://rdso.indianrailways.gov.in/uploads/files/Compressed%2B20250613%2BFinal%2BSpec%2BWAG9H-1%281%29.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-traction-motor
-    url: https://en.wikipedia.org/wiki/Traction_motor
-    title: Traction motor
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-torque-json
-    url: repo://dataset/raw/curated/torque.json
-    title: dataset/raw/curated/torque.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:torque:scenario-torque-wind-turbine-pitch-actuator
-  name: Wind turbine pitch actuator
-  value: 10000.0
-  description: Pitch actuators on large turbines must steer heavy blades against strong wind loads.
-  description_format: markdown
-  summary_short: Pitch actuators on large turbines must steer heavy blades against strong wind loads.
-  description_medium: Pitch actuators on large turbines must steer heavy blades against strong wind loads.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Wind turbine pitch actuator
-    ingest_source: dataset/raw/curated/torque.json
-    source_trace:
-      method: direct
-      original_value_text: '10000.0'
-      source_basis: Representative pitch-actuator torque for a utility-scale wind turbine.
-      source_unit: N·m
-      source_url: https://en.wikipedia.org/wiki/Wind_turbine
-      source_value_text: 10 kN·m
-  source: https://en.wikipedia.org/wiki/Wind_turbine
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-wind-turbine
-    url: https://en.wikipedia.org/wiki/Wind_turbine
-    title: Wind turbine
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-rdso-indianrailways-gov-in-uploads-files-compressed-2b20250613-2bfinal-2bspec-2bwag9h-1-281-29-pdf
+    url: https://rdso.indianrailways.gov.in/uploads/files/Compressed%2B20250613%2BFinal%2BSpec%2BWAG9H-1%281%29.pdf
+    title: Compressed+20250613+Final+Spec+WAG9H-1(1).pdf
+    publisher: rdso.indianrailways.gov.in
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1534,15 +1725,15 @@ items:
   qualifiers: {}
 - id: obs:torque:scenario-torque-excavator
   name: Excavator
-  value: 500000.0
-  description: Construction machinery sits between vehicle torque and utility-scale machinery.
+  value: 82000.0
+  description: Caterpillar lists a maximum swing torque of 82 kilonewton-meters for its 320 hydraulic excavator. This is the twisting effort that rotates the upper body over the undercarriage, not the bucket's digging force. The same specification gives a maximum swing speed of 11.25 rpm, but those are separate maxima; pairing them as if they occurred together would invent an operating point. The stated torque sits above heavy-vehicle engine examples on this scale.
   description_format: markdown
-  summary_short: Construction machinery sits between vehicle torque and utility-scale machinery.
-  description_medium: Construction machinery sits between vehicle torque and utility-scale machinery.
+  summary_short: Caterpillar specifies a maximum swing torque of 82 kilonewton-meters for its 320 hydraulic excavator.
+  description_medium: Caterpillar lists a maximum swing torque of 82 kilonewton-meters for its 320 hydraulic excavator. This is the twisting effort that rotates the upper body over the undercarriage, not the bucket's digging force. The same specification gives a maximum swing speed of 11.25 rpm, but those are separate maxima; pairing them as if they occurred together would invent an operating point. The stated torque sits above heavy-vehicle engine examples on this scale.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
@@ -1550,21 +1741,23 @@ items:
     canonical_name: Excavator
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
-      method: direct
-      original_value_text: '500000.0'
-      source_basis: Representative swing or drive torque for a large excavator.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Excavator
-      source_value_text: '500000'
-  source: https://en.wikipedia.org/wiki/Excavator
+      conversion_note: 82 kN m = 82,000 N m.
+      method: converted
+      original_value_text: '82'
+      source_basis: Manufacturer-stated maximum swing torque for Caterpillar's 320 hydraulic excavator.
+      source_locator: Swing Mechanism, Maximum Swing Torque
+      source_unit: kN m
+      source_url: https://www.cat.com/en_US/products/new/equipment/excavators/medium-excavators/126532.html
+      source_value_text: '82'
+  source: https://www.cat.com/en_US/products/new/equipment/excavators/medium-excavators/126532.html
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-excavator
-    url: https://en.wikipedia.org/wiki/Excavator
-    title: Excavator
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-cat-com-en-us-products-new-equipment-excavators-medium-excavators-126532-html
+    url: https://www.cat.com/en_US/products/new/equipment/excavators/medium-excavators/126532.html
+    title: 126532.html
+    publisher: www.cat.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1580,42 +1773,43 @@ items:
   wikidata_qid: null
   value_type: measured
   qualifiers:
-    measurement: operating torque
+    measurement: maximum swing torque
 - id: obs:torque:entity-wind-turbine-shaft-torque
-  name: 3 MW wind turbine shaft
-  value: 1900000.0
-  description: A multi-megawatt wind turbine produces torque on the order of millions of newton-meters.
+  name: NREL 5-MW reference turbine rotor
+  value: 4180074.36262792
+  description: In the NREL 5-MW reference turbine, the low-speed rotor shaft turns at 12.1 rpm while transmitting about 5.30 MW of mechanical power. At that slow speed, the rated operating point corresponds to roughly 4.18 million newton-meters of torque. A gearbox then trades the rotor's slow, forceful rotation for the much faster motion needed by the generator, so this value belongs to the rotor side, not the generator shaft.
   description_format: markdown
-  summary_short: A multi-megawatt wind turbine produces torque on the order of millions of newton-meters.
-  description_medium: A multi-megawatt wind turbine produces torque on the order of millions of newton-meters.
+  summary_short: At rated operation, the NREL 5-MW reference turbine's rotor turns at 12.1 rpm while its low-speed shaft transmits about 5.297 MW of mechanical power.
+  description_medium: In the NREL 5-MW reference turbine, the low-speed rotor shaft turns at 12.1 rpm while transmitting about 5.30 MW of mechanical power. At that slow speed, the rated operating point corresponds to roughly 4.18 million newton-meters of torque. A gearbox then trades the rotor's slow, forceful rotation for the much faster motion needed by the generator, so this value belongs to the rotor side, not the generator shaft.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: 3 MW wind turbine shaft
+    canonical_name: NREL 5-MW reference turbine rotor
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
-      conversion_note: Converted 15 rpm to angular velocity in rad/s before dividing power by omega.
-      derivation_note: tau = P / omega
+      conversion_note: Torque = 5,296,610 W / (12.1 rpm × 2π/60) = 4,180,074 N m.
+      derivation_note: The NREL model gives rated mechanical rotor power (5.296610 MW) and rated rotor speed (12.1 rpm) at the same low-speed-shaft operating point. Convert rpm to rad/s, then calculate T = P/ω.
       method: derived
-      original_value_text: '1900000.0'
-      source_basis: Torque derived from power and rotational speed.
+      original_value_text: 5.296610 MW at 12.1 rpm
+      source_basis: Rated mechanical power and rotor speed of the NREL 5-MW reference turbine, specified at the low-speed rotor shaft.
+      source_locator: Rated operating point and drivetrain properties; rated mechanical power at rotor speed 12.1 rpm
       source_unit: power and rpm
-      source_url: https://en.wikipedia.org/wiki/Wind_turbine
-      source_value_text: 3 MW at 15 rpm
-  source: https://en.wikipedia.org/wiki/Wind_turbine
+      source_url: https://www.nrel.gov/docs/fy08osti/41958.pdf
+      source_value_text: 5.296610 MW mechanical rotor power at 12.1 rpm
+  source: https://www.nrel.gov/docs/fy08osti/41958.pdf
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-wind-turbine
-    url: https://en.wikipedia.org/wiki/Wind_turbine
-    title: Wind turbine
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-nrel-gov-docs-fy08osti-41958-pdf
+    url: https://www.nrel.gov/docs/fy08osti/41958.pdf
+    title: 41958.pdf
+    publisher: www.nrel.gov
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1630,137 +1824,44 @@ items:
     note: null
   wikidata_qid: null
   value_type: derived
-  qualifiers: {}
-- id: obs:torque:entity-wind-turbine-main-shaft-torque
-  name: Wind turbine main shaft
-  value: 4000000.0
-  description: A utility-scale wind turbine main shaft carries torque in the millions of newton-meters.
-  description_format: markdown
-  summary_short: A utility-scale wind turbine main shaft carries torque in the millions of newton-meters.
-  description_medium: A utility-scale wind turbine main shaft carries torque in the millions of newton-meters.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Wind turbine main shaft
-    ingest_source: dataset/raw/curated/torque.json
-    source_trace:
-      method: direct
-      original_value_text: '4000000.0'
-      source_basis: Representative main-shaft torque of a utility wind turbine.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Wind_turbine
-      source_value_text: 4e6 N*m
-  source: https://en.wikipedia.org/wiki/Wind_turbine
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-wind-turbine
-    url: https://en.wikipedia.org/wiki/Wind_turbine
-    title: Wind turbine
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-torque-json
-    url: repo://dataset/raw/curated/torque.json
-    title: dataset/raw/curated/torque.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
-- id: obs:torque:scenario-torque-wind-turbine-generator
-  name: Wind turbine generator
-  value: 4000000.0
-  description: Utility-scale wind machines operate in the mega-newton-meter range.
-  description_format: markdown
-  summary_short: Utility-scale wind machines operate in the mega-newton-meter range.
-  description_medium: Utility-scale wind machines operate in the mega-newton-meter range.
-  description_long: null
-  hook: null
-  caveats: null
-  content_status: seeded
-  review_status: accepted
-  display_status: display
-  quality_flags: []
-  facts:
-    canonical_name: Wind turbine generator
-    ingest_source: dataset/raw/curated/torque.json
-    source_trace:
-      method: direct
-      original_value_text: '4000000.0'
-      source_basis: Representative generator shaft torque for a utility wind turbine.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Wind_turbine
-      source_value_text: 4e+06
-  source: https://en.wikipedia.org/wiki/Wind_turbine
-  source_count: 2
-  sources:
-  - id: src:https-en-wikipedia-org-wiki-wind-turbine
-    url: https://en.wikipedia.org/wiki/Wind_turbine
-    title: Wind turbine
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
-    source_type: web_page
-    role: external_source
-    note: null
-  - id: src:repo-dataset-raw-curated-torque-json
-    url: repo://dataset/raw/curated/torque.json
-    title: dataset/raw/curated/torque.json
-    publisher: universe-scales repo
-    license_text: MIT
-    source_class: legacy_manual
-    source_type: local_file
-    role: curation_manifest
-    note: null
-  wikidata_qid: null
-  value_type: measured
   qualifiers:
-    measurement: shaft torque
+    measurement: derived rated low-speed-shaft torque
 - id: obs:torque:entity-ship-propeller-shaft-torque
-  name: Ship propeller shaft
-  value: 10000000.0
-  description: A large ship propeller shaft carries enormous torque compared with cars or tools.
+  name: MAN B&W marine propulsion engine
+  value: 9840550.13137189
+  description: MAN Energy Solutions rates its 12-cylinder G95ME-C10.5-LGIM marine propulsion engine at 82,440 kilowatts and 80 rpm. At that rated engine-output point, it develops about 9.84 million newton-meters of torque. The company says engines of this type are being built for 24,000-TEU container ships. This is a named engine rating, not a universal propeller-shaft value or a claim that every vessel operates continuously at maximum output.
   description_format: markdown
-  summary_short: A large ship propeller shaft carries enormous torque compared with cars or tools.
-  description_medium: A large ship propeller shaft carries enormous torque compared with cars or tools.
+  summary_short: MAN Energy Solutions reports its 12-cylinder G95ME-C10.5-LGIM marine propulsion engine at 82,440 kW and 80 rpm.
+  description_medium: MAN Energy Solutions rates its 12-cylinder G95ME-C10.5-LGIM marine propulsion engine at 82,440 kilowatts and 80 rpm. At that rated engine-output point, it develops about 9.84 million newton-meters of torque. The company says engines of this type are being built for 24,000-TEU container ships. This is a named engine rating, not a universal propeller-shaft value or a claim that every vessel operates continuously at maximum output.
   description_long: null
   hook: null
   caveats: null
-  content_status: seeded
+  content_status: curated
   review_status: accepted
   display_status: display
   quality_flags: []
   facts:
-    canonical_name: Ship propeller shaft
+    canonical_name: MAN B&W marine propulsion engine
     ingest_source: dataset/raw/curated/torque.json
     source_trace:
-      method: direct
-      original_value_text: '10000000.0'
-      source_basis: Representative large-ship shaft torque.
-      source_unit: N*m
-      source_url: https://en.wikipedia.org/wiki/Propeller_shaft
-      source_value_text: 1e7
-  source: https://en.wikipedia.org/wiki/Propeller_shaft
+      conversion_note: Torque = 82,440,000 W / (80 rpm × 2π/60) = 9,840,550 N m.
+      derivation_note: The source gives rated power and engine speed at the same output shaft. Convert 80 rpm to rad/s and calculate T = P/ω; this is the engine output, not an independently measured propeller-shaft load.
+      method: derived
+      original_value_text: 82,440 kW at 80 rpm
+      source_basis: Rated output power and speed stated together for the MAN B&W 12G95ME-C10.5-LGIM marine propulsion engine.
+      source_locator: Engine rating in the announcement for the 12G95ME-C10.5-LGIM
+      source_unit: power and rpm
+      source_url: https://www.man-es.com/company/press-releases/press-details/2025/05/20/world-s-most-powerful-methanol-engine-announced
+      source_value_text: 82,440 kW at 80 rpm
+  source: https://www.man-es.com/company/press-releases/press-details/2025/05/20/world-s-most-powerful-methanol-engine-announced
   source_count: 2
   sources:
-  - id: src:https-en-wikipedia-org-wiki-propeller-shaft
-    url: https://en.wikipedia.org/wiki/Propeller_shaft
-    title: Propeller shaft
-    publisher: Wikipedia
-    license_text: CC BY-SA 4.0
-    source_class: secondary_reference
+  - id: src:https-www-man-es-com-company-press-releases-press-details-2025-05-20-world-s-most-powerful-methanol-engine-announced
+    url: https://www.man-es.com/company/press-releases/press-details/2025/05/20/world-s-most-powerful-methanol-engine-announced
+    title: world-s-most-powerful-methanol-engine-announced
+    publisher: www.man-es.com
+    license_text: null
+    source_class: official_dataset
     source_type: web_page
     role: external_source
     note: null
@@ -1774,5 +1875,6 @@ items:
     role: curation_manifest
     note: null
   wikidata_qid: null
-  value_type: measured
-  qualifiers: {}
+  value_type: derived
+  qualifiers:
+    measurement: derived rated engine-output torque

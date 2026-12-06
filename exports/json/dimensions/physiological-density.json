@@ -4,18 +4,18 @@
     "bin_count": 24,
     "candidate_count": 20,
     "candidate_shortfall_to_preferred_target": 30,
-    "duplicate_candidate_count": 5,
-    "empty_bin_count": 10,
+    "duplicate_candidate_count": 0,
+    "empty_bin_count": 13,
     "preferred_max_items": 80,
     "preferred_target_items": 50,
-    "raw_candidate_count": 25,
+    "raw_candidate_count": 20,
     "required_min_items": 24,
     "selected_count": 20,
-    "selected_primary_count": 14,
-    "selected_secondary_count": 6,
+    "selected_primary_count": 11,
+    "selected_secondary_count": 9,
     "selected_shortfall_to_required_min": 4,
     "source_class_distribution": {
-      "secondary_reference": 20
+      "official_dataset": 20
     },
     "target_selected_count": 20
   },
@@ -28,46 +28,51 @@
   "items": [
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Australia has relatively low physiological density because arable land is limited.",
+      "content_status": "curated",
+      "description": "Australia's large area does not erase regional concentration: physiological density divides the population by land classified specifically as arable, not by all national territory or vast grazing rangelands. The result is a countrywide average, not a map of where Australians live or farm. [World Bank population data](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=AU) and [FAO-sourced arable-land data](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=AU) provide the two inputs.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Australia has relatively low physiological density because arable land is limited.",
+      "description_medium": "Australia's large area does not erase regional concentration: physiological density divides the population by land classified specifically as arable, not by all national territory or vast grazing rangelands. The result is a countrywide average, not a map of where Australians live or farm. [World Bank population data](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=AU) and [FAO-sourced arable-land data](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=AU) provide the two inputs.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Australia",
         "ingest_source": "dataset/raw/curated/physiological-density.json",
         "source_trace": {
-          "derivation_note": "population / arable land",
+          "derivation_note": "people_per_km2_arable = 100 * population_people / arable_land_hectares, rounded to the nearest integer",
           "method": "derived",
-          "original_value_text": "50",
-          "source_basis": "Population divided by arable land area.",
-          "source_unit": "people/km^2 arable",
-          "source_url": "https://en.wikipedia.org/wiki/Physiological_density",
-          "source_value_text": "~50"
+          "original_value_text": "85",
+          "source_basis": "2023 World Bank World Development Indicators population divided by FAO-sourced arable area, converted from hectares to square kilometers.",
+          "source_locator": "2023 World Bank WDI API, AU: SP.POP.TOTL and AG.LND.ARBL.HA (release 2026-11-11)",
+          "source_unit": "people; hectares",
+          "source_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=AU&start=2023&end=2023",
+          "source_value_text": "26659922 people / 31265000 hectares"
         }
       },
       "hook": null,
       "id": "obs:physiological-density:entity-physiological-density-australia:2",
       "name": "Australia",
       "qualifiers": {
-        "measure": "people per km^2 arable"
+        "arable_land_hectares": "31265000",
+        "arable_land_source": "https://api.worldbank.org/v2/country/AU/indicator/AG.LND.ARBL.HA?date=2023&format=json",
+        "data_year": "2023",
+        "population_people": "26659922",
+        "population_source": "https://api.worldbank.org/v2/country/AU/indicator/SP.POP.TOTL?date=2023&format=json"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Physiological_density",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=AU&start=2023&end=2023",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-physiological-density",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-data-worldbank-org-indicator-ag-lnd-arbl-ha-locations-au-start-2023-end-2023",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "data.worldbank.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Physiological density",
-          "url": "https://en.wikipedia.org/wiki/Physiological_density"
+          "title": "AG.LND.ARBL.HA",
+          "url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=AU&start=2023&end=2023"
         },
         {
           "id": "src:repo-dataset-raw-curated-physiological-density-json",
@@ -81,53 +86,58 @@
           "url": "repo://dataset/raw/curated/physiological-density.json"
         }
       ],
-      "summary_short": "Australia has relatively low physiological density because arable land is limited.",
-      "value": 50.0,
+      "summary_short": "Australia's large area does not erase regional concentration: this ratio divides its population by land classified specifically as arable, not its vast grazing rangelands.",
+      "value": 85.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Canada has a low physiological density because arable land is limited relative to total area.",
+      "content_status": "curated",
+      "description": "Canada's low national ratio contrasts with its concentrated settlement near the southern border. The calculation counts arable land rather than all land, including immense boreal and Arctic regions, so it is not a map of where Canadians actually live. It divides [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=CA) by the [FAO-sourced arable-land series](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=CA).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Canada has a low physiological density because arable land is limited relative to total area.",
+      "description_medium": "Canada's low national ratio contrasts with its concentrated settlement near the southern border. The calculation counts arable land rather than all land, including immense boreal and Arctic regions, so it is not a map of where Canadians actually live. It divides [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=CA) by the [FAO-sourced arable-land series](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=CA).",
       "display_status": "display",
       "facts": {
         "canonical_name": "Canada",
         "ingest_source": "dataset/raw/curated/physiological-density.json",
         "source_trace": {
-          "derivation_note": "population / arable land",
+          "derivation_note": "people_per_km2_arable = 100 * population_people / arable_land_hectares, rounded to the nearest integer",
           "method": "derived",
-          "original_value_text": "60",
-          "source_basis": "Population divided by arable land area.",
-          "source_unit": "people/km^2 arable",
-          "source_url": "https://en.wikipedia.org/wiki/Physiological_density",
-          "source_value_text": "~60"
+          "original_value_text": "105",
+          "source_basis": "2023 World Bank World Development Indicators population divided by FAO-sourced arable area, converted from hectares to square kilometers.",
+          "source_locator": "2023 World Bank WDI API, CA: SP.POP.TOTL and AG.LND.ARBL.HA (release 2026-11-11)",
+          "source_unit": "people; hectares",
+          "source_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=CA&start=2023&end=2023",
+          "source_value_text": "40049088 people / 38151000 hectares"
         }
       },
       "hook": null,
       "id": "obs:physiological-density:entity-physiological-density-canada",
       "name": "Canada",
       "qualifiers": {
-        "measure": "people per km^2 arable"
+        "arable_land_hectares": "38151000",
+        "arable_land_source": "https://api.worldbank.org/v2/country/CA/indicator/AG.LND.ARBL.HA?date=2023&format=json",
+        "data_year": "2023",
+        "population_people": "40049088",
+        "population_source": "https://api.worldbank.org/v2/country/CA/indicator/SP.POP.TOTL?date=2023&format=json"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Physiological_density",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=CA&start=2023&end=2023",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-physiological-density",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-data-worldbank-org-indicator-ag-lnd-arbl-ha-locations-ca-start-2023-end-2023",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "data.worldbank.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Physiological density",
-          "url": "https://en.wikipedia.org/wiki/Physiological_density"
+          "title": "AG.LND.ARBL.HA",
+          "url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=CA&start=2023&end=2023"
         },
         {
           "id": "src:repo-dataset-raw-curated-physiological-density-json",
@@ -141,173 +151,58 @@
           "url": "repo://dataset/raw/curated/physiological-density.json"
         }
       ],
-      "summary_short": "Canada has a low physiological density because arable land is limited relative to total area.",
-      "value": 60.0,
+      "summary_short": "Canada's low national ratio contrasts with its concentrated settlement near the southern border.",
+      "value": 105.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Brazil spreads its population over a broad but still constrained arable base.",
+      "content_status": "curated",
+      "description": "Russia's ratio is low relative to many densely populated countries, despite its substantial population, because the arable-land denominator is very large. The quotient does not imply that fields are spread evenly across the country or that remote northern land is suitable for cropping. It divides [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=RU) by [FAO-sourced arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=RU).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Brazil spreads its population over a broad but still constrained arable base.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Brazil",
-        "ingest_source": "dataset/raw/curated/physiological-density.json",
-        "source_trace": {
-          "derivation_note": "population / arable land",
-          "method": "derived",
-          "original_value_text": "140",
-          "source_basis": "Population divided by arable land area.",
-          "source_unit": "people/km^2 arable",
-          "source_url": "https://en.wikipedia.org/wiki/Physiological_density",
-          "source_value_text": "~140"
-        }
-      },
-      "hook": null,
-      "id": "obs:physiological-density:entity-physiological-density-brazil",
-      "name": "Brazil",
-      "qualifiers": {
-        "measure": "people per km^2 arable"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Physiological_density",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-physiological-density",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Physiological density",
-          "url": "https://en.wikipedia.org/wiki/Physiological_density"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-physiological-density-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/physiological-density.json",
-          "url": "repo://dataset/raw/curated/physiological-density.json"
-        }
-      ],
-      "summary_short": "Brazil spreads its population over a broad but still constrained arable base.",
-      "value": 140.0,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "The United States has moderate physiological density compared with its total land area.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "The United States has moderate physiological density compared with its total land area.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "United States",
-        "ingest_source": "dataset/raw/curated/physiological-density.json",
-        "source_trace": {
-          "derivation_note": "population / arable land",
-          "method": "derived",
-          "original_value_text": "180",
-          "source_basis": "Population divided by arable land area.",
-          "source_unit": "people/km^2 arable",
-          "source_url": "https://en.wikipedia.org/wiki/Physiological_density",
-          "source_value_text": "~180"
-        }
-      },
-      "hook": null,
-      "id": "obs:physiological-density:entity-physiological-density-united-states",
-      "name": "United States",
-      "qualifiers": {
-        "measure": "people per km^2 arable"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Physiological_density",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-physiological-density",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Physiological density",
-          "url": "https://en.wikipedia.org/wiki/Physiological_density"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-physiological-density-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/physiological-density.json",
-          "url": "repo://dataset/raw/curated/physiological-density.json"
-        }
-      ],
-      "summary_short": "The United States has moderate physiological density compared with its total land area.",
-      "value": 180.0,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Russia looks denser when only arable land is counted.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Russia looks denser when only arable land is counted.",
+      "description_medium": "Russia's ratio is low relative to many densely populated countries, despite its substantial population, because the arable-land denominator is very large. The quotient does not imply that fields are spread evenly across the country or that remote northern land is suitable for cropping. It divides [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=RU) by [FAO-sourced arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=RU).",
       "display_status": "display",
       "facts": {
         "canonical_name": "Russia",
         "ingest_source": "dataset/raw/curated/physiological-density.json",
         "source_trace": {
-          "derivation_note": "population / arable land",
+          "derivation_note": "people_per_km2_arable = 100 * population_people / arable_land_hectares, rounded to the nearest integer",
           "method": "derived",
-          "original_value_text": "230",
-          "source_basis": "Population divided by arable land area.",
-          "source_unit": "people/km^2 arable",
-          "source_url": "https://en.wikipedia.org/wiki/Physiological_density",
-          "source_value_text": "~230"
+          "original_value_text": "118",
+          "source_basis": "2023 World Bank World Development Indicators population divided by FAO-sourced arable area, converted from hectares to square kilometers.",
+          "source_locator": "2023 World Bank WDI API, RU: SP.POP.TOTL and AG.LND.ARBL.HA (release 2026-11-11)",
+          "source_unit": "people; hectares",
+          "source_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=RU&start=2023&end=2023",
+          "source_value_text": "143826130 people / 121649000 hectares"
         }
       },
       "hook": null,
       "id": "obs:physiological-density:entity-physiological-density-russia",
       "name": "Russia",
       "qualifiers": {
-        "measure": "people per km^2 arable"
+        "arable_land_hectares": "121649000",
+        "arable_land_source": "https://api.worldbank.org/v2/country/RU/indicator/AG.LND.ARBL.HA?date=2023&format=json",
+        "data_year": "2023",
+        "population_people": "143826130",
+        "population_source": "https://api.worldbank.org/v2/country/RU/indicator/SP.POP.TOTL?date=2023&format=json"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Physiological_density",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=RU&start=2023&end=2023",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-physiological-density",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-data-worldbank-org-indicator-ag-lnd-arbl-ha-locations-ru-start-2023-end-2023",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "data.worldbank.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Physiological density",
-          "url": "https://en.wikipedia.org/wiki/Physiological_density"
+          "title": "AG.LND.ARBL.HA",
+          "url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=RU&start=2023&end=2023"
         },
         {
           "id": "src:repo-dataset-raw-curated-physiological-density-json",
@@ -321,53 +216,188 @@
           "url": "repo://dataset/raw/curated/physiological-density.json"
         }
       ],
-      "summary_short": "Russia looks denser when only arable land is counted.",
-      "value": 230.0,
+      "summary_short": "Russia's ratio is low relative to many densely populated countries, despite substantial population, because the arable-land denominator is very large.",
+      "value": 118.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "France\u2019s physiological density is moderate relative to its farmland.",
+      "content_status": "curated",
+      "description": "The United States has a large arable area, so its physiological density is far below that of countries with little arable land per person. It remains an average across a vast and varied country and cannot reveal where people, farms or productive soils are concentrated. The ratio divides [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=US) by [FAO-sourced arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=US).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "France\u2019s physiological density is moderate relative to its farmland.",
+      "description_medium": "The United States has a large arable area, so its physiological density is far below that of countries with little arable land per person. It remains an average across a vast and varied country and cannot reveal where people, farms or productive soils are concentrated. The ratio divides [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=US) by [FAO-sourced arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=US).",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "United States",
+        "ingest_source": "dataset/raw/curated/physiological-density.json",
+        "source_trace": {
+          "derivation_note": "people_per_km2_arable = 100 * population_people / arable_land_hectares, rounded to the nearest integer",
+          "method": "derived",
+          "original_value_text": "222",
+          "source_basis": "2023 World Bank World Development Indicators population divided by FAO-sourced arable area, converted from hectares to square kilometers.",
+          "source_locator": "2023 World Bank WDI API, US: SP.POP.TOTL and AG.LND.ARBL.HA (release 2026-11-11)",
+          "source_unit": "people; hectares",
+          "source_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=US&start=2023&end=2023",
+          "source_value_text": "336755052 people / 151563530 hectares"
+        }
+      },
+      "hook": null,
+      "id": "obs:physiological-density:entity-physiological-density-united-states",
+      "name": "United States",
+      "qualifiers": {
+        "arable_land_hectares": "151563530",
+        "arable_land_source": "https://api.worldbank.org/v2/country/US/indicator/AG.LND.ARBL.HA?date=2023&format=json",
+        "data_year": "2023",
+        "population_people": "336755052",
+        "population_source": "https://api.worldbank.org/v2/country/US/indicator/SP.POP.TOTL?date=2023&format=json"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=US&start=2023&end=2023",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-data-worldbank-org-indicator-ag-lnd-arbl-ha-locations-us-start-2023-end-2023",
+          "license_text": null,
+          "note": null,
+          "publisher": "data.worldbank.org",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "AG.LND.ARBL.HA",
+          "url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=US&start=2023&end=2023"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-physiological-density-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/physiological-density.json",
+          "url": "repo://dataset/raw/curated/physiological-density.json"
+        }
+      ],
+      "summary_short": "The United States has a large arable area, so its physiological density is far below that of countries with little arable land per person.",
+      "value": 222.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Brazil's population is distributed across a continent-sized country, but physiological density asks a narrower question: how many people correspond to each square kilometer of arable land. Much of the national territory is not counted in that denominator. The result is not a local settlement density; it is a quotient of [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=BR) and [FAO-sourced arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=BR).",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Brazil's population is distributed across a continent-sized country, but physiological density asks a narrower question: how many people correspond to each square kilometer of arable land. Much of the national territory is not counted in that denominator. The result is not a local settlement density; it is a quotient of [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=BR) and [FAO-sourced arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=BR).",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Brazil",
+        "ingest_source": "dataset/raw/curated/physiological-density.json",
+        "source_trace": {
+          "derivation_note": "people_per_km2_arable = 100 * population_people / arable_land_hectares, rounded to the nearest integer",
+          "method": "derived",
+          "original_value_text": "379",
+          "source_basis": "2023 World Bank World Development Indicators population divided by FAO-sourced arable area, converted from hectares to square kilometers.",
+          "source_locator": "2023 World Bank WDI API, BR: SP.POP.TOTL and AG.LND.ARBL.HA (release 2026-11-11)",
+          "source_unit": "people; hectares",
+          "source_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=BR&start=2023&end=2023",
+          "source_value_text": "211140729 people / 55642000 hectares"
+        }
+      },
+      "hook": null,
+      "id": "obs:physiological-density:entity-physiological-density-brazil",
+      "name": "Brazil",
+      "qualifiers": {
+        "arable_land_hectares": "55642000",
+        "arable_land_source": "https://api.worldbank.org/v2/country/BR/indicator/AG.LND.ARBL.HA?date=2023&format=json",
+        "data_year": "2023",
+        "population_people": "211140729",
+        "population_source": "https://api.worldbank.org/v2/country/BR/indicator/SP.POP.TOTL?date=2023&format=json"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=BR&start=2023&end=2023",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-data-worldbank-org-indicator-ag-lnd-arbl-ha-locations-br-start-2023-end-2023",
+          "license_text": null,
+          "note": null,
+          "publisher": "data.worldbank.org",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "AG.LND.ARBL.HA",
+          "url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=BR&start=2023&end=2023"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-physiological-density-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/physiological-density.json",
+          "url": "repo://dataset/raw/curated/physiological-density.json"
+        }
+      ],
+      "summary_short": "Brazil's population is distributed across a continent-sized country, but physiological density asks a narrower question: how many people correspond to each square kilometer of arable land.",
+      "value": 379.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "France's ratio is far above its ordinary population density because the denominator is arable land rather than the entire national territory. Arable land is a defined FAO land-use category: temporary crops and temporary fallow count, while permanent pasture and permanent crops are distinct categories. Compare [population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=FR) with [arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=FR).",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "France's ratio is far above its ordinary population density because the denominator is arable land rather than the entire national territory. Arable land is a defined FAO land-use category: temporary crops and temporary fallow count, while permanent pasture and permanent crops are distinct categories. Compare [population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=FR) with [arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=FR).",
       "display_status": "display",
       "facts": {
         "canonical_name": "France",
         "ingest_source": "dataset/raw/curated/physiological-density.json",
         "source_trace": {
-          "derivation_note": "population / arable land",
+          "derivation_note": "people_per_km2_arable = 100 * population_people / arable_land_hectares, rounded to the nearest integer",
           "method": "derived",
-          "original_value_text": "300",
-          "source_basis": "Population divided by arable land area.",
-          "source_unit": "people/km^2 arable",
-          "source_url": "https://en.wikipedia.org/wiki/Physiological_density",
-          "source_value_text": "~300"
+          "original_value_text": "404",
+          "source_basis": "2023 World Bank World Development Indicators population divided by FAO-sourced arable area, converted from hectares to square kilometers.",
+          "source_locator": "2023 World Bank WDI API, FR: SP.POP.TOTL and AG.LND.ARBL.HA (release 2026-11-11)",
+          "source_unit": "people; hectares",
+          "source_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=FR&start=2023&end=2023",
+          "source_value_text": "68372286 people / 16923894 hectares"
         }
       },
       "hook": null,
       "id": "obs:physiological-density:entity-physiological-density-france:2",
       "name": "France",
       "qualifiers": {
-        "measure": "people per km^2 arable"
+        "arable_land_hectares": "16923894",
+        "arable_land_source": "https://api.worldbank.org/v2/country/FR/indicator/AG.LND.ARBL.HA?date=2023&format=json",
+        "data_year": "2023",
+        "population_people": "68372286",
+        "population_source": "https://api.worldbank.org/v2/country/FR/indicator/SP.POP.TOTL?date=2023&format=json"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Physiological_density",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=FR&start=2023&end=2023",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-physiological-density",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-data-worldbank-org-indicator-ag-lnd-arbl-ha-locations-fr-start-2023-end-2023",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "data.worldbank.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Physiological density",
-          "url": "https://en.wikipedia.org/wiki/Physiological_density"
+          "title": "AG.LND.ARBL.HA",
+          "url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=FR&start=2023&end=2023"
         },
         {
           "id": "src:repo-dataset-raw-curated-physiological-density-json",
@@ -381,169 +411,58 @@
           "url": "repo://dataset/raw/curated/physiological-density.json"
         }
       ],
-      "summary_short": "France\u2019s physiological density is moderate relative to its farmland.",
-      "value": 300.0,
+      "summary_short": "France's ratio is far above its ordinary population density because the denominator is arable land rather than the entire national territory.",
+      "value": 404.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Germany is moderately dense when only arable land is counted.",
+      "content_status": "curated",
+      "description": "Germany's population-per-arable-area ratio is roughly three times its population per total land area. That gap illustrates the point of physiological density, but it does not show whether food is imported, how productive farms are, or how land is distributed within the country. The ratio uses [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=DE) and [FAO-sourced arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=DE).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Germany is moderately dense when only arable land is counted.",
+      "description_medium": "Germany's population-per-arable-area ratio is roughly three times its population per total land area. That gap illustrates the point of physiological density, but it does not show whether food is imported, how productive farms are, or how land is distributed within the country. The ratio uses [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=DE) and [FAO-sourced arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=DE).",
       "display_status": "display",
       "facts": {
         "canonical_name": "Germany",
         "ingest_source": "dataset/raw/curated/physiological-density.json",
         "source_trace": {
-          "derivation_note": "population / arable land area",
+          "derivation_note": "people_per_km2_arable = 100 * population_people / arable_land_hectares, rounded to the nearest integer",
           "method": "derived",
-          "original_value_text": "550",
-          "source_basis": "Population divided by arable land area.",
-          "source_unit": "people/km^2 arable",
-          "source_url": "https://en.wikipedia.org/wiki/Germany",
-          "source_value_text": "~550"
+          "original_value_text": "713",
+          "source_basis": "2023 World Bank World Development Indicators population divided by FAO-sourced arable area, converted from hectares to square kilometers.",
+          "source_locator": "2023 World Bank WDI API, DE: SP.POP.TOTL and AG.LND.ARBL.HA (release 2026-11-11)",
+          "source_unit": "people; hectares",
+          "source_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=DE&start=2023&end=2023",
+          "source_value_text": "83287273 people / 11681000 hectares"
         }
       },
       "hook": null,
       "id": "obs:physiological-density:entity-physiological-density-germany",
       "name": "Germany",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Germany",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-germany",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Germany",
-          "url": "https://en.wikipedia.org/wiki/Germany"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-physiological-density-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/physiological-density.json",
-          "url": "repo://dataset/raw/curated/physiological-density.json"
-        }
-      ],
-      "summary_short": "Germany is moderately dense when only arable land is counted.",
-      "value": 550.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Ireland is a useful mid-range agricultural-land pressure example.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Ireland is a useful mid-range agricultural-land pressure example.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Ireland",
-        "ingest_source": "dataset/raw/curated/physiological-density.json",
-        "source_trace": {
-          "derivation_note": "population / arable land area",
-          "method": "derived",
-          "original_value_text": "650",
-          "source_basis": "Population divided by arable land area.",
-          "source_unit": "people/km^2 arable",
-          "source_url": "https://en.wikipedia.org/wiki/Ireland",
-          "source_value_text": "~650"
-        }
-      },
-      "hook": null,
-      "id": "obs:physiological-density:entity-physiological-density-ireland",
-      "name": "Ireland",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Ireland",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-ireland",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Ireland",
-          "url": "https://en.wikipedia.org/wiki/Ireland"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-physiological-density-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/physiological-density.json",
-          "url": "repo://dataset/raw/curated/physiological-density.json"
-        }
-      ],
-      "summary_short": "Ireland is a useful mid-range agricultural-land pressure example.",
-      "value": 650.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "India is an essential high-pressure agricultural-land benchmark.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "India is an essential high-pressure agricultural-land benchmark.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "India",
-        "ingest_source": "dataset/raw/curated/physiological-density.json",
-        "source_trace": {
-          "derivation_note": "population / arable land",
-          "method": "derived",
-          "original_value_text": "720",
-          "source_basis": "Population divided by arable land area.",
-          "source_unit": "people/km^2 arable",
-          "source_url": "https://en.wikipedia.org/wiki/Physiological_density",
-          "source_value_text": "~720"
-        }
-      },
-      "hook": null,
-      "id": "obs:physiological-density:entity-physiological-density-india:2",
-      "name": "India",
       "qualifiers": {
-        "measure": "people per km^2 arable"
+        "arable_land_hectares": "11681000",
+        "arable_land_source": "https://api.worldbank.org/v2/country/DE/indicator/AG.LND.ARBL.HA?date=2023&format=json",
+        "data_year": "2023",
+        "population_people": "83287273",
+        "population_source": "https://api.worldbank.org/v2/country/DE/indicator/SP.POP.TOTL?date=2023&format=json"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Physiological_density",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=DE&start=2023&end=2023",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-physiological-density",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-data-worldbank-org-indicator-ag-lnd-arbl-ha-locations-de-start-2023-end-2023",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "data.worldbank.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Physiological density",
-          "url": "https://en.wikipedia.org/wiki/Physiological_density"
+          "title": "AG.LND.ARBL.HA",
+          "url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=DE&start=2023&end=2023"
         },
         {
           "id": "src:repo-dataset-raw-curated-physiological-density-json",
@@ -557,527 +476,58 @@
           "url": "repo://dataset/raw/curated/physiological-density.json"
         }
       ],
-      "summary_short": "India is an essential high-pressure agricultural-land benchmark.",
-      "value": 720.0,
+      "summary_short": "Germany's population-per-arable-area ratio is roughly three times its population per total land area.",
+      "value": 713.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Kenya is a strong example of population pressure on arable land.",
+      "content_status": "curated",
+      "description": "Pakistan's population is large compared with its arable-land area, but the national average hides the importance of river-basin irrigation and regional differences in water access. Physiological density counts people against a land category; it does not measure crop yields or the reliability of food production. The ratio uses [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=PK) and [FAO-sourced arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=PK).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Kenya is a strong example of population pressure on arable land.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Kenya",
-        "ingest_source": "dataset/raw/curated/physiological-density.json",
-        "source_trace": {
-          "derivation_note": "population / arable land area",
-          "method": "derived",
-          "original_value_text": "850",
-          "source_basis": "Population divided by arable land area.",
-          "source_unit": "people/km^2 arable",
-          "source_url": "https://en.wikipedia.org/wiki/Kenya",
-          "source_value_text": "~850"
-        }
-      },
-      "hook": null,
-      "id": "obs:physiological-density:entity-physiological-density-kenya",
-      "name": "Kenya",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Kenya",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-kenya",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Kenya",
-          "url": "https://en.wikipedia.org/wiki/Kenya"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-physiological-density-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/physiological-density.json",
-          "url": "repo://dataset/raw/curated/physiological-density.json"
-        }
-      ],
-      "summary_short": "Kenya is a strong example of population pressure on arable land.",
-      "value": 850.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "China has a high population load relative to arable land.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "China has a high population load relative to arable land.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "China",
-        "ingest_source": "dataset/raw/curated/physiological-density.json",
-        "source_trace": {
-          "derivation_note": "population / arable land area",
-          "method": "derived",
-          "original_value_text": "900",
-          "source_basis": "Population divided by arable land area.",
-          "source_unit": "people/km^2 arable",
-          "source_url": "https://en.wikipedia.org/wiki/China",
-          "source_value_text": "~900"
-        }
-      },
-      "hook": null,
-      "id": "obs:physiological-density:entity-physiological-density-china",
-      "name": "China",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/China",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-china",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "China",
-          "url": "https://en.wikipedia.org/wiki/China"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-physiological-density-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/physiological-density.json",
-          "url": "repo://dataset/raw/curated/physiological-density.json"
-        }
-      ],
-      "summary_short": "China has a high population load relative to arable land.",
-      "value": 900.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Japan\u2019s limited farmland makes its physiological density substantial.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Japan\u2019s limited farmland makes its physiological density substantial.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Japan",
-        "ingest_source": "dataset/raw/curated/physiological-density.json",
-        "source_trace": {
-          "derivation_note": "population / arable land",
-          "method": "derived",
-          "original_value_text": "1000",
-          "source_basis": "Population divided by arable land area.",
-          "source_unit": "people/km^2 arable",
-          "source_url": "https://en.wikipedia.org/wiki/Physiological_density",
-          "source_value_text": "~1,000"
-        }
-      },
-      "hook": null,
-      "id": "obs:physiological-density:entity-physiological-density-japan:2",
-      "name": "Japan",
-      "qualifiers": {
-        "measure": "people per km^2 arable"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Physiological_density",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-physiological-density",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Physiological density",
-          "url": "https://en.wikipedia.org/wiki/Physiological_density"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-physiological-density-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/physiological-density.json",
-          "url": "repo://dataset/raw/curated/physiological-density.json"
-        }
-      ],
-      "summary_short": "Japan\u2019s limited farmland makes its physiological density substantial.",
-      "value": 1000.0,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "The UK becomes much denser under a physiological lens.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "The UK becomes much denser under a physiological lens.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "United Kingdom",
-        "ingest_source": "dataset/raw/curated/physiological-density.json",
-        "source_trace": {
-          "derivation_note": "population / arable land",
-          "method": "derived",
-          "original_value_text": "1000",
-          "source_basis": "Population divided by arable land area.",
-          "source_unit": "people/km^2 arable",
-          "source_url": "https://en.wikipedia.org/wiki/Physiological_density",
-          "source_value_text": "~1,000"
-        }
-      },
-      "hook": null,
-      "id": "obs:physiological-density:entity-physiological-density-united-kingdom",
-      "name": "United Kingdom",
-      "qualifiers": {
-        "measure": "people per km^2 arable"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Physiological_density",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-physiological-density",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Physiological density",
-          "url": "https://en.wikipedia.org/wiki/Physiological_density"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-physiological-density-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/physiological-density.json",
-          "url": "repo://dataset/raw/curated/physiological-density.json"
-        }
-      ],
-      "summary_short": "The UK becomes much denser under a physiological lens.",
-      "value": 1000.0,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Saudi Arabia\u2019s arable land scarcity drives physiological density upward.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Saudi Arabia\u2019s arable land scarcity drives physiological density upward.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Saudi Arabia",
-        "ingest_source": "dataset/raw/curated/physiological-density.json",
-        "source_trace": {
-          "derivation_note": "population / arable land",
-          "method": "derived",
-          "original_value_text": "1400",
-          "source_basis": "Population divided by arable land area.",
-          "source_unit": "people/km^2 arable",
-          "source_url": "https://en.wikipedia.org/wiki/Physiological_density",
-          "source_value_text": "~1,400"
-        }
-      },
-      "hook": null,
-      "id": "obs:physiological-density:entity-physiological-density-saudi-arabia",
-      "name": "Saudi Arabia",
-      "qualifiers": {
-        "measure": "people per km^2 arable"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Physiological_density",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-physiological-density",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Physiological density",
-          "url": "https://en.wikipedia.org/wiki/Physiological_density"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-physiological-density-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/physiological-density.json",
-          "url": "repo://dataset/raw/curated/physiological-density.json"
-        }
-      ],
-      "summary_short": "Saudi Arabia\u2019s arable land scarcity drives physiological density upward.",
-      "value": 1400.0,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Vietnam has a high population pressure on farmable land.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Vietnam has a high population pressure on farmable land.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Vietnam",
-        "ingest_source": "dataset/raw/curated/physiological-density.json",
-        "source_trace": {
-          "derivation_note": "population / arable land",
-          "method": "derived",
-          "original_value_text": "1700",
-          "source_basis": "Population divided by arable land area.",
-          "source_unit": "people/km^2 arable",
-          "source_url": "https://en.wikipedia.org/wiki/Physiological_density",
-          "source_value_text": "~1,700"
-        }
-      },
-      "hook": null,
-      "id": "obs:physiological-density:entity-physiological-density-vietnam",
-      "name": "Vietnam",
-      "qualifiers": {
-        "measure": "people per km^2 arable"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Physiological_density",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-physiological-density",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Physiological density",
-          "url": "https://en.wikipedia.org/wiki/Physiological_density"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-physiological-density-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/physiological-density.json",
-          "url": "repo://dataset/raw/curated/physiological-density.json"
-        }
-      ],
-      "summary_short": "Vietnam has a high population pressure on farmable land.",
-      "value": 1700.0,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "The Netherlands packs a large population onto a limited arable base.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "The Netherlands packs a large population onto a limited arable base.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Netherlands",
-        "ingest_source": "dataset/raw/curated/physiological-density.json",
-        "source_trace": {
-          "derivation_note": "population / arable land area",
-          "method": "derived",
-          "original_value_text": "1900",
-          "source_basis": "Population divided by arable land area.",
-          "source_unit": "people/km^2 arable",
-          "source_url": "https://en.wikipedia.org/wiki/Netherlands",
-          "source_value_text": "~1,900"
-        }
-      },
-      "hook": null,
-      "id": "obs:physiological-density:entity-physiological-density-netherlands",
-      "name": "Netherlands",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Netherlands",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-netherlands",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Netherlands",
-          "url": "https://en.wikipedia.org/wiki/Netherlands"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-physiological-density-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/physiological-density.json",
-          "url": "repo://dataset/raw/curated/physiological-density.json"
-        }
-      ],
-      "summary_short": "The Netherlands packs a large population onto a limited arable base.",
-      "value": 1900.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Rwanda shows very high pressure on available farmland.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Rwanda shows very high pressure on available farmland.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Rwanda",
-        "ingest_source": "dataset/raw/curated/physiological-density.json",
-        "source_trace": {
-          "derivation_note": "population / arable land",
-          "method": "derived",
-          "original_value_text": "2500",
-          "source_basis": "Population divided by arable land area.",
-          "source_unit": "people/km^2 arable",
-          "source_url": "https://en.wikipedia.org/wiki/Physiological_density",
-          "source_value_text": "~2,500"
-        }
-      },
-      "hook": null,
-      "id": "obs:physiological-density:entity-physiological-density-rwanda:2",
-      "name": "Rwanda",
-      "qualifiers": {
-        "measure": "people per km^2 arable"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Physiological_density",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-physiological-density",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Physiological density",
-          "url": "https://en.wikipedia.org/wiki/Physiological_density"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-physiological-density-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/physiological-density.json",
-          "url": "repo://dataset/raw/curated/physiological-density.json"
-        }
-      ],
-      "summary_short": "Rwanda shows very high pressure on available farmland.",
-      "value": 2500.0,
-      "value_type": "derived",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Pakistan\u2019s density is very high on arable land alone.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Pakistan\u2019s density is very high on arable land alone.",
+      "description_medium": "Pakistan's population is large compared with its arable-land area, but the national average hides the importance of river-basin irrigation and regional differences in water access. Physiological density counts people against a land category; it does not measure crop yields or the reliability of food production. The ratio uses [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=PK) and [FAO-sourced arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=PK).",
       "display_status": "display",
       "facts": {
         "canonical_name": "Pakistan",
         "ingest_source": "dataset/raw/curated/physiological-density.json",
         "source_trace": {
-          "derivation_note": "population / arable land",
+          "derivation_note": "people_per_km2_arable = 100 * population_people / arable_land_hectares, rounded to the nearest integer",
           "method": "derived",
-          "original_value_text": "2600",
-          "source_basis": "Population divided by arable land area.",
-          "source_unit": "people/km^2 arable",
-          "source_url": "https://en.wikipedia.org/wiki/Physiological_density",
-          "source_value_text": "~2,600"
+          "original_value_text": "818",
+          "source_basis": "2023 World Bank World Development Indicators population divided by FAO-sourced arable area, converted from hectares to square kilometers.",
+          "source_locator": "2023 World Bank WDI API, PK: SP.POP.TOTL and AG.LND.ARBL.HA (release 2026-11-11)",
+          "source_unit": "people; hectares",
+          "source_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=PK&start=2023&end=2023",
+          "source_value_text": "247504495 people / 30260000 hectares"
         }
       },
       "hook": null,
       "id": "obs:physiological-density:entity-physiological-density-pakistan",
       "name": "Pakistan",
       "qualifiers": {
-        "measure": "people per km^2 arable"
+        "arable_land_hectares": "30260000",
+        "arable_land_source": "https://api.worldbank.org/v2/country/PK/indicator/AG.LND.ARBL.HA?date=2023&format=json",
+        "data_year": "2023",
+        "population_people": "247504495",
+        "population_source": "https://api.worldbank.org/v2/country/PK/indicator/SP.POP.TOTL?date=2023&format=json"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Physiological_density",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=PK&start=2023&end=2023",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-physiological-density",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-data-worldbank-org-indicator-ag-lnd-arbl-ha-locations-pk-start-2023-end-2023",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "data.worldbank.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Physiological density",
-          "url": "https://en.wikipedia.org/wiki/Physiological_density"
+          "title": "AG.LND.ARBL.HA",
+          "url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=PK&start=2023&end=2023"
         },
         {
           "id": "src:repo-dataset-raw-curated-physiological-density-json",
@@ -1091,53 +541,58 @@
           "url": "repo://dataset/raw/curated/physiological-density.json"
         }
       ],
-      "summary_short": "Pakistan\u2019s density is very high on arable land alone.",
-      "value": 2600.0,
+      "summary_short": "Pakistan's population is large compared with its arable-land area, but the national average hides the importance of river-basin irrigation and regional differences in water access.",
+      "value": 818.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Egypt\u2019s narrow arable strip makes its physiological density enormous.",
+      "content_status": "curated",
+      "description": "Kenya's national physiological density averages the population over arable land, not all territory or all land used for grazing. Because arable conditions and settlement are uneven, the countrywide quotient cannot describe local pressure or the suitability of every hectare for cultivation. The inputs are [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=KE) and [FAO-sourced arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=KE).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Egypt\u2019s narrow arable strip makes its physiological density enormous.",
+      "description_medium": "Kenya's national physiological density averages the population over arable land, not all territory or all land used for grazing. Because arable conditions and settlement are uneven, the countrywide quotient cannot describe local pressure or the suitability of every hectare for cultivation. The inputs are [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=KE) and [FAO-sourced arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=KE).",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Egypt",
+        "canonical_name": "Kenya",
         "ingest_source": "dataset/raw/curated/physiological-density.json",
         "source_trace": {
-          "derivation_note": "population / arable land",
+          "derivation_note": "people_per_km2_arable = 100 * population_people / arable_land_hectares, rounded to the nearest integer",
           "method": "derived",
-          "original_value_text": "3500",
-          "source_basis": "Population divided by arable land area.",
-          "source_unit": "people/km^2 arable",
-          "source_url": "https://en.wikipedia.org/wiki/Physiological_density",
-          "source_value_text": "~3,500"
+          "original_value_text": "827",
+          "source_basis": "2023 World Bank World Development Indicators population divided by FAO-sourced arable area, converted from hectares to square kilometers.",
+          "source_locator": "2023 World Bank WDI API, KE: SP.POP.TOTL and AG.LND.ARBL.HA (release 2026-11-11)",
+          "source_unit": "people; hectares",
+          "source_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=KE&start=2023&end=2023",
+          "source_value_text": "55339003 people / 6687840 hectares"
         }
       },
       "hook": null,
-      "id": "obs:physiological-density:entity-physiological-density-egypt",
-      "name": "Egypt",
+      "id": "obs:physiological-density:entity-physiological-density-kenya",
+      "name": "Kenya",
       "qualifiers": {
-        "measure": "people per km^2 arable"
+        "arable_land_hectares": "6687840",
+        "arable_land_source": "https://api.worldbank.org/v2/country/KE/indicator/AG.LND.ARBL.HA?date=2023&format=json",
+        "data_year": "2023",
+        "population_people": "55339003",
+        "population_source": "https://api.worldbank.org/v2/country/KE/indicator/SP.POP.TOTL?date=2023&format=json"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Physiological_density",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=KE&start=2023&end=2023",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-physiological-density",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-data-worldbank-org-indicator-ag-lnd-arbl-ha-locations-ke-start-2023-end-2023",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "data.worldbank.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Physiological density",
-          "url": "https://en.wikipedia.org/wiki/Physiological_density"
+          "title": "AG.LND.ARBL.HA",
+          "url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=KE&start=2023&end=2023"
         },
         {
           "id": "src:repo-dataset-raw-curated-physiological-density-json",
@@ -1151,53 +606,578 @@
           "url": "repo://dataset/raw/curated/physiological-density.json"
         }
       ],
-      "summary_short": "Egypt\u2019s narrow arable strip makes its physiological density enormous.",
-      "value": 3500.0,
+      "summary_short": "Kenya's national physiological density averages the population over arable land, not over all territory or all land used for grazing.",
+      "value": 827.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Bangladesh is an extreme example of population pressure on farmland.",
+      "content_status": "curated",
+      "description": "Saudi Arabia's ratio is high because the arable-land denominator is small compared with its population. The value is sensitive to how land use is classified and says nothing by itself about desalination, irrigated farming, imports or the energy costs involved in food production. The calculation pairs [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=SA) with [FAO-sourced arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=SA).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Bangladesh is an extreme example of population pressure on farmland.",
+      "description_medium": "Saudi Arabia's ratio is high because the arable-land denominator is small compared with its population. The value is sensitive to how land use is classified and says nothing by itself about desalination, irrigated farming, imports or the energy costs involved in food production. The calculation pairs [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=SA) with [FAO-sourced arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=SA).",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Saudi Arabia",
+        "ingest_source": "dataset/raw/curated/physiological-density.json",
+        "source_trace": {
+          "derivation_note": "people_per_km2_arable = 100 * population_people / arable_land_hectares, rounded to the nearest integer",
+          "method": "derived",
+          "original_value_text": "872",
+          "source_basis": "2023 World Bank World Development Indicators population divided by FAO-sourced arable area, converted from hectares to square kilometers.",
+          "source_locator": "2023 World Bank WDI API, SA: SP.POP.TOTL and AG.LND.ARBL.HA (release 2026-11-11)",
+          "source_unit": "people; hectares",
+          "source_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=SA&start=2023&end=2023",
+          "source_value_text": "33702731 people / 3865210 hectares"
+        }
+      },
+      "hook": null,
+      "id": "obs:physiological-density:entity-physiological-density-saudi-arabia",
+      "name": "Saudi Arabia",
+      "qualifiers": {
+        "arable_land_hectares": "3865210",
+        "arable_land_source": "https://api.worldbank.org/v2/country/SA/indicator/AG.LND.ARBL.HA?date=2023&format=json",
+        "data_year": "2023",
+        "population_people": "33702731",
+        "population_source": "https://api.worldbank.org/v2/country/SA/indicator/SP.POP.TOTL?date=2023&format=json"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=SA&start=2023&end=2023",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-data-worldbank-org-indicator-ag-lnd-arbl-ha-locations-sa-start-2023-end-2023",
+          "license_text": null,
+          "note": null,
+          "publisher": "data.worldbank.org",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "AG.LND.ARBL.HA",
+          "url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=SA&start=2023&end=2023"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-physiological-density-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/physiological-density.json",
+          "url": "repo://dataset/raw/curated/physiological-density.json"
+        }
+      ],
+      "summary_short": "Saudi Arabia's ratio is high because the arable-land denominator is small compared with its population.",
+      "value": 872.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "India's ratio is high in part because a large population is compared with a finite arable area. It is a broad indicator of population relative to a defined land-use class, not a direct measure of food security: yields, irrigation, diets, trade and access also shape whether people are fed. The calculation pairs [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=IN) with [FAO-sourced arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=IN).",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "India's ratio is high in part because a large population is compared with a finite arable area. It is a broad indicator of population relative to a defined land-use class, not a direct measure of food security: yields, irrigation, diets, trade and access also shape whether people are fed. The calculation pairs [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=IN) with [FAO-sourced arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=IN).",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "India",
+        "ingest_source": "dataset/raw/curated/physiological-density.json",
+        "source_trace": {
+          "derivation_note": "people_per_km2_arable = 100 * population_people / arable_land_hectares, rounded to the nearest integer",
+          "method": "derived",
+          "original_value_text": "933",
+          "source_basis": "2023 World Bank World Development Indicators population divided by FAO-sourced arable area, converted from hectares to square kilometers.",
+          "source_locator": "2023 World Bank WDI API, IN: SP.POP.TOTL and AG.LND.ARBL.HA (release 2026-11-11)",
+          "source_unit": "people; hectares",
+          "source_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=IN&start=2023&end=2023",
+          "source_value_text": "1438069596 people / 154154699 hectares"
+        }
+      },
+      "hook": null,
+      "id": "obs:physiological-density:entity-physiological-density-india:2",
+      "name": "India",
+      "qualifiers": {
+        "arable_land_hectares": "154154699",
+        "arable_land_source": "https://api.worldbank.org/v2/country/IN/indicator/AG.LND.ARBL.HA?date=2023&format=json",
+        "data_year": "2023",
+        "population_people": "1438069596",
+        "population_source": "https://api.worldbank.org/v2/country/IN/indicator/SP.POP.TOTL?date=2023&format=json"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=IN&start=2023&end=2023",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-data-worldbank-org-indicator-ag-lnd-arbl-ha-locations-in-start-2023-end-2023",
+          "license_text": null,
+          "note": null,
+          "publisher": "data.worldbank.org",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "AG.LND.ARBL.HA",
+          "url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=IN&start=2023&end=2023"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-physiological-density-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/physiological-density.json",
+          "url": "repo://dataset/raw/curated/physiological-density.json"
+        }
+      ],
+      "summary_short": "India's ratio is high in part because a large population is compared with a finite arable area.",
+      "value": 933.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "The United Kingdom's population-per-arable-area value is much higher than its ordinary population density because the denominator excludes non-arable land. This ratio is not a food self-sufficiency score: trade, yields, diets and the distinction between arable fields and permanent pasture all matter. Inputs are [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=GB) and [FAO-sourced arable land](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=GB).",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "The United Kingdom's population-per-arable-area value is much higher than its ordinary population density because the denominator excludes non-arable land. This ratio is not a food self-sufficiency score: trade, yields, diets and the distinction between arable fields and permanent pasture all matter. Inputs are [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=GB) and [FAO-sourced arable land](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=GB).",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "United Kingdom",
+        "ingest_source": "dataset/raw/curated/physiological-density.json",
+        "source_trace": {
+          "derivation_note": "people_per_km2_arable = 100 * population_people / arable_land_hectares, rounded to the nearest integer",
+          "method": "derived",
+          "original_value_text": "1134",
+          "source_basis": "2023 World Bank World Development Indicators population divided by FAO-sourced arable area, converted from hectares to square kilometers.",
+          "source_locator": "2023 World Bank WDI API, GB: SP.POP.TOTL and AG.LND.ARBL.HA (release 2026-11-11)",
+          "source_unit": "people; hectares",
+          "source_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=GB&start=2023&end=2023",
+          "source_value_text": "68526000 people / 6043691.6 hectares"
+        }
+      },
+      "hook": null,
+      "id": "obs:physiological-density:entity-physiological-density-united-kingdom",
+      "name": "United Kingdom",
+      "qualifiers": {
+        "arable_land_hectares": "6043691.6",
+        "arable_land_source": "https://api.worldbank.org/v2/country/GB/indicator/AG.LND.ARBL.HA?date=2023&format=json",
+        "data_year": "2023",
+        "population_people": "68526000",
+        "population_source": "https://api.worldbank.org/v2/country/GB/indicator/SP.POP.TOTL?date=2023&format=json"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=GB&start=2023&end=2023",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-data-worldbank-org-indicator-ag-lnd-arbl-ha-locations-gb-start-2023-end-2023",
+          "license_text": null,
+          "note": null,
+          "publisher": "data.worldbank.org",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "AG.LND.ARBL.HA",
+          "url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=GB&start=2023&end=2023"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-physiological-density-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/physiological-density.json",
+          "url": "repo://dataset/raw/curated/physiological-density.json"
+        }
+      ],
+      "summary_short": "The United Kingdom's population-per-arable-area value is much higher than its ordinary population density because the denominator excludes non-arable land.",
+      "value": 1134.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Ireland's value is elevated because the arable-land series is narrower than the broader agricultural-land category, which also includes permanent pasture. This distinction matters where grassland is prominent: this is people per arable square kilometer, not people per square kilometer of all farmed land. See [population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=IE) and [FAO-sourced arable land](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=IE).",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Ireland's value is elevated because the arable-land series is narrower than the broader agricultural-land category, which also includes permanent pasture. This distinction matters where grassland is prominent: this is people per arable square kilometer, not people per square kilometer of all farmed land. See [population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=IE) and [FAO-sourced arable land](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=IE).",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Ireland",
+        "ingest_source": "dataset/raw/curated/physiological-density.json",
+        "source_trace": {
+          "derivation_note": "people_per_km2_arable = 100 * population_people / arable_land_hectares, rounded to the nearest integer",
+          "method": "derived",
+          "original_value_text": "1210",
+          "source_basis": "2023 World Bank World Development Indicators population divided by FAO-sourced arable area, converted from hectares to square kilometers.",
+          "source_locator": "2023 World Bank WDI API, IE: SP.POP.TOTL and AG.LND.ARBL.HA (release 2026-11-11)",
+          "source_unit": "people; hectares",
+          "source_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=IE&start=2023&end=2023",
+          "source_value_text": "5311538 people / 439000 hectares"
+        }
+      },
+      "hook": null,
+      "id": "obs:physiological-density:entity-physiological-density-ireland",
+      "name": "Ireland",
+      "qualifiers": {
+        "arable_land_hectares": "439000",
+        "arable_land_source": "https://api.worldbank.org/v2/country/IE/indicator/AG.LND.ARBL.HA?date=2023&format=json",
+        "data_year": "2023",
+        "population_people": "5311538",
+        "population_source": "https://api.worldbank.org/v2/country/IE/indicator/SP.POP.TOTL?date=2023&format=json"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=IE&start=2023&end=2023",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-data-worldbank-org-indicator-ag-lnd-arbl-ha-locations-ie-start-2023-end-2023",
+          "license_text": null,
+          "note": null,
+          "publisher": "data.worldbank.org",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "AG.LND.ARBL.HA",
+          "url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=IE&start=2023&end=2023"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-physiological-density-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/physiological-density.json",
+          "url": "repo://dataset/raw/curated/physiological-density.json"
+        }
+      ],
+      "summary_short": "Ireland's value is elevated because the arable-land series is narrower than the broader agricultural-land category that includes permanent pasture.",
+      "value": 1210.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Rwanda's high value reflects a dense population on a relatively small arable area. The ratio gives scale context but is not a direct measure of hunger, farm productivity or land degradation; those outcomes depend on conditions the two national totals do not capture. Its inputs are [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=RW) and [FAO-sourced arable-land data](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=RW).",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Rwanda's high value reflects a dense population on a relatively small arable area. The ratio gives scale context but is not a direct measure of hunger, farm productivity or land degradation; those outcomes depend on conditions the two national totals do not capture. Its inputs are [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=RW) and [FAO-sourced arable-land data](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=RW).",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Rwanda",
+        "ingest_source": "dataset/raw/curated/physiological-density.json",
+        "source_trace": {
+          "derivation_note": "people_per_km2_arable = 100 * population_people / arable_land_hectares, rounded to the nearest integer",
+          "method": "derived",
+          "original_value_text": "1245",
+          "source_basis": "2023 World Bank World Development Indicators population divided by FAO-sourced arable area, converted from hectares to square kilometers.",
+          "source_locator": "2023 World Bank WDI API, RW: SP.POP.TOTL and AG.LND.ARBL.HA (release 2026-11-11)",
+          "source_unit": "people; hectares",
+          "source_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=RW&start=2023&end=2023",
+          "source_value_text": "13954471 people / 1121000 hectares"
+        }
+      },
+      "hook": null,
+      "id": "obs:physiological-density:entity-physiological-density-rwanda:2",
+      "name": "Rwanda",
+      "qualifiers": {
+        "arable_land_hectares": "1121000",
+        "arable_land_source": "https://api.worldbank.org/v2/country/RW/indicator/AG.LND.ARBL.HA?date=2023&format=json",
+        "data_year": "2023",
+        "population_people": "13954471",
+        "population_source": "https://api.worldbank.org/v2/country/RW/indicator/SP.POP.TOTL?date=2023&format=json"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=RW&start=2023&end=2023",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-data-worldbank-org-indicator-ag-lnd-arbl-ha-locations-rw-start-2023-end-2023",
+          "license_text": null,
+          "note": null,
+          "publisher": "data.worldbank.org",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "AG.LND.ARBL.HA",
+          "url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=RW&start=2023&end=2023"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-physiological-density-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/physiological-density.json",
+          "url": "repo://dataset/raw/curated/physiological-density.json"
+        }
+      ],
+      "summary_short": "Rwanda's high value reflects a dense population on a relatively small arable area.",
+      "value": 1245.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "China's national ratio averages an enormous population over recorded arable land, while concealing sharp regional contrasts between densely settled farming plains and sparsely populated highlands and deserts. It should be read as a country-level comparison, not a local crowding estimate. The inputs are [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=CN) and [FAO-sourced arable land](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=CN).",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "China's national ratio averages an enormous population over recorded arable land, while concealing sharp regional contrasts between densely settled farming plains and sparsely populated highlands and deserts. It should be read as a country-level comparison, not a local crowding estimate. The inputs are [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=CN) and [FAO-sourced arable land](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=CN).",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "China",
+        "ingest_source": "dataset/raw/curated/physiological-density.json",
+        "source_trace": {
+          "derivation_note": "people_per_km2_arable = 100 * population_people / arable_land_hectares, rounded to the nearest integer",
+          "method": "derived",
+          "original_value_text": "1296",
+          "source_basis": "2023 World Bank World Development Indicators population divided by FAO-sourced arable area, converted from hectares to square kilometers.",
+          "source_locator": "2023 World Bank WDI API, CN: SP.POP.TOTL and AG.LND.ARBL.HA (release 2026-11-11)",
+          "source_unit": "people; hectares",
+          "source_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=CN&start=2023&end=2023",
+          "source_value_text": "1410710000 people / 108845565 hectares"
+        }
+      },
+      "hook": null,
+      "id": "obs:physiological-density:entity-physiological-density-china",
+      "name": "China",
+      "qualifiers": {
+        "arable_land_hectares": "108845565",
+        "arable_land_source": "https://api.worldbank.org/v2/country/CN/indicator/AG.LND.ARBL.HA?date=2023&format=json",
+        "data_year": "2023",
+        "population_people": "1410710000",
+        "population_source": "https://api.worldbank.org/v2/country/CN/indicator/SP.POP.TOTL?date=2023&format=json"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=CN&start=2023&end=2023",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-data-worldbank-org-indicator-ag-lnd-arbl-ha-locations-cn-start-2023-end-2023",
+          "license_text": null,
+          "note": null,
+          "publisher": "data.worldbank.org",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "AG.LND.ARBL.HA",
+          "url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=CN&start=2023&end=2023"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-physiological-density-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/physiological-density.json",
+          "url": "repo://dataset/raw/curated/physiological-density.json"
+        }
+      ],
+      "summary_short": "China's national ratio averages an enormous population over recorded arable land, while concealing sharp regional contrasts between densely settled farming plains and sparsely populated highlands and deserts.",
+      "value": 1296.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Vietnam's high ratio reflects a large population relative to recorded arable land, including intensively cultivated delta regions. The national figure compresses different landscapes into one quotient and should not be mistaken for the density of farm settlements or a measure of how much food each hectare produces. Inputs are [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=VN) and [FAO-sourced arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=VN).",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Vietnam's high ratio reflects a large population relative to recorded arable land, including intensively cultivated delta regions. The national figure compresses different landscapes into one quotient and should not be mistaken for the density of farm settlements or a measure of how much food each hectare produces. Inputs are [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=VN) and [FAO-sourced arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=VN).",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Vietnam",
+        "ingest_source": "dataset/raw/curated/physiological-density.json",
+        "source_trace": {
+          "derivation_note": "people_per_km2_arable = 100 * population_people / arable_land_hectares, rounded to the nearest integer",
+          "method": "derived",
+          "original_value_text": "1491",
+          "source_basis": "2023 World Bank World Development Indicators population divided by FAO-sourced arable area, converted from hectares to square kilometers.",
+          "source_locator": "2023 World Bank WDI API, VN: SP.POP.TOTL and AG.LND.ARBL.HA (release 2026-11-11)",
+          "source_unit": "people; hectares",
+          "source_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=VN&start=2023&end=2023",
+          "source_value_text": "100352192 people / 6728480 hectares"
+        }
+      },
+      "hook": null,
+      "id": "obs:physiological-density:entity-physiological-density-vietnam",
+      "name": "Vietnam",
+      "qualifiers": {
+        "arable_land_hectares": "6728480",
+        "arable_land_source": "https://api.worldbank.org/v2/country/VN/indicator/AG.LND.ARBL.HA?date=2023&format=json",
+        "data_year": "2023",
+        "population_people": "100352192",
+        "population_source": "https://api.worldbank.org/v2/country/VN/indicator/SP.POP.TOTL?date=2023&format=json"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=VN&start=2023&end=2023",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-data-worldbank-org-indicator-ag-lnd-arbl-ha-locations-vn-start-2023-end-2023",
+          "license_text": null,
+          "note": null,
+          "publisher": "data.worldbank.org",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "AG.LND.ARBL.HA",
+          "url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=VN&start=2023&end=2023"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-physiological-density-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/physiological-density.json",
+          "url": "repo://dataset/raw/curated/physiological-density.json"
+        }
+      ],
+      "summary_short": "Vietnam's high ratio reflects a large population relative to recorded arable land, including intensively cultivated delta regions.",
+      "value": 1491.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "The Netherlands combines a substantial population with a compact arable area, so its people-per-arable-area ratio is high. It remains a crude national quotient: intensive horticulture, imported food and high yields mean the figure cannot be read as a limit on how many people the land can support. Compare [population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=NL) with [FAO-sourced arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=NL).",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "The Netherlands combines a substantial population with a compact arable area, so its people-per-arable-area ratio is high. It remains a crude national quotient: intensive horticulture, imported food and high yields mean the figure cannot be read as a limit on how many people the land can support. Compare [population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=NL) with [FAO-sourced arable hectares](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=NL).",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Netherlands",
+        "ingest_source": "dataset/raw/curated/physiological-density.json",
+        "source_trace": {
+          "derivation_note": "people_per_km2_arable = 100 * population_people / arable_land_hectares, rounded to the nearest integer",
+          "method": "derived",
+          "original_value_text": "1772",
+          "source_basis": "2023 World Bank World Development Indicators population divided by FAO-sourced arable area, converted from hectares to square kilometers.",
+          "source_locator": "2023 World Bank WDI API, NL: SP.POP.TOTL and AG.LND.ARBL.HA (release 2026-11-11)",
+          "source_unit": "people; hectares",
+          "source_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=NL&start=2023&end=2023",
+          "source_value_text": "17877117 people / 1009000 hectares"
+        }
+      },
+      "hook": null,
+      "id": "obs:physiological-density:entity-physiological-density-netherlands",
+      "name": "Netherlands",
+      "qualifiers": {
+        "arable_land_hectares": "1009000",
+        "arable_land_source": "https://api.worldbank.org/v2/country/NL/indicator/AG.LND.ARBL.HA?date=2023&format=json",
+        "data_year": "2023",
+        "population_people": "17877117",
+        "population_source": "https://api.worldbank.org/v2/country/NL/indicator/SP.POP.TOTL?date=2023&format=json"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=NL&start=2023&end=2023",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-data-worldbank-org-indicator-ag-lnd-arbl-ha-locations-nl-start-2023-end-2023",
+          "license_text": null,
+          "note": null,
+          "publisher": "data.worldbank.org",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "AG.LND.ARBL.HA",
+          "url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=NL&start=2023&end=2023"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-physiological-density-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/physiological-density.json",
+          "url": "repo://dataset/raw/curated/physiological-density.json"
+        }
+      ],
+      "summary_short": "The Netherlands combines a substantial population with a compact arable area, so its people-per-arable-area ratio is high.",
+      "value": 1772.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Bangladesh's exceptionally high ratio reflects a very large population on a comparatively small arable base. This is a land-to-population comparison, not a measure of harvests, food availability, or how densely people live in cities. [World Bank population data](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=BD) and [FAO-sourced arable-land data](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=BD) supply the matched national totals.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Bangladesh's exceptionally high ratio reflects a very large population on a comparatively small arable base. This is a land-to-population comparison, not a measure of harvests, food availability, or how densely people live in cities. [World Bank population data](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=BD) and [FAO-sourced arable-land data](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=BD) supply the matched national totals.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Bangladesh",
         "ingest_source": "dataset/raw/curated/physiological-density.json",
         "source_trace": {
-          "derivation_note": "population / arable land",
+          "derivation_note": "people_per_km2_arable = 100 * population_people / arable_land_hectares, rounded to the nearest integer",
           "method": "derived",
-          "original_value_text": "5000",
-          "source_basis": "Population divided by arable land area.",
-          "source_unit": "people/km^2 arable",
-          "source_url": "https://en.wikipedia.org/wiki/Physiological_density",
-          "source_value_text": "~5,000"
+          "original_value_text": "2154",
+          "source_basis": "2023 World Bank World Development Indicators population divided by FAO-sourced arable area, converted from hectares to square kilometers.",
+          "source_locator": "2023 World Bank WDI API, BD: SP.POP.TOTL and AG.LND.ARBL.HA (release 2026-11-11)",
+          "source_unit": "people; hectares",
+          "source_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=BD&start=2023&end=2023",
+          "source_value_text": "171466990 people / 7958992 hectares"
         }
       },
       "hook": null,
       "id": "obs:physiological-density:entity-physiological-density-bangladesh",
       "name": "Bangladesh",
       "qualifiers": {
-        "measure": "people per km^2 arable"
+        "arable_land_hectares": "7958992",
+        "arable_land_source": "https://api.worldbank.org/v2/country/BD/indicator/AG.LND.ARBL.HA?date=2023&format=json",
+        "data_year": "2023",
+        "population_people": "171466990",
+        "population_source": "https://api.worldbank.org/v2/country/BD/indicator/SP.POP.TOTL?date=2023&format=json"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Physiological_density",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=BD&start=2023&end=2023",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-physiological-density",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-data-worldbank-org-indicator-ag-lnd-arbl-ha-locations-bd-start-2023-end-2023",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "data.worldbank.org",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Physiological density",
-          "url": "https://en.wikipedia.org/wiki/Physiological_density"
+          "title": "AG.LND.ARBL.HA",
+          "url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=BD&start=2023&end=2023"
         },
         {
           "id": "src:repo-dataset-raw-curated-physiological-density-json",
@@ -1211,8 +1191,138 @@
           "url": "repo://dataset/raw/curated/physiological-density.json"
         }
       ],
-      "summary_short": "Bangladesh is an extreme example of population pressure on farmland.",
-      "value": 5000.0,
+      "summary_short": "Bangladesh's exceptionally high ratio reflects a very large population on a comparatively small arable base.",
+      "value": 2154.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Japan's population is large relative to its recorded arable area, producing a high national ratio. The measure is not a claim that every inhabitant depends on a nearby field: it ignores food imports and farm productivity and compresses major regional differences into one number. Inputs are [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=JP) and [FAO-sourced arable land](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=JP).",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Japan's population is large relative to its recorded arable area, producing a high national ratio. The measure is not a claim that every inhabitant depends on a nearby field: it ignores food imports and farm productivity and compresses major regional differences into one number. Inputs are [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=JP) and [FAO-sourced arable land](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=JP).",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Japan",
+        "ingest_source": "dataset/raw/curated/physiological-density.json",
+        "source_trace": {
+          "derivation_note": "people_per_km2_arable = 100 * population_people / arable_land_hectares, rounded to the nearest integer",
+          "method": "derived",
+          "original_value_text": "3079",
+          "source_basis": "2023 World Bank World Development Indicators population divided by FAO-sourced arable area, converted from hectares to square kilometers.",
+          "source_locator": "2023 World Bank WDI API, JP: SP.POP.TOTL and AG.LND.ARBL.HA (release 2026-11-11)",
+          "source_unit": "people; hectares",
+          "source_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=JP&start=2023&end=2023",
+          "source_value_text": "124516650 people / 4044000 hectares"
+        }
+      },
+      "hook": null,
+      "id": "obs:physiological-density:entity-physiological-density-japan:2",
+      "name": "Japan",
+      "qualifiers": {
+        "arable_land_hectares": "4044000",
+        "arable_land_source": "https://api.worldbank.org/v2/country/JP/indicator/AG.LND.ARBL.HA?date=2023&format=json",
+        "data_year": "2023",
+        "population_people": "124516650",
+        "population_source": "https://api.worldbank.org/v2/country/JP/indicator/SP.POP.TOTL?date=2023&format=json"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=JP&start=2023&end=2023",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-data-worldbank-org-indicator-ag-lnd-arbl-ha-locations-jp-start-2023-end-2023",
+          "license_text": null,
+          "note": null,
+          "publisher": "data.worldbank.org",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "AG.LND.ARBL.HA",
+          "url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=JP&start=2023&end=2023"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-physiological-density-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/physiological-density.json",
+          "url": "repo://dataset/raw/curated/physiological-density.json"
+        }
+      ],
+      "summary_short": "Japan's population is large relative to its recorded arable area, producing a high national ratio.",
+      "value": 3079.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Egypt's ratio is high because arable land occupies only a small part of the country, concentrated mainly around the Nile and delta. The national average is not the density of those settlements; it divides the whole population by the measured arable area. The numerator and denominator come from [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=EG) and [FAO-sourced arable-land data](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=EG).",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Egypt's ratio is high because arable land occupies only a small part of the country, concentrated mainly around the Nile and delta. The national average is not the density of those settlements; it divides the whole population by the measured arable area. The numerator and denominator come from [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=EG) and [FAO-sourced arable-land data](https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=EG).",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Egypt",
+        "ingest_source": "dataset/raw/curated/physiological-density.json",
+        "source_trace": {
+          "derivation_note": "people_per_km2_arable = 100 * population_people / arable_land_hectares, rounded to the nearest integer",
+          "method": "derived",
+          "original_value_text": "3621",
+          "source_basis": "2023 World Bank World Development Indicators population divided by FAO-sourced arable area, converted from hectares to square kilometers.",
+          "source_locator": "2023 World Bank WDI API, EG: SP.POP.TOTL and AG.LND.ARBL.HA (release 2026-11-11)",
+          "source_unit": "people; hectares",
+          "source_url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=EG&start=2023&end=2023",
+          "source_value_text": "114535772 people / 3163000 hectares"
+        }
+      },
+      "hook": null,
+      "id": "obs:physiological-density:entity-physiological-density-egypt",
+      "name": "Egypt",
+      "qualifiers": {
+        "arable_land_hectares": "3163000",
+        "arable_land_source": "https://api.worldbank.org/v2/country/EG/indicator/AG.LND.ARBL.HA?date=2023&format=json",
+        "data_year": "2023",
+        "population_people": "114535772",
+        "population_source": "https://api.worldbank.org/v2/country/EG/indicator/SP.POP.TOTL?date=2023&format=json"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=EG&start=2023&end=2023",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-data-worldbank-org-indicator-ag-lnd-arbl-ha-locations-eg-start-2023-end-2023",
+          "license_text": null,
+          "note": null,
+          "publisher": "data.worldbank.org",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "AG.LND.ARBL.HA",
+          "url": "https://data.worldbank.org/indicator/AG.LND.ARBL.HA?locations=EG&start=2023&end=2023"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-physiological-density-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/physiological-density.json",
+          "url": "repo://dataset/raw/curated/physiological-density.json"
+        }
+      ],
+      "summary_short": "Egypt's ratio is high because arable land occupies only a small part of the country, concentrated mainly around the Nile and delta.",
+      "value": 3621.0,
       "value_type": "derived",
       "wikidata_qid": null
     }

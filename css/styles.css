@@ -1878,7 +1878,9 @@ select:focus {
     pointer-events: none;
     opacity: 0;
     transform: translateY(-10px);
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    /* Hidden tooltips are also invisible to Tab, so their links cannot take focus unseen. */
+    visibility: hidden;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s;
     z-index: var(--z-tooltip);
     max-width: 400px;
 }
@@ -1886,6 +1888,8 @@ select:focus {
 .tooltip.visible {
     opacity: 1;
     transform: translateY(0);
+    visibility: visible;
+    transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .tooltip-title {
@@ -1979,13 +1983,15 @@ select:focus {
     max-height: 90vh;
     z-index: 1;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 10px;
 }
 
 .image-modal-image {
     max-width: 100%;
-    max-height: 90vh;
+    max-height: 80vh;
     width: auto;
     height: auto;
     object-fit: contain;
@@ -2014,6 +2020,22 @@ select:focus {
     z-index: 2;
 }
 
+.image-modal-caption {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    max-width: min(720px, 90vw); text-align: center; color: rgba(255, 255, 255, 0.92);
+    font-size: 0.9rem; line-height: 1.4;
+}
+.image-modal-caption[hidden] { display: none; }
+.image-modal-caption__credit {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 14px;
+    color: rgba(255, 255, 255, 0.62); font-size: 0.78rem;
+}
+.image-modal-caption a { color: #8ab4ff; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgba(255, 255, 255, 0.35); }
+.image-modal-caption a:hover { color: #b3cdff; }
+.image-modal-caption a:visited { color: #c9b4f5; }
+.image-modal-caption__source { display: inline-flex; text-decoration: none !important; }
+.image-modal-caption__source svg { width: 14px; height: 14px; }
+
 .image-modal-close:hover {
     background: rgba(255, 255, 255, 0.3);
     border-color: rgba(255, 255, 255, 0.8);
@@ -2028,49 +2050,68 @@ select:focus {
     font-family: inherit;
 }
 
+/* A value with other units: a chevron beside it opens them in a list just below (js/script.js). */
 .unit-value-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     width: fit-content;
     max-width: 100%;
-    cursor: help;
-    text-decoration: underline dotted;
-    text-underline-offset: 4px;
+    cursor: pointer;
 }
-.unit-value-trigger:focus-visible {
-    outline: 2px solid var(--accent-color);
-    outline-offset: 3px;
-}
-.unit-conversions-popover {
-    position: fixed;
-    z-index: 5000;
-    width: min(340px, calc(100vw - 16px));
-    max-height: min(48dvh, 360px);
-    overflow-y: auto;
-    padding: 12px 14px;
-    color: var(--text-primary);
-    background: var(--bg-primary);
-    border: 1px solid var(--border-color);
+.unit-toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
     border-radius: var(--radius-sm);
-    font-size: 0.85rem;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background var(--motion-fast) var(--ease), color var(--motion-fast) var(--ease);
+}
+.unit-value-trigger:hover .unit-toggle, .unit-toggle[aria-expanded='true'] {
+    color: var(--accent-color);
+    background: color-mix(in srgb, var(--accent-color) 14%, transparent);
+}
+.unit-toggle:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 1px; }
+.unit-toggle svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: rotate var(--motion) var(--ease);
+}
+.unit-toggle[aria-expanded='true'] svg { rotate: 90deg; }
+.unit-list {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 6px 14px;
+    margin: 4px 0 12px;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    /* A light tint, so a glass card's backdrop still shows through. */
+    background: color-mix(in srgb, var(--bg-secondary) 30%, transparent);
+    font-size: var(--text-sm);
     line-height: 1.35;
     user-select: text;
     -webkit-user-select: text;
 }
-.unit-conversions-popover strong {
-    display: block;
-    margin-bottom: 7px;
-}
-.unit-conversions-popover__row {
-    display: flex;
-    justify-content: space-between;
-    gap: 14px;
-    padding: 5px 0;
-    border-top: 1px solid var(--border-color);
-}
-.unit-conversions-popover__row span:last-child {
-    color: var(--accent-color);
-    text-align: right;
-    white-space: nowrap;
-}
+.unit-list[hidden] { display: none; }
+.unit-list__value { color: var(--text-primary); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.unit-list__name { color: var(--text-secondary); }
+/* Precision rows above the other units: every digit (spanning the list), then the uncertainties. */
+.unit-precision__full { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 1px; margin-bottom: 2px; }
+.unit-precision__digits { font-family: MJXZERO, MJXTEX, 'Times New Roman', serif; font-size: 1.12em; color: var(--text-primary); overflow-wrap: anywhere; line-height: 1.35; }
+.unit-precision__rule { grid-column: 1 / -1; height: 1px; margin: 4px 0; background: var(--border-color); opacity: 0.7; }
 
 .tooltip-description {
     color: var(--text-secondary);

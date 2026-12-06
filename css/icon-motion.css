@@ -1,0 +1,110 @@
+/* Icon motion for the Lucide icons (js/icons.js). Hover hints at what a click does and springs back;
+   a click (.is-clicked, set by js/icons.js for a moment) shows what changed. Hover needs a mouse, and
+   all of it stays still under reduced motion. Parts are picked by their order in the Lucide icon. */
+svg[data-lucide], svg[data-lucide] > * {
+    transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 160ms ease;
+}
+svg[data-lucide] > * { transform-box: fill-box; transform-origin: center; }
+svg[data-lucide] { --motion-in: 420ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :is(button, a, [role="button"], [role="radio"]):not(:disabled):hover {
+        /* Arrows lean the way they go. */
+        & svg[data-lucide="chevron-left"] { transform: translateX(-2px); }
+        & svg[data-lucide="chevron-right"] { transform: translateX(2px); }
+        & svg[data-lucide="chevron-up"] { transform: translateY(-2px); }
+        & svg[data-lucide="x"] { transform: rotate(90deg); }
+        & svg[data-lucide="plus"] { transform: rotate(90deg) scale(1.1); }
+        & svg[data-lucide="minus"] { transform: scaleX(1.2); }
+        & svg[data-lucide="zoom-in"] { transform: rotate(-10deg) scale(1.08); }
+        & svg[data-lucide="zoom-out"] { transform: rotate(10deg) scale(0.94); }
+        & svg[data-lucide="house"] > :first-child { transform: translateY(-1px); }
+
+        /* Panels: the divider moves the way the panel would. */
+        & svg[data-lucide="panel-left"] > :nth-child(2) { transform: translateX(2px); }
+        & svg[data-lucide="panel-right"] > :nth-child(2) { transform: translateX(-2px); }
+        & svg[data-lucide="panel-left-dashed"] > :not(:first-child) { opacity: 0.35; }
+        & svg[data-lucide="picture-in-picture-2"] > :nth-child(2) { transform: translate(-1.5px, -1.5px); }
+        & svg[data-lucide="external-link"] > :is(:nth-child(1), :nth-child(2)) { transform: translate(2px, -2px); }
+
+        /* View controls. */
+        & svg[data-lucide="maximize"] > :nth-child(1) { transform: translate(-1px, -1px); }
+        & svg[data-lucide="maximize"] > :nth-child(2) { transform: translate(1px, -1px); }
+        & svg[data-lucide="maximize"] > :nth-child(3) { transform: translate(-1px, 1px); }
+        & svg[data-lucide="maximize"] > :nth-child(4) { transform: translate(1px, 1px); }
+        & svg[data-lucide="minimize"] > :nth-child(1) { transform: translate(1px, 1px); }
+        & svg[data-lucide="minimize"] > :nth-child(2) { transform: translate(-1px, 1px); }
+        & svg[data-lucide="minimize"] > :nth-child(3) { transform: translate(1px, -1px); }
+        & svg[data-lucide="minimize"] > :nth-child(4) { transform: translate(-1px, -1px); }
+        & svg[data-lucide="locate-fixed"] > :nth-child(1) { transform: translateX(1.5px); }
+        & svg[data-lucide="locate-fixed"] > :nth-child(2) { transform: translateX(-1.5px); }
+        & svg[data-lucide="locate-fixed"] > :nth-child(3) { transform: translateY(1.5px); }
+        & svg[data-lucide="locate-fixed"] > :nth-child(4) { transform: translateY(-1.5px); }
+        & svg[data-lucide="sliders-horizontal"] > :nth-child(3) { transform: translateX(-3px); }
+        & svg[data-lucide="sliders-horizontal"] > :nth-child(8) { transform: translateX(3px); }
+        & svg[data-lucide="sliders-horizontal"] > :nth-child(4) { transform: translateX(-2px); }
+        & svg[data-lucide="target"] > :nth-child(2) { transform: scale(1.18); }
+        & svg[data-lucide="target"] > :nth-child(3) { transform: scale(0.7); }
+        & svg[data-lucide="chart-line"] > :nth-child(2) { animation: icon-draw 520ms ease-out; }
+        & svg[data-lucide="info"] > :nth-child(3),
+        & svg[data-lucide="circle-question-mark"] > :not(:first-child) { transform: translateY(-1.5px); }
+
+        /* Options and links. */
+        & svg[data-lucide="sun"] { transform: rotate(45deg); }
+        & svg[data-lucide="moon"] { transform: rotate(-18deg); }
+        & svg[data-lucide="monitor"] { transform: translateY(-1px); }
+        & svg[data-lucide="volume-2"] > :nth-child(2) { transform: translateX(1px); }
+        & svg[data-lucide="volume-2"] > :nth-child(3) { transform: translateX(2px); }
+        & svg[data-lucide="volume-x"] > :not(:first-child) { transform: rotate(90deg); }
+        & svg[data-lucide="music"] { transform: rotate(-10deg) translateY(-1px); }
+        & svg[data-lucide="pencil"] { transform: rotate(-12deg) translate(-1px, -1px); }
+        & svg[data-lucide="link"] { transform: rotate(-25deg); }
+        & svg[data-lucide="link"] > :nth-child(1) { transform: translate(1px, -1px); }
+        & svg[data-lucide="link"] > :nth-child(2) { transform: translate(-1px, 1px); }
+        & svg[data-lucide="message-square"] { transform: rotate(-8deg) scale(1.06); }
+        & svg[data-lucide="code"] > :nth-child(1) { transform: translateX(2px); }
+        & svg[data-lucide="code"] > :nth-child(2) { transform: translateX(-2px); }
+        & svg[data-lucide="coffee"] > :is(:nth-child(1), :nth-child(2), :nth-child(4)) { transform: translateY(-1.5px); opacity: 0.5; }
+        & svg[data-lucide="keyboard"] { transform: translateY(1px); }
+    }
+}
+
+/* A pressed button's icon does not also ease into its hover pose (an icon swapped by the click
+   would otherwise play its hover motion as well): one motion per click. */
+.is-clicked svg[data-lucide], .is-clicked svg[data-lucide] > * { transition: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Clicks: what changed. A new icon (fullscreen) arrives with its own motion. */
+    .is-clicked svg[data-lucide="chevron-left"] { animation: icon-push-left 360ms ease-out; }
+    .is-clicked svg[data-lucide="chevron-right"] { animation: icon-push-right 360ms ease-out; }
+    .is-clicked svg[data-lucide="panel-left"] > :nth-child(2) { animation: icon-divider 460ms var(--motion-in); }
+    .is-clicked svg[data-lucide="panel-right"] > :nth-child(2) { animation: icon-divider-right 460ms var(--motion-in); }
+    /* The pin has no hover or click motion of its own: tilting upright as it pins is enough. */
+    .is-clicked svg[data-lucide="picture-in-picture-2"] > :nth-child(2) { animation: icon-pop 420ms var(--motion-in); }
+    .is-clicked svg[data-lucide="external-link"] > :is(:nth-child(1), :nth-child(2)) { animation: icon-launch 480ms ease-out; }
+    .is-clicked svg:is([data-lucide="maximize"], [data-lucide="minimize"]) { animation: icon-swap 420ms var(--motion-in); }
+    .is-clicked svg[data-lucide="locate-fixed"] > :nth-child(5) { animation: icon-ping 520ms ease-out; }
+    .is-clicked svg[data-lucide="target"] > :nth-child(1) { animation: icon-ping 520ms ease-out; }
+    .is-clicked svg[data-lucide="chart-line"] > :nth-child(2) { animation: icon-draw 520ms ease-out; }
+    .is-clicked svg:is([data-lucide="plus"], [data-lucide="minus"], [data-lucide="house"]) { animation: icon-pop 360ms var(--motion-in); }
+    .is-clicked svg[data-lucide="sun"] { animation: icon-spin 600ms var(--motion-in); }
+    .is-clicked svg[data-lucide="moon"] { animation: icon-swing 600ms ease-out; }
+    .is-clicked svg:is([data-lucide="volume-2"], [data-lucide="volume-x"], [data-lucide="monitor"], [data-lucide="panel-left-dashed"]) { animation: icon-pop 360ms var(--motion-in); }
+
+    /* Toasts: the check draws itself, warnings give one shake. */
+    .app-toast svg[data-lucide="check"] > * { animation: icon-draw 420ms ease-out 80ms backwards; }
+    .app-toast svg:is([data-lucide="circle-alert"], [data-lucide="triangle-alert"]) { animation: icon-shake 420ms ease-out 80ms; }
+}
+
+@keyframes icon-push-left { 40% { transform: translateX(-4px); } }
+@keyframes icon-push-right { 40% { transform: translateX(4px); } }
+@keyframes icon-divider { from { transform: translateX(-5px); } }
+@keyframes icon-divider-right { from { transform: translateX(5px); } }
+@keyframes icon-pop { from { transform: scale(0.6); } }
+@keyframes icon-launch { 45% { transform: translate(4px, -4px); opacity: 0; } 46% { transform: translate(-3px, 3px); opacity: 0; } }
+@keyframes icon-swap { from { transform: scale(0.5) rotate(-90deg); opacity: 0; } }
+@keyframes icon-ping { from { transform: scale(0.6); } 60% { transform: scale(1.15); } }
+@keyframes icon-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes icon-spin { from { transform: rotate(-90deg); } }
+@keyframes icon-swing { 30% { transform: rotate(-30deg); } 65% { transform: rotate(12deg); } }
+@keyframes icon-shake { 25% { transform: translateX(-2px); } 50% { transform: translateX(2px); } 75% { transform: translateX(-1px); } }

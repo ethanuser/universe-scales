@@ -4,4 +4,4 @@ item_name: Earth surface area
 content_status: curated
 ---
 
-Earth's surface sounds abstract until you remember that most of it is ocean. The total is planetary, but the land humans actually occupy is only a comparatively thin fraction of the whole shell.
+Most of Earth's roughly 510 million square kilometers are ocean. A globe makes that easy to miss when you look at one hemisphere or compare places on a map that enlarges high latitudes. An [equal-area projection](https://doi.org/10.1080/13658816.2018.1504949) preserves the share occupied by each region: it changes shapes, not how much of the planet they cover.

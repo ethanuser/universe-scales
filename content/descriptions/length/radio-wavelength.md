@@ -1,8 +1,8 @@
 ---
 dimension: length
 item_name: Radio Wavelength
-summary_short: The free-space wavelength of a 100 MHz FM broadcast signal.
+summary_short: "A 100 megahertz radio wave covers about three meters in one oscillation."
 content_status: curated
 ---
 
-At 100 MHz, a radio wave travels about three meters during one oscillation: $\lambda=c/f$. This is a familiar point inside the US FM broadcast band, which extends from 88 to 108 MHz. An antenna need not be three meters long; designs often use fractions of the wavelength and depend on surrounding conductors. The marker represents one example frequency, while radio wavelengths span many orders of magnitude. [The FM band is specified in federal regulations](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-C/part-73/subpart-H/section-73.201).
+A 100 megahertz radio wave covers about three meters in one oscillation. The frequency lies near the middle of the FM broadcast band in the United States. A simple [half-wave dipole](https://www.arrl.org/antennas) made for that frequency is on the order of one and a half meters from tip to tip. Radio wavelength helps set the physical dimensions of an antenna.

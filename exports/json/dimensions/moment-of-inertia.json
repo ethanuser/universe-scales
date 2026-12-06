@@ -2,20 +2,23 @@
   "base_unit": "kilogram_square_meters",
   "coverage_report": {
     "bin_count": 24,
-    "candidate_count": 39,
-    "candidate_shortfall_to_preferred_target": 11,
-    "empty_bin_count": 14,
+    "candidate_count": 42,
+    "candidate_shortfall_to_preferred_target": 8,
+    "duplicate_candidate_count": 0,
+    "empty_bin_count": 9,
     "preferred_max_items": 80,
     "preferred_target_items": 50,
+    "raw_candidate_count": 42,
     "required_min_items": 24,
-    "selected_count": 39,
-    "selected_primary_count": 10,
-    "selected_secondary_count": 29,
+    "selected_count": 42,
+    "selected_primary_count": 15,
+    "selected_secondary_count": 27,
     "selected_shortfall_to_required_min": 0,
     "source_class_distribution": {
-      "secondary_reference": 39
+      "official_dataset": 5,
+      "secondary_reference": 37
     },
-    "target_selected_count": 39
+    "target_selected_count": 42
   },
   "description_format": "markdown",
   "dimension": "moment-of-inertia",
@@ -26,43 +29,48 @@
   "items": [
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A tiny dust mote has an almost negligible rotational inertia.",
+      "content_status": "curated",
+      "description": "A mineral grain only ten micrometers across has very little mass, and even its outer surface lies close to the spin axis. For grains of the same material and shape, doubling the diameter gives eight times the mass and puts that mass twice as far out. Together those changes give 32 times the [moment of inertia](https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A tiny dust mote has an almost negligible rotational inertia.",
+      "description_medium": "A mineral grain only ten micrometers across has very little mass, and even its outer surface lies close to the spin axis. For grains of the same material and shape, doubling the diameter gives eight times the mass and puts that mass twice as far out. Together those changes give 32 times the [moment of inertia](https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy).",
       "display_status": "display",
       "facts": {
         "canonical_name": "Dust mote sphere",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "1e-24",
-          "source_basis": "Order-of-magnitude tiny-particle rotational inertia.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Dust",
-          "source_value_text": "1e-24 kg*m^2"
+          "derivation_note": "I = (2/5)mr\u00b2, with m = (4/3)\u03c0\u03c1r\u00b3 and r = 5 \u00b5m. Unrounded I \u2248 1.3614e-23 kg*m^2.",
+          "method": "derived",
+          "original_value_text": "1.4e-23",
+          "source_basis": "Homogeneous sphere at 2.6 g/cm\u00b3, the midpoint of the supplier's solid density range.",
+          "source_locator": "A2 Fine Test Dust particle-size distribution and supplier safety data sheet, section 9",
+          "source_unit": "\u00b5m; g/cm\u00b3",
+          "source_url": "https://www.powdertechnologyinc.com/product/iso-12103-1-a2-fine-test-dust/",
+          "source_value_text": "10 \u00b5m selected particle diameter, 2.5\u20132.7 g/cm\u00b3 solid density range"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:entity-dust-mote-moi",
       "name": "Dust mote sphere",
-      "qualifiers": {},
+      "qualifiers": {
+        "density_reference": "https://www.powdertechnologyinc.com/wp-content/uploads/2023/12/SDS.Arizona-Test-Dust.20-May-2020-US-version.pdf",
+        "measurement": "Any diameter through the center"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Dust",
+      "source": "https://www.powdertechnologyinc.com/product/iso-12103-1-a2-fine-test-dust/",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-dust",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-powdertechnologyinc-com-product-iso-12103-1-a2-fine-test-dust",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.powdertechnologyinc.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Dust",
-          "url": "https://en.wikipedia.org/wiki/Dust"
+          "title": "iso-12103-1-a2-fine-test-dust",
+          "url": "https://www.powdertechnologyinc.com/product/iso-12103-1-a2-fine-test-dust/"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -76,51 +84,177 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "A tiny dust mote has an almost negligible rotational inertia.",
-      "value": 1e-24,
-      "value_type": "measured",
+      "summary_short": "A spherical estimate for one 10-micrometer mineral dust grain.",
+      "value": 1.4e-23,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A ping-pong ball is a very light thin shell with tiny rotational inertia.",
+      "content_status": "curated",
+      "description": "A single grain of beach sand is small enough to blow away in a gust. But a quarter-millimeter grain has roughly ten million times the [spin inertia](https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy) of the ten-micrometer mineral dust grain here, even though both are made of similarly dense material. The larger grain contains more material and carries it farther from the axis.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A ping-pong ball is a very light thin shell with tiny rotational inertia.",
+      "description_medium": "A single grain of beach sand is small enough to blow away in a gust. But a quarter-millimeter grain has roughly ten million times the [spin inertia](https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy) of the ten-micrometer mineral dust grain here, even though both are made of similarly dense material. The larger grain contains more material and carries it farther from the axis.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Grain of beach sand",
+        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
+        "source_trace": {
+          "derivation_note": "I = (2/5)mr\u00b2, where m = (4/3)\u03c0\u03c1r\u00b3. Using r = 0.125 mm gives about 1.355e-16 kg*m^2.",
+          "method": "derived",
+          "original_value_text": "1.4e-16",
+          "source_basis": "One spherical quartz grain at 0.250 mm diameter, chosen at the low end of the reported surf-zone median sizes.",
+          "source_locator": "USGS report 2012-1234, Methods, quartz sand in the modeled Gulf Coast surf zone",
+          "source_unit": "mm; kg/m\u00b3",
+          "source_url": "https://pubs.usgs.gov/of/2012/1234/methods.html",
+          "source_value_text": "0.250\u20130.500 mm median diameters and approximately 2650 kg/m\u00b3 material density"
+        }
+      },
+      "hook": null,
+      "id": "obs:moment-of-inertia:scenario-moment-of-inertia-quartz-beach-sand-grain",
+      "name": "Grain of beach sand",
+      "qualifiers": {
+        "measurement": "Any diameter through the center"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://pubs.usgs.gov/of/2012/1234/methods.html",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-pubs-usgs-gov-of-2012-1234-methods-html",
+          "license_text": null,
+          "note": null,
+          "publisher": "pubs.usgs.gov",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "methods.html",
+          "url": "https://pubs.usgs.gov/of/2012/1234/methods.html"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/moment-of-inertia.json",
+          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
+        }
+      ],
+      "summary_short": "A spherical estimate for a quarter-millimeter quartz sand grain.",
+      "value": 1.4e-16,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Small raindrops are almost round because [surface tension](https://www.usgs.gov/water-science-school/science/surface-tension-and-water) holds them together as air flows past. A drop this size is far easier to set into rotation than a ping-pong ball, because it carries so little water. Its mass stays within a fraction of a millimeter of the spin axis.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Small raindrops are almost round because [surface tension](https://www.usgs.gov/water-science-school/science/surface-tension-and-water) holds them together as air flows past. A drop this size is far easier to set into rotation than a ping-pong ball, because it carries so little water. Its mass stays within a fraction of a millimeter of the spin axis.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Small raindrop",
+        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
+        "source_trace": {
+          "derivation_note": "I = (2/5)mr\u00b2, where m = (4/3)\u03c0\u03c1r\u00b3. At r = 0.4 mm and \u03c1 \u2248 1000 kg/m\u00b3, I \u2248 1.72e-14 kg*m^2.",
+          "method": "derived",
+          "original_value_text": "1.7e-14",
+          "source_basis": "Homogeneous-sphere estimate for a small drop in NASA's rounded regime. The estimate uses the drop shape at an instant.",
+          "source_locator": "NASA GPM, The Anatomy of a Raindrop, roughly round drops smaller than 1 mm",
+          "source_unit": "mm; g/cm\u00b3",
+          "source_url": "https://gpm.nasa.gov/science/anatomy-of-a-raindrop",
+          "source_value_text": "0.8 mm chosen diameter and 1 g/cm\u00b3 approximate water density"
+        }
+      },
+      "hook": null,
+      "id": "obs:moment-of-inertia:scenario-moment-of-inertia-small-raindrop",
+      "name": "Small raindrop",
+      "qualifiers": {
+        "density_reference": "https://www.usgs.gov/water-science-school/science/water-density",
+        "measurement": "Any diameter through the center"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://gpm.nasa.gov/science/anatomy-of-a-raindrop",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-gpm-nasa-gov-science-anatomy-of-a-raindrop",
+          "license_text": null,
+          "note": null,
+          "publisher": "NASA",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "anatomy-of-a-raindrop",
+          "url": "https://gpm.nasa.gov/science/anatomy-of-a-raindrop"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/moment-of-inertia.json",
+          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
+        }
+      ],
+      "summary_short": "A spin-inertia estimate for a nearly spherical raindrop under a millimeter across.",
+      "value": 1.7e-14,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Almost all the mass of a ping-pong ball is in its thin plastic wall. Even with its mass spread around the outside, the ball is so light that a brushing stroke can set it spinning rapidly. That spin changes the airflow and can bend the ball's flight through the [Magnus effect](https://www.sciencedirect.com/science/article/pii/S1877705816306440).",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Almost all the mass of a ping-pong ball is in its thin plastic wall. Even with its mass spread around the outside, the ball is so light that a brushing stroke can set it spinning rapidly. That spin changes the airflow and can bend the ball's flight through the [Magnus effect](https://www.sciencedirect.com/science/article/pii/S1877705816306440).",
       "display_status": "display",
       "facts": {
         "canonical_name": "Ping-pong ball",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "derivation_note": "I = 2/3 m r^2",
+          "derivation_note": "I = (2/3)mr\u00b2, using m = 0.0027 kg and r = 0.020 m.",
           "method": "derived",
           "original_value_text": "7.2e-07",
-          "source_basis": "Thin-shell estimate for a table-tennis ball.",
-          "source_unit": "geometry",
-          "source_url": "https://en.wikipedia.org/wiki/Table_tennis_ball",
-          "source_value_text": "2.7 g, 20 mm radius"
+          "source_basis": "Uniform thin spherical shell at the regulation mass and diameter.",
+          "source_locator": "ITTF Laws of Table Tennis, \u00a7\u00a72.3.1\u20132.3.3",
+          "source_unit": "g; mm",
+          "source_url": "https://documents.ittf.sport/sites/default/files/public/2026-02/2026_Statutes_v1_consolidated_clean.pdf",
+          "source_value_text": "2.7 g mass and 40 mm diameter"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:entity-ping-pong-ball-moi",
       "name": "Ping-pong ball",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "Any diameter through the center"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Table_tennis_ball",
+      "source": "https://documents.ittf.sport/sites/default/files/public/2026-02/2026_Statutes_v1_consolidated_clean.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-table-tennis-ball",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-documents-ittf-sport-sites-default-files-public-2026-02-2026-statutes-v1-consolidated-clean-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "documents.ittf.sport",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Table tennis ball",
-          "url": "https://en.wikipedia.org/wiki/Table_tennis_ball"
+          "title": "2026 Statutes v1 consolidated clean.pdf",
+          "url": "https://documents.ittf.sport/sites/default/files/public/2026-02/2026_Statutes_v1_consolidated_clean.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -134,108 +268,54 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "A ping-pong ball is a very light thin shell with tiny rotational inertia.",
+      "summary_short": "The thin plastic shell gives a regulation table-tennis ball very little rotational inertia.",
       "value": 7.2e-07,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A hard-drive platter is in the few-micro kilogram-square-meter regime.",
+      "content_status": "curated",
+      "description": "A golf ball and a ping-pong ball are nearly the same size, but the golf ball takes roughly twelve times as much [torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque) to spin up at the same rate. Its much greater mass more than makes up for its mass being spread through the interior. In a real golf ball, the densities of the core and surrounding layers also affect the spin inertia.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A hard-drive platter is in the few-micro kilogram-square-meter regime.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Hard-drive platter",
-        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "7e-06",
-          "source_basis": "Representative platter moment of inertia.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Hard_disk_drive",
-          "source_value_text": "7e-6 kg*m^2"
-        }
-      },
-      "hook": null,
-      "id": "obs:moment-of-inertia:entity-hdd-platter-moi",
-      "name": "Hard-drive platter",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Hard_disk_drive",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-hard-disk-drive",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Hard disk drive",
-          "url": "https://en.wikipedia.org/wiki/Hard_disk_drive"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/moment-of-inertia.json",
-          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
-        }
-      ],
-      "summary_short": "A hard-drive platter is in the few-micro kilogram-square-meter regime.",
-      "value": 7e-06,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "A golf ball is compact enough that its inertia stays in the micro scale.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "A golf ball is compact enough that its inertia stays in the micro scale.",
+      "description_medium": "A golf ball and a ping-pong ball are nearly the same size, but the golf ball takes roughly twelve times as much [torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque) to spin up at the same rate. Its much greater mass more than makes up for its mass being spread through the interior. In a real golf ball, the densities of the core and surrounding layers also affect the spin inertia.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Golf ball",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "derivation_note": "I = 2/5 m r^2",
+          "derivation_note": "I = (2/5)mr\u00b2, with r = 42.67 mm / 2. The rule limits define the example and do not bound all ball inertias.",
           "method": "derived",
-          "original_value_text": "8.37437097e-06",
-          "source_basis": "Solid-sphere estimate for a golf ball.",
-          "source_unit": "geometry",
-          "source_url": "https://en.wikipedia.org/wiki/Golf_ball",
-          "source_value_text": "45.93 g, 21.35 mm radius"
+          "original_value_text": "8.36e-06",
+          "source_basis": "Uniform-sphere estimate using the rule limits as a reference geometry.",
+          "source_locator": "USGA and R&A Golf Ball Weight and Size Test Protocol, weight and size limits",
+          "source_unit": "g; mm",
+          "source_url": "https://www.usga.org/content/dam/usga/pdf/Equipment/TPX3008-GolfBallWeightSizeTestProtocol.pdf",
+          "source_value_text": "45.93 g maximum mass and 42.67 mm minimum diameter"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:entity-golf-ball-moi",
       "name": "Golf ball",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "Any diameter through the center"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Golf_ball",
+      "source": "https://www.usga.org/content/dam/usga/pdf/Equipment/TPX3008-GolfBallWeightSizeTestProtocol.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-golf-ball",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-usga-org-content-dam-usga-pdf-equipment-tpx3008-golfballweightsizetestprotocol-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.usga.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Golf ball",
-          "url": "https://en.wikipedia.org/wiki/Golf_ball"
+          "title": "TPX3008-GolfBallWeightSizeTestProtocol.pdf",
+          "url": "https://www.usga.org/content/dam/usga/pdf/Equipment/TPX3008-GolfBallWeightSizeTestProtocol.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -249,50 +329,55 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "A golf ball is compact enough that its inertia stays in the micro scale.",
-      "value": 8.37437097e-06,
+      "summary_short": "A golf ball modeled as a uniform sphere at the rulebook mass and diameter limits.",
+      "value": 8.36e-06,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A compact disc is a familiar small rigid-body moment-of-inertia reference.",
+      "content_status": "curated",
+      "description": "A hard drive's motor spins a stack of thin platters so the read head can reach data on their surfaces. The outer band of each platter contributes more [rotational inertia](https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy) per gram than the glass by the spindle. This estimate is for one glass platter. A drive with several platters must spin up all of them together.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A compact disc is a familiar small rigid-body moment-of-inertia reference.",
+      "description_medium": "A hard drive's motor spins a stack of thin platters so the read head can reach data on their surfaces. The outer band of each platter contributes more [rotational inertia](https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy) per gram than the glass by the spindle. This estimate is for one glass platter. A drive with several platters must spin up all of them together.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "CD about its center",
+        "canonical_name": "Hard-drive platter",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "1e-05",
-          "source_basis": "Representative CD moment of inertia.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Compact_disc",
-          "source_value_text": "1e-5 kg*m^2"
+          "derivation_note": "m = \u03c0\u03c1t(R\u00b2 \u2212 r\u00b2) \u2248 17.66 g. I = m(R\u00b2 + r\u00b2)/2 \u2248 2.131e-05 kg*m^2.",
+          "method": "derived",
+          "original_value_text": "2.1e-05",
+          "source_basis": "One uniform glass annulus at the 2.55 g/cm\u00b3 midpoint. The thin recording coating and spindle are excluded.",
+          "source_locator": "Description, example 95 mm glass substrate; density interval from WO2015033800A1",
+          "source_unit": "mm; g/cm\u00b3",
+          "source_url": "https://patents.google.com/patent/WO2003024664A2/en",
+          "source_value_text": "95 mm outer diameter, 25 mm bore, 1.05 mm thickness, 2.49\u20132.61 g/cm\u00b3 glass density"
         }
       },
       "hook": null,
-      "id": "obs:moment-of-inertia:entity-cd-moi",
-      "name": "CD about its center",
-      "qualifiers": {},
+      "id": "obs:moment-of-inertia:entity-hdd-platter-moi",
+      "name": "Hard-drive platter",
+      "qualifiers": {
+        "density_reference": "https://patents.google.com/patent/WO2015033800A1/en",
+        "measurement": "Central axis perpendicular to the disk face"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Compact_disc",
+      "source": "https://patents.google.com/patent/WO2003024664A2/en",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-compact-disc",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-patents-google-com-patent-wo2003024664a2-en",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "patents.google.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Compact disc",
-          "url": "https://en.wikipedia.org/wiki/Compact_disc"
+          "title": "en",
+          "url": "https://patents.google.com/patent/WO2003024664A2/en"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -306,108 +391,54 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "A compact disc is a familiar small rigid-body moment-of-inertia reference.",
-      "value": 1e-05,
-      "value_type": "measured",
+      "summary_short": "A single glass recording platter spun about the drive spindle.",
+      "value": 2.1e-05,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A yo-yo stores rotational energy with a small but tangible moment of inertia.",
+      "content_status": "curated",
+      "description": "At the bottom of the string, a yo-yo can keep spinning in place, a trick known as sleeping. The Da Vinci design puts stainless steel at the rim, where extra mass adds more [rotational inertia](https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy) per gram than it would at the axle. The plotted estimate uses a uniform disk as a reference for a toy of the same size and weight.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A yo-yo stores rotational energy with a small but tangible moment of inertia.",
+      "description_medium": "At the bottom of the string, a yo-yo can keep spinning in place, a trick known as sleeping. The Da Vinci design puts stainless steel at the rim, where extra mass adds more [rotational inertia](https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy) per gram than it would at the axle. The plotted estimate uses a uniform disk as a reference for a toy of the same size and weight.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Yo-yo",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "2e-05",
-          "source_basis": "Representative yo-yo moment of inertia.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Yo-yo",
-          "source_value_text": "2e-5 kg*m^2"
+          "derivation_note": "I \u2248 mR\u00b2/2, taking both halves together as one disk of m = 0.0626 kg and R = 0.028 m.",
+          "method": "derived",
+          "original_value_text": "2.45e-05",
+          "source_basis": "Uniform-disk estimate at the Da Vinci yo-yo specifications. Its actual stainless-steel rim and aluminum body redistribute the mass.",
+          "source_locator": "Da Vinci, \u00a71 Basic specs",
+          "source_unit": "g; mm",
+          "source_url": "https://yoyofriends.store/blogs/story/the-story-of-da-vinci",
+          "source_value_text": "62.6 g and 56 mm outside diameter"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:entity-yoyo-moi",
       "name": "Yo-yo",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Yo-yo",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-yo-yo",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Yo-yo",
-          "url": "https://en.wikipedia.org/wiki/Yo-yo"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/moment-of-inertia.json",
-          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
-        }
-      ],
-      "summary_short": "A yo-yo stores rotational energy with a small but tangible moment of inertia.",
-      "value": 2e-05,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "A smartphone spun about its center behaves like a small rectangular plate.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "A smartphone spun about its center behaves like a small rectangular plate.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Smartphone about center",
-        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
-        "source_trace": {
-          "derivation_note": "I = 1/12 m (w^2 + h^2)",
-          "method": "derived",
-          "original_value_text": "0.0005204166666666667",
-          "source_basis": "Rectangular-plate estimate for a smartphone.",
-          "source_unit": "geometry",
-          "source_url": "https://en.wikipedia.org/wiki/Smartphone",
-          "source_value_text": "200 g, 75 x 160 mm"
-        }
+      "qualifiers": {
+        "measurement": "Axle through the two halves"
       },
-      "hook": null,
-      "id": "obs:moment-of-inertia:scenario-moment-of-inertia-smartphone",
-      "name": "Smartphone about center",
-      "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Smartphone",
+      "source": "https://yoyofriends.store/blogs/story/the-story-of-da-vinci",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-smartphone",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-yoyofriends-store-blogs-story-the-story-of-da-vinci",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "yoyofriends.store",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Smartphone",
-          "url": "https://en.wikipedia.org/wiki/Smartphone"
+          "title": "the-story-of-da-vinci",
+          "url": "https://yoyofriends.store/blogs/story/the-story-of-da-vinci"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -421,51 +452,54 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "A smartphone spun about its center behaves like a small rectangular plate.",
-      "value": 0.0005204166666666667,
+      "summary_short": "An axle-spin estimate for a Da Vinci yo-yo.",
+      "value": 2.45e-05,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A soccer ball sits clearly above tennis and baseball on a rotational-inertia scale.",
+      "content_status": "curated",
+      "description": "A compact disc spins flat around the hole in its center. Much of its [rotational inertia](https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy) comes from the outer part of the disc, where the plastic travels farthest on each revolution. Removing a little mass near the hole has a much smaller effect than removing the same mass from the outer rim.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A soccer ball sits clearly above tennis and baseball on a rotational-inertia scale.",
+      "description_medium": "A compact disc spins flat around the hole in its center. Much of its [rotational inertia](https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy) comes from the outer part of the disc, where the plastic travels farthest on each revolution. Removing a little mass near the hole has a much smaller effect than removing the same mass from the outer rim.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Soccer ball",
+        "canonical_name": "CD about its center",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "derivation_note": "I = 2/3 m r^2",
+          "derivation_note": "I = m(R\u00b2 + r\u00b2)/2, with m = 0.016 kg, R = 0.060 m and r = 0.0075 m (2.925e-5 kg*m^2).",
           "method": "derived",
-          "original_value_text": "0.0034686666666666663",
-          "source_basis": "Thin-shell estimate for a soccer ball.",
-          "source_unit": "geometry",
-          "source_url": "https://en.wikipedia.org/wiki/Ball_(association_football)",
-          "source_value_text": "430 g, 110 mm radius"
+          "original_value_text": "2.925e-05",
+          "source_basis": "Uniform annulus using a selected 16 g disc within the standard's range.",
+          "source_locator": "IEC 60908:1999, \u00a75 mechanical characteristics and \u00a75.7 mass",
+          "source_unit": "mm; g",
+          "source_url": "https://audio-union.com/wp-content/uploads/2023/02/Red-Book-Audio-Recording-Compact-Disc-Digital-Audio-System-IEC-60908-Second-Edition-1999-02-ISBN-2-8318-4638-2.pdf",
+          "source_value_text": "120 mm outer diameter, 15 mm hole, 14\u201333 g permitted mass"
         }
       },
       "hook": null,
-      "id": "obs:moment-of-inertia:entity-soccer-ball-moi",
-      "name": "Soccer ball",
-      "qualifiers": {},
+      "id": "obs:moment-of-inertia:entity-cd-moi",
+      "name": "CD about its center",
+      "qualifiers": {
+        "measurement": "Central axis perpendicular to the disk face"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Ball_(association_football)",
+      "source": "https://audio-union.com/wp-content/uploads/2023/02/Red-Book-Audio-Recording-Compact-Disc-Digital-Audio-System-IEC-60908-Second-Edition-1999-02-ISBN-2-8318-4638-2.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-ball-association-football",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-audio-union-com-wp-content-uploads-2023-02-red-book-audio-recording-compact-disc-digital-audio-system-iec-60908-second-edition-1999-02-isbn-2-8318-4638-2-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "audio-union.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Ball (association football)",
-          "url": "https://en.wikipedia.org/wiki/Ball_(association_football)"
+          "title": "Red-Book-Audio-Recording-Compact-Disc-Digital-Audio-System-IEC-60908-Second-Edition-1999-02-ISBN-2-8318-4638-2.pdf",
+          "url": "https://audio-union.com/wp-content/uploads/2023/02/Red-Book-Audio-Recording-Compact-Disc-Digital-Audio-System-IEC-60908-Second-Edition-1999-02-ISBN-2-8318-4638-2.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -479,50 +513,176 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "A soccer ball sits clearly above tennis and baseball on a rotational-inertia scale.",
+      "summary_short": "An audio compact disc rotating flat about its spindle hole.",
+      "value": 2.925e-05,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Imagine a phone lying flat as you turn it from portrait to landscape. Its corners travel around the center at a much greater distance than the part under your fingertip, so the length of the phone matters as well as its weight. A phone's battery and cameras shift the mass around, which is why the [uniform plate](https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy) is an estimate.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Imagine a phone lying flat as you turn it from portrait to landscape. Its corners travel around the center at a much greater distance than the part under your fingertip, so the length of the phone matters as well as its weight. A phone's battery and cameras shift the mass around, which is why the [uniform plate](https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy) is an estimate.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Smartphone about center",
+        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
+        "source_trace": {
+          "derivation_note": "I = m(w\u00b2 + h\u00b2)/12. The small thickness is parallel to the axis and is irrelevant for the plate formula.",
+          "method": "derived",
+          "original_value_text": "0.00053",
+          "source_basis": "Uniform rectangular plate using the body outline of the iPhone 16 Plus.",
+          "source_locator": "iPhone 16 Plus technical specifications, Size and Weight",
+          "source_unit": "g; mm",
+          "source_url": "https://support.apple.com/en-us/121030",
+          "source_value_text": "199 g, 160.9 mm \u00d7 77.8 mm body"
+        }
+      },
+      "hook": null,
+      "id": "obs:moment-of-inertia:scenario-moment-of-inertia-smartphone",
+      "name": "Smartphone about center",
+      "qualifiers": {
+        "measurement": "Through the center and perpendicular to the screen"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://support.apple.com/en-us/121030",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-support-apple-com-en-us-121030",
+          "license_text": null,
+          "note": null,
+          "publisher": "support.apple.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "121030",
+          "url": "https://support.apple.com/en-us/121030"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/moment-of-inertia.json",
+          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
+        }
+      ],
+      "summary_short": "An iPhone 16 Plus modeled turning flat about the center of its screen.",
+      "value": 0.00053,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "When a boot catches a soccer ball to one side of its center, it gives the ball a [torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque) and puts it into spin. Most of the ball's mass is in the cover and bladder, spread around its wide air-filled interior. The large radius helps a ball weighing less than half a kilogram approach the inertia of the one-kilogram solid sphere on this scale.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "When a boot catches a soccer ball to one side of its center, it gives the ball a [torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque) and puts it into spin. Most of the ball's mass is in the cover and bladder, spread around its wide air-filled interior. The large radius helps a ball weighing less than half a kilogram approach the inertia of the one-kilogram solid sphere on this scale.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Soccer ball",
+        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
+        "source_trace": {
+          "derivation_note": "I = (2/3)mr\u00b2, using m = 0.430 kg and r = 0.110 m.",
+          "method": "derived",
+          "original_value_text": "0.0034686666666666663",
+          "source_basis": "Thin spherical shell with selected mass 430 g and radius 110 mm (691 mm circumference), both within the laws.",
+          "source_locator": "Law 2, \u00a71 Qualities and measurements",
+          "source_unit": "g; mm",
+          "source_url": "https://www.theifab.com/laws/latest/the-ball/",
+          "source_value_text": "410\u2013450 g mass and 680\u2013700 mm circumference"
+        }
+      },
+      "hook": null,
+      "id": "obs:moment-of-inertia:entity-soccer-ball-moi",
+      "name": "Soccer ball",
+      "qualifiers": {
+        "measurement": "Any diameter through the center"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.theifab.com/laws/latest/the-ball/",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-theifab-com-laws-latest-the-ball",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.theifab.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "the-ball",
+          "url": "https://www.theifab.com/laws/latest/the-ball/"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/moment-of-inertia.json",
+          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
+        }
+      ],
+      "summary_short": "A regulation-sized soccer ball modeled as a thin spherical shell.",
       "value": 0.0034686666666666663,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A solid sphere is slightly easier to spin than a disk of the same mass and radius.",
+      "content_status": "curated",
+      "description": "In a solid sphere much of the mass lies below the surface, close enough to the spin axis that it contributes relatively little inertia. A thin hollow sphere with the same mass and radius takes about two-thirds more [torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque) to spin up at the same rate. The difference comes entirely from how the same kilogram is distributed.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A solid sphere is slightly easier to spin than a disk of the same mass and radius.",
+      "description_medium": "In a solid sphere much of the mass lies below the surface, close enough to the spin axis that it contributes relatively little inertia. A thin hollow sphere with the same mass and radius takes about two-thirds more [torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque) to spin up at the same rate. The difference comes entirely from how the same kilogram is distributed.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Solid sphere",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
+          "derivation_note": "I = (2/5)mr\u00b2.",
+          "method": "derived",
           "original_value_text": "0.004",
-          "source_basis": "Standard rigid-body formula I = (2/5) mr^2 for a solid sphere.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_moments_of_inertia",
-          "source_value_text": "1 kg, 0.1 m radius"
+          "source_basis": "Ideal homogeneous sphere in the shared 1 kg, 10 cm radius comparison.",
+          "source_locator": "Figure 10.20, uniform solid sphere",
+          "source_unit": "kg; m",
+          "source_url": "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy",
+          "source_value_text": "1 kg and 0.10 m radius (chosen comparison inputs)"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:scenario-moment-of-inertia-solid-sphere",
       "name": "Solid sphere",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "Any diameter through the center"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/List_of_moments_of_inertia",
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-list-of-moments-of-inertia",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-openstax-org-books-university-physics-volume-1-pages-10-4-moment-of-inertia-and-rotational-kinetic-energy",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "openstax.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "List of moments of inertia",
-          "url": "https://en.wikipedia.org/wiki/List_of_moments_of_inertia"
+          "title": "10-4-moment-of-inertia-and-rotational-kinetic-energy",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -536,50 +696,54 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "A solid sphere is slightly easier to spin than a disk of the same mass and radius.",
+      "summary_short": "A uniform one-kilogram sphere spinning through its center.",
       "value": 0.004,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A compact disk-like object resists rotation less than a ring of the same mass and radius.",
+      "content_status": "curated",
+      "description": "A solid disk is the middle case between the solid sphere and the thin ring on this scale. All three have the same mass and radius, but the disk holds more of its mass far from the [axis of rotation](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque) than the sphere does. Moving all of that disk's mass out to its rim would double the inertia.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A compact disk-like object resists rotation less than a ring of the same mass and radius.",
+      "description_medium": "A solid disk is the middle case between the solid sphere and the thin ring on this scale. All three have the same mass and radius, but the disk holds more of its mass far from the [axis of rotation](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque) than the sphere does. Moving all of that disk's mass out to its rim would double the inertia.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Solid disk",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
+          "derivation_note": "I = mr\u00b2/2.",
+          "method": "derived",
           "original_value_text": "0.005",
-          "source_basis": "Standard rigid-body formula I = (1/2) mr^2 for a solid disk.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_moments_of_inertia",
-          "source_value_text": "1 kg, 0.1 m radius"
+          "source_basis": "Ideal uniform disk in the shared 1 kg, 10 cm radius comparison.",
+          "source_locator": "Figure 10.20, uniform solid cylinder or disk",
+          "source_unit": "kg; m",
+          "source_url": "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy",
+          "source_value_text": "1 kg and 0.10 m radius (chosen comparison inputs)"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:scenario-moment-of-inertia-solid-disk",
       "name": "Solid disk",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "Central axis perpendicular to the disk face"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/List_of_moments_of_inertia",
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-list-of-moments-of-inertia",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-openstax-org-books-university-physics-volume-1-pages-10-4-moment-of-inertia-and-rotational-kinetic-energy",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "openstax.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "List of moments of inertia",
-          "url": "https://en.wikipedia.org/wiki/List_of_moments_of_inertia"
+          "title": "10-4-moment-of-inertia-and-rotational-kinetic-energy",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -593,51 +757,54 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "A compact disk-like object resists rotation less than a ring of the same mass and radius.",
+      "summary_short": "A uniform disk spinning about the axis through the center of its face.",
       "value": 0.005,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A basketball larger radius dominates its moment of inertia.",
+      "content_status": "curated",
+      "description": "The cover and bladder put much of a basketball's mass far from the axis, so its spin inertia slightly exceeds that of the heavier solid disk on this scale. When a shooter rolls the ball off the fingertips, the force at the surface gives it a [torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque). Once the ball leaves the hand, the backspin is easy to see in its seams.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A basketball larger radius dominates its moment of inertia.",
+      "description_medium": "The cover and bladder put much of a basketball's mass far from the axis, so its spin inertia slightly exceeds that of the heavier solid disk on this scale. When a shooter rolls the ball off the fingertips, the force at the surface gives it a [torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque). Once the ball leaves the hand, the backspin is easy to see in its seams.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Basketball",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "derivation_note": "I = 2/3 m r^2",
+          "derivation_note": "I = (2/3)mr\u00b2, using m = 0.620 kg and r = 0.120 m.",
           "method": "derived",
           "original_value_text": "0.005952",
-          "source_basis": "Thin-shell estimate for a basketball.",
-          "source_unit": "geometry",
-          "source_url": "https://en.wikipedia.org/wiki/Basketball_(ball)",
-          "source_value_text": "620 g, 120 mm radius"
+          "source_basis": "Thin spherical shell at 620 g and 120 mm radius (754 mm circumference), within FIBA size 7 limits.",
+          "source_locator": "Official Basketball Rules 2024, Basketball Equipment, \u00a72.4, size 7",
+          "source_unit": "g; mm",
+          "source_url": "https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2024-official-basketball-rules-and-basketball-equipment.pdf",
+          "source_value_text": "580\u2013620 g mass and 750\u2013770 mm circumference"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:entity-basketball-moi",
       "name": "Basketball",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "Any diameter through the center"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Basketball_(ball)",
+      "source": "https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2024-official-basketball-rules-and-basketball-equipment.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-basketball-ball",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-assets-fiba-basketball-image-upload-documents-corporate-fiba-official-rules-2024-official-basketball-rules-and-basketball-equipment-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "assets.fiba.basketball",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Basketball (ball)",
-          "url": "https://en.wikipedia.org/wiki/Basketball_(ball)"
+          "title": "documents-corporate-fiba-official-rules-2024-official-basketball-rules-and-basketball-equipment.pdf",
+          "url": "https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2024-official-basketball-rules-and-basketball-equipment.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -651,50 +818,54 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "A basketball larger radius dominates its moment of inertia.",
+      "summary_short": "A size 7 basketball modeled as a thin spherical shell.",
       "value": 0.005952,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A thin hollow sphere puts more mass toward the outside, raising the inertia.",
+      "content_status": "curated",
+      "description": "A thin hollow sphere puts its entire kilogram on the surface. That raises its inertia above the solid sphere's, although the parts near the poles still travel on small circles when it spins. A thin ring of the same radius carries every gram at the equator's distance from the axis, so it takes still more [torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque) to spin up.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A thin hollow sphere puts more mass toward the outside, raising the inertia.",
+      "description_medium": "A thin hollow sphere puts its entire kilogram on the surface. That raises its inertia above the solid sphere's, although the parts near the poles still travel on small circles when it spins. A thin ring of the same radius carries every gram at the equator's distance from the axis, so it takes still more [torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque) to spin up.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Hollow sphere",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
+          "derivation_note": "I = (2/3)mr\u00b2. The shell thickness is treated as negligible relative to its radius.",
+          "method": "derived",
           "original_value_text": "0.006666666666666667",
-          "source_basis": "Standard rigid-body formula I = (2/3) mr^2 for a hollow sphere.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_moments_of_inertia",
-          "source_value_text": "1 kg, 0.1 m radius"
+          "source_basis": "Ideal uniform thin shell in the shared 1 kg, 10 cm radius comparison.",
+          "source_locator": "Figure 10.20, thin spherical shell",
+          "source_unit": "kg; m",
+          "source_url": "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy",
+          "source_value_text": "1 kg and 0.10 m radius (chosen comparison inputs)"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:scenario-moment-of-inertia-hollow-sphere",
       "name": "Hollow sphere",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "Any diameter through the center"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/List_of_moments_of_inertia",
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-list-of-moments-of-inertia",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-openstax-org-books-university-physics-volume-1-pages-10-4-moment-of-inertia-and-rotational-kinetic-energy",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "openstax.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "List of moments of inertia",
-          "url": "https://en.wikipedia.org/wiki/List_of_moments_of_inertia"
+          "title": "10-4-moment-of-inertia-and-rotational-kinetic-energy",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -708,50 +879,54 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "A thin hollow sphere puts more mass toward the outside, raising the inertia.",
+      "summary_short": "A one-kilogram sphere with its mass spread over a thin wall.",
       "value": 0.006666666666666667,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Mass pushed out to the rim makes the ring harder to spin up.",
+      "content_status": "curated",
+      "description": "Spin a thin ring like a wheel and every piece of it travels the same circle around the axle. That gives it twice the [rotational inertia](https://openstax.org/books/university-physics-volume-1/pages/10-7-newtons-second-law-for-rotation) of a solid disk of the same mass and radius. Tip the ring upright and spin it about a diameter instead, and its inertia drops by half because some of the ring now passes right through the axis.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Mass pushed out to the rim makes the ring harder to spin up.",
+      "description_medium": "Spin a thin ring like a wheel and every piece of it travels the same circle around the axle. That gives it twice the [rotational inertia](https://openstax.org/books/university-physics-volume-1/pages/10-7-newtons-second-law-for-rotation) of a solid disk of the same mass and radius. Tip the ring upright and spin it about a diameter instead, and its inertia drops by half because some of the ring now passes right through the axis.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Thin ring",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
+          "derivation_note": "I = mr\u00b2 for the axis perpendicular to the ring. The diameter-axis comparison uses I = mr\u00b2/2.",
+          "method": "derived",
           "original_value_text": "0.01",
-          "source_basis": "Standard rigid-body formula I = mr^2 for a thin ring.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_moments_of_inertia",
-          "source_value_text": "1 kg, 0.1 m radius"
+          "source_basis": "Ideal thin hoop in the shared 1 kg, 10 cm radius comparison.",
+          "source_locator": "Figure 10.20, hoop about its symmetry axis",
+          "source_unit": "kg; m",
+          "source_url": "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy",
+          "source_value_text": "1 kg and 0.10 m radius (chosen comparison inputs)"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:scenario-moment-of-inertia-thin-ring",
       "name": "Thin ring",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "Central axis perpendicular to the plane of the ring"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/List_of_moments_of_inertia",
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-list-of-moments-of-inertia",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-openstax-org-books-university-physics-volume-1-pages-10-4-moment-of-inertia-and-rotational-kinetic-energy",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "openstax.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "List of moments of inertia",
-          "url": "https://en.wikipedia.org/wiki/List_of_moments_of_inertia"
+          "title": "10-4-moment-of-inertia-and-rotational-kinetic-energy",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -765,52 +940,54 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "Mass pushed out to the rim makes the ring harder to spin up.",
+      "summary_short": "A one-kilogram hoop with all of its mass at the rim.",
       "value": 0.01,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A bowling ball is compact but still carries noticeable rotational inertia.",
+      "content_status": "curated",
+      "description": "A bowling ball can have a shaped core that gives it different moments of inertia about different axes. The ball maker summarizes this using the [radius of gyration](https://images.bowl.com/bowl/media/assets/usbc/equipment%20specs/es_manual.pdf), the distance at which a single lump of the same mass would have the same inertia. This ball's low-axis value shows how readily it can spin compared with its other axes.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A bowling ball is compact but still carries noticeable rotational inertia.",
+      "description_medium": "A bowling ball can have a shaped core that gives it different moments of inertia about different axes. The ball maker summarizes this using the [radius of gyration](https://images.bowl.com/bowl/media/assets/usbc/equipment%20specs/es_manual.pdf), the distance at which a single lump of the same mass would have the same inertia. This ball's low-axis value shows how readily it can spin compared with its other axes.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Bowling ball",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.033",
-          "source_basis": "Estimated from a standard bowling ball treated as a solid sphere.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Bowling_ball",
-          "source_value_text": "0.033"
+          "derivation_note": "I = mk\u00b2, with m = 15 \u00d7 0.45359237 kg and k = 2.48 \u00d7 0.0254 m.",
+          "method": "derived",
+          "original_value_text": "0.027",
+          "source_basis": "Manufacturer's low RG for an undrilled 15 lb Storm Phaze II. Drilling and the choice of spin axis can change the inertia.",
+          "source_locator": "Storm Phaze II technical sheet, 15 lb row (RG and differential)",
+          "source_unit": "lb; in",
+          "source_url": "https://www.stormbowling.com/medias/Storm_Phaze%20II_tech%20sheet.pdf",
+          "source_value_text": "15 lb and 2.48 in low radius of gyration"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:entity-moment-of-inertia-bowling-ball",
       "name": "Bowling ball",
       "qualifiers": {
-        "measurement": "about center"
+        "measurement": "Through the center of mass about the low-RG axis"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Bowling_ball",
+      "source": "https://www.stormbowling.com/medias/Storm_Phaze%20II_tech%20sheet.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-bowling-ball",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-stormbowling-com-medias-storm-phaze-20ii-tech-20sheet-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.stormbowling.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Bowling ball",
-          "url": "https://en.wikipedia.org/wiki/Bowling_ball"
+          "title": "Storm Phaze II tech sheet.pdf",
+          "url": "https://www.stormbowling.com/medias/Storm_Phaze%20II_tech%20sheet.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -824,54 +1001,176 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "A bowling ball is compact but still carries noticeable rotational inertia.",
-      "value": 0.033,
-      "value_type": "measured",
+      "summary_short": "The low-axis inertia of an undrilled 15-pound Storm Phaze II.",
+      "value": 0.027,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A long thin rod spun about its middle is a clean classroom example of rotational inertia.",
+      "content_status": "curated",
+      "description": "Pivot a meter-long rod through its midpoint and each tip travels a circle only half a meter in radius. Put the pivot at one end and the far tip swings a full meter out. The same rod has four times as much inertia about the end, a direct illustration of the [parallel-axis theorem](https://openstax.org/books/university-physics-volume-1/pages/10-5-calculating-moments-of-inertia).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A long thin rod spun about its middle is a clean classroom example of rotational inertia.",
+      "description_medium": "Pivot a meter-long rod through its midpoint and each tip travels a circle only half a meter in radius. Put the pivot at one end and the far tip swings a full meter out. The same rod has four times as much inertia about the end, a direct illustration of the [parallel-axis theorem](https://openstax.org/books/university-physics-volume-1/pages/10-5-calculating-moments-of-inertia).",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Thin rod about center",
+        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
+        "source_trace": {
+          "derivation_note": "I = mL\u00b2/12.",
+          "method": "derived",
+          "original_value_text": "0.08333333333333333",
+          "source_basis": "Ideal uniform slender rod shared with the end-pivot entry.",
+          "source_locator": "Figure 10.20, thin rod about an axis through its center",
+          "source_unit": "kg; m",
+          "source_url": "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy",
+          "source_value_text": "1 kg and 1 m length (chosen comparison inputs)"
+        }
+      },
+      "hook": null,
+      "id": "obs:moment-of-inertia:scenario-moment-of-inertia-thin-rod-center",
+      "name": "Thin rod about center",
+      "qualifiers": {
+        "measurement": "Through the midpoint, perpendicular to the rod"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-openstax-org-books-university-physics-volume-1-pages-10-4-moment-of-inertia-and-rotational-kinetic-energy",
+          "license_text": null,
+          "note": null,
+          "publisher": "openstax.org",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "10-4-moment-of-inertia-and-rotational-kinetic-energy",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/moment-of-inertia.json",
+          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
+        }
+      ],
+      "summary_short": "A one-meter uniform rod with the pivot at its midpoint.",
+      "value": 0.08333333333333333,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "A flywheel stores [rotational energy](https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy) as an engine spins. In a dual-mass flywheel, springs let one rotating mass twist a little relative to the other. That helps smooth how the engine's uneven pulses reach the transmission. The value here describes how much inertia the two assemblies have together when they turn at the same speed.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "A flywheel stores [rotational energy](https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy) as an engine spins. In a dual-mass flywheel, springs let one rotating mass twist a little relative to the other. That helps smooth how the engine's uneven pulses reach the transmission. The value here describes how much inertia the two assemblies have together when they turn at the same speed.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Engine flywheel",
+        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
+        "source_trace": {
+          "derivation_note": "I_total = I_primary + I_secondary = 0.080 + 0.012 kg*m^2.",
+          "method": "derived",
+          "original_value_text": "0.092",
+          "source_basis": "Total axial inertia of the installed dual-mass flywheel assemblies if they rotate together.",
+          "source_locator": "Matching Model of Dual Mass Flywheel and Power Transmission, \u00a75, fitted car",
+          "source_unit": "kg*m^2",
+          "source_url": "https://www.mdpi.com/2073-8994/11/2/187",
+          "source_value_text": "0.080 kg*m^2 primary assembly and 0.012 kg*m^2 secondary assembly"
+        }
+      },
+      "hook": null,
+      "id": "obs:moment-of-inertia:entity-engine-flywheel-moi",
+      "name": "Engine flywheel",
+      "qualifiers": {
+        "measurement": "Common rotation axis of the primary and secondary masses"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.mdpi.com/2073-8994/11/2/187",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-mdpi-com-2073-8994-11-2-187",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.mdpi.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "187",
+          "url": "https://www.mdpi.com/2073-8994/11/2/187"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/moment-of-inertia.json",
+          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
+        }
+      ],
+      "summary_short": "The combined inertia of a car engine's two flywheel masses.",
+      "value": 0.092,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Hold a broomstick halfway along and swing it in a flat circle. Most of the resistance comes from the two long stretches of wood on either side of your hand, especially the ends. The long reach makes this half-kilogram handle harder to spin than the shorter one-kilogram rod here about the same kind of [pivot](https://openstax.org/books/university-physics-volume-1/pages/10-5-calculating-moments-of-inertia).",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Hold a broomstick halfway along and swing it in a flat circle. Most of the resistance comes from the two long stretches of wood on either side of your hand, especially the ends. The long reach makes this half-kilogram handle harder to spin than the shorter one-kilogram rod here about the same kind of [pivot](https://openstax.org/books/university-physics-volume-1/pages/10-5-calculating-moments-of-inertia).",
       "display_status": "display",
       "facts": {
         "canonical_name": "Broomstick",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "derivation_note": "I = (1/12) m L^2",
+          "derivation_note": "I = mL\u00b2/12, with m = 0.5 kg and L = 1.56 m.",
           "method": "derived",
-          "original_value_text": "0.0833",
-          "source_basis": "Thin rod approximation, I = (1/12) mL^2, for a 1 m rod of about 1 kg.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Rod_(optics)",
-          "source_value_text": "0.0833"
+          "original_value_text": "0.1014",
+          "source_basis": "Uniform slender-rod estimate for the handle alone. Threaded fittings are included in the listed mass and spread uniformly in the estimate.",
+          "source_locator": "Vikan wooden handle 2925155-G, Product Dimensions and Net Weight",
+          "source_unit": "kg; m",
+          "source_url": "https://www.vikan.com/api/download/ProductSheet/2925155-G_Product_Data_Sheet_EN.pdf?static=true",
+          "source_value_text": "0.5 kg net mass and 1.56 m length"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:scenario-moment-of-inertia-broomstick-about-center",
       "name": "Broomstick",
       "qualifiers": {
-        "assumption": "1 kg, 1 m rod",
-        "measurement": "about center"
+        "measurement": "Through the midpoint, perpendicular to the handle"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Rod_(optics)",
+      "source": "https://www.vikan.com/api/download/ProductSheet/2925155-G_Product_Data_Sheet_EN.pdf?static=true",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-rod-optics",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-vikan-com-api-download-productsheet-2925155-g-product-data-sheet-en-pdf-static-true",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.vikan.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Rod (optics)",
-          "url": "https://en.wikipedia.org/wiki/Rod_(optics)"
+          "title": "2925155-G Product Data Sheet EN.pdf",
+          "url": "https://www.vikan.com/api/download/ProductSheet/2925155-G_Product_Data_Sheet_EN.pdf?static=true"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -885,107 +1184,54 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "A long thin rod spun about its middle is a clean classroom example of rotational inertia.",
-      "value": 0.0833,
+      "summary_short": "A wooden broom handle swung around its midpoint.",
+      "value": 0.1014,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A one-kilogram, one-meter rod has a simple center-of-mass moment of inertia.",
+      "content_status": "curated",
+      "description": "A bicycle's tire and rim sit much farther from the axle than its hub. Shaving a gram from the rim therefore changes the spin inertia more than shaving a gram from the hub. The difference matters when accelerating, because a [rolling wheel](https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion) gains energy both by moving down the road and by spinning faster.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A one-kilogram, one-meter rod has a simple center-of-mass moment of inertia.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Thin rod about center",
-        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.08333333333333333",
-          "source_basis": "Standard rigid-body formula I = (1/12) mL^2 for a thin rod about its center.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_moments_of_inertia",
-          "source_value_text": "1 kg, 1 m rod"
-        }
-      },
-      "hook": null,
-      "id": "obs:moment-of-inertia:scenario-moment-of-inertia-thin-rod-center",
-      "name": "Thin rod about center",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/List_of_moments_of_inertia",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-list-of-moments-of-inertia",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "List of moments of inertia",
-          "url": "https://en.wikipedia.org/wiki/List_of_moments_of_inertia"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/moment-of-inertia.json",
-          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
-        }
-      ],
-      "summary_short": "A one-kilogram, one-meter rod has a simple center-of-mass moment of inertia.",
-      "value": 0.08333333333333333,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "A bicycle wheel is a classic intuitive inertia example.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "A bicycle wheel is a classic intuitive inertia example.",
+      "description_medium": "A bicycle's tire and rim sit much farther from the axle than its hub. Shaving a gram from the rim therefore changes the spin inertia more than shaving a gram from the hub. The difference matters when accelerating, because a [rolling wheel](https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion) gains energy both by moving down the road and by spinning faster.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Bicycle wheel",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.14",
-          "source_basis": "Representative bicycle wheel moment of inertia.",
+          "method": "derived",
+          "original_value_text": "0.12",
+          "source_basis": "Published simulation benchmark parameter for a 2.0 kg, 0.30 m radius rear wheel.",
+          "source_locator": "Meijaard et al. (2007), table 1, rear wheel moments about its center of mass",
           "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Bicycle_wheel",
-          "source_value_text": "0.14 kg*m^2"
+          "source_url": "https://bicycle.tudelft.nl/schwab/Publications/meijaard2007linearized.pdf",
+          "source_value_text": "I_Ryy = 0.12 kg*m^2"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:entity-bicycle-wheel-moi",
       "name": "Bicycle wheel",
-      "qualifiers": {},
+      "qualifiers": {
+        "basis": "Specified benchmark model parameter",
+        "measurement": "Rear axle through the hub"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Bicycle_wheel",
+      "source": "https://bicycle.tudelft.nl/schwab/Publications/meijaard2007linearized.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-bicycle-wheel",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-bicycle-tudelft-nl-schwab-publications-meijaard2007linearized-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "bicycle.tudelft.nl",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Bicycle wheel",
-          "url": "https://en.wikipedia.org/wiki/Bicycle_wheel"
+          "title": "meijaard2007linearized.pdf",
+          "url": "https://bicycle.tudelft.nl/schwab/Publications/meijaard2007linearized.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -999,107 +1245,54 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "A bicycle wheel is a classic intuitive inertia example.",
-      "value": 0.14,
-      "value_type": "measured",
+      "summary_short": "The spin inertia of the rear wheel in a published bicycle-dynamics benchmark.",
+      "value": 0.12,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A bat is much easier to swing from the handle than from the barrel end.",
+      "content_status": "curated",
+      "description": "Two baseball bats can weigh the same in your hands but feel different when you swing them. A bat with extra mass in the barrel resists changes in swing speed more because that mass sits far from the grip. Bat tests express this [swing weight](https://www.acs.psu.edu/drussell/bats/bat-moi-details.html) about a fixed point six inches from the knob.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A bat is much easier to swing from the handle than from the barrel end.",
+      "description_medium": "Two baseball bats can weigh the same in your hands but feel different when you swing them. A bat with extra mass in the barrel resists changes in swing speed more because that mass sits far from the grip. Bat tests express this [swing weight](https://www.acs.psu.edu/drussell/bats/bat-moi-details.html) about a fixed point six inches from the knob.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Baseball bat about handle",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.22",
-          "source_basis": "Representative moment of inertia for a baseball bat swung about the handle.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Baseball_bat",
-          "source_value_text": "representative bat geometry"
+          "conversion_note": "Multiply by 0.028349523125 kg/oz and (0.0254 m/in)\u00b2. The result is about 0.21033 kg*m^2.",
+          "method": "derived",
+          "original_value_text": "0.21",
+          "source_basis": "Representative 34-inch wood bat in Russell's explanation of the lab test.",
+          "source_locator": "Daniel A. Russell, Crisco\u2013Greenwald batting cage study discussion, 34-inch wood bat example",
+          "source_unit": "oz in\u00b2",
+          "source_url": "https://www.acs.psu.edu/drussell/bats/besr.html",
+          "source_value_text": "11,500 oz in\u00b2 at the six-inch pivot"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:scenario-moment-of-inertia-baseball-bat-handle",
       "name": "Baseball bat about handle",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Baseball_bat",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-baseball-bat",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Baseball bat",
-          "url": "https://en.wikipedia.org/wiki/Baseball_bat"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/moment-of-inertia.json",
-          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
-        }
-      ],
-      "summary_short": "A bat is much easier to swing from the handle than from the barrel end.",
-      "value": 0.22,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Flywheels deliberately store rotational inertia.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Flywheels deliberately store rotational inertia.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Engine flywheel",
-        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.3",
-          "source_basis": "Representative engine flywheel moment of inertia.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Flywheel",
-          "source_value_text": "0.3 kg*m^2"
-        }
+      "qualifiers": {
+        "measurement": "Transverse to the bat, 6 in (15.24 cm) from the knob"
       },
-      "hook": null,
-      "id": "obs:moment-of-inertia:entity-engine-flywheel-moi",
-      "name": "Engine flywheel",
-      "qualifiers": {},
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Flywheel",
+      "source": "https://www.acs.psu.edu/drussell/bats/besr.html",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-flywheel",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-www-acs-psu-edu-drussell-bats-besr-html",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "www.acs.psu.edu",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Flywheel",
-          "url": "https://en.wikipedia.org/wiki/Flywheel"
+          "title": "besr.html",
+          "url": "https://www.acs.psu.edu/drussell/bats/besr.html"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -1113,50 +1306,54 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "Flywheels deliberately store rotational inertia.",
-      "value": 0.3,
-      "value_type": "measured",
+      "summary_short": "The swing weight of a 34-inch wooden bat about a pivot on its handle.",
+      "value": 0.21,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The same rod about one end is four times harder to spin.",
+      "content_status": "curated",
+      "description": "A thin rod takes four times as much [torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque) to start swinging at the same rate when held at one end as when held in the middle. Its mass is the same and the far half now sweeps a much wider arc. A bat adds another wrinkle to the same idea because more of its material is concentrated in the barrel.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The same rod about one end is four times harder to spin.",
+      "description_medium": "A thin rod takes four times as much [torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque) to start swinging at the same rate when held at one end as when held in the middle. Its mass is the same and the far half now sweeps a much wider arc. A bat adds another wrinkle to the same idea because more of its material is concentrated in the barrel.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Thin rod about end",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
+          "derivation_note": "I = mL\u00b2/3.",
+          "method": "derived",
           "original_value_text": "0.3333333333333333",
-          "source_basis": "Standard rigid-body formula I = (1/3) mL^2 for a thin rod about one end.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_moments_of_inertia",
-          "source_value_text": "1 kg, 1 m rod"
+          "source_basis": "Ideal uniform slender rod shared with the midpoint-pivot entry.",
+          "source_locator": "Figure 10.20, thin rod about a perpendicular axis through one end",
+          "source_unit": "kg; m",
+          "source_url": "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy",
+          "source_value_text": "1 kg and 1 m length (chosen comparison inputs)"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:scenario-moment-of-inertia-thin-rod-end",
       "name": "Thin rod about end",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "Through one end, perpendicular to the rod"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/List_of_moments_of_inertia",
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-list-of-moments-of-inertia",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-openstax-org-books-university-physics-volume-1-pages-10-4-moment-of-inertia-and-rotational-kinetic-energy",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "openstax.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "List of moments of inertia",
-          "url": "https://en.wikipedia.org/wiki/List_of_moments_of_inertia"
+          "title": "10-4-moment-of-inertia-and-rotational-kinetic-energy",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -1170,53 +1367,55 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "The same rod about one end is four times harder to spin.",
+      "summary_short": "A one-meter uniform rod with the pivot at one tip.",
       "value": 0.3333333333333333,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Pulling mass closer to the axis dramatically lowers the skater\u2019s moment of inertia.",
+      "content_status": "curated",
+      "description": "When a skater hugs their arms close, more of their mass travels in tight circles around the body. If friction supplies little [external torque](https://openstax.org/books/university-physics-volume-1/pages/10-7-newtons-second-law-for-rotation), the skater speeds up as their inertia falls. In this textbook example, drawing the arms in brings the inertia down to about one-sixth of its arms-out value.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Pulling mass closer to the axis dramatically lowers the skater\u2019s moment of inertia.",
+      "description_medium": "When a skater hugs their arms close, more of their mass travels in tight circles around the body. If friction supplies little [external torque](https://openstax.org/books/university-physics-volume-1/pages/10-7-newtons-second-law-for-rotation), the skater speeds up as their inertia falls. In this textbook example, drawing the arms in brings the inertia down to about one-sixth of its arms-out value.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Figure skater with arms in",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "0.5",
-          "source_basis": "Representative compact human-body inertia.",
+          "method": "derived",
+          "original_value_text": "0.363",
+          "source_basis": "Specified arms-in value in the same illustrative comparison for a 60 kg skater as the arms-out entry.",
+          "source_locator": "Example 10.14, Calculating the Angular Momentum of a Spinning Skater",
           "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Figure_skating",
-          "source_value_text": "0.5"
+          "source_url": "https://openstax.org/books/college-physics-ap-courses-2e/pages/10-5-angular-momentum-and-its-conservation",
+          "source_value_text": "0.363 kg*m^2 with arms held close to the body"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:scenario-moment-of-inertia-figure-skater-arms-in",
       "name": "Figure skater with arms in",
       "qualifiers": {
-        "measurement": "about vertical axis",
-        "posture": "arms in"
+        "basis": "Illustrative textbook example",
+        "measurement": "Vertical spin axis through the body",
+        "posture": "Arms close to the body"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Figure_skating",
+      "source": "https://openstax.org/books/college-physics-ap-courses-2e/pages/10-5-angular-momentum-and-its-conservation",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-figure-skating",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-openstax-org-books-college-physics-ap-courses-2e-pages-10-5-angular-momentum-and-its-conservation",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "openstax.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Figure skating",
-          "url": "https://en.wikipedia.org/wiki/Figure_skating"
+          "title": "10-5-angular-momentum-and-its-conservation",
+          "url": "https://openstax.org/books/college-physics-ap-courses-2e/pages/10-5-angular-momentum-and-its-conservation"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -1230,108 +1429,54 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "Pulling mass closer to the axis dramatically lowers the skater\u2019s moment of inertia.",
-      "value": 0.5,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "A motorcycle wheel carries several times the rotational inertia of a bicycle wheel.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "A motorcycle wheel carries several times the rotational inertia of a bicycle wheel.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Motorcycle wheel",
-        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
-        "source_trace": {
-          "derivation_note": "I = m r^2",
-          "method": "derived",
-          "original_value_text": "0.7168",
-          "source_basis": "Hoop-like estimate for a motorcycle wheel.",
-          "source_unit": "geometry",
-          "source_url": "https://en.wikipedia.org/wiki/Motorcycle_wheel",
-          "source_value_text": "7 kg, 320 mm radius"
-        }
-      },
-      "hook": null,
-      "id": "obs:moment-of-inertia:entity-motorcycle-wheel-moi",
-      "name": "Motorcycle wheel",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Motorcycle_wheel",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-motorcycle-wheel",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Motorcycle wheel",
-          "url": "https://en.wikipedia.org/wiki/Motorcycle_wheel"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/moment-of-inertia.json",
-          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
-        }
-      ],
-      "summary_short": "A motorcycle wheel carries several times the rotational inertia of a bicycle wheel.",
-      "value": 0.7168,
+      "summary_short": "The lower-inertia posture of the paired textbook skating example.",
+      "value": 0.363,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A car wheel sits around the one-kilogram-square-meter scale.",
+      "content_status": "curated",
+      "description": "On this small car wheel, the rubber tire contributes almost four-fifths of the spin inertia. It weighs only a little more than the wheel it mounts on, but most of its material lies farther out from the axle. That distribution makes a difference every time the car accelerates and has to spin up the [rolling wheel](https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion).",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A car wheel sits around the one-kilogram-square-meter scale.",
+      "description_medium": "On this small car wheel, the rubber tire contributes almost four-fifths of the spin inertia. It weighs only a little more than the wheel it mounts on, but most of its material lies farther out from the axle. That distribution makes a difference every time the car accelerates and has to spin up the [rolling wheel](https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion).",
       "display_status": "display",
       "facts": {
         "canonical_name": "Car wheel",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "1.2",
-          "source_basis": "Representative car wheel moment of inertia.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Wheel",
-          "source_value_text": "1.2 kg*m^2"
+          "derivation_note": "I_total = I_wheel + I_tire = 0.125 + 0.456 kg*m^2.",
+          "method": "derived",
+          "original_value_text": "0.581",
+          "source_basis": "Sum of Michelin's listed values for the rim assembly and tire.",
+          "source_locator": "Michelin, The Tyre: Rolling Resistance and Fuel Savings (2003), p. 21, 175/70 R13 MXT example",
+          "source_unit": "kg*m^2; m",
+          "source_url": "https://docenti.ing.unipi.it/guiggiani-m/Michelin_Tire_Rolling_Resistance.pdf",
+          "source_value_text": "0.125 kg*m^2 wheel and 0.456 kg*m^2 tire, 0.28 m rolling radius"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:entity-car-wheel-moi",
       "name": "Car wheel",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "Axle through the wheel hub"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Wheel",
+      "source": "https://docenti.ing.unipi.it/guiggiani-m/Michelin_Tire_Rolling_Resistance.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-wheel",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-docenti-ing-unipi-it-guiggiani-m-michelin-tire-rolling-resistance-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "docenti.ing.unipi.it",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Wheel",
-          "url": "https://en.wikipedia.org/wiki/Wheel"
+          "title": "Michelin Tire Rolling Resistance.pdf",
+          "url": "https://docenti.ing.unipi.it/guiggiani-m/Michelin_Tire_Rolling_Resistance.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -1345,50 +1490,115 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "A car wheel sits around the one-kilogram-square-meter scale.",
-      "value": 1.2,
-      "value_type": "measured",
+      "summary_short": "The axle inertia of a wheel fitted with a Michelin 175/70 R13 MXT tire.",
+      "value": 0.581,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A door resists angular acceleration much more than its mass alone suggests because the mass sits far from the hinge.",
+      "content_status": "curated",
+      "description": "A motorcycle's front wheel stores a noticeable amount of [angular momentum](https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum) at road speed. Leaning or steering changes the direction of its spin axis, so that angular momentum plays a part in how the motorcycle responds. The model wheel here has about five times the spin inertia of the benchmark bicycle wheel on this scale.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A door resists angular acceleration much more than its mass alone suggests because the mass sits far from the hinge.",
+      "description_medium": "A motorcycle's front wheel stores a noticeable amount of [angular momentum](https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum) at road speed. Leaning or steering changes the direction of its spin axis, so that angular momentum plays a part in how the motorcycle responds. The model wheel here has about five times the spin inertia of the benchmark bicycle wheel on this scale.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Motorcycle wheel",
+        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
+        "source_trace": {
+          "method": "derived",
+          "original_value_text": "0.6209",
+          "source_basis": "Published front-wheel spin-axis parameter of the study's dynamic model.",
+          "source_locator": "Roll Angle Estimation of a Motorcycle through Inertial Measurements, table 2, front wheel I_Fyy",
+          "source_unit": "kg*m^2; kg",
+          "source_url": "https://www.mdpi.com/1424-8220/21/19/6626",
+          "source_value_text": "I_Fyy = 0.6209 kg*m^2 and wheel mass 11.9 kg"
+        }
+      },
+      "hook": null,
+      "id": "obs:moment-of-inertia:entity-motorcycle-wheel-moi",
+      "name": "Motorcycle wheel",
+      "qualifiers": {
+        "basis": "Published vehicle-model parameter",
+        "measurement": "Front-wheel axle"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.mdpi.com/1424-8220/21/19/6626",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-mdpi-com-1424-8220-21-19-6626",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.mdpi.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "6626",
+          "url": "https://www.mdpi.com/1424-8220/21/19/6626"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/moment-of-inertia.json",
+          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
+        }
+      ],
+      "summary_short": "The axle inertia of the front wheel in a motorcycle dynamics study.",
+      "value": 0.6209,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "A door's latch edge travels much farther than the wood by the hinges, so a wider door has more inertia even if it weighs the same. The handle sits near that far edge so a modest push can produce a large [torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque). The hinge position affects the inertia, and the handle position affects how much leverage you get.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "A door's latch edge travels much farther than the wood by the hinges, so a wider door has more inertia even if it weighs the same. The handle sits near that far edge so a modest push can produce a large [torque](https://openstax.org/books/university-physics-volume-1/pages/10-6-torque). The hinge position affects the inertia, and the handle position affects how much leverage you get.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Door about its hinge",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "1.5",
-          "source_basis": "Representative door moment of inertia.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Door",
-          "source_value_text": "1.5 kg*m^2"
+          "derivation_note": "I \u2248 mw\u00b2/3, using m = 25 \u00d7 0.45359237 kg and w = 30 \u00d7 0.0254 m.",
+          "method": "derived",
+          "original_value_text": "2.2",
+          "source_basis": "Uniform thin-plate estimate with the hinge line at the long edge. Hardware and the slab's uneven internal structure are omitted.",
+          "source_locator": "Door Axis 30 \u00d7 80 in interior door slab, Specification Table",
+          "source_unit": "in; lb",
+          "source_url": "https://ironcinder.com/products/door-axis-30-in-x-80-in-flush-smooth-hollow-core-composite-interior-door-slab",
+          "source_value_text": "30 in wide and about 25 lb"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:entity-door-moi",
       "name": "Door about its hinge",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "Vertical hinge line along one edge of the slab"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Door",
+      "source": "https://ironcinder.com/products/door-axis-30-in-x-80-in-flush-smooth-hollow-core-composite-interior-door-slab",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-door",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-ironcinder-com-products-door-axis-30-in-x-80-in-flush-smooth-hollow-core-composite-interior-door-slab",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "ironcinder.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Door",
-          "url": "https://en.wikipedia.org/wiki/Door"
+          "title": "door-axis-30-in-x-80-in-flush-smooth-hollow-core-composite-interior-door-slab",
+          "url": "https://ironcinder.com/products/door-axis-30-in-x-80-in-flush-smooth-hollow-core-composite-interior-door-slab"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -1402,52 +1612,117 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "A door resists angular acceleration much more than its mass alone suggests because the mass sits far from the hinge.",
-      "value": 1.5,
-      "value_type": "measured",
+      "summary_short": "A hollow-core interior door swinging about its hinge edge.",
+      "value": 2.2,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A human rotating with arms extended has a much larger inertia than a hand-held object.",
+      "content_status": "curated",
+      "description": "A skater opening their arms sends their hands and forearms out on wider circles. For a brief spin with little friction, the skater's [angular momentum](https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum) stays almost constant, so the higher inertia comes with a slower spin. In the paired textbook example, the arms-out position has more than six times the inertia of the compact position.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A human rotating with arms extended has a much larger inertia than a hand-held object.",
+      "description_medium": "A skater opening their arms sends their hands and forearms out on wider circles. For a brief spin with little friction, the skater's [angular momentum](https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum) stays almost constant, so the higher inertia comes with a slower spin. In the paired textbook example, the arms-out position has more than six times the inertia of the compact position.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Ice skater with arms out",
+        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
+        "source_trace": {
+          "method": "derived",
+          "original_value_text": "2.34",
+          "source_basis": "Specified arms-out value in the same illustrative comparison for a 60 kg skater as the arms-in entry.",
+          "source_locator": "Example 10.14, Calculating the Angular Momentum of a Spinning Skater",
+          "source_unit": "kg*m^2",
+          "source_url": "https://openstax.org/books/college-physics-ap-courses-2e/pages/10-5-angular-momentum-and-its-conservation",
+          "source_value_text": "2.34 kg*m^2 with arms extended"
+        }
+      },
+      "hook": null,
+      "id": "obs:moment-of-inertia:scenario-moment-of-inertia-ice-skater-arms-out",
+      "name": "Ice skater with arms out",
+      "qualifiers": {
+        "basis": "Illustrative textbook example",
+        "measurement": "Vertical spin axis through the body",
+        "posture": "Arms extended"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://openstax.org/books/college-physics-ap-courses-2e/pages/10-5-angular-momentum-and-its-conservation",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-openstax-org-books-college-physics-ap-courses-2e-pages-10-5-angular-momentum-and-its-conservation",
+          "license_text": null,
+          "note": null,
+          "publisher": "openstax.org",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "10-5-angular-momentum-and-its-conservation",
+          "url": "https://openstax.org/books/college-physics-ap-courses-2e/pages/10-5-angular-momentum-and-its-conservation"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/moment-of-inertia.json",
+          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
+        }
+      ],
+      "summary_short": "The higher-inertia posture of the paired textbook skating example.",
+      "value": 2.34,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "An [Axel jump](https://skatingmagazine.usfigureskating.org/article/Skating_199606_09) starts on a forward edge and lands backward. In flight the skater can change their spin rate by bringing the free leg and arms in toward the body. The value here comes from skaters jumping in a study, where the changing position of the legs and trunk matters as well as the arms.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "An [Axel jump](https://skatingmagazine.usfigureskating.org/article/Skating_199606_09) starts on a forward edge and lands backward. In flight the skater can change their spin rate by bringing the free leg and arms in toward the body. The value here comes from skaters jumping in a study, where the changing position of the legs and trunk matters as well as the arms.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Figure skater",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "2.0",
-          "source_basis": "Representative upright human-body inertia.",
+          "method": "derived",
+          "original_value_text": "2.9",
+          "source_basis": "Published study estimate for female skaters doing an Axel, as tabulated in Sharp's biomechanics thesis.",
+          "source_locator": "Sharp (1999), table 2.2, Albert & Miller (1996) female Axel jump result",
           "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Figure_skating",
-          "source_value_text": "2"
+          "source_url": "https://scholarworks.montana.edu/bitstreams/8e195c1b-2bee-43fa-8e36-76b34d68f5e1/download",
+          "source_value_text": "2.9 kg*m^2 mean (SD 0.8 kg*m^2)"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:scenario-moment-of-inertia-figure-skater",
       "name": "Figure skater",
       "qualifiers": {
-        "measurement": "about vertical axis"
+        "condition": "Axel jump, female skater mean",
+        "measurement": "Vertical spin axis through the body",
+        "study_reference": "https://doi.org/10.1123/jab.12.1.72"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Figure_skating",
+      "source": "https://scholarworks.montana.edu/bitstreams/8e195c1b-2bee-43fa-8e36-76b34d68f5e1/download",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-figure-skating",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-scholarworks-montana-edu-bitstreams-8e195c1b-2bee-43fa-8e36-76b34d68f5e1-download",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "scholarworks.montana.edu",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Figure skating",
-          "url": "https://en.wikipedia.org/wiki/Figure_skating"
+          "title": "download",
+          "url": "https://scholarworks.montana.edu/bitstreams/8e195c1b-2bee-43fa-8e36-76b34d68f5e1/download"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -1461,222 +1736,54 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "A human rotating with arms extended has a much larger inertia than a hand-held object.",
-      "value": 2.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "A seated human on a swivel chair is a familiar body-scale rotational inertia benchmark.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "A seated human on a swivel chair is a familiar body-scale rotational inertia benchmark.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Person on swivel chair",
-        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "2.5",
-          "source_basis": "Representative human rotational inertia.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Moment_of_inertia",
-          "source_value_text": "2.5 kg*m^2"
-        }
-      },
-      "hook": null,
-      "id": "obs:moment-of-inertia:entity-swivel-chair-person-moi",
-      "name": "Person on swivel chair",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Moment_of_inertia",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-moment-of-inertia",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Moment of inertia",
-          "url": "https://en.wikipedia.org/wiki/Moment_of_inertia"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/moment-of-inertia.json",
-          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
-        }
-      ],
-      "summary_short": "A seated human on a swivel chair is a familiar body-scale rotational inertia benchmark.",
-      "value": 2.5,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Extending the arms moves mass outward and greatly increases rotational inertia.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Extending the arms moves mass outward and greatly increases rotational inertia.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Ice skater with arms out",
-        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "4.0",
-          "source_basis": "Representative whole-body rotational inertia for a skater with arms extended.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Ice_dance",
-          "source_value_text": "representative skater posture"
-        }
-      },
-      "hook": null,
-      "id": "obs:moment-of-inertia:scenario-moment-of-inertia-ice-skater-arms-out",
-      "name": "Ice skater with arms out",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Ice_dance",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-ice-dance",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Ice dance",
-          "url": "https://en.wikipedia.org/wiki/Ice_dance"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/moment-of-inertia.json",
-          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
-        }
-      ],
-      "summary_short": "Extending the arms moves mass outward and greatly increases rotational inertia.",
-      "value": 4.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "A heavy truck wheel pushes rotational inertia into the tens.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "A heavy truck wheel pushes rotational inertia into the tens.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Truck wheel",
-        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
-        "source_trace": {
-          "derivation_note": "I = m r^2",
-          "method": "derived",
-          "original_value_text": "20.0",
-          "source_basis": "Hoop-like estimate for a truck wheel.",
-          "source_unit": "geometry",
-          "source_url": "https://en.wikipedia.org/wiki/Truck",
-          "source_value_text": "80 kg, 500 mm radius"
-        }
-      },
-      "hook": null,
-      "id": "obs:moment-of-inertia:entity-truck-wheel-moi",
-      "name": "Truck wheel",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Truck",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-truck",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Truck",
-          "url": "https://en.wikipedia.org/wiki/Truck"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/moment-of-inertia.json",
-          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
-        }
-      ],
-      "summary_short": "A heavy truck wheel pushes rotational inertia into the tens.",
-      "value": 20.0,
+      "summary_short": "A study estimate for skaters rotating in the air during an Axel.",
+      "value": 2.9,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A playground merry-go-round shows how quickly inertia grows with both mass and radius.",
+      "content_status": "curated",
+      "description": "A person spinning on a swivel chair can change the system's inertia just by drawing their feet in. Putting weights in their hands makes the effect easier to see. In the [classroom demonstration](https://lecdem.physics.umd.edu/d/d3/820-d3-03.html), the person starts with the weights held out and spins faster as they bring the weights toward the chair's axis.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A playground merry-go-round shows how quickly inertia grows with both mass and radius.",
+      "description_medium": "A person spinning on a swivel chair can change the system's inertia just by drawing their feet in. Putting weights in their hands makes the effect easier to see. In the [classroom demonstration](https://lecdem.physics.umd.edu/d/d3/820-d3-03.html), the person starts with the weights held out and spins faster as they bring the weights toward the chair's axis.",
       "display_status": "display",
       "facts": {
-        "canonical_name": "Merry-go-round",
+        "canonical_name": "Person on swivel chair",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "400.0",
-          "source_basis": "Representative merry-go-round moment of inertia.",
+          "method": "derived",
+          "original_value_text": "3.0",
+          "source_basis": "Specified model value for the student and stool. The exercise's two hand weights have a separate inertia.",
+          "source_locator": "University of Saskatchewan Physics 117 Tutorial 1, rotating-stool problem",
           "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Merry-go-round",
-          "source_value_text": "400 kg*m^2"
+          "source_url": "https://artsandscience.usask.ca/physics/students/undergraduates/115-and-117/pdfs/2013_p117_tutorial_questions.pdf",
+          "source_value_text": "3.0 kg*m^2 for the seated student and stool"
         }
       },
       "hook": null,
-      "id": "obs:moment-of-inertia:entity-merry-go-round-moi",
-      "name": "Merry-go-round",
-      "qualifiers": {},
+      "id": "obs:moment-of-inertia:entity-swivel-chair-person-moi",
+      "name": "Person on swivel chair",
+      "qualifiers": {
+        "basis": "Illustrative tutorial value for seat plus person, with no hand weights included",
+        "measurement": "Vertical axis of the stool"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Merry-go-round",
+      "source": "https://artsandscience.usask.ca/physics/students/undergraduates/115-and-117/pdfs/2013_p117_tutorial_questions.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-merry-go-round",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-artsandscience-usask-ca-physics-students-undergraduates-115-and-117-pdfs-2013-p117-tutorial-questions-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "artsandscience.usask.ca",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Merry-go-round",
-          "url": "https://en.wikipedia.org/wiki/Merry-go-round"
+          "title": "2013 p117 tutorial questions.pdf",
+          "url": "https://artsandscience.usask.ca/physics/students/undergraduates/115-and-117/pdfs/2013_p117_tutorial_questions.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -1690,53 +1797,238 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "A playground merry-go-round shows how quickly inertia grows with both mass and radius.",
-      "value": 400.0,
-      "value_type": "measured",
+      "summary_short": "An illustrative inertia for a seated person and rotating stool.",
+      "value": 3.0,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A passenger car has much larger rotational inertia than bicycle-scale objects.",
+      "content_status": "curated",
+      "description": "A truck wheel carries a heavy casing and tread far from the axle. Its inertia matters when interpreting a test on a [chassis dynamometer](https://perek.it/help/dynamometer-inertia-considerations-and-calibration/), a machine that lets the vehicle drive against rollers. Some of the engine's work during the test goes into speeding up those wheels. The estimate here applies to a single wheel and tire on the test vehicle.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A passenger car has much larger rotational inertia than bicycle-scale objects.",
+      "description_medium": "A truck wheel carries a heavy casing and tread far from the axle. Its inertia matters when interpreting a test on a [chassis dynamometer](https://perek.it/help/dynamometer-inertia-considerations-and-calibration/), a machine that lets the vehicle drive against rollers. Some of the engine's work during the test goes into speeding up those wheels. The estimate here applies to a single wheel and tire on the test vehicle.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Truck wheel",
+        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
+        "source_trace": {
+          "method": "derived",
+          "original_value_text": "16.72",
+          "source_basis": "Dynamometer software's estimate based on the tire size entered in the study.",
+          "source_locator": "Influence of the Working Parameters of the Chassis Dynamometer, table 5, calculated wheel inertia",
+          "source_unit": "kg*m^2",
+          "source_url": "https://www.mdpi.com/1996-1073/15/13/4869",
+          "source_value_text": "16.72 kg*m^2 for one wheel fitted with a 315/70 R22.5 tire"
+        }
+      },
+      "hook": null,
+      "id": "obs:moment-of-inertia:entity-truck-wheel-moi",
+      "name": "Truck wheel",
+      "qualifiers": {
+        "basis": "Tire-size-based dynamometer estimate",
+        "measurement": "Axle of one wheel and tire assembly"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.mdpi.com/1996-1073/15/13/4869",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-mdpi-com-1996-1073-15-13-4869",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.mdpi.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "4869",
+          "url": "https://www.mdpi.com/1996-1073/15/13/4869"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/moment-of-inertia.json",
+          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
+        }
+      ],
+      "summary_short": "An estimated axle inertia for one 22.5-inch truck wheel and tire.",
+      "value": 16.72,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "On a playground merry-go-round, a rider walking toward the edge makes the platform turn more slowly. Researchers used that change to estimate the platform's inertia. They recorded the [spin rate](https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum) before and after riders moved outward and used their change in distance from the axle to work out what the platform itself contributed.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "On a playground merry-go-round, a rider walking toward the edge makes the platform turn more slowly. Researchers used that change to estimate the platform's inertia. They recorded the [spin rate](https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum) before and after riders moved outward and used their change in distance from the axle to work out what the platform itself contributed.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Merry-go-round",
+        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
+        "source_trace": {
+          "derivation_note": "Conservation of angular momentum, (I_platform + I_riders,i)\u03c9_i = (I_platform + I_riders,f)\u03c9_f. The paper reports 285 kg*m^2 from video in the outward run.",
+          "method": "derived",
+          "original_value_text": "285",
+          "source_basis": "Video-based platform inertia inferred from the spin before and after two people moved outward.",
+          "source_locator": "Van Hook et al. (2007), table I, moving-out trial, video analysis",
+          "source_unit": "kg*m^2",
+          "source_url": "https://doi.org/10.1119/1.2432083",
+          "source_value_text": "285 \u00b1 40 kg*m^2 for the platform"
+        }
+      },
+      "hook": null,
+      "id": "obs:moment-of-inertia:entity-merry-go-round-moi",
+      "name": "Merry-go-round",
+      "qualifiers": {
+        "measurement": "Vertical axle through the center of the 1.49 m radius playground platform",
+        "study_full_text": "https://www.researchgate.net/publication/243716024_Playground_Physics_Determining_the_Moment_of_Inertia_of_a_Merry-Go-Round"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://doi.org/10.1119/1.2432083",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-doi-org-10-1119-1-2432083",
+          "license_text": null,
+          "note": null,
+          "publisher": "doi.org",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "1.2432083",
+          "url": "https://doi.org/10.1119/1.2432083"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/moment-of-inertia.json",
+          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
+        }
+      ],
+      "summary_short": "A playground platform whose inertia was inferred by having riders change position.",
+      "value": 285.0,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "A helicopter blade's outer end contributes disproportionately to the rotor's resistance to a change in speed. Move the same bit of mass twice as far from the shaft and it contributes four times as much inertia. For the BO105, a model of the four long, slender blades puts their combined spin inertia at about 930 kg m^2. That's a blade-only estimate; it leaves out the rotor hub.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "A helicopter blade's outer end contributes disproportionately to the rotor's resistance to a change in speed. Move the same bit of mass twice as far from the shaft and it contributes four times as much inertia. For the BO105, a model of the four long, slender blades puts their combined spin inertia at about 930 kg m^2. That's a blade-only estimate; it leaves out the rotor hub.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Helicopter rotor",
+        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
+        "source_trace": {
+          "method": "derived",
+          "original_value_text": "926.8",
+          "source_basis": "Approximate each blade as a slender radial mass distribution: its inertia about either axis through the hub perpendicular to the span is approximately the same. Four times 231.7 kg*m^2 gives 926.8 kg*m^2.",
+          "source_locator": "Modelling and dynamic analysis of a synchropter, comparison table, BO105 column",
+          "source_unit": "kg*m^2",
+          "source_url": "https://repository.tudelft.nl/record/uuid:d8eace18-6207-4775-bb38-18013d6390d3",
+          "source_value_text": "Four blades; 231.7 kg*m^2 flap inertia per blade; zero hinge offset in the model"
+        }
+      },
+      "hook": null,
+      "id": "obs:moment-of-inertia:entity-helicopter-rotor-moi",
+      "name": "Helicopter rotor",
+      "qualifiers": {
+        "aircraft": "Messerschmitt-Bolkow-Blohm BO105",
+        "axis": "Main rotor shaft; four blades only, idealized in a flat plane",
+        "caveat": "Approximation from flap inertia, not a measured assembly inertia; neglects the hub and blade chord."
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://repository.tudelft.nl/record/uuid:d8eace18-6207-4775-bb38-18013d6390d3",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-repository-tudelft-nl-record-uuid-d8eace18-6207-4775-bb38-18013d6390d3",
+          "license_text": null,
+          "note": null,
+          "publisher": "repository.tudelft.nl",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "uuid:d8eace18-6207-4775-bb38-18013d6390d3",
+          "url": "https://repository.tudelft.nl/record/uuid:d8eace18-6207-4775-bb38-18013d6390d3"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/moment-of-inertia.json",
+          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
+        }
+      ],
+      "summary_short": "Estimated spin inertia of the four BO105 main rotor blades, excluding the hub.",
+      "value": 926.8,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "A car turning left or right changes its heading about a vertical axis, a motion called [yaw](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/aircraft-rotations/). The tested Honda Accord takes more torque to turn about that axis than to roll about its length. Heavy components at the front and rear sit far from the yaw axis and contribute strongly to its inertia.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "A car turning left or right changes its heading about a vertical axis, a motion called [yaw](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/aircraft-rotations/). The tested Honda Accord takes more torque to turn about that axis than to roll about its length. Heavy components at the front and rear sit far from the yaw axis and contribute strongly to its inertia.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Car",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "derivation_note": "I ~ m r^2",
-          "method": "derived",
-          "original_value_text": "3500.0",
-          "source_basis": "Order-of-magnitude estimate from a 1500 kg car with a few-meter characteristic radius.",
+          "method": "direct",
+          "original_value_text": "2618",
+          "source_basis": "NHTSA vehicle test number V341A. The same test reports pitch 2,478 and roll 476 kg*m^2.",
+          "source_locator": "NHTSA Measured Vehicle Inertial Parameters, inertia table, 1991 Honda Accord LX, V341A, Yaw column",
           "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Car",
-          "source_value_text": "3500"
+          "source_url": "https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/pre-2026/sae1999-01-1336.pdf",
+          "source_value_text": "2,618 kg*m^2 yaw inertia, one occupant, zero ballast"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:scenario-moment-of-inertia-car-about-vertical-axis",
       "name": "Car",
       "qualifiers": {
-        "measurement": "about vertical axis"
+        "measurement": "Vertical yaw axis through the vehicle center of gravity"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Car",
+      "source": "https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/pre-2026/sae1999-01-1336.pdf",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-car",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-static-nhtsa-gov-nhtsa-downloads-nrd-research-pre-2026-sae1999-01-1336-pdf",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "static.nhtsa.gov",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Car",
-          "url": "https://en.wikipedia.org/wiki/Car"
+          "title": "sae1999-01-1336.pdf",
+          "url": "https://static.nhtsa.gov/nhtsa/downloads/NRD/Research/pre-2026/sae1999-01-1336.pdf"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -1750,107 +2042,115 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "A passenger car has much larger rotational inertia than bicycle-scale objects.",
-      "value": 3500.0,
+      "summary_short": "Measured yaw inertia of a 1991 Honda Accord LX with one occupant.",
+      "value": 2618.0,
+      "value_type": "measured",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "Apollo 11's command and service module turned around to dock nose-first with the lunar module. With the two joined, their mass stretched much farther from a sideways turning axis than from their long axis. The docked craft had about nine times as much inertia about the transverse axis shown here as it did in [roll](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/aircraft-rotations/).",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "Apollo 11's command and service module turned around to dock nose-first with the lunar module. With the two joined, their mass stretched much farther from a sideways turning axis than from their long axis. The docked craft had about nine times as much inertia about the transverse axis shown here as it did in [roll](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/aircraft-rotations/).",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Apollo 11 spacecraft docked",
+        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
+        "source_trace": {
+          "conversion_note": "Multiply 534,981 by 14.5939 kg/slug and (0.3048 m/ft)\u00b2, then round to four significant figures.",
+          "method": "derived",
+          "original_value_text": "725300.0",
+          "source_basis": "NASA postflight mass-properties calculation for the docked command-service and lunar modules.",
+          "source_locator": "Apollo 11 Mission Report, \u00a7A.6 and table A-I, Transposition and docking, Total docked, I_ZZ",
+          "source_unit": "slug ft\u00b2",
+          "source_url": "https://sma.nasa.gov/SignificantIncidents/assets/apollo-11-mission-report.pdf",
+          "source_value_text": "534,981 slug ft\u00b2 transverse inertia (I_ZZ)"
+        }
+      },
+      "hook": null,
+      "id": "obs:moment-of-inertia:scenario-moment-of-inertia-apollo-11-docked",
+      "name": "Apollo 11 spacecraft docked",
+      "qualifiers": {
+        "measurement": "Spacecraft body Z-axis, transverse to the long axis"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://sma.nasa.gov/SignificantIncidents/assets/apollo-11-mission-report.pdf",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-sma-nasa-gov-significantincidents-assets-apollo-11-mission-report-pdf",
+          "license_text": null,
+          "note": null,
+          "publisher": "NASA",
+          "role": "external_source",
+          "source_class": "official_dataset",
+          "source_type": "web_page",
+          "title": "apollo-11-mission-report.pdf",
+          "url": "https://sma.nasa.gov/SignificantIncidents/assets/apollo-11-mission-report.pdf"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/moment-of-inertia.json",
+          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
+        }
+      ],
+      "summary_short": "The transverse inertia of Columbia and Eagle docked on the way to the Moon.",
+      "value": 725300.0,
       "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "A helicopter rotor stores substantial rotational inertia.",
+      "content_status": "curated",
+      "description": "Weightlessness does not make the station easy to turn. Its truss and solar arrays spread mass far from its center, so the resistance to starting or stopping a turn depends on which axis you pick. In one NASA simulation, the station has about 164 million kg m^2 of inertia about the model's z axis, versus 91 million about its y axis. Those are figures for one modeled configuration, not a running measurement as spacecraft come and go.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "A helicopter rotor stores substantial rotational inertia.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Helicopter rotor",
-        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "30000.0",
-          "source_basis": "Representative helicopter rotor moment of inertia.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Helicopter_rotor",
-          "source_value_text": "3e4 kg*m^2"
-        }
-      },
-      "hook": null,
-      "id": "obs:moment-of-inertia:entity-helicopter-rotor-moi",
-      "name": "Helicopter rotor",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Helicopter_rotor",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-helicopter-rotor",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Helicopter rotor",
-          "url": "https://en.wikipedia.org/wiki/Helicopter_rotor"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/moment-of-inertia.json",
-          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
-        }
-      ],
-      "summary_short": "A helicopter rotor stores substantial rotational inertia.",
-      "value": 30000.0,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "The ISS has an enormous rotational inertia compared with vehicles on Earth.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "The ISS has an enormous rotational inertia compared with vehicles on Earth.",
+      "description_medium": "Weightlessness does not make the station easy to turn. Its truss and solar arrays spread mass far from its center, so the resistance to starting or stopping a turn depends on which axis you pick. In one NASA simulation, the station has about 164 million kg m^2 of inertia about the model's z axis, versus 91 million about its y axis. Those are figures for one modeled configuration, not a running measurement as spacecraft come and go.",
       "display_status": "display",
       "facts": {
         "canonical_name": "International Space Station",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "400000000.0",
-          "source_basis": "Order-of-magnitude ISS inertia about a principal axis.",
+          "method": "derived",
+          "original_value_text": "164000000.0",
+          "source_basis": "NASA Engineering and Safety Center's published z-axis inertia about the center of gravity for the orbital simulation benchmark.",
+          "source_locator": "Body and Vehicle Models, International Space Station, Mass Properties table, Izz",
           "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/International_Space_Station",
-          "source_value_text": "4e8 kg*m^2"
+          "source_url": "https://nescacademy.nasa.gov/flightsim/2015/bodies#international-space-station",
+          "source_value_text": "Izz = 164,000,000 kg*m^2; mass = 400,000 kg"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:entity-iss-moi",
       "name": "International Space Station",
-      "qualifiers": {},
+      "qualifiers": {
+        "axis": "Model z axis through the center of gravity; not necessarily a principal axis",
+        "configuration": "400,000 kg NASA check-case model, not the station's live mass properties"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/International_Space_Station",
+      "source": "https://nescacademy.nasa.gov/flightsim/2015/bodies#international-space-station",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-international-space-station",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-nescacademy-nasa-gov-flightsim-2015-bodies-international-space-station",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "NASA",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "International Space Station",
-          "url": "https://en.wikipedia.org/wiki/International_Space_Station"
+          "title": "bodies",
+          "url": "https://nescacademy.nasa.gov/flightsim/2015/bodies#international-space-station"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -1864,109 +2164,178 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "The ISS has an enormous rotational inertia compared with vehicles on Earth.",
-      "value": 400000000.0,
-      "value_type": "measured",
+      "summary_short": "Rotation about the z axis in NASA's 400-tonne station model.",
+      "value": 164000000.0,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Planetary bodies have enormous moments of inertia even before you reach stars.",
+      "content_status": "curated",
+      "description": "Comet 67P has two lobes joined by a narrow neck, so a spherical estimate would miss much of what gives it its spin inertia. As ice warms near the Sun, escaping gas can act like tiny thrusters and change the rotation. Researchers used Rosetta's measurements and a [shape model](https://doi.org/10.1093/mnras/stv2521) to relate the changing spin to the torque from that outgassing.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Planetary bodies have enormous moments of inertia even before you reach stars.",
+      "description_medium": "Comet 67P has two lobes joined by a narrow neck, so a spherical estimate would miss much of what gives it its spin inertia. As ice warms near the Sun, escaping gas can act like tiny thrusters and change the rotation. Researchers used Rosetta's measurements and a [shape model](https://doi.org/10.1093/mnras/stv2521) to relate the changing spin to the torque from that outgassing.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Comet 67P about its spin axis",
+        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
+        "source_trace": {
+          "derivation_note": "Source-reported shape integral I_z = \u222b \u03c1(x\u00b2 + y\u00b2) dV in body principal-axis coordinates.",
+          "method": "derived",
+          "original_value_text": "1.899e+19",
+          "source_basis": "Largest principal moment from the Rosetta-based shape model with density held uniform.",
+          "source_locator": "Attree et al. (2019), Constraining models of activity on comet 67P, equation 2 text",
+          "source_unit": "kg*m^2; kg/m\u00b3",
+          "source_url": "https://doi.org/10.1051/0004-6361/201834415",
+          "source_value_text": "I_z = 1.899 \u00d7 10^19 kg*m^2 for uniform density 538 kg/m\u00b3"
+        }
+      },
+      "hook": null,
+      "id": "obs:moment-of-inertia:entity-67p-spin-inertia",
+      "name": "Comet 67P about its spin axis",
+      "qualifiers": {
+        "measurement": "Maximum principal axis, about which the comet spins"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://doi.org/10.1051/0004-6361/201834415",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-doi-org-10-1051-0004-6361-201834415",
+          "license_text": null,
+          "note": null,
+          "publisher": "doi.org",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "201834415",
+          "url": "https://doi.org/10.1051/0004-6361/201834415"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/moment-of-inertia.json",
+          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
+        }
+      ],
+      "summary_short": "The estimated spin inertia of Rosetta's two-lobed comet.",
+      "value": 1.899e+19,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "The asteroid Vesta's spin axis wobbles under the Sun's pull. Tracking that motion with [Dawn](https://science.nasa.gov/mission/dawn/science/vesta/) gave researchers an estimate of how the asteroid's mass is distributed. Its spin inertia is about seven percent lower than it would be if the same irregular shape were filled with material of uniform density, consistent with some concentration of mass toward the center.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "The asteroid Vesta's spin axis wobbles under the Sun's pull. Tracking that motion with [Dawn](https://science.nasa.gov/mission/dawn/science/vesta/) gave researchers an estimate of how the asteroid's mass is distributed. Its spin inertia is about seven percent lower than it would be if the same irregular shape were filled with material of uniform density, consistent with some concentration of mass toward the center.",
+      "display_status": "display",
+      "facts": {
+        "canonical_name": "Vesta about its spin axis",
+        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
+        "source_trace": {
+          "derivation_note": "C = 0.4208 \u00d7 M \u00d7 R\u00b2, with M = 2.59e20 kg and R = 265,000 m.",
+          "method": "derived",
+          "original_value_text": "7.65e+30",
+          "source_basis": "Polar moment inferred from Dawn tracking and imaging. Denormalized using the paper's reference radius and JPL's mass.",
+          "source_locator": "Park et al. (2025), Results and Extended Data Table 3",
+          "source_unit": "dimensionless; km; kg",
+          "source_url": "https://www.nature.com/articles/s41550-025-02533-7.pdf",
+          "source_value_text": "Normalized C/(MR\u00b2) = 0.4208 \u00b1 0.0047, reference radius 265 km, mass 2.59 \u00d7 10^20 kg"
+        }
+      },
+      "hook": null,
+      "id": "obs:moment-of-inertia:entity-vesta-spin-inertia",
+      "name": "Vesta about its spin axis",
+      "qualifiers": {
+        "mass_reference": "https://trek.nasa.gov/vesta/jpl/assets/quickfacts/vesta/quick-facts.html",
+        "measurement": "Polar spin axis"
+      },
+      "quality_flags": [],
+      "review_status": "accepted",
+      "source": "https://www.nature.com/articles/s41550-025-02533-7.pdf",
+      "source_count": 2,
+      "sources": [
+        {
+          "id": "src:https-www-nature-com-articles-s41550-025-02533-7-pdf",
+          "license_text": null,
+          "note": null,
+          "publisher": "www.nature.com",
+          "role": "external_source",
+          "source_class": "secondary_reference",
+          "source_type": "web_page",
+          "title": "s41550-025-02533-7.pdf",
+          "url": "https://www.nature.com/articles/s41550-025-02533-7.pdf"
+        },
+        {
+          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
+          "license_text": "MIT",
+          "note": null,
+          "publisher": "universe-scales repo",
+          "role": "curation_manifest",
+          "source_class": "legacy_manual",
+          "source_type": "local_file",
+          "title": "dataset/raw/curated/moment-of-inertia.json",
+          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
+        }
+      ],
+      "summary_short": "The spin inertia of Vesta inferred from Dawn's tracking and images.",
+      "value": 7.65e+30,
+      "value_type": "derived",
+      "wikidata_qid": null
+    },
+    {
+      "caveats": null,
+      "content_status": "curated",
+      "description": "The Moon's spin-axis inertia reflects how its mass is arranged beneath the familiar cratered surface. GRAIL gravity data combined with lunar laser ranging resolve its three principal moments; the polar one is the largest and is only slightly below the value for a uniform sphere. The published high-precision result describes the solid Moon, with the fluid outer core excluded, a small but explicit distinction in what is being counted.",
+      "description_format": "markdown",
+      "description_long": null,
+      "description_medium": "The Moon's spin-axis inertia reflects how its mass is arranged beneath the familiar cratered surface. GRAIL gravity data combined with lunar laser ranging resolve its three principal moments; the polar one is the largest and is only slightly below the value for a uniform sphere. The published high-precision result describes the solid Moon, with the fluid outer core excluded, a small but explicit distinction in what is being counted.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Moon about its spin axis",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
+          "derivation_note": "C_s/(M R_mean^2) = 0.392863 \u00d7 (1738/1737.151)^2 = 0.393247. I = factor \u00d7 M \u00d7 R_mean^2 = 8.71785e34 kg*m^2, rounded to 8.7e34. The paper's solid moment excludes its fluid outer core, whose moment is less than 0.1% of C.",
+          "method": "derived",
           "original_value_text": "8.7e+34",
-          "source_basis": "Order-of-magnitude lunar moment of inertia.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Moment_of_inertia_factor",
-          "source_value_text": "8.7e34 kg*m^2"
+          "source_basis": "Solid-Moon polar principal moment from GRAIL degree-2 gravity and lunar laser ranging physical librations. C_s excludes the fluid outer core; the factor is renormalized from the gravity reference radius to the mean radius.",
+          "source_locator": "Williams et al. (2014), Table 4 and lines discussing C_s/MR^2 after Table 4; Sections 3 and 5",
+          "source_unit": "dimensionless factor; kg; km",
+          "source_url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2013je004559",
+          "source_value_text": "C_s/(M R^2) = 0.392863 at R = 1738 km; M = 7.34630e22 kg; mean radius = 1737.151 km"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:entity-moon-moi",
       "name": "Moon about its spin axis",
-      "qualifiers": {},
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Moment_of_inertia_factor",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-moment-of-inertia-factor",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Moment of inertia factor",
-          "url": "https://en.wikipedia.org/wiki/Moment_of_inertia_factor"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/moment-of-inertia.json",
-          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
-        }
-      ],
-      "summary_short": "Planetary bodies have enormous moments of inertia even before you reach stars.",
-      "value": 8.7e+34,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "Earth\u2019s spin inertia is a planetary-scale reference point on this axis.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "Earth\u2019s spin inertia is a planetary-scale reference point on this axis.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Earth",
-        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "8e+37",
-          "source_basis": "Approximate Earth axial moment of inertia using the standard planetary factor.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Earth",
-          "source_value_text": "8e+37"
-        }
-      },
-      "hook": null,
-      "id": "obs:moment-of-inertia:entity-moment-of-inertia-earth",
-      "name": "Earth",
       "qualifiers": {
-        "measurement": "about rotation axis"
+        "measurement": "Solid-Moon moment about the spin (polar) axis",
+        "model_scope": "Crust, mantle and solid inner core; fluid outer core excluded"
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Earth",
+      "source": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2013je004559",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-earth",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-agupubs-onlinelibrary-wiley-com-doi-full-10-1002-2013je004559",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "agupubs.onlinelibrary.wiley.com",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Earth",
-          "url": "https://en.wikipedia.org/wiki/Earth"
+          "title": "2013je004559",
+          "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2013je004559"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -1980,50 +2349,55 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "Earth\u2019s spin inertia is a planetary-scale reference point on this axis.",
-      "value": 8e+37,
-      "value_type": "measured",
+      "summary_short": "The Moon's spin-axis moment of inertia is set by how its mass is distributed from crust to core.",
+      "value": 8.7e+34,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The Earth is a useful large-scale rotational-inertia benchmark.",
+      "content_status": "curated",
+      "description": "Earth's polar moment is its resistance to a change in spin about the rotation axis. Its normalized factor is about 0.331, below the 0.4 value for a uniform sphere because the planet's denser interior concentrates mass inward. The factor uses a stated Earth model radius, so this figure belongs specifically to the polar axis and cannot be reused for an arbitrary axis through the planet.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The Earth is a useful large-scale rotational-inertia benchmark.",
+      "description_medium": "Earth's polar moment is its resistance to a change in spin about the rotation axis. Its normalized factor is about 0.331, below the 0.4 value for a uniform sphere because the planet's denser interior concentrates mass inward. The factor uses a stated Earth model radius, so this figure belongs specifically to the polar axis and cannot be reused for an arbitrary axis through the planet.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Earth about its spin axis",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
+          "derivation_note": "C = 0.3308 \u00d7 5.9722e24 kg \u00d7 (6378e3 m)^2 = 8.0365e37 kg*m^2, rounded to 8.04e37.",
+          "method": "derived",
           "original_value_text": "8.04e+37",
-          "source_basis": "Reported Earth moment of inertia.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Moment_of_inertia_factor",
-          "source_value_text": "8.04e37 kg*m^2"
+          "source_basis": "NASA Goddard Earth Fact Sheet mass, model radius and moment-of-inertia factor; its note defines the model radius as 6378 km. The resulting polar moment rounds to the catalog value.",
+          "source_locator": "Bulk parameters, Mass and Moment of inertia rows; Earth model radius note",
+          "source_unit": "kg; km; dimensionless factor",
+          "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "source_value_text": "M = 5.9722e24 kg; R_e = 6378 km; C/(M R_e^2) = 0.3308"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:entity-earth-moi",
       "name": "Earth about its spin axis",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "Polar moment about Earth's rotation axis",
+        "radius": "NASA Earth model radius, 6378 km"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Moment_of_inertia_factor",
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-moment-of-inertia-factor",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-nssdc-gsfc-nasa-gov-planetary-factsheet-earthfact-html",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "NASA",
           "role": "external_source",
-          "source_class": "secondary_reference",
+          "source_class": "official_dataset",
           "source_type": "web_page",
-          "title": "Moment of inertia factor",
-          "url": "https://en.wikipedia.org/wiki/Moment_of_inertia_factor"
+          "title": "earthfact.html",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -2037,50 +2411,55 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "The Earth is a useful large-scale rotational-inertia benchmark.",
+      "summary_short": "Earth's polar moment measures resistance to a change in spin about its rotation axis.",
       "value": 8.04e+37,
-      "value_type": "measured",
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Compact stars can have Earth-like rotational inertia despite vastly smaller radii because of their huge density.",
+      "content_status": "curated",
+      "description": "This estimate belongs to pulsar A in the double-neutron-star system PSR J0737-3039, not to a generic neutron star. Relativistic stellar models give about 1.29 \u00d7 10^38 kg m\u00b2 for its 1.338-solar-mass body under one specified nuclear equation of state. Other plausible descriptions of matter at nuclear density shift the result, so the value is a model prediction, not a measured moment of inertia.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Compact stars can have Earth-like rotational inertia despite vastly smaller radii because of their huge density.",
+      "description_medium": "This estimate belongs to pulsar A in the double-neutron-star system PSR J0737-3039, not to a generic neutron star. Relativistic stellar models give about 1.29 \u00d7 10^38 kg m\u00b2 for its 1.338-solar-mass body under one specified nuclear equation of state. Other plausible descriptions of matter at nuclear density shift the result, so the value is a model prediction, not a measured moment of inertia.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Neutron star",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "1e+38",
-          "source_basis": "Representative neutron-star moment of inertia.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Neutron_star",
-          "source_value_text": "1e38 kg*m^2"
+          "derivation_note": "1 g*cm^2 = 1e-7 kg*m^2, so 1.29e45 g*cm^2 = 1.29e38 kg*m^2; the paper gives a 90% credible interval of +0.26/-0.15 \u00d7 10^45 g*cm^2 for this EOS model.",
+          "method": "derived",
+          "original_value_text": "1.29e+38",
+          "source_basis": "The paper's DD2+CSS equation-of-state model prediction for pulsar A in PSR J0737-3039; not a measured moment of inertia.",
+          "source_locator": "Table 1, This work (DD2+CSS); Section 4.1 fixes M = 1.338 solar masses",
+          "source_unit": "g*cm^2",
+          "source_url": "https://arxiv.org/abs/2107.07979",
+          "source_value_text": "1.29 (+0.26/-0.15)e45 g*cm^2 (DD2+CSS model; 1.338 solar masses)"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:entity-neutron-star-moi",
       "name": "Neutron star",
-      "qualifiers": {},
+      "qualifiers": {
+        "identity": "PSR J0737-3039A; not a generic neutron star and not a direct measurement",
+        "measurement": "Modeled moment about the pulsar spin axis"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Neutron_star",
+      "source": "https://arxiv.org/abs/2107.07979",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-neutron-star",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-arxiv-org-abs-2107-07979",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "arxiv.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Neutron star",
-          "url": "https://en.wikipedia.org/wiki/Neutron_star"
+          "title": "2107.07979",
+          "url": "https://arxiv.org/abs/2107.07979"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -2094,29 +2473,31 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "Compact stars can have Earth-like rotational inertia despite vastly smaller radii because of their huge density.",
-      "value": 1e+38,
-      "value_type": "measured",
+      "summary_short": "This estimate is for pulsar A in the double-neutron-star system PSR J0737-3039, not for a generic neutron star.",
+      "value": 1.29e+38,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "Jupiter sits far above terrestrial objects because of its size and mass.",
+      "content_status": "curated",
+      "description": "Jupiter's polar inertia is inferred from interior models constrained by the gravity field measured by Juno. The best-fit normalized factor is 0.26393 using Jupiter's equatorial radius; the resulting moment is about 2.56 \u00d7 10^42 kg m\u00b2. This is not a direct measurement of a solid body's inertia: the answer depends on how models represent the rapidly rotating planet's fluid interior and deep density profile.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "Jupiter sits far above terrestrial objects because of its size and mass.",
+      "description_medium": "Jupiter's polar inertia is inferred from interior models constrained by the gravity field measured by Juno. The best-fit normalized factor is 0.26393 using Jupiter's equatorial radius; the resulting moment is about 2.56 \u00d7 10^42 kg m\u00b2. This is not a direct measurement of a solid body's inertia: the answer depends on how models represent the rapidly rotating planet's fluid interior and deep density profile.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Jupiter",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "2.5e+42",
-          "source_basis": "Approximate Jovian axial moment of inertia from mass and radius.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Jupiter",
-          "source_value_text": "2.5e+42"
+          "derivation_note": "C = 0.26393 \u00d7 1.89813e27 kg \u00d7 (71492e3 m)^2 = 2.56053e42 kg*m^2, rounded to 2.56e42.",
+          "method": "derived",
+          "original_value_text": "2.56e+42",
+          "source_basis": "Militzer and Hubbard's five-layer physical interior models fit Juno gravity moments; NASA's Jupiter Fact Sheet supplies mass and equatorial radius for scaling.",
+          "source_locator": "Militzer & Hubbard (2023), abstract and model results; NASA Jupiter Fact Sheet, Mass and Equatorial radius rows",
+          "source_unit": "dimensionless factor; kg; km",
+          "source_url": "https://doi.org/10.3847/PSJ/acd2cd",
+          "source_value_text": "C/(M R_e^2) = 0.26393 \u00b1 0.00001; M = 1.89813e27 kg; R_e = 71492 km"
         }
       },
       "hook": null,
@@ -2127,19 +2508,19 @@
       },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Jupiter",
+      "source": "https://doi.org/10.3847/PSJ/acd2cd",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-jupiter",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-doi-org-10-3847-psj-acd2cd",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "doi.org",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Jupiter",
-          "url": "https://en.wikipedia.org/wiki/Jupiter"
+          "title": "acd2cd",
+          "url": "https://doi.org/10.3847/PSJ/acd2cd"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -2153,109 +2534,55 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "Jupiter sits far above terrestrial objects because of its size and mass.",
-      "value": 2.5e+42,
-      "value_type": "measured",
+      "summary_short": "Jupiter's polar moment is inferred from models of its deep interior, constrained by the gravity field measured by Juno.",
+      "value": 2.56e+42,
+      "value_type": "derived",
       "wikidata_qid": null
     },
     {
       "caveats": null,
-      "content_status": "seeded",
-      "description": "The Sun\u2019s rotational inertia is a useful stellar-scale anchor.",
+      "content_status": "curated",
+      "description": "The Sun's spin-axis inertia is small for its mass because most of that mass lies far inside its visible radius. NASA's normalized factor of about 0.070 gives roughly 6.74 \u00d7 10^46 kg m\u00b2, hundreds of millions of times Earth's value. It is a solar-structure estimate, not a simple rigid-body measurement: the Sun rotates differentially, with surface rate varying by latitude.",
       "description_format": "markdown",
       "description_long": null,
-      "description_medium": "The Sun\u2019s rotational inertia is a useful stellar-scale anchor.",
-      "display_status": "display",
-      "facts": {
-        "canonical_name": "Sun",
-        "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
-        "source_trace": {
-          "method": "direct",
-          "original_value_text": "6.9e+46",
-          "source_basis": "Approximate solar axial moment of inertia from mass, radius, and standard structure factor.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Sun",
-          "source_value_text": "6.9e+46"
-        }
-      },
-      "hook": null,
-      "id": "obs:moment-of-inertia:entity-moment-of-inertia-sun",
-      "name": "Sun",
-      "qualifiers": {
-        "measurement": "about rotation axis"
-      },
-      "quality_flags": [],
-      "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Sun",
-      "source_count": 2,
-      "sources": [
-        {
-          "id": "src:https-en-wikipedia-org-wiki-sun",
-          "license_text": "CC BY-SA 4.0",
-          "note": null,
-          "publisher": "Wikipedia",
-          "role": "external_source",
-          "source_class": "secondary_reference",
-          "source_type": "web_page",
-          "title": "Sun",
-          "url": "https://en.wikipedia.org/wiki/Sun"
-        },
-        {
-          "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
-          "license_text": "MIT",
-          "note": null,
-          "publisher": "universe-scales repo",
-          "role": "curation_manifest",
-          "source_class": "legacy_manual",
-          "source_type": "local_file",
-          "title": "dataset/raw/curated/moment-of-inertia.json",
-          "url": "repo://dataset/raw/curated/moment-of-inertia.json"
-        }
-      ],
-      "summary_short": "The Sun\u2019s rotational inertia is a useful stellar-scale anchor.",
-      "value": 6.9e+46,
-      "value_type": "measured",
-      "wikidata_qid": null
-    },
-    {
-      "caveats": null,
-      "content_status": "seeded",
-      "description": "The Sun's rotational inertia dwarfs any planetary example.",
-      "description_format": "markdown",
-      "description_long": null,
-      "description_medium": "The Sun's rotational inertia dwarfs any planetary example.",
+      "description_medium": "The Sun's spin-axis inertia is small for its mass because most of that mass lies far inside its visible radius. NASA's normalized factor of about 0.070 gives roughly 6.74 \u00d7 10^46 kg m\u00b2, hundreds of millions of times Earth's value. It is a solar-structure estimate, not a simple rigid-body measurement: the Sun rotates differentially, with surface rate varying by latitude.",
       "display_status": "display",
       "facts": {
         "canonical_name": "Sun about its spin axis",
         "ingest_source": "dataset/raw/curated/moment-of-inertia.json",
         "source_trace": {
-          "method": "direct",
-          "original_value_text": "6.9e+46",
-          "source_basis": "Order-of-magnitude solar moment of inertia.",
-          "source_unit": "kg*m^2",
-          "source_url": "https://en.wikipedia.org/wiki/Moment_of_inertia_factor",
-          "source_value_text": "6.9e46 kg*m^2"
+          "derivation_note": "I = 0.070 \u00d7 1.9884e30 kg \u00d7 (695700e3 m)^2 = 6.73668e46 kg*m^2, rounded to 6.74e46.",
+          "method": "derived",
+          "original_value_text": "6.74e+46",
+          "source_basis": "NASA Goddard Sun Fact Sheet's normalized moment factor and bulk mass and volumetric mean radius; factor is a model value for the Sun's spin-axis inertia.",
+          "source_locator": "Bulk parameters, Mass, Volumetric mean radius and Moment of inertia rows",
+          "source_unit": "kg; km; dimensionless factor",
+          "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+          "source_value_text": "M = 1.9884e30 kg; R = 695700 km; I/(M R^2) = 0.070"
         }
       },
       "hook": null,
       "id": "obs:moment-of-inertia:entity-sun-moi",
       "name": "Sun about its spin axis",
-      "qualifiers": {},
+      "qualifiers": {
+        "measurement": "Modeled whole-Sun moment about its rotation axis",
+        "rotation": "Differential rotation; normalized factor summarizes a solar structure model"
+      },
       "quality_flags": [],
       "review_status": "accepted",
-      "source": "https://en.wikipedia.org/wiki/Moment_of_inertia_factor",
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
       "source_count": 2,
       "sources": [
         {
-          "id": "src:https-en-wikipedia-org-wiki-moment-of-inertia-factor",
-          "license_text": "CC BY-SA 4.0",
+          "id": "src:https-nssdc-gsfc-nasa-gov-planetary-factsheet-sunfact-html",
+          "license_text": null,
           "note": null,
-          "publisher": "Wikipedia",
+          "publisher": "NASA",
           "role": "external_source",
           "source_class": "secondary_reference",
           "source_type": "web_page",
-          "title": "Moment of inertia factor",
-          "url": "https://en.wikipedia.org/wiki/Moment_of_inertia_factor"
+          "title": "sunfact.html",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
         },
         {
           "id": "src:repo-dataset-raw-curated-moment-of-inertia-json",
@@ -2269,9 +2596,9 @@
           "url": "repo://dataset/raw/curated/moment-of-inertia.json"
         }
       ],
-      "summary_short": "The Sun's rotational inertia dwarfs any planetary example.",
-      "value": 6.9e+46,
-      "value_type": "measured",
+      "summary_short": "The Sun's spin-axis moment depends on its strongly concentrated mass and is much smaller than a uniform sphere of the same mass and radius would have.",
+      "value": 6.74e+46,
+      "value_type": "derived",
       "wikidata_qid": null
     }
   ],
