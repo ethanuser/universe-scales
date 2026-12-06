@@ -298,6 +298,65 @@
         return { row, folds };
     }
 
+    // A floating Back button returns to where a superscript was clicked. It leaves once used, once
+    // that spot is back in view, or when the panel is rebuilt for another item.
+    function showBack(container, scroller, top, ref) {
+        container.querySelector(':scope > .evidence-back')?.remove();
+        const button = el('button', 'evidence-back');
+        button.type = 'button';
+        button.innerHTML = `${icon('corner-up-left')}<span>Back</span>`;
+        button.title = 'Back to where you were';
+        container.append(button);
+        const done = () => { scroller.removeEventListener('scroll', watch); button.remove(); };
+        const inView = () => {
+            const view = scroller.getBoundingClientRect(), at = ref.getBoundingClientRect();
+            return at.top >= view.top && at.bottom <= view.bottom;
+        };
+        let armed = false;
+        setTimeout(() => { armed = true; }, 900);
+        const watch = () => { if (armed && ref.isConnected && inView()) done(); };
+        scroller.addEventListener('scroll', watch, { passive: true });
+        button.addEventListener('click', event => {
+            event.stopPropagation();
+            done();
+            scroller.scrollTo({ top, behavior: 'smooth' });
+            ref.classList.remove('is-pointed');
+            void ref.offsetWidth;
+            ref.classList.add('is-pointed');
+        });
+    }
+
+    // Which bar boxes are open is kept across items and visits (localStorage 'evidence-open').
+    const OPEN_KEY = 'evidence-open';
+    function saveOpen(container) {
+        const keys = [...container.querySelectorAll('[data-evidence-fold][data-group="bar"][data-open="true"]')]
+            .map(node => node.dataset.evidenceFold);
+        try { localStorage.setItem(OPEN_KEY, JSON.stringify(keys)); } catch {}
+    }
+    function restoreOpen(container) {
+        let keys = [];
+        try { keys = JSON.parse(localStorage.getItem(OPEN_KEY) || '[]'); } catch {}
+        if (!Array.isArray(keys) || !keys.length) return;
+        let last = null;
+        for (const key of keys) {
+            const target = container.querySelector(`[data-evidence-fold="${key}"][data-group="bar"]`);
+            const toggle = container.querySelector(`[data-evidence="${key}"]`);
+            if (!target || !toggle) continue;
+            // Open at once, without the slide, in the order they were opened.
+            target.style.transition = 'none';
+            if (last) last.after(target);
+            else {
+                const first = [...target.parentElement.children].find(node => node.dataset?.group === 'bar');
+                if (first && first !== target) first.before(target);
+            }
+            target.dataset.open = 'true';
+            toggle.setAttribute('aria-expanded', 'true');
+            if (target.dataset.load && !target.dataset.loaded) load(target);
+            last = target;
+            requestAnimationFrame(() => requestAnimationFrame(() => { target.style.transition = ''; }));
+        }
+    }
+
     // Toggle folds from one listener on the panel (it is rebuilt for every item).
     function install(container) {
         if (!container || container.evidenceInstalled) return;
@@ -310,6 +369,8 @@
                 if (sources && sources.dataset.open !== 'true') setOpen(container, 'sources');
                 const entry = sources?.querySelector(`[data-source-id="${ref.dataset.sourceRef}"]`);
                 if (entry) {
+                    const scroller = scrollerOf(ref);
+                    if (scroller) showBack(container, scroller, scroller.scrollTop, ref);
                     entry.classList.remove('is-pointed');
                     void entry.offsetWidth;
                     entry.classList.add('is-pointed');
@@ -341,6 +402,7 @@
         }
         target.dataset.open = String(open);
         toggle.setAttribute('aria-expanded', String(open));
+        if (target.dataset.group === 'bar') saveOpen(container);
         if (open) {
             if (target.dataset.load && !target.dataset.loaded) load(target);
             reveal(target);
@@ -452,5 +514,5 @@
         target.addEventListener('transitionend', onEnd);
     }
 
-    root.ItemEvidence = { linkCitations, bar, install, setOpen, citationsOf, TIERS };
+    root.ItemEvidence = { linkCitations, bar, install, setOpen, restoreOpen, citationsOf, TIERS };
 })(typeof window !== 'undefined' ? window : globalThis);

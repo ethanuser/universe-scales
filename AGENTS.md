@@ -194,6 +194,11 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   UnitMath now waits for MathJax instead of caching a blank when asked before MathJax loaded
   (that is why figure ticks showed "10^-50"). The Planck figure has a play/pause button beside
   the drag hint (Lucide play/pause/rotate-ccw added to scripts/vendor_icons.py).
+- Evidence boxes remember and return (owner, 2026-12-05): which bar boxes are open is saved in
+  localStorage 'evidence-open' and restored for every item (ItemEvidence.restoreOpen, called by
+  the controller). After a superscript jumps to Sources, a sticky Back button (.evidence-back)
+  scrolls back and flashes the superscript; it leaves once used or once that spot is in view.
+  Visited external links in the detail panel are purple (--link-visited, theme-aware).
 
 ## 2026-12-04 description panel modes (Claude)
 
