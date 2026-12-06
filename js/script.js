@@ -584,6 +584,8 @@ class UniversalScales {
 
         // Set up image modal event listeners
         if (this.imageModal) {
+            // At the page root, so no panel or header (in their own stacking layers) draws over it.
+            if (this.imageModal.parentElement !== document.body) document.body.append(this.imageModal);
             const backdrop = this.imageModal.querySelector('.image-modal-backdrop');
             if (backdrop) {
                 backdrop.addEventListener('click', () => this.closeImageModal());
@@ -2658,10 +2660,24 @@ class UniversalScales {
         this.imageModalImg.alt = itemName || 'Image';
         this.imageModal.classList.add('active');
         this.imageModalImg.style.opacity = '0.5';
+        const caption = this.imageModal.querySelector('.image-modal-caption');
+        if (caption) { caption.hidden = true; caption.replaceChildren(); }
 
         // Get full-resolution image path
         const fullPath = /\.(?:jpe?g|png|webp|svg)(?:\?|$)/i.test(imagePath)
             ? imagePath : await this.getFullImagePath(imagePath);
+        if (fullPath && !fullPath.startsWith('data:')) {
+            // Check with the server first: a replaced image keeps its name, and the browser
+            // would otherwise show the copy it cached before.
+            try { await fetch(fullPath, { cache: 'no-cache' }); } catch { /* the image load reports it */ }
+        }
+        if (fullPath && caption) {
+            this.imageCredit(fullPath).then(credit => {
+                if (!credit || !this.imageModal.classList.contains('active')) return;
+                caption.replaceChildren(...credit);
+                caption.hidden = false;
+            });
+        }
         if (fullPath) {
             const img = new Image();
             img.onload = () => {
@@ -2676,6 +2692,54 @@ class UniversalScales {
         } else {
             this.closeImageModal();
         }
+    }
+
+    // The caption under an enlarged image: what it shows, then who made it, its licence and
+    // where it came from, from images/credits/<dimension>.json.
+    async imageCredit(imagePath) {
+        const file = String(imagePath).split(/[?#]/)[0].replace(/^\.?\//, '').replace('/thumbs/', '/');
+        const base = file.split('/').pop();
+        const parts = base.split('_');
+        const ids = [this.currentDimension, parts.slice(0, 2).join('-'), parts[0], parts.slice(0, 3).join('-')]
+            .filter((id, i, all) => id && all.indexOf(id) === i && base.startsWith(`${id.replace(/-/g, '_')}_`));
+        this.imageCredits ||= new Map();
+        for (const id of ids) {
+            if (!this.imageCredits.has(id)) {
+                this.imageCredits.set(id, fetch(`images/credits/${id}.json`)
+                    .then(r => (r.ok ? r.json() : null)).catch(() => null));
+            }
+            const data = await this.imageCredits.get(id);
+            const list = Array.isArray(data) ? data : data?.images;
+            const entry = list?.find(x => String(x.file || '').replace(/^\.?\//, '') === file);
+            if (!entry) continue;
+            const make = (tag, className, text) => {
+                const node = document.createElement(tag);
+                node.className = className;
+                if (text) node.textContent = text;
+                return node;
+            };
+            const link = (href, text, className) => {
+                const a = make('a', className, text);
+                a.href = href; a.target = '_blank'; a.rel = 'noopener';
+                return a;
+            };
+            const title = String(entry.title || '').replace(/^File:/, '').replace(/\.(?:jpe?g|png|tiff?|svg|webp|gif)$/i, '').replace(/_/g, ' ').trim();
+            const out = [];
+            if (title) out.push(make('span', 'image-modal-caption__title', title));
+            const credit = make('span', 'image-modal-caption__credit');
+            if (entry.author) credit.append(make('span', '', entry.author));
+            if (entry.license) credit.append(entry.license_url ? link(entry.license_url, entry.license) : make('span', '', entry.license));
+            if (entry.source) {
+                const source = link(entry.source, '', 'image-modal-caption__source');
+                source.innerHTML = window.Icons?.svg?.('external-link') || 'Source';
+                source.title = 'Source';
+                source.setAttribute('aria-label', 'Source');
+                credit.append(source);
+            }
+            if (credit.childNodes.length) out.push(credit);
+            return out.length ? out : null;
+        }
+        return null;
     }
 
     closeImageModal() {

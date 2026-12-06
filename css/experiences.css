@@ -530,7 +530,8 @@
 
 /* Evidence (js/item-evidence.js): numbered citation links, folds that open under their paragraph,
    and the derivation / sources / assumptions / 3D model bar. A fold eases open by its grid row.
-   Each kind has one colour (--ev), shared by its button's icon and its shaded box. */
+   Each kind has one colour (--ev), shared by its button's icon and its box's heading. A box is
+   unshaded: a hairline rule over a small coloured heading, like a panel in a Nature figure. */
 [data-kind] { --ev: var(--accent-color); }
 [data-kind='derivation'] { --ev: #7a5bd0; }
 [data-kind='sources'] { --ev: #2f72cc; }
@@ -554,21 +555,16 @@
 /* Closed folds keep their links out of the tab order once they have finished closing. */
 .evidence-fold:not([data-open='true']) > div { visibility: hidden; transition: visibility 0s 300ms; }
 .evidence-box {
-    margin: 6px 0 10px; padding: 12px 12px 14px; border: 0; border-radius: 0;
-    /* A tint over a thin veil of the card colour: the glass still shows through, without the
-       grey wash a bare tint gives. */
-    background: color-mix(in srgb, var(--ev) 11%, color-mix(in srgb, var(--bg-primary) 30%, transparent)); font-size: 0.88em; line-height: 1.55;
+    margin: 6px 0 12px; padding: 10px 0 4px; border: 0; border-top: 1px solid var(--border-color); border-radius: 0;
+    background: none; font-size: 0.88em; line-height: 1.55;
 }
-/* The bar's boxes stack as touching bands under the bar, each headed by its icon and name. */
-.evidence-fold[data-group='bar'] > div > .evidence-box { margin: 0; }
+/* The bar's boxes stack under the bar, each opened by its rule and headed by its icon and name. */
+.evidence-fold[data-group='bar'] > div > .evidence-box { margin: 0 0 14px; }
 .evidence-box-head {
     display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
     color: var(--ev); font-size: 0.78em; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
 }
 .evidence-box-head svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-/* While a bar box is open the card drops its bottom padding, so the shading reaches the bottom. */
-:is(.experience-detail, .panel-window__detail) { transition: padding-bottom 300ms ease; }
-:is(.experience-detail, .panel-window__detail):has(> .evidence-fold[data-group='bar'][data-open='true']) { padding-bottom: 0; }
 /* In the card the boxes (and the other-units list) run edge to edge; their text stays in line
    with the prose. --detail-pad-x is the card's side padding; it uses only px, vw and rem, so it
    resolves the same inside a box with a smaller font. */
@@ -578,13 +574,13 @@
     margin-inline: calc(-1 * var(--detail-pad-x, 20px));
 }
 :is(.experience-detail, .panel-window__detail, #tooltip.tooltip--panel) .evidence-fold:not(.is-nested) > div > .evidence-box {
-    margin-inline: 0; padding-inline: var(--detail-pad-x, 20px); border-radius: 0;
+    margin-inline: var(--detail-pad-x, 20px); padding-inline: 0; border-radius: 0;
 }
 :is(.experience-detail, .panel-window__detail, #tooltip.tooltip--panel) .unit-list {
     margin-inline: calc(-1 * var(--detail-pad-x, 20px)); padding-inline: var(--detail-pad-x, 20px); border-radius: 0;
 }
 #tooltip.tooltip--panel { --detail-pad-x: 20px; }
-.evidence-fold.is-nested .evidence-box { margin: 8px 0 0 !important; padding-inline: 12px !important; background: color-mix(in srgb, var(--bg-primary) 65%, transparent); }
+.evidence-fold.is-nested .evidence-box { margin: 8px 0 0 !important; padding-inline: 0 !important; }
 /* A paragraph split under an open citation keeps its two halves touching. */
 [data-evidence-split='true'] { margin-bottom: 0 !important; }
 [data-evidence-tail='true'] { margin-top: 0 !important; }

@@ -1983,13 +1983,15 @@ select:focus {
     max-height: 90vh;
     z-index: 1;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 10px;
 }
 
 .image-modal-image {
     max-width: 100%;
-    max-height: 90vh;
+    max-height: 80vh;
     width: auto;
     height: auto;
     object-fit: contain;
@@ -2017,6 +2019,22 @@ select:focus {
     transition: all 0.2s ease;
     z-index: 2;
 }
+
+.image-modal-caption {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    max-width: min(720px, 90vw); text-align: center; color: rgba(255, 255, 255, 0.92);
+    font-size: 0.9rem; line-height: 1.4;
+}
+.image-modal-caption[hidden] { display: none; }
+.image-modal-caption__credit {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 14px;
+    color: rgba(255, 255, 255, 0.62); font-size: 0.78rem;
+}
+.image-modal-caption a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgba(255, 255, 255, 0.35); }
+.image-modal-caption a:hover { color: #fff; }
+.image-modal-caption a:visited { color: #c9b4f5; }
+.image-modal-caption__source { display: inline-flex; text-decoration: none !important; }
+.image-modal-caption__source svg { width: 14px; height: 14px; }
 
 .image-modal-close:hover {
     background: rgba(255, 255, 255, 0.3);

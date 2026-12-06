@@ -199,6 +199,12 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   the controller). After a superscript jumps to Sources, a sticky Back button (.evidence-back)
   scrolls back and flashes the superscript; it leaves once used or once that spot is in view.
   Visited external links in the detail panel are purple (--link-visited, theme-aware).
+- Boxes, enlarged image, centre (owner, 2026-12-05): evidence boxes are unshaded, a hairline
+  rule over the coloured heading (no tint). The image modal lives at the page root (so the panel
+  header no longer draws over it), checks the server before showing a full image (a replaced
+  image kept its cached old copy), and shows a caption from images/credits/<dimension>.json:
+  title, author, licence link and a source icon. In the radial explorer the smallest item (the
+  Planck length) sits exactly at the centre (journey.js radialPlacement).
 
 ## 2026-12-04 description panel modes (Claude)
 
