@@ -1,5 +1,18 @@
 # Agent Handoff Guide
 
+## 2026-12-05 Depth look for the radial explorers (Claude)
+
+- Owner's chosen default for Length, Area and Volume (`js/experiences/depth-lab.js`): mild lens (camera 700
+  viewBox units back instead of 8000), studio light (low fill, warm key, cool rim, room environment at 0.3,
+  Neutral tone mapping), CSS drop shadows on the model canvas and stage SVG. No parallax, focus ring or haze.
+- `?depth` adds a lab panel (lens flat/mild/wide, parallax, light, shadows, focus ring, haze, and a
+  hold-to-compare with the old flat look). Choices persist in `localStorage.depthLab` only with the flag.
+- Models keep their front on the label plane; the body recedes behind it, so the eye position must be passed to
+  the placement (`this.eyeX`/`eyeY` in models.js `draw`). The eye stays at screen center (pans move the layout).
+- Options > 3D quality (`scale-quality`) now also drives the size explorers: Low renders at 1x with no
+  shadows, High holds full resolution, Auto keeps the dynamic resolution and hides shadows while it is lowered
+  (`scale-quality-reduced` class).
+
 ## Owner TODO: scientific rigor and descriptions (open)
 
 The main remaining work, in the owner's words:

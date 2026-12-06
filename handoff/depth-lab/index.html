@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depth lab</title>
+<script type="importmap">{"imports":{"three":"../../js/vendor/three/three.module.min.js"}}</script>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #f7f7f8; color: #1f2328;
+    font: 13px/1.35 Inter, system-ui, -apple-system, sans-serif; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .bar { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px;
+    padding: 3px; background: #fff; border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.06); }
+  .bar button { border: 0; background: none; padding: 6px 11px; border-radius: 7px; font: inherit; color: #59606a;
+    cursor: pointer; white-space: nowrap; transition: background .15s, color .15s; }
+  .bar button:hover { background: #f0f1f3; color: #1f2328; }
+  .bar button[aria-pressed="true"] { background: #1f2328; color: #fff; }
+  .note { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); color: #59606a;
+    width: min(640px, 90vw); text-align: center; }
+  .note b { color: #1f2328; font-weight: 600; }
+  .loading { position: fixed; inset: 0; display: grid; place-items: center; color: #8a9099; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="bar" role="group" aria-label="Depth treatment"></div>
+<div class="note"></div>
+<div class="loading">Loading models</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from '../../js/vendor/three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from '../../js/vendor/three/addons/environments/RoomEnvironment.js';
+
+const DIR = '../../content/visualizations/models/';
+// Real sizes in metres; yaw/remove/gain copied from content/visualizations/models.json presentation.
+const SPECS = [
+  { file: 'sketchfab-domestic-cat.glb', size: 0.46, axis: 'long', yaw: 90 },
+  { file: 'sketchfab-human-dennis-posed.glb', size: 1.7, axis: 'y' },
+  { file: 'family-car.glb', size: 4.5, axis: 'long', yaw: 0 },
+  { file: 'earth3d2-african-elephant.glb', size: 3.2, axis: 'y', yaw: -12 },
+  { file: 'sketchfab-giraffe.glb', size: 5.2, axis: 'y', yaw: 270, remove: ['Circle_0'], gain: 1.45 },
+];
+
+// Each treatment: lens (vertical fov), camera pitch, lighting, shadows, post pass, pointer parallax.
+const MODES = [
+  { id: 'now', label: 'Now', fov: 7, pitch: 0, light: 'flat',
+    note: '<b>Current look.</b> Distant, nearly orthographic camera at ground level, one sun plus sky fill, no shadows.' },
+  { id: 'shadow', label: 'Shadows', fov: 7, pitch: -11, light: 'flat', shadow: true,
+    note: '<b>Contact shadows.</b> Same camera tipped down slightly; a soft shadow on an invisible floor anchors each object.' },
+  { id: 'studio', label: 'Studio', fov: 7, pitch: -11, light: 'studio', shadow: true,
+    note: '<b>Studio light.</b> Soft room reflections, a warm key, a cool rim light from behind and neutral tone mapping.' },
+  { id: 'wide', label: 'Wide lens', fov: 58, pitch: -12, light: 'studio', shadow: true,
+    note: '<b>Wide lens.</b> A closer camera with a 58° lens: edge objects turn to show their sides, like standing among them.' },
+  { id: 'fisheye', label: 'Fish-eye', fov: 60, pitch: -5, light: 'studio', shadow: true, post: 'fisheye',
+    note: '<b>Fish-eye.</b> Equidistant lens projection: the horizon bows and the centre bulges toward you.' },
+  { id: 'parallax', label: 'Parallax', fov: 20, pitch: -9, light: 'studio', shadow: true, sway: 1,
+    note: '<b>Parallax.</b> Move the pointer: the camera orbits a few degrees, so near and far parts slide against each other.' },
+  { id: 'tilt', label: 'Tilt-shift', fov: 24, pitch: -32, light: 'studio', shadow: true, post: 'tilt',
+    note: '<b>Tilt-shift.</b> High camera, a sharp focus band and blurred foreground and background: the miniature look.' },
+  { id: 'mix', label: 'Combined', fov: 18, pitch: -10, light: 'studio', shadow: true, sway: 0.5,
+    note: '<b>Combined.</b> Studio light, contact shadows, a mild 18° lens and gentle parallax. A likely shipping mix.' },
+];
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x000000, 0);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.VSMShadowMap;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(7, 1, 0.1, 2000);
+const row = new THREE.Group(); scene.add(row);
+
+// Lighting rigs.
+const flat = new THREE.Group();
+flat.add(new THREE.HemisphereLight(0xffffff, 0x667788, 2));
+const flatSun = new THREE.DirectionalLight(0xffffff, 2.5);
+flat.add(flatSun, flatSun.target);
+const studio = new THREE.Group();
+studio.add(new THREE.HemisphereLight(0xffffff, 0x8a93a0, 0.55));
+const key = new THREE.DirectionalLight(0xfff1e0, 2.1);
+const rim = new THREE.DirectionalLight(0xcfe0ff, 2.2);
+studio.add(key, key.target, rim, rim.target);
+scene.add(flat, studio);
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envMap = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0.2 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+for (const light of [flatSun, key]) {
+  light.castShadow = true;
+  light.shadow.mapSize.set(2048, 2048);
+  light.shadow.radius = 10; light.shadow.blurSamples = 20;
+  light.shadow.bias = -0.0004;
+}
+
+// Post passes: render the scene to a target, then a full-screen shader writes the canvas.
+const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const vertexShader = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }';
+const finish = `
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>`;
+const fisheye = new THREE.ShaderMaterial({
+  uniforms: { tDiffuse: { value: target.texture }, aspect: { value: 1 }, halfV: { value: 0.5 }, tanFs: { value: 1 } },
+  vertexShader, fragmentShader: `
+  uniform sampler2D tDiffuse; uniform float aspect, halfV, tanFs; varying vec2 vUv;
+  void main(){
+    vec2 p = (vUv * 2. - 1.) * vec2(aspect, 1.);
+    float r = length(p);
+    // Equidistant fish-eye: image radius is proportional to the angle from the axis.
+    vec2 q = r > 1e-5 ? p / r * tan(r * halfV) / tanFs : p * halfV / tanFs;
+    vec4 c = texture2D(tDiffuse, q / vec2(aspect, 1.) * .5 + .5);
+    float edge = r / length(vec2(aspect, 1.));
+    gl_FragColor = c * mix(1., .82, smoothstep(.55, 1., edge));
+    ${finish}
+  }` });
+const tilt = new THREE.ShaderMaterial({
+  uniforms: { tDiffuse: { value: target.texture }, res: { value: new THREE.Vector2(1, 1) },
+    focus: { value: 0.42 }, band: { value: 0.07 }, maxR: { value: 14 } },
+  vertexShader, fragmentShader: `
+  uniform sampler2D tDiffuse; uniform vec2 res; uniform float focus, band, maxR; varying vec2 vUv;
+  void main(){
+    float r = smoothstep(band, band + .32, abs(vUv.y - focus)) * maxR;
+    vec4 acc = vec4(0.);
+    for (int i = 0; i < 40; i++) {
+      float f = float(i), a = f * 2.39996, d = sqrt((f + .5) / 40.) * r;
+      acc += texture2D(tDiffuse, vUv + vec2(cos(a), sin(a)) * d / res);
+    }
+    vec4 c = acc / 40.;
+    float l = dot(c.rgb, vec3(.299, .587, .114));
+    c.rgb = mix(vec3(l) * c.a, c.rgb, 1.22);
+    gl_FragColor = c;
+    ${finish}
+  }` });
+const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), fisheye);
+const quadScene = new THREE.Scene(); quadScene.add(quad);
+
+// Load and lay out the row on a shared baseline, as in the explorer.
+const loader = new GLTFLoader();
+const models = await Promise.all(SPECS.map(spec => loader.loadAsync(DIR + spec.file).then(gltf => {
+  const root = gltf.scene;
+  for (const name of spec.remove || []) root.getObjectByName(name)?.removeFromParent();
+  root.rotation.y = THREE.MathUtils.degToRad(spec.yaw || 0);
+  const holder = new THREE.Group(); holder.add(root);
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    o.castShadow = true;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    for (const m of mats) {
+      if (spec.gain && m.color) m.color.multiplyScalar(spec.gain);
+      m.userData.baseEnv = m.envMapIntensity ?? 1;
+    }
+  });
+  let box = new THREE.Box3().setFromObject(holder);
+  const ext = box.getSize(new THREE.Vector3());
+  const measured = spec.axis === 'y' ? ext.y : Math.max(ext.x, ext.z);
+  holder.scale.setScalar(spec.size / measured);
+  box = new THREE.Box3().setFromObject(holder);
+  return { holder, box };
+})));
+document.querySelector('.loading').remove();
+
+let x = 0, maxH = 0;
+const GAP = 0.9;
+for (const { holder, box } of models) {
+  const size = box.getSize(new THREE.Vector3()), centre = box.getCenter(new THREE.Vector3());
+  holder.position.set(x - box.min.x, -box.min.y, -centre.z);
+  x += size.x + GAP; maxH = Math.max(maxH, size.y);
+  row.add(holder);
+}
+const W = x - GAP;
+row.position.x = -W / 2;
+
+flatSun.position.set(-500, 800, 1500).setLength(60);
+key.position.set(-14, 30, 16);
+rim.position.set(10, 12, -24);
+for (const light of [flatSun, key]) {
+  const c = light.shadow.camera;
+  c.left = -W / 2 - 4; c.right = W / 2 + 4; c.top = 14; c.bottom = -14; c.near = 1; c.far = 120;
+  c.updateProjectionMatrix();
+}
+
+// UI
+const bar = document.querySelector('.bar'), note = document.querySelector('.note');
+let mode = MODES[0];
+MODES.forEach((m, i) => {
+  const b = document.createElement('button');
+  b.textContent = m.label; b.title = `${m.label} (${i + 1})`;
+  b.onclick = () => select(m);
+  bar.append(b);
+});
+function select(m) {
+  mode = m;
+  bar.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', MODES[i] === m));
+  note.innerHTML = m.note;
+  const studioOn = m.light === 'studio';
+  flat.visible = !studioOn; studio.visible = studioOn;
+  scene.environment = studioOn ? envMap : null;
+  renderer.toneMapping = studioOn ? THREE.NeutralToneMapping : THREE.NoToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  scene.environmentIntensity = 0.45;
+  flatSun.castShadow = !!m.shadow; key.castShadow = !!m.shadow;
+  floor.visible = !!m.shadow;
+  scene.traverse(o => { if (o.material?.isShaderMaterial) o.material.needsUpdate = true; });
+  fisheye.needsUpdate = tilt.needsUpdate = true;
+}
+addEventListener('keydown', e => { const m = MODES[Number(e.key) - 1]; if (m) select(m); });
+const pointer = new THREE.Vector2();
+addEventListener('pointermove', e => pointer.set(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1));
+select(MODES[Number(new URLSearchParams(location.search).get('mode')) - 1 || 0] || MODES[0]);
+
+// Camera eases between treatments so the change itself is visible.
+const cur = { fov: mode.fov, pitch: mode.pitch, yaw: 0, tilt: 0 };
+const target3 = new THREE.Vector3();
+let last = performance.now();
+renderer.setAnimationLoop(now => {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const w = innerWidth, h = innerHeight, aspect = w / h;
+  if (renderer.domElement.width !== Math.round(w * renderer.getPixelRatio())) renderer.setSize(w, h);
+  const k = 1 - Math.exp(-dt * 5);
+  const sway = mode.sway || 0;
+  const wantYaw = sway * (pointer.x * 14 + Math.sin(now / 2400) * 2);
+  const wantTilt = sway * pointer.y * 6;
+  cur.fov += (mode.fov - cur.fov) * k; cur.pitch += (mode.pitch - cur.pitch) * k;
+  cur.yaw += (wantYaw - cur.yaw) * k; cur.tilt += (wantTilt - cur.tilt) * k;
+
+  // Fit the row: horizontal angle for its width, vertical for the tallest object.
+  const fish = mode.post === 'fisheye';
+  const halfV = THREE.MathUtils.degToRad(cur.fov / 2);
+  const halfH = fish ? Math.min(1.25, halfV * aspect) : Math.atan(Math.tan(halfV) * aspect);
+  const reachV = fish ? halfV : halfV;
+  const dist = Math.max((W / 2 + 1.2) / Math.tan(halfH * 0.92), (maxH * 0.62) / Math.tan(reachV * 0.9));
+  target3.set(0, maxH * (fish ? 0.42 : 0.5), 0);
+  const pitch = THREE.MathUtils.degToRad(cur.pitch - cur.tilt), yaw = THREE.MathUtils.degToRad(cur.yaw);
+  camera.position.set(Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch))
+    .multiplyScalar(dist).add(target3);
+  camera.lookAt(target3);
+  camera.far = dist + 200;
+
+  if (!mode.post) {
+    camera.fov = cur.fov; camera.aspect = aspect; camera.updateProjectionMatrix();
+    renderer.setRenderTarget(null); renderer.render(scene, camera);
+    return;
+  }
+  let scale = 1;
+  if (fish) {
+    // Render a wide rectilinear view that covers the fish-eye corners, then remap it.
+    const rMax = Math.hypot(aspect, 1), hv = Math.min(halfV, 1.22 / rMax);
+    const tanFs = Math.tan(rMax * hv) / rMax;
+    camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(tanFs));
+    Object.assign(fisheye.uniforms, { aspect: { value: aspect }, halfV: { value: hv }, tanFs: { value: tanFs } });
+    scale = Math.min(2, tanFs / hv);
+    quad.material = fisheye;
+  } else {
+    camera.fov = cur.fov;
+    tilt.uniforms.res.value.set(w * renderer.getPixelRatio(), h * renderer.getPixelRatio());
+    tilt.uniforms.maxR.value = 18 * renderer.getPixelRatio();
+    quad.material = tilt;
+  }
+  camera.aspect = aspect; camera.updateProjectionMatrix();
+  const pr = renderer.getPixelRatio();
+  const tw = Math.round(w * pr * scale), th = Math.round(h * pr * scale);
+  if (target.width !== tw || target.height !== th) target.setSize(tw, th);
+  renderer.setRenderTarget(target); renderer.clear(); renderer.render(scene, camera);
+  renderer.setRenderTarget(null); renderer.render(quadScene, quadCam);
+});
+</script>
+</body>
+</html>

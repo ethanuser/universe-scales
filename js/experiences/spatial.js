@@ -912,9 +912,16 @@
             }
         }
         ctx.stage._onResize = () => render();
+        // Depth lab (?depth) settings and parallax redraw the view.
+        const depthLabChange = () => render();
+        window.addEventListener('depth-lab-change', depthLabChange);
         function render() {
             if (disposed) return;
-            ctx.stage.replaceChildren(); modelStage?.begin(zoom.value, radial ? 500 - ScaleJourney.RADIAL_CENTER_Y : undefined);
+            const radialPan = radial ? navigationControl.radialPan(zoom.value) : null;
+            const radialUnit = ScaleJourney.RADIAL_SIZE / 10 ** zoom.value;
+            // The radial layout's center in viewBox units: it moves with a pan.
+            const radialOrigin = radialPan && { x: 500 - radialPan.x * radialUnit, y: ScaleJourney.RADIAL_CENTER_Y + radialPan.y * radialUnit };
+            ctx.stage.replaceChildren(); modelStage?.begin(zoom.value, radial ? 500 - ScaleJourney.RADIAL_CENTER_Y : undefined, radialOrigin);
             const view = viewport(ctx);
             const sky = ramp(zoom.value, [
                 [-4, [255, 255, 255]],
@@ -947,7 +954,7 @@
             }
             const entries = radial
                 ? ScaleJourney.radialLayout(ctx.items, zoom.value, order,
-                    { ...view, placement, overscan: 40, pan: navigationControl.radialPan(zoom.value) })
+                    { ...view, placement, overscan: 40, pan: radialPan })
                 : ScaleJourney.layout(ctx.items, zoom.value, order, {
                     ...view,
                     widthFactor,
@@ -1018,6 +1025,21 @@
             prefetchModels(entries, view);
             // The selected item's name wins, then larger objects' names.
             fadeLabels(labels);
+            // Drop shadows and the other depth treatments apply only to the radial layout.
+            ctx.stageFrame.classList.toggle('depth-radial', Boolean(radial && globalThis.DepthLab?.active));
+            if (globalThis.DepthLab?.active) {
+                // Ring radius: the median distance-to-size ratio of what is drawn, at the camera's size.
+                let info = null;
+                const ratios = radial ? entries.filter(e => e.visible && e.size > 0)
+                    .map(e => Math.hypot(e.x - radialOrigin.x, e.center - radialOrigin.y) / e.size).sort((a, b) => a - b) : [];
+                if (ratios.length) {
+                    const box = stageSize(ctx.stage);
+                    info = { x: (radialOrigin.x - 500) * view.scale + box.width / 2,
+                        y: (radialOrigin.y - ScaleJourney.RADIAL_CENTER_Y) * view.scale + box.height / 2,
+                        ring: ratios[ratios.length >> 1] * ScaleJourney.RADIAL_SIZE * view.scale, sky };
+                }
+                DepthLab.overlay(ctx.stage, info);
+            }
             modelStage?.finish(zoom.value);
             // A fixed-length bar; its label gives the length it spans to three significant figures.
             const rulerWidth = 160;
@@ -1105,7 +1127,7 @@
                 navigationControl.frameTo(exponent, ctx.index, presentation.focus_scale_factor ? 1 : 0.3, { x: lastFree.x - centre.x, y: lastFree.y - centre.y });
             }
         },
-            dispose: () => { disposed=true; delete ctx.modelEntry; ctx.host.classList.remove('experience--spatial'); modelStage?.dispose(); window.removeEventListener('scale-models-ready',attachModels); navigationControl.dispose(); } };
+            dispose: () => { disposed=true; window.removeEventListener('depth-lab-change', depthLabChange); globalThis.DepthLab?.overlay?.(ctx.stage, null); ctx.stageFrame.classList.remove('depth-radial'); delete ctx.modelEntry; ctx.host.classList.remove('experience--spatial'); modelStage?.dispose(); window.removeEventListener('scale-models-ready',attachModels); navigationControl.dispose(); } };
     };
     function board(parent, x, y, width, seed) {
         const cell=width/20;
