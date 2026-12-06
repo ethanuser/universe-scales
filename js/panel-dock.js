@@ -5,7 +5,7 @@
 // always brings it back. Kept per browser; phones keep their sheet.
 (function () {
     'use strict';
-    const KEYS = { mode: 'scale-panel-mode', side: 'scale-panel-side', pinned: 'scale-panel-pinned', glass: 'scale-panel-glass', rect: 'scale-panel-card', window: 'scale-panel-window' };
+    const KEYS = { mode: 'scale-panel-mode', side: 'scale-panel-side', pinned: 'scale-panel-pinned', rect: 'scale-panel-card', window: 'scale-panel-window' };
     const MODES = ['auto', 'float', 'window'];
     const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
     const write = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
@@ -19,7 +19,6 @@
     if (mode === 'pinned' || (!mode && read('scale-panel-hidden') === 'false')) { mode = 'auto'; pinned = true; }
     if (!['auto', 'float'].includes(mode)) mode = 'auto';
     let side = read(KEYS.side) === 'right' ? 'right' : 'left';
-    let glass = read(KEYS.glass) !== 'false';
     // The pop-out: always on top (Picture-in-Picture, whose size the browser caps) or a normal
     // window of any size (Options).
     let onTop = read(KEYS.window) !== 'popup';
@@ -100,7 +99,6 @@
     function apply() {
         body.dataset.panelMode = mode;
         body.dataset.panelSide = side;
-        body.dataset.panelGlass = glass ? 'on' : 'off';
         body.classList.toggle('is-panel-open', open);
         body.classList.toggle('is-panel-pinned', pinned);
         // The card always draws over the view, so the explorer's grid never keeps a panel column.
@@ -144,11 +142,6 @@
         mode = resting = next;
         open = reveal;
         write(KEYS.mode, mode);
-        apply();
-    }
-    function setGlass(on) {
-        glass = Boolean(on);
-        write(KEYS.glass, String(glass));
         apply();
     }
     // An open docked card changing side glides straight across (css/panel-dock.css, `left`);
@@ -399,15 +392,6 @@
     edges.find(edge => edge.dataset.dir === 'se').addEventListener('dblclick', () => { rect = { x: rect.x, y: rect.y }; placeCard(); write(KEYS.rect, JSON.stringify(rect)); });
     window.addEventListener('resize', () => { if (mode === 'float') placeCard(); });
 
-    // Options: the card's background, glass or solid.
-    const glassChoice = document.getElementById('card-glass-toggle');
-    const markGlass = () => glassChoice?.querySelectorAll('button').forEach(option =>
-        option.setAttribute('aria-checked', String((option.dataset.value === 'on') === glass)));
-    glassChoice?.addEventListener('click', event => {
-        const option = event.target.closest('button');
-        if (option) { setGlass(option.dataset.value === 'on'); markGlass(); }
-    });
-    markGlass();
     const windowChoice = document.getElementById('card-window-toggle');
     const markWindow = () => windowChoice?.querySelectorAll('button').forEach(option =>
         option.setAttribute('aria-checked', String((option.dataset.value === 'pip') === onTop)));
@@ -427,8 +411,7 @@
         get popup() { return popup; },
         get dock() { return dock; },
         get pinned() { return pinned; },
-        get glass() { return glass; },
-        setMode, setSide, setPinned, setGlass, toggle, reveal, conceal, frameRect,
+        setMode, setSide, setPinned, toggle, reveal, conceal, frameRect,
         // The controls live in the card's header now; the explorer still asks for these.
         tools() { return null; },
         closer() { return null; },
