@@ -727,6 +727,7 @@
                 item.description || item.description_long || item.description_medium || '',
                 evidence?.citationsOf(item).length ? null : item.source));
             evidence?.linkCitations(prose, item);
+            this.app.formatProseQuantities?.(prose);
             root.UnitMath?.markProse(prose);
             root.UnitMath?.hydrate(value);
             const status = dom('div', 'item-status');

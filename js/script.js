@@ -833,6 +833,53 @@ class UniversalScales {
     // list right under it, in the panel or tooltip itself; it stays open, for every item, until
     // closed again. The list is placed after the value when the value is already in the page;
     // otherwise the caller places anchor.unitList.
+    // A value in a named unit, in the chosen number notation (Options): { html, tex, plain }.
+    // html is a UnitMath placeholder (typeset with hydrate), tex feeds UnitMath.show, plain is text.
+    // Used by figures and by [[value unit]] tokens in prose, so every number follows the setting.
+    formatQuantity(value, symbol = '', precision = 2) {
+        let numberHTML, unitSymbol = symbol;
+        if (this.notationMode === 'si') {
+            const text = symbol ? this.formatter.formatSIValue(value, symbol, precision) : this.formatter.formatSINumber(value, precision);
+            const space = text.indexOf(' ');
+            numberHTML = this.escapeHtml(space < 0 ? text : text.slice(0, space));
+            unitSymbol = space < 0 ? '' : text.slice(space + 1);
+        } else {
+            const formatted = this.formatNumber(value, precision, true);
+            numberHTML = this.notationMode === 'mathematical' ? formatted : this.escapeHtml(formatted);
+        }
+        const plainNumber = numberHTML.replace(/<sup>(.*?)<\/sup>/g, '^$1').replace(/<[^>]+>/g, '')
+            .replace(/&amp;/g, '&').replace(/&lt;/g, '<');
+        const plain = unitSymbol ? `${plainNumber} ${unitSymbol}` : plainNumber;
+        const math = globalThis.UnitMath;
+        if (!math) return { html: unitSymbol ? `${numberHTML} ${this.formatUnitSymbolHTML(unitSymbol)}` : numberHTML, tex: null, plain };
+        return { html: math.quantity(numberHTML, unitSymbol), tex: math.quantityLatex(numberHTML, unitSymbol), plain };
+    }
+
+    // [[1.6e-35 m]] in a description: the value and unit, shown in the chosen notation with as
+    // many significant figures as were written.
+    proseQuantity(token) {
+        const match = String(token).trim().match(/^([-+]?\d[\d,]*(?:\.\d+)?(?:[eE][-+]?\d+)?)(?:\s+(.+))?$/);
+        if (!match) return null;
+        const written = match[1].replace(/,/g, '');
+        const mantissa = written.replace(/[eE].*$/, '').replace(/^[-+]/, '').replace('.', '').replace(/^0+/, '');
+        const figures = Math.max(1, mantissa.length);
+        return this.formatQuantity(Number(written), match[2] || '', figures - 1);
+    }
+    formatProseQuantities(rootEl) {
+        if (!rootEl) return;
+        const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
+        const hits = [];
+        for (let node = walker.nextNode(); node; node = walker.nextNode())
+            if (/\[\[[^\]]+\]\]/.test(node.nodeValue)) hits.push(node);
+        for (const node of hits) {
+            const holder = document.createElement('span');
+            holder.innerHTML = this.escapeHtml(node.nodeValue).replace(/\[\[([^\]]+)\]\]/g, (whole, token) =>
+                this.proseQuantity(token)?.html ?? whole);
+            node.replaceWith(...holder.childNodes);
+        }
+        globalThis.UnitMath?.hydrate(rootEl);
+    }
+
     // The value written out in full in the base unit, with its standard uncertainty in brackets
     // on the last two digits when known (CODATA's concise form): 0.000 … 016 162 55(18).
     // Returns null when the digits would not be meaningful (more than a double holds) or too long.
@@ -871,26 +918,19 @@ class UniversalScales {
         const symbol = base?.symbol || '';
         const standard = Number(item?.facts?.uncertainty?.standard);
         const full = this.fullDecimal(baseValue, standard);
-        const um = globalThis.UnitMath;
-        const sciTex = (x, digits = 2) => {
-            const e = Math.floor(Math.log10(Math.abs(x)));
-            let m = x / 10 ** e, ex = e;
-            if (Number(m.toFixed(digits - 1)) >= 10) { m /= 10; ex += 1; }
-            return ex >= -2 && ex <= 3 ? String(Number(x.toPrecision(digits))) : `${m.toFixed(digits - 1)}\\times 10^{${ex}}`;
-        };
-        const math = (tex, plain) => `<span class="unit-math" data-tex="${this.escapeHtml(tex)}">${this.escapeHtml(plain)}</span>`;
         const rows = [];
         if (full) {
             const note = standard > 0 ? 'The number in brackets is the standard uncertainty in the last digits.' : 'The value as stored, every digit.';
             rows.push(`<span class="unit-precision__full" title="${note}"><span class="unit-list__name">${standard > 0 ? 'Every digit, with uncertainty' : 'Every digit'}</span>` +
                 `<span class="unit-precision__digits">${full}${symbol ? `\u2009${this.escapeHtml(symbol)}` : ''}</span></span>`);
         }
-        if (standard > 0 && um) {
-            const unitTex = symbol ? `\\ ${um.latex(symbol)}` : '';
-            rows.push(`<span class="unit-list__value">${math(`${sciTex(standard)}${unitTex}`, `${standard.toPrecision(2)} ${symbol}`)}</span>` +
+        if (standard > 0) {
+            rows.push(`<span class="unit-list__value">${this.formatQuantity(standard, symbol, 1).html}</span>` +
                 '<span class="unit-list__name">standard uncertainty</span>');
             const relative = standard / Math.abs(Number(baseValue));
-            rows.push(`<span class="unit-list__value">${math(sciTex(relative), relative.toPrecision(2))}</span>` +
+            // Prefixes notation has no prefix for a pure number, so it reads in parts per million.
+            const relativeQ = this.notationMode === 'si' ? this.formatQuantity(relative * 1e6, 'ppm', 1) : this.formatQuantity(relative, '', 1);
+            rows.push(`<span class="unit-list__value">${relativeQ.html}</span>` +
                 '<span class="unit-list__name">relative uncertainty</span>');
         }
         return rows.length ? `${rows.join('')}<span class="unit-precision__rule" aria-hidden="true"></span>` : '';
@@ -2114,7 +2154,7 @@ class UniversalScales {
         const sections = [];
         if (baseText) {
             // Citation markers belong to the item panel; the chart's tooltip drops them.
-            sections.push(this.stripSelfSourceLinks(String(baseText).replace(/\[\^(?:\d+|figure)\]/g, ''), item?.source));
+            sections.push(this.stripSelfSourceLinks(String(baseText).replace(/\[\^(?:\d+|figure)\]/g, '').replace(/\[\[([^\]]+)\]\]/g, (whole, token) => this.proseQuantity(token)?.plain ?? whole), item?.source));
         }
 
         const trace = item?.facts?.source_trace || null;

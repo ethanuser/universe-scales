@@ -71,6 +71,27 @@
     }
 
     const cache = new Map();
+    let mathJaxWait = null;
+    function mathJaxReady() {
+        const now = () => {
+            const mj = root.MathJax;
+            return mj?.startup?.promise || (mj?.typesetPromise ? Promise.resolve() : null);
+        };
+        const ready = now();
+        if (ready) return ready;
+        mathJaxWait ||= new Promise((resolve, reject) => {
+            let tries = 0;
+            const check = () => {
+                const later = now();
+                if (later) { mathJaxWait = null; resolve(later); return; }
+                if ((tries += 1) > 150) { mathJaxWait = null; reject(new Error('MathJax not loaded')); return; }
+                const timer = setTimeout(check, 100);
+                timer?.unref?.();
+            };
+            check();
+        });
+        return mathJaxWait;
+    }
     let stage = null;
     // Keyed by the TeX; the scale bar adds a value per zoom step, so the oldest are dropped.
     function typeset(tex) {
@@ -83,10 +104,8 @@
             cache.delete(oldest);
             old.holder?.remove();
         }
-        const mj = root.MathJax;
-        const startup = mj?.startup?.promise || (mj?.typesetPromise ? Promise.resolve() : null);
-        if (!startup) { entry.ready = Promise.resolve(); return entry; }
-        entry.ready = startup.then(() => {
+        // MathJax loads deferred: an early request waits for it rather than caching a blank.
+        entry.ready = mathJaxReady().then(() => {
             stage ||= Object.assign(document.body.appendChild(document.createElement('div')), {
                 className: 'unit-math-stage', ariaHidden: 'true'
             });
@@ -97,7 +116,7 @@
             return batch(holder).then(() => {
                 entry.node = holder.querySelector('mjx-container');
             });
-        }).catch(() => {});
+        }).catch(() => { if (cache.get(tex) === entry) cache.delete(tex); });
         return entry;
     }
     // Everything asked for in one task is typeset in one MathJax pass, not one pass each.

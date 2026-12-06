@@ -36,7 +36,7 @@
     // first time it scrolls into view (not with reduced motion). All text is HTML over the SVG,
     // so it stays the card's size however wide the card is.
     const played = new Set();   // a figure plays once per page view, not on every panel rebuild
-    IX.register('planck-probe', (fig, { item, svg, s, readout, math, tex, sciTex, sci }) => {
+    IX.register('planck-probe', (fig, { item, app, svg, s, readout, math, tex, sciTex, sci }) => {
         const W = 260, H = 118;
         const stage = document.createElement('div');
         stage.className = 'ix-stage';
@@ -71,15 +71,27 @@
         s(view, 'path', { d: `M${fx} ${fy + fh + 4}v3H${fx + fw}v-3`, class: 'ix-bracket' });
         const windowLabel = label(W / 2, fy + fh + 9, 'one wave of the light', 'ix-window-label', 'below');
 
+        // Every number follows the number format chosen in Options.
+        const notation = app?.notationMode;
+        const quantity = (value, symbol, precision) => app?.formatQuantity?.(value, symbol, precision)
+            || { html: tex(`${sciTex(value, precision + 1)}\\ \\mathrm{${symbol}}`), tex: `${sciTex(value, precision + 1)}\\ \\mathrm{${symbol}}`, plain: `${sci(value, precision + 1)} ${symbol}` };
+        // Tick labels: powers of ten as 10ⁿ in Powers notation, else the notation's own form
+        // (prefixed units in Prefixes, where the axis title then drops the unit).
+        const tickHTML = e => notation === 'mathematical' || !app?.formatQuantity
+            ? tex(`10^{${e}}`, `10^${e}`)
+            : quantity(10 ** e, notation === 'si' ? 'm' : '', 0).html;
+
         // b. The number line of sizes.
         const from = -55, to = -15, L = 12, R = W - 12, ay = 96;
         const X = e => L + (e - from) / (to - from) * (R - L);
         const E = x => from + (x - L) / (R - L) * (to - from);
         s(view, 'line', { x1: L, x2: R, y1: ay, y2: ay, class: 'ix-axis' });
+        // Prefixes labels are wider ("1e-26 ym"), so that notation labels fewer ticks.
+        const labelled = notation === 'si' ? [-50, -35, -20] : [-50, -40, -30, -20];
         for (let e = -50; e <= to; e += 5) {
-            const major = e % 10 === 0;
+            const major = labelled.includes(e);
             s(view, 'line', { x1: X(e), x2: X(e), y1: ay, y2: ay + (major ? 4 : 2.5), class: 'ix-axis' });
-            if (major) label(X(e), ay + 7, tex(`10^{${e}}`, `10^${e}`), 'ix-tick-label', 'below');
+            if (major) label(X(e), ay + 7, tickHTML(e), 'ix-tick-label', 'below');
         }
         const lP = log10(Math.sqrt(C.hbar * C.G / C.c ** 3));
         const lhc = log10(C.h * C.c / (13.6e3 * C.GeV));
@@ -89,7 +101,7 @@
         }
         const title = document.createElement('div');
         title.className = 'ix-axis-title';
-        title.textContent = 'Size in meters';
+        title.textContent = notation === 'si' ? 'Size' : 'Size in meters';
         fig.append(title);
 
         // The two dots are the controls.
@@ -104,10 +116,16 @@
         const hHole = handle('hole', 'Black hole it would make');
         const hWave = handle('wave', 'Size you want to see');
 
-        const hint = document.createElement('p');
+        const controls = document.createElement('div');
+        controls.className = 'ix-controls';
+        const playButton = document.createElement('button');
+        playButton.type = 'button';
+        playButton.className = 'ix-play';
+        const hint = document.createElement('span');
         hint.className = 'ix-hint';
-        hint.textContent = 'Drag either dot along the line.';
-        fig.append(hint);
+        hint.textContent = 'or drag either dot along the line';
+        controls.append(playButton, hint);
+        fig.append(controls);
         const out = readout(fig);
         out.innerHTML = '<span class="ix-k"><i class="ix-swatch ix-swatch--wave"></i>Size you want to see</span><span class="ix-v"></span>'
             + '<span class="ix-k"><i class="ix-swatch ix-swatch--hole"></i>Black hole it would make</span><span class="ix-v"></span>';
@@ -127,15 +145,48 @@
             for (const [g, at] of [[hWave, current], [hHole, k - current]]) {
                 g.querySelectorAll('circle').forEach(c => c.setAttribute('cx', X(at).toFixed(1)));
             }
-            hWave.setAttribute('aria-valuetext', `${sci(lambda, 2)} m`);
-            hHole.setAttribute('aria-valuetext', `${sci(rs, 2)} m`);
-            math(waveOut, `${sciTex(lambda, 2)}\\ \\mathrm{m}`, `${sci(lambda, 2)} m`);
-            math(holeOut, `${sciTex(rs, 2)}\\ \\mathrm{m}`, `${sci(rs, 2)} m`);
+            const qWave = quantity(lambda, 'm', 1), qHole = quantity(rs, 'm', 1);
+            hWave.setAttribute('aria-valuetext', qWave.plain);
+            hHole.setAttribute('aria-valuetext', qHole.plain);
+            math(waveOut, qWave.tex || qWave.plain, qWave.plain);
+            math(holeOut, qHole.tex || qHole.plain, qHole.plain);
         };
 
-        // Dragging: the wave dot sets the wave; the black-hole dot sets the black hole, and so the wave.
-        let anim = 0, touched = false;
-        const stop = () => { touched = true; cancelAnimationFrame(anim); fig.classList.remove('is-playing'); };
+        // The sweep: the wave shrinks until its black hole swallows it, holds, then returns to
+        // the LHC. The button plays or pauses it; dragging or a key on a dot stops it.
+        let anim = 0, playing = false;
+        const icon = name => root.Icons?.svg?.(name) || '';
+        const showButton = () => {
+            playButton.innerHTML = icon(playing ? 'pause' : 'play');
+            const name = playing ? 'Pause' : 'Play';
+            playButton.setAttribute('aria-label', name);
+            playButton.title = name;
+            fig.classList.toggle('is-playing', playing);
+        };
+        const stop = () => { playing = false; cancelAnimationFrame(anim); showButton(); };
+        const ease = t => t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+        const play = () => {
+            cancelAnimationFrame(anim);
+            playing = true;
+            showButton();
+            const begin = current <= -35 ? -19 : current;
+            const legs = [[begin, -35.4, 4200 * (begin + 35.4) / 16.4], [-35.4, -35.4, 1400], [-35.4, -19, 1800]];
+            let leg = 0, t0 = performance.now();
+            const tick = now => {
+                if (!playing) return;
+                const [a, b, ms] = legs[leg];
+                const t = Math.min(1, (now - t0) / Math.max(ms, 1));
+                set(a + (b - a) * ease(t));
+                if (t < 1) { anim = requestAnimationFrame(tick); return; }
+                leg += 1; t0 = now;
+                if (leg < legs.length) anim = requestAnimationFrame(tick);
+                else stop();
+            };
+            anim = requestAnimationFrame(tick);
+        };
+        playButton.addEventListener('click', () => (playing ? stop() : play()));
+        showButton();
+
         const toView = event => {
             const pt = view.createSVGPoint();
             pt.x = event.clientX; pt.y = event.clientY;
@@ -170,33 +221,18 @@
         }
         set(current);
 
-        // One sweep the first time it is seen: the wave shrinks until its black hole swallows it,
-        // holds, then returns to the LHC.
+        // It plays once by itself the first time it is seen (once per page view, not with
+        // reduced motion).
         const reduce = root.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        if (!reduce && 'IntersectionObserver' in root) {
-            const ease = t => t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
-            const legs = [[-19, -35.4, 4200], [-35.4, -35.4, 1400], [-35.4, -19, 1800]];
-            const play = () => {
-                fig.classList.add('is-playing');
-                let leg = 0, t0 = performance.now();
-                const tick = now => {
-                    if (touched) return;
-                    const [a, b, ms] = legs[leg];
-                    const t = Math.min(1, (now - t0) / ms);
-                    set(a + (b - a) * ease(t));
-                    if (t < 1) { anim = requestAnimationFrame(tick); return; }
-                    leg += 1; t0 = now;
-                    if (leg < legs.length) anim = requestAnimationFrame(tick);
-                    else fig.classList.remove('is-playing');
-                };
-                anim = requestAnimationFrame(tick);
-            };
+        if (!reduce && 'IntersectionObserver' in root && !played.has(item?.name)) {
+            let touched = false;
+            fig.addEventListener('pointerdown', () => { touched = true; }, { once: true });
             const seen = new IntersectionObserver(entries => {
                 if (!entries.some(entry => entry.isIntersecting)) return;
                 seen.disconnect();
                 if (touched || played.has(item?.name)) return;
                 played.add(item?.name);
-                setTimeout(play, 350);
+                setTimeout(() => { if (!touched && !playing) play(); }, 350);
             }, { threshold: 0.6 });
             requestAnimationFrame(() => seen.observe(fig));
         }

@@ -187,6 +187,13 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   Sources box at their source. Model notes are Markdown with inline math, and the prose unit pass
   now typesets "1.6e-35 m" as 1.6 × 10⁻³⁵ m. The units list starts with every digit and the
   standard and relative uncertainty when facts.uncertainty is set (script.js fullDecimal).
+- Number format everywhere (owner, 2026-12-05): figures and prose format numbers through
+  `app.formatQuantity(value, unit, precision)` (returns html/tex/plain in the current notation),
+  and descriptions write quantities as `[[value unit]]` tokens (`app.formatProseQuantities`; the
+  chart tooltip gets the plain text). Notation changes rebuild the card, so everything follows.
+  UnitMath now waits for MathJax instead of caching a blank when asked before MathJax loaded
+  (that is why figure ticks showed "10^-50"). The Planck figure has a play/pause button beside
+  the drag hint (Lucide play/pause/rotate-ccw added to scripts/vendor_icons.py).
 
 ## 2026-12-04 description panel modes (Claude)
 

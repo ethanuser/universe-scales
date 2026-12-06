@@ -85,6 +85,10 @@ More `facts:` fields used by the rewritten items:
 - In the derivation, assumptions and 3D model note, `[^n]` (or a step's `cite`) is a superscript
   that opens the Sources box at source n. In the prose, cite with superscripts and keep inline
   links for jargon that a reader may need defined (they go to a definition page).
+- Numbers with units in the prose go in a quantity token, `[[1.6e-35 m]]`, so they follow the
+  number format chosen in Options (Powers, Scientific, Words, Prefixes) with as many significant
+  figures as written. Years and counts that are words stay plain text. Derivation LaTeX stays as
+  written.
 - `measurements:` data a figure plots, for example the proton radius determinations (`label`,
   `year`, `value_fm`, `sigma_fm`, ...).
 

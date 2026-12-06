@@ -107,9 +107,9 @@ facts:
     locator: Run 3 dataset paragraph, proton–proton collision energy
     quote: at a record collision energy of 13.6 TeV
 ---
-The Planck length is about $1.6\times10^{-35}$ meters. Stretch it to one millimeter and, at the same zoom, a single proton would be about 11 light-years across.[^1][^6] Nothing this small has ever been measured.
+The Planck length is about [[1.6e-35 m]]. Stretch it to one millimeter and, at the same zoom, a single proton would be about [[11 ly]] across.[^1][^6] Nothing this small has ever been measured.
 
-It comes from three numbers that run the universe: the speed of light, the strength of gravity, and [Planck's constant](https://en.wikipedia.org/wiki/Planck_constant), which sets the size of quantum effects. Combine them so that only a length is left and this is what you get.[^1] Max Planck first wrote down a length like it in 1900.[^3] Light crosses it in about $5.4\times10^{-44}$ seconds, the Planck time.[^1]
+It comes from three numbers that run the universe: the speed of light, the strength of gravity, and [Planck's constant](https://en.wikipedia.org/wiki/Planck_constant), which sets the size of quantum effects. Combine them so that only a length is left and this is what you get.[^1] Max Planck first wrote down a length like it in 1900.[^3] Light crosses it in about [[5.4e-44 s]], the Planck time.[^1]
 
 Why might it matter? To see something small you need light with a short wave, and the shorter the wave, the more energy it carries. Squeeze enough energy into a small space and it becomes a black hole. Shrink the size you want to see and watch the two meet.[^4]
 
