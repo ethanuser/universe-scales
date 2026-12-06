@@ -11,7 +11,7 @@ import { footballFieldRenderScene } from './football-model.js?v=49d4d954e3';
 import { organelleModelMetadata, organelleScenes } from './organelle-models.js?v=2528c1eebb';
 import { nearbySpaceModelMetadata, cosmicScenes as nearbySpaceScenes } from './nearby-space-models.js?v=ac35f7b8ae';
 import { outerSolarModelMetadata, outerSolarScenes } from './outer-solar-models.js?v=25caba771f';
-import { particleScaleMetadata, particleScaleScenes } from './particle-scale-models.js?v=c173684055';
+import { particleScaleMetadata, particleScaleScenes } from './particle-scale-models.js?v=77284f4a6b';
 export { SCREEN_LINE_PX, screenLine };
 
 // Distance diagrams (Earth-Moon, AU) get a U-shaped bracket below the two

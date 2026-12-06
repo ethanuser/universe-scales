@@ -611,7 +611,6 @@
 .evidence-step + .evidence-step { margin-top: 12px; }
 .evidence-step::before { content: counter(step); position: absolute; left: 0; top: 0.05em; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0.7; }
 .evidence-step__say p { margin: 0; }
-.evidence-step__cite { margin-left: 3px; font-size: 0.75em; vertical-align: super; line-height: 0; opacity: 0.7; }
 .evidence-step .evidence-derivation mjx-container[display="true"] { margin: 0.45em 0 0 !important; text-align: left !important; }
 .evidence-bar { display: flex; gap: 2px; margin-top: 14px; padding: 8px 0; border-top: 1px solid var(--border-color); }
 .evidence-toggle {
@@ -1110,8 +1109,7 @@ body[data-experience='interactive'] .experience-live { margin: 0; padding: 8px 1
     --ix-ink: var(--text-primary); --ix-dim: var(--text-secondary);
     --ix-line: color-mix(in srgb, var(--text-primary) 26%, transparent);
     --ix-blue: #2d6a9f; --ix-red: #b5443b;
-    margin: 14px calc(-1 * var(--detail-pad-x, 20px)) 4px; padding: 14px var(--detail-pad-x, 20px) 12px;
-    background: color-mix(in srgb, var(--text-primary) 4%, transparent);
+    margin: 22px 0 20px; padding: 0;
     color: var(--ix-ink); font-size: 0.84em; line-height: 1.45;
 }
 [data-theme="dark"] .item-interactive { --ix-blue: #7eaad4; --ix-red: #e08377; }
@@ -1140,6 +1138,7 @@ body[data-experience='interactive'] .experience-live { margin: 0; padding: 8px 1
 /* The four pilot figures not yet redrawn keep the earlier dark panel for now. */
 .item-interactive:not([data-interactive='planck-probe']) {
     --ix-bg: #0e1729; --ix-ink: #dbe4f0; --ix-dim: #8593ab; --ix-teal: #4fd1c0; --ix-amber: #f2b35b; --ix-line: #2a3955;
+    margin: 14px calc(-1 * var(--detail-pad-x, 20px)) 4px; padding: 14px var(--detail-pad-x, 20px) 12px;
     background: var(--ix-bg); color: var(--ix-ink);
 }
 .item-interactive__svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -1194,3 +1193,29 @@ body[data-experience='interactive'] .experience-live { margin: 0; padding: 8px 1
 .item-interactive__sources { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 6px; font-size: 0.92em; }
 .item-interactive__sources a { color: var(--ix-teal); text-decoration: none; }
 .item-interactive__sources a:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+/* A source pointed at from a superscript inside a box. */
+.evidence-entry.is-pointed { animation: evidence-point 1.6s ease-out; }
+@keyframes evidence-point { 0%, 30% { background: color-mix(in srgb, var(--ev, var(--accent-color)) 22%, transparent); } 100% { background: transparent; } }
+.evidence-model-note p { margin: 0 0 0.5em; }
+.evidence-model-note p:last-child { margin-bottom: 0; }
+
+/* Planck figure: labels are HTML over the SVG at the card's own type size; the stage keeps a
+   readable width in wide cards. The dots on the number line are the controls. */
+.item-interactive[data-interactive='planck-probe'] { max-width: 420px; margin-inline: auto; }
+.item-interactive .ix-label { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; line-height: 1.2; color: var(--ix-ink); }
+.item-interactive .ix-label[data-place='below'] { transform: translate(-50%, 0); }
+.item-interactive .ix-tick-label { color: var(--ix-dim); font-size: 0.92em; }
+.item-interactive .ix-landmark-label { font-size: 0.95em; }
+.item-interactive .ix-window-label { color: var(--ix-dim); }
+.item-interactive.is-past .ix-window-label { color: var(--ix-red); }
+.item-interactive .ix-axis-title { margin-top: 8px; text-align: center; color: var(--ix-dim); }
+.item-interactive[data-interactive='planck-probe'] .item-interactive__readout { margin-top: 14px; row-gap: 4px; }
+.item-interactive .ix-hint { margin: 2px 0 0; text-align: center; color: var(--ix-dim); font-size: 0.95em; }
+.item-interactive .ix-handle { cursor: grab; outline: none; }
+.item-interactive .ix-handle.is-dragging { cursor: grabbing; }
+.item-interactive .ix-handle__hit { fill: transparent; }
+.item-interactive .ix-handle .ix-dot { transition: r 120ms ease; }
+.item-interactive .ix-handle:hover .ix-dot, .item-interactive .ix-handle.is-dragging .ix-dot { r: 7; }
+.item-interactive .ix-handle:focus-visible .ix-handle__hit { fill: none; stroke: var(--accent-color); stroke-width: 1.5; }
+.item-interactive.is-playing .ix-hint { visibility: hidden; }

@@ -409,7 +409,7 @@ class UniversalScales {
             value.innerHTML = this.formatTooltipValueHTML(
                 this.formatValueForCurrentUnit(this.tooltipItem.value, 2, true),
                 this.getCurrentUnitDefinition()?.symbol || '');
-            this.enableUnitConversions(value, this.tooltipItem.value);
+            this.enableUnitConversions(value, this.tooltipItem.value, this.tooltipItem);
         }
         if (closePicker) {
             this.setUnitBrowserOpen(false);
@@ -833,7 +833,70 @@ class UniversalScales {
     // list right under it, in the panel or tooltip itself; it stays open, for every item, until
     // closed again. The list is placed after the value when the value is already in the page;
     // otherwise the caller places anchor.unitList.
-    enableUnitConversions(anchor, baseValue) {
+    // The value written out in full in the base unit, with its standard uncertainty in brackets
+    // on the last two digits when known (CODATA's concise form): 0.000 … 016 162 55(18).
+    // Returns null when the digits would not be meaningful (more than a double holds) or too long.
+    fullDecimal(value, standard) {
+        const v = Number(value);
+        const u = Number(standard);
+        if (!Number.isFinite(v) || v === 0) return null;
+        let place;
+        if (u > 0) place = Math.floor(Math.log10(u)) - 1;
+        else {
+            const [mant, exp] = Math.abs(v).toExponential(14).split('e');
+            const digits = mant.replace('.', '').replace(/0+$/, '') || '0';
+            place = Number(exp) - (digits.length - 1);
+        }
+        if (Math.floor(Math.log10(Math.abs(v))) - place + 1 > 16) return null;
+        const n = Math.round(place < 0 ? Math.abs(v) * 10 ** -place : Math.abs(v) / 10 ** place);
+        let digits = String(n);
+        let whole, frac = '';
+        if (place >= 0) whole = digits + '0'.repeat(place);
+        else {
+            digits = digits.padStart(-place + 1, '0');
+            whole = digits.slice(0, digits.length + place);
+            frac = digits.slice(digits.length + place);
+        }
+        const thin = ' ';
+        whole = whole.replace(/\B(?=(\d{3})+(?!\d))/g, thin);
+        frac = frac.replace(/(\d{3})(?=\d)/g, `$1${thin}`);
+        const text = `${v < 0 ? '\u2212' : ''}${whole}${frac ? `.${frac}` : ''}${u > 0 ? `(${Math.round(u / 10 ** place)})` : ''}`;
+        return text.length > 90 ? null : text;
+    }
+
+    // Precision rows at the top of the units list: every digit, then the standard and relative
+    // standard uncertainty when the item has facts.uncertainty.standard (in the base unit).
+    precisionRowsHTML(item, baseValue) {
+        const base = this.getAvailableUnits().find(unit => Number(unit.conversion_factor ?? 1) === 1 && !Number(unit.offset ?? 0));
+        const symbol = base?.symbol || '';
+        const standard = Number(item?.facts?.uncertainty?.standard);
+        const full = this.fullDecimal(baseValue, standard);
+        const um = globalThis.UnitMath;
+        const sciTex = (x, digits = 2) => {
+            const e = Math.floor(Math.log10(Math.abs(x)));
+            let m = x / 10 ** e, ex = e;
+            if (Number(m.toFixed(digits - 1)) >= 10) { m /= 10; ex += 1; }
+            return ex >= -2 && ex <= 3 ? String(Number(x.toPrecision(digits))) : `${m.toFixed(digits - 1)}\\times 10^{${ex}}`;
+        };
+        const math = (tex, plain) => `<span class="unit-math" data-tex="${this.escapeHtml(tex)}">${this.escapeHtml(plain)}</span>`;
+        const rows = [];
+        if (full) {
+            const note = standard > 0 ? 'The number in brackets is the standard uncertainty in the last digits.' : 'The value as stored, every digit.';
+            rows.push(`<span class="unit-precision__full" title="${note}"><span class="unit-list__name">${standard > 0 ? 'Every digit, with uncertainty' : 'Every digit'}</span>` +
+                `<span class="unit-precision__digits">${full}${symbol ? `\u2009${this.escapeHtml(symbol)}` : ''}</span></span>`);
+        }
+        if (standard > 0 && um) {
+            const unitTex = symbol ? `\\ ${um.latex(symbol)}` : '';
+            rows.push(`<span class="unit-list__value">${math(`${sciTex(standard)}${unitTex}`, `${standard.toPrecision(2)} ${symbol}`)}</span>` +
+                '<span class="unit-list__name">standard uncertainty</span>');
+            const relative = standard / Math.abs(Number(baseValue));
+            rows.push(`<span class="unit-list__value">${math(sciTex(relative), relative.toPrecision(2))}</span>` +
+                '<span class="unit-list__name">relative uncertainty</span>');
+        }
+        return rows.length ? `${rows.join('')}<span class="unit-precision__rule" aria-hidden="true"></span>` : '';
+    }
+
+    enableUnitConversions(anchor, baseValue, item = null) {
         anchor.unitList?.remove();
         anchor.unitList = null;
         anchor.querySelector(':scope > .unit-toggle')?.remove();
@@ -847,7 +910,7 @@ class UniversalScales {
         const list = document.createElement('div');
         list.className = 'unit-list';
         list.id = `unit-list-${this.unitListCount = (this.unitListCount || 0) + 1}`;
-        list.innerHTML = units.map(unit =>
+        list.innerHTML = (item ? this.precisionRowsHTML(item, baseValue) : '') + units.map(unit =>
             `<span class="unit-list__value">${this.formatValueInUnitHTML(baseValue, unit)}</span>` +
             `<span class="unit-list__name">${this.escapeHtml(unit.name)}</span>`).join('');
         globalThis.UnitMath?.hydrate(anchor);
@@ -1414,7 +1477,7 @@ class UniversalScales {
         const unitSymbol = unit ? unit.symbol : '';
         const tooltipValueElement = this.tooltip.querySelector('.tooltip-value');
         tooltipValueElement.innerHTML = this.formatTooltipValueHTML(formattedValue, unitSymbol);
-        this.enableUnitConversions(tooltipValueElement, item.value);
+        this.enableUnitConversions(tooltipValueElement, item.value, item);
 
         const descriptionElement = this.tooltip.querySelector('.tooltip-description');
         const descriptionText = item.description || item.description_long || item.description_medium || item.summary_short || '';

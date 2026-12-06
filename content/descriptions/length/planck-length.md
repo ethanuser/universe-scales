@@ -73,6 +73,9 @@ facts:
   - Uses the CODATA 2022 values; $h$ and $c$ are exact in the SI, and $G$ is known to about 2 parts in 100,000.
   - The black hole in the figure is the Schwarzschild radius of the light's energy. This is a thought experiment, not a calculation from a full theory of quantum gravity.
   - The Planck length is a natural unit. Whether it is a physical smallest length depends on quantum-gravity models, which disagree.
+  uncertainty:
+    standard: 1.8e-40
+    cite: 1
   interactive: planck-probe
   interactive_sources:
   - tier: reference
@@ -106,10 +109,10 @@ facts:
 ---
 The Planck length is about $1.6\times10^{-35}$ meters. Stretch it to one millimeter and, at the same zoom, a single proton would be about 11 light-years across.[^1][^6] Nothing this small has ever been measured.
 
-It comes from three numbers that run the universe: the speed of light, the strength of gravity, and Planck's constant, which sets the size of quantum effects. Combine them so that only a length is left and this is what you get.[^1] Max Planck first wrote down a length like it in 1900.[^3] Light crosses it in about $5.4\times10^{-44}$ seconds, the Planck time.[^1]
+It comes from three numbers that run the universe: the speed of light, the strength of gravity, and [Planck's constant](https://en.wikipedia.org/wiki/Planck_constant), which sets the size of quantum effects. Combine them so that only a length is left and this is what you get.[^1] Max Planck first wrote down a length like it in 1900.[^3] Light crosses it in about $5.4\times10^{-44}$ seconds, the Planck time.[^1]
 
 Why might it matter? To see something small you need light with a short wave, and the shorter the wave, the more energy it carries. Squeeze enough energy into a small space and it becomes a black hole. Shrink the size you want to see and watch the two meet.[^4]
 
 [^figure]
 
-Near the Planck length, the light you would need to see a distance would hide it inside a black hole. That is why many physicists expect space to stop being smooth somewhere around here. No experiment comes close, though, and theories of quantum gravity disagree about whether a smallest length exists or exactly where it would be.[^5]
+Near the Planck length, the light you would need to see a distance would hide it inside a black hole. That is why many physicists expect space to stop being smooth somewhere around here. No experiment comes close, though, and theories of [quantum gravity](https://en.wikipedia.org/wiki/Quantum_gravity) disagree about whether a smallest length exists or exactly where it would be.[^5]

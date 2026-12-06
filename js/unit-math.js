@@ -190,7 +190,7 @@
         'mGy', 'Gy', 'mSv', 'µSv', 'Sv', 'dB', 'ppm', 'ppb', 'mL', 'L', 'mol', 'AU', 'ly', 'pc', 'kpc', 'Mpc',
         'rpm', 'mph', 'psi', 'lb', 'oz', 'ft', 'mi', 'kcal', 'cal'
     ];
-    const proseUnit = new RegExp(`((?<![\\w.,])[-\u2212]?\\d[\\d,]*(?:\\.\\d+)?)([ \\u00a0])(${PROSE_UNITS.map(u => u.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'))
+    const proseUnit = new RegExp(`((?<![\\w.,])[-\u2212]?\\d[\\d,]*(?:\\.\\d+)?(?:[eE][-+\u2212]?\\d+)?)([ \\u00a0])(${PROSE_UNITS.map(u => u.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'))
         .join('|')})(?![\\w/^])`, 'g');
     const SKIP = 'a, code, pre, q, mjx-container, .unit-math, .evidence-quote, .MathJax';
     function markProse(rootEl) {
@@ -213,7 +213,9 @@
                 frag.append(node.nodeValue.slice(last, m.index));
                 const span = document.createElement('span');
                 span.className = 'unit-math';
-                span.dataset.tex = quantityLatex(m[1], m[3]);
+                const sci = m[1].match(/^(.*?)[eE]([-+\u2212]?\d+)$/);
+                const number = sci ? `${sci[1]}\u00d710<sup>${Number(sci[2].replace('\u2212', '-'))}</sup>` : m[1];
+                span.dataset.tex = quantityLatex(number, m[3]);
                 span.innerHTML = `${escape(m[1])} ${plainHTML(m[3])}`;
                 frag.append(span);
                 last = m.index + m[0].length;
