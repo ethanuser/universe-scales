@@ -167,10 +167,11 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   artworks with little or no text, never text cards; the ten pilot-era images are text cards and
   need replacing. Interactives follow the site theme and the Nature figure guide (neutral ground in
   the card's ink, grey axes, two muted accents for the quantities that matter, every element
-  labelled in place, short caption). Planck length is done: a public-domain 1933 portrait of Max
-  Planck (credits in images/credits/length.json; the owner rejected a space-time foam illustration
-  because foam is a different idea from the length itself, so pick images of the thing, not a
-  neighbouring concept) and a log-log graph of wavelength against
+  labelled in place, short caption). Planck length is done: an original zoom diagram, atom to nucleus
+  to proton to a Planck-length span (scripts/build_planck_length_image.py; credits in
+  images/credits/length.json). The owner rejected a space-time foam illustration (a different idea
+  from the length) and a portrait of Max Planck: an item image should show the physical thing, and
+  for a scale with no object, where it sits among real objects and a log-log graph of wavelength against
   horizon radius. The other four pilot figures keep the old dark panel through a CSS
   `:not([data-interactive='planck-probe'])` block until they are redrawn the same way; remove the
   block when the last one is done.
@@ -207,6 +208,10 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   image kept its cached old copy), and shows a caption from images/credits/<dimension>.json:
   title, author, licence link and a source icon. In the radial explorer the smallest item (the
   Planck length) sits exactly at the centre (journey.js radialPlacement).
+- Links in the description (owner, 2026-12-05): every link in the card, its boxes and figure
+  sources is blue (--accent-color), purple once visited, through one rule at the end of
+  experiences.css. Figure sources sit centred under the figure: a library icon, then each work's
+  name with its year quieter beside it.
 
 ## 2026-12-04 description panel modes (Claude)
 
