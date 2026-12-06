@@ -25,11 +25,19 @@
         if (sources.length) {
             const row = document.createElement('div');
             row.className = 'item-interactive__sources';
+            // One link per work: entries that differ only in page share a label.
+            const seen = new Map();
             for (const c of sources) {
+                const label = [c.author || c.publisher, c.year].filter(Boolean).join(' ');
+                if (seen.has(label)) {
+                    if (c.locator) seen.get(label).title += `; ${c.locator}`;
+                    continue;
+                }
                 const a = document.createElement('a');
                 a.href = c.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-                a.textContent = [c.author || c.publisher, c.year].filter(Boolean).join(' ');
+                a.textContent = label;
                 a.title = [c.title, c.locator].filter(Boolean).join(', ');
+                seen.set(label, a);
                 row.append(a);
             }
             fig.append(row);

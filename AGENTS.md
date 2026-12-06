@@ -163,6 +163,15 @@ See also `DESCRIPTION_STYLE_GUIDE.md`.
   Figures live in `js/interactives/length-pilot.js` on the helpers in `js/item-interactives.js`;
   `controller.updateDetail` inserts one between the prose and the bar. Long derivation lines
   scroll sideways inside their box (MathJax CHTML does not wrap).
+- Figure and image style (owner, 2026-12-05): item images should be professional photographs or
+  artworks with little or no text, never text cards; the ten pilot-era images are text cards and
+  need replacing. Interactives follow the site theme and the Nature figure guide (neutral ground in
+  the card's ink, grey axes, two muted accents for the quantities that matter, every element
+  labelled in place, short caption). Planck length is done: NASA/CXC/M.Weiss space-time foam
+  illustration (credits in images/credits/length.json) and a log-log graph of wavelength against
+  horizon radius. The other four pilot figures keep the old dark panel through a CSS
+  `:not([data-interactive='planck-probe'])` block until they are redrawn the same way; remove the
+  block when the last one is done.
 
 ## 2026-12-04 description panel modes (Claude)
 
