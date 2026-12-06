@@ -1130,7 +1130,6 @@ body[data-experience='interactive'] .experience-live { margin: 0; padding: 8px 1
 .item-interactive[data-interactive='planck-probe'] .item-interactive__control input[type='range'] { accent-color: var(--ix-blue); }
 .item-interactive[data-interactive='planck-probe'] .item-interactive__label { color: var(--ix-ink); }
 .item-interactive[data-interactive='planck-probe'] .item-interactive__label::before { content: ''; display: inline-block; width: 10px; height: 2px; margin: 0 6px 0 0; vertical-align: middle; background: var(--ix-blue); }
-.item-interactive[data-interactive='planck-probe'] .item-interactive__sources a { color: var(--ix-ink); text-decoration: underline; text-decoration-color: var(--ix-line); text-underline-offset: 2px; }
 /* The four pilot figures not yet redrawn keep the earlier dark panel for now. */
 .item-interactive:not([data-interactive='planck-probe']) {
     --ix-bg: #0e1729; --ix-ink: #dbe4f0; --ix-dim: #8593ab; --ix-teal: #4fd1c0; --ix-amber: #f2b35b; --ix-line: #2a3955;
@@ -1186,9 +1185,16 @@ body[data-experience='interactive'] .experience-live { margin: 0; padding: 8px 1
 .ix-key.ix-electron::before { background: var(--ix-amber); } .ix-key.ix-hydrogen::before { background: var(--ix-ink); } .ix-key.ix-muonic::before { background: var(--ix-teal); }
 .ix-key { color: var(--ix-dim) !important; }
 .item-interactive__caption sup, .item-interactive__caption sub { line-height: 0; }
-.item-interactive__sources { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 6px; font-size: 0.92em; }
-.item-interactive__sources a { color: var(--ix-teal); text-decoration: none; }
+/* The figure's sources: centred under it, a sources icon then one link per work. */
+.item-interactive__sources {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 18px;
+    margin: 10px auto 0; font-size: 0.85em; line-height: 1.45; text-align: center;
+}
+.item-interactive__sources-icon { display: inline-flex; align-self: center; color: var(--text-secondary); }
+.item-interactive__sources-icon svg { width: 14px; height: 14px; }
+.item-interactive__sources a { text-decoration: none; white-space: nowrap; }
 .item-interactive__sources a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.item-interactive__sources-year { opacity: 0.72; font-variant-numeric: tabular-nums; }
 
 /* A source pointed at from a superscript inside a box. */
 .evidence-entry.is-pointed { animation: evidence-point 1.6s ease-out; }
@@ -1243,3 +1249,9 @@ body[data-experience='interactive'] .experience-live { margin: 0; padding: 8px 1
 .experience-detail a[href^="http"]:visited,
 .experience-attribution a[href^="http"]:visited,
 .evidence-box a[href^="http"]:visited { color: var(--link-visited); }
+
+/* Every link in the description reads as a link: blue, purple once visited. Superscripts and
+   buttons drawn as links keep their own look. */
+:is(.experience-detail, .panel-window__detail, #tooltip, .experience-attribution) a[href]:not(.evidence-cite):not([data-source-ref]) { color: var(--accent-color); }
+:is(.experience-detail, .panel-window__detail, #tooltip, .experience-attribution) a[href]:not(.evidence-cite):not([data-source-ref]):visited { color: var(--link-visited); }
+.item-interactive.item-interactive:not([data-interactive='planck-probe']) a[href]:not(.evidence-cite):not([data-source-ref]) { color: var(--ix-teal); }

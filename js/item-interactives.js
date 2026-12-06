@@ -26,6 +26,13 @@
         if (sources.length) {
             const row = document.createElement('div');
             row.className = 'item-interactive__sources';
+            // A sources icon, then one link per work: its name and, quieter, its year.
+            const mark = document.createElement('span');
+            mark.className = 'item-interactive__sources-icon';
+            mark.innerHTML = root.Icons?.svg?.('library') || '';
+            mark.title = 'Sources for this figure';
+            mark.setAttribute('aria-label', 'Sources for this figure');
+            row.append(mark);
             // One link per work: entries that differ only in page share a label.
             const seen = new Map();
             for (const c of sources) {
@@ -36,7 +43,15 @@
                 }
                 const a = document.createElement('a');
                 a.href = c.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-                a.textContent = label;
+                const name = document.createElement('span');
+                name.textContent = c.author || c.publisher || label;
+                a.append(name);
+                if (c.year && (c.author || c.publisher)) {
+                    const year = document.createElement('span');
+                    year.className = 'item-interactive__sources-year';
+                    year.textContent = c.year;
+                    a.append(' ', year);
+                }
                 a.title = [c.title, c.locator].filter(Boolean).join(', ');
                 seen.set(label, a);
                 row.append(a);
