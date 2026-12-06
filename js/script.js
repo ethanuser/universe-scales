@@ -2705,7 +2705,7 @@ class UniversalScales {
         this.imageCredits ||= new Map();
         for (const id of ids) {
             if (!this.imageCredits.has(id)) {
-                this.imageCredits.set(id, fetch(`images/credits/${id}.json`)
+                this.imageCredits.set(id, fetch(`images/credits/${id}.json`, { cache: 'no-cache' })
                     .then(r => (r.ok ? r.json() : null)).catch(() => null));
             }
             const data = await this.imageCredits.get(id);
